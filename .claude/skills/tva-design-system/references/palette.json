@@ -1,0 +1,59 @@
+{
+ "_nota": "Fonte unica dei token estratti dal codice (28-29/11/2026). Aggiornare dopo ogni macro-fase approvata. Non introdurre colori fuori da qui senza approvazione.",
+ "mondo_carta": {
+  "_uso": "App base chiara (Timeline, Episodi, Home): pergamena e inchiostro",
+  "paper": "#efe4c9",
+  "paper2": "#e6d8b3",
+  "paper3": "#ddcda3",
+  "ink": "#241d14",
+  "inkSoft": "#5b4e3a",
+  "orange": "#c8600c",
+  "teal": "#1f4a45",
+  "brown": "#6b4226",
+  "rust": "#9c3b2e",
+  "line": "#c3ad82",
+  "verde": "#3e6b4f",
+  "blu": "#2a5c7a",
+  "giallo": "#a9791e",
+  "marvelRed": "#c22528",
+  "studioAnimazione": "#6a3d9a"
+ },
+ "mondo_scuro": {
+  "_uso": "Atlante/TVA Atlas, Nexus, Tessera 3.0: nero caldo e oro",
+  "bg": "#0f0d0a",
+  "pan": "#17130e",
+  "pan2": "#1e1912",
+  "gold": "#E3C79B",
+  "amber": "#F59A23",
+  "fg": "#f1e8d8",
+  "dim": "#a8997f",
+  "a3Ink": "#0e0b08",
+  "a3Paper": "#1c1812",
+  "a3Line": "#4a3f2f",
+  "a3Text": "#ede0c0",
+  "a3Soft": "#b8a888",
+  "a3Red": "#ff5c5f",
+  "a3Vio": "#b48ae0",
+  "a3Cy": "#4fd0ff",
+  "testoSuOro": "#1a1208",
+  "oroChiaro": "#f0d9b0",
+  "fondoScena": "#0b0a08"
+ },
+ "rarita": {
+  "comune": "#8b93a1",
+  "nonComune": "#4aa8ff",
+  "raro": "#b07bff",
+  "epico": "#ffb347",
+  "leggendario": "#f6dc9c"
+ },
+ "tessera_default": {
+  "pc": "#2a1519",
+  "sc": "#e3c79b"
+ },
+ "ammessi_extra": [
+  "#000",
+  "#000000",
+  "#fff",
+  "#ffffff"
+ ]
+}

@@ -1,0 +1,1 @@
+web-design-guidelines — copiato da https://github.com/vercel-labs/agent-skills (MIT, come dichiarato nel README del repository). Regole: vercel-labs/web-interface-guidelines @434b7f9 (sha256 d246b026…e0234, verificato).

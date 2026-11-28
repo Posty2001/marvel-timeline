@@ -454,3 +454,7 @@ Rifinitura finale su base t5 (`b0936be`): 12 sfondi riscritti, Passaporto (icone
 
 ### Storico — Tessera TVA 3.0 build t7 Final Edition (29/11, `20261129-0100-t7`)
 Base t6 (`5833f6c`). 7 sfondi riscritti + scala Il Vuoto, finiture carta e riflessi legati all'inclinazione, «Nessun distintivo» discreto, catalogo Atelier denso con «In uso», filtri sticky tablet, Carriera con progresso verso il prossimo rango, Passaporto con emblemi distinti e link all'Atlante. Guardie e suite superate (v. `docs/TESSERA_TVA_3_0_T7_REPORT.md`, checklist 20 punti). Safari/iPad reali NON verificati; cornici/temi non ridisegnati. **Pronta per approvazione definitiva; NON conclusa.** Dopo l'approvazione: Tessera congelata, poi Missioni ed Evolution. Requisito Friends (identità unica) invariato.
+
+
+### Storico — Agent Skills grafiche e TVA Design System (29/11/2026)
+Installate in `.claude/skills/`: `tva-design-system` (personalizzata), `frontend-design`, `webapp-testing`, `ui-ux-pro-max`, `web-design-guidelines` (0 €, licenze Apache-2.0/MIT, v. `docs/AGENT_SKILLS_VALUTAZIONE.md`). Strumenti: `visual_check.py`, `compare_shots.py`, `tokens_audit.py`; rubrica a 10 criteri. Obbligo registrato in `CLAUDE.md` (uso per ogni attività grafica; aggiornamento di TVA Design System dopo ogni macro-fase approvata). Nessuna modifica a interfaccia, dati, funzionalità o produzione. Tessera TVA 3.0 resta in attesa di approvazione definitiva.
