@@ -514,23 +514,47 @@
 
   /* ---- Identità ---- */
   /* icona della riga: rappresentazione grafica dell'Atlante quando il dato è nel registro e il modulo è caricato; altrimenti emblema generico (nessuna immagine inventata) */
-  function stampIcon(kind, val) {
-    var w = el('span', 't2-stamp-ic'); w.setAttribute('aria-hidden', 'true');
-    try { var v = val && AT && Object.keys(AT.BY).map(function (k) { return AT.BY[k]; }).filter(function (x) { return x.n === val; })[0], X = W.tvaA3Ctx && W.tvaA3Ctx(); if (v && X && X.emblem) { var e = X.emblem(v, false); if (e && e.nodeType) { w.appendChild(e); return w; } } } catch (e2) {}
-    w.innerHTML = EM.svg(kind === 'uni' ? 1 : kind === 'luogo' ? 9 : 17, { p: '#2a1519', s: '#e3c79b' }); return w;
+  function hue(str) { var h = 7, i; str = String(str || ''); for (i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360; return h; }
+  /* esiste un ritratto privato salvato per questo id? Lettura diretta e leggera di IndexedDB: non apre né crea nulla se l'Atlante non è mai stato usato */
+  function hasPortrait(id, cb) {
+    if (!id || !W.indexedDB) return cb(false); var done = false; function fin(v) { if (!done) { done = true; cb(v); } }
+    try {
+      var rq = W.indexedDB.open('tva-atlante-ritratti'); rq.onupgradeneeded = function () { try { rq.transaction.abort(); } catch (e) {} fin(false); }; rq.onerror = function () { fin(false); };
+      rq.onsuccess = function () { var db = rq.result; try { if (!db.objectStoreNames.contains('ritratti')) { db.close(); return fin(false); } var g = db.transaction('ritratti', 'readonly').objectStore('ritratti').count(id); g.onsuccess = function () { db.close(); fin(g.result > 0); }; g.onerror = function () { db.close(); fin(false); }; } catch (e) { try { db.close(); } catch (e2) {} fin(false); } };
+    } catch (e) { fin(false); } setTimeout(function () { fin(false); }, 1500);
   }
+  function withRit(cb) {
+    if (W.tvaRit) return cb(true); var sc = D.createElement('script'); sc.src = 'atlante2/ritratti.js'; sc.async = true; sc.onload = function () { cb(!!W.tvaRit); }; sc.onerror = function () { cb(false); }; D.head.appendChild(sc);
+  }
+  /* icona della riga: emblemi originali generati qui (nessuna dipendenza dall'Atlante); il ritratto privato del personaggio, se esiste, sostituisce il monogramma */
+  function stampIcon(kind, val, id) {
+    var w = el('span', 't2-stamp-ic t2-stamp-' + kind); w.setAttribute('aria-hidden', 'true'); var n = String(val || '?');
+    var v = id && AT && AT.BY[id], h = hue(n), h2 = (h + 48) % 360;
+    if (!val) { w.innerHTML = EM.svg(kind === 'uni' ? 1 : kind === 'luogo' ? 9 : 17, { p: '#2a1519', s: '#e3c79b' }); return w; }
+    if (kind === 'uni') {
+      var cls = v && AT.uni[v.i] && AT.uni[v.i].c || (AT && AT.uni && Object.keys(AT.uni).filter(function (k) { return AT.uni[k].n === val; }).map(function (k) { return AT.uni[k].c; })[0]) || '', ring = /Diramazione|alternativo/i.test(cls) ? 'dash' : /autonomo/i.test(cls) ? 'dbl' : 'one', u = 'si' + (hash32(n) % 99999);
+      w.innerHTML = '<svg viewBox="0 0 48 48"><defs><radialGradient id="' + u + 'a" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="hsl(' + h + ',85%,72%)"/><stop offset=".55" stop-color="hsl(' + h2 + ',70%,38%)"/><stop offset="1" stop-color="hsl(' + h2 + ',60%,12%)"/></radialGradient></defs><circle cx="24" cy="24" r="15" fill="url(#' + u + 'a)"/><path d="M12 26c6-8 14-9 24-4" stroke="#fff" stroke-opacity=".35" fill="none" stroke-width="1.4"/><path d="M14 31c8 4 16 2 22-6" stroke="#fff" stroke-opacity=".22" fill="none"/><circle cx="24" cy="24" r="20" fill="none" stroke="#e3c79b" stroke-opacity=".8"' + (ring === 'dash' ? ' stroke-dasharray="3 3"' : '') + '/>' + (ring === 'dbl' ? '<circle cx="24" cy="24" r="22.5" fill="none" stroke="#e3c79b" stroke-opacity=".5" stroke-width=".8"/>' : '') + '<circle cx="38" cy="12" r="1.8" fill="#fff4d2"/></svg>';
+    } else if (kind === 'luogo') {
+      w.innerHTML = '<svg viewBox="0 0 48 48"><polygon points="24,4 41,13.5 41,34.5 24,44 7,34.5 7,13.5" fill="hsl(' + h + ',40%,16%)" stroke="#e3c79b" stroke-opacity=".85" stroke-width="1.6"/><polygon points="24,11 35,17.3 35,30.7 24,37 13,30.7 13,17.3" fill="none" stroke="hsl(' + h + ',70%,68%)" stroke-opacity=".6"/><path d="M13 31l7-9 4 5 5-8 6 12Z" fill="hsl(' + h + ',55%,52%)" fill-opacity=".85"/><circle cx="31" cy="19" r="2.6" fill="#ffe3a0"/></svg>';
+    } else {
+      w.innerHTML = '<span class="t2-mono" style="background:radial-gradient(circle at 35% 30%,hsl(' + h + ',55%,34%),hsl(' + h2 + ',50%,12%))">' + n.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(function (x) { return x.charAt(0).toUpperCase(); }).join('') + '</span>';
+      if (id) hasPortrait(id, function (yes) { if (yes && w.isConnected) withRit(function (ok) { if (ok && w.isConnected) try { W.tvaRit.paint(w, id, false); } catch (e) {} }); });
+    }
+    return w;
+  }
+  function hash32(str) { var h = 2166136261, i; str = String(str); for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function secIdentita(b) {
     if (!AT) loadAtlas(function (ok) { if (ok && sec === 'identita' && !draft) renderPanel(); });
     var idt = ID.get(), c = el('section', 't2-pass-card'), v = cur(), m = modelOf(draftView(null), null);
     var hd = el('div', 't2-pass-h'); hd.appendChild(el('span', '', 'PASSAPORTO VARIANTE')); hd.appendChild(el('span', '', 'TIME VARIANCE AUTHORITY')); c.appendChild(hd);
     var mid = el('div', 't2-pass-m'); var em = el('div', 't2-pass-em'); em.innerHTML = EM.svg(typeof idt.emx === 'number' ? idt.emx : 0, { p: '#2a1519', s: '#e3c79b' }); mid.appendChild(em);
     var tx = el('div', 't2-pass-t'); tx.appendChild(el('div', 't2-varid-lg', txt('tesseraId') || 'VAR-000000')); tx.appendChild(el('div', 't2-name', v.name || 'Variante')); tx.appendChild(el('div', 't2-sub', m.title)); if (idt.motto) tx.appendChild(el('div', 't2-motto', '«' + idt.motto + '»')); mid.appendChild(tx); c.appendChild(mid);
-    function stamp(label, val, kind, onPick, onClear) { var r = el('div', 't2-stamp'); var bt = el('button', 't2-stamp-b'); bt.type = 'button'; bt.appendChild(stampIcon(kind, val)); var tb = el('span', 't2-stamp-tx'); tb.appendChild(el('small', '', label)); tb.appendChild(el('b', val ? '' : 't2-empty', val || 'Non ancora scelto')); bt.appendChild(tb); bt.appendChild(ic('right', 't2-chev')); bt.setAttribute('aria-label', label + ': ' + (val || 'non ancora scelto') + '. Cambia'); bt.addEventListener('click', function () { atlasPicker(kind, onPick); }); r.appendChild(bt); if (val) { var x = button('Rimuovi', 't2-ghost t2-x', onClear); x.setAttribute('aria-label', 'Rimuovi ' + label); r.appendChild(x); } c.appendChild(r); }
-    stamp('Universo di origine', S2.origine.univ, 'uni', function (q) { S2.origine = Object.assign({}, S2.origine, { univ: q.n.slice(0, 60), uid: q.i.slice(0, 48) }); saveS2(); renderPanel(); }, function () { S2.origine = Object.assign({}, S2.origine, { univ: '', uid: '' }); saveS2(); renderPanel(); });
+    function stamp(label, val, kind, onPick, onClear, id) { var r = el('div', 't2-stamp'); var bt = el('button', 't2-stamp-b'); bt.type = 'button'; bt.appendChild(stampIcon(kind, val, id)); var tb = el('span', 't2-stamp-tx'); tb.appendChild(el('small', '', label)); tb.appendChild(el('b', val ? '' : 't2-empty', val || 'Non ancora scelto')); bt.appendChild(tb); bt.appendChild(ic('right', 't2-chev')); bt.setAttribute('aria-label', label + ': ' + (val || 'non ancora scelto') + '. Cambia'); bt.addEventListener('click', function () { atlasPicker(kind, onPick); }); r.appendChild(bt); if (val) { var x = button('', 't2-ghost t2-x', onClear); x.appendChild(ic('x')); x.setAttribute('aria-label', 'Rimuovi ' + label); x.title = 'Rimuovi'; r.appendChild(x); } c.appendChild(r); }
+    stamp('Universo di origine', S2.origine.univ, 'uni', function (q) { S2.origine = Object.assign({}, S2.origine, { univ: q.n.slice(0, 60), uid: q.i.slice(0, 48) }); saveS2(); renderPanel(); }, function () { S2.origine = Object.assign({}, S2.origine, { univ: '', uid: '' }); saveS2(); renderPanel(); }, S2.origine.uid);
     if (migrated && !S2.origine.univ) c.appendChild(el('p', 't2-dim t2-mig', '«' + migrated + '» è un luogo, non un universo: la tua scelta è stata spostata in «Luogo o regno di origine». Scegli ora anche l’universo a cui appartiene.'));
-    stamp('Luogo o regno di origine', S2.origine.luogo, 'luogo', function (q) { S2.origine = Object.assign({}, S2.origine, { luogo: q.n.slice(0, 60), lid: q.i.slice(0, 48) }); saveS2(); renderPanel(); }, function () { S2.origine = Object.assign({}, S2.origine, { luogo: '', lid: '' }); saveS2(); renderPanel(); });
-    stamp('Universo preferito', idt.univ, 'uni', function (q) { ID.set({ univ: q.n.slice(0, 60) }, { fromTessera: true }); S2.pref.univ = q.i; saveS2(); reStage(); renderPanel(); }, function () { ID.set({ univ: '' }, { fromTessera: true }); S2.pref.univ = ''; saveS2(); reStage(); renderPanel(); });
-    stamp('Personaggio preferito', idt.ch, 'ch', function (q) { ID.set({ ch: q.n.slice(0, 60) }, { fromTessera: true }); S2.pref.ch = q.i; saveS2(); reStage(); renderPanel(); }, function () { ID.set({ ch: '' }, { fromTessera: true }); S2.pref.ch = ''; saveS2(); reStage(); renderPanel(); });
+    stamp('Luogo o regno di origine', S2.origine.luogo, 'luogo', function (q) { S2.origine = Object.assign({}, S2.origine, { luogo: q.n.slice(0, 60), lid: q.i.slice(0, 48) }); saveS2(); renderPanel(); }, function () { S2.origine = Object.assign({}, S2.origine, { luogo: '', lid: '' }); saveS2(); renderPanel(); }, S2.origine.lid);
+    stamp('Universo preferito', idt.univ, 'uni', function (q) { ID.set({ univ: q.n.slice(0, 60) }, { fromTessera: true }); S2.pref.univ = q.i; saveS2(); reStage(); renderPanel(); }, function () { ID.set({ univ: '' }, { fromTessera: true }); S2.pref.univ = ''; saveS2(); reStage(); renderPanel(); }, S2.pref.univ);
+    stamp('Personaggio preferito', idt.ch, 'ch', function (q) { ID.set({ ch: q.n.slice(0, 60) }, { fromTessera: true }); S2.pref.ch = q.i; saveS2(); reStage(); renderPanel(); }, function () { ID.set({ ch: '' }, { fromTessera: true }); S2.pref.ch = ''; saveS2(); reStage(); renderPanel(); }, S2.pref.ch);
     b.appendChild(c);
     var dt = el('details', 't2-det-x'); dt.appendChild(el('summary', '', 'Nome e motto'));
     var nf = el('label', 't2-fld'); nf.appendChild(el('span', 't2-lab', 'Nome')); var ni = el('input', 't2-in'); ni.type = 'text'; ni.maxLength = 20; ni.value = (cur().name || ''); ni.addEventListener('change', function () { setNameValue(C.validTitle(ni.value).slice(0, 20)); reStage(); renderPanel(); toast('Nome aggiornato'); }); nf.appendChild(ni); dt.appendChild(nf);
