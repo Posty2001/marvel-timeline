@@ -389,3 +389,31 @@ html:has(#tesseraToggle:checked ~ .tessera-overlay.t2-on) .sidebar { visibility:
 .t2-sec { padding-bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px)); }
 /* t6: la barra in alto lascia libero l'angolo del menu hamburger dell'app */
 @media (max-width: 820px) { .t2-top { padding-left: calc(3.6rem + env(safe-area-inset-left, 0px)); } }
+
+/* ===== t7: carta da collezione — materiali, riflessi coerenti con l'inclinazione, rotazione naturale ===== */
+.t2-tilting .t2-3d { transition-duration: .1s; transition-timing-function: ease-out; }
+.t2-front::before, .t2-bk::before {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, rgba(0,0,0,0) 1px 3px),            /* microtexture metallica spazzolata */
+    radial-gradient(120% 70% at 12% 0%, rgba(255,255,255,.13), rgba(255,255,255,0) 55%),               /* luce di taglio dall'alto */
+    linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 22%, rgba(0,0,0,0) 66%, rgba(0,0,0,.26) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,236,196,.34), inset 0 0 0 3px rgba(0,0,0,.35), inset 0 0 0 4px rgba(255,236,196,.1), inset 0 3px 4px rgba(255,255,255,.12), inset 0 -4px 7px rgba(0,0,0,.45), inset 0 0 26px rgba(0,0,0,.3);
+}
+.t2-front::after, .t2-bk::after { background-position: var(--hx, 0%) 0; transition: background-position .12s linear; }
+@media (prefers-reduced-motion: no-preference) { .t2-stage:not(.t2-tilting) .t2-front::after, .t2-stage:not(.t2-tilting) .t2-bk::after { animation: t2Holo 9s ease-in-out infinite alternate; } .t2-tilting .t2-front::after, .t2-tilting .t2-bk::after { animation: none; } }
+.t2-stage.t2-static .t2-front::after, .t2-stage.t2-static .t2-bk::after, .t2-stage.t2-noanim .t2-front::after, .t2-stage.t2-noanim .t2-bk::after { animation: none !important; }
+.t2-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; }
+/* t7: Carriera */
+.t2-rk-m { display: block; font-style: normal; font-size: .62rem; color: var(--t2-dim); margin-top: .1rem; } .t2-rung.now .t2-rk-m { color: var(--t2-gold); }
+.t2-nextrank { display: grid; gap: .4rem; margin-top: .7rem; } .t2-xpcur { display: block; font-size: .8rem; color: var(--t2-amb); letter-spacing: .02em; }
+/* t7: Atelier — schede compatte, stato «In uso» esplicito, nessun vuoto nelle disponibili */
+.t2-grid-ct { align-items: start; }
+.t2-ct { align-self: start; }
+.t2-ct.sel { box-shadow: 0 0 0 2px var(--t2-gold), 0 8px 20px rgba(0,0,0,.4); }
+.t2-inuse { display: inline-flex; align-items: center; margin-left: .35rem; padding: .08rem .45rem; border-radius: 999px; font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--t2-gold); color: #1a1208; }
+.t2-ct-meta { flex-wrap: wrap; row-gap: .25rem; }
+/* t7: catalogo denso (nessun vuoto sotto le schede disponibili) e filtri sempre raggiungibili su tablet */
+.t2-grid-ct { display: block; column-count: 2; column-gap: .55rem; grid-template-columns: none; }
+.t2-grid-ct > .t2-ct { break-inside: avoid; -webkit-column-break-inside: avoid; margin: 0 0 .55rem; width: 100%; box-sizing: border-box; }
+@media (min-width: 768px) and (min-height: 600px) { .t2-grid-ct { column-count: auto; column-width: 176px; column-gap: .75rem; } .t2-grid-ct > .t2-ct { margin-bottom: .75rem; }
+  .t2-fbar { position: sticky; top: calc(max(0px, env(safe-area-inset-top, 0px)) + 112px); z-index: 28; background: var(--t2-bg); padding: .35rem 0; } }

@@ -450,3 +450,7 @@ Misurati in sola lettura su `index.html` (build `20261125-0030-mm6`); dettaglio 
 
 ### Storico — Tessera TVA 3.0 build t6 (28/11, `20261128-2230-t6`)
 Rifinitura finale su base t5 (`b0936be`): 12 sfondi riscritti, Passaporto (icone indipendenti, ritratto, Rimuovi discreto), tessere uniformi, safe-area. Guardie e suite superate (v. `docs/TESSERA_TVA_3_0_T6_REPORT.md`). Safari iOS reale NON verificato. **Macro-fase pronta per approvazione finale; NON conclusa.** Dopo l'approvazione: Tessera congelata, poi Missioni ed Evolution. Requisito Friends (una sola identità digitale) invariato.
+
+
+### Storico — Tessera TVA 3.0 build t7 Final Edition (29/11, `20261129-0100-t7`)
+Base t6 (`5833f6c`). 7 sfondi riscritti + scala Il Vuoto, finiture carta e riflessi legati all'inclinazione, «Nessun distintivo» discreto, catalogo Atelier denso con «In uso», filtri sticky tablet, Carriera con progresso verso il prossimo rango, Passaporto con emblemi distinti e link all'Atlante. Guardie e suite superate (v. `docs/TESSERA_TVA_3_0_T7_REPORT.md`, checklist 20 punti). Safari/iPad reali NON verificati; cornici/temi non ridisegnati. **Pronta per approvazione definitiva; NON conclusa.** Dopo l'approvazione: Tessera congelata, poi Missioni ed Evolution. Requisito Friends (identità unica) invariato.
