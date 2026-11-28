@@ -111,6 +111,7 @@
   function buildStage() {
     var v = tryView(draftView(draft)), m = modelOf(v, draft), box = $('t2Card'); if (!box) return;
     var bg = shownBg(), mode = animMode(), fx = effFx(v);
+    var rrw = RW.catalog.filter(function (r) { return r.id === v.cornice; })[0]; stage.setAttribute('data-rar', rrw ? rrw.rar : 'c');   /* t5: la ricchezza delle finiture segue la rarità della cornice equipaggiata */
     var w = box.clientWidth || 340, layout = w >= 520 ? 'wide' : 'compact', f, b, ex = sceneExtra(bg, 'f');
     try { f = T3.render(m, v.st, v.id, layout, 't2f', 'front', ex); b = T3.render(m, v.st, v.id, layout, 't2b', 'back'); } catch (e) { return; }
     var key = f + '\u0001' + b + '\u0001' + bg + '\u0001' + mode + '\u0001' + side + '\u0001' + fx; if (box.getAttribute('data-k') === key) return; box.setAttribute('data-k', key);
@@ -127,7 +128,17 @@
   var lastFront = '';
   function stageLater() { if (rq) return; rq = W.requestAnimationFrame(function () { rq = 0; buildStage(); renderVetrina(); }); }
   function reStage() { var box = $('t2Card'); if (box) box.removeAttribute('data-k'); stageLater(); }
-  function flip() { side = side === 'back' ? 'front' : 'back'; reStage(); }
+  function flip() {
+    side = side === 'back' ? 'front' : 'back';
+    var box = $('t2Card'), k = box && box.getAttribute('data-k');
+    if (box && stage && stage.querySelector('.t2-3d') && k) {   /* t5: gira la stessa carta con la transizione 3D, senza ricostruirla */
+      stage.classList.toggle('t2-back', side === 'back'); stage.classList.add('t2-flipping'); W.setTimeout(function () { stage.classList.remove('t2-flipping'); }, 700);
+      var ff = box.querySelector('.t2-front'), fb = box.querySelector('.t2-bk'); if (ff) ff.setAttribute('aria-hidden', side === 'back' ? 'true' : 'false'); if (fb) fb.setAttribute('aria-hidden', side === 'back' ? 'false' : 'true');
+      var fl = $('t2Flip'); if (fl) fl.setAttribute('aria-pressed', side === 'back' ? 'true' : 'false');
+      box.setAttribute('data-k', k.replace(/\u0001(front|back)\u0001/, '\u0001' + side + '\u0001')); return;
+    }
+    reStage();
+  }
   /* Inclinazione 3D solo a contatto (dito/mouse): a riposo la carta resta piana e nitida su display Retina */
   function bindTilt(box) {
     if (box._tl) return; box._tl = 1; var down = null, moved = false;
@@ -255,9 +266,20 @@
     var rk = el('div', 't2-hero-r'); rk.appendChild(el('small', '', 'Il tuo rango')); rk.appendChild(el('b', 't2-rank', txt('tesseraRank') || 'Recluta')); rk.appendChild(el('span', 't2-xpbig', (txt('tesseraXpTotale') || '0') + ' XP'));
     rk.appendChild(el('span', 't2-dim', 'Ti mancano ' + Math.max(0, xp.tot - xp.cur) + ' XP per il livello ' + ((+lvl || 1) + 1) + '.')); hero.appendChild(rk); b.appendChild(hero);
     var bar = el('div', 't2-bar t2-bar-lg'); var fill = el('i'); fill.style.width = Math.round(frac * 100) + '%'; bar.appendChild(fill); b.appendChild(bar);
+    var RI = W.tvaRankInfo, TOP = ['Direttore ad Interim', 'Cronista degli Annali Perduti', 'Custode Supremo del Multiverso'];
+    if (RI && RI.tiers) {
+      var names = RI.tiers.map(function (t) { return t.nome; }).concat(TOP), curN = txt('tesseraRank'), ci = Math.max(0, names.indexOf(curN)), lad = card('Progressione dei ranghi'), row = el('ol', 't2-ladder'); lad.appendChild(el('p', 't2-dim', 'Il rango dipende dalla percentuale di Guida percorsa, non dai livelli.'));
+      names.forEach(function (nm, i) { var li = el('li', 't2-rung' + (i < ci ? ' done' : i === ci ? ' now' : '')); li.setAttribute('aria-current', i === ci ? 'step' : 'false'); var d = el('span', 't2-rk-d'); d.appendChild(i < ci ? ic('check') : i === ci ? ic('atelier') : ic('lock')); li.appendChild(d); li.appendChild(el('small', '', nm)); row.appendChild(li); });
+      lad.appendChild(row); b.appendChild(lad); W.setTimeout(function () { var on = row.querySelector('.now'); if (on && row.scrollTo) row.scrollTo({ left: Math.max(0, on.offsetLeft - 60), behavior: 'auto' }); }, 0);
+    }
     var pr = card('Il cammino'); pr.appendChild(el('p', 't2-dim', 'Il rango racconta quanta parte della Sacra Linea Temporale hai percorso. Il livello cresce con ogni XP guadagnato: sono due strade diverse, e procedono in parallelo.'));
     kv(pr, 'Guida percorsa', txt('tesseraPct') || '0%'); var p = txt('tesseraProssimo'); if (p) pr.appendChild(el('p', 't2-next', p));
     var nx = nextBg(); if (nx) pr.appendChild(el('p', 't2-dim', 'Sulla strada verso lo sfondo «' + nx.g.n + '»: ' + C.reqText(nx.g.cond).toLowerCase() + ' (' + C.progText(nx.g.cond, nx.r) + ').')); b.appendChild(pr);
+    var ob = card('Prossimi obiettivi e ricompense'), obl = el('ul', 't2-goals'), nxr = RW.catalog.filter(function (r) { return !RW.isUnlocked(r.id); }).map(function (r) { return { r: r, p: RW.progress(r.id) }; }).filter(function (x) { return x.p && x.p.tot > 1; }).sort(function (a, c) { return (c.p.cur / c.p.tot) - (a.p.cur / a.p.tot); }).slice(0, 3);
+    function goal(title, sub, pct) { var li = el('li', 't2-goal'); var tx = el('div', 't2-goal-t'); tx.appendChild(el('b', '', title)); tx.appendChild(el('span', 't2-dim', sub)); li.appendChild(tx); if (pct != null) { var pb = el('div', 't2-pbar'); pb.setAttribute('role', 'progressbar'); pb.setAttribute('aria-valuemin', '0'); pb.setAttribute('aria-valuemax', '100'); pb.setAttribute('aria-valuenow', String(pct)); var fi = el('i'); fi.style.width = pct + '%'; pb.appendChild(fi); li.appendChild(pb); } obl.appendChild(li); }
+    if (nx) goal('Sfondo «' + nx.g.n + '»', C.reqText(nx.g.cond) + ' · ' + C.progText(nx.g.cond, nx.r), nx.r.need ? Math.max(0, Math.min(100, Math.round((Number(nx.r.have) || 0) * 100 / nx.r.need))) : 0);
+    nxr.forEach(function (x) { goal(x.r.nome + ' · ' + RW.rarities[x.r.rar], x.r.desc + ' (' + x.p.cur + '/' + x.p.tot + ')', Math.max(0, Math.min(100, Math.round(100 * x.p.cur / x.p.tot)))); });
+    if (!obl.childNodes.length) ob.appendChild(el('p', 't2-dim', 'Nessun obiettivo in corso: tutto ciò che è misurabile è già stato conquistato.')); else ob.appendChild(obl); b.appendChild(ob);
     var st = card('Registro di servizio'), g = el('div', 't2-stats');
     [['Titoli visti', txt('tesseraTitoliAssoluti')], ['Ore negli Archivi', txt('tesseraOre')], ['Voto medio', txt('tesseraVoto')], ['Giorni di fila', txt('tesseraStreak')], ['Universi visitati', txt('tesseraUniversi')], ['Studi esplorati', txt('tesseraStudi')], ['Distintivi', txt('tesseraBadges')], ['Ricompense', RW.unlocked().length + '/' + RW.catalog.length], ['Dossier Atlas', String(Object.keys(espNow()).length)]].forEach(function (x) { var t = el('div', 't2-stat'); t.appendChild(el('b', '', x[1] || '—')); t.appendChild(el('span', '', x[0])); g.appendChild(t); });
     st.appendChild(g); b.appendChild(st);
@@ -337,27 +359,32 @@
     });
     body.classList.add('t2-has-pm');
   }
+  var atF = { rar: 'tutte', st: 'tutti' };
+  function chipsRow(label, opts, val, fn) { var r = el('div', 't2-fchips'); r.setAttribute('role', 'group'); r.setAttribute('aria-label', label); opts.forEach(function (o) { var c = el('button', 't2-fchip' + (val === o[0] ? ' on' : ''), o[1]); c.type = 'button'; c.setAttribute('aria-pressed', val === o[0] ? 'true' : 'false'); c.addEventListener('click', function () { fn(o[0]); }); r.appendChild(c); }); return r; }
+  function filterBar(withRar) {
+    var f = el('div', 't2-fbar'); f.appendChild(chipsRow('Disponibilità', [['tutti', 'Tutti'], ['disp', 'Disponibili'], ['bloc', 'Bloccati']], atF.st, function (v) { atF.st = v; renderPanel(); }));
+    if (withRar) f.appendChild(chipsRow('Rarità', [['tutte', 'Ogni rarità']].concat(Object.keys(RW.rarities).map(function (k) { return [k, RW.rarities[k]]; })), atF.rar, function (v) { atF.rar = v; renderPanel(); }));
+    return f;
+  }
+  function passF(un, rar) { return !((atF.st === 'disp' && !un) || (atF.st === 'bloc' && un) || (atF.rar !== 'tutte' && rar && rar !== atF.rar)); }
   function rewardTiles(cat, wrap, msg) {
     if (cat === 'titolo') {
-      var g0 = el('div', 't2-grid');
+      wrap.appendChild(filterBar(true)); var g0 = el('div', 't2-grid');
       RW.catalog.filter(function (r) { return r.cat === cat; }).forEach(function (r) {
-        var un = RW.isUnlocked(r.id), pg = RW.progress(r.id), sub = un ? RW.rarities[r.rar] : RW.rarities[r.rar] + ' · ' + r.desc + (pg && !pg.ok && pg.tot > 1 ? ' (' + pg.cur + '/' + pg.tot + ')' : '');
+        if (!passF(RW.isUnlocked(r.id), r.rar)) return; var un = RW.isUnlocked(r.id), pg = RW.progress(r.id), sub = un ? RW.rarities[r.rar] : RW.rarities[r.rar] + ' · ' + r.desc + (pg && !pg.ok && pg.tot > 1 ? ' (' + pg.cur + '/' + pg.tot + ')' : '');
         g0.appendChild(tile(draft[cat] === r.id, !un, r.nome, '', sub, function () { if (!un) { msg.textContent = 'Ancora bloccato: ' + r.desc; return; } msg.textContent = ''; draft[cat] = r.id; draft.tmodo = 'ufficiale'; dchg(); renderPanel(); }));
       });
       wrap.appendChild(g0); return;
     }
-    if (styleCovers(cat)) {
-      var nt = el('div', 't2-tryb'); nt.appendChild(ic('eye', 't2-tryb-ic')); var nx = el('div', 't2-tryb-t'); nx.appendChild(el('b', '', 'Il tuo stile personale copre questo elemento')); nx.appendChild(el('span', '', 'Le miniature mostrano l’elemento reale, ma sulla tua Tessera resta visibile quello dello stile (scheda Stile). Puoi far valere l’elemento scelto qui: lo stile personale resta salvato per le altre voci.')); nt.appendChild(nx);
-      nt.appendChild(button('Usa l’elemento scelto qui', 't2-ghost', function () { draft.st[STK[cat]] = 'tema'; dchg(); renderPanel(); })); wrap.appendChild(nt);
-    }
+    wrap.appendChild(filterBar(true));
     var grid = el('div', 't2-grid t2-grid-ct');
-    if (cat === 'effetto') grid.appendChild(ctile({ id: '__none', n: 'Nessun effetto', rar: '', tag: 'Carta pulita' }, cat, true, !draft.effetto, cardSvg({ effetto: null }, 'fxn'), function () { tryOn = null; draft.effetto = null; dchg(); renderPanel(); }));
+    if (cat === 'effetto' && passF(true, '')) grid.appendChild(ctile({ id: '__none', n: 'Nessun effetto', rar: '', tag: 'Carta pulita' }, cat, true, !draft.effetto, cardSvg({ effetto: null }, 'fxn'), function () { tryOn = null; draft.effetto = null; if (draft.st && draft.st.fx && draft.st.fx !== 'tema') draft.st.fx = 'tema'; dchg(); renderPanel(); }));
     RW.catalog.filter(function (r) { return r.cat === cat; }).forEach(function (r, i) {
-      var un = RW.isUnlocked(r.id), pg = RW.progress(r.id), over = {}; over[cat] = r.id;
+      var un = RW.isUnlocked(r.id), pg = RW.progress(r.id), over = {}; over[cat] = r.id; if (!passF(un, r.rar)) return;
       var pct = pg && pg.tot ? Math.max(0, Math.min(100, Math.round(100 * pg.cur / pg.tot))) : 0;
       var info = { id: r.id, n: r.nome, rar: r.rar, tag: RW.rarities[r.rar] + (un && draft[cat] === r.id ? ' · In uso' : ''), req: un ? '' : r.desc, prog: un || !pg || pg.tot <= 1 ? null : { pct: pct, txt: pg.cur + ' / ' + pg.tot } };
       var tryFn = function () { tryOn = { cat: cat, id: r.id, name: r.nome, req: r.desc, prog: pg && pg.tot > 1 ? pg.cur + ' / ' + pg.tot : '', pct: pct }; renderPanel(); reStage(); };
-      grid.appendChild(ctile(info, cat, un, draft[cat] === r.id, cardSvg(over, 'q' + cat + i), function () { if (!un) { tryFn(); return; } tryOn = null; msg.textContent = ''; draft[cat] = r.id; dchg(); renderPanel(); }, tryFn));
+      grid.appendChild(ctile(info, cat, un, draft[cat] === r.id, cardSvg(over, 'q' + cat + i), function () { if (!un) { tryFn(); return; } tryOn = null; msg.textContent = ''; draft[cat] = r.id; if (STK[cat] && draft.st && draft.st[STK[cat]] && draft.st[STK[cat]] !== 'tema') draft.st[STK[cat]] = 'tema'; dchg(); renderPanel(); }, tryFn));   /* t5: l'ultima scelta esplicita prevale solo sulla proprietà scelta; le altre personalizzazioni restano */
     });
     wrap.appendChild(grid);
   }
@@ -418,8 +445,8 @@
       pf.appendChild(ti); pf.appendChild(cnt); var use = el('div', 't2-chips'); [['ufficiale', 'Usa un titolo ufficiale'], ['personale', 'Usa il titolo personale']].forEach(function (m) { var c = el('button', 't2-chip' + (draft.tmodo === m[0] ? ' on' : ''), m[1]); c.type = 'button'; c.setAttribute('aria-pressed', draft.tmodo === m[0] ? 'true' : 'false'); c.addEventListener('click', function () { if (m[0] === 'personale' && !draft.ttesto) { msg.textContent = 'Scrivi prima il titolo personale.'; return; } draft.tmodo = m[0]; dchg(); renderPanel(); }); use.appendChild(c); }); pf.appendChild(use); body.appendChild(pf);
       body.appendChild(el('h4', 't2-h4', 'Titoli ufficiali (ottenuti con la progressione)')); rewardTiles('titolo', body, msg);
     } else if (atTab === 'sfondo') {
-      var sn = snap(); var ag = el('div', 't2-grid t2-grid-ct'); C.BGS.forEach(function (bg, bi) {
-        var un = C.isUnlocked(S2, bg.id), r = C.evalCond(bg.cond, sn), pct = r.need ? Math.max(0, Math.min(100, Math.round((Number(r.have) || 0) * 100 / r.need))) : 100;
+      var sn = snap(); body.appendChild(el('h4', 't2-h4 t2-h4n', 'Sfondi animati (' + C.BGS.length + ')')); body.appendChild(filterBar(false)); var ag = el('div', 't2-grid t2-grid-ct t2-grid-bgs'); C.BGS.forEach(function (bg, bi) {
+        if (!passF(C.isUnlocked(S2, bg.id), '')) return; var un = C.isUnlocked(S2, bg.id), r = C.evalCond(bg.cond, sn), pct = r.need ? Math.max(0, Math.min(100, Math.round((Number(r.have) || 0) * 100 / r.need))) : 100;
         var art = cardSvg({}, 'bg' + bi, bg.id), tag = un ? (C.isFree(bg) ? 'Disponibile' : 'Sbloccato') : 'Da sbloccare';
         ag.appendChild(ctile({ id: bg.id, n: bg.n, rar: '', tag: tag, req: un ? '' : C.reqText(bg.cond), prog: un ? null : { pct: pct, txt: C.progText(bg.cond, r) } }, 'sfondo', un, draft.bg === bg.id, art, function () {
           if (!un) { tryOn = { cat: 'sfondo', id: bg.id, name: bg.n, req: C.reqText(bg.cond), prog: C.progText(bg.cond, r), pct: pct }; if (r.pend) loadAtlas(function () { refreshUnlocks(); renderPanel(); }); renderPanel(); reStage(); return; }
@@ -444,8 +471,16 @@
     var row = el('div', 't2-row'); (o.acts || []).forEach(function (a) { row.appendChild(button(a[0], a[2] || '', a[1])); }); if (row.childNodes.length) d.appendChild(row); box.appendChild(d);
   }
   function addToVetrina(it) { return function () { var v = vet(), i = v.findIndex(function (x) { return x && x.t === it.t && x.id === it.id; }); if (i >= 0) { toast('È già nella vetrina'); return; } var e = v.findIndex(function (x) { return !x; }); if (e < 0) { toast('Vetrina piena: libera uno slot dalla scheda Tessera.'); return; } setSlot(e, it); toast('Aggiunto alla vetrina'); }; }
+  function colTotals() {
+    var bg = C.BGS.length, bgGot = C.BGS.filter(function (g) { return C.isUnlocked(S2, g.id); }).length, rw = RW.catalog.length, rwGot = RW.unlocked().length, bd = BADGES(), bdGot = bd.filter(function (x) { return x.got; }).length;
+    return { tot: bg + rw + bd.length, got: bgGot + rwGot + bdGot, rw: [rwGot, rw], bd: [bdGot, bd.length], bg: [bgGot, bg] };
+  }
   function secCollezione(b) {
-    var seg = el('div', 't2-seg'); [['emblemi', 'Emblemi'], ['ricompense', 'Ricompense'], ['badge', 'Distintivi'], ['sfondi', 'Sfondi']].forEach(function (t) { var x = el('button', 't2-segb' + (colTab === t[0] ? ' on' : ''), t[1]); x.type = 'button'; x.setAttribute('aria-pressed', colTab === t[0] ? 'true' : 'false'); x.addEventListener('click', function () { colTab = t[0]; colSel = null; renderPanel(); }); seg.appendChild(x); }); b.appendChild(seg);
+    var T0 = colTotals(), pc = T0.tot ? Math.round(100 * T0.got / T0.tot) : 0, R_ = 36, L_ = 2 * Math.PI * R_, ch = el('section', 't2-colhead');
+    var rg = el('div', 't2-ring'); rg.innerHTML = '<svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="' + R_ + '" fill="none" stroke="rgba(227,199,155,.16)" stroke-width="7"/><circle cx="45" cy="45" r="' + R_ + '" fill="none" stroke="url(#t2lg2)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (L_ * pc / 100).toFixed(1) + ' ' + L_.toFixed(1) + '" transform="rotate(-90 45 45)"/><defs><linearGradient id="t2lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F59A23"/><stop offset="1" stop-color="#F6DCA8"/></linearGradient></defs></svg>'; rg.appendChild(el('b', '', pc + '%')); ch.appendChild(rg);
+    var ct = el('div', 't2-colhead-t'); ct.appendChild(el('h3', '', 'La tua Collezione TVA')); ct.appendChild(el('p', 't2-dim', 'Completamento: ' + T0.got + ' / ' + T0.tot + ' elementi (ricompense, distintivi, sfondi). Gli emblemi sono tutti disponibili.'));
+    var sm = el('p', 't2-colsum', 'Ricompense ' + T0.rw[0] + '/' + T0.rw[1] + ' · Distintivi ' + T0.bd[0] + '/' + T0.bd[1] + ' · Sfondi ' + T0.bg[0] + '/' + T0.bg[1]); ct.appendChild(sm); ch.appendChild(ct); b.appendChild(ch);
+    var seg = el('div', 't2-seg'); [['emblemi', 'Emblemi'], ['ricompense', 'Ricompense'], ['badge', 'Distintivi'], ['sfondi', 'Sfondi']].forEach(function (t) { var x = el('button', 't2-segb' + (colTab === t[0] ? ' on' : ''), t[1]); x.type = 'button'; x.setAttribute('aria-pressed', colTab === t[0] ? 'true' : 'false'); x.addEventListener('click', function () { colTab = t[0]; colSel = null; colF.stato = 'tutti'; renderPanel(); }); seg.appendChild(x); }); b.appendChild(seg);
     var g = el('div', 't2-grid t2-grid-col'), det = el('div', 't2-det'), fl = el('div', 't2-filters');
     if (colTab === 'emblemi') {
       var inUse = ID.get().emx; fl.appendChild(select('Categoria di emblemi', [['tutte', 'Tutte le categorie']].concat(EM.cats.map(function (c, i) { return [String(i), c]; })), colF.cat, function (v) { colF.cat = v; renderPanel(); })); b.appendChild(fl);
@@ -457,7 +492,7 @@
     } else if (colTab === 'ricompense') {
       fl.appendChild(select('Tipo di ricompensa', [['tutte', 'Tutti i tipi'], ['titolo', 'Titoli'], ['cornice', 'Cornici'], ['tema', 'Temi'], ['effetto', 'Effetti']], colF.cat, function (v) { colF.cat = v; renderPanel(); }));
       fl.appendChild(select('Rarità', [['tutte', 'Tutte le rarità']].concat(Object.keys(RW.rarities).map(function (k) { return [k, RW.rarities[k]]; })), colF.rar, function (v) { colF.rar = v; renderPanel(); }));
-      fl.appendChild(select('Stato', [['tutti', 'Tutte'], ['ottenute', 'Ottenute'], ['bloccate', 'Da sbloccare']], colF.stato, function (v) { colF.stato = v; renderPanel(); })); b.appendChild(fl);
+      b.appendChild(fl); b.appendChild(chipsRow('Stato', [['tutti', 'Tutti'], ['ottenute', 'Ottenuti'], ['bloccate', 'Da sbloccare']], colF.stato, function (v) { colF.stato = v; renderPanel(); }));
       var n2 = 0, got = 0; RW.catalog.forEach(function (r, i) {
         if ((colF.cat !== 'tutte' && r.cat !== colF.cat) || (colF.rar !== 'tutte' && r.rar !== colF.rar)) return; var un = RW.isUnlocked(r.id); if ((colF.stato === 'ottenute' && !un) || (colF.stato === 'bloccate' && un)) return; n2++; if (un) got++;
         g.appendChild(tile(colSel === r.id, !un, r.nome, r.cat === 'titolo' ? '' : A.thumb(r.cat, r.id, 'qc' + i, {}), RW.rarities[r.rar] + (un ? ' · ottenuta' : ''), function () { colSel = r.id; renderPanel(); }));
@@ -466,10 +501,11 @@
       var rr = colSel && RW.catalog.filter(function (x) { return x.id === colSel; })[0];
       if (rr) { var un2 = RW.isUnlocked(rr.id), pg2 = RW.progress(rr.id), eq = RW.equipped()[rr.cat] === rr.id; detail(det, { title: rr.nome, sub: RW.rarities[rr.rar] + ' · ' + ({ titolo: 'Titolo', cornice: 'Cornice', tema: 'Tema', effetto: 'Effetto' })[rr.cat], desc: rr.desc, req: un2 ? 'Ottenuta' : 'Da sbloccare' + (pg2 && pg2.tot > 1 ? ' (' + pg2.cur + '/' + pg2.tot + ')' : ''), acts: un2 ? [[eq ? 'Equipaggiata' : 'Equipaggia', function () { RW.equip(rr.cat, rr.id); try { T.render(); } catch (e) {} reStage(); renderPanel(); }, 't2-primary'], ['Aggiungi alla vetrina', addToVetrina({ t: 'ricompensa', id: rr.id })]] : [] }); }
     } else if (colTab === 'badge') {
-      BADGES().forEach(function (x) { g.appendChild(tile(colSel === x.id, !x.got, x.name, GLY(x.id), x.got ? 'Ottenuto' : 'Da ottenere', function () { colSel = x.id; renderPanel(); })); });
+      b.appendChild(chipsRow('Stato', [['tutti', 'Tutti'], ['ottenute', 'Ottenuti'], ['bloccate', 'Da ottenere']], colF.stato, function (v) { colF.stato = v; renderPanel(); }));
+      BADGES().filter(function (x) { return !((colF.stato === 'ottenute' && !x.got) || (colF.stato === 'bloccate' && x.got)); }).forEach(function (x) { g.appendChild(tile(colSel === x.id, !x.got, x.name, GLY(x.id), x.got ? 'Ottenuto' : 'Da ottenere', function () { colSel = x.id; renderPanel(); })); });
       var bb = colSel && BADGES().filter(function (x) { return x.id === colSel; })[0]; if (bb) detail(det, { title: bb.name, desc: bb.desc, req: bb.got ? 'Ottenuto' : 'Da ottenere', acts: bb.got ? [['Aggiungi alla vetrina', addToVetrina({ t: 'badge', id: bb.id })]] : [] });
     } else {
-      var sn2 = snap(); C.BGS.forEach(function (bg) { var un = C.isUnlocked(S2, bg.id), r = C.evalCond(bg.cond, sn2); g.appendChild(tile(colSel === bg.id, !un, bg.n, '<span class="t2-bgth' + (un ? '' : ' t2-bgl') + '">' + SC.scene(bg.id, 'cc' + bg.id.length) + '</span>', un ? (C.isFree(bg) ? 'Disponibile' : 'Sbloccato') : C.progText(bg.cond, r), function () { colSel = bg.id; renderPanel(); })); });
+      var sn2 = snap(); b.appendChild(chipsRow('Stato', [['tutti', 'Tutti'], ['ottenute', 'Ottenuti'], ['bloccate', 'Da sbloccare']], colF.stato, function (v) { colF.stato = v; renderPanel(); })); C.BGS.forEach(function (bg) { var un = C.isUnlocked(S2, bg.id), r = C.evalCond(bg.cond, sn2); if ((colF.stato === 'ottenute' && !un) || (colF.stato === 'bloccate' && un)) return; g.appendChild(tile(colSel === bg.id, !un, bg.n, '<span class="t2-bgth' + (un ? '' : ' t2-bgl') + '">' + SC.scene(bg.id, 'cc' + bg.id.length) + '</span>', un ? (C.isFree(bg) ? 'Disponibile' : 'Sbloccato') : C.progText(bg.cond, r), function () { colSel = bg.id; renderPanel(); })); });
       var gg = colSel && C.BG_BY[colSel]; if (gg) { var un3 = C.isUnlocked(S2, gg.id), r3 = C.evalCond(gg.cond, sn2); detail(det, { title: gg.n, req: un3 ? (C.isFree(gg) ? 'Disponibile subito' : 'Sbloccato (permanente)') : C.reqText(gg.cond) + ' — ' + C.progText(gg.cond, r3), acts: un3 ? [['Usa come sfondo', function () { S2.sfondoAnim = gg.id; saveS2(); if (draft) draft.bg = gg.id; reStage(); toast('Sfondo applicato'); renderPanel(); }, 't2-primary']] : [] }); }
       if (sn2.dossier === null) loadAtlas(function (ok) { if (ok) { refreshUnlocks(); if (sec === 'collezione' && colTab === 'sfondi') renderPanel(); } });
     }
@@ -477,13 +513,19 @@
   }
 
   /* ---- Identità ---- */
+  /* icona della riga: rappresentazione grafica dell'Atlante quando il dato è nel registro e il modulo è caricato; altrimenti emblema generico (nessuna immagine inventata) */
+  function stampIcon(kind, val) {
+    var w = el('span', 't2-stamp-ic'); w.setAttribute('aria-hidden', 'true');
+    try { var v = val && AT && Object.keys(AT.BY).map(function (k) { return AT.BY[k]; }).filter(function (x) { return x.n === val; })[0], X = W.tvaA3Ctx && W.tvaA3Ctx(); if (v && X && X.emblem) { var e = X.emblem(v, false); if (e && e.nodeType) { w.appendChild(e); return w; } } } catch (e2) {}
+    w.innerHTML = EM.svg(kind === 'uni' ? 1 : kind === 'luogo' ? 9 : 17, { p: '#2a1519', s: '#e3c79b' }); return w;
+  }
   function secIdentita(b) {
     if (!AT) loadAtlas(function (ok) { if (ok && sec === 'identita' && !draft) renderPanel(); });
     var idt = ID.get(), c = el('section', 't2-pass-card'), v = cur(), m = modelOf(draftView(null), null);
     var hd = el('div', 't2-pass-h'); hd.appendChild(el('span', '', 'PASSAPORTO VARIANTE')); hd.appendChild(el('span', '', 'TIME VARIANCE AUTHORITY')); c.appendChild(hd);
     var mid = el('div', 't2-pass-m'); var em = el('div', 't2-pass-em'); em.innerHTML = EM.svg(typeof idt.emx === 'number' ? idt.emx : 0, { p: '#2a1519', s: '#e3c79b' }); mid.appendChild(em);
     var tx = el('div', 't2-pass-t'); tx.appendChild(el('div', 't2-varid-lg', txt('tesseraId') || 'VAR-000000')); tx.appendChild(el('div', 't2-name', v.name || 'Variante')); tx.appendChild(el('div', 't2-sub', m.title)); if (idt.motto) tx.appendChild(el('div', 't2-motto', '«' + idt.motto + '»')); mid.appendChild(tx); c.appendChild(mid);
-    function stamp(label, val, kind, onPick, onClear) { var r = el('div', 't2-stamp'); var bt = el('button', 't2-stamp-b'); bt.type = 'button'; bt.appendChild(el('small', '', label)); bt.appendChild(el('b', val ? '' : 't2-empty', val || 'Non ancora scelto')); bt.appendChild(ic('right', 't2-chev')); bt.setAttribute('aria-label', label + ': ' + (val || 'non ancora scelto') + '. Cambia'); bt.addEventListener('click', function () { atlasPicker(kind, onPick); }); r.appendChild(bt); if (val) { var x = button('Rimuovi', 't2-ghost t2-x', onClear); x.setAttribute('aria-label', 'Rimuovi ' + label); r.appendChild(x); } c.appendChild(r); }
+    function stamp(label, val, kind, onPick, onClear) { var r = el('div', 't2-stamp'); var bt = el('button', 't2-stamp-b'); bt.type = 'button'; bt.appendChild(stampIcon(kind, val)); var tb = el('span', 't2-stamp-tx'); tb.appendChild(el('small', '', label)); tb.appendChild(el('b', val ? '' : 't2-empty', val || 'Non ancora scelto')); bt.appendChild(tb); bt.appendChild(ic('right', 't2-chev')); bt.setAttribute('aria-label', label + ': ' + (val || 'non ancora scelto') + '. Cambia'); bt.addEventListener('click', function () { atlasPicker(kind, onPick); }); r.appendChild(bt); if (val) { var x = button('Rimuovi', 't2-ghost t2-x', onClear); x.setAttribute('aria-label', 'Rimuovi ' + label); r.appendChild(x); } c.appendChild(r); }
     stamp('Universo di origine', S2.origine.univ, 'uni', function (q) { S2.origine = Object.assign({}, S2.origine, { univ: q.n.slice(0, 60), uid: q.i.slice(0, 48) }); saveS2(); renderPanel(); }, function () { S2.origine = Object.assign({}, S2.origine, { univ: '', uid: '' }); saveS2(); renderPanel(); });
     if (migrated && !S2.origine.univ) c.appendChild(el('p', 't2-dim t2-mig', '«' + migrated + '» è un luogo, non un universo: la tua scelta è stata spostata in «Luogo o regno di origine». Scegli ora anche l’universo a cui appartiene.'));
     stamp('Luogo o regno di origine', S2.origine.luogo, 'luogo', function (q) { S2.origine = Object.assign({}, S2.origine, { luogo: q.n.slice(0, 60), lid: q.i.slice(0, 48) }); saveS2(); renderPanel(); }, function () { S2.origine = Object.assign({}, S2.origine, { luogo: '', lid: '' }); saveS2(); renderPanel(); });
@@ -495,7 +537,7 @@
     var mf = el('label', 't2-fld'); mf.appendChild(el('span', 't2-lab', 'Motto')); var mi = el('input', 't2-in'); mi.type = 'text'; mi.maxLength = 60; mi.value = idt.motto || ''; mi.addEventListener('change', function () { ID.set({ motto: C.validTitle(mi.value).slice(0, 60) }, { fromTessera: true }); reStage(); renderPanel(); toast('Motto salvato'); }); mf.appendChild(mi); dt.appendChild(mf); b.appendChild(dt);
     var pv = card('Cosa può vedere un amico'); pv.appendChild(el('p', 't2-dim', 'Quando potrai condividere la tua Tessera con un amico, vedrà solo ciò che scegli qui. Per ora non viene condiviso nulla: queste scelte restano sul tuo dispositivo.'));
     var NAMES = { carta: 'La Tessera (fronte e retro)', identita: 'VAR-ID e nome', rango: 'Rango e livello', titolo: 'Titolo personale', preferiti: 'Universo e personaggio preferiti', statistiche: 'Registro di servizio', emblemi: 'Emblemi e ricompense', vetrina: 'La vetrina' };
-    C.CATEGORIES.forEach(function (k) { var r = el('label', 't2-sw'); var i = el('input'); i.type = 'checkbox'; i.checked = S2.privacy[k] === 'a'; var lab = el('span', '', NAMES[k] + ' — ' + (i.checked ? 'visibile' : 'privato')); i.addEventListener('change', function () { S2.privacy[k] = i.checked ? 'a' : 'p'; saveS2(); lab.textContent = NAMES[k] + ' — ' + (i.checked ? 'visibile' : 'privato'); }); r.appendChild(i); r.appendChild(lab); pv.appendChild(r); });
+    C.CATEGORIES.forEach(function (k) { var r = el('label', 't2-sw t2-tog'); var i = el('input'); i.type = 'checkbox'; i.setAttribute('role', 'switch'); i.checked = S2.privacy[k] === 'a'; var lab = el('span', 't2-tog-l', NAMES[k] + ' — ' + (i.checked ? 'visibile' : 'privato')); i.addEventListener('change', function () { S2.privacy[k] = i.checked ? 'a' : 'p'; saveS2(); lab.textContent = NAMES[k] + ' — ' + (i.checked ? 'visibile' : 'privato'); }); r.appendChild(lab); r.appendChild(i); r.appendChild(el('span', 't2-tog-t')); pv.appendChild(r); });
     b.appendChild(pv);
     var al = el('details', 't2-det-x'); al.appendChild(el('summary', '', 'Altro')); var vc = el('label', 't2-sw'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = !!S2.classica; cb.addEventListener('change', function () { S2.classica = cb.checked; saveS2(); applyMode(); }); vc.appendChild(cb); vc.appendChild(el('span', '', 'Mostra la vista classica della Tessera')); al.appendChild(vc); b.appendChild(al);
   }
@@ -522,9 +564,11 @@
     root.appendChild(tabs);
     var body = el('div', 't2-body'); body.id = 't2Body'; stage = el('div', 't2-stage'); stage.id = 't2Stage';
     var cb = el('div', 't2-card'); cb.id = 't2Card'; cb.tabIndex = 0; cb.setAttribute('role', 'button'); cb.setAttribute('aria-label', 'Tessera TVA: tocca per girare la carta'); stage.appendChild(cb); bindTilt(cb);
-    var ctr = el('div', 't2-ctr'); var fl = button('Gira la carta', 't2-ghost', flip, 'flip'); fl.id = 't2Flip'; fl.setAttribute('aria-pressed', 'false'); ctr.appendChild(fl);
-    var rl = el('label', 't2-sw t2-rot'); var ri = el('input'); ri.type = 'checkbox'; ri.checked = T3.styleNow().rot !== false; ri.addEventListener('change', function () { rotToggle(ri.checked); }); rl.appendChild(ri); rl.appendChild(el('span', '', 'Rotazione 3D')); ctr.appendChild(rl); stage.appendChild(ctr);
-    var acts = el('div', 't2-acts'); acts.appendChild(button('Personalizza', 't2-primary', function () { go('atelier'); }, 'atelier')); acts.appendChild(button('Condividi', '', function () { try { T.share(side); } catch (e) {} }, 'share')); stage.appendChild(acts);
+    var acts = el('div', 't2-acts'); var fl = button('Gira', 't2-ghost t2-a-flip', flip, 'flip'); fl.id = 't2Flip'; fl.setAttribute('aria-pressed', 'false'); fl.setAttribute('aria-label', 'Gira la carta'); acts.appendChild(fl);
+    var rl = el('button', 't2-btn t2-ghost t2-a-rot'); rl.type = 'button'; rl.id = 't2Rot'; rl.setAttribute('role', 'switch'); rl.appendChild(el('span', 't2-rot-v', '3D')); rl.setAttribute('aria-label', 'Rotazione 3D al tocco');
+    function rotUI() { var on = T3.styleNow().rot !== false; rl.setAttribute('aria-checked', on ? 'true' : 'false'); rl.classList.toggle('on', on); } rotUI(); rl.addEventListener('click', function () { rotToggle(T3.styleNow().rot === false); rotUI(); }); acts.appendChild(rl);
+    acts.appendChild(button('Personalizza', 't2-primary t2-a-pers', function () { go('atelier'); }, 'atelier')); acts.appendChild(button('Condividi', 't2-a-share', function () { try { T.share(side); } catch (e) {} }, 'share')); stage.appendChild(acts);
+    if (W.IntersectionObserver) { try { new W.IntersectionObserver(function (es) { stage.classList.toggle('t2-offscreen', !es[0].isIntersecting); }, { threshold: 0 }).observe(stage); } catch (e) {} }   /* t5: animazioni sospese quando la carta non è visibile */
     var vt = el('div', 't2-vet'); vt.id = 't2Vet'; stage.appendChild(vt); body.appendChild(stage); panel = el('div', 't2-panel'); panel.id = 't2Panel'; body.appendChild(panel); root.appendChild(body);
     var ts = el('div', 't2-toast'); ts.id = 't2Toast'; ts.setAttribute('role', 'status'); ts.setAttribute('aria-live', 'polite'); root.appendChild(ts);
     var h = OV.querySelector('.mg-header'); if (h && h.nextSibling) OV.insertBefore(root, h.nextSibling); else OV.appendChild(root);

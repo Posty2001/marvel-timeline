@@ -189,5 +189,5 @@
       return fxSvg(u, '<radialGradient id="' + u + 'au" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6dc9c" stop-opacity=".4"/><stop offset=".6" stop-color="#f6dc9c" stop-opacity=".1"/><stop offset="1" stop-color="#f6dc9c" stop-opacity="0"/></radialGradient>', o);
     }
   };
-  W.tvaT2Scenes = { scene: function (id, uid) { var f = S[id]; if (!f) return ''; var u = 't2s' + (uid || '') + id.replace(/[^a-z]/g, '').slice(0, 6), r = f(u); return X[id] ? r.replace(/<\/svg>$/, X[id](u) + '</svg>') : r; }, ids: Object.keys(S), fx: function (id, uid) { var f = F[id]; if (!f) return ''; return f('t2x' + (uid || '').replace(/[^a-z0-9]/gi, '').slice(0, 8) + id.replace(/[^a-z]/g, '').slice(7, 12)); }, fxIds: Object.keys(F) };
+  W.tvaT2Scenes = { scene: function (id, uid) { var n5 = W.tvaT2Scenes5 && W.tvaT2Scenes5.scene(id, uid); if (n5) return n5; var f = S[id]; if (!f) return ''; var u = 't2s' + (uid || '') + id.replace(/[^a-z]/g, '').slice(0, 6), r = f(u); return X[id] ? r.replace(/<\/svg>$/, X[id](u) + '</svg>') : r; }, ids: Object.keys(S), fx: function (id, uid) { var f = F[id]; if (!f) return ''; return f('t2x' + (uid || '').replace(/[^a-z0-9]/gi, '').slice(0, 8) + id.replace(/[^a-z]/g, '').slice(7, 12)); }, fxIds: Object.keys(F) };
 })(window);

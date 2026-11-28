@@ -108,7 +108,7 @@ with sync_playwright() as p:
     pg.get_by_role('button', name='Chiudi').first.click(); pg.wait_for_timeout(200)
     go(pg, 'collezione'); ok('Collezione: emblemi 56 e ricompense 48 con filtri', pg.locator('.t2-grid-col .t2-tile').count() == 56)
     pg.get_by_role('button', name='Ricompense').click(); pg.wait_for_timeout(300)
-    n_all = pg.locator('.t2-grid-col .t2-tile').count(); pg.locator('select.t2-sel[aria-label="Stato"]').select_option('ottenute'); pg.wait_for_timeout(300)
+    n_all = pg.locator('.t2-grid-col .t2-tile').count(); pg.locator('.t2-fchips[aria-label="Stato"] .t2-fchip', has_text='Ottenuti').click(); pg.wait_for_timeout(300)
     ok('Collezione: filtro «Ottenute» coerente con le ricompense reali', n_all == 48 and pg.locator('.t2-grid-col .t2-tile').count() == pg.evaluate("()=>tvaRewards.unlocked().length"))
     go(pg, 'identita'); pg.locator('.t2-sw input').nth(1).uncheck() if False else None
     sw = pg.locator('#t2Panel .t2-sw input[type=checkbox]'); sw.nth(1).check(); pg.wait_for_timeout(200)
