@@ -25,7 +25,7 @@
   function isObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
   function defaults() {
     var pv = {}; CATEGORIES.forEach(function (c) { pv[c] = 'p'; });
-    return { v: 1, vetrina: null, sfondoAnim: null, anim: 'auto', titolo: { modo: 'ufficiale', testo: '' }, origine: { univ: '', uid: '' }, pref: { univ: '', ch: '' }, privacy: pv, sbloccati: {}, classica: false, ts: 0 };
+    return { v: 1, vetrina: null, sfondoAnim: null, anim: 'auto', titolo: { modo: 'ufficiale', testo: '' }, origine: { univ: '', uid: '', luogo: '', lid: '' }, pref: { univ: '', ch: '' }, privacy: pv, sbloccati: {}, classica: false, ts: 0 };
   }
   /* Titolo personale (D5): ≤ 40 caratteri (punti di codice), senza caratteri di controllo o di direzione, spazi normalizzati; mai HTML (si usa solo textContent). */
   function validTitle(s) {
@@ -48,7 +48,7 @@
     if (typeof o.sfondoAnim === 'string' && BG_BY[o.sfondoAnim]) s.sfondoAnim = o.sfondoAnim;
     if (o.anim === 'statico' || o.anim === 'off' || o.anim === 'auto') s.anim = o.anim;
     if (isObj(o.titolo)) { if (o.titolo.modo === 'personale') s.titolo.modo = 'personale'; s.titolo.testo = validTitle(o.titolo.testo); if (s.titolo.modo === 'personale' && !s.titolo.testo) s.titolo.modo = 'ufficiale'; }
-    if (isObj(o.origine)) { s.origine.univ = cleanName(o.origine.univ); s.origine.uid = typeof o.origine.uid === 'string' && ITEM_ID.test(o.origine.uid) ? o.origine.uid : ''; }
+    if (isObj(o.origine)) { s.origine.univ = cleanName(o.origine.univ); s.origine.uid = typeof o.origine.uid === 'string' && ITEM_ID.test(o.origine.uid) ? o.origine.uid : ''; s.origine.luogo = cleanName(o.origine.luogo); s.origine.lid = typeof o.origine.lid === 'string' && ITEM_ID.test(o.origine.lid) ? o.origine.lid : ''; }
     if (isObj(o.pref)) { s.pref.univ = typeof o.pref.univ === 'string' && ITEM_ID.test(o.pref.univ) ? o.pref.univ : ''; s.pref.ch = typeof o.pref.ch === 'string' && ITEM_ID.test(o.pref.ch) ? o.pref.ch : ''; }
     if (isObj(o.privacy)) CATEGORIES.forEach(function (c) { if (o.privacy[c] === 'a') s.privacy[c] = 'a'; });
     if (isObj(o.sbloccati)) Object.keys(o.sbloccati).forEach(function (k) { if (BG_BY[k] && BG_BY[k].cond.k !== 'free' && typeof o.sbloccati[k] === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.sbloccati[k])) s.sbloccati[k] = o.sbloccati[k]; });
