@@ -17,7 +17,7 @@ t('catalogo: 28 Rapporti (24 + 4 rinnovabili), 14 Ordini (10 + 4 rinnovabili), 8
   const sez = {}; E.MODELLI.forEach(m => sez[m.sez] = (sez[m.sez] || 0) + 1); assert.deepStrictEqual(sez, { Timeline: 7, Episodi: 3, Atlante: 12, Quiz: 4, Tessera: 2 });
   assert.strictEqual(new Set(E.MODELLI.map(m => m.id)).size, 28); E.CATENE.filter(c => !c.rinn).forEach(c => assert.strictEqual(c.p.length, 3));
   assert.deepStrictEqual(E.CATENE.filter(c => c.rinn).map(c => c.n), ['Protocollo conoscenza', 'Indagine multiversale', 'Revisione degli archivi', 'Analisi temporale']);
-  const nonOra = E.matrice().filter(r => !/^Operativa ora/.test(r.stato)); assert.deepStrictEqual(nonOra.map(r => r.id), ['S3']);   /* solo la sostitutiva di campagna dipende da M2 */
+  const nonOra = E.matrice().filter(r => !/^Operativa ora/.test(r.stato)); assert.deepStrictEqual(nonOra.map(r => r.id), []);   /* M2: anche S3 (campagne) è operativa: 50 righe su 50 */
 });
 t('offerta: deterministica, 3 sezioni diverse, mai impossibili, stabile nel registro (stato transitorio rigenerato = stessa offerta)', () => {
   const a = E.scegli(DAY, ALL().rap), b = E.scegli(DAY, ALL().rap); assert.deepStrictEqual(a, b); assert.strictEqual(a.length, 3);
@@ -126,9 +126,9 @@ t('tetto 300 XP/settimana: i completamenti oltre il tetto sono registrati con 0 
   assert.ok(M.has(st, 'ord-' + WK)); assert.ok(Object.keys(st.ric).some(k => st.ric[k].cap === true), 'almeno un completamento registrato a 0 XP per il tetto');
 });
 /* ---------- sostitute ---------- */
-t('sostitute: assegnate solo se la classica non è raggiungibile, una per tipo, mai S3 (M2), salvate nel registro, progresso derivato dal registro', () => {
-  const st = M.empty(); const c = ctx({ cls: { segreta: true, saga: true } }); E.tick(M, st, c, [], T0); const v = E.vista(M, st, c, T0);
-  assert.deepStrictEqual(v.sostitute.map(s => s.tipo).sort(), ['saga', 'segreta']); assert.ok(v.sostitute.every(s => s.id !== 'S3')); assert.notStrictEqual(v.sostitute[0].id, v.sostitute[1].id);
+t('sostitute: assegnate solo se la classica non è raggiungibile, una per tipo, S3 solo con campagne realizzabili, salvate nel registro, progresso derivato dal registro', () => {
+  const st = M.empty(); const c = ctx({ cls: { segreta: true, saga: true } }); c.av.sost.S3 = false; E.tick(M, st, c, [], T0); const v = E.vista(M, st, c, T0);
+  assert.deepStrictEqual(v.sostitute.map(s => s.tipo).sort(), ['saga', 'segreta']); assert.ok(v.sostitute.every(s => s.id !== 'S3'));   /* S3 non realizzabile (nessuna campagna aperta) → mai assegnata */ assert.notStrictEqual(v.sostitute[0].id, v.sostitute[1].id);
   const B = roundtrip(st), v2 = E.vista(M, B, ctx({ cls: {} }), T0); assert.deepStrictEqual(v2.sostitute.map(s => s.id), v.sostitute.map(s => s.id));
   const sg = v.sostitute.find(s => s.tipo === 'segreta'), d = E.sostDef(sg.id);
   for (let i = 0; i < d.n; i++) E.tick(M, B, c, [ev(d.k, 'e' + i, { art: true, uniNuovo: true, uni: 'u' + i })], T0 + 1000 * (i + 1));
@@ -209,4 +209,10 @@ t('nessun credito da Arcade: i segnali leggono solo chiavi note e nessuna chiave
   assert.ok(!/fetch\(['"][^'"]*arcade/i.test(src));
 });
 
+t('M2: S3 «chiudi un capitolo di campagna» è operativa — assegnata se disponibile, credita 100 XP con il segnale campCap', () => {
+  const st = M.empty(), c = ctx({ cls: { segreta: true } }); Object.keys(c.av.sost).forEach(k => { c.av.sost[k] = k === 'S3'; }); E.tick(M, st, c, [], T0);
+  let v = E.vista(M, st, c, T0); assert.deepStrictEqual(v.sostitute.map(x => x.id), ['S3']);
+  E.tick(M, st, c, [ev('campCap', 'spider-verse-1')], T0 + 1000); v = E.vista(M, st, c, T0 + 1000); assert.ok(v.sostitute[0].done); assert.strictEqual(xp(st), 100);
+  E.tick(M, st, c, [ev('campCap', 'spider-verse-2')], T0 + 2000); assert.strictEqual(xp(st), 100);   /* una sola volta */
+});
 console.log('\n' + n + ' prove superate');

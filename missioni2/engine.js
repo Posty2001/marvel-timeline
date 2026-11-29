@@ -33,7 +33,7 @@
     { id: 'A3', sez: 'Atlante', k: 'dossier', sp: 3, f: function (g) { return !!g.art; }, t: 'Esplora il dossier di un artefatto o di un evento', fonte: 'Atlante: dossier esplorato di tipo artefatto/evento', alt: 'altri artefatti/eventi', farm: 'una volta per dossier' },
     { id: 'A4', sez: 'Atlante', k: 'rel', sp: 0, t: 'Segui una relazione del Nexus mai seguita', fonte: 'Atlante: registro delle relazioni seguite', alt: 'sempre disponibile finché esistono relazioni nuove', farm: 'una volta per relazione' },
     { id: 'A5', sez: 'Atlante', k: 'cp', sp: 0, t: 'Confronta due universi mai confrontati', fonte: 'Atlante: vista Confronto osservata (coppia di universi, permanenza ≥ 2 s)', alt: 'coppie di universi già visitati mai confrontate', farm: 'una volta per coppia' },
-    { id: 'A6', sez: 'Atlante', k: 'col', sp: 0, t: 'Aggiungi una voce a una raccolta', fonte: 'Atlante: raccolte (differenza osservata)', alt: 'altre voci', farm: 'una volta per (raccolta, voce); togli/rimetti non rigenera' },
+    { id: 'A6', sez: 'Atlante', k: 'col', sp: 0, t: 'Aggiungi una voce a una raccolta', fonte: 'Atlante: raccolte (differenza osservata)', alt: 'altre voci', farm: 'UNA volta per voce (anche se aggiunta a raccolte diverse); togli/rimetti non rigenera' },
     { id: 'A7', sez: 'Atlante', k: 'pc', sp: 0, t: 'Apri un percorso tra due identità', fonte: 'Atlante: vista Percorso osservata (due identità, permanenza ≥ 2 s)', alt: 'coppie nuove', farm: 'una volta per coppia' },
     { id: 'A8', sez: 'Atlante', k: 'dossier', sp: 3, f: function (g) { return !!g.uniNuovo; }, t: 'Esplora un dossier di un universo non ancora visitato', fonte: 'Atlante: dossier esplorato + universo dell’identità (indice dati)', alt: 'altri universi', farm: 'una volta per dossier' },
     { id: 'A9', sez: 'Atlante', k: 'dossier', sp: 3, f: function (g) { return !!g.recente; }, t: 'Esplora un dossier collegato a un titolo visto di recente', fonte: 'Atlante + Timeline: identità presente in un titolo visto negli ultimi 7 giorni (osservato)', alt: 'dopo nuove visioni', farm: 'una volta per dossier' },
@@ -119,11 +119,11 @@
   ];
   function stepN(s) { return s.n || 1; }
 
-  /* ================= 8 SOSTITUTE ================= op: 'ora' (operativa) · 'M2' (richiede le Campagne di M2: segnale predisposto, NON operativa) */
+  /* ================= 8 SOSTITUTE ================= op: 'ora' (operativa; S3 attivata con le Campagne di M2) */
   var SOST = [
     { id: 'S1', k: 'dossier', n: 3, distinct: 'uni', f: function (g) { return !!g.uniNuovo; }, par: function (g) { return g.uni; }, op: 'ora', t: 'Esplora tre universi non ancora visitati', fonte: 'Atlante: dossier + universo (indice dati)', alt: 'altri universi', farm: 'un solo dossier per universo' },
     { id: 'S2', k: 'hubdone', n: 1, op: 'ora', t: 'Completa un hub dell’Atlante', fonte: 'Atlante: hub completati (registro)', alt: 'altri hub', farm: 'una volta per hub' },
-    { id: 'S3', k: 'campCap', n: 1, op: 'M2', t: 'Chiudi un capitolo di campagna', fonte: 'Campagne (M2): segnale `campCap` predisposto, non ancora emesso', alt: 'altre campagne', farm: 'una volta per capitolo' },
+    { id: 'S3', k: 'campCap', n: 1, op: 'ora', t: 'Chiudi un capitolo di campagna', fonte: 'Campagne (M2): segnale `campCap` emesso alla chiusura di un capitolo con progressi NUOVI (mai per quelli riconosciuti retroattivamente)', alt: 'altre campagne', farm: 'una volta per capitolo' },
     { id: 'S4', k: 'voto', n: 3, op: 'ora', t: 'Vota tre titoli mai votati', fonte: 'Timeline: voti', alt: 'nuovi titoli', farm: 'una volta per titolo' },
     { id: 'S5', k: 'nota', n: 2, op: 'ora', t: 'Scrivi due note a titoli senza nota', fonte: 'Timeline: note', alt: 'nuovi titoli', farm: 'una volta per titolo' },
     { id: 'S6', k: 'pc', n: 2, distinct: 'id', op: 'ora', t: 'Apri due percorsi tra identità', fonte: 'Atlante: vista Percorso osservata', alt: 'coppie nuove', farm: 'una volta per coppia' },

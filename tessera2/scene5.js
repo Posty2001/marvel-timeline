@@ -309,6 +309,43 @@
       o += sparkle(cx, cy, 9, '#fff', 2.4, 0);
       return svg(rg(u + 'bg', [[0, '#2a1a40'], [1, '#050308']], .5, .5, .85) + rg(u + 'co', [[0, '#fff', .95], [.3, '#ffe9b8', .5], [1, '#ffc94a', 0]]) + vgDef(u, .55), o + vignette(u));
     },
+
+    /* ---- M2 · Rete di Ragnatele (ricompensa «Operazione Spider-Verse»): due ragnatele d'angolo con rugiada, filo di seta in discesa, polvere di luce ---- */
+    'rete-di-ragnatele': function (u) {
+      var R = rng(56), o = '', i, r, k;
+      o += '<rect width="320" height="200" fill="url(#' + u + 'bg)"/>' + glow(u, 'g1', 40, 30, 130, '', 1) + glow(u, 'g2', 290, 175, 120, '', 1);
+      function web(cx, cy, dir, sc, op) {
+        var g = '', n = 9, a0 = dir === 0 ? 0 : Math.PI, a1 = a0 + Math.PI / 2;
+        for (i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; g += '<path d="M' + cx + ' ' + cy + 'L' + n1(cx + Math.cos(a) * 250 * sc) + ' ' + n1(cy + Math.sin(a) * 250 * sc) + '" stroke="#ffd9dc" stroke-opacity="' + n1(op * .55) + '" stroke-width=".6"/>'; }
+        for (r = 1; r <= 8; r++) { var d = ''; for (k = 0; k <= n; k++) { var b = a0 + (a1 - a0) * k / n, rr = r * 27 * sc * (1 - .05 * Math.sin(k * 2.3 + r)); d += (k ? 'Q' : 'M') + n1(cx + Math.cos(b - (a1 - a0) / n / 2) * rr * .94) + ' ' + n1(cy + Math.sin(b - (a1 - a0) / n / 2) * rr * .94 + 3) + ' ' + n1(cx + Math.cos(b) * rr) + ' ' + n1(cy + Math.sin(b) * rr); } g += '<path d="' + d + '" fill="none" stroke="#ffd9dc" stroke-opacity="' + n1(op * (.62 - r * .04)) + '" stroke-width=".7"/>'; }
+        return g;
+      }
+      o += web(0, 0, 0, 1, .9) + web(320, 200, 1, 1, .8);
+      /* gocce di rugiada sui nodi: brillano a turno */
+      for (i = 0; i < 26; i++) { var rx = R() * 150 + (i % 2 ? 0 : 0), ry = R() * 120, px = i % 2 ? 320 - rx : rx, py = i % 2 ? 200 - ry : ry; o += '<circle cx="' + n1(px) + '" cy="' + n1(py) + '" r="' + n1(.9 + R() * 1.6) + '" fill="#fff" fill-opacity=".85"' + an('t2a-twinkle', 2.6 + R() * 2.4, R() * 3, 'center') + '/>'; }
+      /* filo di seta con ragno minimo: piccolo, non protagonista */
+      o += '<path d="M232 0 L232 88" stroke="#fff" stroke-opacity=".5" stroke-width=".7"/><g' + an('t2a-swing', 6, 0, '232px 0px') + '><path d="M232 88 L232 96" stroke="#fff" stroke-opacity=".4" stroke-width=".7"/><circle cx="232" cy="100" r="4.2" fill="#14070b" stroke="#ff5c5f" stroke-width="1"/><circle cx="232" cy="100" r="1.6" fill="#ff5c5f"/></g>';
+      for (i = 0; i < 18; i++) o += '<circle cx="' + n1(R() * 320) + '" cy="' + n1(R() * 200) + '" r="' + n1(.4 + R() * .9) + '" fill="#ffb3b6" fill-opacity="' + n1(.3 + R() * .4) + '"' + an('t2a-rise', 8 + R() * 8, R() * 8, 'center') + '/>';
+      return svg(rg(u + 'bg', [[0, '#2a0b14'], [.6, '#12060b'], [1, '#050205']], .5, .5, .9) + rg(u + 'g1', [[0, '#ff5c5f', .34], [1, '#ff5c5f', 0]]) + rg(u + 'g2', [[0, '#b48ae0', .26], [1, '#b48ae0', 0]]) + vgDef(u, .6), o + vignette(u));
+    },
+    /* ---- M2 · Orologio Spezzato (ricompensa «Operazione Oltre il Tempo»): quadrante in due metà sfalsate, frammenti sospesi, onde di tempo ---- */
+    'orologio-spezzato': function (u) {
+      var R = rng(59), o = '', i, cx = 160, cy = 100;
+      o += '<rect width="320" height="200" fill="url(#' + u + 'bg)"/>' + glow(u, 'g1', 160, 100, 140, '', 1);
+      for (i = 0; i < 3; i++) o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (58 + i * 22) + '" fill="none" stroke="#4fd0ff" stroke-opacity=".35" stroke-width=".8"' + an('t2a-ripple', 5 + i, i * 1.4, 'center') + '/>';
+      function face(dx, dy, clip) {
+        var g = '<g clip-path="url(#' + u + clip + ')"><g transform="translate(' + dx + ' ' + dy + ')"><circle cx="' + cx + '" cy="' + cy + '" r="54" fill="#0b141a" stroke="#E3C79B" stroke-width="2.4"/><circle cx="' + cx + '" cy="' + cy + '" r="47" fill="none" stroke="#4fd0ff" stroke-opacity=".5" stroke-width=".8"/>';
+        for (var t = 0; t < 12; t++) { var a = t * Math.PI / 6; g += '<path d="M' + n1(cx + Math.cos(a) * 41) + ' ' + n1(cy + Math.sin(a) * 41) + 'L' + n1(cx + Math.cos(a) * 47) + ' ' + n1(cy + Math.sin(a) * 47) + '" stroke="#E3C79B" stroke-width="' + (t % 3 ? 1.1 : 2) + '"/>'; }
+        return g + '</g></g>';
+      }
+      o += '<clipPath id="' + u + 'ca"><path d="M0 0H' + (cx + 8) + 'L' + (cx - 8) + ' 62L' + (cx + 6) + ' 100L' + (cx - 10) + ' 150L' + (cx + 4) + ' 200H0Z"/></clipPath><clipPath id="' + u + 'cb"><path d="M320 0H' + (cx + 8) + 'L' + (cx - 8) + ' 62L' + (cx + 6) + ' 100L' + (cx - 10) + ' 150L' + (cx + 4) + ' 200H320Z"/></clipPath>';
+      o += face(-4, -2, 'ca') + face(5, 4, 'cb');
+      o += '<path d="M' + (cx + 8) + ' 46L' + (cx - 8) + ' 62L' + (cx + 6) + ' 100L' + (cx - 10) + ' 150" stroke="#4fd0ff" stroke-width="1.4" fill="none" stroke-opacity=".9"/>';
+      o += '<g' + an('t2a-spin', 60, 0, cx + 'px ' + cy + 'px') + '><path d="M' + cx + ' ' + cy + 'L' + cx + ' ' + (cy - 36) + '" stroke="#f1e8d8" stroke-width="2.4" stroke-linecap="round"/></g><g' + an('t2a-spin', 14, 0, cx + 'px ' + cy + 'px') + '><path d="M' + cx + ' ' + cy + 'L' + (cx + 26) + ' ' + (cy + 12) + '" stroke="#E3C79B" stroke-width="1.8" stroke-linecap="round"/></g><circle cx="' + cx + '" cy="' + cy + '" r="3.4" fill="#4fd0ff"/>';
+      for (i = 0; i < 9; i++) { var sa = R() * 6.28, sr = 62 + R() * 34, sx = cx + Math.cos(sa) * sr, sy = cy + Math.sin(sa) * sr * .8; o += '<path d="M' + n1(sx) + ' ' + n1(sy) + 'l' + n1(3 + R() * 6) + ' ' + n1(-2 - R() * 4) + 'l' + n1(-1 - R() * 3) + ' ' + n1(5 + R() * 4) + 'Z" fill="#E3C79B" fill-opacity=".7"' + an('t2a-drift', 6 + R() * 6, R() * 5, 'center') + '/>'; }
+      o += sparkle(cx - 8, 62, 7, '#fff', 3, 0) + sparkle(cx + 6, 150, 6, '#4fd0ff', 3.6, 1.2);
+      return svg(rg(u + 'bg', [[0, '#0e2430'], [.6, '#081018'], [1, '#030609']], .5, .5, .9) + rg(u + 'g1', [[0, '#4fd0ff', .3], [1, '#4fd0ff', 0]]) + vgDef(u, .6), o + vignette(u));
+    },
   };
   W.tvaT2Scenes5 = { scene: function (id, uid) { var f = N[id]; return f ? f('t2s' + (uid || '') + id.replace(/[^a-z]/g, '').slice(0, 6)) : ''; }, ids: Object.keys(N) };
 })(window);

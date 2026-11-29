@@ -64,7 +64,8 @@
     var rels = []; (atl ? mondo.g.r || [] : []).forEach(function (r) { var k = relKey(r[0], r[1], mondo.g.tipi[r[2]], r[3], r[4]); if (k) rels.push({ k: k, a: r[0], b: r[1] }); });
     var unis = {}; if (atl) Object.keys(mondo.idx.meta && mondo.idx.meta.universi || {}).forEach(function (u) { unis[u] = mondo.idx.meta.universi[u].n; });
     elig.forEach(function (v) { if (v.u) uniDi[v.u] = 1; });
-    M2 = { ok: true, atl: atl, sig: sig, tit: tit, sagaT: sagaT, nomeSaga: nomeSaga, voci: voci, elig: elig, hubs: hubs, hubTit: hubTit, app: app, rels: rels, unis: unis, uniList: Object.keys(unis) };
+    var eligSet = {}; elig.forEach(function (v) { eligSet[v.i] = 1; });
+    M2 = { ok: true, atl: atl, sig: sig, red: red, eligSet: eligSet, tit: tit, sagaT: sagaT, nomeSaga: nomeSaga, voci: voci, elig: elig, hubs: hubs, hubTit: hubTit, app: app, rels: rels, unis: unis, uniList: Object.keys(unis) };
     return M2;
   }
 
@@ -107,12 +108,15 @@
     });
     nuovi('rel').forEach(function (k) { var pt = k.split('|'), A, B; if (pt[0].indexOf('>') >= 0) { var q = pt[0].split('>'); A = q[0]; B = q[1]; } else { A = pt[0]; B = pt[1]; }
       var ta = M && M.app[A] || [], tb = M && M.app[B] || []; ev.push({ k: 'rel', id: k, g: { tit: ta.filter(function (n) { return has(tb, n); }) } }); });
-    nuovi('col').forEach(function (k) { ev.push({ k: 'col', id: k, g: { n: c.col[k] } }); });
+    var colV = {}; nuovi('col').forEach(function (k) {   /* A6: UN solo credito per VOCE (mai per coppia raccolta/voce): la stessa voce in raccolte diverse non rigenera nulla */
+      var v = k.split('|').slice(1).join('|'); if (!v || colV[v] || vociColCons(st)[v]) return; colV[v] = 1; ev.push({ k: 'col', id: v, g: { n: c.col[k] } }); });
     nuovi('hubdone').forEach(function (h) { ev.push({ k: 'hubdone', id: h, g: {} }); });
     if (c.tit && c.tit !== a.tit) ev.push({ k: 'tit', id: c.tit, g: {} });
     Object.keys(c.vet).forEach(function (x) { if (!a.vet[x]) ev.push({ k: 'vet', id: x, g: {} }); });
     return ev;
   }
+  function vociColCons(st) {   /* voci già accreditate dal Rapporto «raccolta»: chiavi nuove (r-col:<voce>) e storiche (r-col:<raccolta>|<voce>) */
+    var o = {}; if (st && st.cons) Object.keys(st.cons).forEach(function (k) { if (k.indexOf('r-col:') !== 0) return; var r = k.slice(6), i = r.indexOf('|'); o[i >= 0 ? r.slice(i + 1) : r] = 1; }); return o; }
   function recenti(st) { var o = {}, lim = giorniFa(RECENTE_G); if (st && st.cons) Object.keys(st.cons).forEach(function (k) { if (k.indexOf('vw:') === 0 && st.cons[k] >= lim) o[k.slice(3)] = 1; }); return o; }
 
   /* ---------- Quiz (istantanea persistente locale: la pagina del Quiz è un altro documento) ---------- */
@@ -213,7 +217,7 @@
     var r = av.rap;
     r.T1 = nonVisti.length > 0; r.T2 = senzaNota.length > 0; r.T3 = senzaVoto.length > 0; r.T4 = senzaPref.length > 0; r.T5 = visSagaIniz.length > 0; r.T6 = apriSaga.length > 0;
     r.E1 = epDisp('epv') > 0; r.E2 = epDisp('epr') > 0; r.E3 = epDisp('epn') > 0;
-    r.A1 = unexp.length > 0; r.A2 = hubLib.length > 0; r.A3 = unexpArt.length > 0; r.A4 = relNuove.length > 0; r.A5 = cpLib.length > 0; r.A6 = okM && unexp.length + Object.keys(c.col).length >= 1;
+    r.A1 = unexp.length > 0; r.A2 = hubLib.length > 0; r.A3 = unexpArt.length > 0; r.A4 = relNuove.length > 0; r.A5 = cpLib.length > 0; var colCons = vociColCons(st); r.A6 = okM && M.elig.some(function (v) { return !colCons[v.i]; });
     r.A7 = okM && M.elig.length >= 2; r.A8 = unexpUniNuovo.length > 0; r.A9 = unexpRec.length > 0;
     r.Q1 = q.q1; r.Q2 = q.mondo; r.Q3 = q.liv; r.Q4 = q.sig; r.X1 = !!X1; r.X2 = tessV;
     /* RINNOVABILI (riserva): disponibilità indipendente dalle scorte di contenuti unici (conta solo ciò che è già stato esplorato/visitato, mai ciò che resta da scoprire) */
@@ -248,7 +252,7 @@
     feas.O14 = okM && okT && Object.keys(anni).length >= 3 && esplId.some(function (id) { return (M.app[idCanon(id)] || M.app[id] || []).length > 0; });
     E.CATENE.forEach(function (ch) { av.chain[ch.id] = !!feas[ch.id]; });
     var du2 = {}; unexpUniNuovo.forEach(function (v) { du2[v.u] = 1; });
-    var s = av.sost; s.S1 = Object.keys(du2).length >= 3; s.S2 = okM && M.hubs.some(function (h) { return !c.hubdone[h.i]; }); s.S3 = false; s.S4 = senzaVoto.length >= 3; s.S5 = senzaNota.length >= 2; s.S6 = r.A7; s.S7 = relNuove.length >= 5; s.S8 = unexpArt.length >= 5;
+    var s = av.sost; s.S1 = Object.keys(du2).length >= 3; s.S2 = okM && M.hubs.some(function (h) { return !c.hubdone[h.i]; }); s.S3 = !!(W.tvaCamp && W.tvaCamp.disponibile(st, campCtx(c, M))); s.S4 = senzaVoto.length >= 3; s.S5 = senzaNota.length >= 2; s.S6 = r.A7; s.S7 = relNuove.length >= 5; s.S8 = unexpArt.length >= 5;
     /* classiche non più raggiungibili (snapshot di inizio settimana della classica, in sola lettura) */
     var info = W.marvelMissioniInfo && W.marvelMissioniInfo.stato, snap = rd(P + 'missione-snapshot'), wkSnap = snap && Array.isArray(snap.visti) ? set(snap.visti) : null;
     if (info && wkSnap && okT) {
@@ -284,13 +288,18 @@
     var qe = quizEventi(l, c, nowMs); ev = ev.concat(qe.ev); if (qe.cambiato) scriviLoc(l);
     return { ev: ev, ctx: contesto(c, st) };
   }
+  /* dati reali per le Campagne (M2): sola lettura dello stato già letto; nessuna rete */
+  function campCtx(c, M, pronto) {
+    var T = M ? M.tit : {};
+    return { pronto: pronto !== undefined ? pronto : (!!M && mondo.fine), vis: c.vis, esp: c.esp, app: M ? M.app : {}, elig: M ? M.eligSet : {}, red: M ? M.red : {}, tit: T, nomeTit: function (n) { return T[n] ? T[n].nome : n; } };
+  }
   var cacheCtx = null, cacheT = 0, cacheDay = '', cachePronto = false;
   function contesto(c, st) {
     var M = derivati(), now = Date.now(), pronto = !!M && mondo.fine;
     if (!cacheCtx || now - cacheT > 15000 || cacheDay !== today() || cachePronto !== !!pronto) { var d = disponibilita(c, st); cacheCtx = d; cacheT = now; cacheDay = today(); cachePronto = !!pronto; }   /* mai una disponibilità calcolata prima che i dati reali fossero caricati */
     var T = M ? M.tit : {};
     var Wn = { nomeTit: function (n) { return T[n] ? T[n].nome : n; }, nomeUni: function (u) { return M && M.unis[u] ? M.unis[u] : u; }, nomeSaga: function (h) { return M && M.nomeSaga[h] || 'saga'; } };
-    return { pronto: !!pronto, av: cacheCtx.av, cls: cacheCtx.cls, saghe: cacheCtx.saghe, W: Wn };
+    return { pronto: !!pronto, av: cacheCtx.av, cls: cacheCtx.cls, saghe: cacheCtx.saghe, W: Wn, camp: campCtx(c, M, !!pronto) };
   }
   function emit(e) { if (e && typeof e.k === 'string' && typeof e.id === 'string') coda.push({ k: e.k, id: String(e.id).slice(0, 120), g: isObj(e.g) ? e.g : {} }); }
   function invalida() { cacheCtx = null; }

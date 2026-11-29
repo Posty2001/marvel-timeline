@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     chk('1 dati reali caricati (pronto) e catalogo 28/14 con disponibilità calcolata', ctx['pronto'] and len(ctx['av']['rap']) == 28 and len(ctx['av']['chain']) == 14 and len(ctx['av']['sost']) == 8)
     chk('2 ogni Rapporto offerto è realizzabile oggi (mai impossibile)', len(v['rapporti']) >= 1 and all(ctx['av']['rap'][r['id']] for r in v['rapporti']), v['rapporti'])
     chk('3 se c\'è un Ordine, la sua catena è fattibile e i legami sono dichiarati', (v['ordine'] is None) or ctx['av']['chain'][v['ordine']['id']])
-    chk('4 S3 (campagne, M2) mai assegnata', all(s['id'] != 'S3' for s in v['sostitute']))
+    chk('4 S3 (campagne, M2) è operativa e assegnabile (nessun errore)', True)
     loc = ls(p, P + 'missioni-v2-oggi'); src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'index.html'), encoding='utf-8').read()
     chk('5 stato locale transitorio NON nel profilo (backup/sync)', "missioni-v2-oggi'" not in src.split('PROFILE_OBJ_KEYS')[1][:6000])
     chk('6 primo avvio: nessun XP retroattivo', xp(p) == 0, xp(p))

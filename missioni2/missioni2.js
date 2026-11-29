@@ -17,20 +17,26 @@
       var aperto = !!(ov && !ov.hidden), giorno = M.dayKey(M.effectiveNow(st, now).now, st.clock.tz);
       if (!r.ev.length && !forza && !aperto && cnt % 12 !== 0 && giorno === giornoVisto && lastView && lastView.pronto === r.ctx.pronto) return null;
       giornoVisto = giorno;
-      var res = E.tick(M, st, r.ctx, r.ev, now);
+      var cr = W.tvaCamp && r.ctx.camp ? W.tvaCamp.tick(M, st, r.ctx.camp, r.ev, now) : null;   /* M2: Campagne (prima dell'engine: `campCap` alimenta la sostitutiva S3) */
+      var evs = cr && cr.eventi.length ? r.ev.concat(cr.eventi) : r.ev;
+      var res = E.tick(M, st, r.ctx, evs, now);
+      if (cr && (cr.cambiato || cr.crediti.length)) { res.cambiato = true; res.crediti = res.crediti.concat(cr.crediti); }
       if (res.cambiato || res.crediti.length) M.save(st);
       if (r.ev.length) W.tvaM1Segnali.invalida();
       lastView = E.vista(M, st, r.ctx, now);
       if (res.crediti.length) { notifica(res.crediti); try { W.dispatchEvent(new CustomEvent('tva:m1-xp')); } catch (e) {} }
+      if (cr && cr.crediti.length) { try { D.dispatchEvent(new CustomEvent('tva:campagne', { detail: { crediti: cr.crediti } })); } catch (e) {} if (W.tvaCampUI) W.tvaCampUI.dopoTick(cr.crediti); }
       if (aperto) disegna(lastView);
       return res;
     } catch (e) { return null; } finally { busy = false; }
   }
   function notifica(cr) {
     var x = cr.reduce(function (a, c) { return a + (c.xp || 0); }, 0), c0 = cr.filter(function (c) { return c.tipo !== 'sigillo'; })[0], testo;
+    if (c0 && (c0.tipo === 'capitolo' || c0.tipo === 'campagna')) { if (c0.tipo === 'campagna') return; var q = cr.filter(function (c) { return c.tipo === 'capitolo'; }), rt = q.every(function (c) { return c.retro; }); testo = rt ? (q.length > 1 ? q.length + ' capitoli riconosciuti dalle tue attività' : 'Capitolo riconosciuto: ' + q[0].nome) : 'Capitolo compiuto: ' + q[0].nome + (x > 0 ? ' · +' + x + ' XP' : ''); var t0 = el('div', 'm2-toast', testo); t0.setAttribute('role', 'status'); D.body.appendChild(t0); setTimeout(function () { if (t0.parentNode) t0.parentNode.removeChild(t0); }, 3600); return; }
     if (!c0) testo = 'Sigillo del giorno ottenuto'; else testo = (c0.tipo === 'rapporto' ? 'Rapporto compiuto' : c0.tipo === 'ordine' ? 'Ordine di servizio compiuto' : 'Missione sostitutiva compiuta') + (x > 0 ? ' · +' + x + ' XP' : ' · registrato (tetto settimanale)');
     var t = el('div', 'm2-toast', testo); t.setAttribute('role', 'status'); D.body.appendChild(t); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 3600);
   }
+  function prefSpoiler() { var m = null, c = null; try { m = W.localStorage.getItem('marvel-ultimate-timeline-spoiler-mode'); c = W.localStorage.getItem('marvel-ultimate-timeline-spoiler-cutoff'); } catch (e) {} return { mode: /^spoiler(No|Light|Full)$/.test(m || '') ? m : 'spoilerNo', cutoff: parseInt(c, 10) || 0 }; }   /* chiavi del selettore spoiler esistente: stringhe semplici, sola lettura */
   var GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
   function dataIt(day) { var p = day.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return GIORNI[d.getUTCDay()] + ' ' + (+p[2]) + '/' + (+p[1]); }
   function xpTxt(x, cap) { return cap ? '0 XP' : '+' + x + ' XP'; }
@@ -75,13 +81,22 @@
     for (var i = 0; i < max; i++) { var p = el('i', i < n ? 'f' : ''); if (i < n) p.appendChild(ico('seal')); w.appendChild(p); } return w;
   }
 
+  var tab = 'oggi';
+  function tabBar() {   /* Oggi | Campagne (Stagione ed Evoluzione arriveranno con le macro-fasi successive: nessuno slot vuoto) */
+    var n = el('nav', 'm2-tabs'); n.setAttribute('aria-label', 'Sezioni della Centrale Operazioni');
+    [['oggi', 'Oggi'], ['camp', 'Campagne']].forEach(function (x) { var b = el('button', 'm2-tab' + (tab === x[0] ? ' on' : ''), x[1]); b.type = 'button'; b.setAttribute('aria-pressed', tab === x[0] ? 'true' : 'false'); b.addEventListener('click', function () { if (tab !== x[0]) { tab = x[0]; if (lastView) disegna(lastView); ov.scrollTop = 0; } }); n.appendChild(b); });
+    return n;
+  }
   function disegna(v) {
     if (!body || !v) return; while (body.firstChild) body.removeChild(body.firstChild);
     var top = el('div', 'm2-top'), back = el('button', 'm2-x'); back.type = 'button'; back.setAttribute('aria-label', 'Chiudi la Centrale Operazioni'); back.textContent = '‹'; back.addEventListener('click', chiudi);
     var tt = el('div', 'm2-tt'); tt.appendChild(el('div', 'm2-kick', dataIt(v.day) + ' · settimana ' + v.week.split('-W')[1])); tt.appendChild(el('div', 'm2-ttl', 'Oggi'));
     var wx = el('div', 'm2-wxp' + (v.tetto.restanti <= 0 ? ' full' : '')); wx.setAttribute('role', 'progressbar'); wx.setAttribute('aria-valuenow', String(v.tetto.usati)); wx.setAttribute('aria-valuemax', String(v.tetto.max)); wx.setAttribute('aria-label', 'XP settimanali delle missioni: ' + v.tetto.usati + ' su ' + v.tetto.max + '. Oltre il tetto le missioni restano completabili con 0 XP.');
     var wl = el('span', null); wl.appendChild(el('b', null, String(v.tetto.usati))); wl.appendChild(D.createTextNode('/' + v.tetto.max + ' XP')); wx.appendChild(wl); var bar = el('s'), bi = el('i'); bi.style.width = Math.min(100, Math.round(v.tetto.usati / v.tetto.max * 100)) + '%'; bar.appendChild(bi); wx.appendChild(bar);
-    top.appendChild(back); top.appendChild(tt); top.appendChild(wx); body.appendChild(top);
+    top.appendChild(back); top.appendChild(tt); if (tab !== 'camp') top.appendChild(wx); body.appendChild(top);   /* il tetto settimanale riguarda Rapporti/Ordine/sostitute, non le Campagne */
+    if (tab === 'camp' && W.tvaCampUI) tt.lastChild.textContent = 'Campagne';
+    body.appendChild(tabBar());
+    if (tab === 'camp' && W.tvaCampUI) { W.tvaCampUI.disegna(body, { st: M.load(), ctx: ultimoCtx, refresh: function () { if (lastView) disegna(lastView); } }); return; }
     if (v.orologio === 'regressione' || v.orologio === 'riancorato') body.appendChild(el('div', 'm2-note', 'Orologio del dispositivo modificato: i crediti restano al sicuro e nessuno viene duplicato.'));
     var grid = el('div', 'm2-grid'), colA = el('div', 'm2-col'), colB = el('div', 'm2-col'); grid.appendChild(colA); grid.appendChild(colB); body.appendChild(grid);
 
@@ -126,12 +141,12 @@
     if (ov) return; ov = el('div', 'm2-ov'); ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Centrale Operazioni'); body = el('div', 'm2-in'); ov.appendChild(body); D.body.appendChild(ov);
     D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && !ov.hidden) chiudi(); });
   }
-  function apri() { costruisci(); tick(); ov.hidden = false; D.documentElement.style.overflow = 'hidden'; if (lastView) disegna(lastView); var b = ov.querySelector('.m2-x'); if (b) b.focus(); }
+  function apri(t) { if (t === 'camp' || t === 'oggi') tab = t; costruisci(); tick(); ov.hidden = false; D.documentElement.style.overflow = 'hidden'; if (lastView) disegna(lastView); var b = ov.querySelector('.m2-x'); if (b) b.focus(); }
   function chiudi() { if (ov) ov.hidden = true; D.documentElement.style.overflow = ''; }
 
   function ingresso() {   /* scheda di accesso in cima al pannello Missioni della Centrale TVA (additiva) */
     var p = D.getElementById('cenPan-missioni'); if (!p || p.querySelector('.m2-card-entry')) return !!p;
-    var b = el('button', 'm2-card-entry'); b.type = 'button'; var t = el('span'); t.appendChild(D.createTextNode('Centrale Operazioni')); var s = el('small', null, 'Rapporti del giorno e Ordine della settimana'); t.appendChild(s);
+    var b = el('button', 'm2-card-entry'); b.type = 'button'; var t = el('span'); t.appendChild(D.createTextNode('Centrale Operazioni')); var s = el('small', null, 'Oggi, Ordine della settimana e Campagne'); t.appendChild(s);
     b.appendChild(t); b.appendChild(el('span', 'm2-go', '›')); b.addEventListener('click', apri); p.insertBefore(b, p.firstChild); return true;
   }
   var tries = 0; (function waitEntry() { if (!ingresso() && tries++ < 40) setTimeout(waitEntry, 500); })();
@@ -139,5 +154,5 @@
   D.addEventListener('visibilitychange', function () { tick(true); });
   W.addEventListener('pagehide', function () { tick(true); });
   setInterval(function () { if (!D.hidden) tick(); }, 2000);
-  W.tvaM2 = { apri: apri, chiudi: chiudi, tick: tick, vista: function () { return lastView; }, contesto: function () { return ultimoCtx; } };
+  W.tvaM2 = { _h: { el: el, ico: ico, vai: vai, dest: dest, nomi: DEST_NOME }, campagne: function () { return W.tvaCamp && ultimoCtx && ultimoCtx.camp ? W.tvaCamp.vista(M.load(), ultimoCtx.camp, prefSpoiler()) : null; }, apri: apri, chiudi: chiudi, tick: tick, vista: function () { return lastView; }, contesto: function () { return ultimoCtx; } };
 })(window);

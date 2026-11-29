@@ -54,9 +54,10 @@
     if (v && isPlace(v)) { migrated = o.univ; S2.origine = Object.assign({}, o, { univ: '', uid: '', luogo: o.univ, lid: v.i || o.uid || '' }); saveS2(); }
   }
   function recompute() { if (AT) atCounts = C.atlasCounts(espNow(), AT.BY, AT.red, AT.spider); }
+  function led() { try { return JSON.parse(W.localStorage.getItem('marvel-ultimate-timeline-missioni-v2') || 'null'); } catch (e) { return null; } }   /* registro delle Campagne (M2): sola lettura */
   function snap() {
-    var x = W.marvelXpInfo || {}, all = D.querySelectorAll('.watch-check'), done = D.querySelectorAll('.watch-check:checked').length;
-    return { level: typeof x.livello === 'number' ? x.livello : null, pct: all.length ? Math.round(done / all.length * 100) : null, dossier: atCounts ? atCounts.dossier : null, uni: atCounts ? atCounts.uni : null, spider: atCounts ? atCounts.spider : null };
+    var x = W.marvelXpInfo || {}, all = D.querySelectorAll('.watch-check'), done = D.querySelectorAll('.watch-check:checked').length, L = led();
+    return { campSpider: C.campDone(L, 'spider-verse') ? 1 : 0, campOltre: C.campDone(L, 'oltre-il-tempo') ? 1 : 0, level: typeof x.livello === 'number' ? x.livello : null, pct: all.length ? Math.round(done / all.length * 100) : null, dossier: atCounts ? atCounts.dossier : null, uni: atCounts ? atCounts.uni : null, spider: atCounts ? atCounts.spider : null };
   }
   var toastT = 0;
   function toast(msg) { var t = $('t2Toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); W.clearTimeout(toastT); toastT = W.setTimeout(function () { t.classList.remove('on'); }, 3800); }
@@ -198,7 +199,7 @@
       list.textContent = ''; Array.prototype.forEach.call(bar.children, function (c) { c.classList.toggle('on', c.getAttribute('data-t') === tab); c.setAttribute('aria-pressed', c.getAttribute('data-t') === tab ? 'true' : 'false'); });
       var items = [];
       if (tab === 'badge') BADGES().filter(function (b) { return b.got; }).forEach(function (b) { items.push({ t: 'badge', id: b.id }); });
-      else if (tab === 'emblema') for (var n = 0; n < 56; n++) items.push({ t: 'emblema', id: 'e' + n });
+      else if (tab === 'emblema') { var L0 = led(); for (var n = 0; n < EM.count; n++) if (!C.embLocked(L0, n)) items.push({ t: 'emblema', id: 'e' + n }); }
       else RW.catalog.filter(function (r) { return RW.isUnlocked(r.id); }).forEach(function (r) { items.push({ t: 'ricompensa', id: r.id }); });
       if (!items.length) list.appendChild(el('p', 't2-dim', tab === 'badge' ? 'Non hai ancora ottenuto distintivi.' : 'Nessun elemento disponibile.'));
       items.forEach(function (q) {
@@ -487,11 +488,13 @@
     var g = el('div', 't2-grid t2-grid-col'), det = el('div', 't2-det'), fl = el('div', 't2-filters');
     if (colTab === 'emblemi') {
       var inUse = ID.get().emx; fl.appendChild(select('Categoria di emblemi', [['tutte', 'Tutte le categorie']].concat(EM.cats.map(function (c, i) { return [String(i), c]; })), colF.cat, function (v) { colF.cat = v; renderPanel(); })); b.appendChild(fl);
-      for (var n = 0; n < 56; n++) (function (n) {
+      var L1 = led();
+      for (var n = 0; n < EM.count; n++) (function (n) {
         if (colF.cat !== 'tutte' && Math.floor(n / 8) !== +colF.cat) return;
-        g.appendChild(tile(colSel === 'e' + n, false, EM.names[n] || ('Emblema ' + n), EM.svg(n, { p: '#2a1519', s: '#e3c79b' }), inUse === n ? 'In uso' : '', function () { colSel = 'e' + n; renderPanel(); }));
+        var lk = C.embLocked(L1, n);
+        g.appendChild(tile(colSel === 'e' + n, lk, EM.names[n] || ('Emblema ' + n), EM.svg(n, { p: '#2a1519', s: '#e3c79b' }), lk ? 'Da sbloccare' : (inUse === n ? 'In uso' : ''), function () { colSel = 'e' + n; renderPanel(); }));
       })(n);
-      if (colSel && colSel[0] === 'e') { var k = +colSel.slice(1); detail(det, { title: EM.names[k], sub: 'Categoria: ' + EM.cats[Math.floor(k / 8)], acts: [[inUse === k ? 'In uso' : 'Usa come emblema', function () { ID.set({ emx: k }, { fromTessera: true }); try { T.render(); } catch (e) {} reStage(); renderPanel(); }, 't2-primary'], ['Aggiungi alla vetrina', addToVetrina({ t: 'emblema', id: 'e' + k })]] }); }
+      if (colSel && colSel[0] === 'e') { var k = +colSel.slice(1); if (C.embLocked(L1, k)) detail(det, { title: EM.names[k], sub: 'Emblema di campagna · si ottiene concludendo «' + (({ 'spider-verse': 'Operazione Spider-Verse', 'genesi-mutante': 'Operazione Genesi Mutante', 'infinito': 'Operazione Infinito', 'oltre-il-tempo': 'Operazione Oltre il Tempo' })[C.CAMP_EMB[k]]) + '» (Centrale Operazioni › Campagne)', acts: [] }); else detail(det, { title: EM.names[k], sub: 'Categoria: ' + EM.cats[Math.floor(k / 8)], acts: [[inUse === k ? 'In uso' : 'Usa come emblema', function () { ID.set({ emx: k }, { fromTessera: true }); try { T.render(); } catch (e) {} reStage(); renderPanel(); }, 't2-primary'], ['Aggiungi alla vetrina', addToVetrina({ t: 'emblema', id: 'e' + k })]] }); }
     } else if (colTab === 'ricompense') {
       fl.appendChild(select('Tipo di ricompensa', [['tutte', 'Tutti i tipi'], ['titolo', 'Titoli'], ['cornice', 'Cornici'], ['tema', 'Temi'], ['effetto', 'Effetti']], colF.cat, function (v) { colF.cat = v; renderPanel(); }));
       fl.appendChild(select('Rarità', [['tutte', 'Tutte le rarità']].concat(Object.keys(RW.rarities).map(function (k) { return [k, RW.rarities[k]]; })), colF.rar, function (v) { colF.rar = v; renderPanel(); }));
