@@ -43,6 +43,7 @@ SV1, SV2, SV3 = ['001', '002', '003'], ['025', '026'], ['075', '090', '099']
 d1 = ids_for(['001', '002', '003', '004', '005'], 2); d2 = ids_for(['025', '026', '027'], 1, d1); d3 = ids_for(['075', '090', '099', '120', '134'], 2, d1 + d2)
 chk('0 dati reali: dossier collegati ai capitoli esistono', len(d1) == 2 and len(d2) == 1 and len(d3) == 2, (d1, d2, d3))
 extra = ids_for(['041', '045'], 1, d1 + d2 + d3)
+extra_t = ids_for(['004', '005', '027', '120', '134'], 1, d1 + d2 + d3)  # dossier TEMATICO per l'epilogo di Spider-Verse
 
 with sync_playwright() as pw:
     # ---------- 1) veterano: tutto già fatto → prestigio senza XP; epilogo = azione nuova ----------
@@ -54,9 +55,10 @@ with sync_playwright() as pw:
     v = p.evaluate("window.tvaM2.campagne()"); s = [x for x in v if x['id'] == 'spider-verse'][0]
     chk('4 vista: 3/4 capitoli, epilogo corrente, ricompensa non ancora ottenuta', s['fatti'] == 3 and s['corrente'] == 4 and not s['conclusa'] and not any(r['ottenuta'] for r in s['ric']))
     tk(p, 1200); chk('5 idempotente: nessun nuovo credito senza azioni', xp2(p) == 0)
-    put_atl(p, d1 + d2 + d3 + extra); tk(p, 1800)
+    put_atl(p, d1 + d2 + d3 + extra_t); tk(p, 1800)
     L = led(p); chk('6 azione nuova su Atlante → epilogo vivo +30 e chiusura +150 (campagna conclusa)', L['ric'].get('cap-spider-verse-4', {}).get('xp') == 30 and L['ric'].get('camp-spider-verse', {}).get('xp') == 150 and xp2(p) == 180, xp2(p))
     chk('7 schermata di completamento con timbro COMPIUTA, ricompense ed «Equipaggia dalla Tessera»', p.locator('.cm-fin .cm-stamp').count() == 1 and 'COMPIUTA' in p.locator('.cm-fin').inner_text() and 'Equipaggia dalla Tessera' in p.locator('.cm-fin').inner_text() and 'Rete di Ragnatele' in p.locator('.cm-fin').inner_text())
+    chk('7b completamento opaco a schermo intero, linguetta Miss Minutes nascosta, ricompense con anteprima reale', p.evaluate("(()=>{var f=document.querySelector('.cm-fin'),r=f.getBoundingClientRect(),fab=document.getElementById('mmFab');return getComputedStyle(f).backgroundColor==='rgb(11, 10, 8)'&&r.width>=innerWidth-1&&r.height>=innerHeight-1&&(!fab||getComputedStyle(fab).visibility==='hidden')&&f.querySelectorAll('.cm-fr .cm-pv svg').length>=1&&f.querySelectorAll('.cm-fr').length>=2})()"))
     p.screenshot(path='/tmp/m2_fin.png')
     p.locator('.cm-fin .cm-btn.sec').click(); p.wait_for_timeout(600)
     chk('8 «Torna alle Campagne» apre l\'elenco con la campagna conclusa', p.locator('.cm-card.ok').count() == 1)
@@ -102,6 +104,7 @@ with sync_playwright() as pw:
 
     # ---------- 4) iPad orizzontale: layout a due colonne senza overflow ----------
     b, c, p = mk(pw, {}, (1180, 820)); p.evaluate("window.tvaM2.apri('camp')"); p.wait_for_timeout(700)
-    chk('25 iPad: elenco a due colonne, nessun overflow orizzontale', p.evaluate("(()=>{var l=document.querySelector('.cm-list');return getComputedStyle(l).gridTemplateColumns.split(' ').length==2 && document.documentElement.scrollWidth<=innerWidth+1})()"))
+    chk('25 iPad: elenco laterale + dettaglio + pannello del capitolo, nessun overflow orizzontale', p.evaluate("(()=>{var t=document.querySelector('.cm-two'),r=document.querySelector('.cm-rail'),m=document.querySelector('.cm-main'),sp=document.querySelector('.cm-split');return !!(t&&r&&m&&sp)&&getComputedStyle(t).gridTemplateColumns.split(' ').length==2&&getComputedStyle(sp).gridTemplateColumns.split(' ').length==2&&document.documentElement.scrollWidth<=innerWidth+1})()"))
+    chk('26 iPad: tutte e 5 le campagne nella colonna laterale; selezione = pannello capitolo', p.locator('.cm-rail .cm-card').count() == 5 and p.locator('.cm-split-r .cm-fasc').count() == 1)
     p.screenshot(path='/tmp/m2_ipad.png'); b.close()
 print('\nOK', ok, 'FAIL', bad); sys.exit(1 if bad else 0)

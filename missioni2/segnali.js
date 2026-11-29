@@ -291,7 +291,7 @@
   /* dati reali per le Campagne (M2): sola lettura dello stato già letto; nessuna rete */
   function campCtx(c, M, pronto) {
     var T = M ? M.tit : {};
-    return { pronto: pronto !== undefined ? pronto : (!!M && mondo.fine), vis: c.vis, esp: c.esp, app: M ? M.app : {}, elig: M ? M.eligSet : {}, red: M ? M.red : {}, tit: T, nomeTit: function (n) { return T[n] ? T[n].nome : n; } };
+    return { pronto: pronto !== undefined ? pronto : (!!M && mondo.fine), vis: c.vis, esp: c.esp, app: M ? M.app : {}, elig: M ? M.eligSet : {}, red: M ? M.red : {}, hubTit: M ? M.hubTit : {}, tit: T, nomeTit: function (n) { return T[n] ? T[n].nome : n; } };
   }
   var cacheCtx = null, cacheT = 0, cacheDay = '', cachePronto = false;
   function contesto(c, st) {

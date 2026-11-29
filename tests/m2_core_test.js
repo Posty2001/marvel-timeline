@@ -22,7 +22,7 @@ t('veterano: tutto già fatto → capitoli retroattivi = 0 XP (prestigio), mai l
   assert.ok(!C.conclusa(st, C.BY['spider-verse']));
   const v = C.vista(st, ctx, {}).find(x => x.id === 'spider-verse'); assert.strictEqual(v.fatti, 3); assert.ok(v.cap[3].stato === 'corrente');
   const r2 = C.tick(M, st, ctx, [], T0 + 5000); assert.strictEqual(r2.crediti.length, 0);   /* idempotente */
-  const r3 = C.tick(M, st, ctx, [{ k: 'dossier', id: 'x', g: {} }], T0 + 9000);
+  const r3 = C.tick(M, st, ctx, [{ k: 'dossier', id: 'id-0', g: {} }], T0 + 9000);
   assert.ok(r3.crediti.some(c => c.tipo === 'capitolo' && c.n === 4 && c.xp === 30 && !c.retro) && r3.crediti.some(c => c.tipo === 'campagna' && c.xp === 150));
   assert.strictEqual(tot(st), 180);   /* una sola azione = un solo epilogo */
   assert.strictEqual(C.vista(st, ctx, {}).filter(x => x.conclusa).length, 1);
@@ -40,12 +40,12 @@ t('epilogo: richiede azione nuova dopo i capitoli; senza evento non scatta', () 
   const v = C.vista(st, mk(vis, ids), {}).find(x => x.id === 'spider-verse'); assert.strictEqual(v.fatti, 3);
   let r = C.tick(M, st, mk(vis, ids), [], T0 + 2000); assert.strictEqual(r.crediti.length, 0);
   r = C.tick(M, st, mk(vis, ids), [{ k: 'vis', id: '001', g: {} }], T0 + 3000); assert.strictEqual(r.crediti.length, 0);
-  r = C.tick(M, st, mk(vis, ids), [{ k: 'hubdone', id: 'h', g: {} }], T0 + 4000); assert.ok(C.conclusa(st, C.BY['spider-verse'])); assert.strictEqual(tot(st), 4 * 30 + 150);
+  r = C.tick(M, st, mk(vis, ids, { hubTit: { h: ['002'] } }), [{ k: 'hubdone', id: 'h', g: {} }], T0 + 4000); assert.ok(C.conclusa(st, C.BY['spider-verse'])); assert.strictEqual(tot(st), 4 * 30 + 150);
   assert.deepStrictEqual(C.ottenute(st).emblemi, ['e56']);
 });
 t('Incursione: nessun XP di capitolo né di chiusura (nessun doppio +300)', () => {
   const st = M.empty(); const ess = ['089', '112', '123', '125'], cons = ['041', '051', '084', '095', '097', '099', '102', '108', '117', '121', '015', '016'], ids = Array.from({ length: 60 }, (_, i) => 'id-' + i);
-  C.tick(M, st, mk([], []), [], T0); C.tick(M, st, mk(ess.concat(cons), ids), [{ k: 'dossier', id: 'a', g: {} }], T0 + 1000); C.tick(M, st, mk(ess.concat(cons), ids), [{ k: 'dossier', id: 'b', g: {} }], T0 + 2000);
+  C.tick(M, st, mk([], []), [], T0); C.tick(M, st, mk(ess.concat(cons), ids), [{ k: 'dossier', id: 'id-0', g: {} }], T0 + 1000); C.tick(M, st, mk(ess.concat(cons), ids), [{ k: 'dossier', id: 'id-1', g: {} }], T0 + 2000);
   assert.ok(C.conclusa(st, C.BY.incursione)); assert.strictEqual(M.totalXp(st) - ['spider-verse', 'genesi-mutante', 'infinito'].reduce((a, id) => a + (st.ric['camp-' + id] ? 1 : 0), 0) * 0, tot(st));
   Object.keys(st.ric).filter(k => /^(cap-incursione|camp-incursione)/.test(k)).forEach(k => assert.strictEqual(st.ric[k].xp, 0, k));
 });
@@ -70,5 +70,33 @@ t('disponibilità per S3: vero con contenuti nuovi, falso a esaurimento o senza 
 t('chiavi permanenti nel registro: unione di due dispositivi senza duplicare XP', () => {
   const a = M.empty(), b = M.empty(); const ctx = mk(['001', '002', '003'], ['id-0', 'id-1']); C.tick(M, a, mk([], []), [], T0); C.tick(M, b, mk([], []), [], T0); C.tick(M, a, ctx, [], T0 + 1000); C.tick(M, b, ctx, [], T0 + 2000);
   const m = M.mergeLedger(a, b); assert.ok(m && M.totalXp(m.state || m) <= 30 + 0, 'nessun doppio credito');
+});
+t('epilogo: solo attività del TEMA della campagna (non un dossier qualsiasi); via di ripasso per i veterani', () => {
+  const st = M.empty(); const vis = ['001', '002', '003', '025', '026', '075', '090', '099'], ids = Array.from({ length: 60 }, (_, i) => 'id-' + i);
+  const ctx = mk(vis, ids, { hubTit: { hx: ['150'], hs: ['004'] } });
+  C.tick(M, st, mk([], []), [], T0); C.tick(M, st, ctx, [], T0 + 1000);
+  /* dossier di un'identità fuori tema (titoli non della campagna), hub non tematico, relazione non tematica: nessun effetto */
+  ctx.app['out'] = ['139']; ctx.elig['out'] = 1; ctx._tm = null; ctx._inv = null;
+  let r = C.tick(M, st, ctx, [{ k: 'dossier', id: 'out', g: { tit: ['139'] } }, { k: 'hubdone', id: 'hx', g: {} }, { k: 'rel', id: 'out|out2|x', g: { tit: [] } }], T0 + 2000);
+  assert.strictEqual(r.crediti.length, 0); assert.ok(!C.conclusa(st, C.BY['spider-verse']));
+  /* ripasso di un dossier già esplorato del tema (veterano) → chiude l'epilogo */
+  r = C.tick(M, st, ctx, [{ k: 'rdos', id: 'id-0', g: { tit: ['001'] } }], T0 + 3000);
+  assert.ok(C.conclusa(st, C.BY['spider-verse']), JSON.stringify(r.crediti));
+});
+t('chiusura una sola volta; capitolo facoltativo non è mai farmabile (0 XP, non richiesto per la chiusura)', () => {
+  const st = M.empty(); const ess = ['089', '112', '123', '125'], cons = ['041', '051', '084', '095', '097', '099', '102', '108', '117', '121', '015', '016'], ids = Array.from({ length: 60 }, (_, i) => 'id-' + i);
+  C.tick(M, st, mk([], []), [], T0); const ctx = mk(ess.concat(cons, ['131', '104']), ids);
+  C.tick(M, st, ctx, [], T0 + 1000);
+  const x0 = JSON.stringify(st.ric);
+  for (let k = 0; k < 5; k++) C.tick(M, st, ctx, [{ k: 'dossier', id: 'id-0', g: {} }, { k: 'rdos', id: 'id-1', g: {} }], T0 + 2000 + k);
+  const rc = Object.keys(st.ric).filter(k => k.indexOf('camp-incursione') === 0 || k.indexOf('cap-incursione') === 0);
+  assert.strictEqual(rc.length, 5, rc.join());   /* 3 capitoli + epilogo + chiusura, ciascuno UNA volta */
+  rc.forEach(k => assert.strictEqual(st.ric[k].xp, 0));
+  const n0 = Object.keys(st.cons).length; for (let k = 0; k < 5; k++) C.tick(M, st, ctx, [{ k: 'dossier', id: 'id-2', g: {} }], T0 + 9000 + k); assert.strictEqual(Object.keys(st.cons).length, n0);
+  const v = C.vista(st, ctx, {}).find(x => x.id === 'incursione'); assert.ok(v.conclusa);
+});
+t('sicurezza dei contenuti non usciti: il completamento principale non dipende da titoli futuri', () => {
+  const ctx = mk([], []); const st = M.empty();
+  C.vista(st, ctx, { mode: 'spoilerFull' }).forEach(c => c.cap.forEach(k => { if (k.ep || k.opz) return; const liberi = k.titoli.filter(x => !x.futuro).length; assert.ok(liberi >= k.tNeed, c.id + ' cap ' + k.n + ': ' + liberi + '<' + k.tNeed); }));
 });
 console.log('\nOK', ok, 'FAIL', bad); process.exit(bad ? 1 : 0);

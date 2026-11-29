@@ -8,7 +8,9 @@
 (function (root) {
   'use strict';
   var XP_CAP = 30, XP_END = 150;
-  var ACT = { dossier: 1, hubdone: 1, rel: 1 };   /* azioni «nuove» su Atlante valide per l'epilogo (derivano da differenze di stato A5: mai ripetibili) */
+  /* Epilogo: attività conclusiva NARRATIVAMENTE COLLEGATA alla campagna (titoli, personaggi/dossier, hub, relazioni del suo tema). Vie alternative per i veterani, senza obbligo di esplorare contenuti mai consultati:
+     NUOVE (dossier, hub completato, relazione Nexus: differenze di stato A5, mai ripetibili) oppure RIPASSO di un dossier/hub già esplorato del tema (≥10 s con sezioni, già verificato dal motore). */
+  var ACT_NUOVE = { dossier: 1, hubdone: 1, rel: 1 }, ACT_RIPASSO = { rdos: 1, rhub: 1 };
 
   /* ====== DATI (blocchi di titoli reali della guida; nomi dei capitoli = titoli di lavoro editoriali da te approvabili) ====== */
   var CAMP = [
@@ -18,7 +20,7 @@
         { n: 1, nome: 'Linee storiche', trama: 'Due trilogie, due Peter Parker: dove tutto comincia.', tit: ['001', '002', '003', '004', '005'], nT: 3, nD: 2 },
         { n: 2, nome: 'Il ragno animato', trama: 'Il salto nel Spider-Verse: Miles e le altre Terre.', tit: ['025', '026', '027'], nT: 2, nD: 1 },
         { n: 3, nome: 'Nel Multiverso', trama: 'Il ragno del Multiverso incontra i suoi simili.', tit: ['075', '090', '099', '120', '134'], nT: 3, nD: 2 }
-      ], ep: { nome: 'Epilogo', trama: 'Un filo ancora da seguire: esplora qualcosa di nuovo nell\'Atlante.' },
+      ], ep: { nome: 'Epilogo', trama: 'Un ultimo filo della ragnatela: un dossier, una relazione o un hub dello Spider-Verse, nuovo oppure da rileggere.' }, temaIds: ['hub-peter-parker'],
       ric: [{ t: 'emblema', id: 'e56', nome: 'Emblema Rete di Ragnatele' }, { t: 'sfondo', id: 'rete-di-ragnatele', nome: 'Sfondo Rete di Ragnatele' }] },
     { id: 'genesi-mutante', nome: 'Operazione Genesi Mutante', sub: 'Il Fox-Verse e i suoi ritorni', acc: '#F59A23', apre: 0,
       sin: 'Dal primo gruppo di mutanti agli addii di Logan, fino al ritorno nel canone MCU.',
@@ -27,7 +29,7 @@
         { n: 2, nome: 'Il tempo dei mutanti', trama: 'Fratture, sacrifici e il peso del Gene X.', tit: ['017', '018', '019', '020', '021'], nT: 3, nD: 2 },
         { n: 3, nome: 'Il mercenario e il vecchio', trama: 'Due ritratti di sopravvissuti, con il sangue sulle mani.', tit: ['022', '023', '024'], nT: 2, nD: 1 },
         { n: 4, nome: 'Il ritorno', trama: 'I mutanti rientrano nel canone MCU.', tit: ['117', '130', '131', '138'], nT: 3, nD: 2 }
-      ], ep: { nome: 'Epilogo', trama: 'L\'ultima scoperta della campagna: un\'azione nuova su Atlante.' },
+      ], ep: { nome: 'Epilogo', trama: 'Un ultimo tassello dell\'universo mutante: un dossier, una relazione o un hub dei mutanti, nuovo oppure da rileggere.' },
       ric: [{ t: 'emblema', id: 'e57', nome: 'Emblema Gene X' }, { t: 'titolo', id: 'titolo-custode-del-gene-x', nome: 'Titolo «Custode del Gene X»' }] },
     { id: 'infinito', nome: 'Operazione Infinito', sub: 'La Infinity Saga, scelta tua', acc: '#b48ae0', apre: 0,
       sin: 'Dieci anni di storie, sei pietre, un solo schiocco: scegli i titoli che vuoi e ricostruisci la Infinity Saga.',
@@ -37,7 +39,7 @@
         { n: 3, nome: 'La frattura', trama: 'Le alleanze si spezzano.', tit: ['063', '064', '065', '066', '067', '068', '069', '070', '071', '072', '073', '074', '075', '076', '077', '078'], nT: 3, nD: 2 },
         { n: 4, nome: 'Verso la fine', trama: 'Tutto converge su Thanos.', tit: ['079', '080', '081', '082', '083', '084', '085', '086', '087'], nT: 3, nD: 1 },
         { n: 5, nome: 'Il dopo', trama: 'Dopo lo schiocco: le conseguenze.', tit: ['088', '089', '090', '091', '092'], nT: 2, nD: 1 }
-      ], ep: { nome: 'Epilogo', trama: 'La saga si chiude: un\'ultima azione nuova su Atlante.' },
+      ], ep: { nome: 'Epilogo', trama: 'L\'ultimo schiocco: un personaggio, un artefatto o una relazione della Infinity Saga, nuovo oppure da rileggere.' },
       ric: [{ t: 'emblema', id: 'e58', nome: 'Emblema Infinito' }, { t: 'titolo', id: 'titolo-archivista-dell-infinito', nome: 'Titolo «Archivista dell\'Infinito»' }] },
     { id: 'oltre-il-tempo', nome: 'Operazione Oltre il Tempo', sub: 'Loki, variazioni e Multiverso', acc: '#4fd0ff', apre: 1,
       sin: 'Dalla TVA ai mondi alternativi: i titoli che piegano il tempo e le sue varianti.',
@@ -46,7 +48,7 @@
         { n: 2, nome: 'E se…?', trama: 'Cosa cambia quando una sola scelta cambia?', tit: ['096', '114', '119'], nT: 3, nD: 1 },
         { n: 3, nome: 'Le incursioni', trama: 'Mondi che si scontrano.', tit: ['099', '102', '109', '113'], nT: 3, nD: 2 },
         { n: 4, nome: 'Oltre la fine', trama: 'Il Multiverso cerca un nuovo equilibrio.', tit: ['117', '118', '120', '121'], nT: 2, nD: 1 }
-      ], ep: { nome: 'Epilogo', trama: 'Un varco ancora aperto: un\'azione nuova su Atlante.' },
+      ], ep: { nome: 'Epilogo', trama: 'Un varco ancora aperto: un dossier, una relazione o un hub su multiverso, TVA e linee temporali, nuovo oppure da rileggere.' },
       ric: [{ t: 'emblema', id: 'e59', nome: 'Emblema Orologio Spezzato' }, { t: 'sfondo', id: 'orologio-spezzato', nome: 'Sfondo Orologio Spezzato' }] },
     { id: 'incursione', nome: 'Operazione Incursione', sub: 'Road to Doomsday', acc: '#E3C79B', apre: 0, noXp: true,
       sin: 'È la Road to Doomsday: tre livelli, gli stessi titoli, gli stessi progressi. Qui sono raccontati come campagna (nessun XP aggiuntivo).',
@@ -54,10 +56,37 @@
         { n: 1, nome: 'Essenziale', trama: 'I titoli indispensabili per arrivare a Doomsday.', tit: ['089', '112', '123', '125'], nT: 4, nD: 1 },
         { n: 2, nome: 'Consigliato', trama: 'Il resto del percorso consigliato.', tit: ['041', '051', '084', '095', '097', '099', '102', '108', '117', '121', '015', '016'], nT: 12, nD: 1 },
         { n: 3, nome: 'Facoltativo', trama: 'Approfondimenti non richiesti: solo prestigio.', tit: ['131', '104', '109', '094', '069', '085', '017'], nT: 0, nD: 1, opz: true }
-      ], ep: { nome: 'Epilogo', trama: 'Doomsday è vicino: un\'ultima azione nuova su Atlante.' },
+      ], ep: { nome: 'Epilogo', trama: 'Doomsday è vicino: un dossier, una relazione o un hub tra quelli della campagna, nuovo oppure da rileggere.' },
       ric: [{ t: 'titolo', id: 'titolo-sorvegliante-incursioni', nome: 'Titolo «Sorvegliante delle Incursioni» (invariato)', esist: true }] }
   ];
   CAMP.forEach(function (c) { c.cap.push({ n: c.cap.length + 1, nome: c.ep.nome, trama: c.ep.trama, tit: [], nT: 0, nD: 0, ep: true }); });
+  /* introduzioni narrative originali, senza spoiler (testo del capitolo; gli epiloghi rimandano al tema della campagna) */
+  var INTRO = {
+    'spider-verse:1': 'Due Peter Parker, due epoche di cinema: il ragno che ha insegnato a un\'intera generazione che cosa significa avere un grande potere.',
+    'spider-verse:2': 'La ragnatela si allarga oltre un solo mondo: un nuovo ragno, nuovi colori e altre Terre da conoscere.',
+    'spider-verse:3': 'I fili si intrecciano nel Multiverso. Chi porta una maschera come la tua potrebbe essere più vicino di quanto pensi.',
+    'spider-verse:4': 'Resta un ultimo filo da seguire: scegli tu dove la ragnatela deve arrivare.',
+    'genesi-mutante:1': 'Il primo gruppo di mutanti e la prima grande scelta: proteggere un mondo che li teme.',
+    'genesi-mutante:2': 'Il tempo si piega e i sacrifici pesano. Ogni mutante porta con sé il segno del Gene X.',
+    'genesi-mutante:3': 'Due sopravvissuti, due ritratti diversi della stessa ferocia. Che cosa resta dopo tanti anni di battaglie?',
+    'genesi-mutante:4': 'I mutanti tornano dove li aspettano regole nuove: il canone cambia, e con lui il loro posto nel mondo.',
+    'genesi-mutante:5': 'Il filo genetico non si ferma qui: manca un ultimo tassello del loro universo.',
+    'infinito:1': 'Ogni grande saga ha un inizio. Qui gli eroi muovono i primi passi, ciascuno a modo suo.',
+    'infinito:2': 'Per la prima volta non sono soli: nasce qualcosa di più grande dei singoli.',
+    'infinito:3': 'Le alleanze reggono finché non vengono messe alla prova. Qualcosa comincia a incrinarsi.',
+    'infinito:4': 'Le strade convergono: sei pietre e un\'unica minaccia che si avvicina.',
+    'infinito:5': 'Quando il rumore finisce resta il silenzio, e le domande su ciò che verrà.',
+    'infinito:6': 'Sei pietre, un\'ultima traccia da seguire nel loro universo.',
+    'oltre-il-tempo:1': 'Il tempo ha dei custodi e dei nemici. Scopri chi decide che cosa può accadere e che cosa no.',
+    'oltre-il-tempo:2': 'E se una sola scelta fosse andata in modo diverso? Ogni variante racconta una verità.',
+    'oltre-il-tempo:3': 'Quando i mondi si avvicinano troppo, qualcosa deve cedere.',
+    'oltre-il-tempo:4': 'Dopo le rotture il Multiverso cerca un nuovo equilibrio, e chi lo attraversa non resta lo stesso.',
+    'oltre-il-tempo:5': 'Un varco è rimasto aperto: attraversalo per chiudere il cerchio.',
+    'incursione:1': 'Il minimo indispensabile per arrivare preparati: pochi titoli, ma ognuno conta.',
+    'incursione:2': 'Il resto del percorso consigliato: storie che danno senso a ciò che sta per accadere.',
+    'incursione:3': 'Approfondimenti per chi vuole di più. Nessun obbligo, solo curiosità.',
+    'incursione:4': 'Due mondi si sfiorano. Un ultimo sguardo prima del contatto.'
+  };
   var BY = {}; CAMP.forEach(function (c) { BY[c.id] = c; });
 
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -75,6 +104,21 @@
   function canon(ctx, id) { var r = ctx.red || {}; return r[id] || id; }
   function poolIds(ctx, ch) { var I = inv(ctx), s = {}, el = ctx.elig || {}; ch.tit.forEach(function (n) { (I[n] || []).forEach(function (id) { if (el[id]) s[id] = 1; }); }); return s; }
   function exploredElig(ctx) { var o = {}, el = ctx.elig || {}; Object.keys(ctx.esp || {}).forEach(function (id) { var k = canon(ctx, id); if (el[k]) o[k] = 1; }); return Object.keys(o).sort(); }
+  /* tema della campagna: tutti i titoli dei suoi blocchi (anche facoltativi) e le identità/hub collegati */
+  function tema(c, ctx) {
+    ctx._tm = ctx._tm || {}; if (ctx._tm[c.id]) return ctx._tm[c.id];
+    var tit = {}, ids = {}; c.cap.forEach(function (h) { if (!h.ep) { h.tit.forEach(function (n) { tit[n] = 1; }); var p = poolIds(ctx, h); Object.keys(p).forEach(function (i) { ids[i] = 1; }); } });
+    (c.temaIds || []).forEach(function (i) { ids[i] = 1; });
+    return (ctx._tm[c.id] = { tit: tit, ids: ids });
+  }
+  function toccaTit(arr, T) { return (arr || []).some(function (n) { return T.tit[n]; }); }
+  function epOk(c, ctx, e) {
+    if (!e || !e.k) return false; var T = tema(c, ctx), g = e.g || {}, id = e.id;
+    if (e.k === 'dossier' || e.k === 'rdos') return !!(T.ids[canon(ctx, id)] || T.ids[id] || toccaTit(g.tit, T));
+    if (e.k === 'hubdone' || e.k === 'rhub') return !!(T.ids[id] || toccaTit(ctx.hubTit && ctx.hubTit[id], T));
+    if (e.k === 'rel') { var pt = String(id).split('|'), A, B; if (pt[0].indexOf('>') >= 0) { var q = pt[0].split('>'); A = q[0]; B = q[1]; } else { A = pt[0]; B = pt[1]; } return !!(T.ids[A] || T.ids[B] || toccaTit(g.tit, T)); }
+    return false;
+  }
   function usc(ctx, n) { var t = ctx.tit && ctx.tit[n]; return !!t && !!t.usc; }
 
   /* ====== sblocco ====== */
@@ -94,7 +138,7 @@
   function tick(M, st, ctx, evs, nowMs) {
     var out = { crediti: [], eventi: [], cambiato: false };
     if (!ctx || !ctx.pronto) return out;
-    var azioni = (evs || []).filter(function (e) { return e && ACT[e.k]; }).length;   /* ogni azione nuova chiude l'epilogo di UNA sola campagna (mai più campagne con un solo gesto) */
+    var azioni = (evs || []).filter(function (e) { return e && (ACT_NUOVE[e.k] || ACT_RIPASSO[e.k]); });   /* ogni azione chiude l'epilogo di UNA sola campagna (mai più campagne con un solo gesto) */
     CAMP.forEach(function (c) {
       if (!sbloccata(st, c) || conclusa(st, c)) return;
       var base = M.consume(st, 'cb', c.id, nowMs); if (base) { out.cambiato = true; }   /* prima osservazione: tutto ciò che è già soddisfatto è prestigio retroattivo */
@@ -116,7 +160,7 @@
         if (tu.length >= h.nT && du.length >= h.nD) completa(c, h, base);
       });
       var ep = c.cap[c.cap.length - 1];
-      if (!chiuso(st, c, ep.n) && st0.tuttiCore && !base && azioni > 0) { azioni--; completa(c, ep, false); }
+      if (!chiuso(st, c, ep.n) && st0.tuttiCore && !base) { for (var q = 0; q < azioni.length; q++) { if (epOk(c, ctx, azioni[q])) { azioni.splice(q, 1); completa(c, ep, false); break; } } }
       /* chiusura: capitoli richiesti + epilogo (sempre «viva»: l'epilogo è un'azione nuova) */
       var s1 = stato(st, c);
       if (s1.tuttiCore && s1.ep && !s1.fine) {
@@ -156,7 +200,7 @@
       var cap = c.cap.map(function (h, i) {
         var done = chiuso(st, c, h.n), tu = unitsOf(st, 'ct', c, h.n), du = unitsOf(st, 'cd', c, h.n), rec = st.ric[ck(c, h.n)];
         if (!done && corrente < 0 && !h.opz && (!h.ep || s.tuttiCore)) corrente = i;
-        return { n: h.n, nome: h.nome, trama: h.trama, ep: !!h.ep, opz: !!h.opz, done: done, retro: !!(rec && rec.src === 'derived'), xp: rec && rec.xp || 0, tHave: tu.length, tNeed: h.nT, dHave: du.length, dNeed: h.nD, bloccato: h.ep && !s.tuttiCore, tit: h.tit.slice(), tUnits: tu };
+        return { n: h.n, nome: h.nome, trama: h.trama, intro: INTRO[c.id + ':' + h.n] || '', ep: !!h.ep, opz: !!h.opz, done: done, retro: !!(rec && rec.src === 'derived'), xp: rec && rec.xp || 0, tHave: tu.length, tNeed: h.nT, dHave: du.length, dNeed: h.nD, bloccato: h.ep && !s.tuttiCore, tit: h.tit.slice(), tUnits: tu };
       });
       var core = cap.filter(function (h) { return !h.opz; });
       cap.forEach(function (h, i) {

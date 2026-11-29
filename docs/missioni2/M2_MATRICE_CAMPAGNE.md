@@ -59,3 +59,7 @@ Generata da `tvaCamp.matrice()`. Capitolo vivo = 30 XP (src v2); retroattivo = p
 - Infinito: emblema Infinito (e58) + titolo «Archivista dell'Infinito»
 - Oltre il Tempo: emblema Orologio Spezzato (e59) + sfondo animato «Orologio Spezzato» (si apre dopo una campagna conclusa)
 - Incursione: titolo «Sorvegliante delle Incursioni» (esistente), 0 XP, nessun doppio +300
+
+
+## Aggiornamento m2b (29/11 23:00)
+Epiloghi tematici con via per i veterani (nuova azione o ripasso tematico di un dossier/hub già esplorato); protezione ricompense esclusive in validatori/import/sync (`tvaCampGuard`); XP e soglie invariati.

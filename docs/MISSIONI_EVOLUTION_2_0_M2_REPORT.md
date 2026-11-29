@@ -1,4 +1,33 @@
-# M2 «Campagne» — report funzionale e grafico (build 20261129-2100-m2)
+# M2 «Campagne» — report funzionale e grafico (build 20261129-2300-m2b)
+
+Stato: in TEST, in attesa di collaudo Apple e approvazione. Non dichiarata «completata». M0/M1 non congelate (attesa conferma dati reali). M3 non avviata. Decisioni funzionali approvate il 29/11 20:33; grafica 2100-m2 NON approvata (7/10) → revisione profonda in m2b.
+
+## m2b — decisioni funzionali applicate (nessuna meccanica, soglia, XP o ricompensa modificata)
+- **Epiloghi tematici**: l'attività conclusiva deve essere legata alla campagna (Spider-Verse: personaggi/universi/relazioni Spider-Verse; Genesi Mutante: universo mutante; Infinito: Infinity Saga; Oltre il Tempo: multiverso/TVA/timeline; Incursione: elementi della campagna). Vie per i veterani: oltre alle azioni nuove (dossier, hub, relazione) vale il **ripasso tematico** (rileggere un dossier o un hub già esplorato, ≥10 s con sezioni): nessun obbligo di contenuti mai consultati. Un evento chiude un solo epilogo.
+- **Ricompense esclusive protette anche in validatori, import e sync**: `window.tvaCampGuard` (sola lettura, deriva il blocco dal registro `ric['camp-<id>']`) applicato a identità, stile Tessera, `sane()` di Tessera, `isUnlocked` delle ricompense e `normalizzaProfilo` (quindi importazione e sincronizzazione). Sblocchi legittimi preservati; nessun equipaggiamento non autorizzato. Test `tests/m2_guard_test.js` (5).
+- **XP confermati**: 30 XP/capitolo valido, 150 alla chiusura, fuori dal tetto settimanale dei rinnovabili; Incursione 0 XP; retroattivi invariati (prestigio, 0 XP). Verificato: capitoli facoltativi non coltivabili, chiusura una sola volta, nessuna dipendenza da titoli non usciti (`tests/m2_core_test.js`, 12).
+- **Progressione**: Oltre il Tempo si apre dopo una campagna conclusa; tempi approvati invariati.
+- Introduzioni narrative originali e senza spoiler per 25 capitoli (`INTRO`).
+
+## m2b — revisione grafica (modulo `campagne_art.js`, `campagne_ui.js`, `campagne.css` riscritti)
+- **Copertine**: cinque illustrazioni procedurali originali (SVG, solo transform/opacity): Infinito (energia cosmica, sei Gemme che si accendono col progresso, profondità e luce), Spider-Verse (ragnatele multidimensionali, portali, universi sovrapposti, energia rossa/blu), Genesi Mutante (doppia elica viola/oro), Oltre il Tempo (orologi, rami temporali, estetica TVA), Incursione (collisione di universi, fratture dimensionali). Titolo, stato, capitoli e barra integrati nella copertina.
+- **Capitoli**: percorso narrativo numerato con stati (essenziale/facoltativo/compiuto/chiuso/in corso), XP, intro senza spoiler, obiettivi con barre e collegamenti diretti a Timeline/Atlante, schede titolo, vie alternative dell'epilogo.
+- **Completamento**: schermata opaca a tutto schermo (nessuna Timeline visibile, linguetta Miss Minutes nascosta), copertina cinematografica, timbro COMPIUTA animato con onda d'inchiostro, XP con conteggio, ricompense presentate una per una con **anteprima reale** (emblema da `tvaEmblems`, sfondo animato da `tvaT2Scenes`, titolo), pulsanti nello stile TVA. Reduced-motion rispettato.
+- **iPad**: elenco laterale con miniature, testata ampia, percorso e pannello del capitolo affiancati (orizzontale); in verticale striscia di campagne + colonna unica.
+- Confronti prima/dopo di tutte le schermate principali: `docs/missioni2/m2b/*_prima-dopo.jpg` (sinistra 2100-m2, destra m2b).
+
+## Verifiche m2b (Chromium emulato, profili sintetici; NON Safari/iPad reale)
+Superate: Tessera T0 56/56, censimento, `tessera2_core`, `tessera2_ui` 110, M0 core + UI, `m1_engine` 32, `m1_relkey`, `m1_ui` 21 (un'esecuzione parallela ha mostrato 3 falsi negativi di tempistica, ripetuta pulita), `a5_test` 46, `a5_ui` 17, `m2_core` 12, `m2_guard` 5, `m2_ui` 28, `release_packaging` 17, `sw_cold_offline`.
+
+## Rubrica 10 criteri (autovalutazione indicativa; il giudizio estetico finale è dell'utente)
+Identità visiva 9 · Composizione 9 · Tipografia 9 · Coerenza cromatica 9 · Gerarchia 9 · Usabilità 9 · Responsive 9 · Animazioni 9 · Cura dei dettagli 9 · Accessibilità 9 (bersagli ≥44 px, focus visibile, `aria-label`/`progressbar`, stato mai affidato al solo colore; contrasto dei testi su copertina garantito dallo scrim, da confermare su dispositivo). Limiti dichiarati: copertine procedurali, non illustrazioni disegnate a mano; impatto cinematografico da valutare dal vivo su iPhone/iPad.
+
+## Assunzioni da confermare
+Epilogo = una attività tematica (nuova o di ripasso); 30 XP uniformi per capitolo; capitolo I di Oltre il Tempo su un pool editoriale; nomi dei capitoli di Genesi/Oltre editoriali; Incursione cap. III = 1 dossier facoltativo; la protezione di import/sync passa da `normalizzaProfilo` (cloud disattivato).
+
+---
+Report build precedente (2100-m2):
+
 
 Stato: in TEST, in attesa di collaudo Apple e approvazione. Non dichiarata «completata». M0/M1 non congelate (attesa conferma dati reali). M3 non avviata.
 

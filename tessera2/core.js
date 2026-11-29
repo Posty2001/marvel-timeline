@@ -38,6 +38,7 @@
     return s;
   }
   var ITEM_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
+  function gLocked(kind, id) { var G = root.tvaCampGuard; return !!(G && G.locked(kind, id)); }
   function validItem(it) {
     if (!isObj(it)) return null;
     if (it.t === 'emblema') { var n = Number(String(it.id).replace(/^e/, '')); return isFinite(n) && n >= 0 && n < 60 && Math.floor(n) === n ? { t: 'emblema', id: 'e' + n } : null; }
@@ -47,8 +48,8 @@
   function cleanName(s) { return validTitle(s).slice(0, 60); }
   function sane(o) {
     var s = defaults(); if (!isObj(o)) return s;
-    if (Array.isArray(o.vetrina)) { var seen = {}; s.vetrina = []; for (var i = 0; i < SLOTS; i++) { var it = validItem(o.vetrina[i]); if (it && !seen[it.t + ':' + it.id]) { seen[it.t + ':' + it.id] = 1; s.vetrina.push(it); } else s.vetrina.push(null); } }
-    if (typeof o.sfondoAnim === 'string' && BG_BY[o.sfondoAnim]) s.sfondoAnim = o.sfondoAnim;
+    if (Array.isArray(o.vetrina)) { var seen = {}; s.vetrina = []; for (var i = 0; i < SLOTS; i++) { var it = validItem(o.vetrina[i]); if (it && it.t === 'emblema' && gLocked('emx', Number(it.id.slice(1)))) it = null; if (it && !seen[it.t + ':' + it.id]) { seen[it.t + ':' + it.id] = 1; s.vetrina.push(it); } else s.vetrina.push(null); } }
+    if (typeof o.sfondoAnim === 'string' && BG_BY[o.sfondoAnim] && !gLocked('sfondo', o.sfondoAnim)) s.sfondoAnim = o.sfondoAnim;   /* M2: sfondo esclusivo di campagna non sbloccato → mai equipaggiato (sola lettura) */
     if (o.anim === 'statico' || o.anim === 'off' || o.anim === 'auto') s.anim = o.anim;
     if (isObj(o.titolo)) { if (o.titolo.modo === 'personale') s.titolo.modo = 'personale'; s.titolo.testo = validTitle(o.titolo.testo); if (s.titolo.modo === 'personale' && !s.titolo.testo) s.titolo.modo = 'ufficiale'; }
     if (isObj(o.origine)) { s.origine.univ = cleanName(o.origine.univ); s.origine.uid = typeof o.origine.uid === 'string' && ITEM_ID.test(o.origine.uid) ? o.origine.uid : ''; s.origine.luogo = cleanName(o.origine.luogo); s.origine.lid = typeof o.origine.lid === 'string' && ITEM_ID.test(o.origine.lid) ? o.origine.lid : ''; }
