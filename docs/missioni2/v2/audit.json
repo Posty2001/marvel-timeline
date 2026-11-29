@@ -1,0 +1,130 @@
+[
+ {
+  "n": "01_oggi",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 1461,
+  "sw": 390
+ },
+ {
+  "n": "02_fascicolo",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 849,
+  "sw": 390
+ },
+ {
+  "n": "03_campagne",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 1118,
+  "sw": 390
+ },
+ {
+  "n": "04_campagna_infinito",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 1189,
+  "sw": 390
+ },
+ {
+  "n": "05_capitolo",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 844,
+  "sw": 390
+ },
+ {
+  "n": "06_stagione_archivio",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 990,
+  "sw": 390
+ },
+ {
+  "n": "07_evoluzione",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 852,
+  "sw": 390
+ },
+ {
+  "n": "08_specializzazione",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 844,
+  "sw": 390
+ },
+ {
+  "n": "09_mandati_leggendari",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 844,
+  "sw": 390
+ },
+ {
+  "n": "10_ricompense",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 844,
+  "sw": 390
+ },
+ {
+  "n": "11_completamento",
+  "w": 390,
+  "ox": [],
+  "tap": [],
+  "h": 844,
+  "sw": 390
+ },
+ {
+  "n": "12_ipad_verticale_oggi",
+  "w": 820,
+  "ox": [],
+  "tap": [],
+  "h": 1180,
+  "sw": 820
+ },
+ {
+  "n": "13_ipad_orizzontale_campagne",
+  "w": 1180,
+  "ox": [],
+  "tap": [],
+  "h": 867,
+  "sw": 1180
+ },
+ {
+  "n": "14_ipad_orizzontale_evoluzione",
+  "w": 1180,
+  "ox": [],
+  "tap": [],
+  "h": 820,
+  "sw": 1180
+ },
+ {
+  "n": "15_ipad_splitview_2_3",
+  "w": 694,
+  "ox": [],
+  "tap": [],
+  "h": 820,
+  "sw": 694
+ },
+ {
+  "n": "16_ipad_splitview_1_3",
+  "w": 375,
+  "ox": [],
+  "tap": [],
+  "h": 820,
+  "sw": 375
+ }
+]

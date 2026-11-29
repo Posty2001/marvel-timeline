@@ -1,0 +1,134 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Missioni ed Evolution 2.0 — anteprima</title><style>
+@font-face{font-family:'LoraLocal';src:url('fonts/Lora-Variable.ttf');font-weight:400 700;font-style:normal}
+@font-face{font-family:'LoraLocal';src:url('fonts/Lora-Italic-Variable.ttf');font-weight:400 700;font-style:italic}
+@font-face{font-family:'PlexLocal';src:url('fonts/IBMPlexMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'PlexLocal';src:url('fonts/IBMPlexMono-Bold.ttf');font-weight:700}
+:root{--bg:#0b0a08;--pan:#17130e;--pan2:#1e1912;--line:#4a3f2f;--gold:#E3C79B;--amber:#F59A23;--fg:#f1e8d8;--dim:#a8997f;
+--cy:#4fd0ff;--vio:#b48ae0;--red:#ff5c5f;--ink:#1a1208;
+--serif:'Spectral','LoraLocal',Georgia,serif;--mono:'IBM Plex Mono','PlexLocal',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:#050403}
+body{font:15px/1.5 var(--serif);color:var(--fg);-webkit-font-smoothing:antialiased}
+.dev{position:relative;overflow:hidden;background:
+ radial-gradient(120% 60% at 50% -10%,#241a0e 0%,rgba(36,26,14,0) 60%),
+ radial-gradient(80% 50% at 100% 30%,rgba(79,208,255,.07),rgba(79,208,255,0) 70%),
+ radial-gradient(70% 40% at 0% 75%,rgba(180,138,224,.08),rgba(180,138,224,0) 70%),
+ linear-gradient(#0d0b08,#0b0a08)}
+.dev:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.5'/></svg>")}
+.in{position:relative;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 28px}
+.mono{font-family:var(--mono)}.dim{color:var(--dim)}
+h1,h2,h3,h4,p{margin:0}
+.top{display:flex;align-items:center;gap:10px;min-height:44px}
+.back{width:44px;height:44px;margin-left:-12px;display:grid;place-items:center;color:var(--gold)}
+.ttl{font:600 19px/1.2 var(--serif);letter-spacing:.005em}
+.kick{font:12px/1.3 var(--mono);color:var(--dim)}
+/* tab bar */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:10px 0 16px;border-radius:14px;background:rgba(30,25,18,.85);border:1px solid #2b2418;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.tabs a{min-height:46px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--dim);font:12px/1 var(--mono);text-decoration:none}
+.tabs a svg{width:18px;height:18px}
+.tabs a.on{background:linear-gradient(#2c2316,#241c11);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(227,199,155,.45),0 6px 14px rgba(0,0,0,.35)}
+.sec{font:12px/1.2 var(--mono);color:var(--dim);margin:20px 2px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec b{font:600 13px var(--mono);color:var(--gold)}
+/* fascicolo = modulo d'ufficio perforato */
+.fasc{position:relative;border-radius:10px;padding:14px 14px 14px 30px;margin-bottom:12px;border:1px solid #3a3022;
+ background:linear-gradient(180deg,#1d1810 0%,#16120c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 28px -14px rgba(0,0,0,.8)}
+.fasc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;border-right:1px dashed #3a3022;
+ background:radial-gradient(circle at 10px 50%,#0b0a08 3.6px,transparent 4.2px) 0 0/20px 24px repeat-y}
+.fasc.big{border-color:rgba(227,199,155,.55);background:linear-gradient(180deg,#241c11 0%,#17120b 100%);box-shadow:inset 0 1px 0 rgba(227,199,155,.2),0 0 0 1px rgba(227,199,155,.08),0 22px 40px -18px rgba(0,0,0,.9)}
+.fasc .num{position:absolute;right:12px;top:10px;font:11px var(--mono);color:var(--dim)}
+.fasc h3{font:600 20px/1.2 var(--serif);margin:2px 0 4px;padding-right:62px}
+.fasc p{color:#d9ccb2;font-size:14px;line-height:1.45}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.foot{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:9px;border-top:1px dashed #3a3022;font:12px var(--mono);color:var(--dim)}
+.foot b{color:var(--amber);font-weight:700}
+/* stati */
+.st{display:inline-flex;align-items:center;gap:6px;font:12px/1 var(--mono);padding:5px 8px;border-radius:999px;border:1px solid}
+.st svg{width:13px;height:13px}
+.st.ok{color:var(--gold);border-color:rgba(227,199,155,.55);background:rgba(227,199,155,.08)}
+.st.av{color:var(--cy);border-color:rgba(79,208,255,.5);background:rgba(79,208,255,.07)}
+.st.pr{color:var(--amber);border-color:rgba(245,154,35,.55);background:rgba(245,154,35,.08)}
+.st.lk{color:var(--dim);border-color:#4a3f2f;border-style:dashed}
+.st.sg{color:var(--vio);border-color:rgba(180,138,224,.5);background:rgba(180,138,224,.07)}
+/* nastro perforato */
+.tape{display:flex;gap:7px;align-items:center}
+.tape i{width:15px;height:15px;border-radius:50%;border:1.5px solid #5a4d38;display:block}
+.tape i.f{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 2px #17120b,0 0 0 3px rgba(227,199,155,.7)}
+.tape i.c{border-color:var(--amber);box-shadow:0 0 0 2px #17120b,0 0 0 3px rgba(245,154,35,.5)}
+/* passi */
+.step{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed #3a3022}
+.step:first-of-type{border-top:0}
+.step .dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #5a4d38;font:12px var(--mono);color:var(--dim)}
+.step.ok .dot{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.step.pr .dot{border-color:var(--amber);color:var(--amber)}
+.step.av .dot{border-color:var(--cy);color:var(--cy)}
+.step b{font:600 15px/1.3 var(--serif);display:block}
+.step small{display:block;font:12px/1.4 var(--mono);color:var(--dim);margin-top:2px}
+.step.ok b{color:#cdbf9f}
+.sect{display:inline-block;font:11px/1 var(--mono);padding:3px 6px;border-radius:4px;background:#241d12;border:1px solid #3a3022;color:#d6c7a8;margin-right:5px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(227,199,155,.6);color:var(--gold);background:rgba(227,199,155,.06);font:600 13px var(--mono);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:linear-gradient(#ecd3a6,#d9b983);color:var(--ink);border-color:#f0dcb4;box-shadow:0 10px 22px -10px rgba(227,199,155,.7)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:12px}
+.btn.wide{width:100%}
+/* timbro */
+.stamp{display:inline-block;border:2.5px solid var(--amber);color:var(--amber);font:700 15px var(--mono);letter-spacing:.14em;padding:3px 9px;border-radius:4px;transform:rotate(-7deg);background:rgba(245,154,35,.06);box-shadow:inset 0 0 0 1px rgba(245,154,35,.25)}
+.stamp.s{font-size:12px;padding:2px 7px;border-width:2px}
+/* copertine campagna */
+.hero{position:relative;border-radius:14px;overflow:hidden;border:1px solid #3a3022;background:#0e0c09;box-shadow:0 20px 40px -20px rgba(0,0,0,.9)}
+.hero svg.art{display:block;width:100%;height:100%}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,0) 25%,rgba(11,10,8,.78) 62%,#0d0b08 100%)}
+.hero .tx{position:absolute;left:16px;right:16px;bottom:14px}
+.hero .tx h3{font:600 26px/1.1 var(--serif);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.hero .tx .kick{margin-bottom:4px;color:#cdbf9f}
+.hero .tr{position:absolute;right:12px;top:12px}
+.pbar{height:6px;border-radius:3px;background:#251e13;overflow:hidden;margin-top:8px}.pbar b{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--gold))}
+.ring{--p:50;--c:var(--gold);width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#2a2216 0);display:grid;place-items:center;flex:none}
+.ring:after{content:attr(data-t);width:36px;height:36px;border-radius:50%;background:#14100a;display:grid;place-items:center;font:700 11px var(--mono);color:var(--fg)}
+/* capitoli */
+.chap{position:relative;display:grid;grid-template-columns:36px 1fr;gap:10px;padding-bottom:14px}
+.chap:before{content:"";position:absolute;left:17px;top:34px;bottom:-2px;border-left:2px dotted #4a3f2f}
+.chap:last-child:before{display:none}
+.chap .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--mono);border:1.5px solid #5a4d38;background:#14100a;color:var(--dim);position:relative;z-index:1}
+.chap.ok .n{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.chap.pr .n{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 4px rgba(245,154,35,.12)}
+.chap.av .n{border-color:var(--cy);color:var(--cy)}
+.chap.lk .n{border-style:dashed}
+.card{border-radius:12px;border:1px solid #33291c;background:linear-gradient(180deg,#1a150e,#15110b);padding:12px 12px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.card h4{font:600 16px/1.25 var(--serif);margin-bottom:3px}
+.card.lk{border-style:dashed;background:transparent}
+.redact{display:inline-block;height:11px;border-radius:2px;background:repeating-linear-gradient(135deg,#3a3022 0 5px,#2a2216 5px 10px);vertical-align:middle}
+/* griglie */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+/* emblemi / sigilli */
+.emb{display:block}.emb.glow{filter:drop-shadow(0 0 10px rgba(227,199,155,.35))}
+.seal10{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:12px 0 4px}
+.seal10 div{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 13px var(--mono);border:1.5px dashed #4a3f2f;color:var(--dim)}
+.seal10 div.f{border:2px solid var(--gold);color:var(--gold);background:radial-gradient(circle,#2c2112,#17120b);box-shadow:0 0 14px rgba(227,199,155,.22)}
+.seal10 div.n{border:2px solid var(--amber);color:var(--amber)}
+.spec{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid #3a3022;margin-bottom:12px;
+ background:radial-gradient(120% 140% at 0% 0%,var(--tint),rgba(0,0,0,0) 55%),linear-gradient(180deg,#1a150e,#14100a);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 28px -16px rgba(0,0,0,.85)}
+.spec h3{font:600 19px/1.15 var(--serif)}
+.chain{display:flex;gap:6px;margin:8px 0 6px;flex-wrap:wrap}
+.chain span{font:11px/1 var(--mono);padding:5px 7px;border-radius:999px;border:1px solid #4a3f2f;color:var(--dim)}
+.chain span.f{color:var(--ink);background:var(--c);border-color:var(--c);font-weight:700}
+.chain span.n{color:var(--c);border-color:var(--c)}
+.req{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed #3a3022;font:14px/1.3 var(--serif)}
+.req:first-child{border-top:0}
+.req .ck{width:20px;height:20px;border-radius:5px;border:1.5px solid #5a4d38;display:grid;place-items:center;font:700 12px var(--mono);color:var(--ink)}
+.req.ok .ck{background:var(--gold);border-color:var(--gold)}
+.req .v{font:12px var(--mono);color:var(--dim)}.req.ok .v{color:var(--gold)}
+.foil{border:1px solid transparent;background:linear-gradient(#17120b,#17120b) padding-box,linear-gradient(135deg,#f6dc9c,#8a6a35 40%,#f6dc9c 70%,#a67c3a) border-box;border-radius:14px}
+.rar{font:11px var(--mono);padding:3px 7px;border-radius:4px;border:1px solid}
+.rar.l{color:#f6dc9c;border-color:#f6dc9c}.rar.e{color:#ffb347;border-color:#ffb347}.rar.r{color:#b07bff;border-color:#b07bff}
+.xp{font:700 12px var(--mono);color:var(--amber)}
+.note{font:12px/1.5 var(--mono);color:var(--dim)}
+.scene{border-radius:12px;overflow:hidden;border:1px solid #3a3022;position:relative}
+.scene svg{display:block;width:100%;height:100%}
+.pd .in{padding:calc(env(safe-area-inset-top,0px) + 22px) 28px 32px}
+.pd .tabs{max-width:560px}
+.split{display:grid;gap:18px}
+.lvbar{display:flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--dim)}
+.lvbar .pbar{flex:1;margin-top:0}
+.pill{font:700 11px var(--mono);padding:3px 7px;border-radius:999px;background:#2a2216;color:var(--gold)}
+</style></head><body><div class="dev ph" id="dev" style="width:390px;min-height:844px"><div class="in"><div class="hero" style="height:300px;margin:-14px -16px 0;border-radius:0 0 18px 18px;border-width:0 0 1px 0"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Copertina infinito"><defs><linearGradient id="in" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3C79B"/><stop offset=".5" stop-color="#4fd0ff"/><stop offset="1" stop-color="#b48ae0"/></linearGradient><radialGradient id="ib" cx=".5" cy=".5" r=".8"><stop offset="0" stop-color="#17140f"/><stop offset="1" stop-color="#07070a"/></radialGradient></defs><rect width="400" height="300" fill="url(#ib)"/><circle cx="94.4" cy="30.9" r="0.81" fill="#fff" opacity="0.24"/><circle cx="26.6" cy="120.5" r="1.49" fill="#fff" opacity="0.63"/><circle cx="306.1" cy="66.6" r="1.00" fill="#fff" opacity="0.32"/><circle cx="69.1" cy="31.9" r="0.58" fill="#fff" opacity="0.71"/><circle cx="331.6" cy="242.0" r="1.34" fill="#fff" opacity="0.27"/><circle cx="123.9" cy="188.1" r="1.25" fill="#fff" opacity="0.66"/><circle cx="352.0" cy="26.0" r="1.09" fill="#fff" opacity="0.55"/><circle cx="202.4" cy="53.3" r="0.92" fill="#fff" opacity="0.20"/><circle cx="373.8" cy="259.6" r="1.01" fill="#fff" opacity="0.33"/><circle cx="363.5" cy="171.7" r="1.45" fill="#fff" opacity="0.66"/><circle cx="203.3" cy="124.2" r="1.08" fill="#fff" opacity="0.41"/><circle cx="64.5" cy="91.5" r="1.36" fill="#fff" opacity="0.18"/><circle cx="18.5" cy="187.9" r="0.66" fill="#fff" opacity="0.47"/><circle cx="188.5" cy="102.9" r="1.60" fill="#fff" opacity="0.27"/><circle cx="165.1" cy="60.8" r="1.12" fill="#fff" opacity="0.32"/><circle cx="142.3" cy="224.1" r="0.72" fill="#fff" opacity="0.49"/><circle cx="361.7" cy="30.3" r="0.38" fill="#fff" opacity="0.29"/><circle cx="306.1" cy="184.6" r="0.61" fill="#fff" opacity="0.35"/><circle cx="71.0" cy="137.7" r="0.36" fill="#fff" opacity="0.57"/><circle cx="358.4" cy="286.4" r="1.26" fill="#fff" opacity="0.73"/><circle cx="7.3" cy="86.7" r="1.56" fill="#fff" opacity="0.62"/><circle cx="164.2" cy="283.0" r="1.11" fill="#fff" opacity="0.64"/><circle cx="117.4" cy="57.4" r="0.88" fill="#fff" opacity="0.23"/><circle cx="152.7" cy="288.5" r="0.73" fill="#fff" opacity="0.16"/><circle cx="17.9" cy="50.9" r="1.32" fill="#fff" opacity="0.37"/><circle cx="116.1" cy="29.1" r="1.58" fill="#fff" opacity="0.40"/><circle cx="83.2" cy="17.8" r="0.37" fill="#fff" opacity="0.25"/><circle cx="270.7" cy="44.9" r="0.35" fill="#fff" opacity="0.44"/><circle cx="99.6" cy="299.3" r="0.46" fill="#fff" opacity="0.47"/><circle cx="309.5" cy="122.8" r="1.58" fill="#fff" opacity="0.44"/><circle cx="96.7" cy="123.2" r="0.35" fill="#fff" opacity="0.40"/><circle cx="99.4" cy="266.8" r="1.38" fill="#fff" opacity="0.45"/><circle cx="12.7" cy="76.3" r="0.62" fill="#fff" opacity="0.27"/><circle cx="92.6" cy="260.9" r="0.48" fill="#fff" opacity="0.18"/><circle cx="371.2" cy="169.6" r="1.59" fill="#fff" opacity="0.39"/><circle cx="360.4" cy="196.2" r="1.33" fill="#fff" opacity="0.60"/><circle cx="197.7" cy="27.9" r="0.57" fill="#fff" opacity="0.67"/><circle cx="359.9" cy="277.4" r="0.74" fill="#fff" opacity="0.54"/><circle cx="319.8" cy="192.7" r="1.36" fill="#fff" opacity="0.47"/><circle cx="261.9" cy="205.8" r="0.65" fill="#fff" opacity="0.70"/><circle cx="382.5" cy="22.3" r="1.56" fill="#fff" opacity="0.73"/><circle cx="267.3" cy="13.4" r="1.47" fill="#fff" opacity="0.23"/><circle cx="387.4" cy="200.2" r="0.38" fill="#fff" opacity="0.25"/><circle cx="254.1" cy="170.8" r="1.27" fill="#fff" opacity="0.71"/><circle cx="87.4" cy="1.0" r="1.50" fill="#fff" opacity="0.16"/><circle cx="350.6" cy="34.8" r="1.35" fill="#fff" opacity="0.62"/><circle cx="351.2" cy="165.2" r="1.44" fill="#fff" opacity="0.27"/><circle cx="268.6" cy="99.2" r="1.46" fill="#fff" opacity="0.61"/><circle cx="188.6" cy="157.9" r="0.33" fill="#fff" opacity="0.17"/><circle cx="237.8" cy="146.6" r="1.42" fill="#fff" opacity="0.51"/><path d="M80 105 C80 40 190 40 230 105 S380 170 380 105 S270 40 230 105 S80 170 80 105Z" fill="none" stroke="url(#in)" stroke-width="9" stroke-linecap="round" opacity=".95" transform="translate(-30 0)"/><path d="M80 105 C80 40 190 40 230 105 S380 170 380 105 S270 40 230 105 S80 170 80 105Z" fill="none" stroke="#f1e8d8" stroke-width="1.2" opacity=".6" transform="translate(-30 0)"/><circle cx="60" cy="78" r="9" fill="#E3C79B" opacity=".9"/><circle cx="60" cy="78" r="16" fill="#E3C79B" opacity=".16"/><circle cx="96" cy="52" r="9" fill="#F59A23" opacity=".9"/><circle cx="96" cy="52" r="16" fill="#F59A23" opacity=".16"/><circle cx="150" cy="50" r="9" fill="#ff5c5f" opacity=".9"/><circle cx="150" cy="50" r="16" fill="#ff5c5f" opacity=".16"/><circle cx="232" cy="76" r="9" fill="#b48ae0" opacity=".9"/><circle cx="232" cy="76" r="16" fill="#b48ae0" opacity=".16"/><circle cx="322" cy="132" r="9" fill="#4fd0ff" opacity=".9"/><circle cx="322" cy="132" r="16" fill="#4fd0ff" opacity=".16"/><circle cx="350" cy="100" r="9" fill="#8b93a1" opacity=".9"/><circle cx="350" cy="100" r="16" fill="#8b93a1" opacity=".16"/></svg><div class="scrim"></div><div class="top" style="position:absolute;left:16px;top:calc(env(safe-area-inset-top,0px) + 14px)"><a class="back" href="#" aria-label="Indietro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a></div><div class="tx"><div class="kick">Infinity Saga · N°041–092</div><h3>Operazione Infinito</h3><div class="row" style="margin-top:8px;gap:8px"><span class="st pr"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>Capitolo II di 5</span><span class="pill">+150 XP chiusura</span></div></div></div><p style="margin:16px 0 4px;color:#d9ccb2">Dieci titoli da una saga di cinquantadue, cinque dossier e un epilogo nell'Atlante. Scegli tu quali titoli.</p><div class="sec"><span>Capitoli</span><b>1 di 5</b></div><div class="chap ok"><div class="n">I</div><div class="card "><div class="row sp"><h4>Le origini</h4><span class="xp">+30 XP</span></div><div class="note" style="margin:4px 0 8px">N°041–050 · 2 titoli + dossier</div><span class="st ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Compiuto</span></div></div><div class="chap pr"><div class="n">II</div><div class="card "><div class="row sp"><h4>La squadra</h4><span class="xp">+30 XP</span></div><div class="note" style="margin:4px 0 8px">N°051–062 · 1 di 2 titoli, dossier</div><span class="st pr"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>In corso</span></div></div><div class="chap av"><div class="n">III</div><div class="card "><div class="row sp"><h4>La frattura</h4><span class="xp">+30 XP</span></div><div class="note" style="margin:4px 0 8px">N°063–078 · 2 titoli + dossier</div><span class="st av"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>Aperto</span></div></div><div class="chap lk"><div class="n">IV</div><div class="card lk"><div class="row sp"><h4>Verso la fine</h4><span class="xp">+30 XP</span></div><div class="note" style="margin:4px 0 8px">N°079–087</div><span class="st lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Chiuso</span></div></div><div class="chap lk"><div class="n">V</div><div class="card lk"><div class="row sp"><h4>Il dopo</h4><span class="xp">+30 XP</span></div><div class="note" style="margin:4px 0 8px">N°088–092 + epilogo</div><span class="st lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Chiuso</span></div></div><div class="sec"><span>Ricompensa esclusiva</span></div><div class="card foil" style="display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center"><svg class="emb glow" style="filter:drop-shadow(0 0 9px #E3C79B66)" width="60" height="60" viewBox="-2 -4 84 88" role="img" aria-label="Emblema"><circle cx="40" cy="40" r="37" fill="none" stroke="#E3C79B" stroke-width="1.4"/><circle cx="40" cy="40" r="32.5" fill="none" stroke="#E3C79B" stroke-width="3.2"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(0 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(30 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(60 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(90 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(120 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(150 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(180 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(210 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(240 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(270 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(300 40 40)"/><line x1="40" y1="1" x2="40" y2="8" stroke="#E3C79B" stroke-width="2" transform="rotate(330 40 40)"/><path d="M40 -1 l2.2 4.6 5 .7-3.7 3.5 .9 5-4.4-2.4-4.4 2.4 .9-5-3.7-3.5 5-.7z" fill="#E3C79B" transform="translate(0 0) scale(.5) translate(40 4)"/><polygon points="40,15 44.5,35.5 65,40 44.5,44.5 40,65 35.5,44.5 15,40 35.5,35.5" fill="#E3C79B" fill-opacity=".14" stroke="#E3C79B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#E3C79B" stroke-width="1.6" stroke-linecap="round" opacity=".8"><line x1="24" y1="24" x2="33" y2="33"/><line x1="56" y1="24" x2="47" y2="33"/><line x1="24" y1="56" x2="33" y2="47"/><line x1="56" y1="56" x2="47" y2="47"/></g><circle cx="40" cy="40" r="3.2" fill="#E3C79B"/><circle cx="24" cy="24" r="2.2" fill="#E3C79B"/><circle cx="56" cy="24" r="2.2" fill="#E3C79B"/><circle cx="56" cy="56" r="2.2" fill="#E3C79B"/></svg><div><h4>Archivista dell'Infinito</h4><small class="note">Titolo + emblema · sbloccati alla chiusura</small></div></div></div></div></body></html>

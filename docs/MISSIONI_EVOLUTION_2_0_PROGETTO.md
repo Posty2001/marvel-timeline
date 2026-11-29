@@ -6,6 +6,59 @@ Anteprima grafica: `docs/missioni2/anteprima.html` (con PNG in `docs/missioni2/a
 
 Convenzione: **[OPERATIVO]** funziona nel codice e si usa oggi · **[INCOMPLETO]** esiste ma non è collegato o ha un limite · **[PROGETTATO]** esiste solo in documenti. I numeri vengono dal codice (`index.html` build `20261129-1400-t91img`), non dai documenti storici. Ogni valore di bilanciamento di questo documento è una **proposta da approvare**, non una regola.
 
+
+---
+
+## REVISIONE 2 (29/11/2026, dopo la tua revisione) — prevale sulle parti in conflitto più sotto
+
+Stato: **ancora SOLO analisi e progettazione. M0 NON avviata, nessuna modifica al runtime.** Allegati: `docs/missioni2/CATALOGO_INIZIALE.md` (catalogo da approvare, M16), `docs/missioni2/SIMULAZIONI_XP.md` (simulazioni, `python3 tools/missioni2_sim.py --md …`), anteprime v2 in `docs/missioni2/v2/` (HTML + 16 PNG in `png/`, galleria `index`: generatore `python3 tools/missioni2_anteprime.py`). L'anteprima v1 (`docs/missioni2/anteprima.html`) è superata.
+
+### R2.1 Registro delle decisioni M1–M16 (come da tua revisione)
+| # | Decisione |
+|---|---|
+| M1 | approvata |
+| M2 | approvata: classiche mantenute, sostitute da 100 XP se l'originale non è raggiungibile, nessuna duplicazione |
+| M3 | **3 Rapporti/giorno da 5 XP, max 15/giorno**, separati dal tetto Atlas |
+| M4 | approvata in via preliminare (Ordine 100, capitoli 20–40, campagne 150; Road to Doomsday invariata) |
+| M5 | **nessun limite di 200**; le Stagioni contano classiche, sostitute, Ordini e campagne concluse, non i Rapporti (v. R2.3: proposta D-C sui capitoli) |
+| M6 | solo integrazioni additive con la Tessera (XP e ricompense in vetrina), nessun restyling |
+| M7 | Quiz: prestigio, progressione e XP indiretto **solo via Rapporti**; nessun XP diretto per partita; da correggere le diciture incompatibili (R2.4) |
+| M8 | Arcade: prestigio e progressione, nessun XP diretto, nessun confronto competitivo da dati locali non verificati |
+| M9 | approvata: ricompense nuove, additive, curate, tematiche, esclusive |
+| M10 | 4 specializzazioni tutte completabili, 3 sigilli + Variante Prima, requisiti diversificati e soglie calibrate (R2.5) |
+| M11 | priorità assoluta: verifica backup (R2.2); correzione progettata in M0 |
+| M12–M15 | approvate |
+| M16 | **da approvare: catalogo effettivo** (`CATALOGO_INIZIALE.md`) prima di qualunque sviluppo di funzioni |
+
+### R2.2 M11 — verifica backup: PERDITA CONFERMATA (riprodotta con test di andata e ritorno)
+- Il profilo esportabile/sincronizzabile (`PROFILE_OBJ_KEYS`/`PROFILE_STR_KEYS`) **non include** `marvel-ultimate-timeline-tessera-v2`, `tva-atlante-v2` (progressione Atlas), né i progressi di Quiz (`tvaquiz-lab-v1`, nessun backup proprio) e Arcade (backup proprio in `arcade-backup.js`, separato). Su dispositivo nuovo o dopo importazione di un profilo, queste chiavi **si perdono**; sullo stesso dispositivo restano. Reset totale: toglie solo le chiavi del profilo. Importazione: transazionale ma sostitutiva, richiede conferma.
+- **Correzione progettata per M0** (additiva, nessuna chiave rinominata): inserire nel profilo `missioni-v2` (nuova), `tessera-v2` e `tva-atlante-v2`, ciascuna con validatore/normalizzatore (whitelist) e test di esportazione/importazione prima/dopo su profili ricchi, vuoti e corrotti; copia `…-bak` prima di ogni migrazione; **escluse** foto locale e ritratti privati; Quiz: percorso di backup dedicato da decidere (oggi inesistente), Arcade: integrazione col backup esistente senza duplicarlo. Distinguere **backup manuale** (file) da **sync** (codice account): in entrambi il ledger Missioni è ad **unione solo-crescita** (mai sovrascrive progressi più avanzati). Dopo ogni importazione: nessuna ricompensa revocata, nessun doppio accredito.
+
+### R2.3 M5 — verifica del registro classico
+Confermato: `provaRicompensaMissione` mantiene `slice(-200)`; il contatore Stagioni è `floor(length/10)`, quindi **si ferma alla 20ª Stagione** e, soprattutto, le chiavi più vecchie (es. Road to Doomsday) possono uscire dal registro e **rischiare di essere riaccreditate**. Correzione (M0): nuovo ledger `marvel-ultimate-timeline-missioni-v2` senza limite, con migrazione da `ricompensate.length` e copia `…-bak`; il registro classico resta in sola lettura.
+Con la regola stretta (solo classiche/sostitute/Ordini/campagne concluse) la prima Stagione arriva al **giorno 21** (obiettivo 7–14 ✗); contando anche i **capitoli di campagna** arriva al giorno 14 (✓). Resta **decisione D-C** per te.
+
+### R2.4 M7 — diciture da correggere in fase di implementazione
+`quiz/index.html` (~r.3360) dice «non cambiano XP…»: va riscritta per riflettere XP indiretti tramite Rapporti e prestigio; verificare ogni testo che parli di XP/progressi Quiz e Arcade.
+
+### R2.5 Segnali affidabili, orologio, cambio dispositivo
+- **Sentinella**: istantanee di insiemi di ID (titoli visti, dossier, relazioni, partite…) confrontate in sola lettura, così le azioni si riconoscono **anche se la Centrale Operazioni non viene aperta**; ogni ID conta **una sola volta** (`consumed`), quindi nessun doppione per differenze di contatori.
+- **Orologio**: timestamp UTC + scarto fuso; tetti giornalieri su data di calendario reale; se l'orologio va avanti e viene corretto, il ledger solo-crescita non blocca né duplica; nessun blocco a tempo indeterminato. Cambio dispositivo/fuso: valgono unione del ledger e data di calendario locale.
+- **Ricompense permanenti ed XP**: mai revocate; non si rendono permanenti XP storici reversibili. Retroattività: capitoli = solo prestigio; sigilli e chiusure = XP una tantum.
+
+### R2.6 Filosofia dei tempi e soglie v2
+Riferimenti di bilanciamento (non attese obbligatorie) per un utente attivo: prima ricompensa 5–15 min · primo sigillo 1–3 g · prima campagna 3–7 g · prima specializzazione 7–14 g · prima Stagione 7–14 g · tutte le specializzazioni 30–45 g · tutte le campagne 30–60 g · Variante Prima 45–60 g · catalogo iniziale 60–90 g. Nessun blocco a tempo, nessun grinding, nessuna penalità per inattività, nessuna ricompensa da centinaia di azioni identiche, avanzamento parallelo, nessun reset stagionale del progresso permanente, nessun obbligo di rivedere le opere; chi usa di più finisce prima.
+Soglie v1 **respinte** (profilo regolare: prima specializzazione g.30, tutte g.118). **Soglie v2 proposte** (Provvisorio/Autorizzato/Certificato): Cronista 3/14/30 titoli (+ saghe, note, voti, episodi); Cartografo 6/30/70 dossier (+ universi, relazioni, gesti); Analista 1/5/12 partite (+ mondi); Agente sul Campo 1/3/5 completamenti (+ giochi). Esito simulato, profilo regolare: g.2 / 7 / 13 / 14 / 37 / 48 / 54 / 76 — **tutti i traguardi rispettano l'obiettivo** (tranne la Stagione con regola stretta, D-C). Altri profili (giorni, catalogo completo): occasionale 301, regolare 76, intensivo 45, veterano 79 (con riconoscimento retroattivo). Chi gioca 2 giorni a settimana impiega mesi: dichiarato, nessuna penalità.
+Catalogo iniziale (completabile) ≠ attività rinnovabili (Rapporti, Ordini, Stagioni) che restano dopo la padronanza. Inflazione: la Stagione +500 è la maggiore fonte rinnovabile → **D-B** tetto 300 XP/settimana su Rapporti+Ordine+sostitute, **D-D** +250 dalla 7ª Stagione (opzionale). Sensibilità ×0,7/×1,0/×1,5 in `SIMULAZIONI_XP.md`.
+
+### R2.7 Decisioni aperte per te
+D-A Arcade senza XP neppure indiretto (proposta prudente) · D-B tetto 300 XP/settimana · D-C capitoli di campagna nelle Stagioni · D-D Stagione +500 sempre o +250 dalla 7ª · D-E XP retroattivi dei sigilli (100 XP al veterano) e capitoli retroattivi solo prestigio · percorso di backup del Quiz · titoli di lavoro e campagna «Oltre il Tempo» (bozza) · **M16: approvazione del catalogo**.
+
+### R2.8 Revisione grafica
+Concetto mantenuto (ordini di servizio, fascicoli perforati, bobine, timbro) con identità più forte: scheda-modulo con perforazioni e timbri («URGENTE», «PRIORITÀ», «COMPIUTA»), nastro a bobine per i passi, **4 emblemi originali** (clessidra / rosa dei venti / cubo analitico / mirino) con **tre livelli di sigillo** (anello tratteggiato → puntinato → tacche → doppio anello stellato) e **Variante Prima** a quattro archi cromatici; **5 copertine cinematografiche originali** (ragnatela doppia, doppia elica, orologio frantumato, nastro infinito con 6 sfere, due mondi che si sovrappongono) con scrim e titolo; accenti oltre il marrone (ciano, viola, corallo dai token esistenti); stati completato/disponibile/in corso/bloccato/segreto (pill con icona + forma, mai solo colore); linea capitoli con numeri romani; anteprime sfondi esclusivi; timbro di completamento. **16 schermate**: iPhone (390×844 @3x) Oggi, Fascicolo, Campagne, Campagna dettaglio, Capitolo dettaglio, Stagione+Archivio sigillato, Evoluzione, Specializzazione, Mandati+Leggendari, Ricompense, Completamento; iPad verticale (820×1180), orizzontale Campagne master-detail e Evoluzione (1180×820), Split View 2/3 (694) e 1/3 (375).
+Audit su Chromium emulato: 0 overflow orizzontali, 0 bersagli < 44 px (tab, bottoni, indietro), contrasto minimo testo/sfondi **4,9:1** (≥ 4,5), inchiostro su oro 9,9–11,4:1. **Limiti dichiarati**: font Lora al posto di Spectral e IBM Plex Mono locale (sandbox senza rete; nell'app valgono i font reali); emulazione ≠ Safari/iPad reali (da collaudare); animazioni non incluse nelle anteprime statiche (nell'implementazione: solo transform/opacity, pausa fuori schermo, reduced-motion).
+**Rubrica 10 criteri (autovalutazione, giudizio finale tuo)**: identità visiva 9 · composizione 9 · tipografia 9 · coerenza cromatica 9 · gerarchia 9 · usabilità 9 · responsive 9 · animazioni 8 (non dimostrabili in statico) · cura dei dettagli 9 · accessibilità 9 → **media 8,9; sotto il 9 solo le animazioni, da verificare in M-fase grafica**. Non sostituisce collaudo e approvazione.
+
 ---
 
 ## 1. Analisi del sistema attuale

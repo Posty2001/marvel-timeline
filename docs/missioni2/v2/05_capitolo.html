@@ -1,0 +1,134 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Missioni ed Evolution 2.0 — anteprima</title><style>
+@font-face{font-family:'LoraLocal';src:url('fonts/Lora-Variable.ttf');font-weight:400 700;font-style:normal}
+@font-face{font-family:'LoraLocal';src:url('fonts/Lora-Italic-Variable.ttf');font-weight:400 700;font-style:italic}
+@font-face{font-family:'PlexLocal';src:url('fonts/IBMPlexMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'PlexLocal';src:url('fonts/IBMPlexMono-Bold.ttf');font-weight:700}
+:root{--bg:#0b0a08;--pan:#17130e;--pan2:#1e1912;--line:#4a3f2f;--gold:#E3C79B;--amber:#F59A23;--fg:#f1e8d8;--dim:#a8997f;
+--cy:#4fd0ff;--vio:#b48ae0;--red:#ff5c5f;--ink:#1a1208;
+--serif:'Spectral','LoraLocal',Georgia,serif;--mono:'IBM Plex Mono','PlexLocal',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:#050403}
+body{font:15px/1.5 var(--serif);color:var(--fg);-webkit-font-smoothing:antialiased}
+.dev{position:relative;overflow:hidden;background:
+ radial-gradient(120% 60% at 50% -10%,#241a0e 0%,rgba(36,26,14,0) 60%),
+ radial-gradient(80% 50% at 100% 30%,rgba(79,208,255,.07),rgba(79,208,255,0) 70%),
+ radial-gradient(70% 40% at 0% 75%,rgba(180,138,224,.08),rgba(180,138,224,0) 70%),
+ linear-gradient(#0d0b08,#0b0a08)}
+.dev:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.5'/></svg>")}
+.in{position:relative;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 28px}
+.mono{font-family:var(--mono)}.dim{color:var(--dim)}
+h1,h2,h3,h4,p{margin:0}
+.top{display:flex;align-items:center;gap:10px;min-height:44px}
+.back{width:44px;height:44px;margin-left:-12px;display:grid;place-items:center;color:var(--gold)}
+.ttl{font:600 19px/1.2 var(--serif);letter-spacing:.005em}
+.kick{font:12px/1.3 var(--mono);color:var(--dim)}
+/* tab bar */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:10px 0 16px;border-radius:14px;background:rgba(30,25,18,.85);border:1px solid #2b2418;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.tabs a{min-height:46px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--dim);font:12px/1 var(--mono);text-decoration:none}
+.tabs a svg{width:18px;height:18px}
+.tabs a.on{background:linear-gradient(#2c2316,#241c11);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(227,199,155,.45),0 6px 14px rgba(0,0,0,.35)}
+.sec{font:12px/1.2 var(--mono);color:var(--dim);margin:20px 2px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec b{font:600 13px var(--mono);color:var(--gold)}
+/* fascicolo = modulo d'ufficio perforato */
+.fasc{position:relative;border-radius:10px;padding:14px 14px 14px 30px;margin-bottom:12px;border:1px solid #3a3022;
+ background:linear-gradient(180deg,#1d1810 0%,#16120c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 28px -14px rgba(0,0,0,.8)}
+.fasc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:20px;border-right:1px dashed #3a3022;
+ background:radial-gradient(circle at 10px 50%,#0b0a08 3.6px,transparent 4.2px) 0 0/20px 24px repeat-y}
+.fasc.big{border-color:rgba(227,199,155,.55);background:linear-gradient(180deg,#241c11 0%,#17120b 100%);box-shadow:inset 0 1px 0 rgba(227,199,155,.2),0 0 0 1px rgba(227,199,155,.08),0 22px 40px -18px rgba(0,0,0,.9)}
+.fasc .num{position:absolute;right:12px;top:10px;font:11px var(--mono);color:var(--dim)}
+.fasc h3{font:600 20px/1.2 var(--serif);margin:2px 0 4px;padding-right:62px}
+.fasc p{color:#d9ccb2;font-size:14px;line-height:1.45}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.foot{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:9px;border-top:1px dashed #3a3022;font:12px var(--mono);color:var(--dim)}
+.foot b{color:var(--amber);font-weight:700}
+/* stati */
+.st{display:inline-flex;align-items:center;gap:6px;font:12px/1 var(--mono);padding:5px 8px;border-radius:999px;border:1px solid}
+.st svg{width:13px;height:13px}
+.st.ok{color:var(--gold);border-color:rgba(227,199,155,.55);background:rgba(227,199,155,.08)}
+.st.av{color:var(--cy);border-color:rgba(79,208,255,.5);background:rgba(79,208,255,.07)}
+.st.pr{color:var(--amber);border-color:rgba(245,154,35,.55);background:rgba(245,154,35,.08)}
+.st.lk{color:var(--dim);border-color:#4a3f2f;border-style:dashed}
+.st.sg{color:var(--vio);border-color:rgba(180,138,224,.5);background:rgba(180,138,224,.07)}
+/* nastro perforato */
+.tape{display:flex;gap:7px;align-items:center}
+.tape i{width:15px;height:15px;border-radius:50%;border:1.5px solid #5a4d38;display:block}
+.tape i.f{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 2px #17120b,0 0 0 3px rgba(227,199,155,.7)}
+.tape i.c{border-color:var(--amber);box-shadow:0 0 0 2px #17120b,0 0 0 3px rgba(245,154,35,.5)}
+/* passi */
+.step{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed #3a3022}
+.step:first-of-type{border-top:0}
+.step .dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #5a4d38;font:12px var(--mono);color:var(--dim)}
+.step.ok .dot{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.step.pr .dot{border-color:var(--amber);color:var(--amber)}
+.step.av .dot{border-color:var(--cy);color:var(--cy)}
+.step b{font:600 15px/1.3 var(--serif);display:block}
+.step small{display:block;font:12px/1.4 var(--mono);color:var(--dim);margin-top:2px}
+.step.ok b{color:#cdbf9f}
+.sect{display:inline-block;font:11px/1 var(--mono);padding:3px 6px;border-radius:4px;background:#241d12;border:1px solid #3a3022;color:#d6c7a8;margin-right:5px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(227,199,155,.6);color:var(--gold);background:rgba(227,199,155,.06);font:600 13px var(--mono);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:linear-gradient(#ecd3a6,#d9b983);color:var(--ink);border-color:#f0dcb4;box-shadow:0 10px 22px -10px rgba(227,199,155,.7)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:12px}
+.btn.wide{width:100%}
+/* timbro */
+.stamp{display:inline-block;border:2.5px solid var(--amber);color:var(--amber);font:700 15px var(--mono);letter-spacing:.14em;padding:3px 9px;border-radius:4px;transform:rotate(-7deg);background:rgba(245,154,35,.06);box-shadow:inset 0 0 0 1px rgba(245,154,35,.25)}
+.stamp.s{font-size:12px;padding:2px 7px;border-width:2px}
+/* copertine campagna */
+.hero{position:relative;border-radius:14px;overflow:hidden;border:1px solid #3a3022;background:#0e0c09;box-shadow:0 20px 40px -20px rgba(0,0,0,.9)}
+.hero svg.art{display:block;width:100%;height:100%}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,0) 25%,rgba(11,10,8,.78) 62%,#0d0b08 100%)}
+.hero .tx{position:absolute;left:16px;right:16px;bottom:14px}
+.hero .tx h3{font:600 26px/1.1 var(--serif);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.hero .tx .kick{margin-bottom:4px;color:#cdbf9f}
+.hero .tr{position:absolute;right:12px;top:12px}
+.pbar{height:6px;border-radius:3px;background:#251e13;overflow:hidden;margin-top:8px}.pbar b{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--gold))}
+.ring{--p:50;--c:var(--gold);width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#2a2216 0);display:grid;place-items:center;flex:none}
+.ring:after{content:attr(data-t);width:36px;height:36px;border-radius:50%;background:#14100a;display:grid;place-items:center;font:700 11px var(--mono);color:var(--fg)}
+/* capitoli */
+.chap{position:relative;display:grid;grid-template-columns:36px 1fr;gap:10px;padding-bottom:14px}
+.chap:before{content:"";position:absolute;left:17px;top:34px;bottom:-2px;border-left:2px dotted #4a3f2f}
+.chap:last-child:before{display:none}
+.chap .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--mono);border:1.5px solid #5a4d38;background:#14100a;color:var(--dim);position:relative;z-index:1}
+.chap.ok .n{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.chap.pr .n{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 4px rgba(245,154,35,.12)}
+.chap.av .n{border-color:var(--cy);color:var(--cy)}
+.chap.lk .n{border-style:dashed}
+.card{border-radius:12px;border:1px solid #33291c;background:linear-gradient(180deg,#1a150e,#15110b);padding:12px 12px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.card h4{font:600 16px/1.25 var(--serif);margin-bottom:3px}
+.card.lk{border-style:dashed;background:transparent}
+.redact{display:inline-block;height:11px;border-radius:2px;background:repeating-linear-gradient(135deg,#3a3022 0 5px,#2a2216 5px 10px);vertical-align:middle}
+/* griglie */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+/* emblemi / sigilli */
+.emb{display:block}.emb.glow{filter:drop-shadow(0 0 10px rgba(227,199,155,.35))}
+.seal10{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:12px 0 4px}
+.seal10 div{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 13px var(--mono);border:1.5px dashed #4a3f2f;color:var(--dim)}
+.seal10 div.f{border:2px solid var(--gold);color:var(--gold);background:radial-gradient(circle,#2c2112,#17120b);box-shadow:0 0 14px rgba(227,199,155,.22)}
+.seal10 div.n{border:2px solid var(--amber);color:var(--amber)}
+.spec{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid #3a3022;margin-bottom:12px;
+ background:radial-gradient(120% 140% at 0% 0%,var(--tint),rgba(0,0,0,0) 55%),linear-gradient(180deg,#1a150e,#14100a);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 28px -16px rgba(0,0,0,.85)}
+.spec h3{font:600 19px/1.15 var(--serif)}
+.chain{display:flex;gap:6px;margin:8px 0 6px;flex-wrap:wrap}
+.chain span{font:11px/1 var(--mono);padding:5px 7px;border-radius:999px;border:1px solid #4a3f2f;color:var(--dim)}
+.chain span.f{color:var(--ink);background:var(--c);border-color:var(--c);font-weight:700}
+.chain span.n{color:var(--c);border-color:var(--c)}
+.req{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed #3a3022;font:14px/1.3 var(--serif)}
+.req:first-child{border-top:0}
+.req .ck{width:20px;height:20px;border-radius:5px;border:1.5px solid #5a4d38;display:grid;place-items:center;font:700 12px var(--mono);color:var(--ink)}
+.req.ok .ck{background:var(--gold);border-color:var(--gold)}
+.req .v{font:12px var(--mono);color:var(--dim)}.req.ok .v{color:var(--gold)}
+.foil{border:1px solid transparent;background:linear-gradient(#17120b,#17120b) padding-box,linear-gradient(135deg,#f6dc9c,#8a6a35 40%,#f6dc9c 70%,#a67c3a) border-box;border-radius:14px}
+.rar{font:11px var(--mono);padding:3px 7px;border-radius:4px;border:1px solid}
+.rar.l{color:#f6dc9c;border-color:#f6dc9c}.rar.e{color:#ffb347;border-color:#ffb347}.rar.r{color:#b07bff;border-color:#b07bff}
+.xp{font:700 12px var(--mono);color:var(--amber)}
+.note{font:12px/1.5 var(--mono);color:var(--dim)}
+.scene{border-radius:12px;overflow:hidden;border:1px solid #3a3022;position:relative}
+.scene svg{display:block;width:100%;height:100%}
+.pd .in{padding:calc(env(safe-area-inset-top,0px) + 22px) 28px 32px}
+.pd .tabs{max-width:560px}
+.split{display:grid;gap:18px}
+.lvbar{display:flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--dim)}
+.lvbar .pbar{flex:1;margin-top:0}
+.pill{font:700 11px var(--mono);padding:3px 7px;border-radius:999px;background:#2a2216;color:var(--gold)}
+</style></head><body><div class="dev ph" id="dev" style="width:390px;min-height:844px"><div class="in"><div class="top"><a class="back" href="#" aria-label="Indietro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div><div class="kick">Operazione Infinito</div><div class="ttl">Capitolo II · La squadra</div></div></div><div class="scene" style="height:150px;margin:12px 0"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anteprima sfondo"><rect width="360" height="150" fill="#0a0d12"/><line x1="180.0" y1="75.0" x2="350" y2="75" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="327" y2="160" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="265" y2="222" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="180" y2="245" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="95" y2="222" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="33" y2="160" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="10" y2="75" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="33" y2="-10" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="95" y2="-72" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="180" y2="-95" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="265" y2="-72" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><line x1="180.0" y1="75.0" x2="327" y2="-10" stroke="#ff5c5f" stroke-width="1" opacity=".45"/><circle cx="180.0" cy="75.0" r="24" fill="none" stroke="#ff5c5f" stroke-width="1" opacity=".4"/><circle cx="180.0" cy="75.0" r="52" fill="none" stroke="#ff5c5f" stroke-width="1" opacity=".4"/><circle cx="180.0" cy="75.0" r="82" fill="none" stroke="#ff5c5f" stroke-width="1" opacity=".4"/><line x1="186.0" y1="75.0" x2="356" y2="75" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="333" y2="160" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="271" y2="222" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="186" y2="245" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="101" y2="222" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="39" y2="160" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="16" y2="75" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="39" y2="-10" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="101" y2="-72" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="186" y2="-95" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="271" y2="-72" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><line x1="186.0" y1="75.0" x2="333" y2="-10" stroke="#4fd0ff" stroke-width="1" opacity=".45"/><circle cx="186.0" cy="75.0" r="24" fill="none" stroke="#4fd0ff" stroke-width="1" opacity=".4"/><circle cx="186.0" cy="75.0" r="52" fill="none" stroke="#4fd0ff" stroke-width="1" opacity=".4"/><circle cx="186.0" cy="75.0" r="82" fill="none" stroke="#4fd0ff" stroke-width="1" opacity=".4"/></svg></div><article class="fasc big"><span class="num">N°051–062</span><div class="row sp" style="margin-bottom:8px"><span class="st pr"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>In corso</span><span class="xp">+30 XP</span></div><h3>Riunire la squadra</h3><p>Due titoli di questo blocco e un dossier di chi la compone. Scegli quelli che preferisci.</p></article><div class="sec"><span>Obiettivi · su due sezioni</span><b>2 / 3</b></div><div class="card"><div class="req ok"><span class="ck">✓</span><span>The Avengers (N°051)</span><span class="v"><span class="sect">Timeline</span></span></div><div class="req"><span class="ck"></span><span>Un secondo titolo tra N°052–062</span><span class="v"><span class="sect">Timeline</span></span></div><div class="req ok"><span class="ck">✓</span><span>Dossier di un membro della squadra</span><span class="v"><span class="sect">Atlante</span></span></div></div><div class="sec"><span>Titoli ancora scelta tua</span></div><div class="card" style="padding:4px 12px"><div class="req"><span class="ck"></span><span>Marvel One-Shot: Item 47</span><span class="v">N°052</span></div><div class="req"><span class="ck"></span><span>Iron Man 3</span><span class="v">N°053</span></div><div class="req"><span class="ck"></span><span>Thor: The Dark World</span><span class="v">N°055</span></div><div class="req"><span class="redact" style="width:150px"></span><span></span><span class="v">N°058 · futuro</span></div></div><p class="note" style="margin-top:10px">Se hai già visto un titolo, conta subito. Nessun contenuto da rivedere.</p></div></div></body></html>
