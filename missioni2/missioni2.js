@@ -33,47 +33,94 @@
   }
   var GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
   function dataIt(day) { var p = day.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return GIORNI[d.getUTCDay()] + ' ' + (+p[2]) + '/' + (+p[1]); }
-  function chip(txt, cls) { return el('span', cls, txt); }
-  function xpTxt(x, cap) { return cap ? '0 XP · tetto' : '+' + x + ' XP'; }
+  function xpTxt(x, cap) { return cap ? '0 XP' : '+' + x + ' XP'; }
+
+  /* ---- icone (tratto, 24×24, stesso linguaggio delle schede della Centrale) e destinazioni ---- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var IC = {
+    timeline: 'M5 4v16M5 7h9M5 12h14M5 17h7', episodi: 'M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 15.5zM10 8.5v5l4.2-2.5zM8 21h8',
+    atlante: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17',
+    quiz: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1 .9-1 1.6M12 16.8h.01',
+    tessera: 'M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5zM7.5 10h4M7.5 14h3M15.2 9.2a1.6 1.6 0 1 0 .01 0M13 15.6c.5-1.1 3.5-1.1 4 0',
+    lock: 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z', check: 'M5 12.5l4.5 4.5L19 7.5', go: 'M9 6l6 6-6 6', seal: 'M12 3l2.4 2.1 3.2-.2.9 3 2.7 1.8-1.1 3 1.1 3-2.7 1.8-.9 3-3.2-.2L12 21l-2.4-2.1-3.2.2-.9-3-2.7-1.8 1.1-3-1.1-3 2.7-1.8.9-3 3.2.2z'
+  };
+  function ico(name, cls) {
+    var s = D.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls);
+    var pa = D.createElementNS(NS, 'path'); pa.setAttribute('d', IC[name]); s.appendChild(pa); return s;
+  }
+  var DEST = { vis: 'timeline', nota: 'timeline', voto: 'timeline', pref: 'timeline', apriSaga: 'timeline', pre: 'timeline', epv: 'episodi', epr: 'episodi', epn: 'episodi',
+    dossier: 'atlante', hub: 'atlante', hubdone: 'atlante', rel: 'atlante', cp: 'atlante', pc: 'atlante', col: 'atlante', quiz: 'quiz', mondo: 'quiz', liv: 'quiz', sigq: 'quiz', tit: 'tessera', vet: 'tessera', voto2: 'timeline' };
+  var DEST_NOME = { timeline: 'Timeline', episodi: 'Episodi', atlante: 'Atlante', quiz: 'Quiz', tessera: 'Tessera' };
+  var TAB = { timeline: 'appTabTimeline', episodi: 'appTabTimeline', atlante: 'appTabAtlante', tessera: 'appTabTessera' };
+  function dest(k) { return DEST[k] || 'timeline'; }
+  function vai(d) {   /* collegamento diretto alla sezione in cui si completa la missione */
+    chiudi();
+    if (d === 'quiz') { try { W.location.href = './quiz/'; } catch (e) {} return; }
+    var b = D.getElementById(TAB[d]); if (b) b.click();
+  }
+  /* riga compatta: stato (completato / disponibile / bloccato) + icona di sezione + testo + esito o «Vai» */
+  function riga(o) {
+    var stato = o.done ? 'ok' : (o.bloccato ? 'lk' : 'av'), r = el(o.vai && !o.done && !o.bloccato ? 'button' : 'div', 'm2-r ' + stato);
+    if (r.tagName === 'BUTTON') { r.type = 'button'; r.setAttribute('aria-label', o.t + ' — vai a ' + DEST_NOME[o.d]); r.addEventListener('click', function () { vai(o.d); }); }
+    var st = el('span', 'm2-st'); st.appendChild(ico(o.done ? 'check' : (o.bloccato ? 'lock' : o.d))); if (o.n != null && !o.done && !o.bloccato && o.idx != null) st.appendChild(el('em', null, String(o.idx))); r.appendChild(st);
+    var tx = el('span', 'm2-tx'); tx.appendChild(el('span', 'm2-ti', o.t)); if (o.sub) tx.appendChild(el('small', null, o.sub)); r.appendChild(tx);
+    var dx = el('span', 'm2-dx');
+    if (o.done) { dx.appendChild(el('i', 'm2-xp', o.xpt || '')); dx.setAttribute('aria-label', 'Completata'); }
+    else if (o.bloccato) dx.appendChild(el('i', 'm2-lkt', o.cnt || ''));
+    else { if (o.cnt) dx.appendChild(el('i', 'm2-cnt', o.cnt)); if (o.xpt) dx.appendChild(el('i', 'm2-xp', o.xpt)); if (o.vai) dx.appendChild(ico('go', 'm2-arr')); }
+    r.appendChild(dx); return r;
+  }
+  function pips(n, max, cls, label) {
+    var w = el('span', 'm2-pips ' + (cls || '')); w.setAttribute('role', 'img'); w.setAttribute('aria-label', label);
+    for (var i = 0; i < max; i++) { var p = el('i', i < n ? 'f' : ''); if (i < n) p.appendChild(ico('seal')); w.appendChild(p); } return w;
+  }
 
   function disegna(v) {
     if (!body || !v) return; while (body.firstChild) body.removeChild(body.firstChild);
-    var top = el('div', 'm2-top'), back = el('button', 'm2-x'); back.type = 'button'; back.setAttribute('aria-label', 'Chiudi la Centrale Operazioni'); back.textContent = '‹'; back.style.fontSize = '30px'; back.addEventListener('click', chiudi);
-    var tt = el('div'); tt.appendChild(el('div', 'm2-kick', 'Centrale Operazioni')); tt.appendChild(el('div', 'm2-ttl', 'Oggi')); top.appendChild(back); top.appendChild(tt); body.appendChild(top);
-    body.appendChild(el('div', 'm2-note', dataIt(v.day) + ' · settimana ' + v.week.split('-W')[1]));
-    var cap = el('div', 'm2-cap'), l = el('div', 'm2-note', v.tetto.usati + '/' + v.tetto.max + ' XP questa settimana (Rapporti, Ordine, sostitute)'); cap.appendChild(l);
-    var bar = el('div', 'm2-bar'), i = el('i'); i.style.width = Math.min(100, Math.round(v.tetto.usati / v.tetto.max * 100)) + '%'; bar.appendChild(i); bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-valuenow', String(v.tetto.usati)); bar.setAttribute('aria-valuemax', String(v.tetto.max)); bar.setAttribute('aria-label', 'XP settimanali'); cap.appendChild(bar);
-    cap.appendChild(el('div', 'm2-note', v.tetto.restanti > 0 ? 'Raggiunto il tetto le missioni restano completabili e registrate, con 0 XP.' : 'Tetto raggiunto: le missioni restano completabili e vengono registrate con 0 XP.'));
-    body.appendChild(cap);
+    var top = el('div', 'm2-top'), back = el('button', 'm2-x'); back.type = 'button'; back.setAttribute('aria-label', 'Chiudi la Centrale Operazioni'); back.textContent = '‹'; back.addEventListener('click', chiudi);
+    var tt = el('div', 'm2-tt'); tt.appendChild(el('div', 'm2-kick', dataIt(v.day) + ' · settimana ' + v.week.split('-W')[1])); tt.appendChild(el('div', 'm2-ttl', 'Oggi'));
+    var wx = el('div', 'm2-wxp' + (v.tetto.restanti <= 0 ? ' full' : '')); wx.setAttribute('role', 'progressbar'); wx.setAttribute('aria-valuenow', String(v.tetto.usati)); wx.setAttribute('aria-valuemax', String(v.tetto.max)); wx.setAttribute('aria-label', 'XP settimanali delle missioni: ' + v.tetto.usati + ' su ' + v.tetto.max + '. Oltre il tetto le missioni restano completabili con 0 XP.');
+    var wl = el('span', null); wl.appendChild(el('b', null, String(v.tetto.usati))); wl.appendChild(D.createTextNode('/' + v.tetto.max + ' XP')); wx.appendChild(wl); var bar = el('s'), bi = el('i'); bi.style.width = Math.min(100, Math.round(v.tetto.usati / v.tetto.max * 100)) + '%'; bar.appendChild(bi); wx.appendChild(bar);
+    top.appendChild(back); top.appendChild(tt); top.appendChild(wx); body.appendChild(top);
     if (v.orologio === 'regressione' || v.orologio === 'riancorato') body.appendChild(el('div', 'm2-note', 'Orologio del dispositivo modificato: i crediti restano al sicuro e nessuno viene duplicato.'));
+    var grid = el('div', 'm2-grid'), colA = el('div', 'm2-col'), colB = el('div', 'm2-col'); grid.appendChild(colA); grid.appendChild(colB); body.appendChild(grid);
 
-    var s1 = el('div', 'm2-sec'); s1.appendChild(el('span', null, 'Rapporti del giorno')); s1.appendChild(el('b', null, v.rapFatti + '/' + v.rapMax)); body.appendChild(s1);
-    var seal = el('div', 'm2-seal'); seal.appendChild(el('i', v.sigillo.oggi ? 'f' : '')); seal.appendChild(el('span', null, v.sigillo.oggi ? 'Sigillo del giorno ottenuto (3 su 3) · ' + v.sigillo.settimana + '/' + v.sigillo.max + ' questa settimana' : 'Completa 3 Rapporti in un giorno per il sigillo · ' + v.sigillo.settimana + '/' + v.sigillo.max + ' questa settimana')); body.appendChild(seal);
-    if (!v.pronto && !v.rapporti.length) body.appendChild(el('div', 'm2-empty', 'Sto verificando i contenuti realmente disponibili (Episodi, Atlante, Quiz)…'));
-    else if (v.pronto && !v.rapporti.length) body.appendChild(el('div', 'm2-empty', 'Oggi non ci sono Rapporti realizzabili: hai già esplorato tutto ciò che è disponibile. Nessun Rapporto impossibile viene mai proposto: nuovi titoli, episodi e dati ne genereranno altri.'));
-    else if (v.pronto && v.rapporti.length < v.rapMax) body.appendChild(el('p', 'm2-note', 'Oggi sono realizzabili solo ' + v.rapporti.length + ' Rapporti: gli altri richiederebbero azioni non più disponibili.'));
-    v.rapporti.forEach(function (r) {
-      var f = el('article', 'm2-fasc' + (r.done ? ' ok' : '')); f.appendChild(el('span', 'm2-sect', r.sez)); f.appendChild(el('h3', null, r.t));
-      if (r.done) { var n = el('span', 'm2-num'); n.appendChild(chip('COMPIUTA', 'm2-stamp gold')); f.appendChild(n); }
-      var ft = el('div', 'm2-foot'); ft.appendChild(el('span', null, r.done ? 'Registrato' : 'Azione nuova richiesta')); var b = el('b', null, r.done ? xpTxt(r.xp, r.cap) : '+' + E.RAP_XP + ' XP'); ft.appendChild(b); f.appendChild(ft); body.appendChild(f);
-    });
-
+    /* ---- 1) ORDINE DELLA SETTIMANA: protagonista ---- */
     if (v.ordine) {
-      var s2 = el('div', 'm2-sec'); s2.appendChild(el('span', null, 'Ordine della settimana')); s2.appendChild(el('b', null, '+' + E.ORD_XP + ' XP')); body.appendChild(s2);
-      var o = v.ordine, f2 = el('article', 'm2-fasc big' + (o.done ? ' ok' : '')); f2.appendChild(el('span', 'm2-num', 'N°' + v.week.split('-W')[1])); f2.appendChild(el('h3', null, o.nome));
-      var fatti = o.passi.filter(function (p) { return p.have >= p.n; }).length;
-      o.passi.forEach(function (p, idx) { var ok = p.have >= p.n, row = el('div', 'm2-step ' + (ok ? 'ok' : (p.bloccato ? 'lk' : 'pr')));
-        row.appendChild(el('span', 'm2-dot', ok ? '✓' : String(idx + 1))); var tx = el('div'); tx.appendChild(el('b', null, p.t)); if (p.bloccato) tx.appendChild(el('small', 'm2-sub', 'Si apre dopo il passo precedente: ne usa il risultato')); row.appendChild(tx); row.appendChild(el('span', 'm2-cnt', p.have + '/' + p.n)); f2.appendChild(row); });
-      var ft2 = el('div', 'm2-foot'); ft2.appendChild(el('span', null, 'Passi ' + fatti + '/' + o.passi.length + (o.ordineSignificativo ? ' · l’ordine conta dove un passo usa il precedente' : ' · in qualunque ordine'))); ft2.appendChild(el('b', null, o.done ? xpTxt(o.xp, o.cap) : 'Ricompensa +' + E.ORD_XP + ' XP')); f2.appendChild(ft2);
-      if (o.done) { var st = el('span', 'm2-stamp gold', 'COMPIUTA'); st.style.marginTop = '8px'; f2.appendChild(st); } body.appendChild(f2);
-    }
-    if (!v.ordine && v.pronto) { var s2b = el('div', 'm2-sec'); s2b.appendChild(el('span', null, 'Ordine della settimana')); body.appendChild(s2b); body.appendChild(el('div', 'm2-empty', 'Questa settimana nessun Ordine di servizio è realizzabile con i contenuti disponibili: nessun obiettivo impossibile viene assegnato. Compare appena ci sono dati sufficienti.')); }
+      var o = v.ordine, f2 = el('article', 'm2-fasc big' + (o.done ? ' ok' : ''));
+      var hd = el('div', 'm2-hd'); hd.appendChild(el('span', 'm2-kk', 'Ordine della settimana')); var sc = el('span', 'm2-chip ' + (o.done ? 'ok' : 'pr'), o.done ? 'Compiuto' : 'In corso'); hd.appendChild(sc); f2.appendChild(hd);
+      f2.appendChild(el('h3', null, o.nome)); if (o.note) f2.appendChild(el('p', 'm2-lead', o.note));
+      var fatti = o.passi.filter(function (p) { return p.have >= p.n; }).length, primo = -1;
+      o.passi.forEach(function (p, i) { if (primo < 0 && !(p.have >= p.n) && !p.bloccato) primo = i; });
+      var lst = el('div', 'm2-steps');
+      o.passi.forEach(function (p, idx) {
+        var ok = p.have >= p.n, d = dest(p.kind), tt = p.t, sb = '', ix = tt.indexOf(': '); if (ix > 0) { sb = tt.slice(ix + 2); tt = tt.slice(0, ix); }   /* titolo breve + dettaglio in seconda riga */
+        lst.appendChild(riga({ done: ok, bloccato: !ok && p.bloccato, vai: !ok && !p.bloccato, d: d, t: tt, idx: idx + 1, n: p.n, cnt: p.n > 1 ? p.have + '/' + p.n : '', sub: !ok && p.bloccato ? 'Si apre dopo il passo precedente' : sb, xpt: '' }));
+      });
+      f2.appendChild(lst);
+      var ft2 = el('div', 'm2-foot'); var tp = el('span', 'm2-tape'); tp.setAttribute('role', 'img'); tp.setAttribute('aria-label', 'Passi ' + fatti + ' su ' + o.passi.length);
+      for (var q = 0; q < o.passi.length; q++) tp.appendChild(el('i', q < fatti ? 'f' : (q === primo ? 'c' : ''))); ft2.appendChild(tp);
+      ft2.appendChild(el('b', null, o.done ? xpTxt(o.xp, o.cap) : '+' + E.ORD_XP + ' XP')); f2.appendChild(ft2);
+      if (o.done) f2.appendChild(el('span', 'm2-stamp gold', 'COMPIUTO'));
+      colA.appendChild(f2);
+    } else if (v.pronto) colA.appendChild(el('div', 'm2-empty', 'Nessun Ordine realizzabile con i contenuti disponibili questa settimana: nessun obiettivo impossibile viene assegnato.'));
+
+    /* ---- 2) RAPPORTI DEL GIORNO: compatti, con i tre sigilli settimanali ---- */
+    var rp = el('section', 'm2-rap'), h1 = el('div', 'm2-hd');
+    var hl = el('span', 'm2-kk'); hl.appendChild(D.createTextNode('Rapporti del giorno')); hl.appendChild(el('em', null, v.rapFatti + '/' + v.rapMax)); h1.appendChild(hl);
+    var sg = el('span', 'm2-sg'); sg.appendChild(el('small', null, 'Sigilli')); sg.appendChild(pips(v.sigillo.settimana, v.sigillo.max, v.sigillo.oggi ? 'oggi' : '', 'Sigilli settimanali: ' + v.sigillo.settimana + ' su ' + v.sigillo.max + (v.sigillo.oggi ? ' (quello di oggi è ottenuto)' : ' (3 Rapporti in un giorno = 1 sigillo)'))); h1.appendChild(sg); rp.appendChild(h1);
+    if (!v.pronto && !v.rapporti.length) rp.appendChild(el('div', 'm2-empty', 'Verifico i contenuti realmente disponibili…'));
+    else if (v.pronto && !v.rapporti.length) rp.appendChild(el('div', 'm2-empty', 'Oggi non ci sono Rapporti realizzabili: ne arriveranno con nuovi titoli, episodi e dati.'));
+    v.rapporti.forEach(function (r) { rp.appendChild(riga({ done: r.done, vai: true, d: dest(r.k), t: r.t, xpt: r.done ? xpTxt(r.xp, r.cap) : '+' + E.RAP_XP + ' XP' })); });
+    if (v.pronto && v.rapporti.length && v.rapporti.length < v.rapMax) rp.appendChild(el('p', 'm2-note m2-few', 'Oggi ' + v.rapporti.length + ' Rapporti realizzabili.'));
+    colB.appendChild(rp);
+
+    /* ---- 3) sostitute (solo quando assegnate) ---- */
     if (v.sostitute.length) {
-      var s3 = el('div', 'm2-sec'); s3.appendChild(el('span', null, 'Missioni sostitutive')); body.appendChild(s3);
-      v.sostitute.forEach(function (s) { var f3 = el('article', 'm2-fasc' + (s.done ? ' ok' : '')); f3.appendChild(el('span', 'm2-sect', 'Al posto di: ' + s.nome)); f3.appendChild(el('h3', null, s.t));
-        var ft3 = el('div', 'm2-foot'); ft3.appendChild(el('span', null, s.have + '/' + s.n)); ft3.appendChild(el('b', null, s.done ? xpTxt(s.xp, s.cap) : '+' + E.SOST_XP + ' XP')); f3.appendChild(ft3); body.appendChild(f3); });
+      var sb = el('section', 'm2-rap'), h3 = el('div', 'm2-hd'); h3.appendChild(el('span', 'm2-kk', 'Missioni sostitutive')); sb.appendChild(h3);
+      v.sostitute.forEach(function (s) { sb.appendChild(riga({ done: s.done, vai: true, d: dest(s.k), t: s.t, sub: 'Al posto di: ' + s.nome, cnt: s.n > 1 ? s.have + '/' + s.n : '', xpt: s.done ? xpTxt(s.xp, s.cap) : '+' + E.SOST_XP + ' XP' })); });
+      colB.appendChild(sb);
     }
-    body.appendChild(el('p', 'm2-note', 'Le azioni si riconoscono da sole mentre usi l’app; le partite di Quiz al ritorno nell’app (valide se concluse nelle ultime 12 ore). Solo le azioni nuove contano: annullare e rifare non genera un secondo credito. Progressi e missioni assegnate sono salvati nel registro permanente.'));
   }
   function costruisci() {
     if (ov) return; ov = el('div', 'm2-ov'); ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Centrale Operazioni'); body = el('div', 'm2-in'); ov.appendChild(body); D.body.appendChild(ov);

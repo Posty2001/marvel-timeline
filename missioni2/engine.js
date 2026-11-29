@@ -272,7 +272,7 @@
     ctx = ctx || {}; var av = ctx.av || { rap: {}, chain: {}, sost: {} }, W = ctx.W;
     var t = M.effectiveNow(st, nowMs), day = M.dayKey(t.now, st.clock.tz), wk = M.isoWeek(day), ws = M.weekStatus(st, nowMs), X = indice(st, day, wk);
     var rap = [0, 1, 2].map(function (i) { var w = vinci(X.slot[i], function (x) { return x.m; }); return w && w.m !== '-' ? w.m : null; }).filter(Boolean).map(function (id) {
-      var m = modello(id) || { t: '', sez: '' }, e = st.ric['rap-' + day + '-' + id]; return { id: id, sez: m.sez, t: m.t, done: !!e, xp: e ? e.xp : RAP_XP, cap: !!(e && e.cap) }; });
+      var m = modello(id) || { t: '', sez: '' }, e = st.ric['rap-' + day + '-' + id]; return { id: id, sez: m.sez, k: m.k, t: m.t, done: !!e, xp: e ? e.xp : RAP_XP, cap: !!(e && e.cap) }; });
     var os = vinci(X.ord, function (x) { return x.c + '~' + x.par; }), ch = os && catena(os.c), ord = null;
     if (ch) {
       var P = ch.p.map(function () { return []; }); X.op.filter(function (o) { return o.c === ch.id; }).forEach(function (o) { if (P[o.s]) P[o.s].push(o.par); });
@@ -288,7 +288,7 @@
     }
     var sost = []; TIPI.forEach(function (tp) {
       var w = vinci(X.sost[tp], function (x) { return x.s; }); if (!w) return; var d = sostDef(w.s); if (!d) return; var L = (X.sp[tp] || []).filter(function (x) { return x.s === w.s; }), e = st.ric['sost-' + wk + '-' + tp];
-      sost.push({ tipo: tp, nome: TIPO_NOME[tp], id: d.id, t: d.t, n: d.n, have: Math.min(d.n, e ? d.n : L.length), done: !!e, xp: e ? e.xp : SOST_XP, cap: !!(e && e.cap) }); });
+      sost.push({ tipo: tp, nome: TIPO_NOME[tp], id: d.id, k: d.k, t: d.t, n: d.n, have: Math.min(d.n, e ? d.n : L.length), done: !!e, xp: e ? e.xp : SOST_XP, cap: !!(e && e.cap) }); });
     var sw = 0; Object.keys(st.ric).forEach(function (k) { if (k.indexOf('sigillo-') === 0 && st.ric[k].d && M.isoWeek(st.ric[k].d) === wk) sw++; });
     var D = st.days[day] || { rap: 0, xp: 0 };
     return { day: day, week: wk, rapporti: rap, rapFatti: D.rap, rapMax: RAP_N, ordine: ord, sostitute: sost, pronto: !!ctx.pronto,

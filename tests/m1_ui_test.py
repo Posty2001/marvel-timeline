@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     p.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); p.wait_for_timeout(600); p.evaluate("()=>document.getElementById('appTabTimeline').click()"); p.wait_for_timeout(1200)
     p.evaluate("(n)=>{var c=document.querySelector('.watch-check[data-item=\"'+n+'\"]');var d=c.closest('li.card-wrap').querySelector('details.card');var s=d.querySelector('summary');s.click()}", sel['nonIniz']); p.wait_for_timeout(3000)
     chk('10 apertura reale scheda di saga mai iniziata → T6 compiuto', xp(p) - x0 == 10, xp(p) - x0)
-    p.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); p.wait_for_timeout(600)
+    p.evaluate("()=>{if(window.tvaBack)tvaBack()}"); p.wait_for_timeout(500); p.evaluate("()=>document.getElementById('appTabAtlante').click()"); p.wait_for_timeout(800)
     p.evaluate("()=>document.getElementById('a2Entry').click()"); p.wait_for_timeout(800); p.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); p.wait_for_function("window.tvaA3Ctx&&window.tvaA3Ctx().api", timeout=30000)
     p.evaluate("()=>{var C=window.tvaA3Ctx();C.api.nav('a3',{a3:{v:'hub',id:'hub-groot'}})}"); p.wait_for_timeout(4500)
     chk('11 hub aperto da meno di 10 s: nessun credito (definizione provvisoria rispettata)', xp(p) - x0 == 10, xp(p) - x0)
@@ -73,5 +73,26 @@ with sync_playwright() as pw:
     p.evaluate(OFFER, ['Q1', 'Q4', 'X2']); p.evaluate("window.tvaM2.tick(true)"); x0 = xp(p)
     p.evaluate("""()=>{var now=Date.now();localStorage.setItem('tvaquiz-lab-v1',JSON.stringify({v:1,stats:{games:2,hist:[{ts:now,mode:'rapida',n:10,ok:5,pts:5},{ts:now-86400000*3,mode:'rapida',n:10,ok:10,pts:90}]},daily:{},campaign:{levels:{}}}))}""")
     p.wait_for_timeout(3200); chk('17 partita sotto l\'80% o vecchia: nessun credito (anti-sfruttamento e ripristini)', xp(p) - x0 == 0, xp(p) - x0)
+    b.close()
+    # ---------- 6) Quiz: partita giocata ORE DOPO l'ultima istantanea → conta (nessun limite di 12 ore) ----------
+    b, c, p = mk(pw)
+    p.evaluate(OFFER, ['Q1', 'Q4', 'X2']); p.evaluate("window.tvaM2.tick(true)"); x0 = xp(p)
+    p.evaluate("""()=>{var k='marvel-ultimate-timeline-missioni-v2-oggi',l=JSON.parse(localStorage.getItem(k)||'{}');l.q=l.q||{h:[],lv:{},pl:{},dd:[]};l.q.t=Date.now()-5*3600000;localStorage.setItem(k,JSON.stringify(l));
+      var now=Date.now();localStorage.setItem('tvaquiz-lab-v1',JSON.stringify({v:1,stats:{games:1,hist:[{ts:now-2*3600000,mode:'rapida',n:10,ok:9,pts:50}]},daily:{},campaign:{levels:{}}}))}""")
+    p.wait_for_timeout(3200); chk('18 partita valida conclusa ore dopo l\'ultima osservazione: conta (nessun vincolo delle 12 ore)', xp(p) - x0 == 5, xp(p) - x0)
+    b.close()
+    # ---------- 7) VETERANO: tutto visto, votato, annotato, nei preferiti → ancora 3 Rapporti realizzabili e un Ordine ----------
+    b, c, p = mk(pw)
+    nums = p.evaluate("window.marvelGetAltTimelineData().map(function(d){return ('000'+d.num).slice(-3)})"); b.close()
+    VET = {P + 'watched': {i: True for i in nums}, P + 'ratings': {i: 4 for i in nums}, P + 'notes': {i: 'n' for i in nums}, P + 'favorites': {i: True for i in nums}}
+    b, c, p = mk(pw, {k: json.dumps(v) for k, v in VET.items()}); p.wait_for_timeout(2500); p.evaluate("window.tvaM2.tick(true)"); p.wait_for_timeout(1000)
+    v = p.evaluate("window.tvaM2.vista()"); av = p.evaluate("window.tvaM2.contesto().av")
+    nrap = sum(1 for k, x in av['rap'].items() if x); tim = [k for k in ('T1','T2','T3','T4','T5','T6') if av['rap'][k]]
+    chk('19 veterano (nessun titolo da vedere/votare/annotare): 3 Rapporti realizzabili, nessuno sulla Timeline', len(v['rapporti']) == 3 and not tim and nrap >= 8, [v['rapporti'], nrap, tim])
+    chk('20 veterano: un Ordine settimanale fattibile e non basato su opere da rivedere', v['ordine'] is not None and all(pa['kind'] not in ('vis',) for pa in v['ordine']['passi']), v['ordine'])
+    # ---------- 8) missioni CLASSICHE: nessun completamento gratuito (saga/segreta già interamente viste a inizio settimana) ----------
+    p.evaluate("()=>{window.marvelUpdateMissioni()}"); p.wait_for_timeout(800)
+    bk = ls(p, P + 'missioni-xp-bonus') or {}; ric = bk.get('ricompensate', [])
+    chk('21 veterano: nessun +300 (saga) né +500 (segreta) senza nuove visioni', not any('-saga-' in k or '-segreta-' in k for k in ric), ric)
     b.close()
 print('\n%d superati, %d falliti' % (ok, bad)); sys.exit(1 if bad else 0)

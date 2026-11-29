@@ -8,7 +8,7 @@
   if (W.tvaM1Segnali) return;
   var D = W.document, E = W.tvaM1, LK = (E && E.LOC_KEY) || 'marvel-ultimate-timeline-missioni-v2-oggi';
   var P = 'marvel-ultimate-timeline-', NOREL = { copia: 1, segnaposto: 1, stessa_scheda: 1, correlato: 1 };
-  var MESI12 = 365, RECENTE_G = 7, QUIZ_FINESTRA = 12 * 3600 * 1000;
+  var MESI12 = 365, RECENTE_G = 7, QUIZ_TOL = 60000, QUIZ_REFRESH = 30000;   /* Quiz: conta ciò che è stato giocato DOPO l'ultima istantanea osservata (nessun limite di ore) */
   var raw = {}, prev = null, mondo = { idx: null, g: null, quiz: null, ep: null, t0: 0, fine: false }, coda = [], osserv = { atl: null }, t0 = Date.now();
 
   function isObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
@@ -119,15 +119,19 @@
   function leggiLoc() { try { var v = JSON.parse(W.localStorage.getItem(LK) || 'null'); return isObj(v) && isObj(v.q) ? v : { v: 2, q: null }; } catch (e) { return { v: 2, q: null }; } }
   function scriviLoc(l) { try { W.localStorage.setItem(LK, JSON.stringify(l)); } catch (e) {} }
   function quizEventi(l, c, nowMs) {
-    var ev = [], snap = { h: c.hist.map(function (g) { return g.ts; }).slice(-40), lv: c.lv, pl: c.pl, dd: Object.keys(c.dd).slice(-60) }, q = l.q;
+    var ev = [], snap = { h: c.hist.map(function (g) { return g.ts; }).slice(-40), lv: c.lv, pl: c.pl, dd: Object.keys(c.dd).slice(-60), t: nowMs }, q = l.q;
     if (!q) { l.q = snap; return { ev: ev, cambiato: true }; }
-    var recent = c.hist.some(function (g) { return nowMs - g.ts <= QUIZ_FINESTRA && nowMs - g.ts >= -3600000; });
-    var visti = set(q.h); c.hist.forEach(function (g) { if (!visti[g.ts] && nowMs - g.ts <= QUIZ_FINESTRA && validaQuiz(g)) ev.push({ k: 'quiz', id: 'g' + g.ts, g: {} }); });
+    /* una partita è «nuova» solo se non era nell'istantanea E conclusa dopo l'ultimo momento osservato: ripristini di backup, cambi di dispositivo e storie importate
+       (partite più vecchie dell'istantanea) non generano crediti, mentre una partita giocata ore dopo l'uscita dall'app conta regolarmente */
+    var t0q = typeof q.t === 'number' ? q.t : nowMs, nuova = function (g) { return g.ts >= t0q - QUIZ_TOL && g.ts <= nowMs + 3600000; };
+    var recent = c.hist.some(nuova);
+    var visti = set(q.h); c.hist.forEach(function (g) { if (!visti[g.ts] && nuova(g) && validaQuiz(g)) ev.push({ k: 'quiz', id: 'g' + g.ts, g: {} }); });
     if (recent) {
       Object.keys(c.lv).forEach(function (id) { if (c.lv[id] > 0 && !((q.lv || {})[id] > 0)) ev.push({ k: 'liv', id: id, g: {} }); });
       var man = mondo.quiz; if (man) man.worlds.forEach(function (w) { var np = 0, op = 0; w.levels.forEach(function (l2) { np += c.pl[l2.id] || 0; op += (q.pl || {})[l2.id] || 0; }); if (np > 0 && op === 0) ev.push({ k: 'mondo', id: w.id, g: {} }); });
       var ds = set(q.dd); Object.keys(c.dd).forEach(function (d) { if (!ds[d] && d === today()) ev.push({ k: 'sigq', id: d, g: {} }); });
     }
+    if (!ev.length && !recent && nowMs - t0q < QUIZ_REFRESH) { snap = q; return { ev: ev, cambiato: false }; }
     l.q = snap; return { ev: ev, cambiato: ev.length > 0 || JSON.stringify(q) !== JSON.stringify(snap) };
   }
 
@@ -252,10 +256,10 @@
     var qe = quizEventi(l, c, nowMs); ev = ev.concat(qe.ev); if (qe.cambiato) scriviLoc(l);
     return { ev: ev, ctx: contesto(c, st) };
   }
-  var cacheCtx = null, cacheT = 0, cacheDay = '';
+  var cacheCtx = null, cacheT = 0, cacheDay = '', cachePronto = false;
   function contesto(c, st) {
     var M = derivati(), now = Date.now(), pronto = !!M && mondo.fine;
-    if (!cacheCtx || now - cacheT > 15000 || cacheDay !== today()) { var d = disponibilita(c, st); cacheCtx = d; cacheT = now; cacheDay = today(); }
+    if (!cacheCtx || now - cacheT > 15000 || cacheDay !== today() || cachePronto !== !!pronto) { var d = disponibilita(c, st); cacheCtx = d; cacheT = now; cacheDay = today(); cachePronto = !!pronto; }   /* mai una disponibilità calcolata prima che i dati reali fossero caricati */
     var T = M ? M.tit : {};
     var Wn = { nomeTit: function (n) { return T[n] ? T[n].nome : n; }, nomeUni: function (u) { return M && M.unis[u] ? M.unis[u] : u; }, nomeSaga: function (h) { return M && M.nomeSaga[h] || 'saga'; } };
     return { pronto: !!pronto, av: cacheCtx.av, cls: cacheCtx.cls, saghe: cacheCtx.saghe, W: Wn };

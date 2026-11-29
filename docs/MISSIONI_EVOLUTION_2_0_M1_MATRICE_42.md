@@ -1,6 +1,6 @@
-# M1 — Matrice delle 42 attività (build 20261129-2000-m1b)
+# M1 — Matrice delle 42 attività (build 20261129-2230-m1c)
 
-Generata da `tvaM1.matrice()`. Stato: «Operativa ora» = segnale reale già osservabile nell'app; «Attivabile in M2» = dipende da un modulo non ancora esistente (nessun segnale simulato). **Nessuna attività dipende da M4.**
+Generata da `tvaM1.matrice()`. «Operativa ora» = segnale reale già osservabile nell'app; «Attivabile in M2» = dipende da un modulo non ancora esistente (nessun segnale simulato). **Nessuna attività dipende da M4.**
 
 ## Rapporto (24)
 
@@ -59,4 +59,4 @@ Generata da `tvaM1.matrice()`. Stato: «Operativa ora» = segnale reale già oss
 | S7 | Segui cinque relazioni nuove nel Nexus | Operativa ora | Atlante: relazioni seguite | Assegnata solo se la classica del tipo non è più raggiungibile e la sostitutiva è realizzabile | relazioni nuove | una volta per relazione; una per tipo e per settimana |
 | S8 | Esplora cinque dossier di artefatti o eventi | Operativa ora | Atlante: dossier esplorati di tipo artefatto/evento | Assegnata solo se la classica del tipo non è più raggiungibile e la sostitutiva è realizzabile | altri artefatti/eventi | una volta per dossier; una per tipo e per settimana |
 
-**Riepilogo:** 41 operative ora, 1 attivabile/i in M2.
+**Riepilogo:** 41 operative ora, 1 (S3) attivabile in M2 (dipendenza obbligatoria: Campagne).
