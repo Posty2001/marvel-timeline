@@ -116,6 +116,20 @@ Con le soglie della prima proposta (Cronista 10/40/100 titoli, Cartografo 10/60/
 - **Catalogo iniziale (finito)**: 5 campagne, 12 sigilli (4 specializzazioni × 3 livelli), 11 mandati permanenti (10 di volume + Assiduità a tempo, fuori dal catalogo), 8 voci di Archivio sigillato, 4 mandati leggendari incluso Variante Prima. Regolare: completo al giorno 61.
 - **Rinnovabili (restano dopo la padronanza)**: Rapporti del giorno, Ordine della settimana, sostitute, Stagioni (ciclo di nomi e titoli, nessun azzeramento dei progressi permanenti), missioni classiche finché c'è contenuto, XP Atlas, obiettivi personali e **nuove campagne/capitoli** che arrivano con ogni nuova uscita o espansione dei dati.
 
+## 8-bis. Veterano a esaurimento totale (m1d, 29/11)
+
+Profilo sintetico verificato nel browser (`tests/m1_veterani_test.py`) e sul motore (`tests/m1_engine_test.js`): tutti i 138 titoli visti/votati/annotati/preferiti, tutti i dossier esplorati, tutte le relazioni seguite, tutti gli hub e le 351 coppie di universi già consumati, tutti i livelli Quiz superati, sfida di oggi fatta, vetrina completa. Risultato: **0 modelli «a scorta»**; restano R1–R4 (rinnovabili), A7, Q1 e (dal giorno dopo) Q4 → **3 Rapporti al giorno sempre composti** (verificato su 60 giorni consecutivi) e un **Ordine rinnovabile** (O11–O14) a settimana.
+
+| Voce | Veterano a esaurimento totale | Note |
+|---|---|---|
+| Rapporti al giorno | 3 (15 XP) | solo consultazioni reali; un credito per modello e giorno |
+| Ordine a settimana | 1 rinnovabile (100 XP) | uno solo, nessuna rigenerazione |
+| Tetto settimanale | 300 XP (invariato) | 7 × 15 + 100 = 205 XP al massimo da Rapporti + Ordine |
+| Costo in tempo (stima, non misurata su utenti) | ≈ 4–6 min/giorno | 2 dossier/hub ≥ 10 s + 1 confronto 2 s; Ordine ≈ 8–12 min/settimana |
+| Segnali da Arcade | nessuno | verificato staticamente nel test |
+
+Il costo in tempo è una stima delle soglie (10 s / 2 s) più la navigazione: da **calibrare col collaudo reale**. Per i profili regolare e medio non cambia nulla: i rinnovabili entrano solo come riserva, quindi le simulazioni §3–§7 restano valide.
+
 ## 9. Sensibilità (profilo regolare, tutte le azioni per giorno attivo moltiplicate)
 
 | Ritmo | 1° sigillo | 1ª campagna | 1ª spec. | Tutte spec. | Tutte campagne | 1ª Stagione | Variante | Catalogo |

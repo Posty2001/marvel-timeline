@@ -137,19 +137,38 @@
 
   /* ---------- osservatori (Atlante e schede della Timeline) ---------- */
   function a3() { try { var C = W.tvaA3Ctx && W.tvaA3Ctx(); return C && C.api && C.api.ST && C.api.ST.a3 || null; } catch (e) { return null; } }
-  var vistaAtl = { key: '', since: 0, done: {} };
-  function osservaAtlante(nowMs, c) {
-    var s = a3(), key = '', ev = [];
+  var vistaAtl = { key: '', since: 0, done: {}, base: false }, vistaTit = { key: '', since: 0, done: {} };
+  function idCanon(id) { var r = mondo.idx && mondo.idx.redirect || {}; return r[id] || id; }
+  function osservaAtlante(nowMs, c, st) {
+    var s = a3(), key = '', ev = [], cons = st && st.cons || {};
     if (s && s.v === 'hub' && s.id) key = 'hub|' + s.id;
+    else if (s && s.v === 'dos' && s.id) key = 'dos|' + s.id;
     else if (s && s.v === 'cp' && s.ua && s.ub && s.ua !== s.ub) key = 'cp|' + [s.ua, s.ub].sort().join('|');
     else if (s && s.v === 'pc' && s.a && s.b && s.a !== s.b) { var out = D.querySelector('.a4-out'); if (out && out.children.length && !out.querySelector('.empty')) key = 'pc|' + [s.a, s.b].sort().join('|'); }
-    if (key !== vistaAtl.key) { vistaAtl.key = key; vistaAtl.since = nowMs; return ev; }
+    if (key !== vistaAtl.key || D.hidden) {   /* cambio di vista o schermata non visibile: la permanenza riparte da zero */
+      vistaAtl.key = D.hidden ? '' : key; vistaAtl.since = nowMs; vistaAtl.base = !!(key.indexOf('dos|') === 0 && (c.esp[s.id] || c.esp[idCanon(s.id)]));   /* «già esplorato» = lo era PRIMA di aprire la vista */
+      return ev;
+    }
     if (!key || vistaAtl.done[key]) return ev;
-    var tipo = key.split('|')[0], need = tipo === 'hub' ? 10000 : 2000; if (nowMs - vistaAtl.since < need) return ev;
+    var tipo = key.split('|')[0], need = tipo === 'hub' || tipo === 'dos' ? 10000 : 2000; if (nowMs - vistaAtl.since < need) return ev;
     vistaAtl.done[key] = 1; var M = derivati();
-    if (tipo === 'hub') ev.push({ k: 'hub', id: s.id, g: { tit: M && M.hubTit[s.id] || [] } });
-    else if (tipo === 'cp') { var vu = M ? visitedUnis(c.esp, M) : {}; ev.push({ k: 'cp', id: key.slice(3), g: { ua: s.ua, ub: s.ub, vA: !!vu[s.ua], vB: !!vu[s.ub] } }); }
+    if (tipo === 'hub') {
+      ev.push({ k: 'hub', id: s.id, g: { tit: M && M.hubTit[s.id] || [] } });
+      if (cons['r-hub:' + s.id] || c.hubdone[s.id]) ev.push({ k: 'rhub', id: s.id, g: {} });   /* rinnovabile: solo per un hub già esplorato (mai doppio credito con la prima visita) */
+    }
+    else if (tipo === 'cp') { var vu = M ? visitedUnis(c.esp, M) : {}; ev.push({ k: 'cp', id: key.slice(3), g: { ua: s.ua, ub: s.ub, vA: !!vu[s.ua], vB: !!vu[s.ub] } });
+      if (cons['r-cp:' + key.slice(3)]) ev.push({ k: 'rcp', id: key.slice(3), g: {} }); }
+    else if (tipo === 'dos') { if (vistaAtl.base) { var vv = M && (M.voci[s.id] || M.voci[idCanon(s.id)]); ev.push({ k: 'rdos', id: idCanon(s.id), g: { uni: vv && vv.u || '', tit: M && (M.app[idCanon(s.id)] || M.app[s.id]) || [] } }); } }
     else ev.push({ k: 'pc', id: key.slice(3), g: {} });
+    return ev;
+  }
+  /* Scheda di un titolo (pagina `td-page`) consultata ≥ 10 s con la schermata visibile: nessuna visione richiesta; solo saghe già iniziate (le altre sono il Rapporto «apri la scheda» a scorta) */
+  function osservaScheda(nowMs, c) {
+    var li = D.querySelector('li.card-wrap.td-page'), ck = li && !li.classList.contains('card-variant') && li.querySelector('.watch-check[data-item]'), n = ck ? ck.getAttribute('data-item') : '', ev = [];
+    if (n !== vistaTit.key || D.hidden) { vistaTit.key = D.hidden ? '' : n; vistaTit.since = nowMs; return ev; }
+    if (!n || vistaTit.done[n] || nowMs - vistaTit.since < 10000) return ev;
+    vistaTit.done[n] = 1; var M = derivati(), t = M && M.tit[n]; if (!t) return ev;
+    if ((M.sagaT[t.sagaH] || []).some(function (m) { return c.vis[m]; })) ev.push({ k: 'rtit', id: n, g: { num: n, anno: t.rel ? String(t.rel).slice(0, 4) : '' } });
     return ev;
   }
   /* L'app apre la scheda di un titolo come PAGINA (`li.card-wrap.td-page`): il <details> viene richiuso subito, quindi `toggle` non è il segnale reale.
@@ -197,6 +216,11 @@
     r.A1 = unexp.length > 0; r.A2 = hubLib.length > 0; r.A3 = unexpArt.length > 0; r.A4 = relNuove.length > 0; r.A5 = cpLib.length > 0; r.A6 = okM && unexp.length + Object.keys(c.col).length >= 1;
     r.A7 = okM && M.elig.length >= 2; r.A8 = unexpUniNuovo.length > 0; r.A9 = unexpRec.length > 0;
     r.Q1 = q.q1; r.Q2 = q.mondo; r.Q3 = q.liv; r.Q4 = q.sig; r.X1 = !!X1; r.X2 = tessV;
+    /* RINNOVABILI (riserva): disponibilità indipendente dalle scorte di contenuti unici (conta solo ciò che è già stato esplorato/visitato, mai ciò che resta da scoprire) */
+    var esplId = okM ? Object.keys(c.esp) : [], esplUni = {}; esplId.forEach(function (id) { var v = M.voci[id] || M.voci[idCanon(id)]; if (v && v.u) esplUni[v.u] = 1; });
+    var hubGia = okM && M.hubs.some(function (h) { return cons['r-hub:' + h.i] || c.hubdone[h.i]; }), cpGia = Object.keys(cons).some(function (k) { return k.indexOf('r-cp:') === 0; });
+    var anni = {}, titIniz = okT ? usc.filter(function (n) { return iniz(T[n].sagaH); }) : []; titIniz.forEach(function (n) { if (T[n].rel) anni[String(T[n].rel).slice(0, 4)] = 1; });
+    r.R1 = okM && esplId.length > 0; r.R2 = !!hubGia; r.R3 = okM && cpGia; r.R4 = titIniz.length > 0;
     if (!okM) ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9'].forEach(function (k) { r[k] = false; });
     if (!okT) ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'].forEach(function (k) { r[k] = false; });
     /* saghe in corso (≥1 titolo visto e ≥1 non visto) per l'Ordine «Saga in corso» */
@@ -218,6 +242,10 @@
       feas.O9 = saghe.length > 0 && unexp.length > 0;
       feas.O10 = hubLib.length > 0 && relNuove.length > 0 && cpLib.length > 0;
     }
+    feas.O11 = !!q.q1;
+    feas.O12 = okM && M.hubs.length > 0 && tutte.length >= 2 && M.elig.length >= 2;
+    feas.O13 = okM && M.hubs.length > 0 && Object.keys(esplUni).length >= 3;
+    feas.O14 = okM && okT && Object.keys(anni).length >= 3 && esplId.some(function (id) { return (M.app[idCanon(id)] || M.app[id] || []).length > 0; });
     E.CATENE.forEach(function (ch) { av.chain[ch.id] = !!feas[ch.id]; });
     var du2 = {}; unexpUniNuovo.forEach(function (v) { du2[v.u] = 1; });
     var s = av.sost; s.S1 = Object.keys(du2).length >= 3; s.S2 = okM && M.hubs.some(function (h) { return !c.hubdone[h.i]; }); s.S3 = false; s.S4 = senzaVoto.length >= 3; s.S5 = senzaNota.length >= 2; s.S6 = r.A7; s.S7 = relNuove.length >= 5; s.S8 = unexpArt.length >= 5;
@@ -252,7 +280,7 @@
     carica(); var c = leggi(), l = leggiLoc(), ev = coda.splice(0);
     if (!prev) { if (nowMs - t0 < 2500) return { ev: [], ctx: contesto(c, st), base: false }; prev = c; }
     else { var a = prev; ev = ev.concat(eventi(a, c, st)); prev = c; }
-    ev = ev.concat(osservaAtlante(nowMs, c));
+    ev = ev.concat(osservaAtlante(nowMs, c, st), osservaScheda(nowMs, c));
     var qe = quizEventi(l, c, nowMs); ev = ev.concat(qe.ev); if (qe.cambiato) scriviLoc(l);
     return { ev: ev, ctx: contesto(c, st) };
   }

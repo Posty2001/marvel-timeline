@@ -12,10 +12,11 @@ const roundtrip = st => M.sane(JSON.parse(JSON.stringify(st)));
 const ev = (k, id, g) => ({ k, id, g: g || {} });
 const xp = st => M.totalXp(st);
 
-t('catalogo: 24 Rapporti, 10 Ordini, 8 sostitute = 42 righe di matrice', () => {
-  assert.strictEqual(E.MODELLI.length, 24); assert.strictEqual(E.CATENE.length, 10); assert.strictEqual(E.SOST.length, 8); assert.strictEqual(E.matrice().length, 42);
-  const sez = {}; E.MODELLI.forEach(m => sez[m.sez] = (sez[m.sez] || 0) + 1); assert.deepStrictEqual(sez, { Timeline: 6, Episodi: 3, Atlante: 9, Quiz: 4, Tessera: 2 });
-  assert.strictEqual(new Set(E.MODELLI.map(m => m.id)).size, 24); E.CATENE.forEach(c => assert.strictEqual(c.p.length, 3));
+t('catalogo: 28 Rapporti (24 + 4 rinnovabili), 14 Ordini (10 + 4 rinnovabili), 8 sostitute = 50 righe di matrice', () => {
+  assert.strictEqual(E.MODELLI.length, 28); assert.strictEqual(E.CATENE.length, 14); assert.strictEqual(E.SOST.length, 8); assert.strictEqual(E.matrice().length, 50);
+  const sez = {}; E.MODELLI.forEach(m => sez[m.sez] = (sez[m.sez] || 0) + 1); assert.deepStrictEqual(sez, { Timeline: 7, Episodi: 3, Atlante: 12, Quiz: 4, Tessera: 2 });
+  assert.strictEqual(new Set(E.MODELLI.map(m => m.id)).size, 28); E.CATENE.filter(c => !c.rinn).forEach(c => assert.strictEqual(c.p.length, 3));
+  assert.deepStrictEqual(E.CATENE.filter(c => c.rinn).map(c => c.n), ['Protocollo conoscenza', 'Indagine multiversale', 'Revisione degli archivi', 'Analisi temporale']);
   const nonOra = E.matrice().filter(r => !/^Operativa ora/.test(r.stato)); assert.deepStrictEqual(nonOra.map(r => r.id), ['S3']);   /* solo la sostitutiva di campagna dipende da M2 */
 });
 t('offerta: deterministica, 3 sezioni diverse, mai impossibili, stabile nel registro (stato transitorio rigenerato = stessa offerta)', () => {
@@ -143,4 +144,69 @@ t('Tessera X1: al massimo un credito a settimana (titoli liberi non sfruttabili)
   const av = ALL(); Object.keys(av.rap).forEach(k => av.rap[k] = k === 'X1' || k === 'X2'); const c = ctx({ av }); const st = M.empty(); E.tick(M, st, c, [], T0);
   E.tick(M, st, c, [ev('tit', 'pa')], T0 + 1000); const x = xp(st); E.tick(M, st, c, [ev('tit', 'pb')], T0 + 2000); assert.strictEqual(xp(st), x, 'secondo titolo libero nella stessa settimana: nessun credito');
 });
+
+/* ================= RINNOVABILITÀ PER I VETERANI (build m1d) ================= */
+const SOLO = (ids, tipo) => { const a = ALL(); Object.keys(a[tipo]).forEach(k => a[tipo][k] = ids.indexOf(k) >= 0); return a; };
+const RINN_ID = () => E.MODELLI.filter(m => m.rinn).map(m => m.id);
+t('esaurimento totale: restano solo i modelli non legati a scorte (R1–R4, A7, Q1, Q4) e le tre offerte giornaliere sono comunque composte', () => {
+  const av = SOLO(['R1', 'R2', 'R3', 'R4', 'A7', 'Q1', 'Q4'], 'rap'); const sc = E.scegli(DAY, av.rap); assert.strictEqual(sc.length, 3);
+  for (let d = 0; d < 60; d++) { const day = new Date(Date.UTC(2026, 10, 30 + d)).toISOString().slice(0, 10); assert.strictEqual(E.scegli(day, av.rap).length, 3, 'giorno ' + day); }
+  const st = M.empty(); E.tick(M, st, ctx({ av }), [], T0); assert.strictEqual(E.vista(M, st, ctx({ av }), T0).rapporti.length, 3);
+});
+t('priorità: finché esistono modelli a scorta, i rinnovabili non vengono offerti (nessuna diluizione dell’esplorazione)', () => {
+  for (let d = 0; d < 40; d++) { const day = new Date(Date.UTC(2026, 10, 30 + d)).toISOString().slice(0, 10); E.scegli(day, ALL().rap).forEach(id => assert.ok(!E.modello(id).rinn, id + ' offerto con scorte disponibili')); }
+  const av = ALL(); Object.keys(av.rap).forEach(k => av.rap[k] = (k === 'Q1' || k === 'R1' || k === 'R2' || k === 'R3'));   /* una sola «a scorta» + riserve */
+  const sc = E.scegli(DAY, av.rap); assert.strictEqual(sc.length, 3); assert.ok(sc.indexOf('Q1') >= 0);
+});
+t('Rapporti rinnovabili: un credito per modello e giorno, si rinnovano il giorno dopo, mai doppi per lo stesso elemento nello stesso giorno', () => {
+  const av = SOLO(['R1', 'R2', 'R3'], 'rap'), c = ctx({ av }), st = M.empty(); E.tick(M, st, c, [], T0);
+  const crediti = (r) => r.crediti.filter(x => x.tipo === 'rapporto').length;
+  assert.strictEqual(crediti(E.tick(M, st, c, [ev('rdos', 'id-a', { uni: 'u1' })], T0 + 1000)), 1);
+  assert.strictEqual(crediti(E.tick(M, st, c, [ev('rdos', 'id-a', { uni: 'u1' })], T0 + 2000)), 0, 'stesso dossier, stesso giorno');
+  assert.strictEqual(crediti(E.tick(M, st, c, [ev('rdos', 'id-b', { uni: 'u2' })], T0 + 3000)), 0, 'secondo credito dello stesso modello nello stesso giorno');
+  const T1 = T0 + 86400000; E.tick(M, st, c, [], T1);
+  assert.strictEqual(E.vista(M, st, c, T1).rapporti.length, 3, 'nuova offerta il giorno dopo');
+  assert.strictEqual(crediti(E.tick(M, st, c, [ev('rdos', 'id-a', { uni: 'u1' })], T1 + 1000)), 1, 'lo stesso dossier si rinnova il giorno dopo');
+  assert.strictEqual(crediti(E.tick(M, st, c, [ev('rhub', 'hub-x')], T1 + 2000)), 1); assert.strictEqual(crediti(E.tick(M, st, c, [ev('rhub', 'hub-y')], T1 + 3000)), 0);
+});
+t('Rapporti rinnovabili: dopo l’intera giornata 3 completamenti = sigillo, e il giorno successivo si ripete', () => {
+  const av = SOLO(['R1', 'R2', 'R3', 'R4'], 'rap'), c = ctx({ av }), st = M.empty(); let T = T0;
+  for (let d = 0; d < 3; d++) {
+    E.tick(M, st, c, [], T); const v = E.vista(M, st, c, T); assert.strictEqual(v.rapporti.length, 3);
+    const evs = v.rapporti.map(r => ev({ R1: 'rdos', R2: 'rhub', R3: 'rcp', R4: 'rtit' }[r.id], 'e' + r.id, { uni: 'u', tit: ['001'], anno: '2020' }));
+    E.tick(M, st, c, evs, T + 1000); const v2 = E.vista(M, st, c, T + 1000); assert.strictEqual(v2.rapFatti, 3, 'giorno ' + d); assert.strictEqual(v2.sigillo.oggi, true);
+    T += 86400000;
+  }
+});
+const CATENA_EV = {
+  O11: [ev('quiz', 'g1'), ev('quiz', 'g2'), ev('quiz', 'g3'), ev('sigq', '2026-11-30')],
+  O12: [ev('cp', 'a|b'), ev('cp', 'c|d'), ev('hub', 'h1'), ev('pc', 'x|y')],
+  O13: [ev('rdos', 'i1', { uni: 'u1' }), ev('rdos', 'i2', { uni: 'u2' }), ev('rdos', 'i3', { uni: 'u3' }), ev('hub', 'h1')],
+  O14: [ev('rtit', '001', { anno: '2008' }), ev('rtit', '002', { anno: '2012' }), ev('rtit', '003', { anno: '2019' }), ev('rdos', 'i1', { tit: ['001'] })]
+};
+['O11', 'O12', 'O13', 'O14'].forEach(id => t('Ordine rinnovabile ' + id + ': scelto solo come riserva, completabile con sole consultazioni reali, 100 XP una volta, UNO a settimana', () => {
+  const av = ALL(); Object.keys(av.chain).forEach(k => av.chain[k] = k === id); Object.keys(av.rap).forEach(k => av.rap[k] = false); const c = ctx({ av }), st = M.empty();
+  E.tick(M, st, c, [], T0); const v = E.vista(M, st, c, T0); assert.strictEqual(v.ordine.id, id);
+  const r = E.tick(M, st, c, CATENA_EV[id], T0 + 1000); assert.strictEqual(r.crediti.filter(x => x.tipo === 'ordine').length, 1); assert.strictEqual(xp(st), 100);
+  E.tick(M, st, c, CATENA_EV[id].map(e => Object.assign({}, e, { id: e.id + 'bis' })), T0 + 2000); assert.strictEqual(xp(st), 100, 'nessun secondo credito nella stessa settimana');
+  assert.strictEqual(Object.keys(st.ric).filter(k => k.indexOf('ord-') === 0).length, 1);
+  const T1 = T0 + 7 * 86400000; E.tick(M, st, c, [], T1); assert.strictEqual(E.vista(M, st, c, T1).ordine.done, false, 'si rinnova la settimana dopo');
+}));
+t('Ordini rinnovabili: mai preferiti ai «a scorta»; con più rinnovabili fattibili ne è scelto UNO', () => {
+  for (let w = 0; w < 30; w++) { const wk = M.isoWeek(new Date(Date.UTC(2026, 10, 30 + 7 * w)).toISOString().slice(0, 10)); const c = E.scegliCatena(wk, ALL()); assert.ok(c && !c.rinn, 'settimana ' + wk); }
+  const av = ALL(); Object.keys(av.chain).forEach(k => av.chain[k] = E.catena(k).rinn); const c = E.scegliCatena(WK, av); assert.ok(c && c.rinn);
+  const none = ALL(); Object.keys(none.chain).forEach(k => none.chain[k] = false); assert.strictEqual(E.scegliCatena(WK, none), null);
+});
+t('Ordini rinnovabili: nessun passo usa voti, note, preferiti, visioni, collezioni, vetrina o segnali di gioco diversi dal Quiz', () => {
+  const vietati = ['vis', 'nota', 'voto', 'pref', 'col', 'tit', 'vet', 'epv', 'epr', 'epn', 'apriSaga', 'mondo', 'liv', 'campCap'];
+  E.CATENE.filter(c => c.rinn).forEach(c => c.p.forEach(p => assert.ok(vietati.indexOf(p.k) < 0, c.id + ' usa ' + p.k)));
+  E.MODELLI.filter(m => m.rinn).forEach(m => assert.ok(vietati.indexOf(m.k) < 0, m.id + ' usa ' + m.k));
+});
+t('nessun credito da Arcade: i segnali leggono solo chiavi note e nessuna chiave Arcade', () => {
+  const fs = require('fs'), src = fs.readFileSync(__dirname + '/../missioni2/segnali.js', 'utf8') + fs.readFileSync(__dirname + '/../missioni2/engine.js', 'utf8');
+  const chiavi = (src.match(/rd\((?:P \+ )?'[^']+'\)/g) || []); assert.ok(chiavi.length > 5); chiavi.forEach(k => assert.ok(!/arcade/i.test(k), k));
+  assert.ok(!/localStorage\.getItem\([^)]*arcade/i.test(src)); assert.ok(!/arcade\//i.test(src.replace(/\/\*[\s\S]*?\*\//g, '')));
+  assert.ok(!/fetch\(['"][^'"]*arcade/i.test(src));
+});
+
 console.log('\n' + n + ' prove superate');

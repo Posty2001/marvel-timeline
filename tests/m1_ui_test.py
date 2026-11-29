@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     b, c, p = mk(pw)
     ctx = p.evaluate("()=>{var c=window.tvaM2.contesto();return {pronto:c.pronto,av:c.av,cls:c.cls,saghe:c.saghe}}")
     v = p.evaluate("window.tvaM2.vista()")
-    chk('1 dati reali caricati (pronto) e catalogo 24/10 con disponibilità calcolata', ctx['pronto'] and len(ctx['av']['rap']) == 24 and len(ctx['av']['chain']) == 10 and len(ctx['av']['sost']) == 8)
+    chk('1 dati reali caricati (pronto) e catalogo 28/14 con disponibilità calcolata', ctx['pronto'] and len(ctx['av']['rap']) == 28 and len(ctx['av']['chain']) == 14 and len(ctx['av']['sost']) == 8)
     chk('2 ogni Rapporto offerto è realizzabile oggi (mai impossibile)', len(v['rapporti']) >= 1 and all(ctx['av']['rap'][r['id']] for r in v['rapporti']), v['rapporti'])
     chk('3 se c\'è un Ordine, la sua catena è fattibile e i legami sono dichiarati', (v['ordine'] is None) or ctx['av']['chain'][v['ordine']['id']])
     chk('4 S3 (campagne, M2) mai assegnata', all(s['id'] != 'S3' for s in v['sostitute']))

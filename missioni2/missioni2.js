@@ -49,7 +49,7 @@
     var pa = D.createElementNS(NS, 'path'); pa.setAttribute('d', IC[name]); s.appendChild(pa); return s;
   }
   var DEST = { vis: 'timeline', nota: 'timeline', voto: 'timeline', pref: 'timeline', apriSaga: 'timeline', pre: 'timeline', epv: 'episodi', epr: 'episodi', epn: 'episodi',
-    dossier: 'atlante', hub: 'atlante', hubdone: 'atlante', rel: 'atlante', cp: 'atlante', pc: 'atlante', col: 'atlante', quiz: 'quiz', mondo: 'quiz', liv: 'quiz', sigq: 'quiz', tit: 'tessera', vet: 'tessera', voto2: 'timeline' };
+    dossier: 'atlante', hub: 'atlante', hubdone: 'atlante', rel: 'atlante', cp: 'atlante', pc: 'atlante', col: 'atlante', quiz: 'quiz', mondo: 'quiz', liv: 'quiz', sigq: 'quiz', rdos: 'atlante', rhub: 'atlante', rcp: 'atlante', rtit: 'timeline', tit: 'tessera', vet: 'tessera', voto2: 'timeline' };
   var DEST_NOME = { timeline: 'Timeline', episodi: 'Episodi', atlante: 'Atlante', quiz: 'Quiz', tessera: 'Tessera' };
   var TAB = { timeline: 'appTabTimeline', episodi: 'appTabTimeline', atlante: 'appTabAtlante', tessera: 'appTabTessera' };
   function dest(k) { return DEST[k] || 'timeline'; }

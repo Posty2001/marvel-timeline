@@ -1,8 +1,8 @@
-# M1 — Matrice delle 42 attività (build 20261129-2230-m1c)
+# M1 — Matrice delle 50 attività (build 20261129-2330-m1d)
 
-Generata da `tvaM1.matrice()`. «Operativa ora» = segnale reale già osservabile nell'app; «Attivabile in M2» = dipende da un modulo non ancora esistente (nessun segnale simulato). **Nessuna attività dipende da M4.**
+Generata da `tvaM1.matrice()`. 42 attività del catalogo m1c + 8 **rinnovabili** (4 Rapporti di riserva R1–R4 e 4 Ordini O11–O14) per i veterani. «Operativa ora» = segnale reale già osservabile nell’app; «Attivabile in M2» = dipende da un modulo non ancora esistente (nessun segnale simulato). **Nessuna attività dipende da M4; nessuna attività riceve segnali da Arcade.**
 
-## Rapporto (24)
+## Rapporto (28)
 
 | ID | Attività | Stato | Fonte del segnale | Disponibilità | Alternativa | Anti-farming |
 |---|---|---|---|---|---|---|
@@ -30,8 +30,12 @@ Generata da `tvaM1.matrice()`. «Operativa ora» = segnale reale già osservabil
 | Q4 | Apri il Sigillo giornaliero del Quiz | Operativa ora | Quiz: sfida giornaliera completata (istantanea) | Offerta solo se esiste almeno un’azione nuova realizzabile oggi (dati reali) | solo se la sfida di oggi è disponibile | una volta per giorno |
 | X1 | Scegli o cambia il titolo in vetrina | Operativa ora | Tessera: titolo (tessera-v2) | Offerta solo se esiste almeno un’azione nuova realizzabile oggi (dati reali) | titoli mai usati | una volta per titolo mai usato; max una volta per settimana |
 | X2 | Aggiungi un elemento alla vetrina | Operativa ora | Tessera: vetrina (tessera-v2) | Offerta solo se esiste almeno un’azione nuova realizzabile oggi (dati reali) | solo se hai elementi sbloccati mai usati | una volta per elemento mai usato; togli/rimetti non rigenera |
+| R1 | Rileggi un dossier già esplorato | Operativa ora (rinnovabile, riserva) | Atlante: dossier già esplorato prima dell’apertura, consultato ≥ 10 s (stato della vista, sola lettura) | Riserva: offerta solo quando i modelli a scorta non bastano a comporre tre Rapporti; non dipende da scorte di contenuti | sempre disponibile finché esiste un dossier esplorato | un credito per (giorno, dossier); max un Rapporto per modello e per giorno |
+| R2 | Rivisita un hub già esplorato | Operativa ora (rinnovabile, riserva) | Atlante: vista hub osservata (≥ 10 s) di un hub già esplorato | Riserva: offerta solo quando i modelli a scorta non bastano a comporre tre Rapporti; non dipende da scorte di contenuti | sempre disponibile finché esiste un hub già esplorato | un credito per (giorno, hub) |
+| R3 | Ripeti un confronto tra universi già confrontati | Operativa ora (rinnovabile, riserva) | Atlante: vista Confronto osservata (≥ 2 s) di una coppia già confrontata | Riserva: offerta solo quando i modelli a scorta non bastano a comporre tre Rapporti; non dipende da scorte di contenuti | sempre disponibile finché esiste una coppia già confrontata | un credito per (giorno, coppia) |
+| R4 | Consulta la scheda di un titolo di una saga già iniziata | Operativa ora (rinnovabile, riserva) | Timeline: scheda aperta (pagina del titolo) e consultata ≥ 10 s, schermata visibile; nessuna visione richiesta | Riserva: offerta solo quando i modelli a scorta non bastano a comporre tre Rapporti; non dipende da scorte di contenuti | sempre disponibile (basta consultare, non rivedere) | un credito per (giorno, titolo) |
 
-## Ordine (10)
+## Ordine (14)
 
 | ID | Attività | Stato | Fonte del segnale | Disponibilità | Alternativa | Anti-farming |
 |---|---|---|---|---|---|---|
@@ -45,6 +49,10 @@ Generata da `tvaM1.matrice()`. «Operativa ora» = segnale reale già osservabil
 | O8 | Uscita recente: un titolo di uscita recente → un dossier collegato → una nota | Operativa ora | Segnali dei passi (v. Rapporti); legami logici applicati sui dati | Scelta solo se ogni passo è realizzabile e i legami sono soddisfabili | altra catena fattibile (mai la stessa della precedente se possibile) | UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione |
 | O9 | Saga in corso: una saga con almeno un titolo visto → completare un altro titolo della stessa → un dossier | Operativa ora | Segnali dei passi (v. Rapporti); legami logici applicati sui dati | Scelta solo se ogni passo è realizzabile e i legami sono soddisfabili | altra catena fattibile (mai la stessa della precedente se possibile) | UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione |
 | O10 | Rete e confronto: un hub → una relazione → un confronto | Operativa ora | Segnali dei passi (v. Rapporti); legami logici applicati sui dati | Scelta solo se ogni passo è realizzabile e i legami sono soddisfabili | altra catena fattibile (mai la stessa della precedente se possibile) | UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione |
+| O11 | Protocollo conoscenza: tre partite Quiz valide → il Sigillo giornaliero del Quiz | Operativa ora (rinnovabile, riserva) | Segnali dei passi (v. Rapporti); legami logici applicati sui dati | Riserva: scelta solo se nessun Ordine a scorta è realizzabile; richiede solo consultazioni reali, mai scorte di contenuti | altra catena fattibile (mai la stessa della precedente se possibile) | UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione |
+| O12 | Indagine multiversale: due confronti tra universi → un hub → un percorso tra due identità | Operativa ora (rinnovabile, riserva) | Segnali dei passi (v. Rapporti); legami logici applicati sui dati | Riserva: scelta solo se nessun Ordine a scorta è realizzabile; richiede solo consultazioni reali, mai scorte di contenuti | altra catena fattibile (mai la stessa della precedente se possibile) | UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione |
+| O13 | Revisione degli archivi: tre dossier già esplorati di tre universi diversi → un hub | Operativa ora (rinnovabile, riserva) | Segnali dei passi (v. Rapporti); legami logici applicati sui dati | Riserva: scelta solo se nessun Ordine a scorta è realizzabile; richiede solo consultazioni reali, mai scorte di contenuti | altra catena fattibile (mai la stessa della precedente se possibile) | UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione |
+| O14 | Analisi temporale: tre schede di titoli usciti in anni diversi → un dossier collegato ai titoli | Operativa ora (rinnovabile, riserva) | Segnali dei passi (v. Rapporti); legami logici applicati sui dati | Riserva: scelta solo se nessun Ordine a scorta è realizzabile; richiede solo consultazioni reali, mai scorte di contenuti | altra catena fattibile (mai la stessa della precedente se possibile) | UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione |
 
 ## Sostitutiva (8)
 
@@ -59,4 +67,4 @@ Generata da `tvaM1.matrice()`. «Operativa ora» = segnale reale già osservabil
 | S7 | Segui cinque relazioni nuove nel Nexus | Operativa ora | Atlante: relazioni seguite | Assegnata solo se la classica del tipo non è più raggiungibile e la sostitutiva è realizzabile | relazioni nuove | una volta per relazione; una per tipo e per settimana |
 | S8 | Esplora cinque dossier di artefatti o eventi | Operativa ora | Atlante: dossier esplorati di tipo artefatto/evento | Assegnata solo se la classica del tipo non è più raggiungibile e la sostitutiva è realizzabile | altri artefatti/eventi | una volta per dossier; una per tipo e per settimana |
 
-**Riepilogo:** 41 operative ora, 1 (S3) attivabile in M2 (dipendenza obbligatoria: Campagne).
+**Riepilogo:** 49 operative ora (8 rinnovabili), 1 (S3) attivabile in M2 (dipendenza obbligatoria: Campagne).

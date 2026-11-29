@@ -26,7 +26,7 @@ Stato: **catalogo APPROVATO (M16)** con le precisazioni del 29/11 15:37 incorpor
 
 **Differenze in una riga**: i *mandati permanenti* misurano quanto hai fatto (contatori a 3 passi, sempre aperti); i *leggendari* certificano combinazioni rare (sempre visibili, solo prestigio); l'*Archivio sigillato* è da scoprire (voci nascoste ma oneste); gli *obiettivi personali* li scegli tu (nessuna ricompensa propria: danno solo la soddisfazione di completare, e il prestigio/XP del passo che stai inseguendo).
 
-## 2. Rapporti del giorno — 24 modelli (5 XP, 3 al giorno, max 15 XP/giorno, separati dal tetto Atlas)
+## 2. Rapporti del giorno — 24 modelli «a scorta» + 4 rinnovabili di riserva (5 XP, 3 al giorno, max 15 XP/giorno, separati dal tetto Atlas)
 Ogni giorno ne vengono offerti 3 (scelta deterministica, mai irrealizzabili, mai tre della stessa sezione se esiste alternativa). Un Rapporto conta solo per un'**azione nuova** (v. «Segnali» nel progetto): mai per una semplice differenza di contatori.
 
 | Sezione | Modelli |
@@ -37,10 +37,21 @@ Ogni giorno ne vengono offerti 3 (scelta deterministica, mai irrealizzabili, mai
 | **Quiz (4)** | completa una partita valida · gioca un mondo mai giocato · supera un livello nuovo · apri il Sigillo giornaliero (se disponibile) |
 | **Tessera (2)** | scegli o cambia il titolo in vetrina · aggiungi un elemento alla vetrina (solo se ne hai di nuovi) |
 
+**Riserva rinnovabile — 4 modelli (m1d, richiesta dell'utente del 29/11 18:33).** Non dipendono da scorte di contenuti unici: contano solo ciò che hai già esplorato e visitato, e si rinnovano ogni giorno (una sola ricompensa per modello e per giorno, chiave legata al giorno). Sono offerti **solo quando i 24 modelli «a scorta» non bastano a comporre tre Rapporti**: finché hai contenuti nuovi da scoprire, l'esplorazione ha sempre la precedenza.
+
+| ID | Rapporto | Segnale reale | Soglia |
+|---|---|---|---|
+| R1 | Rileggi un dossier già esplorato | vista dossier dell'Atlante, dossier già esplorato *prima* dell'apertura | ≥ 10 s, schermata visibile |
+| R2 | Rivisita un hub già esplorato | vista hub dell'Atlante, hub già esplorato | ≥ 10 s, schermata visibile |
+| R3 | Ripeti un confronto tra universi già confrontati | vista Confronto dell'Atlante, coppia già confrontata | ≥ 2 s dopo l'azione |
+| R4 | Consulta la scheda di un titolo di una saga già iniziata | pagina scheda del titolo aperta (nessuna visione richiesta) | ≥ 10 s, schermata visibile |
+
+Con R1–R4 più A7 (percorso tra identità), Q1 (partita Quiz valida) e Q4 (Sigillo giornaliero) restano **almeno 7 modelli** realizzabili in 3 sezioni anche dopo l'esaurimento totale di dossier, relazioni, universi, hub, opere e livelli Quiz. Nessun segnale proviene da Arcade; nessuno dipende da voti, note, preferiti o raccolte.
+
 ## 3. Ordini di servizio settimanali
 **Le 4 missioni classiche restano invariate** (250/150/300/500). Quando una non è più raggiungibile (guida completata, categoria o saga esaurite) lascia il posto a una **sostituta da 100 XP** (una per tipo non raggiungibile, entro il tetto di **300 XP/settimana** per Rapporti + Ordine + sostitute: decisione D-B approvata). **Il tetto è sempre mostrato** (es. «210/300 XP questa settimana»); raggiunto il tetto le missioni restano completabili e **registrate** (prestigio, progressi, Stagioni, mandati) con 0 XP dichiarato: non diventano inutili.
 
-**Ordine della settimana (100 XP)** — 10 catene da 3 passi su sezioni diverse, tutte compiute naturalmente:
+**Ordine della settimana (100 XP)** — 10 catene «a scorta» da 3 passi su sezioni diverse, tutte compiute naturalmente, più 4 catene rinnovabili di riserva (v. sotto):
 1. un titolo di una saga in corso → il dossier di un personaggio che vi compare → una partita Quiz valida
 2. una nota a un titolo visto → una relazione del Nexus tra due identità dello stesso titolo → un voto
 3. due titoli della stessa categoria → un hub collegato → una raccolta con almeno tre voci
@@ -51,6 +62,12 @@ Ogni giorno ne vengono offerti 3 (scelta deterministica, mai irrealizzabili, mai
 8. un titolo di uscita recente → un dossier collegato → una nota
 9. una saga con almeno un titolo visto → completare un altro titolo della stessa → un dossier
 10. un hub → una relazione → un confronto
+
+**4 Ordini rinnovabili (m1d)** — scelti solo quando nessun Ordine «a scorta» è realizzabile (esaurimento dei contenuti unici); stessa ricompensa (100 XP), **uno solo a settimana**, tetto 300 XP invariato, nessuna rigenerazione, requisiti = sole consultazioni reali (mai voti/note/preferiti, mai visioni obbligatorie, mai Arcade):
+11. **Protocollo conoscenza** — tre partite Quiz valide (≥ 10 domande, ≥ 80 %) → il Sigillo giornaliero del Quiz
+12. **Indagine multiversale** — due confronti tra coppie di universi → un hub consultato ≥ 10 s → un percorso tra due identità
+13. **Revisione degli archivi** — tre dossier già esplorati di tre universi diversi (≥ 10 s ciascuno) → un hub consultato ≥ 10 s
+14. **Analisi temporale** — tre schede di titoli usciti in anni diversi (≥ 10 s ciascuna) → il dossier di un'identità che compare nei titoli
 
 **Pool delle sostitute (8)** — per essere reale ogni sostituta chiede 3 azioni vere: esplora tre universi non ancora visitati · completa un hub · chiudi un capitolo di campagna · vota tre titoli mai votati · scrivi due note · apri due percorsi tra identità · segui cinque relazioni nuove · esplora cinque dossier di artefatti o eventi.
 

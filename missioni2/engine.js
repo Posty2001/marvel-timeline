@@ -42,11 +42,17 @@
     { id: 'Q3', sez: 'Quiz', k: 'liv', sp: 0, t: 'Supera un livello nuovo del Quiz', fonte: 'Quiz: stelle per livello (istantanea)', alt: 'livelli non superati', farm: 'una volta per livello' },
     { id: 'Q4', sez: 'Quiz', k: 'sigq', sp: 0, t: 'Apri il Sigillo giornaliero del Quiz', fonte: 'Quiz: sfida giornaliera completata (istantanea)', alt: 'solo se la sfida di oggi è disponibile', farm: 'una volta per giorno' },
     { id: 'X1', sez: 'Tessera', k: 'tit', sp: 0, sett: true, t: 'Scegli o cambia il titolo in vetrina', fonte: 'Tessera: titolo (tessera-v2)', alt: 'titoli mai usati', farm: 'una volta per titolo mai usato; max una volta per settimana' },
-    { id: 'X2', sez: 'Tessera', k: 'vet', sp: 0, t: 'Aggiungi un elemento alla vetrina', fonte: 'Tessera: vetrina (tessera-v2)', alt: 'solo se hai elementi sbloccati mai usati', farm: 'una volta per elemento mai usato; togli/rimetti non rigenera' }
+    { id: 'X2', sez: 'Tessera', k: 'vet', sp: 0, t: 'Aggiungi un elemento alla vetrina', fonte: 'Tessera: vetrina (tessera-v2)', alt: 'solo se hai elementi sbloccati mai usati', farm: 'una volta per elemento mai usato; togli/rimetti non rigenera' },
+    /* ---- RINNOVABILI (riserva): non dipendono da scorte di contenuti unici. Offerti solo quando i modelli «a scorta» non bastano a comporre tre Rapporti.
+       Chiave di consumo legata al GIORNO (r-<tipo>:<giorno>~<id>): si rinnovano ogni giorno, un solo credito per modello e per giorno. Nessun segnale da Arcade, nessuna modifica di voti/note/preferiti. ---- */
+    { id: 'R1', sez: 'Atlante', k: 'rdos', sp: 0, rinn: true, t: 'Rileggi un dossier già esplorato', fonte: 'Atlante: dossier già esplorato prima dell’apertura, consultato ≥ 10 s (stato della vista, sola lettura)', alt: 'sempre disponibile finché esiste un dossier esplorato', farm: 'un credito per (giorno, dossier); max un Rapporto per modello e per giorno' },
+    { id: 'R2', sez: 'Atlante', k: 'rhub', sp: 0, rinn: true, t: 'Rivisita un hub già esplorato', fonte: 'Atlante: vista hub osservata (≥ 10 s) di un hub già esplorato', alt: 'sempre disponibile finché esiste un hub già esplorato', farm: 'un credito per (giorno, hub)' },
+    { id: 'R3', sez: 'Atlante', k: 'rcp', sp: 0, rinn: true, t: 'Ripeti un confronto tra universi già confrontati', fonte: 'Atlante: vista Confronto osservata (≥ 2 s) di una coppia già confrontata', alt: 'sempre disponibile finché esiste una coppia già confrontata', farm: 'un credito per (giorno, coppia)' },
+    { id: 'R4', sez: 'Timeline', k: 'rtit', sp: 0, rinn: true, t: 'Consulta la scheda di un titolo di una saga già iniziata', fonte: 'Timeline: scheda aperta (pagina del titolo) e consultata ≥ 10 s, schermata visibile; nessuna visione richiesta', alt: 'sempre disponibile (basta consultare, non rivedere)', farm: 'un credito per (giorno, titolo)' }
   ];
   var KTXT = { vis: 'un titolo visto', nota: 'una nota', voto: 'un voto', pref: 'un preferito', epv: 'un episodio visto', epr: 'un voto a un episodio', epn: 'una recensione di episodio',
     dossier: 'un dossier esplorato', hub: 'un hub esplorato', hubdone: 'un hub completato', rel: 'una relazione seguita', col: 'una voce in una raccolta', cp: 'un confronto tra universi', pc: 'un percorso tra identità',
-    quiz: 'una partita di Quiz', liv: 'un livello Quiz', campCap: 'un capitolo di campagna chiuso' };
+    quiz: 'una partita di Quiz', liv: 'un livello Quiz', campCap: 'un capitolo di campagna chiuso', rdos: 'un dossier riletto', rhub: 'un hub rivisitato', rcp: 'un confronto ripetuto', rtit: 'una scheda di titolo consultata' };
 
   /* ================= 10 ORDINI ================= passo: { k, n, f(g,P,W), par(g), dep:[passi], distinct, t(P,W), pre }.
      `dep` = ordine significativo (il passo si apre solo dopo i passi da cui dipende, perché ne usa il risultato); i passi senza `dep` sono liberi. */
@@ -92,7 +98,24 @@
     { id: 'O10', n: 'Rete e confronto', note: 'un hub → una relazione → un confronto', p: [
       { k: 'hub', t: function () { return 'Esplora un hub'; } },
       { k: 'rel', t: function () { return 'Segui una relazione del Nexus'; } },
-      { k: 'cp', t: function () { return 'Confronta due universi mai confrontati'; } } ] }
+      { k: 'cp', t: function () { return 'Confronta due universi mai confrontati'; } } ] },
+
+    /* ---- 4 ORDINI RINNOVABILI (veterani): requisiti costruiti solo su segnali di consultazione reali (Quiz, vista Atlante ≥ soglia, scheda aperta ≥ 10 s);
+       nessuna scorta di contenuti unici, nessuna modifica di voti/note/preferiti, nessuna visione obbligatoria, nessun segnale da Arcade.
+       Scelti solo quando nessun Ordine «a scorta» è realizzabile; un solo Ordine a settimana, 100 XP, tetto 300 XP invariati. ---- */
+    { id: 'O11', rinn: true, n: 'Protocollo conoscenza', note: 'tre partite Quiz valide → il Sigillo giornaliero del Quiz', p: [
+      { k: 'quiz', n: 3, t: function () { return 'Completa tre partite di Quiz valide'; } },
+      { k: 'sigq', t: function () { return 'Apri il Sigillo giornaliero del Quiz'; } } ] },
+    { id: 'O12', rinn: true, n: 'Indagine multiversale', note: 'due confronti tra universi → un hub → un percorso tra due identità', p: [
+      { k: 'cp', n: 2, t: function () { return 'Confronta due coppie di universi'; } },
+      { k: 'hub', t: function () { return 'Consulta un hub per almeno 10 secondi'; } },
+      { k: 'pc', t: function () { return 'Apri un percorso tra due identità'; } } ] },
+    { id: 'O13', rinn: true, n: 'Revisione degli archivi', note: 'tre dossier già esplorati di tre universi diversi → un hub', p: [
+      { k: 'rdos', n: 3, distinct: true, par: function (g) { return g.uni || ''; }, f: function (g) { return !!g.uni; }, t: function () { return 'Rileggi tre dossier già esplorati di tre universi diversi'; } },
+      { k: 'hub', t: function () { return 'Consulta un hub per almeno 10 secondi'; } } ] },
+    { id: 'O14', rinn: true, n: 'Analisi temporale', note: 'tre schede di titoli usciti in anni diversi → un dossier collegato ai titoli', p: [
+      { k: 'rtit', n: 3, distinct: true, par: function (g) { return g.anno || ''; }, f: function (g) { return !!g.anno; }, t: function () { return 'Consulta le schede di tre titoli usciti in anni diversi'; } },
+      { k: 'rdos', f: function (g) { return (g.tit || []).length > 0; }, t: function () { return 'Rileggi il dossier di un’identità che compare nei titoli'; } } ] }
   ];
   function stepN(s) { return s.n || 1; }
 
@@ -136,10 +159,14 @@
     cand.sort(function (a, b) { return hash(day + '|' + a.id) - hash(day + '|' + b.id); });
     return cand;
   }
-  function scegliNuovo(day, av, presenti, sezUsate) {
-    var cand = offrib(day, av, presenti);
-    for (var i = 0; i < cand.length; i++) if (sezUsate.indexOf(cand[i].sez) < 0) return cand[i].id;
-    return cand.length ? cand[0].id : null;
+  function scegliNuovo(day, av, presenti, sezUsate) {   /* i modelli «a scorta» hanno la precedenza; i rinnovabili (riserva) solo se non ne restano */
+    var tutti = offrib(day, av, presenti), gruppi = [tutti.filter(function (m) { return !m.rinn; }), tutti.filter(function (m) { return m.rinn; })];
+    for (var g = 0; g < gruppi.length; g++) {
+      var cand = gruppi[g];
+      for (var i = 0; i < cand.length; i++) if (sezUsate.indexOf(cand[i].sez) < 0) return cand[i].id;
+      if (cand.length) return cand[0].id;
+    }
+    return null;
   }
   /* Selezione iniziale pura (usata anche dai test): 3 modelli, sezioni diverse se possibile */
   function scegli(day, av) {
@@ -149,7 +176,8 @@
   }
   function catenaFattibile(c, av) { return !!(av.chain && av.chain[c.id]); }
   function scegliCatena(wk, av, ultima) {
-    var cand = CATENE.filter(function (c) { return catenaFattibile(c, av); });
+    var cand = CATENE.filter(function (c) { return !c.rinn && catenaFattibile(c, av); });
+    if (!cand.length) cand = CATENE.filter(function (c) { return c.rinn && catenaFattibile(c, av); });   /* riserva rinnovabile */
     if (!cand.length) return null;
     cand.sort(function (a, b) { return hash(wk + '|' + a.id) - hash(wk + '|' + b.id); });
     for (var i = 0; i < cand.length; i++) if (cand[i].id !== ultima) return cand[i];
@@ -220,8 +248,9 @@
       var offerti = slots.map(function (s) { return s.m; }).filter(function (m) { return m && !fatto(m); }).map(modello).filter(function (m) { return m && m.k === e.k && (!m.f || m.f(e.g || {})) && !(m.sett && usatoSett(M, st, 'r-' + e.k + ':', wk)); });
       if (offerti.length) {
         offerti.sort(function (a, b) { return b.sp - a.sp; });
-        if (put('r-' + e.k, e.id)) {
-          var m = offerti[0], g = M.grant(st, 'rap-' + day + '-' + m.id, RAP_XP, nowMs, { pool: 'rap' }); out.cambiato = true;
+        var m = offerti[0];
+        if (put('r-' + e.k, m.rinn ? day + '~' + e.id : e.id)) {   /* i rinnovabili si consumano per (giorno, elemento): si rinnovano ogni giorno */
+          var g = M.grant(st, 'rap-' + day + '-' + m.id, RAP_XP, nowMs, { pool: 'rap' }); out.cambiato = true;
           if (g.granted) out.crediti.push({ tipo: 'rapporto', id: m.id, xp: g.xp, cap: !!g.capped });
           sigillo(M, st, day, wk, nowMs, out);
         }
@@ -298,8 +327,8 @@
   /* ---------- matrice delle 42 attività (generata dal codice) ---------- */
   function matrice() {
     var rows = [];
-    MODELLI.forEach(function (m) { rows.push({ tipo: 'Rapporto', id: m.id, sez: m.sez, t: m.t, stato: 'Operativa ora', fonte: m.fonte, disp: 'Offerta solo se esiste almeno un’azione nuova realizzabile oggi (dati reali)', alt: m.alt, farm: m.farm }); });
-    CATENE.forEach(function (c) { rows.push({ tipo: 'Ordine', id: c.id, sez: c.p.map(function (s) { return s.k; }).join(' → '), t: c.n + ': ' + c.note, stato: 'Operativa ora', fonte: 'Segnali dei passi (v. Rapporti); legami logici applicati sui dati', disp: 'Scelta solo se ogni passo è realizzabile e i legami sono soddisfabili', alt: 'altra catena fattibile (mai la stessa della precedente se possibile)', farm: 'UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione' }); });
+    MODELLI.forEach(function (m) { rows.push({ tipo: 'Rapporto', id: m.id, sez: m.sez, t: m.t, stato: m.rinn ? 'Operativa ora (rinnovabile, riserva)' : 'Operativa ora', fonte: m.fonte, disp: m.rinn ? 'Riserva: offerta solo quando i modelli a scorta non bastano a comporre tre Rapporti; non dipende da scorte di contenuti' : 'Offerta solo se esiste almeno un’azione nuova realizzabile oggi (dati reali)', alt: m.alt, farm: m.farm }); });
+    CATENE.forEach(function (c) { rows.push({ tipo: 'Ordine', id: c.id, sez: c.p.map(function (s) { return s.k; }).join(' → '), t: c.n + ': ' + c.note, stato: c.rinn ? 'Operativa ora (rinnovabile, riserva)' : 'Operativa ora', fonte: 'Segnali dei passi (v. Rapporti); legami logici applicati sui dati', disp: c.rinn ? 'Riserva: scelta solo se nessun Ordine a scorta è realizzabile; richiede solo consultazioni reali, mai scorte di contenuti' : 'Scelta solo se ogni passo è realizzabile e i legami sono soddisfabili', alt: 'altra catena fattibile (mai la stessa della precedente se possibile)', farm: 'UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione' }); });
     SOST.forEach(function (s) { rows.push({ tipo: 'Sostitutiva', id: s.id, sez: s.k, t: s.t, stato: s.op === 'ora' ? 'Operativa ora' : 'Attivabile in M2 (contratto predisposto, NON operativa)', fonte: s.fonte, disp: 'Assegnata solo se la classica del tipo non è più raggiungibile e la sostitutiva è realizzabile', alt: s.alt, farm: s.farm + '; una per tipo e per settimana' }); });
     return rows;
   }
