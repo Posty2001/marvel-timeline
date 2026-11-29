@@ -5,35 +5,33 @@ Generato da `python3 tools/missioni2_sim.py --md docs/missioni2/SIMULAZIONI_XP.m
 ## 1. Ipotesi
 
 - Titoli usciti: 130 (ipotesi; il vero stato di uscita lo fornisce l'app). Contenuto finito: le missioni classiche si esauriscono con la guida.
-- Profili, azioni per **giorno attivo**: **occasionale** 2 gg/sett., 0.7 titoli, 3 dossier, 0.6 partite Quiz, 0.5 giochi Arcade, 0.4 episodi; **regolare** 5 gg/sett., 1.2 titoli, 6 dossier, 0.8 partite Quiz, 0.6 giochi Arcade, 0.6 episodi; **intensivo** 7 gg/sett., 2.5 titoli, 14 dossier, 1.5 partite Quiz, 1.0 giochi Arcade, 1.2 episodi; **veterano** 4 gg/sett., 0.1 titoli, 6 dossier, 0.8 partite Quiz, 0.6 giochi Arcade, 0.5 episodi. «Regolare» = utente attivo di riferimento. «Veterano» parte con Timeline completata (128 titoli, 30 note, 70 voti, 40 episodi, 30 dossier, 3 partite Quiz).
+- Profili, azioni per **giorno attivo**: **occasionale** 3 gg/sett., 0.8 titoli, 4 dossier, 0.6 partite Quiz, 0.5 giochi Arcade, 0.4 episodi; **regolare** 5 gg/sett., 1.2 titoli, 6 dossier, 0.8 partite Quiz, 0.6 giochi Arcade, 0.6 episodi; **intensivo** 7 gg/sett., 2.5 titoli, 14 dossier, 1.5 partite Quiz, 1.0 giochi Arcade, 1.2 episodi; **veterano** 5 gg/sett., 0.1 titoli, 6 dossier, 0.8 partite Quiz, 0.6 giochi Arcade, 0.5 episodi. «Regolare» = utente attivo di riferimento. «Veterano» parte con Timeline completata (128 titoli, 30 note, 70 voti, 40 episodi, 30 dossier, 3 partite Quiz).
 - XP dei titoli, voti, note, preferiti e distintivi del sistema storico **non sono inclusi** (restano invariati e reversibili); sono inclusi: Atlas (tetto 30/giorno), missioni classiche, Stagioni (+500) e tutte le novità 2.0.
-- Proposta nuova: **tetto di 300 XP/settimana** per Rapporti + Ordine + sostitute (le sostitute riempiono il margine). Rapporti 5 XP, max 3/giorno; Ordine 100; capitolo 30 (media 20–40); campagna 150 (Incursione: solo il +300 esistente); sigilli 0/25/50 solo per Cronista e Cartografo (Quiz e Arcade: solo prestigio, nessun XP neppure indiretto oltre ai Rapporti del Quiz); mandati passo 3 = 30 (esclusi Quiz e Arcade); Archivio sigillato 10 a voce; l'epilogo di ogni campagna è un'azione nuova su Atlante (percorso, confronto o relazione).
+- Decisione D-B (approvata): **tetto di 300 XP/settimana** per Rapporti + Ordine + sostitute (le sostitute riempiono il margine). Rapporti 5 XP, max 3/giorno; Ordine 100; capitolo 30 (media 20–40); campagna 150 (Incursione: solo il +300 esistente); sigilli 0/25/50 solo per Cronista e Cartografo (Quiz e Arcade: solo prestigio, nessun XP neppure indiretto oltre ai Rapporti del Quiz); mandati passo 3 = 30 (esclusi Quiz e Arcade); Archivio sigillato 10 a voce; capitoli e campagna **Incursione senza XP** (la Road to Doomsday dà già +300: nessun doppio credito); l'epilogo di ogni campagna è un'azione nuova su Atlante (percorso, confronto o relazione).
 
-## 2. Tempi obiettivo — profilo regolare (utente attivo)
+## 2. Tempi obiettivo (decisione utente 29/11: il veterano non impiega più del regolare)
 
-| Traguardo | Obiettivo | Simulato | Esito |
-|---|---|---|---|
-| Prima ricompensa | 5–15 minuti | prima sessione (1° Rapporto 5 XP e sigillo Provvisorio) | ✓ |
-| Primo sigillo Evolution | 1–3 giorni | giorno 2 | ✓ |
-| Prima campagna | 3–7 giorni | giorno 7 | ✓ |
-| Prima specializzazione completa | 7–14 giorni | giorno 13 | ✓ |
-| Prima Stagione (capitoli contano) | 7–14 giorni | giorno 14 | ✓ |
-| Prima Stagione (solo regola M5 stretta) | 7–14 giorni | giorno 21 | ✗ |
-| Tutte le specializzazioni | 30–45 giorni | giorno 37 | ✓ |
-| Tutte le campagne iniziali | 30–60 giorni | giorno 48 | ✓ |
-| Variante Prima | 45–60 giorni | giorno 54 | ✓ |
-| Catalogo iniziale completo | 60–90 giorni | giorno 76 | ✓ |
+| Profilo | Obiettivo catalogo | Simulato (catalogo) | Esito | Variante Prima | Prima Stagione | Tutte le campagne | Assiduità (a tempo, non blocca) |
+|---|---|---|---|---|---|---|---|
+| intensivo | 30–45 gg | 35 | ✓ | giorno 19 | giorno 7 | giorno 21 | giorno 30 |
+| veterano | 30–45 gg | 42 | ✓ | giorno 30 | giorno 21 | giorno 12 | giorno 42 |
+| regolare | 60–90 gg | 61 | ✓ | giorno 54 | giorno 14 | giorno 61 | giorno 42 |
+| occasionale | 120–180 gg | 150 | ✓ | giorno 101 | giorno 35 | giorno 150 | giorno 70 |
 
-**Con la regola M5 stretta** (le Stagioni contano solo missioni classiche, sostitute, Ordini e campagne concluse) la prima Stagione arriva al giorno 21: fuori dall'obiettivo 7–14. Contando anche i **capitoli di campagna** (proposta da approvare) arriva al giorno 14. I Rapporti giornalieri non contano in nessuna delle due.
+**Verifiche**: veterano (42) ≤ regolare (61): ✓. Nessun traguardo di Variante Prima dipende da un obiettivo a tempo: l'**Assiduità** (5/14/30 giorni attivi) è fuori dal catalogo e dai requisiti di Variante Prima; nessun obbligo di rivedere titoli. Il veterano attivo ha la **stessa frequenza del regolare** (5 giorni/settimana); parte con la Timeline completata ed è quindi più veloce sui contatori, ma gli epiloghi delle campagne e i gesti restano azioni nuove.
+
+Tempi del profilo regolare: primo sigillo giorno 2, prima campagna giorno 9, prima specializzazione giorno 13, prima Stagione giorno 14, tutte le specializzazioni giorno 37.
+
+**Stagioni**: contano missioni classiche, sostitute, Ordini, campagne concluse, **capitoli di campagna** (decisione D-C) e i **Rapporti giornalieri** (una sola unità a settimana quando se ne completano almeno 10; contati una volta, non per ogni Rapporto). Con la sola regola stretta (senza capitoli) la prima Stagione del regolare arriva al giorno 20. **Ogni Stagione vale sempre +500 XP** (decisione D-D, regola esistente invariata).
 
 ## 3. Tutti i profili (soglie proposte v2)
 
 | Profilo | 1° sigillo | 1ª campagna | 1ª spec. | Tutte spec. | Tutte campagne | 1ª Stagione | Variante Prima | Catalogo | Stagioni/anno |
 |---|---|---|---|---|---|---|---|---|---|
-| occasionale | 7 | 28 | 35 | 151 | 207 | 42 | 175 | 301 | 6 |
-| regolare | 2 | 7 | 13 | 37 | 48 | 14 | 54 | 76 | 14 |
-| intensivo | 1 | 3 | 5 | 13 | 17 | 7 | 19 | 45 | 13 |
-| veterano | 0 | 4 | 0 | 37 | 14 | 42 | 42 | 79 | 9 |
+| occasionale | 5 | 21 | 24 | 89 | 150 | 35 | 101 | 150 | 7 |
+| regolare | 2 | 9 | 13 | 37 | 61 | 14 | 54 | 61 | 19 |
+| intensivo | 1 | 3 | 5 | 13 | 21 | 7 | 19 | 35 | 18 |
+| veterano | 0 | 3 | 0 | 30 | 12 | 21 | 30 | 42 | 20 |
 
 Giorni dall'inizio; «—» = non completato entro 365 giorni. Il **veterano** riceve il riconoscimento retroattivo (titoli, note, voti, dossier già registrati) e deve compiere azioni nuove per gli epiloghi delle campagne, per i gesti del Cartografo e per Quiz/Arcade. Il profilo **occasionale** impiega mesi: nessuna penalità, il catalogo resta ad attenderlo.
 
@@ -54,58 +52,58 @@ Con le soglie della prima proposta (Cronista 10/40/100 titoli, Cartografo 10/60/
 
 | Giorno | Titoli | Dossier | Partite Quiz | Giochi Arcade | Sigilli (su 12) | Campagne (su 5) | Stagioni | XP cumulati* |
 |---|---|---|---|---|---|---|---|---|
-| 7 | 6 | 30 | 4 | 3 | 6 | 1 | 0 | 1,055 |
-| 14 | 12 | 60 | 8 | 6 | 8 | 2 | 1 | 2,625 |
-| 30 | 25 | 126 | 17 | 13 | 10 | 3 | 2 | 5,130 |
-| 60 | 50 | 252 | 34 | 25 | 12 | 5 | 4 | 9,460 |
-| 90 | 77 | 384 | 51 | 38 | 12 | 5 | 5 | 13,170 |
-| 365 | 130 | 1560 | 208 | 156 | 12 | 5 | 14 | 33,699 |
+| 7 | 6 | 30 | 4 | 3 | 6 | 0 | 0 | 895 |
+| 14 | 12 | 60 | 8 | 6 | 8 | 1 | 1 | 2,415 |
+| 30 | 25 | 126 | 17 | 13 | 10 | 2 | 2 | 4,850 |
+| 60 | 50 | 252 | 34 | 25 | 12 | 4 | 4 | 9,520 |
+| 90 | 77 | 384 | 51 | 38 | 12 | 5 | 6 | 13,580 |
+| 365 | 130 | 1560 | 208 | 156 | 12 | 5 | 19 | 36,109 |
 
 **Veterano**
 
 | Giorno | Titoli | Dossier | Partite Quiz | Giochi Arcade | Sigilli (su 12) | Campagne (su 5) | Stagioni | XP cumulati* |
 |---|---|---|---|---|---|---|---|---|
-| 7 | 128 | 54 | 6 | 2 | 7 | 2 | 0 | 819 |
-| 14 | 129 | 78 | 9 | 5 | 10 | 5 | 0 | 1,503 |
-| 30 | 130 | 132 | 17 | 10 | 11 | 5 | 0 | 2,237 |
-| 60 | 130 | 234 | 30 | 20 | 12 | 5 | 1 | 4,027 |
-| 90 | 130 | 336 | 44 | 31 | 12 | 5 | 2 | 5,827 |
-| 365 | 130 | 1278 | 169 | 125 | 12 | 5 | 9 | 21,637 |
+| 7 | 128 | 60 | 7 | 3 | 8 | 3 | 0 | 1,043 |
+| 14 | 129 | 90 | 11 | 6 | 11 | 5 | 0 | 1,699 |
+| 30 | 130 | 156 | 20 | 13 | 12 | 5 | 1 | 2,995 |
+| 60 | 130 | 282 | 37 | 25 | 12 | 5 | 3 | 5,535 |
+| 90 | 130 | 414 | 54 | 38 | 12 | 5 | 4 | 7,595 |
+| 365 | 130 | 1590 | 211 | 156 | 12 | 5 | 20 | 30,475 |
 
 **Intensivo**
 
 | Giorno | Titoli | Dossier | Partite Quiz | Giochi Arcade | Sigilli (su 12) | Campagne (su 5) | Stagioni | XP cumulati* |
 |---|---|---|---|---|---|---|---|---|
-| 7 | 18 | 98 | 10 | 7 | 10 | 2 | 1 | 2,395 |
-| 14 | 35 | 196 | 21 | 14 | 12 | 4 | 2 | 4,590 |
-| 30 | 75 | 420 | 45 | 30 | 12 | 5 | 3 | 7,560 |
-| 60 | 130 | 840 | 90 | 60 | 12 | 5 | 4 | 11,354 |
-| 90 | 130 | 1260 | 135 | 90 | 12 | 5 | 5 | 13,984 |
-| 365 | 130 | 5110 | 548 | 365 | 12 | 5 | 13 | 38,159 |
+| 7 | 18 | 98 | 10 | 7 | 10 | 2 | 1 | 2,365 |
+| 14 | 35 | 196 | 21 | 14 | 12 | 3 | 2 | 4,440 |
+| 30 | 75 | 420 | 45 | 30 | 12 | 5 | 3 | 7,500 |
+| 60 | 130 | 840 | 90 | 60 | 12 | 5 | 5 | 11,764 |
+| 90 | 130 | 1260 | 135 | 90 | 12 | 5 | 6 | 14,394 |
+| 365 | 130 | 5110 | 548 | 365 | 12 | 5 | 18 | 40,569 |
 
 **Occasionale**
 
 | Giorno | Titoli | Dossier | Partite Quiz | Giochi Arcade | Sigilli (su 12) | Campagne (su 5) | Stagioni | XP cumulati* |
 |---|---|---|---|---|---|---|---|---|
-| 7 | 1 | 6 | 1 | 1 | 2 | 0 | 0 | 179 |
-| 14 | 3 | 12 | 2 | 2 | 3 | 0 | 0 | 378 |
-| 30 | 6 | 24 | 5 | 4 | 5 | 1 | 0 | 956 |
-| 60 | 12 | 51 | 10 | 8 | 8 | 1 | 1 | 2,319 |
-| 90 | 18 | 75 | 15 | 12 | 10 | 2 | 2 | 3,820 |
-| 365 | 73 | 312 | 62 | 52 | 12 | 5 | 6 | 13,338 |
+| 7 | 2 | 12 | 2 | 2 | 3 | 0 | 0 | 238 |
+| 14 | 5 | 24 | 4 | 3 | 5 | 0 | 0 | 487 |
+| 30 | 10 | 48 | 7 | 6 | 7 | 1 | 0 | 1,169 |
+| 60 | 20 | 100 | 15 | 12 | 10 | 2 | 1 | 2,902 |
+| 90 | 30 | 152 | 23 | 19 | 12 | 3 | 2 | 4,591 |
+| 365 | 125 | 624 | 94 | 78 | 12 | 5 | 7 | 16,136 |
 
 \* XP = Atlas (tetto 30/giorno) + classiche + Stagioni + novità 2.0; senza gli XP storici di titoli, voti, note, preferiti e distintivi. Il totale include anche, per il veterano, gli XP una tantum dei sigilli riconosciuti retroattivamente (v. §7).
 
 ## 6. Da dove arrivano gli XP (90 e 365 giorni sono nella tabella §5; composizione a 365 giorni)
 
-| Profilo | rapporti | ordini | sostitute | classiche | atlas | capitoli | campagne | sigilli | mandati | archivio | stagioni | Totale | Stagioni con +250 dalla 7ª |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| occasionale | 1,560 | 2,600 | 0 | 3,900 | 728 | 480 | 600 | 150 | 240 | 80 | 3,000 | 13,338 | 3,000 |
-| regolare | 3,900 | 4,680 | 3,717 | 8,952 | 3,900 | 480 | 600 | 150 | 240 | 80 | 7,000 | 33,699 | 5,000 |
-| intensivo | 5,475 | 5,200 | 4,473 | 4,012 | 10,950 | 480 | 600 | 150 | 240 | 80 | 6,500 | 38,159 | 4,750 |
-| veterano | 3,120 | 4,680 | 5,200 | 47 | 3,120 | 0 | 600 | 50 | 240 | 80 | 4,500 | 21,637 | 3,750 |
+| Profilo | rapporti | ordini | sostitute | classiche | atlas | capitoli | campagne | sigilli | mandati | archivio | stagioni | Totale |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| occasionale | 2,340 | 2,600 | 1,412 | 3,342 | 1,482 | 420 | 600 | 150 | 210 | 80 | 3,500 | 16,136 |
+| regolare | 3,900 | 4,680 | 3,717 | 8,952 | 3,900 | 420 | 600 | 150 | 210 | 80 | 9,500 | 36,109 |
+| intensivo | 5,475 | 5,200 | 4,473 | 4,012 | 10,950 | 420 | 600 | 150 | 210 | 80 | 9,000 | 40,569 |
+| veterano | 3,900 | 4,680 | 7,020 | 35 | 3,900 | 0 | 600 | 50 | 210 | 80 | 10,000 | 30,475 |
 
-**Lettura.** Le novità 2.0 non aprono una fonte infinita: Rapporti + Ordine + sostitute valgono al massimo 300 XP/settimana, pari a una sola missione classica da 250–300. La voce più grande resta la **Stagione** (+500, regola esistente non modificata): con più missioni utili le Stagioni arrivano più spesso. Decisione per te: mantenere +500 sempre, oppure +500 per le prime sei Stagioni narrative e +250 dalla settima (ultima colonna).
+**Lettura.** Le novità 2.0 non aprono una fonte infinita: Rapporti + Ordine + sostitute valgono al massimo 300 XP/settimana, pari a una sola missione classica da 250–300. La voce più grande resta la **Stagione** (+500, regola esistente non modificata): con più missioni utili le Stagioni arrivano più spesso. Decisione D-D: **+500 sempre**; l'equilibrio è garantito dal tetto settimanale e dal numero di unità richieste per Stagione, non dal valore della ricompensa.
 
 ## 7. Retroattività e veterano
 
@@ -115,15 +113,15 @@ Con le soglie della prima proposta (Cronista 10/40/100 titoli, Cartografo 10/60/
 
 ## 8. Catalogo iniziale e attività rinnovabili
 
-- **Catalogo iniziale (finito)**: 5 campagne, 12 sigilli, 11 mandati (3 passi), 8 voci di Archivio sigillato, 4 mandati leggendari incluso Variante Prima. Regolare: completo al giorno 76.
+- **Catalogo iniziale (finito)**: 5 campagne, 12 sigilli (4 specializzazioni × 3 livelli), 11 mandati permanenti (10 di volume + Assiduità a tempo, fuori dal catalogo), 8 voci di Archivio sigillato, 4 mandati leggendari incluso Variante Prima. Regolare: completo al giorno 61.
 - **Rinnovabili (restano dopo la padronanza)**: Rapporti del giorno, Ordine della settimana, sostitute, Stagioni (ciclo di nomi e titoli, nessun azzeramento dei progressi permanenti), missioni classiche finché c'è contenuto, XP Atlas, obiettivi personali e **nuove campagne/capitoli** che arrivano con ogni nuova uscita o espansione dei dati.
 
 ## 9. Sensibilità (profilo regolare, tutte le azioni per giorno attivo moltiplicate)
 
 | Ritmo | 1° sigillo | 1ª campagna | 1ª spec. | Tutte spec. | Tutte campagne | 1ª Stagione | Variante | Catalogo |
 |---|---|---|---|---|---|---|---|---|
-| ×0.7 | 3 | 10 | 17 | 51 | 69 | 14 | 76 | 108 |
-| ×1.0 | 2 | 7 | 13 | 37 | 48 | 14 | 54 | 76 |
-| ×1.5 | 2 | 5 | 9 | 24 | 33 | 10 | 37 | 63 |
+| ×0.7 | 3 | 13 | 17 | 51 | 86 | 14 | 76 | 86 |
+| ×1.0 | 2 | 9 | 13 | 37 | 61 | 14 | 54 | 61 |
+| ×1.5 | 2 | 6 | 9 | 24 | 41 | 12 | 37 | 42 |
 
 A ritmo ×0,7 il catalogo supera i 90 giorni; a ×1,5 si chiude in poco più di 60 (e tutto il resto avviene prima): nessun blocco impedisce di andare veloci. Le soglie vanno ricalibrate sul collaudo reale (M16: il catalogo effettivo si approva prima dello sviluppo).

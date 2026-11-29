@@ -53,7 +53,7 @@ def s_campagne():
                 f'<div class="tx"><div class="kick">{sub}</div><h3 style="font-size:23px">{name}</h3><div class="pbar"><b style="width:{p}%"></b></div></div></div>')
     return (top("Campagne", "Operazioni", back=False) + tabs("camp") +
         c("Operazione Infinito", "infinito", "Infinity Saga · 5 capitoli", 30, 5, st("pr", "In corso")) +
-        c("Operazione Spider-Verse", "spider", "14 titoli · 5 capitoli", 100, 5, st("ok", "Conclusa")) +
+        c("Operazione Spider-Verse", "spider", "8 titoli · 4 capitoli", 100, 5, st("ok", "Conclusa")) +
         c("Genesi Mutante", "mutante", "Fox-Verse · 5 capitoli", 12, 5, st("av", "Disponibile")) +
         c("Oltre il Tempo", "tempo", "Multiverse Saga · bozza", 0, 5, st("lk", "Si apre dopo 1 campagna")) +
         c("Incursione", "incursione", "Road to Doomsday", 56, 4, st("pr", "In corso")))
@@ -78,7 +78,7 @@ def s_capitolo():
     return (top("Capitolo II · La squadra", "Operazione Infinito") +
         '<div class="scene" style="height:150px;margin:12px 0">' + scene_art("rete", 360, 150) + '</div>'
         '<article class="fasc big"><span class="num">N°051–062</span><div class="row sp" style="margin-bottom:8px">' + st("pr", "In corso") + '<span class="xp">+30 XP</span></div>'
-        '<h3>Riunire la squadra</h3><p>Due titoli di questo blocco e un dossier di chi la compone. Scegli quelli che preferisci.</p></article>'
+        '<h3>Riunire la squadra</h3><p>Due o tre titoli di questo blocco e un dossier di chi la compone. Scegli quelli che preferisci.</p></article>'
         '<div class="sec"><span>Obiettivi · su due sezioni</span><b>2 / 3</b></div><div class="card">'
         '<div class="req ok"><span class="ck">✓</span><span>The Avengers (N°051)</span><span class="v"><span class="sect">Timeline</span></span></div>'
         '<div class="req"><span class="ck"></span><span>Un secondo titolo tra N°052–062</span><span class="v"><span class="sect">Timeline</span></span></div>'
@@ -136,14 +136,14 @@ def s_mandati():
     def m(t, p, steps, cur):
         return (f'<div class="card" style="margin-bottom:10px"><div class="row sp"><h4>{t}</h4><span class="xp">{p}</span></div>{tape(steps, 3, cur)}<small class="note" style="display:block;margin-top:6px">Passo {steps+1 if steps<3 else 3} di 3</small></div>')
     return (top("Mandati", "Evoluzione") +
-        '<div class="sec"><span>Mandati permanenti</span><b>11</b></div>' + m("Visionario", "25 / 60 titoli", 2, 2) + m("Cronista di bordo", "6 / 8 note", 1, 1) + m("Viaggiatore tra universi", "9 / 16", 2, 2) + m("Assiduità", "21 / 45 giorni", 2, 2) +
+        '<div class="sec"><span>Mandati permanenti</span><b>11</b></div>' + m("Visionario", "20 / 32 titoli", 2, 2) + m("Cronista di bordo", "5 / 6 note", 1, 1) + m("Viaggiatore tra universi", "9 / 14", 2, 2) + m("Assiduità", "21 / 30 giorni", 2, 2) +
         '<div class="sec"><span>Mandati leggendari</span><b>solo prestigio</b></div>'
         '<div class="foil" style="padding:14px;display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;margin-bottom:10px">' + emblem("var", 0, 58, C["gold"]) + '<div><h4 style="font:600 17px var(--serif)">Custode della Linea</h4><div class="note">Tutte le campagne iniziali · 1 su 5</div></div></div>'
         '<div class="foil" style="padding:14px;display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center">' + emblem("var", 0, 58, C["gold"]) + '<div><h4 style="font:600 17px var(--serif)">Due Stagioni</h4><div class="note">Completa due Stagioni · 0 su 2</div></div></div>')
 
 def s_ricompense():
     def r(kind, nome, rar, rc, tip):
-        return (f'<div class="card foil" style="padding:0;overflow:hidden"><div style="height:92px" class="scene">{scene_art(kind,200,92).replace("slice","meet")}</div><div style="padding:10px 12px"><div class="row sp"><h4 style="font-size:14px">{nome}</h4><span class="rar {rc}">{rar}</span></div><div class="note" style="font-size:11px;margin-top:3px">{tip}</div></div></div>')
+        return (f'<div class="card foil" style="padding:0;overflow:hidden"><div style="height:92px" class="scene">{scene_art(kind,360,166)}</div><div style="padding:10px 12px"><div class="row sp"><h4 style="font-size:14px">{nome}</h4><span class="rar {rc}">{rar}</span></div><div class="note" style="font-size:11px;margin-top:3px">{tip}</div></div></div>')
     return (top("Ricompense", "Collezione esclusiva") +
         '<p style="margin:12px 0 4px;color:#d9ccb2">Sfondi, titoli ed emblemi che si ottengono solo qui. Si equipaggiano dalla Tessera.</p>'
         '<div class="sec"><span>Sfondi</span><b>2 di 6</b></div><div class="g2">' + r("orologio", "Ora zero", "Leggendario", "l", "Stagione 1") + r("rete", "Rete Sacra", "Epico", "e", "Infinito") +

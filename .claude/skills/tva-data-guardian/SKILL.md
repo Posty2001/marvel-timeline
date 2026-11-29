@@ -31,5 +31,8 @@ Regola 4 della roadmap: **nessuna perdita di dati personali**. Precedenza: utent
 ## Stato 29/11/2026
 Tessera 3.0 congelata: `tessera-v2`, `identity-v1`, `tessera-style-v1`, `tva-mm-fab-t` sono definitive; la foto locale resta esclusa da sync/backup. Missioni ed Evolution 2.0 dovranno usare chiavi additive versionate e ledger idempotenti (vedi progetto) senza toccare quelle esistenti.
 
+## M0 (29/11/2026)
+Il profilo (export/backup/sync) include `missioniV2` (`marvel-ultimate-timeline-missioni-v2`), `atlanteV2`, `tesseraV2`, `quiz`; protezione in `sostituisciProfilo` (`proteggiRegistri`, nucleo `missioni2/core.js`): registri a sola crescita (unione/massimo), modificabili con strategia a tre vie (rimozione voluta rispettata); campo assente = dato locale intatto; Quiz non importa la partita in corso; migrazione tecnica (nessun XP) separata dai crediti retroattivi; mai ripristini su dati reali. Test: `tests/m0_core_test.js`, `tests/m0_ui_test.py`.
+
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: aggiungere le nuove chiavi/store (con decisione profilo/locale), le regole Firebase effettivamente adottate e gli incidenti nuovi. Non annotare mai valori di dati personali.

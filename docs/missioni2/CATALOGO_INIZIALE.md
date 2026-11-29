@@ -1,6 +1,6 @@
-# Missioni ed Evolution 2.0 — Catalogo iniziale (proposta per l'approvazione M16)
+# Missioni ed Evolution 2.0 — Catalogo iniziale (APPROVATO dall'utente il 29/11/2026, revisione 3)
 
-Stato: **PROPOSTA, nessuna riga di codice scritta**. Questo è il catalogo effettivo da approvare prima di M0. I numeri dei titoli (N°) vengono dalla guida reale dell'app (`marvelGetAltTimelineData`, 138 voci); le soglie vengono da `tools/missioni2_sim.py` (v. `SIMULAZIONI_XP.md`). Nessun contenuto Marvel è inventato: i capitoli indicano **blocchi di titoli della guida** e **dossier collegati** («un'identità che compare in uno dei titoli del capitolo», risolta dai dati dell'Atlante). Nomi dei capitoli = titoli di lavoro, da rifinire con te.
+Stato: **catalogo APPROVATO (M16)** con le precisazioni del 29/11 15:37 incorporate qui: 24 Rapporti, 10 Ordini, 8 sostitute, 5 campagne, 4 specializzazioni, 11 Mandati permanenti, 4 leggendari, 8 obiettivi segreti (= «Archivio sigillato»). Le soglie sono state **ricalibrate** sui tempi obiettivo (v. `SIMULAZIONI_XP.md` §2). Nessuna interfaccia Missioni è ancora in runtime (M0 = solo dati). I numeri dei titoli (N°) vengono dalla guida reale dell'app (`marvelGetAltTimelineData`, 138 voci); le soglie vengono da `tools/missioni2_sim.py` (v. `SIMULAZIONI_XP.md`). Nessun contenuto Marvel è inventato: i capitoli indicano **blocchi di titoli della guida** e **dossier collegati** («un'identità che compare in uno dei titoli del capitolo», risolta dai dati dell'Atlante). Nomi dei capitoli = titoli di lavoro, da rifinire con te.
 
 ## 0. Regole valide per tutto il catalogo
 1. **Mai una richiesta impossibile**: ogni obiettivo conta solo titoli *già usciti* (stato di uscita dai dati dell'app) e dossier *verificati* (D12). Un blocco con meno titoli disponibili del necessario chiede solo quelli disponibili.
@@ -8,7 +8,7 @@ Stato: **PROPOSTA, nessuna riga di codice scritta**. Questo è il catalogo effet
 3. **Retroattività**: i progressi già presenti (titoli, note, voti, dossier con data, partite e giochi registrati) valgono subito. **Nessuno deve rivedere nulla.** Nei capitoli retroattivi: solo prestigio; l'XP del capitolo si assegna ai progressi *nuovi* (il titolo visto ha già dato il suo XP). L'**epilogo** di ogni campagna è sempre un'azione nuova.
 4. **Nessun obbligo e nessuna penalità**: tutto è avanzabile in parallelo, in qualunque ordine, senza scadenze punitive; un progresso non si azzera mai.
 5. **Quiz e Arcade** (M7/M8): niente XP diretto. Il Quiz dà XP solo attraverso i Rapporti; i sigilli, i mandati e le ricompense legati a Quiz e Arcade sono **solo prestigio**. Nessun confronto competitivo da dati locali.
-6. **Arcade non entra in nessun Rapporto, Ordine o capitolo che dia XP** (proposta prudente, da confermare: decisione D-A).
+6. **Arcade non entra in nessun Rapporto, Ordine o capitolo che dia XP** (decisione D-A approvata: Arcade solo prestigio e ricompense esclusive).
 7. Limiti: nessuna ricompensa richiede centinaia di azioni identiche; ogni requisito mescola volume, varietà e un gesto qualitativo.
 
 ## 1. Dove si trova ogni cosa nell'interfaccia
@@ -38,7 +38,7 @@ Ogni giorno ne vengono offerti 3 (scelta deterministica, mai irrealizzabili, mai
 | **Tessera (2)** | scegli o cambia il titolo in vetrina · aggiungi un elemento alla vetrina (solo se ne hai di nuovi) |
 
 ## 3. Ordini di servizio settimanali
-**Le 4 missioni classiche restano invariate** (250/150/300/500). Quando una non è più raggiungibile (guida completata, categoria o saga esaurite) lascia il posto a una **sostituta da 100 XP** (una per tipo non raggiungibile, entro il tetto di 300 XP/settimana per Rapporti + Ordine + sostitute: proposta).
+**Le 4 missioni classiche restano invariate** (250/150/300/500). Quando una non è più raggiungibile (guida completata, categoria o saga esaurite) lascia il posto a una **sostituta da 100 XP** (una per tipo non raggiungibile, entro il tetto di **300 XP/settimana** per Rapporti + Ordine + sostitute: decisione D-B approvata). **Il tetto è sempre mostrato** (es. «210/300 XP questa settimana»); raggiunto il tetto le missioni restano completabili e **registrate** (prestigio, progressi, Stagioni, mandati) con 0 XP dichiarato: non diventano inutili.
 
 **Ordine della settimana (100 XP)** — 10 catene da 3 passi su sezioni diverse, tutte compiute naturalmente:
 1. un titolo di una saga in corso → il dossier di un personaggio che vi compare → una partita Quiz valida
@@ -54,16 +54,16 @@ Ogni giorno ne vengono offerti 3 (scelta deterministica, mai irrealizzabili, mai
 
 **Pool delle sostitute (8)** — per essere reale ogni sostituta chiede 3 azioni vere: esplora tre universi non ancora visitati · completa un hub · chiudi un capitolo di campagna · vota tre titoli mai votati · scrivi due note · apri due percorsi tra identità · segui cinque relazioni nuove · esplora cinque dossier di artefatti o eventi.
 
-## 4. Campagne iniziali (5) — XP: capitolo 20–40 (media 30), chiusura 150 (Incursione: solo il +300 esistente)
-Ogni capitolo: **obiettivi su almeno due sezioni** (Timeline + Atlante; l'epilogo è sempre su Atlante). Il capitolo conta come missione per la Stagione (proposta da approvare, v. progetto).
+## 4. Campagne iniziali (5) — XP: capitolo 20–40 (media 30), chiusura 150 (**Incursione: nessun XP di capitolo né di chiusura**, solo il +300 esistente della Road to Doomsday)
+Ogni capitolo: **obiettivi su almeno due sezioni** (Timeline + Atlante; l'epilogo è sempre su Atlante). Il capitolo conta come missione per la Stagione (D-C approvata).
 
 | Campagna | Blocco di titoli (N° reali) | Capitoli (lavoro) | Obiettivo totale | Ricompensa esclusiva |
 |---|---|---|---|---|
-| **Operazione Spider-Verse** *(entrata, la più corta)* | 001–005, 025–027, 039, 075, 090, 099, 120, 132, 134 (tutti i titoli Spider-Man della guida) | I «Linee storiche»: 2 titoli tra 001–005 + 1 dossier · II «Il ragno animato»: 2 titoli tra 025–027 + 1 dossier · III «Nel Multiverso»: 2 titoli tra 075, 090, 099, 120, 134 + 1 dossier · IV «Epilogo»: 1 dossier + un'azione nuova su Atlante | 6 titoli, 4 dossier, 1 epilogo | emblema di campagna + sfondo «Rete di Ragnatele» (nuovo, originale) |
-| **Operazione Genesi Mutante** | 012–024 (Fox-Verse) + 117, 130, 131, 138 | I: 2 titoli tra 012–016 + 1 dossier · II: 2 tra 017–021 + 1 dossier · III: 2 tra 022–024 + 1 dossier · IV: 2 tra 117, 130, 131, 138 + 1 dossier · V «Epilogo» | 8 titoli, 5 dossier, 1 epilogo | emblema + titolo «Custode del Gene X» (bozza) |
-| **Operazione Oltre il Tempo** *(bozza editoriale)* | selezione dalla Multiverse Saga N°093–139 | I: 2 titoli tra 095, 112 (Loki) + 1 dossier · II: 2 tra 096, 114, 119 (What If…?) + 1 dossier · III: 2 tra 099, 102, 109, 113 + 1 dossier · IV: 2 tra 117, 118, 120, 121 + 1 dossier + epilogo | 8 titoli, 4 dossier, 1 epilogo | emblema + sfondo «Orologio Spezzato» |
-| **Operazione Infinito** | Infinity Saga N°041–092 (52 titoli, se ne richiedono 10) | I «Le origini» N°041–050 · II «La squadra» N°051–062 · III «La frattura» N°063–078 · IV «Verso la fine» N°079–087 · V «Il dopo» N°088–092 + epilogo; in ogni capitolo 2 titoli a scelta + 1 dossier | 10 titoli, 5 dossier, 1 epilogo | emblema + titolo «Archivista dell'Infinito» (bozza) |
-| **Operazione Incursione** | **Road to Doomsday esistente**: 16 titoli, livelli Essenziale/Consigliato/Facoltativo | 3 capitoli = i 3 livelli esistenti, +1 dossier ciascuno (solo prestigio) | i 16 titoli (regola esistente) | titolo «Sorvegliante delle Incursioni» e +300 **invariati**; nessun doppio XP |
+| **Operazione Spider-Verse** *(entrata, la più corta)* | 001–005, 025–027, 039, 075, 090, 099, 120, 132, 134 (tutti i titoli Spider-Man della guida) | I «Linee storiche»: 3 titoli tra 001–005 + 2 dossier · II «Il ragno animato»: 2 titoli tra 025–027 + 1 dossier · III «Nel Multiverso»: 3 titoli tra 075, 090, 099, 120, 134 + 2 dossier · IV «Epilogo»: un'azione nuova su Atlante | 8 titoli, 5 dossier, 1 epilogo | emblema di campagna + sfondo «Rete di Ragnatele» (nuovo, originale) |
+| **Operazione Genesi Mutante** | 012–024 (Fox-Verse) + 117, 130, 131, 138 | I: 3 titoli tra 012–016 + 2 dossier · II: 3 tra 017–021 + 2 dossier · III: 2 tra 022–024 + 1 dossier · IV: 3 tra 117, 130, 131, 138 + 2 dossier · V «Epilogo» | 11 titoli, 7 dossier, 1 epilogo | emblema + titolo «Custode del Gene X» (bozza) |
+| **Operazione Oltre il Tempo** *(bozza editoriale)* | selezione dalla Multiverse Saga N°093–139 | I: 3 titoli tra 095, 112 (Loki) e collegati + 2 dossier · II: 3 tra 096, 114, 119 (What If…?) + 1 dossier · III: 3 tra 099, 102, 109, 113 + 2 dossier · IV: 2 tra 117, 118, 120, 121 + 1 dossier + epilogo | 11 titoli, 6 dossier, 1 epilogo | emblema + sfondo «Orologio Spezzato» |
+| **Operazione Infinito** | Infinity Saga N°041–092 (52 titoli, se ne richiedono 10) | I «Le origini» N°041–050 · II «La squadra» N°051–062 · III «La frattura» N°063–078 · IV «Verso la fine» N°079–087 · V «Il dopo» N°088–092 + epilogo; in ogni capitolo 2–3 titoli a scelta + 1–2 dossier | 14 titoli, 8 dossier, 1 epilogo | emblema + titolo «Archivista dell'Infinito» (bozza) |
+| **Operazione Incursione** | **Road to Doomsday esistente**: 16 titoli, livelli Essenziale/Consigliato/Facoltativo | 3 capitoli = i 3 livelli esistenti, +1 dossier ciascuno, **senza XP** (solo prestigio) | i 16 titoli (regola esistente) + 4 dossier | titolo «Sorvegliante delle Incursioni» e +300 **invariati**; nessun doppio XP (la campagna e i suoi capitoli non danno XP) |
 
 Nota: i titoli di lavoro dei capitoli e le due campagne «bozza» (Oltre il Tempo, nomi dei titoli onorifici) sono **decisioni editoriali tue**: i blocchi di titoli sono reali, i nomi no. Tutte le ricompense esclusive sono nuove, additive e originali (M9); nessun elemento del catalogo esistente cambia.
 
@@ -80,16 +80,32 @@ Volume + varietà + gesto qualitativo. Ricompense: Provvisorio 0 XP, Autorizzato
 \* gesto = un confronto tra universi, un percorso tra identità o un universo completato (definizione A5). **Variante Prima** (leggendario): i 12 sigilli + 2 campagne concluse + 1 Stagione + 15 note.
 
 ## 6. Mandati permanenti (11 × 3 passi; passo 3 = 30 XP, passi 1–2 prestigio; Quiz e Arcade solo prestigio)
-Visionario (8/25/60 titoli) · Cronista di bordo (3/8/20 note) · Giudice del Multiverso (4/12/28 voti) · Serialista (4/14/32 episodi) · Esploratore di dossier (10/50/110) · Tessitore del Nexus (5/20/45 relazioni) · Viaggiatore tra universi (3/9/16 universi) · Allievo del Quiz (3/9/20 partite) · Mondi del Quiz (2/4/6 mondi) · Agente di campo (2/5/10 giochi) · Assiduità (7/21/45 giorni attivi; giorni *totali*, mai consecutivi: nessuna penalità).
+Visionario (6/16/32 titoli) · Cronista di bordo (3/6/12 note) · Giudice del Multiverso (4/9/16 voti) · Serialista (4/9/18 episodi) · Esploratore di dossier (10/40/90) · Tessitore del Nexus (5/15/32 relazioni) · Viaggiatore tra universi (3/8/14 universi) · Allievo del Quiz (3/8/16 partite) · Mondi del Quiz (2/3/4 mondi) · Agente di campo (2/4/8 giochi) · **Assiduità** (5/14/30 giorni attivi; giorni *totali*, mai consecutivi: nessuna penalità). **L'Assiduità è un obiettivo a tempo: non blocca nessun requisito di Variante Prima né il completamento del catalogo**, e non obbliga a rivedere nulla. I contatori contano **azioni distinte** (titoli, dossier, partite diversi), non ripetizioni della stessa azione.
 
 ## 7. Archivio sigillato (8 voci, 10 XP ciascuna tranne quelle di Quiz/Arcade) — testo nascosto, condizione onesta
-Doppio sguardo (un confronto tra universi) · Ultimo capitolo (una campagna conclusa) · Tre su tre (3 Rapporti in un giorno) · Giornate piene (10 giorni con 3 su 3) · Nastro completo (5 Ordini della settimana) · Prima stagione · Cinque sigilli · Tre campagne.
+Doppio sguardo (un confronto tra universi) · Ultimo capitolo (una campagna conclusa) · Tre su tre (3 Rapporti in un giorno) · Giornate piene (10 giorni con 3 su 3) · Nastro completo (5 Ordini della settimana, anche non consecutivi) · Prima stagione · Cinque sigilli · Tre campagne.
 
 ## 8. Mandati leggendari (4, solo prestigio, 0 XP)
-**Variante Prima** · **Custode della Linea** (tutte le campagne iniziali) · **Due Stagioni** · **Certificazione totale** (12 sigilli + tutti i mandati almeno al passo 2). Ricompense: titoli, emblemi e sfondi esclusivi.
+**Variante Prima** · **Custode della Linea** (tutte le campagne iniziali) · **Due Stagioni** · **Certificazione totale** (12 sigilli + tutti i mandati di volume almeno al passo 2; l'Assiduità non è richiesta). Ricompense: titoli, emblemi e sfondi esclusivi.
 
-## 9. Dopo la padronanza: attività rinnovabili
-Rapporti, Ordine, sostitute, Stagioni (ciclo di nomi, nessun azzeramento dei progressi permanenti), classiche finché c'è contenuto, XP Atlas, obiettivi personali e **nuove campagne e capitoli** a ogni nuova uscita o espansione dei dati (il catalogo è «vivo»: nessuna delle nuove aggiunte altera ciò che hai già).
+## 9. Dopo la padronanza: alternative davvero rinnovabili
+Quando dossier, voti, note o universi sono esauriti, nessun Rapporto, Ordine o sostituta resta irrealizzabile. Regole del selettore (deterministico):
+1. Un modello è **offerto solo se esiste almeno un'azione nuova eseguibile oggi**; altrimenti viene sostituito da uno della stessa sezione, poi di un'altra.
+2. **Alternative che restano sempre disponibili**: confronta due universi *già visitati* in coppia mai confrontata · apri un percorso tra due identità in coppia nuova · segui una relazione del Nexus mai seguita · rileggi un dossier dopo un aggiornamento dei dati · gioca un mondo Quiz con un livello non superato · scegli o cambia il titolo in vetrina con un titolo mai usato · una partita Quiz valida.
+3. Se anche queste sono esaurite il giorno mostra **meno di 3 Rapporti** (mai un Rapporto impossibile); i nuovi dati e i nuovi capitoli (a ogni uscita o espansione) rigenerano le alternative.
+4. Restano comunque disponibili: Stagioni (ciclo di nomi, nessun azzeramento dei permanenti), classiche finché c'è contenuto, XP Atlas, obiettivi personali.
 
-## 10. Da approvare (M16 + nuove)
-Titoli di lavoro dei capitoli e delle ricompense · «Oltre il Tempo» come bozza · D-A: Arcade senza XP neppure indiretto · D-B: tetto 300 XP/settimana rinnovabili · D-C: capitoli di campagna contano per la Stagione · D-D: Stagione +500 sempre oppure +250 dalla settima · D-E: XP retroattivi dei sigilli (100 XP al veterano) e solo prestigio per i capitoli retroattivi.
+## 10. Regole anti-sfruttamento (farming)
+- Un Rapporto conta solo per una **azione nuova e irreversibile** (primo dossier esplorato, primo voto, prima nota, prima relazione seguita…). **Mai** per azioni reversibili o ripetibili: cambiare e ripristinare Tessera o vetrina, aggiungere/togliere preferiti, modificare o cancellare voti e note, cancellare e rifare una raccolta.
+- Ogni segnale consumato è registrato (`cons` nel registro permanente): annullare e rifare **non rigenera** il Rapporto né l'XP.
+- «Aggiungi un preferito», «voto», «nota» contano al massimo **una volta per titolo/identità**; Tessera/vetrina conta una volta per elemento mai usato, mai per ogni cambio.
+- Tetto settimanale 300 XP e 3 Rapporti/giorno (15 XP) in ogni caso; mostrati sempre all'utente.
+
+## 11. Road to Doomsday e Incursione: nessun doppio XP
+La Road to Doomsday esistente dà **+300 XP una volta** (flag + registro permanente, già protetto da M0). La campagna «Operazione Incursione» e i suoi 3 capitoli **non danno XP**: conta come progresso e prestigio (titolo «Sorvegliante delle Incursioni»). I 16 titoli dell'Incursione danno XP di Stagione/mandati solo se già previsto da quelle regole, mai un secondo +300.
+
+## 12. Coerenza tra documenti e anteprime (verificata il 29/11)
+Corrispondenze controllate tra questo catalogo, `docs/MISSIONI_EVOLUTION_2_0_PROGETTO.md`, `tools/missioni2_sim.py` e le anteprime `docs/missioni2/v2/`: titoli/N° dei blocchi, numero e nomi delle campagne (5), capitoli per campagna (4/5/4/5/3), soglie delle campagne e dei mandati, ricompense, tetto 300 XP, Stagione +500 sempre. Le soglie di campagna e dei mandati sono quelle **ricalibrate** sopra; eventuali valori diversi nelle anteprime sono testi di esempio e vanno allineati in M1 (nessuna interfaccia in M0).
+
+## 13. Decisioni approvate (29/11 15:37)
+D-A Arcade solo prestigio · D-B tetto 300 XP/settimana (mostrato chiaramente, missioni non inutili dopo il tetto) · D-C i capitoli contano per le Stagioni · D-D Stagione **+500 sempre** · D-E XP retroattivi dei sigilli (100 XP al veterano) e solo prestigio per i capitoli retroattivi · i Rapporti giornalieri contribuiscono alle Stagioni (una sola unità a settimana con almeno 10 completati) · Quiz: percorso di backup dedicato integrato nell'export generale (M0). Titoli di lavoro dei capitoli e delle ricompense: restano **da rifinire con l'utente** (editoriali).

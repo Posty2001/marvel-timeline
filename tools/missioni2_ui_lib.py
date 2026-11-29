@@ -275,25 +275,50 @@ def hero_art(name, w=400, h=240):
     return s + "</svg>"
 
 def scene_art(kind, w=360, h=200):
-    """Sfondi esclusivi (anteprima): piccole scene originali."""
-    s = f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anteprima sfondo">'
-    if kind == "orologio":
-        s += f'<rect width="{w}" height="{h}" fill="#120d07"/><defs><radialGradient id="o1" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#4a2c08"/><stop offset="1" stop-color="#120d07"/></radialGradient></defs><rect width="{w}" height="{h}" fill="url(#o1)"/>'
-        for r in (30, 60, 90): s += f'<circle cx="{w/2}" cy="{h/2}" r="{r}" fill="none" stroke="#F59A23" stroke-width="1.4" opacity="{1-r/130:.2f}" stroke-dasharray="{"5 5" if r>40 else "0"}"/>'
-        s += f'<line x1="{w/2}" y1="{h/2}" x2="{w/2+34}" y2="{h/2-48}" stroke="#E3C79B" stroke-width="3" stroke-linecap="round"/>' + stars(9, 24, w, h, "#ffe2b0")
-    elif kind == "rete":
-        s += f'<rect width="{w}" height="{h}" fill="#0a0d12"/>'
-        cx, cy = w * .5, h * .5
-        for k, col in ((0, "#ff5c5f"), (6, "#4fd0ff")):
-            for a in range(0, 360, 30): s += f'<line x1="{cx+k}" y1="{cy}" x2="{cx+k+170*math.cos(math.radians(a)):.0f}" y2="{cy+170*math.sin(math.radians(a)):.0f}" stroke="{col}" stroke-width="1" opacity=".45"/>'
-            for r in (24, 52, 82): s += f'<circle cx="{cx+k}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="1" opacity=".4"/>'
-    elif kind == "elica":
-        s += f'<rect width="{w}" height="{h}" fill="#0d0a14"/>' + stars(8, 20, w, h, "#e8d9ff")
+    """Sfondi esclusivi (anteprima): scene originali a piu' livelli (fondale, profondita', luce, particelle), livello di finitura Tessera 3.0."""
+    cx, cy = w / 2, h / 2
+    G = '<filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>'
+    s = f'<svg viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anteprima sfondo"><defs>{G}'
+    if kind == "orologio":     # Ora zero: quadrante spezzato, frammenti di tempo e luce calda
+        s += '<radialGradient id="o1" cx=".5" cy=".52" r=".75"><stop offset="0" stop-color="#6a3d0a"/><stop offset=".45" stop-color="#2a1707"/><stop offset="1" stop-color="#0c0804"/></radialGradient>'
+        s += '<linearGradient id="o2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2b0"/><stop offset="1" stop-color="#F59A23"/></linearGradient></defs>'
+        s += f'<rect width="{w}" height="{h}" fill="url(#o1)"/>'
+        for r, o in ((96, .35), (74, .5), (52, .7)):
+            s += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#F59A23" stroke-width="1.2" opacity="{o}" stroke-dasharray="{"2 7" if r==96 else "10 5" if r==74 else "1 0"}"/>'
+        for i in range(12):                 # tacche delle ore, una rimossa (il tempo spezzato)
+            if i == 4: continue
+            a = math.radians(i * 30 - 90); s += f'<line x1="{cx+62*math.cos(a):.1f}" y1="{cy+62*math.sin(a):.1f}" x2="{cx+70*math.cos(a):.1f}" y2="{cy+70*math.sin(a):.1f}" stroke="#E3C79B" stroke-width="2" stroke-linecap="round"/>'
+        s += f'<path d="M{cx} {cy} L{cx+8} {cy-52}" stroke="#ffe2b0" stroke-width="7" opacity=".4" filter="url(#gl)" stroke-linecap="round"/><path d="M{cx} {cy} L{cx+8} {cy-52}" stroke="url(#o2)" stroke-width="3" stroke-linecap="round"/>'
+        s += f'<path d="M{cx} {cy} L{cx-34} {cy+16}" stroke="#E3C79B" stroke-width="2.4" stroke-linecap="round"/><circle cx="{cx}" cy="{cy}" r="4.5" fill="#ffe2b0"/>'
+        for k in range(9): s += f'<path d="M{cx+84+k*5} {cy-30+k*9} l8 -3 l-3 8z" fill="#F59A23" opacity="{.8-k*.07:.2f}"/>'     # frammenti
+    elif kind == "rete":       # Rete Sacra: due ragnatele sovrapposte, rosso/azzurro, con nodi luminosi
+        s += '<radialGradient id="r1" cx=".5" cy=".5" r=".8"><stop offset="0" stop-color="#18202c"/><stop offset="1" stop-color="#05070b"/></radialGradient></defs>'
+        s += f'<rect width="{w}" height="{h}" fill="url(#r1)"/>'
+        for k, col, sx in ((-14, "#ff5c5f", 0), (14, "#4fd0ff", 0)):
+            for a in range(0, 360, 30): s += f'<line x1="{cx+k}" y1="{cy}" x2="{cx+k+190*math.cos(math.radians(a)):.0f}" y2="{cy+190*math.sin(math.radians(a)):.0f}" stroke="{col}" stroke-width=".9" opacity=".42"/>'
+            for r in (22, 44, 68, 96):
+                pts = " ".join(f"{cx+k+r*(1-.07*(i%2))*math.cos(math.radians(i*30)):.1f},{cy+r*(1-.07*(i%2))*math.sin(math.radians(i*30)):.1f}" for i in range(12))
+                s += f'<polygon points="{pts}" fill="none" stroke="{col}" stroke-width="1" opacity="{.5-r/320:.2f}"/>'
+        s += f'<circle cx="{cx}" cy="{cy}" r="26" fill="#fff3d6" opacity=".35" filter="url(#gl)"/><circle cx="{cx}" cy="{cy}" r="4" fill="#fff3d6"/>'
+        for i, (x, y) in enumerate(((cx-60, cy-30), (cx+66, cy+22), (cx+30, cy-58), (cx-40, cy+50))): s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3" fill="{"#ff5c5f" if i%2==0 else "#4fd0ff"}"/><circle cx="{x:.0f}" cy="{y:.0f}" r="9" fill="{"#ff5c5f" if i%2==0 else "#4fd0ff"}" opacity=".25"/>'
+    elif kind == "elica":      # Doppia elica: due filamenti con traverse in profondita' e bagliore
+        s += '<linearGradient id="e1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1030"/><stop offset="1" stop-color="#07050d"/></linearGradient></defs>'
+        s += f'<rect width="{w}" height="{h}" fill="url(#e1)"/>' + stars(8, 24, w, h, "#e8d9ff")
+        A = 40
+        for x in range(10, w, 14):            # traverse dietro ai filamenti
+            y1 = cy + A * math.sin(x / 38); y2 = cy + A * math.sin(x / 38 + math.pi)
+            s += f'<line x1="{x}" y1="{y1:.1f}" x2="{x}" y2="{y2:.1f}" stroke="#E3C79B" stroke-width="1" opacity="{.2+.25*abs(math.cos(x/38)):.2f}"/>'
         for ph, col in ((0, "#b48ae0"), (math.pi, "#E3C79B")):
-            s += '<path d="M' + " L".join(f"{x} {h/2+44*math.sin(x/40+ph):.0f}" for x in range(0, w + 8, 8)) + f'" fill="none" stroke="{col}" stroke-width="3" opacity=".85"/>'
-    else:
-        s += f'<rect width="{w}" height="{h}" fill="#07070a"/>' + stars(7, 36, w, h, "#fff")
-        s += f'<path d="M60 100 C60 40 150 40 180 100 S300 160 300 100 S210 40 180 100 S60 160 60 100Z" fill="none" stroke="#E3C79B" stroke-width="5" opacity=".9"/>'
+            d = "M" + " L".join(f"{x} {cy+A*math.sin(x/38+ph):.1f}" for x in range(-4, w + 8, 6))
+            s += f'<path d="{d}" fill="none" stroke="{col}" stroke-width="9" opacity=".25" filter="url(#gl)"/><path d="{d}" fill="none" stroke="{col}" stroke-width="2.6" stroke-linecap="round"/>'
+        for x in range(10, w, 56): s += f'<circle cx="{x}" cy="{cy+A*math.sin(x/38):.1f}" r="3.4" fill="#f4eaff"/>'
+    else:                      # Linea infinita: nastro di Mobius luminoso su cielo stellato con velo
+        s += '<radialGradient id="i1" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#17141f"/><stop offset="1" stop-color="#050507"/></radialGradient>'
+        s += '<linearGradient id="i2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b48ae0"/><stop offset=".5" stop-color="#ffe2b0"/><stop offset="1" stop-color="#4fd0ff"/></linearGradient></defs>'
+        s += f'<rect width="{w}" height="{h}" fill="url(#i1)"/>' + stars(7, 40, w, h, "#fff")
+        d = f"M{cx} {cy} C{cx-30} {cy-62} {cx-118} {cy-62} {cx-118} {cy} S{cx-30} {cy+62} {cx} {cy} S{cx+118} {cy-62} {cx+118} {cy} S{cx+30} {cy+62} {cx} {cy}Z"
+        s += f'<path d="{d}" fill="none" stroke="url(#i2)" stroke-width="12" opacity=".3" filter="url(#gl)"/><path d="{d}" fill="none" stroke="url(#i2)" stroke-width="3.2" stroke-linejoin="round"/>'
+        s += f'<path d="{d}" fill="none" stroke="#fff" stroke-width=".8" opacity=".6" transform="translate(0 -5)"/><circle cx="{cx}" cy="{cy}" r="5" fill="#fff3d6"/>'
     return s + "</svg>"
 
 def page(body, w, h, cls="ph"):

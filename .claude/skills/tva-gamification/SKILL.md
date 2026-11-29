@@ -33,5 +33,8 @@ Non decisi: XP per missione, definizione di «completato» per singolo dossier/t
 ## Guardie
 `python3 tests/tessera_t0_test.py`, `node tests/a5_test.js`, `python3 tests/a5_ui_test.py`, `node tests/tessera2_core_test.js`, suite Arcade/Rankings pertinenti.
 
+## Missioni ed Evolution 2.0 (decisioni approvate 29/11/2026)
+D-A Arcade solo prestigio · D-B tetto 300 XP/settimana (Rapporti, Ordine, sostitute; sempre mostrato, missioni valide anche oltre il tetto con 0 XP) · D-C capitoli contano per le Stagioni · D-D Stagione +500 sempre · D-E retroattivi dei sigilli; Incursione/capitoli senza XP (nessun doppio +300). M0 = solo dati (`missioni2/core.js`, `totalXp` conta solo `v2`); catalogo in `docs/missioni2/CATALOGO_INIZIALE.md`. Nessuna regola XP esistente modificata.
+
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: riportare nuovi valori/regole **solo se approvati** (con data e riferimento al documento), spostare «Missioni ed Evolution» da «non anticipare» a regole definitive quando l'utente le avrà decise.

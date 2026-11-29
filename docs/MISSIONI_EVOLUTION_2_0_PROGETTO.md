@@ -9,6 +9,26 @@ Convenzione: **[OPERATIVO]** funziona nel codice e si usa oggi · **[INCOMPLETO]
 
 ---
 
+## REVISIONE 3 (29/11/2026 15:37) — decisioni APPROVATE e stato M0; prevale su tutto ciò che segue
+
+Stato: **direzione grafica v2 e catalogo iniziale M16 APPROVATI; M0 (persistenza e protezione dati) ESEGUITA in TEST, in attesa di approvazione; M1 NON avviata.**
+
+**Decisioni**: D-A Arcade solo prestigio e ricompense esclusive · D-B tetto 300 XP/settimana per Rapporti, Ordine, sostitute, sempre mostrato; le missioni completate dopo il tetto restano valide (registrate con 0 XP dichiarato) · D-C i capitoli contano per le Stagioni · D-D Stagione **+500 sempre** · D-E XP retroattivi dei sigilli e solo prestigio per i capitoli retroattivi · i Rapporti giornalieri contribuiscono alle Stagioni (una sola unità a settimana con ≥10 completati) · Quiz: percorso di backup dedicato integrato nell'export generale.
+
+**Tempi (obiettivi indicativi)**: intensivo 30–45 giorni, veterano attivo 30–45, regolare 60–90, occasionale 120–180; il veterano non impiega più del regolare; Assiduità e obiettivi a tempo non bloccano Variante Prima; nessun obbligo di rivedere titoli. Simulazione ricalibrata (`SIMULAZIONI_XP.md`): intensivo 35, veterano 42, regolare 61, occasionale 150 giorni (ipotesi dichiarate, non misure).
+
+**Catalogo**: 24 Rapporti, 10 Ordini, 8 sostitute, 5 campagne, 4 specializzazioni, 11 Mandati permanenti, 4 leggendari, 8 obiettivi segreti; alternative rinnovabili, regole anti-farming e Road to Doomsday senza doppio XP in `CATALOGO_INIZIALE.md` §9–§11.
+
+**M0 — strategia dati per tipo (implementata in `missioni2/core.js` + `index.html`)**
+- *Registri a sola crescita* (missioni v2, Atlas: ricompense/esplorati/XP per giorno, Quiz: progressi, banco XP classico): unione/massimo; mai in calo con un backup più vecchio.
+- *Dati modificabili* (Atlas: preferiti e raccolte; Tessera: personalizzazioni e vetrina): strategia **a tre vie con base** nel nucleo (rimozione voluta rispettata, la modifica prevale sulla cancellazione, conflitto → più recente/locale; senza base → unione). Nel flusso di importazione/ripristino/sync attuale resta valida la scelta dell'utente (il file sostituisce i dati modificabili), mentre sblocchi permanenti e registri non scendono mai.
+- *Migrazione tecnica* (copia delle chiavi del registro classico, nessun XP, `src: classic/derived`, verificata con `verifyMigration`) **separata** da eventuali crediti retroattivi (nessuno in M0): si verifica che nulla sia perso o duplicato.
+- Orologio robusto (fuso, regressioni fino a 7 giorni, futuro ≤ 400 giorni), registro illimitato (tetto di 200 voci rimosso), Road to Doomsday derivata dal flag e protetta anche prima che il core sia caricato.
+- Nuove chiavi nel profilo (backup/sync/export): `missioniV2`, `atlanteV2`, `tesseraV2`, `quiz` (assenti nel file = dato locale intatto; il Quiz non importa mai la partita in corso). Arcade: verificato il backup esistente; aggiunto il salvataggio Draft v2.
+- Verifiche (solo profili sintetici, nessun ripristino su dati reali): `node tests/m0_core_test.js` (31), `python3 tests/m0_ui_test.py` (17), guardie Tessera T0 (56) e censimento, `tessera2_core_test.js`, `a5_test.js` (46), `release_packaging_test.py` (17), `sw_cold_offline_test.py`. Report: `docs/MISSIONI_EVOLUTION_2_0_M0_REPORT.md`.
+
+---
+
 ## REVISIONE 2 (29/11/2026, dopo la tua revisione) — prevale sulle parti in conflitto più sotto
 
 Stato: **ancora SOLO analisi e progettazione. M0 NON avviata, nessuna modifica al runtime.** Allegati: `docs/missioni2/CATALOGO_INIZIALE.md` (catalogo da approvare, M16), `docs/missioni2/SIMULAZIONI_XP.md` (simulazioni, `python3 tools/missioni2_sim.py --md …`), anteprime v2 in `docs/missioni2/v2/` (HTML + 16 PNG in `png/`, galleria `index`: generatore `python3 tools/missioni2_anteprime.py`). L'anteprima v1 (`docs/missioni2/anteprima.html`) è superata.
