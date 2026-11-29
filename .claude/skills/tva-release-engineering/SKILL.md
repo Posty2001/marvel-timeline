@@ -1,0 +1,29 @@
+---
+name: tva-release-engineering
+description: Procedura di rilascio e chiusura di TVA Archives: bump build, guardie, commit/push, ZIP Netlify tramite TVA Release Packaging System, registri roadmap/CLAUDE.md, protocollo di chiusura macro-fase. Usare ogni volta che si prepara una build, uno ZIP, un commit di fase o la chiusura di una macro-fase. Integra il Packaging System senza duplicarlo.
+---
+
+# TVA Release Engineering
+
+Fonte unica per ZIP/deploy: `docs/TVA_RELEASE_PACKAGING.md` e `tools/release_package.py` (**non riscrivere né duplicare**: qui solo il processo attorno). Precedenza: utente > `CLAUDE.md`/roadmap > questa skill.
+
+## Vincoli
+Solo branch `test/tva-archives`; `main` (produzione) congelato; 0 €; **nessun deploy, pubblicazione o attivazione di servizi esterni senza autorizzazione esplicita** (anche il deploy del gateway è dell'utente); push senza `--force`; mai committare segreti, `.env`, raw/staging ignorati. Mai `zip -r .`. Le skill e `.claude/` **non entrano mai** nel pacchetto Netlify.
+
+## Sequenza di una build
+1. **Leggere roadmap**, verificare aree congelate e autorizzazioni della richiesta.
+2. Lavorare in modo additivo; per debug: `systematic-debugging`; prima di dichiarare un esito: `verification-before-completion` (comando eseguito, output letto).
+3. **Bump build** (tre luoghi, mantenere coerenti): `index.html` riga `<meta name="tva-build" …>`, `sw.js` `SW_BUILD` e `CACHE_NAME`. Formato `AAAAMMGG-HHMM-<tag>`. ⚠ Osservazione da verificare (non modificata): `quiz/index.html` e `arcade/**/index.html` portano un `tva-build` diverso (`…-a3`/`…-a70`); `sw.js` salva quelle shell solo se coincidono con `SW_BUILD`, quindi il precache di quiz/arcade può essere saltato e restare alla sola cattura dinamica (l'offline reale del packaging ha comunque superato). Segnalarlo all'utente prima di toccarlo.
+4. **Guardie** (solo le pertinenti, niente suite ripetute se il codice non è cambiato; niente test manuali ripetitivi): sempre `python3 tests/tessera_t0_test.py` (56) + `python3 tools/tessera_censimento.py --verifica` se si tocca Tessera/catalogo; poi le suite dell'area. Le suite lente girano in background con log (`> /tmp/x.log &`) e si attende il marcatore di fine. Fallimenti noti: `tests/KNOWN_FAILS.json`. Rumori attesi della sandbox: 403 del proxy su `image.tmdb.org`/`gstatic`/`posty2001.github.io`; `CancelledError` Playwright dopo «ok».
+5. **ZIP Netlify**: `python3 tests/release_packaging_test.py` poi `python3 tools/release_package.py netlify --nome NETLIFY_TEST_<build> --prima <zip precedente in /home/claude/release/>`; riportare dimensioni prima/dopo, file esclusi, verifiche sull'estratto (completezza, riferimenti, SW, crawl, offline) e avvisi (preesistente: «crawl index.html FAILED identico nel repository»). Nuova cartella runtime → `include` in `tools/release_allowlist.json`.
+6. **Registri**: `docs/MASTER_ROADMAP.md` (storico + registro: stato, versione, commit, ZIP, problemi aperti, approvazione) e `CLAUDE.md` (paragrafo di fase), report `docs/…_REPORT.md`. Mai eliminare requisiti futuri.
+7. **Commit** con trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` e `Claude-Session: <url sessione>` (come indicato dal sistema), `git push origin test/tva-archives`, consegna con `SendUserFile` (ZIP + report packaging + report di fase).
+
+## Protocollo di chiusura macro-fase (invariato)
+Nessun problema noto irrisolto · nessuna funzionalità approvata incompleta · nessuna regressione · **approvazione esplicita dell'utente** (test superati ≠ approvazione) · **aggiornare TVA Design System e le skill TVA pertinenti** (`references/update-protocol.md`; checklist «Aggiornare questa skill» in ciascuna) · tag Git di rilascio solo dopo l'approvazione (`release/<area>-<build>`), area congelata e annotata in `CLAUDE.md`. Verifiche Apple reali non eseguite = elencate come «da fare dall'utente»; mai «verificato su Safari/iPad» da Chromium emulato.
+
+## Workflow esterni
+`gh workflow run tmdb-sync.yml -R Posty2001/marvel-timeline --ref test/tva-archives -f <modalità>=true -f solo_episodi=false` (raccolte dati, solo branch `db-raw`); il gateway Miss Minutes sta in un altro repo e si ridistribuisce solo dall'utente.
+
+## Aggiornare questa skill
+Dopo ogni macro-fase approvata: nuove guardie, nuove cartelle runtime, nuovi incidenti di rilascio, esito della verifica del punto 3.

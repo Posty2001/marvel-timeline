@@ -1,0 +1,31 @@
+---
+name: tva-performance
+description: Prestazioni, compatibilità Safari/WebKit e PWA di TVA Archives (iPhone/iPad, offline, Service Worker, animazioni, caricamento lazy, dimensioni). Usare per lavori su animazioni/sfondi, scorrimento, caricamento dati/moduli, sw.js, viewport iOS, memoria, o quando si valuta un peso/regressione.
+---
+
+# TVA Performance (e WebKit/PWA)
+
+Precedenza: utente > `CLAUDE.md`/roadmap > questa skill > skill generiche. Le soglie generiche (es. «JS < 300 KB», «pagina < 1,5 MB» della skill `accessibility-wcag`/Lighthouse) **non valgono**: l'app è per scelta un singolo `index.html` da ~4,7 MB offline-first. Valgono i vincoli sotto.
+
+## Fatti misurati nel repo
+- `index.html` ≈ 4,7 MB; `atlante2/data` ≈ 9 MB (shard letti on demand), `arcade` ≈ 9,5 MB, `assets` ≈ 3,2 MB, `miss-minutes/knowledge/atlas_db.json` ≈ 2,8 MB, `tessera2` ≈ 260 KB. ZIP Netlify t9.1: 15,66 MB / 821 file (obiettivo indicativo < 25 MB, storico in `tools/release_history.json`).
+- Service Worker (`sw.js`): **network-first con ripiego su cache**, cattura dinamica delle GET same-origin; precache esplicito solo di shell, quiz, arcade, Miss Minutes, moduli Atlas/Tessera, avatar, font. HTML di una build diversa da `SW_BUILD` non viene salvato (vedi `tva-release-engineering`).
+- Animazioni: gli sfondi/effetti si mettono in pausa fuori schermo (`IntersectionObserver` → `.t2-offscreen`), hanno modalità statica e rispettano `prefers-reduced-motion` (CSS di Tessera, Atlas).
+
+## Regole
+1. **Carico**: niente nuovo codice nel percorso di avvio della Home. Funzioni nuove = modulo lazy; dati grandi = shard + indice leggero; mai `JSON.parse` di file > 1 MB nel thread di avvio.
+2. **Animazioni**: solo `transform`/`opacity` (compositor); `filter`/`mix-blend-mode`/`backdrop-filter` solo statici o su aree piccole (precedente: riflesso carta ridotto a solo transform in t8rc). Ogni animazione infinita deve avere pausa off-screen, variante statica e reduced-motion. Evitare layer enormi (>1 viewport) e gradienti con molti stop animati.
+3. **Memoria WebKit/iOS**: immagini ritratto private in IndexedDB come `Blob`, mai `data:` base64 in `localStorage`; rilasciare `URL.createObjectURL`; nessuna tela > ~16 MP; ripulire listener `resize`/`visualViewport` alla chiusura di overlay.
+4. **Scorrimento/layout iOS**: barra inferiore e linguetta Miss Minutes seguono `visualViewport`; l'overlay resta a schermo intero, solo l'iframe segue il viewport (fix mm2e.1); safe-area con `env(safe-area-inset-*)`; usare `tvaSettleScroll` per riposizionare dopo navigazioni; testare 320×568, 390×844, 768×1024 e orizzontale.
+5. **PWA/WebKit**: Safari non ha `beforeinstallprompt` (installazione manuale «Aggiungi a Home»); la cache del Service Worker può essere ripulita dal sistema dopo inattività → l'app deve funzionare anche con cache vuota (dati in `localStorage`/IndexedDB sono distinti; vedi `tva-data-guardian`). Non promettere push/background sync su iOS.
+6. **Rete**: nessuna richiesta nuova all'avvio; richieste esterne con `catch` e ripiego locale (es. immagini TMDB mancanti non devono rompere il layout). Sandbox senza rete → i 403 del proxy su `image.tmdb.org`/`gstatic`/`github.io` nei test sono attesi, non difetti.
+7. **Misurare, non indovinare**: `tests/ui_audit.py`, `visual_check.py` (overflow/tap/fuori schermo), `tests/tessera_contrasto_t91.py`, crawl del packaging; per tempi usare `performance.now()` in Playwright su 3 run e riportare la mediana. Emulazione Chromium ≠ Safari reale: dichiarare sempre il limite e mettere in lista le verifiche Apple.
+
+## Problemi già incontrati (non ripetere)
+- Riflessi `soft-light` animati sulla carta → costosi e sfocati: ridotti a transform.
+- Dimensioni del pacchetto cresciute da cartelle di sviluppo nello ZIP (167 MB): ora allowlist.
+- Test `CancelledError` Playwright = rumore di chiusura, non un difetto.
+- Sfondi animati: la misura del contrasto richiede di mettere in pausa le animazioni su più istanti (CSS `getAnimations()` + SMIL `setCurrentTime`).
+
+## Aggiornare questa skill
+Dopo ogni macro-fase approvata: aggiornare «Fatti misurati» con i numeri nuovi (`release_history.json`), aggiungere i colli di bottiglia incontrati e i risultati dei collaudi Apple.

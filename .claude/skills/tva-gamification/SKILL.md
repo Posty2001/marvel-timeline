@@ -1,0 +1,34 @@
+---
+name: tva-gamification
+description: Regole XP, ranghi, livelli, distintivi, ricompense e progressione approvate di TVA Archives (Tessera, Atlas A5, Arcade, Rankings, Road to Doomsday). Usare prima di toccare qualunque calcolo XP, ricompensa, sblocco, badge, classifica o progresso; NON usare per progettare Missioni ed Evolution (non ancora decise).
+---
+
+# TVA Gamification
+
+Questa skill **preserva** ciò che l'utente ha approvato. Non è un manuale generico di gamification e non autorizza nuove meccaniche. Precedenza: utente > `CLAUDE.md`/roadmap > questa skill > skill generiche di game design (non installate di proposito).
+
+## Regole approvate (fonti: roadmap, `docs/ATLANTE_2_0_REGOLE_XP_BADGE.md`, `docs/TESSERA_TVA_2_0_ANALISI_E_PROGETTO.md`)
+- **Ranghi e livelli sono due scale separate**: rango = 8 gradi a percentuale (`TESSERA_TIERS`, esposti in sola lettura da `window.tvaRankInfo`), livello = XP. Soglie, calcoli, ricompense e regole **invariati**; la Tessera li affianca solo nella presentazione («Passaporto di carriera»). Livelli senza nome restano numerici.
+- **Catalogo ricompense/titoli** in `window.tvaRewards` (chiavi `R('id', nome, …)`), distintivi (14), Stagioni TVA, banca missioni (limite 200 della banca; non toccare). Chiavi profilo: `rewards`, `badgesEarned`, `missioneXpBank`, `titoliStagione`, `roadToDoomsday`.
+- **Atlas (A5, registro `tva-atlante-v2`)**: dossier +2, hub +15, universo +25, confronto +5, raccolta +5, badge +40 (8 badge), relazione Nexus +1 (max 10/giorno dentro il tetto); **tetto 30 XP/giorno** con accredito differito (nulla si perde); ricompensa unica e permanente per chiave; nessun farming apri/chiudi; nessuna revoca quando il registro cresce; alias/segnaposto/duplicati non danno nulla; dossier «esplorato» = nella stessa apertura ≥10 s visibili + scorrimento ≥60 % + ≥2 sezioni. Unica modifica a Tessera: riga additiva `leggiXpAtlante()` (somma `xp[d]` con `d ≤ oggi`).
+- **Voci Database Expansion**: la progressione vale per le voci **verificate** (`eligible()` in `a5.js`); `documentata-fonte-singola` e `da-verificare` **mai** XP né completamenti; ricompense già ottenute mai revocate.
+- **Sfondi animati Tessera**: 12 (4 subito, 8 sbloccabili con condizioni approvate), sblocchi **retroattivi e permanenti, nessun XP nuovo**; l'ultima scelta esplicita dell'utente prevale.
+- **Road to Doomsday**: nessuna modalità separata; miglioramento futuro con tre livelli Essenziale/Consigliato/Facoltativo, preservando missione, 16 opere, progressi, badge e XP, **nessuna assegnazione duplicata**.
+- **Arcade/Rankings**: preservare tutti i giochi, progressi e funzioni; Multiverse Arena 2.0 è cancellata. Rankings leggono la stessa identità della Tessera (requisito Friends: una sola identità digitale).
+- Una funzionalità non è «completata» finché l'utente non approva.
+
+## Regole di sviluppo
+1. **Nessuna nuova fonte di XP, valore, soglia, badge o ricompensa** senza richiesta/approvazione esplicita; proporre in un documento, non nel codice.
+2. Ogni ricompensa ha **chiave unica idempotente** (rieseguire = nessun effetto); il calcolo è puro e testabile (Core Node, vedi `tests/a5_test.js`).
+3. **Confronto prima/dopo** dell'XP totale su profili sintetici (vuoto, medio, pieno, con missioni) per ogni modifica che sfiori la Tessera; qualunque differenza non spiegata blocca.
+4. Mai penalità, mai perdita di progresso, mai conteggi che scendono per ricalcolo dei dati (usare ledger).
+5. Etichette oneste: «Non ancora ottenibile» + motivo quando manca il dato; conteggi derivati dai dati, mai fissi.
+
+## Missioni ed Evolution (macro-fase 5) — NON ANTICIPARE
+Non decisi: XP per missione, definizione di «completato» per singolo dossier/titolo, curve di evoluzione, ricompense, cadenza. Se un lavoro li richiede: **non inventare**, elencare le domande all'utente. Sono ammesse solo predisposizioni di contratti dati già approvate (nessuno slot vuoto in UI). Per progettarle, dopo l'approvazione dell'avvio, si potranno consultare riferimenti esterni, subordinati alle regole sopra.
+
+## Guardie
+`python3 tests/tessera_t0_test.py`, `node tests/a5_test.js`, `python3 tests/a5_ui_test.py`, `node tests/tessera2_core_test.js`, suite Arcade/Rankings pertinenti.
+
+## Aggiornare questa skill
+Dopo ogni macro-fase approvata: riportare nuovi valori/regole **solo se approvati** (con data e riferimento al documento), spostare «Missioni ed Evolution» da «non anticipare» a regole definitive quando l'utente le avrà decise.

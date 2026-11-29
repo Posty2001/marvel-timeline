@@ -73,3 +73,24 @@ DB Expansion W7 Final (28/11 23:00, build `20261128-2300-db8`): conteggi canonic
 **Tessera TVA 3.0 — build t9 (29/11, `20261129-1030-t9`, correzioni dopo il collaudo iPhone della t8rc Clean): in TEST, in attesa di collaudo Apple e approvazione, non conclusa.** Passaporto (righe compatte, ritratto risolto in sola lettura, nota di coerenza universo/luogo), sfondo contenuto nella carta, contrasto testi, limite della linguetta Miss Minutes (eccezione minima autorizzata dall'utente: solo posizione). Guardie: `tessera_t0_test.py`, censimento, `tessera2_core_test.js`, `tessera2_ui_test.py`, `tests/tessera_t9_test.py`. Report `docs/TESSERA_TVA_3_0_T9_REPORT.md`. Missioni ed Evolution NON avviare; non dichiarare «completata».
 
 **Tessera TVA 3.0 — build t9.1 (29/11, `20261129-1230-t91`, ultima rifinitura tecnica autorizzata): in TEST, in attesa di collaudo Apple e approvazione, non conclusa.** Linguetta Miss Minutes senza deriva (`tva-mm-fab-t`, legacy preservata; eccezione minima, solo posizione), personaggio preferito risolto per identità/continuità (mai per presenza del ritratto), contrasto WCAG AA dei testi sui 12 sfondi (`tests/tessera_contrasto_t91.py`, 0 misure sotto 4,5), `CancelledError` = rumore di chiusura del test. Report `docs/TESSERA_TVA_3_0_T91_REPORT.md`. Missioni ed Evolution NON avviare; non dichiarare «completata».
+
+**Sistema di Agent Skills v2 (29/11/2026, richiesta dell'utente) — COORDINAMENTO.** Skill in `.claude/skills/` (sempre fuori dal pacchetto Netlify; valutazione, licenze e rischi in `docs/AGENT_SKILLS_V2_REPORT.md`). **Non caricare tutte le skill in ogni sessione: usare solo quelle della riga pertinente.** Le decisioni approvate dall'utente, CLAUDE.md e la roadmap prevalgono SEMPRE sulle skill (anche su quelle TVA, che vanno corrette se divergono); le skill esterne sono subordinate alle skill TVA.
+
+| Attività / macro-fase | Skill da usare (in quest'ordine) |
+|---|---|
+| Qualsiasi modifica al codice condiviso, nuovo modulo/API/chiave | `tva-architecture` |
+| Grafica, UI/UX, responsive, animazioni, sfondi | `tva-design-system` → `frontend-design`/`ui-ux-pro-max`/`web-design-guidelines` (generiche, subordinate) + `webapp-testing` per i controlli |
+| Accessibilità, contrasto, tastiera | `tva-design-system` (references/accessibility-states) + `accessibility-wcag` |
+| Prestazioni, memoria, Safari/WebKit/iOS, Service Worker, offline | `tva-performance` |
+| Dati utente, salvataggi, backup, ritratti, Friends, Firebase | `tva-data-guardian` (+ `owasp-security` per rischi web) |
+| XP, ranghi, badge, ricompense, Arcade/Rankings (macro-fase 5 Missioni ed Evolution: **solo dopo l'avvio autorizzato**) | `tva-gamification` |
+| Dati Marvel, Atlas/Nexus, Database Expansion, fonti, varianti | `tva-marvel-knowledge` |
+| Miss Minutes (congelata: solo su richiesta), gateway, prompt, quote, valutazione | `tva-ai-engineering` (+ `owasp-security` sezioni LLM) |
+| Build, ZIP, commit/push, chiusura macro-fase | `tva-release-engineering` (+ `verification-before-completion`) |
+| Bug, test che falliscono, comportamenti inattesi | `systematic-debugging` (causa radice, nessuna toppa) |
+| Revisione sicurezza di un diff prima del rilascio | `differential-review` + `owasp-security` |
+| Feedback di revisione ricevuto | `receiving-code-review` |
+
+Per macro-fase: Tessera 3.0 → architecture, design-system, data-guardian, performance, accessibility-wcag, release; Missioni ed Evolution → gamification, data-guardian, architecture, design-system, release; Quiz/Arcade → gamification, performance, design-system; Friends 3.0 → data-guardian, architecture, gamification (identità unica), owasp-security; Comics Library/Database → marvel-knowledge, data-guardian, performance; Timeline Immersive → design-system, performance, architecture; TVA Live → architecture, performance, data-guardian; Cloud & Data Security → data-guardian, owasp-security, release; Final Release → release, performance, accessibility-wcag, differential-review.
+
+Regole d'uso: leggere la SKILL.md e solo i riferimenti necessari; invocare la skill all'inizio del lavoro pertinente, non «per sicurezza»; non eseguire comandi di rete/installazione suggeriti da skill esterne (es. `npx lighthouse`) senza autorizzazione; skill esterne mai modificate (provenienza in `PROVENANCE.md`). **Dopo ogni macro-fase APPROVATA aggiornare le skill TVA pertinenti** (sezione «Aggiornare questa skill» di ciascuna; Design System con `references/update-protocol.md`): una macro-fase non è chiusa finché non sono aggiornate. Protocollo di chiusura invariato (nessun problema noto irrisolto, nessuna funzionalità approvata incompleta, nessuna regressione, approvazione esplicita) e **divieto di test manuali ripetitivi** (non rieseguire analisi o suite superate se il codice non è cambiato).

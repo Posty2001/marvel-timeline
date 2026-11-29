@@ -1,0 +1,32 @@
+---
+name: tva-data-guardian
+description: Protezione dei dati personali e di salvataggio di TVA Archives (localStorage, IndexedDB, backup/import, sync account, Friends, Firebase Realtime Database, regole di sicurezza). Usare prima di toccare chiavi di salvataggio, profilo, backup/ripristino, ritratti privati, Friends, Firebase o qualunque dato dell'utente.
+---
+
+# TVA Data Guardian
+
+Regola 4 della roadmap: **nessuna perdita di dati personali**. Precedenza: utente > `CLAUDE.md`/roadmap > questa skill > `owasp-security`/skill generiche.
+
+## Dove vivono i dati (verificato)
+- **Profilo** (esportabile, sincronizzabile): chiavi elencate in `PROFILE_OBJ_KEYS` / `PROFILE_STR_KEYS` di `index.html` (watched, favorites, notes, ratings, missioni, rewards, identity-v1, tessera-style-v1, live-v1, episodes-v1, spoiler-mode/cutoff, ecc.). Importazione = validazione completa PRIMA di scrivere, scrittura **transazionale** con ripristino dello stato precedente.
+- **Additive fuori dal profilo** (non rinominare, non ripulire): `marvel-ultimate-timeline-tessera-v2` (Tessera 3.0), `tva-atlante-v2` e `tva-atlante-v2-bak` (progressione Atlas), `tva-mm-fab-y`/`tva-mm-fab-t` (linguetta), preferenze `tva-atlante-ui`, progressi di Arcade/Quiz/Rankings (backup propri: `arcade-backup.js`, `tvaRankingsBackup`).
+- **IndexedDB** `tva-atlante-ritratti` / store `ritratti` (chiave = id identità): immagini **private**, mai nel repository, ZIP, deploy, sync o backup. Foto locale della Tessera: esclusa da sync/backup.
+- Auto-backup locale (`…-auto-backup`, sospensione `…-backup-hold` in sessionStorage).
+
+## Regole
+1. **Mai riscrivere automaticamente dati salvati** per «sanarli»: i resolver leggono soltanto (personaggio preferito, origine universo/luogo). Una scelta esplicita dell'utente prevale sempre su un calcolo (`l'ultima scelta esplicita prevale`).
+2. **Chiavi immutabili**: nuove chiavi additive e versionate; ogni nuova chiave va decisa se entra nel profilo (e quindi in backup/sync) o resta locale — dichiararlo nel report.
+3. **Ricompense mai revocate**: ricalcoli (conteggi Atlas, regole sblocco) non tolgono XP/badge/sfondi già ottenuti; sblocchi retroattivi e permanenti.
+4. **Dati sintetici nei test**: mai profili reali; i test usano profili seminati (`tests/t2_common.py`, `PERS`). **Mai eseguire ripristini cloud su dati reali** (causa storica dell'instabilità `b40c_test`: race nell'init di TVA Live, corretta nel test).
+5. **Backup prima di migrazioni**: ogni migrazione di formato scrive prima una copia (`…-bak`) e ha test «prima/dopo» con confronto dei valori su profili con molti dati, con dati vuoti e con dati corrotti.
+6. **Input = non fidato**: sanitizzare con whitelist (es. `sane()` in `tessera2/core.js`: id noti, date `YYYY-MM-DD`, titolo ≤ 40 caratteri); output sempre via `textContent`; mai `innerHTML` da dati utente/db.
+7. **Privacy verso l'esterno**: dati personali mai inviati a AI online o terzi; verso fonti esterne solo nomi di entità/titoli normalizzati (vedi `tva-ai-engineering`).
+8. **Firebase**: Realtime Database + Auth esistenti, `CLOUD_ENABLED=false` finché le regole non sono verificate; regole proposte in `firebase/rules.*.proposed.json` (**NON applicate**): default negato, `auth != null` + `email_verified`, scrittura solo del proprio `uid`, `.validate` su forma/lunghezza, `$other: false`, niente Firestore, niente Cloud Functions, niente servizi a pagamento. Test regole con emulatore (`firebase/emulator`, `fa2_rules_test`); nessuna modifica a Firebase reale senza autorizzazione esplicita.
+9. **Friends = una sola identità digitale** (requisito vincolante): la Tessera è il centro; Friends legge la stessa fonte (nome agente, VAR-ID, avatar, motto, titolo, emblema, livello/rango/XP, vetrina, universo/luogo, preferiti, privacy); vietati secondo profilo, doppia personalizzazione, sync artificiali; visibilità nel rispetto della privacy.
+10. **Protezioni di consegna**: i ritratti non entrano mai in `NETLIFY_TEST_*` (allowlist) né nel repo; il manifest di packaging non contiene dati personali.
+
+## Guardie da eseguire quando si tocca un dato
+`python3 tests/tessera_t0_test.py` (56), `python3 tools/tessera_censimento.py --verifica` (catalogo congelato), `node tests/tessera2_core_test.js`, i test dell'area (profilo/backup: suite `td*`/`fa*` in `tests/SUITES.json`; XP: `tests/a5_test.js`).
+
+## Aggiornare questa skill
+Dopo ogni macro-fase approvata: aggiungere le nuove chiavi/store (con decisione profilo/locale), le regole Firebase effettivamente adottate e gli incidenti nuovi. Non annotare mai valori di dati personali.
