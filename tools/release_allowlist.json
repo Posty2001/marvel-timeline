@@ -8,7 +8,8 @@
     "tessera2/**",
     "arcade/**",
     "quiz/**",
-    "miss-minutes/**"
+    "miss-minutes/**",
+    "missioni2/**"
   ],
   "exclude": [
     "**/tests/**",
@@ -20,7 +21,10 @@
     "miss-minutes/gateway/**"
   ],
   "esclusioni_file": [
-    {"path": "arcade/assets/arcade_hub.webp", "motivo": "immagine non referenziata da alcuna pagina, script, CSS o dal Service Worker (verificato 29/11/2026); il file resta nel repository"}
+    {
+      "path": "arcade/assets/arcade_hub.webp",
+      "motivo": "immagine non referenziata da alcuna pagina, script, CSS o dal Service Worker (verificato 29/11/2026); il file resta nel repository"
+    }
   ],
   "escluse_dal_deploy_per_categoria": {
     "docs/": "documentazione, report e anteprime",
@@ -43,6 +47,11 @@
   },
   "dev": {
     "_nota": "archivio di sviluppo completo: file tracciati + non tracciati non ignorati. I materiali ignorati da .gitignore (raw rigenerabili dal branch db-raw, screenshot locali, backup) NON entrano.",
-    "escludi": [".git/**", "**/node_modules/**", "**/__pycache__/**", "**/*.zip"]
+    "escludi": [
+      ".git/**",
+      "**/node_modules/**",
+      "**/__pycache__/**",
+      "**/*.zip"
+    ]
   }
 }
