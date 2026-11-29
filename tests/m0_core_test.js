@@ -156,4 +156,14 @@ t('nessun XP/DOM/rete nel nucleo; nessuna chiave esistente rinominata', () => {
   const src = fs.readFileSync(path.join(__dirname, '../missioni2/core.js'), 'utf8'); assert.ok(!/\b(document|fetch|XMLHttpRequest|WebSocket|innerHTML|eval)\b/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')));
   assert.strictEqual(M.KEYS.atlante, 'tva-atlante-v2'); assert.strictEqual(M.KEYS.tessera, 'marvel-ultimate-timeline-tessera-v2'); assert.strictEqual(M.KEYS.quiz, 'tvaquiz-lab-v1'); assert.strictEqual(M.KEYS.bank, 'marvel-ultimate-timeline-missioni-xp-bonus');
 });
+t('persistenza: registro corrotto NON sovrascrive la copia buona (-bak); load ripiega sulla copia', () => {
+  const mem = {}; globalThis.localStorage = { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+  try {
+    const a = M.empty(); M.grant(a, 'k1', 100, T0, { pool: 'ordine' }); assert.ok(M.save(a)); M.grant(a, 'k2', 50, T0, { pool: 'ordine' }); assert.ok(M.save(a));
+    const good = mem[M.KEY + '-bak'] || mem[M.BAK]; assert.ok(good, 'copia presente');
+    mem[M.KEY] = '{corrotto'; const st = M.load(); assert.ok(M.has(st, 'k1'), 'ripiego sulla copia');
+    assert.ok(M.save(st)); assert.ok(JSON.parse(mem[M.BAK]).ric.k1, 'la copia buona non e\' stata sostituita dal dato corrotto');
+    mem[M.KEY] = '{corrotto'; mem[M.BAK] = '{anche corrotto'; assert.deepStrictEqual(Object.keys(M.load().ric), [], 'tutto corrotto: registro vuoto, nessuna eccezione');
+  } finally { delete globalThis.localStorage; }
+});
 console.log((fail ? 'FALLITI ' + fail + ' su ' : 'TUTTI SUPERATI: ') + (n + fail)); process.exit(fail ? 1 : 0);

@@ -22,3 +22,14 @@ Il reset totale rimuove ora anche le chiavi nuove (con copia nel backup automati
 
 ## Progetto, catalogo, simulazioni, grafica
 Aggiornati con le decisioni D-A…D-E: `docs/MISSIONI_EVOLUTION_2_0_PROGETTO.md` (Revisione 3), `docs/missioni2/CATALOGO_INIZIALE.md` (§9–§13: alternative rinnovabili, anti-farming, Incursione senza doppio XP, coerenza), `docs/missioni2/SIMULAZIONI_XP.md` (intensivo 35, veterano 42, regolare 61, occasionale 150 giorni; veterano ≤ regolare). Anteprime v2: soli sfondi esclusivi rifatti a più livelli; tutte le 16 schermate riviste; valori di mandati/campagne allineati al catalogo. Font delle anteprime = sostituti (Lora/IBM Plex Mono), non quelli reali dell'app.
+
+## Chiarimenti richiesti prima della chiusura (29/11, 16:04) — build `20261129-1700-m0b`
+1. **Orologio**: in M0 nessun credito usa ancora l'orologio (nessuna missione 2.0 attiva); la politica è nel nucleo e testata (giorno locale con tolleranza fuso ±36 h, regressione fino a 7 giorni tollerata, futuro oltre 400 giorni rifiutato, settimana ISO). Si eserciterà dal M1.
+2. **Sync/conflitti**: la sync a codice resta con scelta dell'utente (+ copia automatica); account sync spenta. I registri non scendono mai; la fusione a tre vie dei dati modificabili è pronta ma richiede uno snapshot-base non ancora salvato: non collegata, nessun dato a rischio perché la sostituzione è sempre preceduta da copia.
+3. **Riaccrediti storici**: tutte le chiavi del vecchio registro contengono la settimana (`AAAA-Wnn-…`), quindi quelle espulse dal limite di 200 riguardano settimane passate e non si ripresentano; l'unica chiave permanente (Road to Doomsday) è protetta da flag + registro derivato. `totale` non viene mai ricalcolato. Conseguenza visibile (correzione): con il tetto rimosso, il contatore delle Stagioni (voci/10) non resta più fermo alla 20ª.
+4. **XP storici e permanenti**: reversibili (calcolati ad ogni avvio: titoli, episodi, voti, note, preferiti, distintivi). Permanenti: banco missioni classico, registro Atlas (tetto 30/giorno), registro v2 (0 XP in M0). I permanenti non scendono con import/ripristino/sync.
+5. **Backup corrotti/incompleti**: JSON non valido, campo non ammesso, date/forme errate → importazione rifiutata prima di scrivere (transazionale, test 7); campo assente → dato locale intatto. **Corretto ora**: un registro v2 corrotto non sovrascrive più la copia `-bak` buona (test aggiunto, 32/32).
+6. **Primo avvio**: la migrazione aggiunge solo la chiave nuova, non modifica nessun dato esistente, è idempotente e verificata (test 1a–1c).
+
+## Stagioni a sigilli (proposta dell'utente) — solo simulazione
+Vedi `SIMULAZIONI_XP.md` §10. Con la regola proposta il regolare passa da ~19 a ~40 Stagioni/anno e le Stagioni valgono il 43–50% degli XP simulati; alternative B (Rapporti max 3 sigilli/settimana: ~30/anno) e C (14 sigilli: ~28/anno) sono solo numeri. Nessuna ricompensa modificata, nulla implementato.

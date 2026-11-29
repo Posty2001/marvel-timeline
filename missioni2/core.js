@@ -306,7 +306,7 @@
     validateMissioni: validateMissioni, validateAtlante: validateAtlante, validateTessera: validateTessera, validateQuiz: validateQuiz,
     /* persistenza (browser): lettura difensiva, scrittura con copia `-bak` e riletture; mai lancia */
     load: function () { try { var raw = root.localStorage.getItem(KEY); if (raw) return sane(JSON.parse(raw)); } catch (e) { try { var b = root.localStorage.getItem(BAK); if (b) return sane(JSON.parse(b)); } catch (e2) {} } return empty(); },
-    save: function (st) { try { var s = root.localStorage, prev = s.getItem(KEY), json = JSON.stringify(sane(st)); s.setItem(KEY, json); if (s.getItem(KEY) !== json) return false; if (prev) { try { s.setItem(BAK, prev); } catch (e) {} } return true; } catch (e) { return false; } }
+    save: function (st) { try { var s = root.localStorage, prev = s.getItem(KEY), json = JSON.stringify(sane(st)); s.setItem(KEY, json); if (s.getItem(KEY) !== json) return false; if (prev) { var ok = false; try { sane(JSON.parse(prev)); ok = true; } catch (e0) {} if (ok) { try { s.setItem(BAK, prev); } catch (e) {} } } return true; } catch (e) { return false; } }
   };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.tvaM0 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

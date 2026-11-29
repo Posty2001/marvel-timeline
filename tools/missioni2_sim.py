@@ -52,7 +52,7 @@ A_TEMPO = ("Assiduita' (giorni attivi, a tempo)", "att", [5, 14, 30])
 
 def distinti(x, tot, k): return min(tot, round(tot * (1 - math.exp(-x / k))))
 
-def run(nome, P, giorni=365, stagione_capitoli=True, soglie=None):
+def run(nome, P, giorni=365, stagione_capitoli=True, soglie=None, regola='r3', sigilli_stag=10, rapp_sett_max=None):
     SG = soglie or SOGLIE
     a = P["gs"] / 7.0
     ini = P.get("iniz", {})
@@ -62,7 +62,7 @@ def run(nome, P, giorni=365, stagione_capitoli=True, soglie=None):
     xp = dict(rapporti=0, ordini=0, classiche=0, sostitute=0, atlas=0, capitoli=0, campagne=0, sigilli=0, mandati=0, archivio=0, stagioni=0)
     retro = 0
     seals, camp_done = {}, {}
-    att_acc = miss_week = wk_rapp = wk_rcount = 0.0
+    att_acc = miss_week = wk_rapp = wk_rcount = wk_seals = 0.0
     hist = []
     def dist(c):
         return dict(sag=distinti(c["tit"], 13, 12), uni=distinti(c["dos"], 40, 70), mon=distinti(c["quiz"], 6, 14),
@@ -102,7 +102,9 @@ def run(nome, P, giorni=365, stagione_capitoli=True, soglie=None):
             gest += P["rel"] / 12 + P["dos"] / 25
             n = min(3, max(1, int(P["tit"] + P["note"] + P["voti"] + P["dos"] / 3 + P["quiz"] + P["ep"])))
             xp["rapporti"] += 5 * n; wk_rapp += 5 * n; wk_rcount += n
-            if n == 3: cum["perf"] += 1
+            if n == 3:
+                cum["perf"] += 1
+                if regola == 'sigilli' and (rapp_sett_max is None or wk_seals < rapp_sett_max): miss_week += 1; wk_seals += 1
             att_acc += 2 * P["dos"] + min(10, P["rel"])
         pay = min(30, att_acc)
         if pay > 0: att_acc -= pay; xp["atlas"] += pay
@@ -114,7 +116,8 @@ def run(nome, P, giorni=365, stagione_capitoli=True, soglie=None):
             sost = min(4 * (1 - w), P["sost_max"])
             sost_xp = max(0.0, min(100 * sost, TETTO_RINNOVABILI - 100 * ordine - wk_rapp))
             xp["sostitute"] += sost_xp; wk_rapp = 0.0
-            if wk_rcount >= 10: miss_week += 1      # i Rapporti della settimana valgono UNA sola unita' di Stagione (soglia 10 completati)
+            wk_seals = 0.0
+            if regola != 'sigilli' and wk_rcount >= 10: miss_week += 1      # i Rapporti della settimana valgono UNA sola unita' di Stagione (soglia 10 completati)
             wk_rcount = 0.0
             miss_week += sum(comp) + sost + ordine
         chap = chapters(cum, True); chap_all = chapters(cum)
@@ -130,9 +133,9 @@ def run(nome, P, giorni=365, stagione_capitoli=True, soglie=None):
                 if n_ not in camp_done and nuove >= needE:
                     camp_done[n_] = d; cum["camp"] += 1
                     xp["campagne"] += 0 if n_ == "Incursione" else XP_CAMP     # Incursione: il +300 e' la regola esistente
-                    if not stagione_capitoli: miss_week += 1
+                    if (not stagione_capitoli) or regola == 'sigilli': miss_week += 1
             else: break
-        while miss_week >= 10: miss_week -= 10; cum["stag"] += 1; xp["stagioni"] += XP_STAGIONE
+        while miss_week >= sigilli_stag: miss_week -= sigilli_stag; cum["stag"] += 1; xp["stagioni"] += XP_STAGIONE
         sigilli(d, False)
         m = dict(cum); m.update(dist(cum)); hist.append(m)
     # ---- date di completamento ---------------------------------------------------------------------------
@@ -251,6 +254,22 @@ def to_md(res):
     L.append("\nA ritmo ×0,7 il catalogo supera i 90 giorni; a ×1,5 si chiude in poco più di 60 (e tutto il resto avviene prima): nessun blocco impedisce di andare veloci. Le soglie vanno ricalibrate sul collaudo reale (M16: il catalogo effettivo si approva prima dello sviluppo).")
     return "\n".join(L) + "\n"
 
+
+def sezione_sigilli():
+    """Confronto della regola di Stagione a sigilli (richiesta utente 29/11 16:04) con la regola precedente e due alternative NON applicate."""
+    rows = [("Regola v3 (unità settimanale Rapporti)", dict()), ("**Regola dell'utente (sigilli)**", dict(regola='sigilli')),
+            ("Alt. B (non applicata): Rapporti max 3 sigilli/settimana", dict(regola='sigilli', rapp_sett_max=3)),
+            ("Alt. C (non applicata): 14 sigilli per Stagione", dict(regola='sigilli', sigilli_stag=14))]
+    L = ["## 10. Regola di Stagione a sigilli (richiesta dell'utente, 29/11 16:04) — simulazione, NON implementata\n",
+         "Sigilli: 3 Rapporti nello stesso giorno (max 1/giorno) · missione classica · sostitutiva · Ordine · capitolo · campagna conclusa; 10 sigilli = Stagione, +500 XP (invariato).\n",
+         "| Regola | Profilo | 1ª Stagione | Stagioni/anno | XP da Stagioni/anno | XP totale/anno | Quota Stagioni | Variante Prima | Catalogo |\n|---|---|---|---|---|---|---|---|---|"]
+    for nome, kw in rows:
+        for n in ("intensivo", "veterano", "regolare", "occasionale"):
+            o = run(n, PROFILI[n], **kw); x = o["xp_comp"]
+            L.append(f"| {nome} | {n} | giorno {o['prima_stagione']} | {o['stagioni_365']} | {x['stagioni']:,} | {o['xp_totale']:,} | {x['stagioni']/o['xp_totale']*100:.0f}% | giorno {o['variante']} | giorno {o['catalogo']} |")
+    L.append("\n**Squilibri**: con la regola dell'utente il regolare passa da ~19 a ~40 Stagioni/anno (≈ una ogni 9 giorni) e le Stagioni diventano il 43–50% degli XP simulati; ogni Stagione (500 XP) vale più del tetto settimanale di 300 XP dei rinnovabili. Il motivo è che il sigillo dei Rapporti è quasi quotidiano (5 al giorno-attivo-settimana) e pesa da solo metà della Stagione. Tempi di catalogo, Variante Prima e tutte le soglie restano invariati (le Stagioni non sono un requisito di catalogo oltre a «Prima Stagione» e «Due Stagioni»). Nessuna ricompensa è stata modificata: le alternative B/C sono solo numeri per la tua decisione.\n")
+    return "\n".join(L) + "\n"
+
 if __name__ == "__main__":
     res = {}
     for var in (True, False):
@@ -258,7 +277,7 @@ if __name__ == "__main__":
     xpt = {n: {g: xp_a(n, g) for g in CHECK} for n in PROFILI}
     res["xp_ai_giorni"] = xpt
     res["soglie_v1_regolare"] = run("regolare", PROFILI["regolare"], soglie=SOGLIE_V1)
-    if "--md" in sys.argv: open(sys.argv[sys.argv.index("--md") + 1], "w").write(to_md(res))
+    if "--md" in sys.argv: open(sys.argv[sys.argv.index("--md") + 1], "w").write(to_md(res) + "\n" + sezione_sigilli())
     if "--json" in sys.argv:
         json.dump(res, open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=1, ensure_ascii=False, default=str)
     for var in ("capitoli", "stretta"):

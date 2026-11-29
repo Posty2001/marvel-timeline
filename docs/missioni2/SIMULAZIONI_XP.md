@@ -125,3 +125,29 @@ Con le soglie della prima proposta (Cronista 10/40/100 titoli, Cartografo 10/60/
 | ×1.5 | 2 | 6 | 9 | 24 | 41 | 12 | 37 | 42 |
 
 A ritmo ×0,7 il catalogo supera i 90 giorni; a ×1,5 si chiude in poco più di 60 (e tutto il resto avviene prima): nessun blocco impedisce di andare veloci. Le soglie vanno ricalibrate sul collaudo reale (M16: il catalogo effettivo si approva prima dello sviluppo).
+
+## 10. Regola di Stagione a sigilli (richiesta dell'utente, 29/11 16:04) — simulazione, NON implementata
+
+Sigilli: 3 Rapporti nello stesso giorno (max 1/giorno) · missione classica · sostitutiva · Ordine · capitolo · campagna conclusa; 10 sigilli = Stagione, +500 XP (invariato).
+
+| Regola | Profilo | 1ª Stagione | Stagioni/anno | XP da Stagioni/anno | XP totale/anno | Quota Stagioni | Variante Prima | Catalogo |
+|---|---|---|---|---|---|---|---|---|
+| Regola v3 (unità settimanale Rapporti) | intensivo | giorno 7 | 18 | 9,000 | 40,569 | 22% | giorno 19 | giorno 35 |
+| Regola v3 (unità settimanale Rapporti) | veterano | giorno 21 | 20 | 10,000 | 30,475 | 33% | giorno 30 | giorno 42 |
+| Regola v3 (unità settimanale Rapporti) | regolare | giorno 14 | 19 | 9,500 | 36,109 | 26% | giorno 54 | giorno 61 |
+| Regola v3 (unità settimanale Rapporti) | occasionale | giorno 35 | 7 | 3,500 | 16,136 | 22% | giorno 101 | giorno 150 |
+| **Regola dell'utente (sigilli)** | intensivo | giorno 5 | 50 | 25,000 | 56,569 | 44% | giorno 19 | giorno 35 |
+| **Regola dell'utente (sigilli)** | veterano | giorno 7 | 41 | 20,500 | 40,975 | 50% | giorno 30 | giorno 42 |
+| **Regola dell'utente (sigilli)** | regolare | giorno 7 | 40 | 20,000 | 46,609 | 43% | giorno 54 | giorno 61 |
+| **Regola dell'utente (sigilli)** | occasionale | giorno 14 | 23 | 11,500 | 24,136 | 48% | giorno 101 | giorno 150 |
+| Alt. B (non applicata): Rapporti max 3 sigilli/settimana | intensivo | giorno 6 | 29 | 14,500 | 46,069 | 31% | giorno 19 | giorno 35 |
+| Alt. B (non applicata): Rapporti max 3 sigilli/settimana | veterano | giorno 9 | 31 | 15,500 | 35,975 | 43% | giorno 30 | giorno 42 |
+| Alt. B (non applicata): Rapporti max 3 sigilli/settimana | regolare | giorno 9 | 30 | 15,000 | 41,609 | 36% | giorno 54 | giorno 61 |
+| Alt. B (non applicata): Rapporti max 3 sigilli/settimana | occasionale | giorno 14 | 23 | 11,500 | 24,136 | 48% | giorno 101 | giorno 150 |
+| Alt. C (non applicata): 14 sigilli per Stagione | intensivo | giorno 7 | 35 | 17,500 | 49,069 | 36% | giorno 19 | giorno 35 |
+| Alt. C (non applicata): 14 sigilli per Stagione | veterano | giorno 12 | 29 | 14,500 | 34,975 | 41% | giorno 30 | giorno 42 |
+| Alt. C (non applicata): 14 sigilli per Stagione | regolare | giorno 10 | 28 | 14,000 | 40,609 | 34% | giorno 54 | giorno 61 |
+| Alt. C (non applicata): 14 sigilli per Stagione | occasionale | giorno 21 | 17 | 8,500 | 21,136 | 40% | giorno 101 | giorno 150 |
+
+**Squilibri**: con la regola dell'utente il regolare passa da ~19 a ~40 Stagioni/anno (≈ una ogni 9 giorni) e le Stagioni diventano il 43–50% degli XP simulati; ogni Stagione (500 XP) vale più del tetto settimanale di 300 XP dei rinnovabili. Il motivo è che il sigillo dei Rapporti è quasi quotidiano (5 al giorno-attivo-settimana) e pesa da solo metà della Stagione. Tempi di catalogo, Variante Prima e tutte le soglie restano invariati (le Stagioni non sono un requisito di catalogo oltre a «Prima Stagione» e «Due Stagioni»). Nessuna ricompensa è stata modificata: le alternative B/C sono solo numeri per la tua decisione.
+
