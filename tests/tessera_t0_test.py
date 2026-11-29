@@ -214,7 +214,7 @@ try:
     old = subprocess.run(['git', 'show', REF + ':index.html'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     new = open(os.path.join(ROOT, 'index.html')).read()
     def blk(t):
-        a = t.index('function xpPerLivello(n)'); z = t.index('window.marvelXpInfo = {', a); return t[a:z]
+        a = t.index('function xpPerLivello(n)'); z = t.index('window.marvelXpInfo = {', a); return ''.join(l for l in t[a:z].splitlines(True) if 'leggiXpMissioni2()' not in l)   # M1: unica riga additiva autorizzata (XP del registro v2); il resto del blocco resta identico
     ok('E1 blocco di calcolo XP/livello identico al riferimento %s' % REF, blk(old) == blk(new))
     def tiers(t):
         a = t.index('TESSERA_TIERS ='); return t[a:a + 900]
