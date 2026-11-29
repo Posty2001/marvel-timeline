@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Test del TVA Release Packaging System (veloce, senza browser)."""
+import os, sys, json, zipfile, tempfile, shutil
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import release_package as R
+ok = fail = 0
+def ck(n, c, x=''):
+    global ok, fail
+    if c: ok += 1; print('PASS', n)
+    else: fail += 1; print('FAIL', n, x)
+sel, sk = R.netlify_files(); S = set(sel)
+ck('allowlist: index.html, sw.js e moduli runtime inclusi', {'index.html', 'sw.js', 'tessera2/tessera2.js', 'atlante2/a3.js', 'miss-minutes/app.js', 'quiz/index.html', 'arcade/index.html'} <= S)
+ck('allowlist: nulla di docs/tests/tools/data/.claude/.github/firebase nel deploy', not any(p.split('/')[0] in ('docs', 'tests', 'tools', 'data', '.claude', '.github', 'firebase', '_report') for p in S))
+ck('allowlist: test e gateway di Miss Minutes esclusi, domande di valutazione incluse', not any('/tests/' in p or p.startswith('miss-minutes/gateway/') for p in S) and 'miss-minutes/eval/domande.json' in S)
+ck('esclusioni_file documentate hanno motivo', all(e.get('motivo') for e in R.CFG['esclusioni_file']))
+ck('esclusioni_file: il file escluso esiste ancora nel repository (nulla eliminato)', all(os.path.exists(os.path.join(ROOT, e['path'])) for e in R.CFG['esclusioni_file']))
+ck('cartelle dinamiche incluse per intero (shard, episodi, candidati)', all(any(p.startswith(d) for p in S) for d in ('atlante2/data/db/n/', 'atlante2/data/pilot/c/', 'atlante2/data/d/', 'assets/episodes/')))
+rep = {'zip': 20_000_000, 'files': 1, 'uncompressed': 1, 'piu_pesanti': [{'path': 'x', 'bytes': 9_000_000, 'zip_bytes': 1}]}
+tmp = tempfile.mkdtemp(); hp = os.path.join(tmp, 'h.json'); json.dump([{'tipo': 'netlify', 'build': 'vecchia', 'zip_bytes': 10_000_000}], open(hp, 'w'))
+R.CFG['dimensioni']['storico'] = hp; R.ROOT_BAK = R.ROOT; R.ROOT = '/'
+w = R.check_sizes(rep, 'netlify', 'nuova', False)
+ck('controllo dimensioni: crescita anomala segnalata', any(x.startswith('CRESCITA ANOMALA') for x in w), w)
+ck('controllo dimensioni: file singolo pesante segnalato', any('file singolo' in x for x in w), w)
+rep['zip'] = 10_300_000; rep['piu_pesanti'] = []
+ck('controllo dimensioni: crescita normale non segnalata', not R.check_sizes(rep, 'netlify', 'nuova', False))
+R.ROOT = R.ROOT_BAK; shutil.rmtree(tmp)
+p0 = os.path.join(tempfile.mkdtemp(), 'x'); os.makedirs(p0); open(os.path.join(p0, 'sw.js'), 'w').write("const SW_BUILD='b'; const A=['./atlante2/a3.js','./sw-mancante.js'];")
+e, n = R.sw_check(p0)
+ck('sw_check: segnala file di precache assenti', any('sw-mancante' in x for x in e), e)
+print('release_packaging_test: %d ok, %d fail' % (ok, fail)); sys.exit(1 if fail else 0)

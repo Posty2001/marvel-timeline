@@ -1,0 +1,48 @@
+{
+  "_nota": "TVA Release Packaging System. Il pacchetto NETLIFY contiene SOLO ciò che l'app usa a runtime. Il resto resta nel repository (mai eliminato). Le cartelle con file a nome composto a runtime (shard, episodi, ritratti, candidati) sono incluse per intero: l'esclusione per singolo file è ammessa solo se documentata in 'esclusioni_file' con motivo.",
+  "include": [
+    "index.html",
+    "sw.js",
+    "assets/**",
+    "atlante2/**",
+    "tessera2/**",
+    "arcade/**",
+    "quiz/**",
+    "miss-minutes/**"
+  ],
+  "exclude": [
+    "**/tests/**",
+    "**/__pycache__/**",
+    "**/*.pyc",
+    "**/*.md",
+    "**/*.map",
+    "**/.DS_Store",
+    "miss-minutes/gateway/**"
+  ],
+  "esclusioni_file": [
+    {"path": "arcade/assets/arcade_hub.webp", "motivo": "immagine non referenziata da alcuna pagina, script, CSS o dal Service Worker (verificato 29/11/2026); il file resta nel repository"}
+  ],
+  "escluse_dal_deploy_per_categoria": {
+    "docs/": "documentazione, report e anteprime",
+    "tests/": "test e risultati",
+    "tools/": "strumenti di sviluppo e generatori",
+    ".claude/": "skill e strumenti degli agenti",
+    ".github/": "workflow GitHub",
+    "firebase/": "regole proposte, piano ed emulatori (sviluppo)",
+    "data/": "registri sorgente, database grezzi, staging, materiali intermedi (il runtime usa le copie generate in atlante2/data/)",
+    "_report/": "report",
+    "CLAUDE.md, README.md, .gitignore": "file di progetto"
+  },
+  "dimensioni": {
+    "obiettivo_zip_mb": 25,
+    "crescita_anomala_percentuale": 15,
+    "crescita_anomala_assoluta_mb": 3,
+    "file_pesanti_report": 15,
+    "file_singolo_avviso_mb": 5,
+    "storico": "tools/release_history.json"
+  },
+  "dev": {
+    "_nota": "archivio di sviluppo completo: file tracciati + non tracciati non ignorati. I materiali ignorati da .gitignore (raw rigenerabili dal branch db-raw, screenshot locali, backup) NON entrano.",
+    "escludi": [".git/**", "**/node_modules/**", "**/__pycache__/**", "**/*.zip"]
+  }
+}

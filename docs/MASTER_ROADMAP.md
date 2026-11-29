@@ -462,3 +462,7 @@ Installate in `.claude/skills/`: `tva-design-system` (personalizzata), `frontend
 
 ### Storico — Tessera TVA 3.0 Release Candidate t8 (29/11, `20261129-0230-t8rc`)
 Base t7. Microtexture carta ridotta (0,028→0,009, passo 5 px), riflesso olografico solo transform, **link Passaporto→Atlante corretto** (`tvaA3` lazy: ora via `tvaAtlasOpen`/banner; Atlante invariato), focus visibile esteso. **Rankings N1: causa = test troppo stretto** (feed TVA Live richiesto all'avvio dal modulo Live); corretta solo la whitelist del test, Rankings 77/77. Esiti: T0 56/56, censimento OK, core 12, UI 110/110, a5 46 + a5_ui 17, a7 110, db_integrazione 24, db 18, verifiche sintetiche (ritratto, Atlante, persistenza, 9 larghezze, Atelier 214 ms) OK. Report `docs/TESSERA_TVA_3_0_T8_RC_REPORT.md`. In attesa di collaudo Apple e approvazione; Missioni ed Evolution NON avviate; non dichiarare «completata».
+
+
+### Storico — TVA Release Packaging System (29/11/2026)
+Introdotto su richiesta dell'utente dopo l'analisi dello ZIP t8rc (167,98 MB, 2.370 elementi: docs 132,94 MB, anteprime 108,87 MB, tests, tools, `.claude`, raw w8). Script permanente `tools/release_package.py` con allowlist `tools/release_allowlist.json`, due pacchetti (NETLIFY / DEV), verifiche sul pacchetto estratto, controllo dimensioni con storico, test `tests/release_packaging_test.py`; procedura obbligatoria registrata in CLAUDE.md e `docs/TVA_RELEASE_PACKAGING.md`. Nulla eliminato dal repository; grafica t8rc invariata; produzione non toccata; 0 €. Primo uso: `NETLIFY_TEST_t8rc_clean.zip` (v. report allegato).
