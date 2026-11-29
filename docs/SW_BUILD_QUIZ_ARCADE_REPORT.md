@@ -15,7 +15,10 @@
 - Offline a freddo: titoli corretti, 0 errori JS, 0 risposte ≥400 per pagine/script/dati.
 - ZIP estratto: stesse verifiche + offline Home/Tessera/Atlante OK, cache equivalente al repository, 0 errori.
 
-## Intenzionale (non modificato)
+## Aggiornamento 29/11 (build `20261129-1400-t91img`): immagini precaricate
+Decisione dell'utente: precaricare le immagini operative (234 file, 3,72 MB). Manifest `arcade/assets/precache.json`, `precacheArcadeImages` non bloccante (concorrenza 6, budget 20 s, catch per file). Verifica a freddo: 354/354 immagini necessarie in cache, 0 risposte ≥400 offline; guasti simulati senza effetti su installazione e Home. Il paragrafo seguente descrive la situazione precedente.
+
+## Intenzionale (superato dall'aggiornamento)
 Le immagini dei giochi (carte, identikit, scene ≈ 3,9 MB) sono catturate alla prima visita (commento di `sw.js` dal 20/11); a freddo restano 503 finché il gioco non è stato aperto online una volta. Precaricarle è una decisione di peso (+≈ 4 MB) da prendere solo su richiesta.
 
 ## Anti-ricorrenza

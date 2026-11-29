@@ -249,22 +249,50 @@ def offline_check(base, p):
 COLD_PAGES = ['quiz/', 'quiz/index.html', 'arcade/', 'arcade/who-am-i/', 'arcade/time-crisis/', 'arcade/draft/', 'arcade/escape/']
 
 
-def cold_offline_check(base, p, wait_ms=8000):
+def arcade_needed(root):
+    """Risorse grafiche necessarie al gameplay di Arcade, ricavate dalle pagine e dal manifest dei ritratti (non da un elenco a mano)."""
+    need = set(); missing = set()
+    pages = [os.path.join(root, 'arcade', 'index.html')] + [os.path.join(root, 'arcade', g, 'index.html') for g in ('who-am-i', 'time-crisis', 'draft', 'escape')]
+    rx_a = re.compile(r'assets/((?:who_am_i_identikit|who_am_i_reveal_cards|draft_identity_cards|escape_scenes|draft_portraits)/[\w.-]+\.(?:webp|svg|png|jpe?g)|who_am_i_hub\.webp)')
+    for pg in pages:
+        if os.path.exists(pg):
+            for m in rx_a.finditer(open(pg, encoding='utf8').read()): need.add('arcade/assets/' + m.group(1))
+    mp = os.path.join(root, 'arcade', 'assets', 'draft_portraits', 'manifest.json')
+    if os.path.exists(mp):
+        for v in json.load(open(mp, encoding='utf8')).get('portraits', {}).values():
+            if v.get('file'): need.add('arcade/assets/draft_portraits/' + v['file'])
+    for n in sorted(need):
+        if not os.path.exists(os.path.join(root, n)): missing.add(n)
+    return sorted(need - missing), sorted(missing)
+
+
+def cold_offline_check(base, p, root=None, wait_ms=40000):
     """Offline A FREDDO: profilo pulito, solo la Home aperta e il Service Worker installato; Quiz e Arcade NON visitati.
-    Poi rete spenta e apertura di ogni pagina: devono rispondere dalla cache del SW (precache), non 503.
-    Guardia contro il disallineamento tva-build/SW_BUILD (causa radice 29/11: il precache salta le shell con build diversa)."""
-    out = {'in_cache': {}, 'offline': {}, 'errori': []}
+    Poi rete spenta: ogni pagina deve rispondere dalla cache (non 503), le risorse grafiche necessarie al gameplay di Arcade devono essere
+    in cache e le pagine non devono avere risposte same-origin >= 400. Guardia contro il disallineamento tva-build/SW_BUILD (29/11) e
+    contro il precache incompleto delle immagini."""
+    root = root or ROOT
+    need, missing = arcade_needed(root)
+    out = {'in_cache': {}, 'offline': {}, 'errori': [], 'immagini_necessarie': len(need), 'immagini_in_cache': 0, 'immagini_mancanti': [], 'riferimenti_senza_file': missing, 'risposte_errate': {}}
     b = p.chromium.launch(); ctx = b.new_context(service_workers='allow'); pg = ctx.new_page()
     try:
-        pg.goto(base + 'index.html', wait_until='load'); pg.evaluate("()=>navigator.serviceWorker.ready.then(()=>true)"); pg.wait_for_timeout(wait_ms)
-        paths = pg.evaluate("async()=>{const o=[];for(const k of await caches.keys()){const c=await caches.open(k);for(const r of await c.keys())o.push(new URL(r.url).pathname)}return o}")
-        for u in COLD_PAGES: out['in_cache'][u] = ('/' + u) in paths
+        pg.goto(base + 'index.html', wait_until='load'); pg.evaluate("()=>navigator.serviceWorker.ready.then(()=>true)")
+        js = "async()=>{const o=[];for(const k of await caches.keys()){const c=await caches.open(k);for(const r of await c.keys())o.push(new URL(r.url).pathname)}return o}"
+        waited = 0; paths = []
+        while waited <= wait_ms:
+            pg.wait_for_timeout(1000); waited += 1000; paths = pg.evaluate(js); ps = set(paths)
+            if all(('/' + u) in ps for u in COLD_PAGES) and all(('/' + n) in ps for n in need): break
+        ps = set(paths)
+        for u in COLD_PAGES: out['in_cache'][u] = ('/' + u) in ps
+        out['immagini_mancanti'] = [n for n in need if ('/' + n) not in ps]; out['immagini_in_cache'] = len(need) - len(out['immagini_mancanti'])
         ctx.set_offline(True)
         for u in COLD_PAGES:
-            q = ctx.new_page()
+            q = ctx.new_page(); bad = []
+            q.on('response', lambda r, bad=bad: bad.append((r.status, r.url.replace(base, ''))) if r.url.startswith(base) and r.status >= 400 else None)
             try:
-                r = q.goto(base + u, wait_until='domcontentloaded', timeout=8000); out['offline'][u] = r.status if r else None
+                r = q.goto(base + u, wait_until='load', timeout=15000); out['offline'][u] = r.status if r else None; q.wait_for_timeout(1500)
             except Exception as e: out['offline'][u] = 'ERR'
+            if bad: out['risposte_errate'][u] = bad[:5]
             q.close()
     except Exception as e: out['errori'].append('offline a freddo: ' + str(e)[:140])
     b.close(); return out
@@ -321,10 +349,15 @@ def verify_zip(zpath, browser=True, expected=None):
             for k in ('sw', 'offline_avvio', 'offline_tessera', 'offline_atlante'):
                 if o_r[k] and not o_p[k]: errs.append('offline: «%s» riesce nel repository ma non nel pacchetto' % k)
                 elif not o_p[k]: warns.append('offline: «%s» non riuscito (anche nel repository)' % k)
-            o_c = cold_offline_check(b1, p)
+            o_c = cold_offline_check(b1, p, pkg)
             det['offline_a_freddo'] = {u: {'cache': o_c['in_cache'].get(u), 'offline': o_c['offline'].get(u)} for u in COLD_PAGES}
             for u in COLD_PAGES:
                 if not o_c['in_cache'].get(u) or o_c['offline'].get(u) != 200: errs.append('offline a freddo: «%s» non precaricata/non apribile senza averla visitata (cache=%s, offline=%s)' % (u, o_c['in_cache'].get(u), o_c['offline'].get(u)))
+            
+            det['offline_a_freddo_immagini'] = {'necessarie': o_c['immagini_necessarie'], 'in_cache': o_c['immagini_in_cache'], 'risposte_errate': o_c['risposte_errate']}
+            if o_c['immagini_mancanti']: errs.append('offline a freddo: %d immagini di gioco non in cache, es. %s' % (len(o_c['immagini_mancanti']), o_c['immagini_mancanti'][:3]))
+            if o_c['risposte_errate']: errs.append('offline a freddo: risposte >=400 offline, es. %s' % list(o_c['risposte_errate'].items())[:2])
+            if o_c['riferimenti_senza_file']: warns.append('Arcade: riferimenti a immagini senza file nel pacchetto, es. %s' % o_c['riferimenti_senza_file'][:3])
             errs += o_c['errori']
             miss = sorted(set(o_r['cache_urls']) - set(o_p['cache_urls']))
             if miss: errs.append('Service Worker: %d URL in cache nel repository ma non nel pacchetto, es. %s' % (len(miss), miss[:3]))

@@ -13,9 +13,9 @@
 // URL dei file .woff2 referenziati, e li mette in cache esplicitamente — indipendentemente da
 // quando/come la pagina stessa li carica.
 
-const SW_BUILD = '20261129-1300-t91sw';
+const SW_BUILD = '20261129-1400-t91img';
 const CACHE_PREFIX = 'marvel-timeline-cache-';   // C26: si cancellano solo le cache di questa app
-const CACHE_NAME = 'marvel-timeline-cache-20261129-1300-t91sw';
+const CACHE_NAME = 'marvel-timeline-cache-20261129-1400-t91img';
 const FONT_CSS_URL = 'https://fonts.googleapis.com/css2?family=Special+Elite&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
 
 /* 3.2.4: ritratti avatar approvati, precaricati per l'uso offline (Tessera, editor, esportazione PNG). */
@@ -79,6 +79,28 @@ function precacheArcade(cache) {
   return Promise.all(pages.concat(files));
 }
 
+/* Immagini operative di TVA Arcade (29/11, autorizzato dall'utente): elenco in ./arcade/assets/precache.json (generato da tools/arcade_precache.py; solo risorse necessarie al gameplay, ~3,7 MB).
+   Mai bloccante: un file che non scarica viene ignorato (resta la cattura alla prima visita), concorrenza limitata e budget di tempo, così l'installazione del Service Worker e la Home non dipendono da questo passo. */
+var ARCADE_IMG_BUDGET_MS = 20000, ARCADE_IMG_CONCURRENCY = 6;
+function precacheArcadeImages(cache) {
+  var work = fetch('./arcade/assets/precache.json', { cache: 'no-cache' })
+    .then(function (r) { return r && r.status === 200 ? r.json() : null; })
+    .then(function (j) {
+      var q = (j && Array.isArray(j.files) ? j.files : []).filter(function (u) { return typeof u === 'string' && u.indexOf('./arcade/assets/') === 0 && u.indexOf('..') < 0; });
+      function next() {
+        var u = q.shift(); if (!u) return;
+        return cache.match(u)
+          .then(function (hit) { return hit || fetch(u).then(function (r) { if (r && r.status === 200) return cache.put(u, r); }); })
+          .catch(function () { /* singolo file non scaricato: non è un errore */ })
+          .then(next);
+      }
+      var w = []; for (var i = 0; i < ARCADE_IMG_CONCURRENCY; i++) w.push(next());
+      return Promise.all(w);
+    })
+    .catch(function () { /* manifest assente o offline: nessun effetto sull'installazione */ });
+  return Promise.race([work, new Promise(function (res) { setTimeout(res, ARCADE_IMG_BUDGET_MS); })]);
+}
+
 function precacheFonts(cache) {
   return fetch(FONT_CSS_URL, { mode: 'cors' })
     .then(function (cssResponse) {
@@ -103,7 +125,7 @@ function precacheFonts(cache) {
 self.addEventListener('install', function (event) {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) { return Promise.all([precacheFonts(cache), precacheAvatars(cache), precacheShell(cache), precacheQuiz(cache), precacheArcade(cache), precacheMissMinutes(cache), precacheA3(cache)]); })
+    caches.open(CACHE_NAME).then(function (cache) { return Promise.all([precacheFonts(cache), precacheAvatars(cache), precacheShell(cache), precacheQuiz(cache), precacheArcade(cache), precacheArcadeImages(cache), precacheMissMinutes(cache), precacheA3(cache)]); })
   );
 });
 

@@ -34,4 +34,11 @@ import re as _re
 _shells = ['quiz/index.html'] + ['arcade/' + x + 'index.html' for x in ('', 'who-am-i/', 'time-crisis/', 'draft/', 'escape/')]
 ck('Quiz/Arcade: ogni shell precaricata dichiara un meta tva-build', all(_re.search(r'name="tva-build"\s+content="[^"]+"', open(os.path.join(ROOT, f), encoding='utf8').read(8192)) for f in _shells))
 ck('build index.html == SW_BUILD == CACHE_NAME', (lambda a, b, c: a and a == b == c)(*[(_re.search(p, t) or [None, None])[1] for p, t in ((r'name="tva-build"\s+content="([^"]+)"', open(os.path.join(ROOT, 'index.html'), encoding='utf8').read(8192)), (r"SW_BUILD = '([^']+)'", swsrc), (r"marvel-timeline-cache-([0-9a-z-]+)'", swsrc))]))
+# Guardia 29/11: precache immagini operative di Arcade (manifest generato, completo, entro budget, sw.js lo usa in modo non bloccante)
+import subprocess as _sp, json as _js
+ck('arcade/assets/precache.json allineato alle cartelle immagini (tools/arcade_precache.py --verifica)', _sp.run([sys.executable, os.path.join(ROOT, 'tools', 'arcade_precache.py'), '--verifica'], capture_output=True).returncode == 0)
+_pm = _js.load(open(os.path.join(ROOT, 'arcade', 'assets', 'precache.json'), encoding='utf8'))
+ck('precache.json: file esistenti, solo ./arcade/assets/, nessun .., peso <= 4,5 MB', all(f.startswith('./arcade/assets/') and '..' not in f and os.path.exists(os.path.join(ROOT, f[2:])) for f in _pm['files']) and _pm['bytes'] <= 4_500_000, _pm['bytes'])
+ck('sw.js: precacheArcadeImages in install, con budget di tempo e catch per file', 'precacheArcadeImages(cache)' in swsrc and 'ARCADE_IMG_BUDGET_MS' in swsrc and 'Promise.race' in swsrc)
+ck('precache.json incluso nel pacchetto Netlify', 'arcade/assets/precache.json' in S)
 print('release_packaging_test: %d ok, %d fail' % (ok, fail)); sys.exit(1 if fail else 0)
