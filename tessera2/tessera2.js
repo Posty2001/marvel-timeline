@@ -42,7 +42,7 @@
     if (AT) return cb(true); if (atWait) { atWait.push(cb); return; } atWait = [cb];
     Promise.all([jget('atlante2/data/index.json'), jget('atlante2/data/db/stub.json').catch(function () { return null; }), jget('tessera2/data/regole.json').catch(function () { return { spiderman: [] }; })]).then(function (r) {
       var idx = r[0], st = r[1], BY = {}; idx.voci.forEach(function (v) { BY[v.i] = v; });
-      if (st && st.r) st.r.forEach(function (x) { if (BY[x[0]]) return; BY[x[0]] = { i: x[0], n: x[1], t: x[2], k: 'i', u: x[3] && idx.meta.universi[x[3]] ? x[3] : '', s: 0, db: 1, lv: x[4], sv: x[7] || '' }; });
+      if (st && st.r) st.r.forEach(function (x) { if (BY[x[0]]) return; BY[x[0]] = { i: x[0], n: x[1], t: x[2], k: 'i', u: x[3] && idx.meta.universi[x[3]] ? x[3] : '', s: 0, db: 1, ru: x[3] || '', lv: x[4], sv: x[7] || '' }; });
       var UN = Object.assign({}, (st && st.uni) || {}, idx.meta.universi || {}); AT = { BY: BY, red: idx.redirect || {}, spider: (r[2] && r[2].spiderman) || [], uni: UN }; recompute(); migrateOrigine(); var f = atWait; atWait = null; f.forEach(function (c) { c(true); });
     }).catch(function () { var f = atWait; atWait = null; f.forEach(function (c) { c(false); }); });
   }
@@ -90,7 +90,7 @@
   function effFx(v) { return ((v.st && v.st.fx) || 'tema') === 'tema' ? v.effetto : null; }
   function sceneExtra(bg, tag, force) {
     if (!bg || !SC) return null; if (!force && animMode() === 'off') return null;
-    return { panK: .52, under: function (Wd, Ht) { var sc = SC.scene(bg, tag); if (!sc) return ''; var inner = sc.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); return '<svg x="0" y="0" width="' + Wd + '" height="' + Ht + '" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + inner + '</svg><rect width="' + Wd + '" height="' + Ht + '" fill="#000" fill-opacity=".2"/>'; } };
+    return { panK: .88, under: function (Wd, Ht) { var sc = SC.scene(bg, tag); if (!sc) return ''; var inner = sc.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); return '<svg x="0" y="0" width="' + Wd + '" height="' + Ht + '" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + inner + '</svg><rect width="' + Wd + '" height="' + Ht + '" fill="#000" fill-opacity=".3"/>'; } };
   }
   function fxHtml(id, uid) { return id && SC && SC.fx ? SC.fx(id, uid) : ''; }
   /* miniatura = la PROPRIA carta dell'utente con l'elemento applicato (stessi componenti, stessa grafica) */
@@ -532,7 +532,7 @@
   /* icona della riga: emblemi originali generati qui (nessuna dipendenza dall'Atlante); il ritratto privato del personaggio, se esiste, sostituisce il monogramma */
   function stampIcon(kind, val, id) {
     var w = el('span', 't2-stamp-ic t2-stamp-' + kind); w.setAttribute('aria-hidden', 'true'); var n = String(val || '?');
-    var v = id && AT && AT.BY[id], h = hue(n), h2 = (h + 48) % 360;
+    var ids = candIds(kind, id, val), v = ids.length === 1 && AT && AT.BY[ids[0]], h = hue(n), h2 = (h + 48) % 360;
     if (!val) { w.innerHTML = EM.svg(kind === 'uni' ? 1 : kind === 'luogo' ? 9 : 17, { p: '#2a1519', s: '#e3c79b' }); return w; }
     if (kind === 'uni') {
       var cls = v && AT.uni[v.i] && AT.uni[v.i].c || (AT && AT.uni && Object.keys(AT.uni).filter(function (k) { return AT.uni[k].n === val; }).map(function (k) { return AT.uni[k].c; })[0]) || '', ring = /Diramazione|alternativo/i.test(cls) ? 'dash' : /autonomo/i.test(cls) ? 'dbl' : 'one', u = 'si' + (hash32(n) % 99999);
@@ -552,10 +552,24 @@
       w.innerHTML = '<svg viewBox="0 0 48 48"><polygon points="24,4 41,13.5 41,34.5 24,44 7,34.5 7,13.5" fill="hsl(' + h + ',40%,16%)" stroke="#e3c79b" stroke-opacity=".85" stroke-width="1.6"/><polygon points="24,11 35,17.3 35,30.7 24,37 13,30.7 13,17.3" fill="none" stroke="hsl(' + h + ',70%,68%)" stroke-opacity=".6"/>' + sc2 + '</svg>';
     } else {
       w.innerHTML = '<span class="t2-mono" style="background:radial-gradient(circle at 35% 30%,hsl(' + h + ',55%,34%),hsl(' + h2 + ',50%,12%))">' + n.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(function (x) { return x.charAt(0).toUpperCase(); }).join('') + '</span>';
-      if (id) hasPortrait(id, function (yes) { if (yes && w.isConnected) withRit(function (ok) { if (ok && w.isConnected) try { W.tvaRit.paint(w, id, false); } catch (e) {} }); });
+      if (ids.length) firstPortrait(ids, function (pid) { if (pid && w.isConnected) withRit(function (ok) { if (ok && w.isConnected) try { W.tvaRit.paint(w, pid, false); } catch (e) {} }); });
     }
     return w;
   }
+  /* risoluzione SOLO in lettura (nessun dato salvato viene modificato): id salvato → redirect dell'Atlante → nome esatto (con o senza «(continuità)»).
+     Più candidati = ambiguo: nessuna scelta arbitraria (vale il ritratto salvato, se uno solo; altrimenti emblema/monogramma). */
+  function candIds(kind, id, val) {
+    if (!AT) return id ? [id] : [];
+    var k = id && (AT.BY[id] ? id : AT.red && AT.red[id]); if (k && AT.BY[k]) return [k];
+    if (!val) return [];
+    var q = norm(val), qb = norm(String(val).replace(/\s*\([^)]*\)\s*$/, '')), want = kind === 'uni' ? function (e) { return e.t === 'U'; } : kind === 'luogo' ? function (e) { return isPlace(e); } : function (e) { return e.k === 'i' || e.k === 'v' || e.k === 'c'; };
+    var ids = Object.keys(AT.BY), ex = ids.filter(function (x) { var e = AT.BY[x]; return want(e) && norm(e.n) === q; });
+    if (ex.length) return ex;
+    return ids.filter(function (x) { var e = AT.BY[x]; return want(e) && norm(String(e.n).replace(/\s*\([^)]*\)\s*$/, '')) === qb; });
+  }
+  function uniqueId(kind, id, val) { var c = candIds(kind, id, val); return c.length === 1 ? c[0] : ''; }
+  /* ritratto: il primo candidato che ha un ritratto salvato (ordine dell'Atlante); nessun ritratto → il monogramma resta */
+  function firstPortrait(ids, cb) { var i = 0; (function nx() { if (i >= ids.length) return cb(''); var id = ids[i++]; hasPortrait(id, function (y) { if (y) cb(id); else nx(); }); })(); }
   function hash32(str) { var h = 2166136261, i; str = String(str); for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   /* apre la scheda nell'Atlante (best effort: nessun effetto se il modulo non risponde; i dati della Tessera non cambiano) */
   function openInAtlas(id) {
@@ -577,10 +591,14 @@
     var hd = el('div', 't2-pass-h'); hd.appendChild(el('span', '', 'PASSAPORTO VARIANTE')); hd.appendChild(el('span', '', 'TIME VARIANCE AUTHORITY')); c.appendChild(hd);
     var mid = el('div', 't2-pass-m'); var em = el('div', 't2-pass-em'); em.innerHTML = EM.svg(typeof idt.emx === 'number' ? idt.emx : 0, { p: '#2a1519', s: '#e3c79b' }); mid.appendChild(em);
     var tx = el('div', 't2-pass-t'); tx.appendChild(el('div', 't2-varid-lg', txt('tesseraId') || 'VAR-000000')); tx.appendChild(el('div', 't2-name', v.name || 'Variante')); tx.appendChild(el('div', 't2-sub', m.title)); if (idt.motto) tx.appendChild(el('div', 't2-motto', '«' + idt.motto + '»')); mid.appendChild(tx); c.appendChild(mid);
-    function stamp(label, val, kind, onPick, onClear, id) { var r = el('div', 't2-stamp'); var bt = el('button', 't2-stamp-b'); bt.type = 'button'; bt.appendChild(stampIcon(kind, val, id)); var tb = el('span', 't2-stamp-tx'); tb.appendChild(el('small', '', label)); tb.appendChild(el('b', val ? '' : 't2-empty', val || 'Non ancora scelto')); bt.appendChild(tb); bt.appendChild(ic('right', 't2-chev')); bt.setAttribute('aria-label', label + ': ' + (val || 'non ancora scelto') + '. Cambia'); bt.addEventListener('click', function () { atlasPicker(kind, onPick); }); r.appendChild(bt); if (val && id && AT && AT.BY[id]) { var ol = button('', 't2-ghost t2-x t2-ol', function () { openInAtlas(id); }); ol.appendChild(ic('eye')); ol.setAttribute('aria-label', 'Apri la scheda di ' + val + ' nell’Atlante'); ol.title = 'Apri nell’Atlante'; r.appendChild(ol); } if (val) { var x = button('', 't2-ghost t2-x', onClear); x.appendChild(ic('x')); x.setAttribute('aria-label', 'Rimuovi ' + label); x.title = 'Rimuovi'; r.appendChild(x); } c.appendChild(r); }
+    function stamp(label, val, kind, onPick, onClear, id) { var r = el('div', 't2-stamp'); var bt = el('button', 't2-stamp-b'); bt.type = 'button'; bt.appendChild(stampIcon(kind, val, id)); var tb = el('span', 't2-stamp-tx'); tb.appendChild(el('small', '', label)); tb.appendChild(el('b', val ? '' : 't2-empty', val ? String(val).replace(' — ', '\u00A0— ') : 'Non ancora scelto')); bt.appendChild(tb); bt.appendChild(ic('right', 't2-chev')); bt.setAttribute('aria-label', label + ': ' + (val || 'non ancora scelto') + '. Cambia'); bt.addEventListener('click', function () { atlasPicker(kind, onPick); }); r.appendChild(bt); var rid = val ? uniqueId(kind, id, val) : ''; if (rid && AT && AT.BY[rid]) { var ol = button('', 't2-ghost t2-x t2-ol', function () { openInAtlas(rid); }); ol.appendChild(ic('eye')); ol.setAttribute('aria-label', 'Apri la scheda di ' + val + ' nell’Atlante'); ol.title = 'Apri nell’Atlante'; r.appendChild(ol); } if (val) { var x = button('', 't2-ghost t2-x', onClear); x.appendChild(ic('x')); x.setAttribute('aria-label', 'Rimuovi ' + label); x.title = 'Rimuovi'; r.appendChild(x); } c.appendChild(r); }
     stamp('Universo di origine', S2.origine.univ, 'uni', function (q) { S2.origine = Object.assign({}, S2.origine, { univ: q.n.slice(0, 60), uid: q.i.slice(0, 48) }); saveS2(); renderPanel(); }, function () { S2.origine = Object.assign({}, S2.origine, { univ: '', uid: '' }); saveS2(); renderPanel(); }, S2.origine.uid);
     if (migrated && !S2.origine.univ) c.appendChild(el('p', 't2-dim t2-mig', '«' + migrated + '» è un luogo, non un universo: la tua scelta è stata spostata in «Luogo o regno di origine». Scegli ora anche l’universo a cui appartiene.'));
     stamp('Luogo o regno di origine', S2.origine.luogo, 'luogo', function (q) { S2.origine = Object.assign({}, S2.origine, { luogo: q.n.slice(0, 60), lid: q.i.slice(0, 48) }); saveS2(); renderPanel(); }, function () { S2.origine = Object.assign({}, S2.origine, { luogo: '', lid: '' }); saveS2(); renderPanel(); }, S2.origine.lid);
+    (function () {   /* coerenza universo/luogo: solo un avviso informativo, mai una modifica delle scelte salvate */
+      var o = S2.origine, lid = o.luogo && uniqueId('luogo', o.lid, o.luogo), uid = o.univ && uniqueId('uni', o.uid, o.univ), pl = lid && AT && AT.BY[lid], un = pl && (pl.u || pl.ru), mine = uid && AT.BY[uid];
+      if (pl && un && uid && AT.uni[un] && un !== uid && un !== (mine && (mine.u || mine.ru))) c.appendChild(el('p', 't2-coh', '«' + o.luogo + '» appartiene a «' + AT.uni[un].n + '» nel registro dell’Atlante; il tuo universo di origine è «' + o.univ + '». Le tue scelte restano invariate.'));
+    })();
     stamp('Universo preferito', idt.univ, 'uni', function (q) { ID.set({ univ: q.n.slice(0, 60) }, { fromTessera: true }); S2.pref.univ = q.i; saveS2(); reStage(); renderPanel(); }, function () { ID.set({ univ: '' }, { fromTessera: true }); S2.pref.univ = ''; saveS2(); reStage(); renderPanel(); }, S2.pref.univ);
     stamp('Personaggio preferito', idt.ch, 'ch', function (q) { ID.set({ ch: q.n.slice(0, 60) }, { fromTessera: true }); S2.pref.ch = q.i; saveS2(); reStage(); renderPanel(); }, function () { ID.set({ ch: '' }, { fromTessera: true }); S2.pref.ch = ''; saveS2(); reStage(); renderPanel(); }, S2.pref.ch);
     b.appendChild(c);

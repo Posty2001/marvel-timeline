@@ -422,3 +422,24 @@ html:has(#tesseraToggle:checked ~ .tessera-overlay.t2-on) .sidebar { visibility:
 .t2-front::after, .t2-bk::after { inset: 0 -100%; width: auto; background: linear-gradient(115deg, transparent 40%, rgba(255,120,200,.20) 44%, rgba(120,220,255,.24) 49%, rgba(255,235,150,.22) 54%, transparent 59%); background-size: 100% 100%; background-position: 0 0; transform: translateX(calc(var(--hxn, 0) * 12%)); transition: transform .12s linear; }
 .t2-tilting .t2-front::after, .t2-tilting .t2-bk::after { animation: none; }
 .t2 summary:focus-visible, .t2 [role="button"]:focus-visible, .t2 a:focus-visible, .t2 select:focus-visible, .t2 textarea:focus-visible, .t2-back:focus-visible, .t2-ct-main:focus-visible, .t2-tile:focus-visible { outline: 2px solid var(--t2-amb); outline-offset: 2px; }
+
+/* ===== t9 — Passaporto: righe compatte e uniformi (solo disposizione; stile invariato) ===== */
+.t2-stamp { display: grid; grid-template-columns: minmax(0, 1fr) 38px; grid-template-rows: repeat(2, 38px); gap: 4px .4rem; align-items: stretch; }
+.t2-stamp-b { grid-column: 1; grid-row: 1 / 3; min-height: 0 !important; height: 80px; padding: .45rem .7rem !important; gap: .6rem !important; }
+.t2-stamp-b .t2-chev { display: none; }
+.t2-stamp-ic { width: 40px; height: 40px; }
+.t2-stamp-tx { gap: .12rem !important; }
+.t2-stamp-tx small { font-size: .58rem; line-height: 1.2; letter-spacing: .13em; }
+.t2-stamp-tx b { font-size: 1rem; line-height: 1.18; overflow-wrap: break-word !important; word-break: normal; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.t2-stamp .t2-x { grid-column: 2; width: 38px; min-width: 38px; height: 38px; align-self: center; justify-self: center; }
+.t2-stamp .t2-stamp-b + .t2-x:last-child { grid-row: 1 / 3; }
+.t2-stamp .t2-stamp-b + .t2-x:not(:last-child) { grid-row: 1; }
+.t2-stamp .t2-stamp-b + .t2-x + .t2-x { grid-row: 2; }
+.t2-pass-card p.t2-coh { font-family: 'Spectral', Georgia, serif; margin: -.1rem 0 0; font-size: .74rem; line-height: 1.35; color: var(--t2-dim); border-left: 2px solid rgba(227,199,155,.45); padding-left: .6rem; }
+@media (max-width: 360px) { .t2-stamp-b { padding: .4rem .55rem !important; gap: .45rem !important; } .t2-stamp-tx b { font-size: .94rem; } }
+
+/* ===== t9 — sfondo animato contenuto esattamente nella carta (prima: position:relative + inset negativo lo spostava e lo accorciava) ===== */
+.t2-card > .t2-scene { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; clip-path: inset(0 round 22px); }
+
+/* ===== t9 — leggibilità dei testi della carta quando le luci dello sfondo passano dietro (alone scuro, nessun filtro) ===== */
+.t2-card .t2-front text, .t2-card .t2-bk text { paint-order: stroke fill; stroke: rgba(8,6,4,.6); stroke-width: 2.2px; stroke-linejoin: round; stroke-linecap: round; }
