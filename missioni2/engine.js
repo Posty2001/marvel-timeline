@@ -1,209 +1,262 @@
-/* TVA Archives — Missioni ed Evolution 2.0 · M1 «Oggi e missioni ricorrenti» — MOTORE PURO (nessun DOM, testabile in Node).
-   Usa il nucleo M0 (`tvaM0`: registro permanente idempotente, tetti, orologio, segnali consumati). Qui: segnali per differenza di
-   istantanee, offerta deterministica dei Rapporti, Ordine della settimana, missioni sostitutive, sigillo del giorno.
-   Principi: nessun credito retroattivo al primo avvio; un segnale conta UNA volta (consumato nel registro); mai richieste impossibili;
-   nessun blocco prolungato (i tetti registrano il completamento con 0 XP, mai lo negano). Nessuna Stagione/Campagna/Evoluzione (M2–M5). */
+/* TVA Archives — Missioni ed Evolution 2.0 · M1 «Oggi e missioni ricorrenti» — MOTORE PURO (nessun DOM, testabile in Node). v2 (catalogo completo).
+   Catalogo approvato: 24 Rapporti, 10 Ordini della settimana, 8 sostitute. Il motore NON legge l'app: riceve eventi già riconosciuti (`segnali.js`) e la
+   disponibilità reale (`ctx.av`). Tutto ciò che deve sopravvivere (offerta del giorno, Ordine della settimana, sostitute, progressi parziali, segnali
+   consumati) vive nel REGISTRO PERMANENTE (`st.cons` di M0, solo-crescita, fuso senza perdite tra dispositivi): lo stato locale transitorio può essere
+   rigenerato senza perdere progressi, senza cambiare le missioni assegnate e senza doppi accrediti.
+   Chiavi (tutte in `st.cons`, valore = giorno): sel:r<giorno>~<slot>~<ver>~<modello> (offerta) · sel:o<sett>~<ver>~<catena>~<param> · sel:s<sett>~<tipo>~<ver>~<sostituta>
+   · op:<sett>~<catena>~<passo>~<tipo>~<id>~<param> (progresso Ordine) · sp:<sett>~<tipo>~<sost>~<tipo>~<id>~<param> (progresso sostitute) · r-<tipo>:<id> (segnale
+   consumato da un Rapporto) · vw:<N°> (titolo visto osservato, giorno). Crediti: rap-<giorno>-<modello> · ord-<sett> (UNO per settimana) · sost-<sett>-<tipo> · sigillo-<giorno>. */
 (function (root) {
   'use strict';
-  var LOC_KEY = 'marvel-ultimate-timeline-missioni-v2-oggi';   /* stato locale TRANSITORIO (offerta del giorno, progressi Ordine/sostitute, istantanea): NON entra nel profilo; i risultati vivono nel registro permanente */
-  var RAP_XP = 5, ORD_XP = 100, SOST_XP = 100, RAP_N = 3, SEAL_WEEK_MAX = 3;
+  var LOC_KEY = 'marvel-ultimate-timeline-missioni-v2-oggi';   /* stato locale TRANSITORIO (solo istantanea del Quiz, che gira in un'altra pagina): NON nel profilo */
+  var RAP_XP = 5, ORD_XP = 100, SOST_XP = 100, RAP_N = 3, SEAL_WEEK_MAX = 3, VER_MAX = 6;
 
-  /* Modelli di Rapporto RICONOSCIBILI in modo passivo (13 di 24 del catalogo; gli altri 11 attendono segnali affidabili — dichiarato nel report) */
+  function isObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
+  function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
+  function has(a, x) { return Array.isArray(a) && a.indexOf(x) >= 0; }
+  function inter(a, b) { return (a || []).some(function (x) { return has(b, x); }); }
+
+  /* ================= 24 RAPPORTI ================= (sp = priorità del modello più specifico quando un'azione ne soddisfa più d'uno)
+     fonte = da dove nasce il segnale · alt = alternativa rinnovabile quando i contenuti sono esauriti · farm = protezione anti-farming */
   var MODELLI = [
-    { id: 'T1', sez: 'Timeline', kind: 'vis', t: 'Segna come visto un titolo non ancora visto' },
-    { id: 'T2', sez: 'Timeline', kind: 'nota', t: 'Scrivi una nota a un titolo che non ne ha' },
-    { id: 'T3', sez: 'Timeline', kind: 'voto', t: 'Vota un titolo mai votato' },
-    { id: 'T4', sez: 'Timeline', kind: 'pref', t: 'Aggiungi un titolo ai preferiti' },
-    { id: 'E1', sez: 'Episodi', kind: 'epv', t: 'Segna come visto un episodio di una serie' },
-    { id: 'E2', sez: 'Episodi', kind: 'epr', t: 'Vota un episodio' },
-    { id: 'E3', sez: 'Episodi', kind: 'epn', t: 'Scrivi la recensione di un episodio' },
-    { id: 'A1', sez: 'Atlante', kind: 'dossier', t: 'Esplora un dossier mai esplorato' },
-    { id: 'A3', sez: 'Atlante', kind: 'artefatto', t: 'Esplora il dossier di un artefatto o di un evento' },
-    { id: 'A4', sez: 'Atlante', kind: 'rel', t: 'Segui una relazione del Nexus mai seguita' },
-    { id: 'A6', sez: 'Atlante', kind: 'col', t: 'Aggiungi una voce a una raccolta' },
-    { id: 'Q1', sez: 'Quiz', kind: 'quiz', t: 'Completa una partita di Quiz valida' },
-    { id: 'Q3', sez: 'Quiz', kind: 'liv', t: 'Supera un livello nuovo del Quiz' }
-  ];
-  /* Ordini della settimana: 7 catene su 10 (le altre 3 richiedono confronto universi / percorsi / hub non ancora riconoscibili). Vincoli di legame tra passi
-     (stessa saga, stessa serie, stesso universo) NON applicati: dichiarato. */
-  var CATENE = [
-    { id: 'O1', n: 'La saga e il suo mondo', p: [['vis', 1], ['dossier', 1], ['quiz', 1]] },
-    { id: 'O2', n: 'Nota, rete, voto', p: [['nota', 1], ['rel', 1], ['voto', 1]] },
-    { id: 'O4', n: 'Dal set alla scheda', p: [['epv', 1], ['dossier', 1], ['nota', 1]] },
-    { id: 'O6', n: 'Il prossimo titolo', p: [['vis', 1], ['dossier', 1], ['pref', 1]] },
-    { id: 'O7', n: 'Tre dossier e una prova', p: [['dossier', 3], ['quiz', 1], ['voto', 1]] },
-    { id: 'O8', n: 'Visione e commento', p: [['vis', 1], ['dossier', 1], ['nota', 1]] },
-    { id: 'O9', n: 'Doppia visione', p: [['vis', 2], ['dossier', 1]] }
+    { id: 'T1', sez: 'Timeline', k: 'vis', sp: 0, t: 'Segna come visto un titolo non ancora visto', fonte: 'Timeline: elenco «visti» (differenza osservata)', alt: 'nuovi titoli in uscita', farm: 'una volta per titolo (r-vis)' },
+    { id: 'T2', sez: 'Timeline', k: 'nota', sp: 0, t: 'Scrivi una nota a un titolo che non ne ha', fonte: 'Timeline: note (differenza osservata)', alt: 'nuovi titoli', farm: 'una volta per titolo; cancellare e riscrivere non rigenera' },
+    { id: 'T3', sez: 'Timeline', k: 'voto', sp: 0, t: 'Vota un titolo mai votato', fonte: 'Timeline: voti (differenza osservata)', alt: 'nuovi titoli', farm: 'una volta per titolo' },
+    { id: 'T4', sez: 'Timeline', k: 'pref', sp: 0, t: 'Aggiungi un titolo ai preferiti', fonte: 'Timeline: preferiti (differenza osservata)', alt: 'nuovi titoli', farm: 'una volta per titolo; togli/rimetti non rigenera' },
+    { id: 'T5', sez: 'Timeline', k: 'vis', sp: 2, f: function (g) { return !!g.sagaIniz; }, t: 'Segna come visto un titolo di una saga già iniziata', fonte: 'Timeline: «visti» + saga del titolo (dati della guida)', alt: 'altre saghe iniziate', farm: 'una volta per titolo (r-vis)' },
+    { id: 'T6', sez: 'Timeline', k: 'apriSaga', sp: 0, t: 'Apri la scheda di un titolo di una saga mai iniziata', fonte: 'Timeline: apertura della scheda (osservatore della carta)', alt: 'altre saghe non iniziate', farm: 'una volta per titolo; richiudere e riaprire non rigenera' },
+    { id: 'E1', sez: 'Episodi', k: 'epv', sp: 0, t: 'Guarda un episodio di una serie', fonte: 'Episodi: «visto» per episodio (episodes-v1)', alt: 'nuovi episodi in uscita', farm: 'una volta per episodio' },
+    { id: 'E2', sez: 'Episodi', k: 'epr', sp: 0, t: 'Vota un episodio', fonte: 'Episodi: voto per episodio', alt: 'nuovi episodi in uscita', farm: 'una volta per episodio' },
+    { id: 'E3', sez: 'Episodi', k: 'epn', sp: 0, t: 'Scrivi la recensione di un episodio', fonte: 'Episodi: recensione per episodio', alt: 'nuovi episodi in uscita', farm: 'una volta per episodio' },
+    { id: 'A1', sez: 'Atlante', k: 'dossier', sp: 0, t: 'Esplora un dossier mai esplorato', fonte: 'Atlante: registro dei dossier esplorati (tva-atlante-v2)', alt: 'rilettura dopo aggiornamento dati / altre alternative', farm: 'una volta per dossier' },
+    { id: 'A2', sez: 'Atlante', k: 'hub', sp: 0, t: 'Esplora un hub', fonte: 'Atlante: vista hub osservata (permanenza ≥ 10 s) — definizione provvisoria', alt: 'altri hub', farm: 'una volta per hub' },
+    { id: 'A3', sez: 'Atlante', k: 'dossier', sp: 3, f: function (g) { return !!g.art; }, t: 'Esplora il dossier di un artefatto o di un evento', fonte: 'Atlante: dossier esplorato di tipo artefatto/evento', alt: 'altri artefatti/eventi', farm: 'una volta per dossier' },
+    { id: 'A4', sez: 'Atlante', k: 'rel', sp: 0, t: 'Segui una relazione del Nexus mai seguita', fonte: 'Atlante: registro delle relazioni seguite', alt: 'sempre disponibile finché esistono relazioni nuove', farm: 'una volta per relazione' },
+    { id: 'A5', sez: 'Atlante', k: 'cp', sp: 0, t: 'Confronta due universi mai confrontati', fonte: 'Atlante: vista Confronto osservata (coppia di universi, permanenza ≥ 2 s)', alt: 'coppie di universi già visitati mai confrontate', farm: 'una volta per coppia' },
+    { id: 'A6', sez: 'Atlante', k: 'col', sp: 0, t: 'Aggiungi una voce a una raccolta', fonte: 'Atlante: raccolte (differenza osservata)', alt: 'altre voci', farm: 'una volta per (raccolta, voce); togli/rimetti non rigenera' },
+    { id: 'A7', sez: 'Atlante', k: 'pc', sp: 0, t: 'Apri un percorso tra due identità', fonte: 'Atlante: vista Percorso osservata (due identità, permanenza ≥ 2 s)', alt: 'coppie nuove', farm: 'una volta per coppia' },
+    { id: 'A8', sez: 'Atlante', k: 'dossier', sp: 3, f: function (g) { return !!g.uniNuovo; }, t: 'Esplora un dossier di un universo non ancora visitato', fonte: 'Atlante: dossier esplorato + universo dell’identità (indice dati)', alt: 'altri universi', farm: 'una volta per dossier' },
+    { id: 'A9', sez: 'Atlante', k: 'dossier', sp: 3, f: function (g) { return !!g.recente; }, t: 'Esplora un dossier collegato a un titolo visto di recente', fonte: 'Atlante + Timeline: identità presente in un titolo visto negli ultimi 7 giorni (osservato)', alt: 'dopo nuove visioni', farm: 'una volta per dossier' },
+    { id: 'Q1', sez: 'Quiz', k: 'quiz', sp: 0, t: 'Completa una partita di Quiz valida', fonte: 'Quiz: cronologia partite (regola di validità del Quiz: ≥ 10 domande, ≥ 80%)', alt: 'sempre disponibile', farm: 'una volta per partita' },
+    { id: 'Q2', sez: 'Quiz', k: 'mondo', sp: 0, t: 'Gioca un mondo mai giocato', fonte: 'Quiz: livelli della campagna giocati (istantanea)', alt: 'mondi sbloccati con livelli non superati', farm: 'una volta per mondo' },
+    { id: 'Q3', sez: 'Quiz', k: 'liv', sp: 0, t: 'Supera un livello nuovo del Quiz', fonte: 'Quiz: stelle per livello (istantanea)', alt: 'livelli non superati', farm: 'una volta per livello' },
+    { id: 'Q4', sez: 'Quiz', k: 'sigq', sp: 0, t: 'Apri il Sigillo giornaliero del Quiz', fonte: 'Quiz: sfida giornaliera completata (istantanea)', alt: 'solo se la sfida di oggi è disponibile', farm: 'una volta per giorno' },
+    { id: 'X1', sez: 'Tessera', k: 'tit', sp: 0, sett: true, t: 'Scegli o cambia il titolo in vetrina', fonte: 'Tessera: titolo (tessera-v2)', alt: 'titoli mai usati', farm: 'una volta per titolo mai usato; max una volta per settimana' },
+    { id: 'X2', sez: 'Tessera', k: 'vet', sp: 0, t: 'Aggiungi un elemento alla vetrina', fonte: 'Tessera: vetrina (tessera-v2)', alt: 'solo se hai elementi sbloccati mai usati', farm: 'una volta per elemento mai usato; togli/rimetti non rigenera' }
   ];
   var KTXT = { vis: 'un titolo visto', nota: 'una nota', voto: 'un voto', pref: 'un preferito', epv: 'un episodio visto', epr: 'un voto a un episodio', epn: 'una recensione di episodio',
-    dossier: 'un dossier esplorato', artefatto: 'un dossier di artefatto o evento', rel: 'una relazione seguita', col: 'una voce in raccolta', quiz: 'una partita di Quiz', liv: 'un livello Quiz', hubdone: 'un hub completato' };
-  var SOST = [   /* sostitute (100 XP) realmente riconoscibili; le altre del pool attendono segnali (campagne M2, percorsi, universi) */
-    { id: 'S1', k: 'voto', n: 3, t: 'Vota tre titoli mai votati' },
-    { id: 'S2', k: 'nota', n: 2, t: 'Scrivi due note a titoli senza nota' },
-    { id: 'S3', k: 'rel', n: 5, t: 'Segui cinque relazioni nuove nel Nexus' },
-    { id: 'S4', k: 'hubdone', n: 1, t: 'Completa un hub dell’Atlante' }
+    dossier: 'un dossier esplorato', hub: 'un hub esplorato', hubdone: 'un hub completato', rel: 'una relazione seguita', col: 'una voce in una raccolta', cp: 'un confronto tra universi', pc: 'un percorso tra identità',
+    quiz: 'una partita di Quiz', liv: 'un livello Quiz', campCap: 'un capitolo di campagna chiuso' };
+
+  /* ================= 10 ORDINI ================= passo: { k, n, f(g,P,W), par(g), dep:[passi], distinct, t(P,W), pre }.
+     `dep` = ordine significativo (il passo si apre solo dopo i passi da cui dipende, perché ne usa il risultato); i passi senza `dep` sono liberi. */
+  function nomeT(W, n) { return W && W.nomeTit ? W.nomeTit(n) : n; }
+  function numP(p) { return String(p).split(';')[0]; }
+  var CATENE = [
+    { id: 'O1', n: 'La saga e il suo mondo', note: 'un titolo di una saga in corso → un personaggio che vi compare → una partita Quiz', p: [
+      { k: 'vis', f: function (g) { return !!g.sagaIniz; }, par: function (g) { return g.num; }, t: function () { return 'Segna visto un titolo di una saga già iniziata'; } },
+      { k: 'dossier', dep: [0], f: function (g, P) { return has(g.tit, numP(P[0][0])); }, t: function (P, W) { return P[0].length ? 'Esplora il dossier di un personaggio che compare in «' + nomeT(W, numP(P[0][0])) + '»' : 'Esplora il dossier di un personaggio che compare in quel titolo'; } },
+      { k: 'quiz', t: function () { return 'Completa una partita di Quiz valida'; } } ] },
+    { id: 'O2', n: 'Nota, rete, voto', note: 'una nota a un titolo visto → una relazione tra due identità dello stesso titolo → un voto', p: [
+      { k: 'nota', f: function (g) { return !!g.visto; }, par: function (g) { return g.num; }, t: function () { return 'Scrivi una nota a un titolo che hai già visto'; } },
+      { k: 'rel', dep: [0], f: function (g, P) { return has(g.tit, numP(P[0][0])); }, t: function (P, W) { return P[0].length ? 'Segui una relazione tra due identità presenti in «' + nomeT(W, numP(P[0][0])) + '»' : 'Segui una relazione tra due identità dello stesso titolo'; } },
+      { k: 'voto', t: function () { return 'Vota un titolo'; } } ] },
+    { id: 'O3', n: 'Due titoli, un hub, una raccolta', note: 'due titoli della stessa categoria → un hub collegato → una raccolta con almeno tre voci', p: [
+      { k: 'vis', n: 2, f: function (g, P) { if (!P[0].length) return true; var q = String(P[0][0]).split(';'); return g.num !== q[0] && inter(g.cats, (q[1] || '').split(',')); }, par: function (g) { return g.num + ';' + (g.cats || []).join(','); }, t: function () { return 'Segna visti due titoli della stessa categoria'; } },
+      { k: 'hub', dep: [0], f: function (g, P) { return P[0].some(function (p) { return has(g.tit, numP(p)); }); }, t: function () { return 'Esplora un hub collegato a quei titoli'; } },
+      { k: 'col', f: function (g) { return (g.n | 0) >= 3; }, t: function () { return 'Porta una raccolta ad almeno tre voci'; } } ] },
+    { id: 'O4', n: 'Dal set alla scheda', note: 'un episodio → il dossier di un’identità della serie → una nota', p: [
+      { k: 'epv', par: function (g) { return g.num; }, t: function () { return 'Guarda un episodio di una serie'; } },
+      { k: 'dossier', dep: [0], f: function (g, P) { return has(g.tit, P[0][0]); }, t: function (P, W) { return P[0].length ? 'Esplora il dossier di un’identità di «' + nomeT(W, P[0][0]) + '»' : 'Esplora il dossier di un’identità di quella serie'; } },
+      { k: 'nota', dep: [0], f: function (g, P) { return g.num === P[0][0]; }, t: function (P, W) { return P[0].length ? 'Scrivi una nota a «' + nomeT(W, P[0][0]) + '»' : 'Scrivi una nota alla serie'; } } ] },
+    { id: 'O5', n: 'Un mondo nuovo', note: 'un universo nuovo → un confronto con un universo già visitato → un percorso tra due identità', p: [
+      { k: 'dossier', f: function (g) { return !!g.uniNuovo; }, par: function (g) { return g.uni; }, t: function () { return 'Esplora un dossier di un universo non ancora visitato'; } },
+      { k: 'cp', dep: [0], f: function (g, P) { var u = P[0][0]; return (g.ua === u && !!g.vB) || (g.ub === u && !!g.vA); }, t: function (P, W) { return P[0].length ? 'Confronta ' + (W && W.nomeUni ? W.nomeUni(P[0][0]) : 'quell’universo') + ' con un universo già visitato' : 'Confronta quell’universo con uno già visitato'; } },
+      { k: 'pc', t: function () { return 'Apri un percorso tra due identità'; } } ] },
+    { id: 'O6', n: 'Il prossimo titolo', note: 'un titolo non ancora visto → la sua voce nell’Atlante → un preferito', p: [
+      { k: 'vis', par: function (g) { return g.num; }, t: function () { return 'Segna come visto un titolo nuovo'; } },
+      { k: 'dossier', dep: [0], f: function (g, P) { return has(g.tit, P[0][0]); }, t: function (P, W) { return P[0].length ? 'Apri la sua voce nell’Atlante: un personaggio di «' + nomeT(W, P[0][0]) + '»' : 'Apri la sua voce nell’Atlante'; } },
+      { k: 'pref', t: function () { return 'Aggiungi un titolo ai preferiti'; } } ] },
+    { id: 'O7', n: 'Tre mondi e una prova', note: 'tre dossier di tre universi diversi → una partita Quiz → un voto', p: [
+      { k: 'dossier', n: 3, distinct: true, par: function (g) { return g.uni || ''; }, f: function (g) { return !!g.uni; }, t: function () { return 'Esplora tre dossier di tre universi diversi'; } },
+      { k: 'quiz', t: function () { return 'Completa una partita di Quiz valida'; } },
+      { k: 'voto', t: function () { return 'Vota un titolo'; } } ] },
+    { id: 'O8', n: 'Uscita recente', note: 'un titolo di uscita recente → un dossier collegato → una nota', p: [
+      { k: 'vis', f: function (g) { return !!g.ric; }, par: function (g) { return g.num; }, t: function () { return 'Segna visto un titolo uscito negli ultimi 12 mesi'; } },
+      { k: 'dossier', dep: [0], f: function (g, P) { return has(g.tit, P[0][0]); }, t: function (P, W) { return P[0].length ? 'Esplora un dossier collegato a «' + nomeT(W, P[0][0]) + '»' : 'Esplora un dossier collegato a quel titolo'; } },
+      { k: 'nota', dep: [0], f: function (g, P) { return g.num === P[0][0]; }, t: function (P, W) { return P[0].length ? 'Scrivi una nota a «' + nomeT(W, P[0][0]) + '»' : 'Scrivi una nota a quel titolo'; } } ] },
+    { id: 'O9', n: 'Saga in corso', note: 'una saga con almeno un titolo visto → completare un altro titolo della stessa → un dossier', param: 'saga', p: [
+      { k: 'pre', t: function (P, W, par) { return 'Saga in corso: ' + (W && W.nomeSaga ? W.nomeSaga(par) : 'già avviata'); } },
+      { k: 'vis', f: function (g, P, W, par) { return g.sagaH === par; }, par: function (g) { return g.num; }, t: function (P, W, par) { return 'Completa un altro titolo di ' + (W && W.nomeSaga ? W.nomeSaga(par) : 'quella saga'); } },
+      { k: 'dossier', t: function () { return 'Esplora un dossier'; } } ] },
+    { id: 'O10', n: 'Rete e confronto', note: 'un hub → una relazione → un confronto', p: [
+      { k: 'hub', t: function () { return 'Esplora un hub'; } },
+      { k: 'rel', t: function () { return 'Segui una relazione del Nexus'; } },
+      { k: 'cp', t: function () { return 'Confronta due universi mai confrontati'; } } ] }
+  ];
+  function stepN(s) { return s.n || 1; }
+
+  /* ================= 8 SOSTITUTE ================= op: 'ora' (operativa) · 'M2' (richiede le Campagne di M2: segnale predisposto, NON operativa) */
+  var SOST = [
+    { id: 'S1', k: 'dossier', n: 3, distinct: 'uni', f: function (g) { return !!g.uniNuovo; }, par: function (g) { return g.uni; }, op: 'ora', t: 'Esplora tre universi non ancora visitati', fonte: 'Atlante: dossier + universo (indice dati)', alt: 'altri universi', farm: 'un solo dossier per universo' },
+    { id: 'S2', k: 'hubdone', n: 1, op: 'ora', t: 'Completa un hub dell’Atlante', fonte: 'Atlante: hub completati (registro)', alt: 'altri hub', farm: 'una volta per hub' },
+    { id: 'S3', k: 'campCap', n: 1, op: 'M2', t: 'Chiudi un capitolo di campagna', fonte: 'Campagne (M2): segnale `campCap` predisposto, non ancora emesso', alt: 'altre campagne', farm: 'una volta per capitolo' },
+    { id: 'S4', k: 'voto', n: 3, op: 'ora', t: 'Vota tre titoli mai votati', fonte: 'Timeline: voti', alt: 'nuovi titoli', farm: 'una volta per titolo' },
+    { id: 'S5', k: 'nota', n: 2, op: 'ora', t: 'Scrivi due note a titoli senza nota', fonte: 'Timeline: note', alt: 'nuovi titoli', farm: 'una volta per titolo' },
+    { id: 'S6', k: 'pc', n: 2, distinct: 'id', op: 'ora', t: 'Apri due percorsi tra identità', fonte: 'Atlante: vista Percorso osservata', alt: 'coppie nuove', farm: 'una volta per coppia' },
+    { id: 'S7', k: 'rel', n: 5, op: 'ora', t: 'Segui cinque relazioni nuove nel Nexus', fonte: 'Atlante: relazioni seguite', alt: 'relazioni nuove', farm: 'una volta per relazione' },
+    { id: 'S8', k: 'dossier', n: 5, f: function (g) { return !!g.art; }, op: 'ora', t: 'Esplora cinque dossier di artefatti o eventi', fonte: 'Atlante: dossier esplorati di tipo artefatto/evento', alt: 'altri artefatti/eventi', farm: 'una volta per dossier' }
   ];
   var TIPI = ['settimanale', 'tematica', 'saga', 'segreta'];
   var TIPO_NOME = { settimanale: 'Guida settimanale', tematica: 'Missione tematica', saga: 'Missione di saga', segreta: 'Archivio segreto' };
 
-  function isObj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
-  function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
-  function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
-  function keysOf(o) { return isObj(o) ? Object.keys(o) : Array.isArray(o) ? o.filter(function (x) { return typeof x === 'string'; }) : []; }
-  function truthyKeys(o) { return isObj(o) ? Object.keys(o).filter(function (k) { return o[k]; }) : keysOf(o); }
-
-  /* ---------- segnali (sola lettura; `rd(key)` restituisce l'oggetto JSON già analizzato o null) ---------- */
-  function estraiSegnali(rd) {
-    var s = { vis: [], nota: [], voto: [], pref: [], epv: [], epr: [], epn: [], dossier: [], artefatto: [], rel: [], col: [], hubdone: [], quizN: 0, liv: [] };
-    s.vis = truthyKeys(rd('marvel-ultimate-timeline-watched'));
-    s.nota = Object.keys(isObj(rd('marvel-ultimate-timeline-notes')) ? rd('marvel-ultimate-timeline-notes') : {}).filter(function (k) { var v = rd('marvel-ultimate-timeline-notes')[k]; return typeof v === 'string' ? v.trim() !== '' : !!v; });
-    s.voto = Object.keys(isObj(rd('marvel-ultimate-timeline-ratings')) ? rd('marvel-ultimate-timeline-ratings') : {}).filter(function (k) { return Number(rd('marvel-ultimate-timeline-ratings')[k]) > 0; });
-    s.pref = truthyKeys(rd('marvel-ultimate-timeline-favorites'));
-    var ep = rd('marvel-ultimate-timeline-episodes-v1');
-    if (isObj(ep)) Object.keys(ep).forEach(function (ser) { var o = ep[ser]; if (!isObj(o)) return; Object.keys(o).forEach(function (e) { var v = o[e]; if (!isObj(v)) return;
-      if (v.w) s.epv.push(ser + '/' + e); if (Number(v.r) > 0) s.epr.push(ser + '/' + e); if (typeof v.n === 'string' && v.n.trim()) s.epn.push(ser + '/' + e); }); });
-    var at = rd('tva-atlante-v2');
-    if (isObj(at)) {
-      Object.keys(isObj(at.esp) ? at.esp : {}).forEach(function (id) { var v = at.esp[id]; (v && (v.t === 'a' || v.t === 'e') ? s.artefatto : s.dossier).push(id); });
-      s.rel = Object.keys(isObj(at.rel) ? at.rel : {});
-      s.hubdone = Object.keys(isObj(at.hub) ? at.hub : {});
-      Object.keys(isObj(at.col) ? at.col : {}).forEach(function (c) { var ids = at.col[c] && Array.isArray(at.col[c].ids) ? at.col[c].ids : []; ids.forEach(function (i) { s.col.push(c + '|' + i); }); });
-    }
-    var q = rd('tvaquiz-lab-v1');
-    if (isObj(q)) {
-      s.quizN = isObj(q.stats) && typeof q.stats.games === 'number' && isFinite(q.stats.games) ? Math.max(0, Math.floor(q.stats.games)) : 0;
-      var lv = isObj(q.campaign) && isObj(q.campaign.levels) ? q.campaign.levels : {};
-      s.liv = Object.keys(lv).filter(function (k) { var v = lv[k]; return isObj(v) && Number(v.stars) > 0; });
-    }
-    return s;
-  }
-  var SETK = ['vis', 'nota', 'voto', 'pref', 'epv', 'epr', 'epn', 'dossier', 'artefatto', 'rel', 'col', 'hubdone', 'liv'];
-  function istantanea(sig) { var o = { quizN: sig.quizN }; SETK.forEach(function (k) { o[k] = sig[k].slice().sort(); }); return o; }
-  /* Confronto: elementi NUOVI rispetto all'istantanea (solo-crescita: ciò che è stato visto una volta non torna «nuovo» se tolto e rimesso). */
-  function diff(prev, sig) {
-    var ev = [];
-    SETK.forEach(function (k) { var have = {}; (prev && prev[k] || []).forEach(function (x) { have[x] = 1; }); sig[k].forEach(function (id) { if (!own(have, id)) ev.push({ kind: k, id: id }); }); });
-    var pn = prev && typeof prev.quizN === 'number' ? prev.quizN : 0; for (var n = pn + 1; n <= sig.quizN && n - pn <= 20; n++) ev.push({ kind: 'quiz', id: 'g' + n });
-    return ev;
-  }
-  function unisci(prev, sig) {
-    var o = { quizN: Math.max(sig.quizN, prev && prev.quizN || 0) };
-    SETK.forEach(function (k) { var m = {}; (prev && prev[k] || []).forEach(function (x) { m[x] = 1; }); sig[k].forEach(function (x) { m[x] = 1; }); o[k] = Object.keys(m).sort().slice(0, 20000); }); return o;
-  }
-
-  /* ---------- stato locale ---------- */
-  function nuovoLoc() { return { v: 1, snap: null, day: null, off: [], wk: null, ord: null, sost: null, lastC: null }; }
-  function saneLoc(o) {
-    var s = nuovoLoc(); if (!isObj(o)) return s;
-    if (isObj(o.snap)) s.snap = o.snap;
-    if (typeof o.day === 'string') s.day = o.day;
-    if (Array.isArray(o.off)) s.off = o.off.filter(function (x) { return isObj(x) && typeof x.m === 'string'; }).slice(0, RAP_N).map(function (x) { return { m: x.m, done: !!x.done }; });
-    if (typeof o.wk === 'string') s.wk = o.wk;
-    if (isObj(o.ord) && typeof o.ord.c === 'string' && Array.isArray(o.ord.h)) s.ord = { c: o.ord.c, h: o.ord.h.map(function (n) { return Math.max(0, Math.floor(Number(n) || 0)); }).slice(0, 6), done: !!o.ord.done };
-    if (isObj(o.sost)) { s.sost = {}; Object.keys(o.sost).forEach(function (t) { var v = o.sost[t]; if (TIPI.indexOf(t) >= 0 && isObj(v) && typeof v.m === 'string') s.sost[t] = { m: v.m, have: Math.max(0, Math.floor(Number(v.have) || 0)), done: !!v.done }; }); }
-    if (typeof o.lastC === 'string') s.lastC = o.lastC;
-    return s;
-  }
-
-  /* ---------- offerta (deterministica, mai irrealizzabile) ---------- */
-  /* av: { vis:bool, nota:bool, … } = esiste almeno un'azione nuova eseguibile ADESSO per quel segnale (calcolato dall'app dai dati reali). */
   function modello(id) { for (var i = 0; i < MODELLI.length; i++) if (MODELLI[i].id === id) return MODELLI[i]; return null; }
-  function scegli(day, dev, av, escludi) {
-    var cand = MODELLI.filter(function (m) { return av[m.kind] && (!escludi || escludi.indexOf(m.id) < 0); });
-    cand.sort(function (a, b) { return hash(day + '|' + dev + '|' + a.id) - hash(day + '|' + dev + '|' + b.id); });
-    var out = [], sez = {};
-    cand.forEach(function (m) { if (out.length < RAP_N && !sez[m.sez]) { out.push(m.id); sez[m.sez] = 1; } });
-    cand.forEach(function (m) { if (out.length < RAP_N && out.indexOf(m.id) < 0) out.push(m.id); });
+  function catena(id) { for (var i = 0; i < CATENE.length; i++) if (CATENE[i].id === id) return CATENE[i]; return null; }
+  function sostDef(id) { for (var i = 0; i < SOST.length; i++) if (SOST[i].id === id) return SOST[i]; return null; }
+
+  /* ---------- indice del registro per giorno/settimana correnti (una scansione per tick) ---------- */
+  function indice(st, day, wk) {
+    var X = { slot: {}, ord: [], sost: {}, op: [], sp: {} }, pr = 'sel:r' + day + '~', po = 'sel:o' + wk + '~', ps = 'sel:s' + wk + '~', pop = 'op:' + wk + '~', psp = 'sp:' + wk + '~';
+    Object.keys(st.cons).forEach(function (k) {
+      if (k.indexOf('sel:') === 0) {
+        if (k.indexOf(pr) === 0) { var a = k.slice(pr.length).split('~'); var sl = +a[0], v = +a[1]; (X.slot[sl] = X.slot[sl] || []).push({ ver: v, m: a[2] }); }
+        else if (k.indexOf(po) === 0) { var b = k.slice(po.length).split('~'); X.ord.push({ ver: +b[0], c: b[1], par: b.slice(2).join('~') }); }
+        else if (k.indexOf(ps) === 0) { var c = k.slice(ps.length).split('~'); (X.sost[c[0]] = X.sost[c[0]] || []).push({ ver: +c[1], s: c[2] }); }
+      } else if (k.indexOf(pop) === 0) { var d = k.slice(pop.length).split('~'); X.op.push({ c: d[0], s: +d[1], k: d[2], id: d[3], par: d.slice(4).join('~') }); }
+      else if (k.indexOf(psp) === 0) { var e = k.slice(psp.length).split('~'); (X.sp[e[0]] = X.sp[e[0]] || []).push({ s: e[1], k: e[2], id: e[3], par: e.slice(4).join('~') }); }
+    });
+    return X;
+  }
+  function vinci(arr, keyf) {   /* versione più alta; a parità, il valore lessicograficamente minore (commutativo tra dispositivi) */
+    var best = null; (arr || []).forEach(function (x) { if (!best || x.ver > best.ver || (x.ver === best.ver && keyf(x) < keyf(best))) best = x; }); return best;
+  }
+
+  function offrib(day, av, escludi) {
+    var cand = MODELLI.filter(function (m) { return av[m.id] && escludi.indexOf(m.id) < 0; });
+    cand.sort(function (a, b) { return hash(day + '|' + a.id) - hash(day + '|' + b.id); });
+    return cand;
+  }
+  function scegliNuovo(day, av, presenti, sezUsate) {
+    var cand = offrib(day, av, presenti);
+    for (var i = 0; i < cand.length; i++) if (sezUsate.indexOf(cand[i].sez) < 0) return cand[i].id;
+    return cand.length ? cand[0].id : null;
+  }
+  /* Selezione iniziale pura (usata anche dai test): 3 modelli, sezioni diverse se possibile */
+  function scegli(day, av) {
+    var out = [], sez = [];
+    for (var n = 0; n < RAP_N; n++) { var m = scegliNuovo(day, av, out, sez); if (!m) break; out.push(m); sez.push(modello(m).sez); }
     return out;
   }
-  function scegliCatena(wk, dev, av, ultima) {
-    var cand = CATENE.filter(function (c) { return c.p.every(function (p) { return av[p[0]]; }); });
+  function catenaFattibile(c, av) { return !!(av.chain && av.chain[c.id]); }
+  function scegliCatena(wk, av, ultima) {
+    var cand = CATENE.filter(function (c) { return catenaFattibile(c, av); });
     if (!cand.length) return null;
-    cand.sort(function (a, b) { return hash(wk + '|' + dev + '|' + a.id) - hash(wk + '|' + dev + '|' + b.id); });
+    cand.sort(function (a, b) { return hash(wk + '|' + a.id) - hash(wk + '|' + b.id); });
     for (var i = 0; i < cand.length; i++) if (cand[i].id !== ultima) return cand[i];
     return cand[0];
   }
-  function catena(id) { for (var i = 0; i < CATENE.length; i++) if (CATENE[i].id === id) return CATENE[i]; return null; }
-  function sostId(id) { for (var i = 0; i < SOST.length; i++) if (SOST[i].id === id) return SOST[i]; return null; }
+  function usatoSett(M, st, pre, wk) { return Object.keys(st.cons).some(function (k) { return k.indexOf(pre) === 0 && M.isoWeek(st.cons[k]) === wk; }); }
+  function weekNum(wk) { return String(wk).split('-W')[1]; }
 
-  /* ---------- tick: riconosce le azioni, assegna i crediti, aggiorna offerta e progressi ----------
-     M = nucleo M0; st = registro permanente (modificato); loc = stato locale (modificato); sig = segnali correnti;
-     ctx = { dev:'id dispositivo', av:{kind:bool}, classico:{tipo:true se NON più raggiungibile} }.  Restituisce { crediti:[...], cambiato:bool } */
-  function tick(M, st, loc, sig, ctx, nowMs) {
-    ctx = ctx || {}; var av = ctx.av || {}, dev = ctx.dev || 'x', out = { crediti: [], cambiato: false, baseline: false };
-    var t = M.effectiveNow(st, nowMs), day = M.dayKey(t.now, st.clock.tz), wk = M.isoWeek(day);
-    out.orologio = t.flag;
-    /* nuovo giorno / nuova settimana */
-    if (loc.day !== day) { loc.day = day; loc.off = scegli(day, dev, av).map(function (m) { return { m: m, done: false }; }); out.cambiato = true; }
-    if (loc.wk !== wk) {
-      if (loc.ord && loc.ord.done) loc.lastC = loc.ord.c;
-      loc.wk = wk; loc.ord = null; loc.sost = null; out.cambiato = true;
+  /* ---------- tick: assegna/stabilizza offerta, Ordine e sostitute; registra progressi; assegna crediti ----------
+     ctx = { pronto:bool (dati reali caricati), av:{ rap:{id:bool}, chain:{id:bool}, sost:{id:bool} }, cls:{tipo:bool = classica NON più raggiungibile}, saghe:[hash saga con ≥1 titolo visto e ≥1 non visto], W:{nomi} }
+     evs = [{ k, id, g }] eventi già riconosciuti (azioni nuove). */
+  function tick(M, st, ctx, evs, nowMs) {
+    ctx = ctx || {}; evs = evs || []; var av = ctx.av || { rap: {}, chain: {}, sost: {} }, out = { crediti: [], cambiato: false };
+    var t = M.effectiveNow(st, nowMs), day = M.dayKey(t.now, st.clock.tz), wk = M.isoWeek(day); out.orologio = t.flag;
+    function put(kind, id) { var r = M.consume(st, kind, id, nowMs); if (r) out.cambiato = true; return r; }
+    var X = indice(st, day, wk);
+
+    /* --- 1) offerta del giorno (3 slot, stabile nel registro) --- */
+    var slots = [0, 1, 2].map(function (i) { var w = vinci(X.slot[i], function (x) { return x.m; }); return w ? { ver: w.ver, m: w.m === '-' ? null : w.m } : { ver: 0, m: null }; });
+    function fatto(m) { return !!m && M.has(st, 'rap-' + day + '-' + m); }
+    if (ctx.pronto) {
+      slots.forEach(function (s, i) {
+        var presenti = slots.map(function (x) { return x.m; }).filter(Boolean), sez = presenti.map(function (m) { return (modello(m) || {}).sez; });
+        if (s.ver >= VER_MAX) return;
+        if (!s.m) {
+          var nuovo = scegliNuovo(day, av.rap || {}, presenti, sez); if (nuovo) { s.ver++; s.m = nuovo; put('sel', 'r' + day + '~' + i + '~' + s.ver + '~' + nuovo); }
+          else if (s.ver === 0) { /* nessun modello realizzabile: resta vuoto (mai un Rapporto impossibile) */ }
+        } else if (!fatto(s.m) && !(av.rap || {})[s.m]) {   /* non completato e diventato irrealizzabile → sostituzione */
+          var alt = scegliNuovo(day, av.rap || {}, presenti, sez); s.ver++;
+          if (alt) { s.m = alt; put('sel', 'r' + day + '~' + i + '~' + s.ver + '~' + alt); } else { s.m = null; put('sel', 'r' + day + '~' + i + '~' + s.ver + '~-'); }
+        }
+      });
     }
-    /* completamenti già presenti nel registro (altro dispositivo, ripresa dopo ripristino) */
-    loc.off.forEach(function (o) { if (!o.done && M.has(st, 'rap-' + day + '-' + o.m)) { o.done = true; out.cambiato = true; } });
-    /* sostituzione di un Rapporto non completato diventato irrealizzabile */
-    loc.off.forEach(function (o, i) { var m = modello(o.m); if (!o.done && m && !av[m.kind]) {
-      var alt = scegli(day, dev, av, loc.off.map(function (x) { return x.m; })); if (alt.length) { loc.off[i] = { m: alt[0], done: false }; out.cambiato = true; } else { loc.off.splice(i, 1); out.cambiato = true; } } });
-    /* se prima non c'erano abbastanza modelli, completa l'offerta (mai oltre 3) */
-    if (loc.off.length < RAP_N) { var extra = scegli(day, dev, av, loc.off.map(function (x) { return x.m; })); extra.forEach(function (m) { if (loc.off.length < RAP_N) { loc.off.push({ m: m, done: false }); out.cambiato = true; } }); }
-    /* Ordine della settimana */
-    if (!loc.ord) { var c = scegliCatena(wk, dev, av, loc.lastC); if (c) { loc.ord = { c: c.id, h: c.p.map(function () { return 0; }), done: false }; out.cambiato = true; } }
-    if (loc.ord && !loc.ord.done && M.has(st, 'ord-' + wk + '-' + loc.ord.c)) { loc.ord.done = true; out.cambiato = true; }
-    /* missioni sostitutive (una per tipo di classica non più raggiungibile) */
-    var cl = ctx.classico || {};
-    if (!loc.sost) loc.sost = {};
+
+    /* --- 2) Ordine della settimana (UNO per settimana; credito = chiave unica ord-<sett>) --- */
+    var ordGia = Object.keys(st.ric).some(function (k) { return k.indexOf('ord-' + wk) === 0; });   /* include le chiavi ord-<sett>-<catena> della prima versione di M1 */
+    var os = vinci(X.ord, function (x) { return x.c + '~' + x.par; });
+    if (!os && ctx.pronto && !ordGia) {
+      var ultima = null, c0 = scegliCatena(wk, av, ultima);
+      if (c0) { var par = ''; if (c0.param === 'saga') { var sg = (ctx.saghe || []).slice().sort(function (a, b) { return hash(wk + a) - hash(wk + b); })[0]; par = sg || ''; }
+        if (c0.param !== 'saga' || par) { put('sel', 'o' + wk + '~1~' + c0.id + '~' + par); os = { ver: 1, c: c0.id, par: par }; } }
+    }
+    var ch = os && catena(os.c);
+    function passiOrd() {   /* progresso derivato dal registro (mai dallo stato locale) */
+      if (!ch) return null; var P = ch.p.map(function () { return []; });
+      X.op.filter(function (o) { return o.c === ch.id; }).forEach(function (o) { if (P[o.s]) P[o.s].push({ k: o.k, id: o.id, par: o.par }); });
+      return P;
+    }
+    function contaP(P, i) { return ch.p[i].k === 'pre' ? 1 : P[i].length; }
+    function ordCompleto(P) { return ch.p.every(function (s, i) { return contaP(P, i) >= stepN(s); }); }
+
+    /* --- 3) sostitute (una per tipo di classica non più raggiungibile) --- */
+    var sostSel = {};
     TIPI.forEach(function (tp) {
-      if (cl[tp] && !loc.sost[tp]) {
-        var used = Object.keys(loc.sost).map(function (k) { return loc.sost[k].m; });
-        var cand = SOST.filter(function (s) { return used.indexOf(s.id) < 0 && (s.k === 'hubdone' ? av.hubdone !== false : av[s.k]); });
-        cand.sort(function (a, b) { return hash(wk + '|' + dev + '|' + tp + a.id) - hash(wk + '|' + dev + '|' + tp + b.id); });
-        if (cand.length) { loc.sost[tp] = { m: cand[0].id, have: 0, done: M.has(st, 'sost-' + wk + '-' + tp) }; out.cambiato = true; }
+      var w = vinci(X.sost[tp], function (x) { return x.s; }), usate = TIPI.map(function (o) { var q = vinci(X.sost[o], function (x) { return x.s; }); return q && q.s; }).filter(Boolean);
+      if (!w && ctx.pronto && (ctx.cls || {})[tp] && !M.has(st, 'sost-' + wk + '-' + tp)) {
+        var cand = SOST.filter(function (s) { return s.op === 'ora' && (av.sost || {})[s.id] && usate.indexOf(s.id) < 0; });
+        cand.sort(function (a, b) { return hash(wk + tp + a.id) - hash(wk + tp + b.id) || (a.id < b.id ? -1 : 1); });
+        if (cand.length) { put('sel', 's' + wk + '~' + tp + '~1~' + cand[0].id); w = { ver: 1, s: cand[0].id }; (X.sost[tp] = X.sost[tp] || []).push(w); }
       }
+      if (w) sostSel[tp] = w.s;
     });
-    /* baseline: prima esecuzione = nessun credito retroattivo */
-    if (!loc.snap) { loc.snap = istantanea(sig); out.baseline = true; out.cambiato = true; return out; }
-    var ev = diff(loc.snap, sig);
-    ev.forEach(function (e) {
-      var kinds = e.kind === 'artefatto' ? ['artefatto', 'dossier'] : [e.kind];
-      /* 1) Rapporto del giorno (al massimo uno per azione) */
-      for (var ki = 0; ki < kinds.length; ki++) {
-        var done = false;
-        for (var i = 0; i < loc.off.length; i++) {
-          var o = loc.off[i], m = modello(o.m);
-          if (o.done || !m || m.kind !== kinds[ki]) continue;
-          if (!M.consume(st, 'r-' + kinds[ki], e.id, nowMs)) { done = true; break; }
-          var g = M.grant(st, 'rap-' + day + '-' + o.m, RAP_XP, nowMs, { pool: 'rap' });
-          o.done = true; out.cambiato = true; done = true;
-          if (g.granted) out.crediti.push({ tipo: 'rapporto', id: o.m, xp: g.xp, cap: !!g.capped });
+
+    /* --- 4) eventi → crediti --- */
+    evs.forEach(function (e) {
+      if (e.k === 'vis' && e.id) put('vw', e.id);   /* memoria dei titoli visti osservati (per «visto di recente») — solo registrazione */
+      /* 4a) Rapporto del giorno: al massimo uno per azione, il più specifico tra i modelli offerti ancora aperti */
+      var offerti = slots.map(function (s) { return s.m; }).filter(function (m) { return m && !fatto(m); }).map(modello).filter(function (m) { return m && m.k === e.k && (!m.f || m.f(e.g || {})) && !(m.sett && usatoSett(M, st, 'r-' + e.k + ':', wk)); });
+      if (offerti.length) {
+        offerti.sort(function (a, b) { return b.sp - a.sp; });
+        if (put('r-' + e.k, e.id)) {
+          var m = offerti[0], g = M.grant(st, 'rap-' + day + '-' + m.id, RAP_XP, nowMs, { pool: 'rap' }); out.cambiato = true;
+          if (g.granted) out.crediti.push({ tipo: 'rapporto', id: m.id, xp: g.xp, cap: !!g.capped });
           sigillo(M, st, day, wk, nowMs, out);
-          break;
-        }
-        if (done) break;
-      }
-      /* 2) Ordine della settimana (una stessa azione può servire anche un passo dell'Ordine) */
-      if (loc.ord && !loc.ord.done) {
-        var ch = catena(loc.ord.c);
-        if (ch) for (var ki2 = 0; ki2 < kinds.length; ki2++) {
-          var pi = -1; for (var p = 0; p < ch.p.length; p++) if (ch.p[p][0] === kinds[ki2] && loc.ord.h[p] < ch.p[p][1]) { pi = p; break; }
-          if (pi < 0) continue;
-          if (!M.consume(st, 'o-' + kinds[ki2], e.id, nowMs)) break;
-          loc.ord.h[pi]++; out.cambiato = true;
-          if (ch.p.every(function (q, j) { return loc.ord.h[j] >= q[1]; })) {
-            var g2 = M.grant(st, 'ord-' + wk + '-' + ch.id, ORD_XP, nowMs, { pool: 'ordine' }); loc.ord.done = true;
-            if (g2.granted) out.crediti.push({ tipo: 'ordine', id: ch.id, xp: g2.xp, cap: !!g2.capped });
-          }
-          break;
         }
       }
-      /* 3) Sostitutive */
+      /* 4b) Ordine: l'azione serve il primo passo applicabile ancora aperto (rispettando le dipendenze) */
+      if (ch && !ordGia && !M.has(st, 'ord-' + wk)) {
+        var P = passiOrd();
+        for (var i = 0; i < ch.p.length; i++) {
+          var s = ch.p[i]; if (s.k !== e.k || contaP(P, i) >= stepN(s)) continue;
+          if ((s.dep || []).some(function (d) { return contaP(P, d) < stepN(ch.p[d]); })) continue;
+          var Pv = P.map(function (a) { return a.map(function (x) { return x.par; }); });
+          if (s.f && !s.f(e.g || {}, Pv, ctx.W, os.par)) continue;
+          var par = s.par ? String(s.par(e.g || {})) : '';
+          if (P[i].some(function (x) { return x.id === e.id; }) || P.some(function (a, j) { return j !== i && a.some(function (x) { return x.k === e.k && x.id === e.id; }); })) continue;
+          if (s.distinct && P[i].some(function (x) { return x.par === par; })) continue;
+          if (put('op', wk + '~' + ch.id + '~' + i + '~' + e.k + '~' + e.id + '~' + par)) { P[i].push({ k: e.k, id: e.id, par: par }); X.op.push({ c: ch.id, s: i, k: e.k, id: e.id, par: par }); }
+          break;
+        }
+        if (ordCompleto(P) && !M.has(st, 'ord-' + wk)) {
+          var go = M.grant(st, 'ord-' + wk, ORD_XP, nowMs, { pool: 'ordine' }); out.cambiato = true;
+          if (go.granted) { out.crediti.push({ tipo: 'ordine', id: ch.id, xp: go.xp, cap: !!go.capped }); sigillo(M, st, day, wk, nowMs, out); }
+        }
+      }
+      /* 4c) sostitute */
       TIPI.forEach(function (tp) {
-        var s = loc.sost[tp]; if (!s || s.done) return; var def = sostId(s.m); if (!def || def.k !== e.kind) return;
-        if (!M.consume(st, 's-' + e.kind, e.id, nowMs)) return;
-        s.have++; out.cambiato = true;
-        if (s.have >= def.n) { var g3 = M.grant(st, 'sost-' + wk + '-' + tp, SOST_XP, nowMs, { pool: 'sost' }); s.done = true; if (g3.granted) out.crediti.push({ tipo: 'sostituta', id: tp, xp: g3.xp, cap: !!g3.capped }); }
+        var sid = sostSel[tp], d = sid && sostDef(sid); if (!d || d.op !== 'ora' || d.k !== e.k || M.has(st, 'sost-' + wk + '-' + tp)) return;
+        if (d.f && !d.f(e.g || {})) return;
+        var L = (X.sp[tp] || []).filter(function (x) { return x.s === sid; }), par = d.par ? String(d.par(e.g || {})) : e.id;
+        if (L.length >= d.n || L.some(function (x) { return x.id === e.id; }) || (d.distinct && L.some(function (x) { return x.par === par; }))) return;
+        if (put('sp', wk + '~' + tp + '~' + sid + '~' + e.k + '~' + e.id + '~' + par)) {
+          (X.sp[tp] = X.sp[tp] || []).push({ s: sid, k: e.k, id: e.id, par: par });
+          if (L.length + 1 >= d.n) { var g3 = M.grant(st, 'sost-' + wk + '-' + tp, SOST_XP, nowMs, { pool: 'sost' }); out.cambiato = true; if (g3.granted) out.crediti.push({ tipo: 'sostituta', id: tp, xp: g3.xp, cap: !!g3.capped }); sigillo(M, st, day, wk, nowMs, out); }
+        }
       });
     });
-    var nuova = unisci(loc.snap, sig); if (JSON.stringify(nuova) !== JSON.stringify(loc.snap)) { loc.snap = nuova; out.cambiato = true; }
     return out;
   }
   /* Sigillo del giorno: 3 Rapporti nello stesso giorno → 1 sigillo (massimo 1/giorno, 3/settimana). Solo registrazione (le Stagioni sono M5). */
@@ -214,22 +267,44 @@
     var g = M.grant(st, 'sigillo-' + day, 0, nowMs, {}); if (g.granted) out.crediti.push({ tipo: 'sigillo', id: day, xp: 0 });
   }
 
-  /* ---------- vista per l'interfaccia (sola lettura) ---------- */
-  function vista(M, st, loc, nowMs) {
-    var t = M.effectiveNow(st, nowMs), day = M.dayKey(t.now, st.clock.tz), wk = M.isoWeek(day), ws = M.weekStatus(st, nowMs);
-    var rap = loc.off.map(function (o) { var m = modello(o.m) || { t: '', sez: '' }; var e = st.ric['rap-' + day + '-' + o.m]; return { id: o.m, sez: m.sez, t: m.t, done: !!(o.done || e), xp: e ? e.xp : RAP_XP, cap: !!(e && e.cap) }; });
-    var ord = null, ch = loc.ord && catena(loc.ord.c);
-    if (ch) { var oe = st.ric['ord-' + wk + '-' + ch.id]; ord = { id: ch.id, nome: ch.n, done: !!(loc.ord.done || oe), xp: oe ? oe.xp : ORD_XP, cap: !!(oe && oe.cap), passi: ch.p.map(function (p, i) { return { kind: p[0], t: KTXT[p[0]], n: p[1], have: Math.min(p[1], loc.ord.h[i] || 0) }; }) }; }
-    var sost = []; TIPI.forEach(function (tp) { var s = loc.sost && loc.sost[tp]; if (!s) return; var d = sostId(s.m); if (!d) return; var e = st.ric['sost-' + wk + '-' + tp]; sost.push({ tipo: tp, nome: TIPO_NOME[tp], t: d.t, n: d.n, have: Math.min(d.n, s.have), done: !!(s.done || e), xp: e ? e.xp : SOST_XP, cap: !!(e && e.cap) }); });
+  /* ---------- vista per l'interfaccia (sola lettura; ricostruita interamente dal registro) ---------- */
+  function vista(M, st, ctx, nowMs) {
+    ctx = ctx || {}; var av = ctx.av || { rap: {}, chain: {}, sost: {} }, W = ctx.W;
+    var t = M.effectiveNow(st, nowMs), day = M.dayKey(t.now, st.clock.tz), wk = M.isoWeek(day), ws = M.weekStatus(st, nowMs), X = indice(st, day, wk);
+    var rap = [0, 1, 2].map(function (i) { var w = vinci(X.slot[i], function (x) { return x.m; }); return w && w.m !== '-' ? w.m : null; }).filter(Boolean).map(function (id) {
+      var m = modello(id) || { t: '', sez: '' }, e = st.ric['rap-' + day + '-' + id]; return { id: id, sez: m.sez, t: m.t, done: !!e, xp: e ? e.xp : RAP_XP, cap: !!(e && e.cap) }; });
+    var os = vinci(X.ord, function (x) { return x.c + '~' + x.par; }), ch = os && catena(os.c), ord = null;
+    if (ch) {
+      var P = ch.p.map(function () { return []; }); X.op.filter(function (o) { return o.c === ch.id; }).forEach(function (o) { if (P[o.s]) P[o.s].push(o.par); });
+      var oe = null; Object.keys(st.ric).forEach(function (k) { if (k.indexOf('ord-' + wk) === 0) oe = st.ric[k]; });
+      var cont = function (i) { return ch.p[i].k === 'pre' ? 1 : P[i].length; };
+      ord = { id: ch.id, nome: ch.n, note: ch.note, done: !!oe, xp: oe ? oe.xp : ORD_XP, cap: !!(oe && oe.cap), passi: ch.p.map(function (s, i) {
+        var n = stepN(s), have = Math.min(n, cont(i)), bloccato = !(have >= n) && (s.dep || []).some(function (d) { return cont(d) < stepN(ch.p[d]); });
+        return { kind: s.k, t: s.t(P, W, os.par), n: n, have: have, bloccato: bloccato, legato: !!(s.dep && s.dep.length) }; }) };
+      ord.ordineSignificativo = ch.p.some(function (s) { return s.dep && s.dep.length; });
+    } else {
+      var gia = null; Object.keys(st.ric).forEach(function (k) { if (k.indexOf('ord-' + wk) === 0) gia = st.ric[k]; });
+      if (gia) ord = { id: 'x', nome: 'Ordine della settimana', note: '', done: true, xp: gia.xp, cap: !!gia.cap, passi: [], ordineSignificativo: false };
+    }
+    var sost = []; TIPI.forEach(function (tp) {
+      var w = vinci(X.sost[tp], function (x) { return x.s; }); if (!w) return; var d = sostDef(w.s); if (!d) return; var L = (X.sp[tp] || []).filter(function (x) { return x.s === w.s; }), e = st.ric['sost-' + wk + '-' + tp];
+      sost.push({ tipo: tp, nome: TIPO_NOME[tp], id: d.id, t: d.t, n: d.n, have: Math.min(d.n, e ? d.n : L.length), done: !!e, xp: e ? e.xp : SOST_XP, cap: !!(e && e.cap) }); });
     var sw = 0; Object.keys(st.ric).forEach(function (k) { if (k.indexOf('sigillo-') === 0 && st.ric[k].d && M.isoWeek(st.ric[k].d) === wk) sw++; });
     var D = st.days[day] || { rap: 0, xp: 0 };
-    return { day: day, week: wk, rapporti: rap, rapFatti: D.rap, rapMax: RAP_N, ordine: ord, sostitute: sost,
-      sigillo: { oggi: M.has(st, 'sigillo-' + day), settimana: sw, max: SEAL_WEEK_MAX },
-      tetto: { usati: ws.weekXp, max: ws.weekCap, restanti: ws.weekLeft }, xpOggi: D.xp, orologio: t.flag };
+    return { day: day, week: wk, rapporti: rap, rapFatti: D.rap, rapMax: RAP_N, ordine: ord, sostitute: sost, pronto: !!ctx.pronto,
+      sigillo: { oggi: M.has(st, 'sigillo-' + day), settimana: sw, max: SEAL_WEEK_MAX }, tetto: { usati: ws.weekXp, max: ws.weekCap, restanti: ws.weekLeft }, xpOggi: D.xp, orologio: t.flag };
   }
 
-  var api = { LOC_KEY: LOC_KEY, MODELLI: MODELLI, CATENE: CATENE, SOST: SOST, TIPI: TIPI, TIPO_NOME: TIPO_NOME, RAP_XP: RAP_XP, ORD_XP: ORD_XP, SOST_XP: SOST_XP,
-    estraiSegnali: estraiSegnali, istantanea: istantanea, diff: diff, unisci: unisci, nuovoLoc: nuovoLoc, saneLoc: saneLoc, scegli: scegli, scegliCatena: scegliCatena,
-    tick: tick, vista: vista, hash: hash };
+  /* ---------- matrice delle 42 attività (generata dal codice) ---------- */
+  function matrice() {
+    var rows = [];
+    MODELLI.forEach(function (m) { rows.push({ tipo: 'Rapporto', id: m.id, sez: m.sez, t: m.t, stato: 'Operativa ora', fonte: m.fonte, disp: 'Offerta solo se esiste almeno un’azione nuova realizzabile oggi (dati reali)', alt: m.alt, farm: m.farm }); });
+    CATENE.forEach(function (c) { rows.push({ tipo: 'Ordine', id: c.id, sez: c.p.map(function (s) { return s.k; }).join(' → '), t: c.n + ': ' + c.note, stato: 'Operativa ora', fonte: 'Segnali dei passi (v. Rapporti); legami logici applicati sui dati', disp: 'Scelta solo se ogni passo è realizzabile e i legami sono soddisfabili', alt: 'altra catena fattibile (mai la stessa della precedente se possibile)', farm: 'UNO per settimana (chiave ord-<sett>); progressi nel registro; nessuna rigenerazione' }); });
+    SOST.forEach(function (s) { rows.push({ tipo: 'Sostitutiva', id: s.id, sez: s.k, t: s.t, stato: s.op === 'ora' ? 'Operativa ora' : 'Attivabile in M2 (contratto predisposto, NON operativa)', fonte: s.fonte, disp: 'Assegnata solo se la classica del tipo non è più raggiungibile e la sostitutiva è realizzabile', alt: s.alt, farm: s.farm + '; una per tipo e per settimana' }); });
+    return rows;
+  }
+
+  var api = { LOC_KEY: LOC_KEY, MODELLI: MODELLI, CATENE: CATENE, SOST: SOST, TIPI: TIPI, TIPO_NOME: TIPO_NOME, KTXT: KTXT, RAP_XP: RAP_XP, ORD_XP: ORD_XP, SOST_XP: SOST_XP,
+    scegli: scegli, scegliCatena: scegliCatena, tick: tick, vista: vista, matrice: matrice, hash: hash, usatoSett: usatoSett, modello: modello, catena: catena, sostDef: sostDef, weekNum: weekNum, stepN: stepN };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.tvaM1 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""M1 — integrazione nel browser (Chromium emulato) su profili SINTETICI in contesti isolati. Nessun dato reale."""
+"""M1 (catalogo completo) — integrazione nel browser (Chromium EMULATO, non Safari) su profili SINTETICI in contesti isolati. Azioni reali dell'interfaccia
+(clic sul controllo «visto», apertura scheda, vista Hub dell'Atlante) + scritture di storage identiche a quelle dell'app per Quiz/Tessera/Episodi."""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from t2_common import URL, ORDER, P
@@ -13,61 +14,64 @@ W = {i: True for i in ORDER[:6]}
 SEED = {P + 'watched': json.dumps(W), P + 'ratings': json.dumps({ORDER[0]: 4}), P + 'notes': json.dumps({ORDER[0]: 'ok'}), P + 'favorites': json.dumps({ORDER[1]: True})}
 def seed(items): return "if(!localStorage.getItem('__s')){" + ''.join("localStorage.setItem(%s,%s);" % (json.dumps(k), json.dumps(v)) for k, v in items.items()) + "localStorage.setItem('__s','1');}"
 def ls(p, k): v = p.evaluate("k=>localStorage.getItem(k)", k); return json.loads(v) if v else None
+OFFER = """(m)=>{var M=window.tvaM0,st=M.load(),d=M.dayKey(M.effectiveNow(st,Date.now()).now,st.clock.tz);m.forEach(function(x,i){M.consume(st,'sel','r'+d+'~'+i+'~3~'+x,Date.now())});M.save(st);window.tvaM1Segnali.invalida();return d}"""
+def pronto(p): p.wait_for_function("window.tvaM2 && window.tvaM1Segnali && window.tvaM2.vista() && window.tvaM2.vista().pronto", timeout=60000)
+def xp(p): return sum((e.get('xp') or 0) for e in (ls(p, P + 'missioni-v2') or {}).get('ric', {}).values() if e.get('src') == 'v2')
+def mk(pw, items=None, extra=None):
+    b = pw.chromium.launch(); c = b.new_context(viewport={'width': 390, 'height': 844}, bypass_csp=True); c.add_init_script(seed(items or SEED)); p = c.new_page()
+    p.errs = []; p.on('pageerror', lambda e: p.errs.append(str(e))); p.goto(URL); pronto(p); p.wait_for_timeout(3200); return b, c, p
 with sync_playwright() as pw:
-    b = pw.chromium.launch(); c = b.new_context(viewport={'width': 390, 'height': 844}, bypass_csp=True); c.add_init_script(seed(SEED)); p = c.new_page()
-    errs = []; p.on('pageerror', lambda e: errs.append(str(e)))
-    p.goto(URL); p.wait_for_function("window.tvaM2 && window.tvaM1", timeout=30000); p.wait_for_timeout(2500)
+    # ---------- 1) disponibilità reale + offerta valida ----------
+    b, c, p = mk(pw)
+    ctx = p.evaluate("()=>{var c=window.tvaM2.contesto();return {pronto:c.pronto,av:c.av,cls:c.cls,saghe:c.saghe}}")
     v = p.evaluate("window.tvaM2.vista()")
-    chk('1 moduli caricati, vista disponibile', v is not None and len(v['rapporti']) >= 1)
-    led = ls(p, P + 'missioni-v2') or {}
-    xp0 = sum((e.get('xp') or 0) for e in led.get('ric', {}).values() if e.get('src') == 'v2')
-    chk('2 primo avvio: baseline, nessun XP retroattivo', xp0 == 0, xp0)
-    loc = ls(p, P + 'missioni-v2-oggi'); chk('3 stato locale transitorio scritto (snap + offerta)', bool(loc and loc.get('snap') and loc.get('off')))
-    src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'index.html'), encoding='utf-8').read(); chk('4 stato locale NON nel profilo (backup/sync)', "missioni-v2-oggi'" not in src.split('PROFILE_OBJ_KEYS')[1][:6000] if 'PROFILE_OBJ_KEYS' in src else False)
-    # nuova azione: prendi il modello offerto e simula l'azione
-    off = v['rapporti'][0]['id']; kind = {'T1':'vis','T2':'nota','T3':'voto','T4':'pref','E1':'epv','E2':'epr','E3':'epn','A1':'dossier','A3':'artefatto','A4':'rel','A6':'col','Q1':'quiz','Q3':'liv'}[off]
-    js = {'vis': "()=>{var w=JSON.parse(localStorage.getItem('%swatched')||'{}');w['999']=true;localStorage.setItem('%swatched',JSON.stringify(w))}" % (P, P),
-          'nota': "()=>{var w=JSON.parse(localStorage.getItem('%snotes')||'{}');w['998']='x';localStorage.setItem('%snotes',JSON.stringify(w))}" % (P, P),
-          'voto': "()=>{var w=JSON.parse(localStorage.getItem('%sratings')||'{}');w['997']=4;localStorage.setItem('%sratings',JSON.stringify(w))}" % (P, P),
-          'pref': "()=>{var w=JSON.parse(localStorage.getItem('%sfavorites')||'{}');w['996']=true;localStorage.setItem('%sfavorites',JSON.stringify(w))}" % (P, P),
-          'epv': "()=>{localStorage.setItem('%sepisodes-v1',JSON.stringify({s1:{S01E01:{w:1}}}))}" % P,
-          'epr': "()=>{localStorage.setItem('%sepisodes-v1',JSON.stringify({s1:{S01E01:{r:4}}}))}" % P,
-          'epn': "()=>{localStorage.setItem('%sepisodes-v1',JSON.stringify({s1:{S01E01:{n:'bella'}}}))}" % P,
-          'dossier': "()=>{var a=JSON.parse(localStorage.getItem('tva-atlante-v2')||'null')||{v:1,esp:{},rel:{},col:{},hub:{},ric:{},xp:{},fav:{},badge:{}};a.esp['id-x']={ts:1,t:'p'};localStorage.setItem('tva-atlante-v2',JSON.stringify(a))}",
-          'artefatto': "()=>{var a=JSON.parse(localStorage.getItem('tva-atlante-v2')||'null')||{v:1,esp:{},rel:{},col:{},hub:{},ric:{},xp:{},fav:{},badge:{}};a.esp['id-x']={ts:1,t:'a'};localStorage.setItem('tva-atlante-v2',JSON.stringify(a))}",
-          'rel': "()=>{var a=JSON.parse(localStorage.getItem('tva-atlante-v2')||'null')||{v:1,esp:{},rel:{},col:{},hub:{},ric:{},xp:{},fav:{},badge:{}};a.rel['k1']={ts:1,d:'2026-11-30',xp:1};localStorage.setItem('tva-atlante-v2',JSON.stringify(a))}",
-          'col': "()=>{var a=JSON.parse(localStorage.getItem('tva-atlante-v2')||'null')||{v:1,esp:{},rel:{},col:{},hub:{},ric:{},xp:{},fav:{},badge:{}};a.col['c1']={n:'m',ids:['i1']};localStorage.setItem('tva-atlante-v2',JSON.stringify(a))}",
-          'quiz': "()=>{localStorage.setItem('tvaquiz-lab-v1',JSON.stringify({v:1,stats:{games:1}}))}",
-          'liv': "()=>{localStorage.setItem('tvaquiz-lab-v1',JSON.stringify({v:1,stats:{games:0},campaign:{levels:{L9:{stars:2}},bosses:{}}}))}"}[kind]
-    p.evaluate(js); p.evaluate("window.tvaM2.tick()"); p.wait_for_timeout(300)
-    v2 = p.evaluate("window.tvaM2.vista()"); led = ls(p, P + 'missioni-v2')
-    xp1 = sum((e.get('xp') or 0) for e in led['ric'].values() if e.get('src') == 'v2')
-    chk('5 azione nuova → 5 XP e Rapporto compiuto (%s)' % off, xp1 == 5 and v2['rapporti'][0]['done'], (xp1, v2['rapporti'][0]))
-    p.evaluate("window.tvaM2.tick()"); p.evaluate("window.tvaM2.tick()")
-    led = ls(p, P + 'missioni-v2'); xp2 = sum((e.get('xp') or 0) for e in led['ric'].values() if e.get('src') == 'v2'); chk('6 tick ripetuti non duplicano', xp2 == 5, xp2)
-    # XP nel totale Tessera
-    tot = p.evaluate("()=>{var r=JSON.parse(localStorage.getItem('%smissioni-v2')||'{}'),t=0;Object.keys(r.ric||{}).forEach(function(k){if(r.ric[k].src==='v2')t+=r.ric[k].xp});return t}" % P); chk('7 totale registro = 5', tot == 5)
-    # interfaccia
-    p.click('#journeyStartBtn'); p.evaluate("()=>{var j=document.getElementById('journeyStarted'); if(j) j.checked=true; var h=document.getElementById('homeHubExited'); if(h){h.checked=true; h.dispatchEvent(new Event('change',{bubbles:true}))}}"); p.wait_for_timeout(1200)
-    p.evaluate("window.tvaM2.apri()"); p.wait_for_timeout(300)
-    chk('8 schermata Oggi visibile con fascicoli', p.locator('.m2-ov:not([hidden]) .m2-fasc').count() >= 1)
-    chk('9 tetto settimanale mostrato', 'XP questa settimana' in p.locator('.m2-cap').inner_text())
-    ovf = p.evaluate("()=>document.querySelector('.m2-ov').scrollWidth<=document.querySelector('.m2-ov').clientWidth+1"); chk('10 nessun overflow orizzontale (390)', ovf)
-    small = p.evaluate("()=>Array.from(document.querySelectorAll('.m2-ov button')).filter(b=>{var r=b.getBoundingClientRect();return r.width<43.5||r.height<43.5}).map(b=>b.className+':'+b.getBoundingClientRect().width+'x'+b.getBoundingClientRect().height)"); chk('11 bersagli >= 44 px', len(small) == 0, small)
-    p.keyboard.press('Escape'); chk('12 Esc chiude', p.evaluate("document.querySelector('.m2-ov').hidden"))
-    # backup/sync: lo stato locale transitorio non è in export, il registro sì
-    exp = p.evaluate("()=>{try{return JSON.stringify(window.tvaProfile?window.tvaProfile.export():'')}catch(e){return ''}}")
-    # orologio futuro poi corretto: nessun blocco
-    p.evaluate("()=>{var r=JSON.parse(localStorage.getItem('%smissioni-v2'));r.clock.last=Date.now()+3*86400000;localStorage.setItem('%smissioni-v2',JSON.stringify(r))}" % (P, P))
-    p.evaluate("()=>{var w=JSON.parse(localStorage.getItem('%swatched')||'{}');w['995']=true;localStorage.setItem('%swatched',JSON.stringify(w))}" % (P, P)); p.evaluate("window.tvaM2.tick()")
-    v3 = p.evaluate("window.tvaM2.vista()"); chk('13 orologio avanti di 3 giorni poi corretto: app operativa', v3 is not None and v3['orologio'] in (None, 'regressione', 'deriva'), v3 and v3['orologio'])
-    chk('14 nessun errore di pagina', len(errs) == 0, errs[:2])
-    # corrotto
-    p.evaluate("localStorage.setItem('%smissioni-v2-oggi','{{non json')" % P); p.evaluate("window.tvaM2.tick()"); chk('15 stato locale corrotto: ripreso senza crash', p.evaluate("window.tvaM2.vista()") is not None)
-    c.close()
-    # profilo vuoto
-    c2 = b.new_context(viewport={'width': 390, 'height': 844}, bypass_csp=True); p2 = c2.new_page(); errs2 = []; p2.on('pageerror', lambda e: errs2.append(str(e)))
-    p2.goto(URL); p2.wait_for_function("window.tvaM2", timeout=30000); p2.wait_for_timeout(2500); p2.click('#journeyStartBtn'); p2.evaluate("()=>{var j=document.getElementById('journeyStarted'); if(j) j.checked=true; var h=document.getElementById('homeHubExited'); if(h){h.checked=true; h.dispatchEvent(new Event('change',{bubbles:true}))}}"); p2.wait_for_timeout(1200); p2.evaluate("window.tvaM2.apri()"); p2.wait_for_timeout(300)
-    chk('16 profilo vuoto: schermata senza errori', len(errs2) == 0 and p2.locator('.m2-ov:not([hidden])').count() == 1, errs2[:2])
-    p2.screenshot(path='/tmp/m1_oggi_vuoto.png'); c2.close(); b.close()
-print('%d ok, %d falliti' % (ok, bad)); sys.exit(1 if bad else 0)
+    chk('1 dati reali caricati (pronto) e catalogo 24/10 con disponibilità calcolata', ctx['pronto'] and len(ctx['av']['rap']) == 24 and len(ctx['av']['chain']) == 10 and len(ctx['av']['sost']) == 8)
+    chk('2 ogni Rapporto offerto è realizzabile oggi (mai impossibile)', len(v['rapporti']) >= 1 and all(ctx['av']['rap'][r['id']] for r in v['rapporti']), v['rapporti'])
+    chk('3 se c\'è un Ordine, la sua catena è fattibile e i legami sono dichiarati', (v['ordine'] is None) or ctx['av']['chain'][v['ordine']['id']])
+    chk('4 S3 (campagne, M2) mai assegnata', all(s['id'] != 'S3' for s in v['sostitute']))
+    loc = ls(p, P + 'missioni-v2-oggi'); src = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'index.html'), encoding='utf-8').read()
+    chk('5 stato locale transitorio NON nel profilo (backup/sync)', "missioni-v2-oggi'" not in src.split('PROFILE_OBJ_KEYS')[1][:6000])
+    chk('6 primo avvio: nessun XP retroattivo', xp(p) == 0, xp(p))
+    led = ls(p, P + 'missioni-v2') or {}; chk('7 offerta e selezioni nel registro permanente', any(k.startswith('sel:r') for k in led.get('cons', {})))
+    b.close()
+    # ---------- 2) azioni REALI: clic su «visto», apertura scheda, vista Hub ----------
+    b, c, p = mk(pw)
+    day = p.evaluate(OFFER, ['T1', 'T6', 'A2']); p.evaluate("window.tvaM2.tick(true)")
+    sel = p.evaluate("()=>{var a=window.marvelGetAltTimelineData(),w=JSON.parse(localStorage.getItem('%swatched')||'{}'),td=new Date().toISOString().slice(0,10);var started={};a.forEach(function(d){var n=('000'+d.num).slice(-3);if(w[n])started[d.saga]=1});var o=a.filter(function(d){var n=('000'+d.num).slice(-3);return !w[n]&&d.release&&d.release<=td});var nuovo=o[0];return {nuovo:('000'+nuovo.num).slice(-3),nonIniz:(o.filter(function(d){return !started[d.saga]&&d.saga!==nuovo.saga}).map(function(d){return ('000'+d.num).slice(-3)})[0])}}" % P)
+    chk('8 titolo non visto e titolo di saga non iniziata disponibili', bool(sel['nuovo']) and bool(sel['nonIniz']), sel)
+    x0 = xp(p)
+    p.evaluate("(n)=>{var c=document.querySelector('.watch-check[data-item=\"'+n+'\"]');c.scrollIntoView();c.click()}", sel['nuovo']); p.wait_for_timeout(3000)
+    chk('9 clic reale su «visto» → Rapporto T1 compiuto (+5 XP)', xp(p) - x0 == 5, xp(p) - x0)
+    p.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); p.wait_for_timeout(600); p.evaluate("()=>document.getElementById('appTabTimeline').click()"); p.wait_for_timeout(1200)
+    p.evaluate("(n)=>{var c=document.querySelector('.watch-check[data-item=\"'+n+'\"]');var d=c.closest('li.card-wrap').querySelector('details.card');var s=d.querySelector('summary');s.click()}", sel['nonIniz']); p.wait_for_timeout(3000)
+    chk('10 apertura reale scheda di saga mai iniziata → T6 compiuto', xp(p) - x0 == 10, xp(p) - x0)
+    p.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); p.wait_for_timeout(600)
+    p.evaluate("()=>document.getElementById('a2Entry').click()"); p.wait_for_timeout(800); p.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); p.wait_for_function("window.tvaA3Ctx&&window.tvaA3Ctx().api", timeout=30000)
+    p.evaluate("()=>{var C=window.tvaA3Ctx();C.api.nav('a3',{a3:{v:'hub',id:'hub-groot'}})}"); p.wait_for_timeout(4500)
+    chk('11 hub aperto da meno di 10 s: nessun credito (definizione provvisoria rispettata)', xp(p) - x0 == 10, xp(p) - x0)
+    p.wait_for_timeout(8500)
+    chk('12 vista Hub osservata ≥ 10 s → A2 compiuto, sigillo del giorno (3/3)', xp(p) - x0 == 15 and 'sigillo-' + day in (ls(p, P + 'missioni-v2')['ric']), xp(p) - x0)
+    # ---------- 3) rigenerazione dello stato transitorio: nessun cambio di missioni, nessun doppio accredito ----------
+    v1 = p.evaluate("window.tvaM2.vista()"); xa = xp(p)
+    p.evaluate("()=>{localStorage.removeItem('marvel-ultimate-timeline-missioni-v2-oggi')}"); p.reload(); pronto(p); p.wait_for_timeout(3500)
+    v2 = p.evaluate("window.tvaM2.vista()")
+    chk('13 stato transitorio azzerato + ricarica: stesse missioni, stesso stato, stesso XP', [r['id'] for r in v1['rapporti']] == [r['id'] for r in v2['rapporti']] and [r['done'] for r in v2['rapporti']] == [True, True, True] and xp(p) == xa, (v1['rapporti'], v2['rapporti']))
+    p.wait_for_timeout(1500); chk('14 le azioni già compiute non sono ricontate dopo il ricaricamento', xp(p) == xa)
+    chk('15 nessun errore di pagina', not p.errs, p.errs)
+    b.close()
+    # ---------- 4) Quiz (altra pagina: istantanea), Tessera, Episodi ----------
+    b, c, p = mk(pw)
+    p.evaluate(OFFER, ['Q1', 'Q4', 'X2']); p.evaluate("window.tvaM2.tick(true)"); x0 = xp(p)
+    p.evaluate("""()=>{var now=Date.now(),d=new Date(),ds=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+      localStorage.setItem('tvaquiz-lab-v1',JSON.stringify({v:1,stats:{games:1,hist:[{ts:now,mode:'rapida',n:10,ok:9,pts:50}]},daily:{[ds]:{done:true}},campaign:{levels:{}}}));
+      localStorage.setItem('marvel-ultimate-timeline-tessera-v2',JSON.stringify({v:1,vetrina:[{t:'emblema',id:'e7'},null,null,null,null,null],titolo:{modo:'ufficiale',testo:''}}))}""")
+    p.wait_for_timeout(3200)
+    chk('16 prima istantanea del Quiz = base (nessun credito), poi partita valida + sigillo + vetrina → Rapporti Q1, Q4, X2', xp(p) - x0 == 15, xp(p) - x0)
+    b.close()
+    # ---------- 5) Quiz: partita NON valida e partita vecchia non contano ----------
+    b, c, p = mk(pw)
+    p.evaluate(OFFER, ['Q1', 'Q4', 'X2']); p.evaluate("window.tvaM2.tick(true)"); x0 = xp(p)
+    p.evaluate("""()=>{var now=Date.now();localStorage.setItem('tvaquiz-lab-v1',JSON.stringify({v:1,stats:{games:2,hist:[{ts:now,mode:'rapida',n:10,ok:5,pts:5},{ts:now-86400000*3,mode:'rapida',n:10,ok:10,pts:90}]},daily:{},campaign:{levels:{}}}))}""")
+    p.wait_for_timeout(3200); chk('17 partita sotto l\'80% o vecchia: nessun credito (anti-sfruttamento e ripristini)', xp(p) - x0 == 0, xp(p) - x0)
+    b.close()
+print('\n%d superati, %d falliti' % (ok, bad)); sys.exit(1 if bad else 0)

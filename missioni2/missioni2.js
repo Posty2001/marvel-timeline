@@ -3,43 +3,27 @@
    se la schermata non viene aperta. Nessuna richiesta di rete. Stato transitorio locale `…-missioni-v2-oggi` (NON nel profilo). */
 (function (W) {
   'use strict';
-  if (W.tvaM2 || !W.tvaM0 || !W.tvaM1) return;
+  if (W.tvaM2 || !W.tvaM0 || !W.tvaM1 || !W.tvaM1Segnali) return;
   var D = document, M = W.tvaM0, E = W.tvaM1, ov = null, body = null, lastView = null, busy = false;
   function el(t, c, x) { var e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function rd(k) { try { var r = W.localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
-  function devId() { try { return W.localStorage.getItem('marvel-ultimate-timeline-device-id') || 'x'; } catch (e) { return 'x'; } }
-
-  /* Disponibilità reale delle azioni nuove (mai offrire un Rapporto impossibile). Titoli/note/voti/preferiti: conteggi veri dai dati;
-     Episodi, Atlante, Quiz: sempre disponibili finché i contenuti sono ben oltre l'uso realistico (dichiarato nel report). */
-  function disponibilita() {
-    var checks = D.querySelectorAll('.watch-check[data-item]'), tot = 0, visti = 0, seen = {};
-    for (var i = 0; i < checks.length; i++) { var id = checks[i].getAttribute('data-item'), w = checks[i].closest ? checks[i].closest('.card-wrap') : null; if (!id || seen[id] || (w && w.classList.contains('card-variant'))) continue; seen[id] = 1; tot++; if (checks[i].checked) visti++; }
-    var n = function (k) { var o = rd(k); return o && typeof o === 'object' ? Object.keys(o).length : 0; };
-    var hasT = tot > 0;
-    return { vis: hasT && visti < tot, nota: hasT && n('marvel-ultimate-timeline-notes') < tot, voto: hasT && n('marvel-ultimate-timeline-ratings') < tot, pref: hasT && n('marvel-ultimate-timeline-favorites') < tot,
-      epv: true, epr: true, epn: true, dossier: true, artefatto: true, rel: true, col: true, quiz: true, liv: true, hubdone: true };
-  }
-  /* Classiche non più raggiungibili (stesso stato che alimenta la Centrale TVA). Se lo stato non è disponibile non si offre nessuna sostituta. */
-  function classiche() {
-    var i = W.marvelMissioniInfo && W.marvelMissioniInfo.stato; if (!i) return {};
-    var o = {};
-    if (i.settimanale && i.settimanale.tot === 0 && !i.settimanale.done) o.settimanale = true;
-    if (i.tematica && !i.tematica.cat && !i.tematica.done) o.tematica = true;
-    if (i.saga && !i.saga.nome && !i.saga.done) o.saga = true;
-    return o;
-  }
-  function leggiLoc() { return E.saneLoc(rd(E.LOC_KEY)); }
-  function salvaLoc(l) { try { W.localStorage.setItem(E.LOC_KEY, JSON.stringify(l)); } catch (e) {} }
-
-  function tick() {
+  
+  /* Disponibilità reale, segnali e classiche non raggiungibili: calcolati da `segnali.js` sui dati reali dell'app (mai ipotesi). */
+  var cnt = 0, ultimoCtx = null, giornoVisto = '';
+  function tick(forza) {
     if (busy) return null; busy = true;
     try {
-      var st = M.load(), loc = leggiLoc(), r = E.tick(M, st, loc, E.estraiSegnali(rd), { dev: devId(), av: disponibilita(), classico: classiche() }, Date.now());
-      if (r.crediti.length || r.cambiato || r.baseline) { M.save(st); salvaLoc(loc); }
-      lastView = E.vista(M, st, loc, Date.now());
-      if (r.crediti.length) { notifica(r.crediti); try { W.dispatchEvent(new CustomEvent('tva:m1-xp')); } catch (e) {} }
-      if (ov && !ov.hidden) disegna(lastView);
-      return r;
+      var now = Date.now(), st = M.load(), r = W.tvaM1Segnali.rileva(st, now); ultimoCtx = r.ctx; cnt++;
+      var aperto = !!(ov && !ov.hidden), giorno = M.dayKey(M.effectiveNow(st, now).now, st.clock.tz);
+      if (!r.ev.length && !forza && !aperto && cnt % 12 !== 0 && giorno === giornoVisto && lastView && lastView.pronto === r.ctx.pronto) return null;
+      giornoVisto = giorno;
+      var res = E.tick(M, st, r.ctx, r.ev, now);
+      if (res.cambiato || res.crediti.length) M.save(st);
+      if (r.ev.length) W.tvaM1Segnali.invalida();
+      lastView = E.vista(M, st, r.ctx, now);
+      if (res.crediti.length) { notifica(res.crediti); try { W.dispatchEvent(new CustomEvent('tva:m1-xp')); } catch (e) {} }
+      if (aperto) disegna(lastView);
+      return res;
     } catch (e) { return null; } finally { busy = false; }
   }
   function notifica(cr) {
@@ -65,7 +49,9 @@
 
     var s1 = el('div', 'm2-sec'); s1.appendChild(el('span', null, 'Rapporti del giorno')); s1.appendChild(el('b', null, v.rapFatti + '/' + v.rapMax)); body.appendChild(s1);
     var seal = el('div', 'm2-seal'); seal.appendChild(el('i', v.sigillo.oggi ? 'f' : '')); seal.appendChild(el('span', null, v.sigillo.oggi ? 'Sigillo del giorno ottenuto (3 su 3) · ' + v.sigillo.settimana + '/' + v.sigillo.max + ' questa settimana' : 'Completa 3 Rapporti in un giorno per il sigillo · ' + v.sigillo.settimana + '/' + v.sigillo.max + ' questa settimana')); body.appendChild(seal);
-    if (!v.rapporti.length) body.appendChild(el('div', 'm2-empty', 'Oggi non ci sono Rapporti realizzabili: hai già esplorato tutto ciò che è disponibile. Nuovi titoli e nuovi dati ne genereranno altri.'));
+    if (!v.pronto && !v.rapporti.length) body.appendChild(el('div', 'm2-empty', 'Sto verificando i contenuti realmente disponibili (Episodi, Atlante, Quiz)…'));
+    else if (v.pronto && !v.rapporti.length) body.appendChild(el('div', 'm2-empty', 'Oggi non ci sono Rapporti realizzabili: hai già esplorato tutto ciò che è disponibile. Nessun Rapporto impossibile viene mai proposto: nuovi titoli, episodi e dati ne genereranno altri.'));
+    else if (v.pronto && v.rapporti.length < v.rapMax) body.appendChild(el('p', 'm2-note', 'Oggi sono realizzabili solo ' + v.rapporti.length + ' Rapporti: gli altri richiederebbero azioni non più disponibili.'));
     v.rapporti.forEach(function (r) {
       var f = el('article', 'm2-fasc' + (r.done ? ' ok' : '')); f.appendChild(el('span', 'm2-sect', r.sez)); f.appendChild(el('h3', null, r.t));
       if (r.done) { var n = el('span', 'm2-num'); n.appendChild(chip('COMPIUTA', 'm2-stamp gold')); f.appendChild(n); }
@@ -75,18 +61,19 @@
     if (v.ordine) {
       var s2 = el('div', 'm2-sec'); s2.appendChild(el('span', null, 'Ordine della settimana')); s2.appendChild(el('b', null, '+' + E.ORD_XP + ' XP')); body.appendChild(s2);
       var o = v.ordine, f2 = el('article', 'm2-fasc big' + (o.done ? ' ok' : '')); f2.appendChild(el('span', 'm2-num', 'N°' + v.week.split('-W')[1])); f2.appendChild(el('h3', null, o.nome));
-      var fatti = o.passi.filter(function (p) { return p.have >= p.n; }).length, cur = true;
-      o.passi.forEach(function (p, idx) { var ok = p.have >= p.n, row = el('div', 'm2-step ' + (ok ? 'ok' : (cur ? 'pr' : ''))); if (!ok) cur = false;
-        row.appendChild(el('span', 'm2-dot', ok ? '✓' : String(idx + 1))); var tx = el('div'); tx.appendChild(el('b', null, p.t.charAt(0).toUpperCase() + p.t.slice(1))); row.appendChild(tx); row.appendChild(el('span', 'm2-cnt', p.have + '/' + p.n)); f2.appendChild(row); });
-      var ft2 = el('div', 'm2-foot'); ft2.appendChild(el('span', null, 'Passi ' + fatti + '/' + o.passi.length + ' · in qualunque ordine')); ft2.appendChild(el('b', null, o.done ? xpTxt(o.xp, o.cap) : 'Ricompensa +' + E.ORD_XP + ' XP')); f2.appendChild(ft2);
+      var fatti = o.passi.filter(function (p) { return p.have >= p.n; }).length;
+      o.passi.forEach(function (p, idx) { var ok = p.have >= p.n, row = el('div', 'm2-step ' + (ok ? 'ok' : (p.bloccato ? 'lk' : 'pr')));
+        row.appendChild(el('span', 'm2-dot', ok ? '✓' : String(idx + 1))); var tx = el('div'); tx.appendChild(el('b', null, p.t)); if (p.bloccato) tx.appendChild(el('small', 'm2-sub', 'Si apre dopo il passo precedente: ne usa il risultato')); row.appendChild(tx); row.appendChild(el('span', 'm2-cnt', p.have + '/' + p.n)); f2.appendChild(row); });
+      var ft2 = el('div', 'm2-foot'); ft2.appendChild(el('span', null, 'Passi ' + fatti + '/' + o.passi.length + (o.ordineSignificativo ? ' · l’ordine conta dove un passo usa il precedente' : ' · in qualunque ordine'))); ft2.appendChild(el('b', null, o.done ? xpTxt(o.xp, o.cap) : 'Ricompensa +' + E.ORD_XP + ' XP')); f2.appendChild(ft2);
       if (o.done) { var st = el('span', 'm2-stamp gold', 'COMPIUTA'); st.style.marginTop = '8px'; f2.appendChild(st); } body.appendChild(f2);
     }
+    if (!v.ordine && v.pronto) { var s2b = el('div', 'm2-sec'); s2b.appendChild(el('span', null, 'Ordine della settimana')); body.appendChild(s2b); body.appendChild(el('div', 'm2-empty', 'Questa settimana nessun Ordine di servizio è realizzabile con i contenuti disponibili: nessun obiettivo impossibile viene assegnato. Compare appena ci sono dati sufficienti.')); }
     if (v.sostitute.length) {
       var s3 = el('div', 'm2-sec'); s3.appendChild(el('span', null, 'Missioni sostitutive')); body.appendChild(s3);
       v.sostitute.forEach(function (s) { var f3 = el('article', 'm2-fasc' + (s.done ? ' ok' : '')); f3.appendChild(el('span', 'm2-sect', 'Al posto di: ' + s.nome)); f3.appendChild(el('h3', null, s.t));
         var ft3 = el('div', 'm2-foot'); ft3.appendChild(el('span', null, s.have + '/' + s.n)); ft3.appendChild(el('b', null, s.done ? xpTxt(s.xp, s.cap) : '+' + E.SOST_XP + ' XP')); f3.appendChild(ft3); body.appendChild(f3); });
     }
-    body.appendChild(el('p', 'm2-note', 'Le azioni si riconoscono da sole mentre usi l’app. Solo le azioni nuove contano: annullare e rifare non genera un secondo credito.'));
+    body.appendChild(el('p', 'm2-note', 'Le azioni si riconoscono da sole mentre usi l’app; le partite di Quiz al ritorno nell’app (valide se concluse nelle ultime 12 ore). Solo le azioni nuove contano: annullare e rifare non genera un secondo credito. Progressi e missioni assegnate sono salvati nel registro permanente.'));
   }
   function costruisci() {
     if (ov) return; ov = el('div', 'm2-ov'); ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Centrale Operazioni'); body = el('div', 'm2-in'); ov.appendChild(body); D.body.appendChild(ov);
@@ -101,8 +88,9 @@
     b.appendChild(t); b.appendChild(el('span', 'm2-go', '›')); b.addEventListener('click', apri); p.insertBefore(b, p.firstChild); return true;
   }
   var tries = 0; (function waitEntry() { if (!ingresso() && tries++ < 40) setTimeout(waitEntry, 500); })();
-  setTimeout(tick, 1500);
-  D.addEventListener('visibilitychange', function () { if (!D.hidden) tick(); });
-  setInterval(function () { if (!D.hidden) tick(); }, 20000);
-  W.tvaM2 = { apri: apri, chiudi: chiudi, tick: tick, vista: function () { return lastView; } };
+  setTimeout(tick, 3000);
+  D.addEventListener('visibilitychange', function () { tick(true); });
+  W.addEventListener('pagehide', function () { tick(true); });
+  setInterval(function () { if (!D.hidden) tick(); }, 2000);
+  W.tvaM2 = { apri: apri, chiudi: chiudi, tick: tick, vista: function () { return lastView; }, contesto: function () { return ultimoCtx; } };
 })(window);
