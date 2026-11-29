@@ -25,5 +25,8 @@ Nessun problema noto irrisolto · nessuna funzionalità approvata incompleta · 
 ## Workflow esterni
 `gh workflow run tmdb-sync.yml -R Posty2001/marvel-timeline --ref test/tva-archives -f <modalità>=true -f solo_episodi=false` (raccolte dati, solo branch `db-raw`); il gateway Miss Minutes sta in un altro repo e si ridistribuisce solo dall'utente.
 
+## Rilasci congelati
+`release/miss-minutes-1.0-mm6`, `release/atlante-2.0-a70`, `release/database-expansion-db9`, `release/tessera-3.0-t91img` (+ ZIP `…_APPROVATA_…` conservato in `/home/claude/release/`). Chiusura Tessera 29/11: tag, ZIP approvato, registri, skill e Design System aggiornati.
+
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: nuove guardie, nuove cartelle runtime, nuovi incidenti di rilascio, esito della verifica del punto 3.

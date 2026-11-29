@@ -27,5 +27,8 @@ Precedenza: utente > `CLAUDE.md`/roadmap > questa skill > skill generiche. Le so
 - Test `CancelledError` Playwright = rumore di chiusura, non un difetto.
 - Sfondi animati: la misura del contrasto richiede di mettere in pausa le animazioni su più istanti (CSS `getAnimations()` + SMIL `setCurrentTime`).
 
+## Stato 29/11/2026
+Tessera 3.0 approvata: ZIP Netlify 15,66 MB / 822 file (`tools/release_history.json`); offline a freddo di Quiz/Arcade con immagini garantito e verificato dal packaging. Baseline audit visivo: `docs/tessera2/anteprime/t91img/audit.json` (0 overflow, 0 tap<36, 0 contrasti<4,5).
+
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: aggiornare «Fatti misurati» con i numeri nuovi (`release_history.json`), aggiungere i colli di bottiglia incontrati e i risultati dei collaudi Apple.

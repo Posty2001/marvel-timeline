@@ -25,3 +25,6 @@ Riutilizzare, non ricreare. Classi in `tessera2/tessera2.css`; costruttori in `t
 - Mai informazioni troncate o coperte da barre fisse; mai pallini decorativi ambigui o notifiche decorative.
 - Griglie: 2 colonne iPhone; tablet `column-width` ~176 px (2 verticale / 3 orizzontale); cataloghi a colonne dense per evitare vuoti.
 - Nessun nuovo menu/popup/avviso ridondante.
+
+## Stato 29/11/2026
+Tessera 3.0 approvata e congelata: componenti sopra = definitivi (build t91img). Il nuovo modulo Missioni/Evolution deve riusarli (nessun secondo sistema di card/pulsanti/barre) e aggiungere solo componenti propri con prefisso dedicato, documentati qui dopo la loro approvazione.

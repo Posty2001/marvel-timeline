@@ -1,0 +1,92 @@
+{
+ "iphone/tessera": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "iphone/carriera": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "iphone/atelier": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "iphone/collezione": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "iphone/identita": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-verticale/tessera": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-verticale/carriera": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-verticale/atelier": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-verticale/collezione": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-verticale/identita": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-orizzontale/tessera": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-orizzontale/carriera": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-orizzontale/atelier": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-orizzontale/collezione": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ },
+ "ipad-orizzontale/identita": {
+  "overflowX": false,
+  "tap": [],
+  "fuori": [],
+  "contrasto": []
+ }
+}

@@ -27,6 +27,9 @@ Questa skill **preserva** ciò che l'utente ha approvato. Non è un manuale gene
 ## Missioni ed Evolution (macro-fase 5) — NON ANTICIPARE
 Non decisi: XP per missione, definizione di «completato» per singolo dossier/titolo, curve di evoluzione, ricompense, cadenza. Se un lavoro li richiede: **non inventare**, elencare le domande all'utente. Sono ammesse solo predisposizioni di contratti dati già approvate (nessuno slot vuoto in UI). Per progettarle, dopo l'approvazione dell'avvio, si potranno consultare riferimenti esterni, subordinati alle regole sopra.
 
+- **Tessera 3.0 approvata e congelata (29/11)**: regole di rango/livello, vetrina, 12 sfondi (sblocchi retroattivi, nessun XP) = definitive.
+- **Macro-fase 5 avviata solo come progetto (29/11)**: vedi `docs/MISSIONI_EVOLUTION_2_0_PROGETTO.md`; fino all'approvazione nessuna regola nuova entra nel codice.
+
 ## Guardie
 `python3 tests/tessera_t0_test.py`, `node tests/a5_test.js`, `python3 tests/a5_ui_test.py`, `node tests/tessera2_core_test.js`, suite Arcade/Rankings pertinenti.
 

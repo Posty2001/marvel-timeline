@@ -33,4 +33,4 @@ Regole estratte dal codice reale e dalle decisioni approvate. Precedenza: parole
 - [ ] Debug: causa radice (skill `systematic-debugging`), non toppe.
 
 ## Aggiornare questa skill
-Dopo ogni macro-fase approvata: aggiungere nuovi moduli/globali/chiavi alla «Mappa reale», le lezioni nuove alle regole, togliere ciò che non è più vero. Registrare l'aggiornamento nello storico della roadmap.
+Stato 29/11: Tessera 3.0 approvata e congelata (`tessera2/`, chiave `tessera-v2`, `tvaTessera3`, `tvaRankInfo` sola lettura): nuovi moduli la usano solo via contratti window. Dopo ogni macro-fase approvata: aggiungere nuovi moduli/globali/chiavi alla «Mappa reale», le lezioni nuove alle regole, togliere ciò che non è più vero. Registrare l'aggiornamento nello storico della roadmap.

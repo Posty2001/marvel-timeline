@@ -28,5 +28,8 @@ Regola 4 della roadmap: **nessuna perdita di dati personali**. Precedenza: utent
 ## Guardie da eseguire quando si tocca un dato
 `python3 tests/tessera_t0_test.py` (56), `python3 tools/tessera_censimento.py --verifica` (catalogo congelato), `node tests/tessera2_core_test.js`, i test dell'area (profilo/backup: suite `td*`/`fa*` in `tests/SUITES.json`; XP: `tests/a5_test.js`).
 
+## Stato 29/11/2026
+Tessera 3.0 congelata: `tessera-v2`, `identity-v1`, `tessera-style-v1`, `tva-mm-fab-t` sono definitive; la foto locale resta esclusa da sync/backup. Missioni ed Evolution 2.0 dovranno usare chiavi additive versionate e ledger idempotenti (vedi progetto) senza toccare quelle esistenti.
+
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: aggiungere le nuove chiavi/store (con decisione profilo/locale), le regole Firebase effettivamente adottate e gli incidenti nuovi. Non annotare mai valori di dati personali.
