@@ -216,6 +216,10 @@
       });
       return { id: c.id, nome: c.nome, sub: c.sub, acc: c.acc, sin: c.sin, noXp: !!c.noXp, sbloccata: sb, blocco: sb ? '' : motivoBlocco(c), conclusa: s.fine,
         stato: s.fine ? 'conclusa' : (sb ? 'attiva' : 'bloccata'), cap: cap, fatti: core.filter(function (h) { return h.done; }).length, tot: core.length,
+        /* conteggio uniforme: essenziali (né facoltativi né epilogo), facoltativi, epilogo; `tot`/`fatti` restano il totale che chiude la campagna (essenziali + epilogo) */
+        nEss: cap.filter(function (h) { return !h.opz && !h.ep; }).length, fEss: cap.filter(function (h) { return !h.opz && !h.ep && h.done; }).length,
+        nOpz: cap.filter(function (h) { return h.opz; }).length, fOpz: cap.filter(function (h) { return h.opz && h.done; }).length,
+        hasEp: cap.some(function (h) { return h.ep; }), epDone: cap.some(function (h) { return h.ep && h.done; }), nCap: cap.filter(function (h) { return !h.ep; }).length,
         corrente: corrente >= 0 ? cap[corrente].n : 0, xpCap: c.noXp ? 0 : XP_CAP, xpEnd: c.noXp ? 0 : XP_END,
         xpGuadagnati: cap.reduce(function (a, h) { return a + h.xp; }, 0) + (st.ric['camp-' + c.id] && st.ric['camp-' + c.id].xp || 0),
         ric: c.ric.map(function (r) { return { t: r.t, id: r.id, nome: r.nome, esist: !!r.esist, ottenuta: s.fine }; }) };

@@ -25,6 +25,10 @@
   function range(c) { var n = []; c.cap.forEach(function (k) { (k.titoli || []).forEach(function (t) { n.push(parseInt(t.n, 10)); }); }); if (!n.length) return ''; var a = Math.min.apply(null, n), z = Math.max.apply(null, n); function f(x) { return String(x).padStart(3, '0'); } return 'N°' + f(a) + (a === z ? '' : '–' + f(z)); }
   function rangeCap(k) { var n = (k.titoli || []).map(function (t) { return parseInt(t.n, 10); }); if (!n.length) return ''; var a = Math.min.apply(null, n), z = Math.max.apply(null, n); function f(x) { return String(x).padStart(3, '0'); } return 'N°' + f(a) + (a === z ? '' : '–' + f(z)); }
   function statoCamp(c) { return c.conclusa ? ['Conclusa', 'ok', 'check'] : !c.sbloccata ? ['Si apre dopo una campagna', 'lk', 'lock'] : c.fatti > 0 ? ['In corso', 'pr', 'dot'] : ['Disponibile', 'av', 'dot']; }
+  /* conteggio uniforme: «5 essenziali · 1 facoltativo · epilogo» (mai due totali diversi) */
+  function composizione(c) { return c.nEss + (c.nEss === 1 ? ' essenziale' : ' essenziali') + (c.nOpz ? ' · ' + c.nOpz + (c.nOpz === 1 ? ' facoltativo' : ' facoltativi') : '') + (c.hasEp ? ' · epilogo' : ''); }
+  function avanzamento(c) { return c.fEss + ' di ' + c.nEss + ' essenziali' + (c.hasEp ? (c.epDone ? ' · epilogo compiuto' : ' · epilogo da compiere') : '') + (c.nOpz ? ' · ' + c.fOpz + ' di ' + c.nOpz + (c.nOpz === 1 ? ' facoltativo' : ' facoltativi') : ''); }
+  function chipStato(k) { return k.riservato ? chip('Riservato', 'lk', 'lock') : k.done ? chip('Compiuto', 'ok', 'check') : k.stato === 'corrente' ? chip('In corso', 'pr', 'dot') : k.stato === 'sigillato' ? chip('Chiuso', 'lk', 'lock') : chip('Aperto', 'av', 'dot'); }
   function sommaCap(k) { return k.ep ? 'epilogo' : (k.tNeed ? k.tNeed + (k.tNeed === 1 ? ' titolo' : ' titoli') : 'nessun titolo') + (k.dNeed ? ' + ' + k.dNeed + (k.dNeed === 1 ? ' dossier' : ' dossier') : ''); }
 
   /* ---- anteprime reali delle ricompense (emblema, sfondo animato, titolo) ---- */
@@ -65,9 +69,9 @@
   }
   function cardCamp(c, h, rail) {
     var a = el('button', 'cm-card' + (c.sbloccata ? '' : ' lk') + (c.conclusa ? ' ok' : '') + (rail ? ' rail' + (S.camp === c.id ? ' sel' : '') : '')); a.type = 'button'; a.style.setProperty('--acc', c.acc);
-    a.setAttribute('aria-label', c.nome + ' — ' + (c.conclusa ? 'conclusa' : (c.sbloccata ? c.fatti + ' capitoli su ' + c.tot : 'bloccata'))); if (rail && S.camp === c.id) a.setAttribute('aria-current', 'true');
+    a.setAttribute('aria-label', c.nome + ' — ' + (c.conclusa ? 'conclusa' : (c.sbloccata ? avanzamento(c) : 'bloccata'))); if (rail && S.camp === c.id) a.setAttribute('aria-current', 'true');
     a.appendChild(copertina(c, rail ? 'rail' : 'card'));
-    var tx = el('span', 'cm-tx'); tx.appendChild(el('small', null, !c.sbloccata ? c.blocco : c.sub + ' · ' + (c.tot + 1) + ' capitoli')); tx.appendChild(el('b', null, rail ? c.nome.replace(/^Operazione /, '') : c.nome));
+    var tx = el('span', 'cm-tx'); tx.appendChild(el('small', null, !c.sbloccata ? c.blocco : c.sub + ' · ' + composizione(c))); tx.appendChild(el('b', null, rail ? c.nome.replace(/^Operazione /, '') : c.nome));
     if (c.sbloccata) tx.appendChild(barra(c.fatti, c.tot, c.acc)); else if (!rail) tx.appendChild(barra(0, 1, c.acc)); a.appendChild(tx);
     a.addEventListener('click', function () { S.camp = c.id; S.cap = null; h.refresh(); });
     return a;
@@ -78,7 +82,7 @@
     var hd = el('header', 'cm-hero'); hd.style.setProperty('--acc', c.acc); hd.appendChild(art(c.id, 'hero', c.id === 'infinito' ? (c.conclusa ? 1 : (c.tot ? c.fatti / c.tot : 0)) : undefined)); hd.appendChild(el('span', 'cm-scrim'));
     if (conIndietro) { var bk = bottone('', 'cm-back', function () { S.camp = null; S.cap = null; h.refresh(); }, 'Torna all\'elenco delle campagne'); hd.appendChild(bk); }
     var tx = el('div', 'cm-htx'); tx.appendChild(el('small', null, c.sub + (range(c) ? ' · ' + range(c) : ''))); tx.appendChild(el('h2', null, c.nome));
-    var ch = el('div', 'cm-chips'); if (c.conclusa) ch.appendChild(chip('Conclusa', 'ok', 'check')); else if (c.sbloccata) ch.appendChild(chip('Capitolo ' + ROM[(c.cap.filter(function (k) { return k.done && !k.opz; }).length)] + ' di ' + (c.tot + 1), 'pr', 'dot')); else ch.appendChild(chip('Si apre dopo una campagna', 'lk', 'lock'));
+    var ch = el('div', 'cm-chips'); if (c.conclusa) ch.appendChild(chip('Conclusa', 'ok', 'check')); else if (c.sbloccata) { var ci = -1; c.cap.forEach(function (k, x) { if (k.n === c.corrente) ci = x; }); var ck = ci >= 0 ? c.cap[ci] : null; ch.appendChild(chip(ck ? (ck.ep ? 'Epilogo' : 'Capitolo ' + ROM[ci] + ' di ' + c.nCap) : 'Da completare', 'pr', 'dot')); } else ch.appendChild(chip('Si apre dopo una campagna', 'lk', 'lock'));
     ch.appendChild(chip(c.noXp ? 'Nessun XP aggiuntivo' : '+' + c.xpEnd + ' XP chiusura', 'xp')); tx.appendChild(ch); hd.appendChild(tx);
     if (c.conclusa) hd.appendChild(el('span', 'cm-seal', 'COMPIUTA'));
     return hd;
@@ -87,12 +91,12 @@
     var tl = el('ol', 'cm-tl');
     c.cap.forEach(function (k, i) {
       var li = el('li', 'cm-ch ' + k.stato + (k.opz ? ' opz' : '') + (k.ep ? ' ep' : '') + (inline && S.cap === k.n ? ' sel' : '')), b = el('button', 'cm-chb'); b.type = 'button'; b.disabled = k.stato === 'sigillato';
-      b.setAttribute('aria-label', (k.riservato ? 'Capitolo ' + ROM[i] + ' riservato' : (k.ep ? 'Epilogo' : 'Capitolo ' + ROM[i] + ': ' + k.nome)) + ' — ' + (k.done ? 'compiuto' : k.stato === 'corrente' ? 'in corso' : k.stato === 'sigillato' ? 'sigillato' : 'aperto') + (k.opz ? ', facoltativo' : ''));
+      b.setAttribute('aria-label', (k.riservato ? 'Capitolo ' + ROM[i] + ' riservato' : (k.ep ? 'Epilogo' : 'Capitolo ' + ROM[i] + ': ' + k.nome)) + ' — ' + (k.riservato ? 'riservato' : k.done ? 'compiuto' : k.stato === 'corrente' ? 'in corso' : k.stato === 'sigillato' ? 'sigillato' : 'aperto') + (k.opz ? ', facoltativo' : ''));
       var nn = el('span', 'cm-n'); if (k.done) nn.appendChild(ico('check')); else if (k.stato === 'sigillato') nn.appendChild(ico('lock')); else nn.textContent = k.ep ? '★' : ROM[i]; b.appendChild(nn);
       var tx = el('span', 'cm-ctx'), t1 = el('span', 'cm-ct1'); t1.appendChild(el('b', null, k.riservato ? 'Capitolo ' + ROM[i] + ' · riservato' : k.nome + (k.opz ? ' · facoltativo' : ''))); if (!c.noXp) t1.appendChild(el('em', 'cm-xp', '+' + c.xpCap + ' XP')); tx.appendChild(t1);
       var sub = k.riservato ? 'Sbloccalo avanzando: i capitoli successivi restano nascosti in modalità «senza spoiler».' : (k.done ? (k.retro ? 'Riconosciuto dalle tue attività · prestigio' : 'Compiuto' + (k.xp ? ' · +' + k.xp + ' XP' : '')) : (k.ep ? (k.bloccato ? 'Si apre dopo i capitoli' : 'Un\'attività legata alla campagna') : (rangeCap(k) ? rangeCap(k) + ' · ' : '') + k.tHave + '/' + k.tNeed + ' titoli · ' + k.dHave + '/' + k.dNeed + ' dossier'));
       tx.appendChild(el('small', null, sub));
-      var stt = k.done ? chip('Compiuto', 'ok', 'check') : k.stato === 'corrente' ? chip('In corso', 'pr', 'dot') : k.stato === 'sigillato' ? chip('Chiuso', 'lk', 'lock') : chip('Aperto', 'av', 'dot'); tx.appendChild(stt); b.appendChild(tx);
+      tx.appendChild(chipStato(k)); b.appendChild(tx);
       b.addEventListener('click', function () { S.cap = k.n; h.refresh(); }); li.appendChild(b); tl.appendChild(li);
     });
     return tl;
@@ -112,7 +116,7 @@
     var body = el('div', 'cm-dbody');
     if (!c.sbloccata) { body.appendChild(el('div', 'cm-empty', c.blocco + '. Intanto puoi esplorare le altre campagne: ciò che farai conterà anche qui.')); w.appendChild(body); host.appendChild(w); return; }
     body.appendChild(el('p', 'cm-syn', c.sin));
-    var sec = el('div', 'cm-sec'); ap(sec, el('span', null, 'Capitoli'), el('b', null, c.fatti + ' di ' + c.tot)); body.appendChild(sec);
+    var sec = el('div', 'cm-sec'); ap(sec, el('span', null, 'Capitoli'), el('b', null, avanzamento(c))); body.appendChild(sec);
     body.appendChild(percorso(c, h, false)); body.appendChild(ricompensa(c)); w.appendChild(body); host.appendChild(w);
   }
 
@@ -127,12 +131,13 @@
   function capBody(c, k, h) {
     var i = c.cap.indexOf(k), w = el('div', 'cm-cpb'); w.style.setProperty('--acc', c.acc);
     var fa = el('article', 'cm-fasc' + (k.done ? ' ok' : ''));
-    var top = el('div', 'cm-fa-top'); top.appendChild(k.done ? chip('Compiuto', 'ok', 'check') : k.stato === 'corrente' ? chip('In corso', 'pr', 'dot') : k.stato === 'sigillato' ? chip('Chiuso', 'lk', 'lock') : chip('Aperto', 'av', 'dot'));
-    if (k.opz) top.appendChild(chip('Facoltativo', 'opz')); var rg = el('span', 'cm-fa-rg'); if (rangeCap(k)) rg.appendChild(el('small', null, rangeCap(k))); if (!c.noXp) rg.appendChild(el('b', null, '+' + c.xpCap + ' XP')); top.appendChild(rg); fa.appendChild(top);
+    var top = el('div', 'cm-fa-top'); top.appendChild(chipStato(k));
+    if (k.opz) top.appendChild(chip('Facoltativo', 'opz')); var rg = el('span', 'cm-fa-rg'); if (rangeCap(k) && !k.riservato) rg.appendChild(el('small', null, rangeCap(k))); if (!c.noXp) rg.appendChild(el('b', null, '+' + c.xpCap + ' XP')); top.appendChild(rg); fa.appendChild(top);
     fa.appendChild(el('span', 'cm-kick', k.ep ? 'Epilogo' : 'Capitolo ' + ROM[i])); fa.appendChild(el('h3', null, k.riservato ? 'Capitolo riservato' : k.nome));
     fa.appendChild(el('p', null, k.riservato ? 'Questo capitolo si svela quando arrivi qui.' : (k.intro || k.trama)));
     if (k.done) { var d = el('div', 'cm-done'); d.appendChild(el('span', 'cm-seal on', 'COMPIUTO')); d.appendChild(el('small', null, k.retro ? 'Riconosciuto dalle attività che avevi già svolto: prestigio, senza XP duplicati.' : 'Capitolo compiuto' + (k.xp ? ' · +' + k.xp + ' XP' : ''))); fa.appendChild(d); }
     w.appendChild(fa);
+    if (k.riservato) return w;   /* capitolo riservato: nessun obiettivo, titolo o azione (niente stati contraddittori) */
     if (!k.ep) {
       var o = el('div', 'cm-ob'), oh = el('div', 'cm-oh'); oh.appendChild(el('h4', null, 'Obiettivi · su due sezioni')); var dn = (k.tNeed ? Math.min(k.tHave, k.tNeed) : 0) + (k.dNeed ? Math.min(k.dHave, k.dNeed) : 0), tt = k.tNeed + k.dNeed; oh.appendChild(el('b', null, dn + ' / ' + tt)); o.appendChild(oh);
       o.appendChild(obiettivo('Timeline', k.tNeed ? 'Titoli a scelta tua' : 'Nessun titolo richiesto', k.tHave, k.tNeed, function () { H().vai('timeline'); }));
@@ -177,7 +182,7 @@
     if (!c.sbloccata) main.appendChild(el('div', 'cm-empty', c.blocco + '. Intanto puoi esplorare le altre campagne: ciò che farai conterà anche qui.'));
     else {
       main.appendChild(el('p', 'cm-syn', c.sin));
-      var sp = el('div', 'cm-split'), l = el('div', 'cm-split-l'), sec = el('div', 'cm-sec'); ap(sec, el('span', null, 'Capitoli'), el('b', null, c.fatti + ' di ' + c.tot)); l.appendChild(sec); l.appendChild(percorso(c, h, true)); sp.appendChild(l);
+      var sp = el('div', 'cm-split'), l = el('div', 'cm-split-l'), sec = el('div', 'cm-sec'); ap(sec, el('span', null, 'Capitoli'), el('b', null, avanzamento(c))); l.appendChild(sec); l.appendChild(percorso(c, h, true)); sp.appendChild(l);
       var r = el('div', 'cm-split-r'); r.appendChild(el('span', 'cm-kick', (k.ep ? 'Epilogo' : 'Capitolo ' + ROM[c.cap.indexOf(k)]) + ' · dettaglio')); r.appendChild(capBody(c, k, h)); sp.appendChild(r); main.appendChild(sp); main.appendChild(ricompensa(c));
     }
     two.appendChild(main); host.appendChild(two);

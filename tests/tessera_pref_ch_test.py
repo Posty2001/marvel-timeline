@@ -19,6 +19,7 @@ def opts(p): return p.evaluate("()=>[].map.call(document.getElementById('tessera
 def mk(pw, items):
     b = pw.chromium.launch(); c = b.new_context(accept_downloads=True); c.add_init_script(seed(items)); p = c.new_page(); p.errs = []; p.on('pageerror', lambda e: p.errs.append(str(e)))
     p.goto(URL); p.wait_for_function("window.tvaIdentity"); p.wait_for_timeout(1500); return b, c, p
+def sel(p): return p.evaluate("()=>document.getElementById('tesseraFavSelect').value")
 def getch(p): return p.evaluate("window.tvaIdentity.get().ch")
 
 with sync_playwright() as pw:
@@ -34,9 +35,11 @@ with sync_playwright() as pw:
     p.evaluate("n=>window.tvaIdentity.set({ch:n},{fromTessera:true})", N)
     chk('2 nome fuori dall\'elenco classico: la scelta prevale comunque', getch(p) == N, getch(p))
     chk('2b lo specchio classico non viene cancellato né corrotto', ls(p, FAV) == A, ls(p, FAV))
+    chk('2c vista classica: mostra la stessa scelta anche fuori elenco (nessun valore obsoleto)', sel(p) == N, sel(p))
     # 3) persistenza dopo chiusura e riapertura
     p.reload(); p.wait_for_function("window.tvaIdentity"); p.wait_for_timeout(1200)
     chk('3 persistenza dopo ricarica', getch(p) == N, getch(p))
+    chk('3b vista classica dopo ricarica: stessa scelta (fuori elenco), specchio non scritto con nomi non presenti', sel(p) == N and ls(p, FAV) == A, (sel(p), ls(p, FAV)))
     # 4) cambio successivo con un secondo personaggio qualsiasi
     p.evaluate("n=>window.tvaIdentity.set({ch:n},{fromTessera:true})", B)
     chk('4 secondo cambio (altro personaggio qualsiasi)', getch(p) == B and ls(p, FAV) == B, (getch(p), ls(p, FAV)))
@@ -46,6 +49,7 @@ with sync_playwright() as pw:
     # 6) svuotamento esplicito
     p.evaluate("window.tvaIdentity.set({ch:''},{fromTessera:true})"); p.wait_for_timeout(200)
     chk('6 svuotamento esplicito: nessun valore residuo', getch(p) == '' and ls(p, FAV) in ('', None), (getch(p), ls(p, FAV)))
+    chk('6b vista classica: svuotamento rispettato', sel(p) == '', sel(p))
     # 7) esportazione: il profilo contiene identity con la scelta (anche fuori elenco)
     p.evaluate("n=>window.tvaIdentity.set({ch:n},{fromTessera:true})", N)
     with p.expect_download() as dl: p.evaluate("document.getElementById('exportBtn').click()")
@@ -57,6 +61,8 @@ with sync_playwright() as pw:
     leg = {IDK: json.dumps({'v': 1, 'emblem': 0, 'emx': -1, 'motto': '', 'univ': '', 'ch': A, 'ts': 5}), FAV: 'Charles Xavier'}
     b, c, p = mk(pw, leg)
     chk('8 dati legacy divergenti: vince la scelta della Tessera, nessun dato riscritto', getch(p) == A and ls(p, FAV) == 'Charles Xavier', (getch(p), ls(p, FAV)))
+    chk('8b dati legacy: anche la vista classica mostra la scelta canonica, non il valore obsoleto', p.evaluate("document.getElementById('tesseraFavSelect').value") == A)
+    chk('8c la selezione classica non scrive un nome non presente nell\'elenco in fav-char', ls(p, FAV) == 'Charles Xavier')
     # 9) importazione del profilo esportato (backup/ripristino) in un dispositivo con specchio diverso
     b.close()
     b, c, p = mk(pw, {FAV: 'Charles Xavier'})
@@ -68,5 +74,6 @@ with sync_playwright() as pw:
         except Exception: pass
     p.reload(); p.wait_for_function("window.tvaIdentity"); p.wait_for_timeout(1200)
     chk('9 ripristino da backup: la scelta del Passaporto è conservata', getch(p) == N, (getch(p), ls(p, IDK)))
+    chk('9b ripristino: vista classica allineata alla scelta ripristinata', p.evaluate("document.getElementById('tesseraFavSelect').value") == N)
     chk('10 nessun errore di pagina', not (p.errs or errs0), (p.errs, errs0)); b.close()
 print('\nOK', ok, 'FAIL', bad); sys.exit(1 if bad else 0)

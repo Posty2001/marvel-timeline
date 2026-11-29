@@ -49,7 +49,9 @@ with sync_playwright() as pw:
     p.evaluate("()=>document.getElementById('a2Entry').click()"); p.wait_for_timeout(800); p.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); p.wait_for_function("window.tvaA3Ctx&&window.tvaA3Ctx().api", timeout=30000)
     p.evaluate("()=>{var C=window.tvaA3Ctx();C.api.nav('a3',{a3:{v:'hub',id:'hub-groot'}})}"); p.wait_for_timeout(4500)
     chk('11 hub aperto da meno di 10 s: nessun credito (definizione provvisoria rispettata)', xp(p) - x0 == 10, xp(p) - x0)
-    p.wait_for_timeout(8500)
+    for _ in range(34):   # attesa a polling (max ~25 s dopo gli ~4,5 s): il credito scatta a ≥10 s di osservazione reale; senza tempi fissi fragili su macchine cariche
+        if xp(p) - x0 == 15: break
+        p.wait_for_timeout(750)
     chk('12 vista Hub osservata ≥ 10 s → A2 compiuto, sigillo del giorno (3/3)', xp(p) - x0 == 15 and 'sigillo-' + day in (ls(p, P + 'missioni-v2')['ric']), xp(p) - x0)
     # ---------- 3) rigenerazione dello stato transitorio: nessun cambio di missioni, nessun doppio accredito ----------
     v1 = p.evaluate("window.tvaM2.vista()"); xa = xp(p)

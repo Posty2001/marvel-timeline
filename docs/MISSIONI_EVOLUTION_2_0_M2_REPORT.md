@@ -1,4 +1,21 @@
-# M2 «Campagne» — report funzionale e grafico (build 20261129-2330-m2c)
+# M2 «Campagne» — report (build 20261129-2359-m2d, ZIP definitivo)
+
+Stato: in TEST, in attesa di approvazione. Grafica M2b APPROVATA (9,2/10): nessun ulteriore restyling. Epiloghi tematici, 30 XP/capitolo, 150 XP alla chiusura e nomi editoriali confermati. M3 NON avviata; non dichiarata «completata».
+
+## m2d — interventi
+- **Personaggio preferito, fonte unica in tutta l'app:** l'identità condivisa è canonica; anche la vista classica della Tessera mostra la stessa scelta, pure se fuori dall'elenco classico (opzione di sola visualizzazione `data-tva-canon`, mai scritta in `fav-char`, mai accettata dall'importazione); svuotamento rispettato ovunque; vecchi salvataggi compatibili (flag additivo `chx`, nessuna riscrittura). Durante la verifica la guardia di migrazione F2 ha intercettato un mio errore (la sincronizzazione rilanciava la migrazione dopo un rollback): corretto con una lettura senza effetti. Test `tests/tessera_pref_ch_test.py` (19, rosso sul codice precedente).
+- **Conteggio capitoli uniforme:** «N essenziali · M facoltativi · epilogo» ovunque; chip «Capitolo II di N» (N = capitoli non-epilogo); «Epilogo» distinto. Eliminati «di 6» e «di 7» discordanti.
+- **Capitoli riservati:** chip «Riservato» (mai «Aperto»/«In corso»), nessun obiettivo, titolo, XP o intervallo N° nella scheda. Test 20a–20c in `m2_ui_test.py` (31).
+- **Test M1:** i falsi negativi NON risultano causati dalla concorrenza: non riprodotti in esecuzione isolata (×3), in parallelo con altre tre suite UI né con CPU saturata (load 9). Erano controlli a tempi fissi (10 s di osservazione hub), ora con attesa a polling. Causa precisa dei due fallimenti iniziali: non determinata.
+
+## Verifiche (Chromium emulato, profili sintetici; NON Safari/iPad reale)
+T0 56/56, censimento, tessera2 core + UI 110, identità F2B (24/54/48), migrazione F2 21/21, friends_release, m1_engine 31, m1_ui 21, m2_core 12, m2_guard 5, m2_ui 31, a5_ui 17, tessera_pref_ch 19, packaging e offline a freddo.
+
+## Decisione per M5 (da non implementare ora)
+Navigazione attuale (pulsante «Centrale Operazioni» dentro Missioni) = temporanea. In M5: un'unica sezione Missioni integrata nella Centrale TVA con quattro schede — Oggi, Campagne, Stagioni, Evolution — con missioni classiche, speciali, Road to Doomsday e archivio storico nelle sezioni pertinenti, senza perdite di funzioni, progressi o ricompense e senza passaggi o navigazioni duplicate.
+
+---
+Report precedente (m2b/m2c):
 
 Stato: in TEST, in attesa di collaudo Apple e approvazione. Non dichiarata «completata». M0/M1 non congelate. M3 non avviata. **m2c = m2b (revisione grafica) + correzione del bug «personaggio preferito» emerso nel collaudo reale; nessuno ZIP intermedio.**
 

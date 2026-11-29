@@ -2,7 +2,7 @@
 """M2 «Campagne» — integrazione nel browser (Chromium EMULATO, non Safari) su profili SINTETICI in contesti isolati: riconoscimento retroattivo (prestigio senza XP),
 progressi vivi (30 XP/capitolo, 150 alla chiusura), epilogo con azione nuova, Incursione senza XP, sblocco di Oltre il Tempo, protezione spoiler, ricompense in Tessera,
 persistenza dopo il ricaricamento. I dati dell'Atlante sono quelli reali dell'app (identità collegate ai titoli)."""
-import os, sys, json
+import re, os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from t2_common import URL, P
 from playwright.sync_api import sync_playwright
@@ -88,6 +88,15 @@ with sync_playwright() as pw:
     t = p.locator('.cm-cp').inner_text()
     chk('19 capitolo II: obiettivi su due sezioni, titolo non ancora uscito protetto', 'Timeline' in t and 'Atlante' in t and 'Titolo non ancora uscito' in t and 'Nessun contenuto da rivedere' in t, t[:300])
     p.screenshot(path='/tmp/m2_cap.png')
+    # conteggio uniforme e stati dei capitoli riservati (m2c): niente totali diversi, niente «Aperto» su un capitolo riservato
+    p.locator('.cm-cptop .cm-back').click(); p.wait_for_timeout(400)
+    dt = p.locator('.cm-det').inner_text(); sm = p.evaluate("(()=>{var v=window.tvaM2.campagne().filter(x=>x.id===window.tvaCampUI.stato.camp)[0];return {nEss:v.nEss,nOpz:v.nOpz,hasEp:v.hasEp,nCap:v.nCap,len:v.cap.length,tot:v.tot}})()")
+    chk('20a conteggio uniforme: essenziali / facoltativi / epilogo, nessun «di 6» o «di 7» ambiguo', sm['nEss'] + sm['nOpz'] + (1 if sm['hasEp'] else 0) == sm['len'] and ('di %d essenziali' % sm['nEss']) in dt and ('di %d' % sm['nCap']) in dt and ('di %d' % (sm['len'] + 1)) not in dt and 'di %d capitoli' % sm['tot'] not in dt, (sm, dt[:260]))
+    ris = p.evaluate("(()=>[].slice.call(document.querySelectorAll('.cm-ch')).filter(li=>/riservato/i.test(li.querySelector('.cm-chb').getAttribute('aria-label'))).map(li=>({aria:li.querySelector('.cm-chb').getAttribute('aria-label'),chip:li.querySelector('.cm-chip').textContent})))()")
+    chk('20b capitoli riservati: stato coerente («Riservato», mai «aperto»/«in corso»)', len(ris) >= 1 and all(r['chip'] == 'Riservato' and not re.search(r'aperto|in corso|compiuto', r['aria'], re.I) for r in ris), ris)
+    p.locator('.cm-chb:not([disabled])').nth(2).click(); p.wait_for_timeout(400)
+    pc = p.locator('.cm-cp').inner_text()
+    chk('20c scheda di un capitolo riservato: nessun obiettivo, titolo, XP contraddittorio né stato «Aperto»', 'Riservato' in pc and 'Aperto' not in pc and 'Obiettivi' not in pc and p.locator('.cm-cp .cm-ob').count() == 0, pc[:240])
     chk('20 nessun errore di pagina (profilo nuovo)', not p.errs, p.errs[:2]); b.close()
 
     # ---------- 3) Incursione: nessun XP, nessun doppio con la Road to Doomsday; sblocco di Oltre il Tempo ----------
