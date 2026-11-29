@@ -466,3 +466,7 @@ Base t7. Microtexture carta ridotta (0,028→0,009, passo 5 px), riflesso ologra
 
 ### Storico — TVA Release Packaging System (29/11/2026)
 Introdotto su richiesta dell'utente dopo l'analisi dello ZIP t8rc (167,98 MB, 2.370 elementi: docs 132,94 MB, anteprime 108,87 MB, tests, tools, `.claude`, raw w8). Script permanente `tools/release_package.py` con allowlist `tools/release_allowlist.json`, due pacchetti (NETLIFY / DEV), verifiche sul pacchetto estratto, controllo dimensioni con storico, test `tests/release_packaging_test.py`; procedura obbligatoria registrata in CLAUDE.md e `docs/TVA_RELEASE_PACKAGING.md`. Nulla eliminato dal repository; grafica t8rc invariata; produzione non toccata; 0 €. Primo uso: `NETLIFY_TEST_t8rc_clean.zip` (v. report allegato).
+
+
+### Storico — Fix 404 `miss-minutes/mascot/manifest.json` (29/11/2026, build `20261129-0230-t8rc` invariata)
+Analisi: **fallback intenzionale** (mm5, `app.js` righe 92/1025: manifest opzionale con immagini fornite dall'utente; se assente o senza `idle` si usa la mascotte SVG originale). Non era risorsa persa né riferimento obsoleto. Correzione minima senza modifiche al codice: aggiunto `miss-minutes/mascot/manifest.json` = `{}` (comportamento identico, `ART` resta null, 404 eliminato; il meccanismo opzionale resta usabile sostituendo il file). Motore AI, gateway, quote, dati, grafica di Miss Minutes invariati; macro-fase 2.0 non riaperta. Verifiche: manifest 200, 0 404, mascotte SVG, 0 errori; `ui_mm6_test` 35/35, `ui_viewport_test` 18/18. ZIP rigenerato con il Release Packaging System.

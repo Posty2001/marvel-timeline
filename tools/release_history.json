@@ -1,18 +1,18 @@
 [
  {
-  "tipo": "netlify",
-  "build": "20261129-0230-t8rc",
-  "zip_bytes": 15658870,
-  "file": 820,
-  "bytes": 30999795,
-  "data": "2026-11-29"
- },
- {
   "tipo": "dev",
   "build": "20261129-0230-t8rc",
   "zip_bytes": 161638218,
   "file": 2212,
   "bytes": 204066231,
+  "data": "2026-11-29"
+ },
+ {
+  "tipo": "netlify",
+  "build": "20261129-0230-t8rc",
+  "zip_bytes": 15659017,
+  "file": 821,
+  "bytes": 30999798,
   "data": "2026-11-29"
  }
 ]
