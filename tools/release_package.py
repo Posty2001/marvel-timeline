@@ -246,6 +246,30 @@ def offline_check(base, p):
     b.close(); return out
 
 
+COLD_PAGES = ['quiz/', 'quiz/index.html', 'arcade/', 'arcade/who-am-i/', 'arcade/time-crisis/', 'arcade/draft/', 'arcade/escape/']
+
+
+def cold_offline_check(base, p, wait_ms=8000):
+    """Offline A FREDDO: profilo pulito, solo la Home aperta e il Service Worker installato; Quiz e Arcade NON visitati.
+    Poi rete spenta e apertura di ogni pagina: devono rispondere dalla cache del SW (precache), non 503.
+    Guardia contro il disallineamento tva-build/SW_BUILD (causa radice 29/11: il precache salta le shell con build diversa)."""
+    out = {'in_cache': {}, 'offline': {}, 'errori': []}
+    b = p.chromium.launch(); ctx = b.new_context(service_workers='allow'); pg = ctx.new_page()
+    try:
+        pg.goto(base + 'index.html', wait_until='load'); pg.evaluate("()=>navigator.serviceWorker.ready.then(()=>true)"); pg.wait_for_timeout(wait_ms)
+        paths = pg.evaluate("async()=>{const o=[];for(const k of await caches.keys()){const c=await caches.open(k);for(const r of await c.keys())o.push(new URL(r.url).pathname)}return o}")
+        for u in COLD_PAGES: out['in_cache'][u] = ('/' + u) in paths
+        ctx.set_offline(True)
+        for u in COLD_PAGES:
+            q = ctx.new_page()
+            try:
+                r = q.goto(base + u, wait_until='domcontentloaded', timeout=8000); out['offline'][u] = r.status if r else None
+            except Exception as e: out['offline'][u] = 'ERR'
+            q.close()
+    except Exception as e: out['errori'].append('offline a freddo: ' + str(e)[:140])
+    b.close(); return out
+
+
 def verify_zip(zpath, browser=True, expected=None):
     """Estrae in cartella pulita e verifica il pacchetto FINALE. Ritorna (errori, avvisi, dettagli)."""
     errs, warns, det = [], [], {}
@@ -297,6 +321,11 @@ def verify_zip(zpath, browser=True, expected=None):
             for k in ('sw', 'offline_avvio', 'offline_tessera', 'offline_atlante'):
                 if o_r[k] and not o_p[k]: errs.append('offline: «%s» riesce nel repository ma non nel pacchetto' % k)
                 elif not o_p[k]: warns.append('offline: «%s» non riuscito (anche nel repository)' % k)
+            o_c = cold_offline_check(b1, p)
+            det['offline_a_freddo'] = {u: {'cache': o_c['in_cache'].get(u), 'offline': o_c['offline'].get(u)} for u in COLD_PAGES}
+            for u in COLD_PAGES:
+                if not o_c['in_cache'].get(u) or o_c['offline'].get(u) != 200: errs.append('offline a freddo: «%s» non precaricata/non apribile senza averla visitata (cache=%s, offline=%s)' % (u, o_c['in_cache'].get(u), o_c['offline'].get(u)))
+            errs += o_c['errori']
             miss = sorted(set(o_r['cache_urls']) - set(o_p['cache_urls']))
             if miss: errs.append('Service Worker: %d URL in cache nel repository ma non nel pacchetto, es. %s' % (len(miss), miss[:3]))
             det['sw_cache_equivalente'] = not miss

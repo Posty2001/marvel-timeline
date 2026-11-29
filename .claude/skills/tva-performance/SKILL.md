@@ -9,7 +9,7 @@ Precedenza: utente > `CLAUDE.md`/roadmap > questa skill > skill generiche. Le so
 
 ## Fatti misurati nel repo
 - `index.html` ≈ 4,7 MB; `atlante2/data` ≈ 9 MB (shard letti on demand), `arcade` ≈ 9,5 MB, `assets` ≈ 3,2 MB, `miss-minutes/knowledge/atlas_db.json` ≈ 2,8 MB, `tessera2` ≈ 260 KB. ZIP Netlify t9.1: 15,66 MB / 821 file (obiettivo indicativo < 25 MB, storico in `tools/release_history.json`).
-- Service Worker (`sw.js`): **network-first con ripiego su cache**, cattura dinamica delle GET same-origin; precache esplicito solo di shell, quiz, arcade, Miss Minutes, moduli Atlas/Tessera, avatar, font. HTML di una build diversa da `SW_BUILD` non viene salvato (vedi `tva-release-engineering`).
+- Service Worker (`sw.js`): **network-first con ripiego su cache**, cattura dinamica delle GET same-origin; precache esplicito solo di shell, quiz, arcade, Miss Minutes, moduli Atlas/Tessera, avatar, font. solo la shell principale deve avere `tva-build` == `SW_BUILD`; Quiz/Arcade si precaricano con build propria (corretto 29/11); le immagini dei giochi (~4 MB) si catturano alla prima visita per scelta (vedi `tva-release-engineering`).
 - Animazioni: gli sfondi/effetti si mettono in pausa fuori schermo (`IntersectionObserver` → `.t2-offscreen`), hanno modalità statica e rispettano `prefers-reduced-motion` (CSS di Tessera, Atlas).
 
 ## Regole
