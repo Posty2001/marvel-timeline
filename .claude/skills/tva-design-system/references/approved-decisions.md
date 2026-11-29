@@ -5,7 +5,7 @@ Rimandi: `CLAUDE.md`, `docs/MASTER_ROADMAP.md`. Qui il riassunto operativo per i
 - **Miss Minutes** (1.0 e 2.0 chiusa alla build mm2e.2): anche solo grafica no.
 - **TVA Atlas / Atlante 2.0 a70** (Revisione 2 approvata: nero e oro, Spectral, emblema multiversale; Atlante 2.0 = «TVA Atlas», rete relazioni = «TVA Nexus», nella nav resta «Atlante»).
 - **Database Expansion db9**.
-- **Tessera TVA 3.0 (APPROVATA e CONGELATA 29/11/2026, build `20261129-1400-t91img`, commit `28b2cc3`, tag `release/tessera-3.0-t91img`)**: baseline `docs/tessera2/anteprime/t91img/`; modifiche solo su richiesta esplicita.
+- **Tessera TVA 3.0 (APPROVATA e CONGELATA 29/11/2026, build `20261129-1400-t91img`, commit `28b2cc3`, branch `release/tessera-3.0-t91img`)**: baseline `docs/tessera2/anteprime/t91img/`; modifiche solo su richiesta esplicita.
 - Catalogo Tessera (cornici, temi, effetti, ricompense, emblemi, rarità, requisiti di sblocco), regole XP/livelli/ranghi, chiavi di salvataggio.
 
 ## Tessera TVA 3.0 (APPROVATA 29/11/2026; build definitiva t91img)

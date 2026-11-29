@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missioni ed Evolution 2.0 — Anteprima (solo direzione grafica)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--bg:#0f0d0a;--pan:#17130e;--pan2:#1e1912;--gold:#E3C79B;--amber:#F59A23;--fg:#f1e8d8;--dim:#a8997f;--line:#4a3f2f;--ink:#1a1208;--red:#ff5c5f;--vio:#b48ae0;--cy:#4fd0ff;
+--serif:'Spectral',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0a08;color:var(--fg);font:15px/1.5 var(--serif);padding:24px 16px 64px}
+h1{font-weight:600;font-size:22px;margin:0 0 4px;color:var(--gold)}
+.nota{font:12px/1.5 var(--mono);color:var(--dim);max-width:70ch;margin:0 0 24px}
+.griglia{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.fig{margin:0}
+.fig{max-width:100%}.fig.largo{overflow-x:auto}
+.fig figcaption{font:12px/1.4 var(--mono);color:var(--dim);margin-top:8px;max-width:360px}
+.tel{width:360px;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:14px 14px 18px;position:relative;overflow:hidden}
+.tel.pad{width:760px;border-radius:20px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 -2px 12px}
+.tabs button{flex:1;min-height:44px;background:none;border:0;color:var(--dim);font:12px var(--mono);letter-spacing:.04em;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--gold);border-color:var(--gold)}
+.agente{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.agente b{font-weight:600;color:var(--gold)}
+.agente span{font:12px var(--mono);color:var(--dim)}
+/* Ordine di servizio: modulo d'ufficio con bordo perforato */
+.ordine{background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:14px 14px 14px 26px;position:relative;margin-bottom:12px;
+background-image:radial-gradient(circle at 10px 50%,var(--bg) 3.5px,transparent 4px);background-size:20px 22px;background-repeat:repeat-y;background-position:0 0}
+.ordine h3{margin:0 0 2px;font-size:17px;font-weight:600}
+.ordine .mono{font:11px var(--mono);color:var(--dim)}
+.ordine .riga{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;font:11px var(--mono);color:var(--dim)}
+.grande{border-color:var(--gold)}
+.nastro{display:flex;gap:6px;margin:10px 0 2px}
+.nastro i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);display:block}
+.nastro i.f{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 2px var(--pan),0 0 0 3px var(--gold)}
+.rapp{display:flex;gap:10px;align-items:center;background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;min-height:44px}
+.rapp .st{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--dim);flex:none;display:grid;place-items:center;font:11px var(--mono);color:var(--ink)}
+.rapp.ok .st{background:var(--gold);border-color:var(--gold)}
+.rapp.ok .t{color:var(--dim);text-decoration:line-through}
+.rapp .t{flex:1;min-width:0}
+.rapp .xp{font:11px var(--mono);color:var(--amber)}
+.bobina{display:flex;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:12px}
+.disco{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);flex:none;position:relative;background:conic-gradient(var(--gold) 0 62%,var(--pan2) 62% 100%)}
+.disco::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--pan);border:1px solid var(--line)}
+.sez{font:11px var(--mono);color:var(--dim);letter-spacing:.06em;margin:16px 0 8px}
+.cap{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.cap .n{font:12px var(--mono);color:var(--gold);width:22px;flex:none}
+.cap.fut .t{color:var(--dim)}
+.liv{display:inline-block;font:10px var(--mono);border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:var(--dim);margin-left:6px}
+.fasc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.sig{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:50%;display:grid;place-items:center;font:11px var(--mono);color:var(--dim)}
+.sig.f{border:2px solid var(--gold);background:radial-gradient(circle,#2a2012,var(--pan));color:var(--gold)}
+.spec{background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px}
+.spec h4{margin:0 0 6px;font-size:16px;font-weight:600}
+.sigilli{display:flex;gap:6px;margin:8px 0 4px}
+.sigilli span{flex:1;text-align:center;font:10px var(--mono);border:1px solid var(--line);border-radius:3px;padding:6px 2px;color:var(--dim)}
+.sigilli span.f{border-color:var(--gold);color:var(--ink);background:var(--gold)}
+.barra{height:6px;background:var(--pan2);border-radius:3px;overflow:hidden}
+.barra b{display:block;height:100%;background:var(--amber)}
+.bloccata{opacity:.78}
+.bloccata .nota2{font:11px var(--mono);color:var(--dim);margin-top:6px}
+/* timbro */
+.scena{height:360px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1e1912,var(--bg) 70%);border-radius:10px}
+.carta-t{position:relative;width:280px;padding:16px 16px 16px 26px;background:var(--pan);border:1px solid var(--gold);border-radius:6px}
+.timbro{position:absolute;right:12px;bottom:14px;border:3px solid var(--amber);color:var(--amber);font:600 18px var(--mono);letter-spacing:.12em;padding:4px 10px;border-radius:4px;transform:rotate(-8deg);opacity:0}
+.timbro.on{animation:imprimi .5s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes imprimi{0%{opacity:0;transform:rotate(-8deg) scale(1.8)}60%{opacity:1;transform:rotate(-8deg) scale(.96)}100%{opacity:.92;transform:rotate(-8deg) scale(1)}}
+.riga-xp{margin-top:12px;font:12px var(--mono);color:var(--gold);opacity:0}
+.riga-xp.on{animation:sale .5s .45s ease-out forwards}
+@keyframes sale{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+button.ri{margin-top:10px;min-height:44px;padding:0 14px;background:var(--pan2);border:1px solid var(--line);color:var(--fg);font:12px var(--mono);border-radius:4px;cursor:pointer}
+.due{display:grid;grid-template-columns:260px 1fr;gap:14px}
+.fascicolo{background:var(--pan2);border:1px solid var(--gold);border-radius:6px;padding:16px}
+.fascicolo h3{margin:0 0 4px;font-size:19px}
+.fascicolo dl{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;font:12px var(--mono);margin:14px 0}
+.fascicolo dt{color:var(--dim)}
+.cta{display:block;width:100%;min-height:44px;background:var(--gold);color:var(--ink);border:0;border-radius:4px;font:600 13px var(--mono);cursor:pointer}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.timbro.on{animation:none;opacity:.92}.riga-xp.on{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<h1>Missioni ed Evolution 2.0 — «Ordini di servizio»</h1>
+<p class="nota">Anteprima di direzione grafica. Testi e numeri sono esempi illustrativi, non catalogo né bilanciamento approvati. Solo token del mondo scuro TVA (nero caldo, oro, ambra, Spectral + IBM Plex Mono). Nessun codice dell'app modificato.</p>
+
+<div class="griglia">
+
+<figure class="fig"><div class="tel" id="f1">
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true">OGGI</button><button role="tab" aria-selected="false">CAMPAGNE</button><button role="tab" aria-selected="false">STAGIONE</button><button role="tab" aria-selected="false">EVOLUZIONE</button></div>
+ <div class="agente"><b>Agente · Livello 14</b><span>Stagione 2 · 6/10</span></div>
+ <article class="ordine grande">
+  <span class="mono">ORDINE DI SERVIZIO N° 2026-48</span>
+  <h3>Dal titolo al dossier</h3>
+  <div class="mono">Guarda un titolo della saga in corso, apri il dossier di un personaggio che vi compare, poi prova una partita Quiz sulla stessa saga.</div>
+  <div class="nastro" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="Passi completati 1 di 3"><i class="f"></i><i></i><i></i></div>
+  <div class="riga"><span>Scade dom 06/12</span><span>+100 XP</span></div>
+ </article>
+ <div class="sez">RAPPORTI DEL GIORNO · 10/30 XP</div>
+ <div class="rapp ok"><span class="st">✓</span><span class="t">Aggiungi una nota a un titolo visto</span><span class="xp">+10</span></div>
+ <div class="rapp"><span class="st"></span><span class="t">Esplora un dossier non ancora letto</span><span class="xp">+10</span></div>
+ <div class="rapp"><span class="st"></span><span class="t">Valuta un titolo che non hai votato</span><span class="xp">+10</span></div>
+ <div class="sez">CAMPAGNA IN CORSO</div>
+ <div class="bobina"><div class="disco" role="img" aria-label="Avanzamento 62%"></div><div><b>Operazione Incursione</b><div class="mono" style="font:11px var(--mono);color:var(--dim)">Capitolo 3 di 5 · Essenziale</div></div></div>
+</div><figcaption>1 · iPhone — Oggi. Un solo elemento grande: l'Ordine della settimana.</figcaption></figure>
+
+<figure class="fig"><div class="tel">
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="false">OGGI</button><button role="tab" aria-selected="true">CAMPAGNE</button><button role="tab" aria-selected="false">STAGIONE</button><button role="tab" aria-selected="false">EVOLUZIONE</button></div>
+ <div class="bobina" style="margin-bottom:12px"><div class="disco" role="img" aria-label="Avanzamento 62%"></div><div><b>Operazione Incursione</b><div style="font:11px var(--mono);color:var(--dim)">16 opere · +300 XP alla chiusura</div></div></div>
+ <div class="sez">CAPITOLI</div>
+ <div class="cap"><span class="n">I</span><div class="t">Prima dell'Incursione<span class="liv">Essenziale</span><div style="font:11px var(--mono);color:var(--dim)">Completato</div></div></div>
+ <div class="cap"><span class="n">II</span><div class="t">La frattura<span class="liv">Essenziale</span><div style="font:11px var(--mono);color:var(--dim)">Completato</div></div></div>
+ <div class="cap"><span class="n">III</span><div class="t">Il Concilio<span class="liv">Consigliato</span><div style="font:11px var(--mono);color:var(--amber)">In corso · 2 di 4 titoli</div></div></div>
+ <div class="cap fut"><span class="n">IV</span><div class="t">Capitolo riservato<div style="font:11px var(--mono)">Titolo nascosto in modalità senza spoiler</div></div></div>
+ <div class="cap fut"><span class="n">V</span><div class="t">Capitolo riservato</div></div>
+</div><figcaption>2 · iPhone — Campagne. I capitoli futuri restano protetti dallo spoiler.</figcaption></figure>
+
+<figure class="fig"><div class="tel">
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="false">OGGI</button><button role="tab" aria-selected="false">CAMPAGNE</button><button role="tab" aria-selected="true">STAGIONE</button><button role="tab" aria-selected="false">EVOLUZIONE</button></div>
+ <article class="ordine"><span class="mono">FASCICOLO DI STAGIONE 2</span><h3>Concilio dei Kang</h3>
+  <div class="fasc" role="img" aria-label="6 sigilli su 10"><div class="sig f">1</div><div class="sig f">2</div><div class="sig f">3</div><div class="sig f">4</div><div class="sig f">5</div><div class="sig f">6</div><div class="sig">7</div><div class="sig">8</div><div class="sig">9</div><div class="sig">10</div></div>
+  <div class="riga"><span>In palio</span><span>+500 XP · titolo</span></div></article>
+ <div class="sez">CONTANO PER LA STAGIONE</div>
+ <div class="rapp"><span class="st"></span><span class="t">Missioni classiche, Ordine della settimana, campagne chiuse</span></div>
+ <div class="rapp"><span class="st"></span><span class="t">I Rapporti del giorno non contano</span></div>
+</div><figcaption>3 · iPhone — Stagione. Dieci sigilli, nessuna scadenza punitiva.</figcaption></figure>
+
+<figure class="fig"><div class="tel">
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="false">OGGI</button><button role="tab" aria-selected="false">CAMPAGNE</button><button role="tab" aria-selected="false">STAGIONE</button><button role="tab" aria-selected="true">EVOLUZIONE</button></div>
+ <div class="spec"><h4>Cartografo del Multiverso</h4><div class="mono" style="font:11px var(--mono);color:var(--dim)">Dossier, universi, hub e relazioni del Nexus</div>
+  <div class="sigilli"><span class="f">PROVVISORIO</span><span>AUTORIZZATO</span><span>CERTIFICATO</span></div>
+  <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="34" aria-label="34 dossier su 60"><b style="width:57%"></b></div>
+  <div style="font:11px var(--mono);color:var(--dim);margin-top:6px">34 / 60 dossier verso Autorizzato</div></div>
+ <div class="spec"><h4>Cronista del Tempo</h4>
+  <div class="sigilli"><span class="f">PROVVISORIO</span><span>AUTORIZZATO</span><span>CERTIFICATO</span></div>
+  <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="40" aria-valuenow="22" aria-label="22 titoli su 40"><b style="width:55%"></b></div></div>
+ <div class="spec bloccata"><h4>Agente sul Campo</h4>
+  <div class="sigilli"><span>PROVVISORIO</span><span>AUTORIZZATO</span><span>CERTIFICATO</span></div>
+  <div class="nota2">Si sblocca completando un gioco dell'Arcade</div></div>
+</div><figcaption>4 · iPhone — Evoluzione. La ricompensa è visibile anche se bloccata, con il requisito esatto.</figcaption></figure>
+
+<figure class="fig largo"><div class="tel pad">
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true">OGGI</button><button role="tab" aria-selected="false">CAMPAGNE</button><button role="tab" aria-selected="false">STAGIONE</button><button role="tab" aria-selected="false">EVOLUZIONE</button></div>
+ <div class="due">
+  <div>
+   <article class="ordine grande"><span class="mono">ORDINE N° 2026-48</span><h3>Dal titolo al dossier</h3>
+   <div class="nastro"><i class="f"></i><i></i><i></i></div></article>
+   <div class="rapp ok"><span class="st">✓</span><span class="t">Aggiungi una nota</span><span class="xp">+10</span></div>
+   <div class="rapp"><span class="st"></span><span class="t">Esplora un dossier</span><span class="xp">+10</span></div>
+   <div class="rapp"><span class="st"></span><span class="t">Valuta un titolo</span><span class="xp">+10</span></div>
+  </div>
+  <div class="fascicolo"><span class="mono" style="font:11px var(--mono);color:var(--dim)">FASCICOLO DI MISSIONE</span>
+   <h3>Dal titolo al dossier</h3>
+   <dl><dt>Emesso da</dt><dd>Archivio TVA</dd><dt>Passi</dt><dd>3 · su 3 sezioni</dd><dt>Dove</dt><dd>Timeline → Atlante → Quiz</dd><dt>Ricompensa</dt><dd>+100 XP</dd><dt>Scadenza</dt><dd>dom 06/12</dd></dl>
+   <button class="cta">Apri la Timeline</button></div>
+ </div>
+</div><figcaption>5 · iPad — due pannelli: elenco a sinistra, Fascicolo di missione a destra.</figcaption></figure>
+
+<figure class="fig"><div class="tel"><div class="scena">
+ <div><div class="carta-t"><span style="font:11px var(--mono);color:var(--dim)">ORDINE N° 2026-48</span><h3 style="margin:2px 0 14px;font-size:17px">Dal titolo al dossier</h3><div class="nastro"><i class="f"></i><i class="f"></i><i class="f"></i></div><span class="timbro" id="timbro">ESEGUITO</span></div>
+ <div class="riga-xp" id="rxp">+100 XP · Livello 14 → 62%</div>
+ <button class="ri" id="rip">Rivedi il timbro</button></div>
+</div><figcaption>6 · Completamento: un solo momento orchestrato (≈0,5 s, transform/opacity). Con «riduci movimento» il timbro appare già impresso.</figcaption></figure>
+
+</div>
+<script>
+(function(){var t=document.getElementById('timbro'),r=document.getElementById('rxp'),b=document.getElementById('rip');
+function go(){t.classList.remove('on');r.classList.remove('on');void t.offsetWidth;t.classList.add('on');r.classList.add('on')}
+b.addEventListener('click',go);setTimeout(go,300)})();
+</script>
+</body>
+</html>
