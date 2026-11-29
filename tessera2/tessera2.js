@@ -90,7 +90,7 @@
   function effFx(v) { return ((v.st && v.st.fx) || 'tema') === 'tema' ? v.effetto : null; }
   function sceneExtra(bg, tag, force) {
     if (!bg || !SC) return null; if (!force && animMode() === 'off') return null;
-    return { panK: .88, under: function (Wd, Ht) { var sc = SC.scene(bg, tag); if (!sc) return ''; var inner = sc.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); return '<svg x="0" y="0" width="' + Wd + '" height="' + Ht + '" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + inner + '</svg><rect width="' + Wd + '" height="' + Ht + '" fill="#000" fill-opacity=".3"/>'; } };
+    return { panK: 1.7, scrim: true, under: function (Wd, Ht) { var sc = SC.scene(bg, tag); if (!sc) return ''; var inner = sc.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, ''); return '<defs><radialGradient id="t2sg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><svg x="0" y="0" width="' + Wd + '" height="' + Ht + '" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + inner + '</svg><rect width="' + Wd + '" height="' + Ht + '" fill="#000" fill-opacity=".3"/>'; } };
   }
   function fxHtml(id, uid) { return id && SC && SC.fx ? SC.fx(id, uid) : ''; }
   /* miniatura = la PROPRIA carta dell'utente con l'elemento applicato (stessi componenti, stessa grafica) */
@@ -552,12 +552,12 @@
       w.innerHTML = '<svg viewBox="0 0 48 48"><polygon points="24,4 41,13.5 41,34.5 24,44 7,34.5 7,13.5" fill="hsl(' + h + ',40%,16%)" stroke="#e3c79b" stroke-opacity=".85" stroke-width="1.6"/><polygon points="24,11 35,17.3 35,30.7 24,37 13,30.7 13,17.3" fill="none" stroke="hsl(' + h + ',70%,68%)" stroke-opacity=".6"/>' + sc2 + '</svg>';
     } else {
       w.innerHTML = '<span class="t2-mono" style="background:radial-gradient(circle at 35% 30%,hsl(' + h + ',55%,34%),hsl(' + h2 + ',50%,12%))">' + n.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(function (x) { return x.charAt(0).toUpperCase(); }).join('') + '</span>';
-      if (ids.length) firstPortrait(ids, function (pid) { if (pid && w.isConnected) withRit(function (ok) { if (ok && w.isConnected) try { W.tvaRit.paint(w, pid, false); } catch (e) {} }); });
+      var rid1 = uniqueId(kind, id, val); if (rid1) hasPortrait(rid1, function (y) { if (y && w.isConnected) withRit(function (ok) { if (ok && w.isConnected) try { W.tvaRit.paint(w, rid1, false); } catch (e) {} }); });
     }
     return w;
   }
   /* risoluzione SOLO in lettura (nessun dato salvato viene modificato): id salvato → redirect dell'Atlante → nome esatto (con o senza «(continuità)»).
-     Più candidati = ambiguo: nessuna scelta arbitraria (vale il ritratto salvato, se uno solo; altrimenti emblema/monogramma). */
+     Più candidati = ambiguo: nessuna scelta arbitraria; vale la continuità dell'utente se coincide con uno solo, altrimenti monogramma (la scelta esplicita resta nel selettore). */
   function candIds(kind, id, val) {
     if (!AT) return id ? [id] : [];
     var k = id && (AT.BY[id] ? id : AT.red && AT.red[id]); if (k && AT.BY[k]) return [k];
@@ -567,9 +567,13 @@
     if (ex.length) return ex;
     return ids.filter(function (x) { var e = AT.BY[x]; return want(e) && norm(String(e.n).replace(/\s*\([^)]*\)\s*$/, '')) === qb; });
   }
-  function uniqueId(kind, id, val) { var c = candIds(kind, id, val); return c.length === 1 ? c[0] : ''; }
-  /* ritratto: il primo candidato che ha un ritratto salvato (ordine dell'Atlante); nessun ritratto → il monogramma resta */
-  function firstPortrait(ids, cb) { var i = 0; (function nx() { if (i >= ids.length) return cb(''); var id = ids[i++]; hasPortrait(id, function (y) { if (y) cb(id); else nx(); }); })(); }
+  /* un solo id: candidato unico, oppure (più candidati) quello della continuità scelta dall'utente (universo preferito, poi universo d'origine) se coincide con UNO solo; altrimenti '' (ambiguo → fallback). La presenza di un ritratto non è mai un criterio. */
+  function uniqueId(kind, id, val) {
+    var c = candIds(kind, id, val); if (c.length === 1) return c[0]; if (c.length < 2 || kind !== 'ch' || !AT) return '';
+    var cont = [S2 && S2.pref && S2.pref.univ, S2 && S2.origine && S2.origine.uid].filter(Boolean);
+    for (var i = 0; i < cont.length; i++) { var m = c.filter(function (x) { return AT.BY[x] && AT.BY[x].u === cont[i]; }); if (m.length === 1) return m[0]; if (m.length > 1) return ''; }
+    return '';
+  }
   function hash32(str) { var h = 2166136261, i; str = String(str); for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   /* apre la scheda nell'Atlante (best effort: nessun effetto se il modulo non risponde; i dati della Tessera non cambiano) */
   function openInAtlas(id) {

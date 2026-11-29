@@ -43,6 +43,18 @@ with sync_playwright() as p:
     # nome ambiguo / inesistente → nessuna scelta arbitraria
     c, pg = H.boot(b, seed('Nome Inesistente XYZ', ''), 390, 844); H.open_tessera(pg); pg.evaluate(PUT, [PNG, 'id-charles-xavier-fox']); ident(pg); r = pg.evaluate(ROWS)
     ok('nome non risolvibile: monogramma, nessun ritratto altrui, nessun link', r[3]['ico'] != 'ritratto' and not r[3]['eye'], r[3]); c.close()
+    # t9.1 — il ritratto non sceglie mai la variante: continuità/ID, altrimenti fallback
+    def seedpu(ch, pu, ou):
+        s_ = seed(ch, '', {'univ': 'x', 'uid': ou, 'luogo': '', 'lid': ''}); st = json.loads(s_[P + 'tessera-v2']); st['pref']['univ'] = pu; s_[P + 'tessera-v2'] = json.dumps(st); return s_
+    c, pg = H.boot(b, seedpu('Peter Parker', 'uni-earth-96283-raimi-verse', ''), 390, 844); H.open_tessera(pg); pg.evaluate(PUT, [PNG, 'id-peter-parker-garfield']); ident(pg); r = pg.evaluate(ROWS)
+    ok('omonimo: ritratto di un\'ALTRA variante non viene usato (continuità = Raimi)', r[3]['ico'] == 'PP', r[3]); ok('omonimo: continuità risolve su una sola identità (link Atlante)', r[3]['eye'], r[3]); c.close()
+    c, pg = H.boot(b, seedpu('Peter Parker', 'uni-earth-96283-raimi-verse', ''), 390, 844); H.open_tessera(pg); pg.evaluate(PUT, [PNG, 'id-peter-parker-raimi']); ident(pg); r = pg.evaluate(ROWS)
+    ok('omonimo: ritratto della variante della continuità mostrato', r[3]['ico'] == 'ritratto', r[3]); c.close()
+    c, pg = H.boot(b, seedpu('Peter Parker', 'uni-earth-199999-mcu-x', ''), 390, 844); H.open_tessera(pg); pg.evaluate(PUT, [PNG, 'id-peter-parker-garfield']); ident(pg); r = pg.evaluate(ROWS)
+    ok('omonimo senza continuità corrispondente: fallback, nessun ritratto, nessun link', r[3]['ico'] == 'PP' and not r[3]['eye'], r[3])
+    sv = json.loads(pg.evaluate("k=>localStorage.getItem(k)", P + 'tessera-v2')); ok('omonimo: dati salvati non modificati (pref.ch vuoto)', sv['pref']['ch'] == '' and sv['pref']['univ'] == 'uni-earth-199999-mcu-x'); c.close()
+    c, pg = H.boot(b, seed('Peter Parker', 'id-peter-parker-garfield'), 390, 844); H.open_tessera(pg); pg.evaluate(PUT, [PNG, 'id-peter-parker-garfield']); ident(pg); r = pg.evaluate(ROWS)
+    ok('ID canonico salvato: variante esatta con ritratto', r[3]['ico'] == 'ritratto' and r[3]['eye'], r[3]); c.close()
     # coerenza: scelte coerenti → nessuna nota
     c, pg = H.boot(b, seed('Loki', '', {'univ': 'Earth-616', 'uid': 'uni-earth-616', 'luogo': 'Asgard', 'lid': ''}), 390, 844); H.open_tessera(pg); ident(pg)
     ok('universo e luogo coerenti: nessuna nota', pg.locator('.t2-coh').count() == 0); c.close()
