@@ -52,7 +52,7 @@ A_TEMPO = ("Assiduita' (giorni attivi, a tempo)", "att", [5, 14, 30])
 
 def distinti(x, tot, k): return min(tot, round(tot * (1 - math.exp(-x / k))))
 
-def run(nome, P, giorni=365, stagione_capitoli=True, soglie=None, regola='r3', sigilli_stag=10, rapp_sett_max=None):
+def run(nome, P, giorni=365, stagione_capitoli=True, soglie=None, regola='sigilli', sigilli_stag=10, rapp_sett_max=3):
     SG = soglie or SOGLIE
     a = P["gs"] / 7.0
     ini = P.get("iniz", {})
@@ -161,7 +161,7 @@ def run(nome, P, giorni=365, stagione_capitoli=True, soglie=None, regola='r3', s
      "Ultimo capitolo (1 campagna)": min(camp_done.values()) if camp_done else None,
      "Tre su tre (3 Rapporti in un giorno)": first(lambda h: h["perf"] >= 1),
      "Giornate piene (10 giorni 3/3)": at_least("perf", 10),
-     "Nastro completo (5 Ordini)": at_least("ordini", 5),
+     "Nastro completo (4 Ordini)": at_least("ordini", 4),
      "Prima stagione": at_least("stag", 1),
      "Cinque sigilli": at_least("seals", 5),
      "Tre campagne": sorted(camp_done.values())[2] if len(camp_done) >= 3 else None,
@@ -257,17 +257,17 @@ def to_md(res):
 
 def sezione_sigilli():
     """Confronto della regola di Stagione a sigilli (richiesta utente 29/11 16:04) con la regola precedente e due alternative NON applicate."""
-    rows = [("Regola v3 (unità settimanale Rapporti)", dict()), ("**Regola dell'utente (sigilli)**", dict(regola='sigilli')),
-            ("Alt. B (non applicata): Rapporti max 3 sigilli/settimana", dict(regola='sigilli', rapp_sett_max=3)),
-            ("Alt. C (non applicata): 14 sigilli per Stagione", dict(regola='sigilli', sigilli_stag=14))]
-    L = ["## 10. Regola di Stagione a sigilli (richiesta dell'utente, 29/11 16:04) — simulazione, NON implementata\n",
+    rows = [("Regola v3 (unità settimanale Rapporti, superata)", dict(regola='r3')), ("Sigilli senza tetto settimanale (proposta, non adottata)", dict(rapp_sett_max=None)),
+            ("**DEFINITIVA — Opzione B: Rapporti max 1/giorno e 3/settimana**", dict()),
+            ("Alt. C (non adottata): 14 sigilli per Stagione", dict(sigilli_stag=14))]
+    L = ["## 10. Regola di Stagione a sigilli — DECISIONE DEFINITIVA dell'utente (29/11 16:22): Opzione B\n",
          "Sigilli: 3 Rapporti nello stesso giorno (max 1/giorno) · missione classica · sostitutiva · Ordine · capitolo · campagna conclusa; 10 sigilli = Stagione, +500 XP (invariato).\n",
          "| Regola | Profilo | 1ª Stagione | Stagioni/anno | XP da Stagioni/anno | XP totale/anno | Quota Stagioni | Variante Prima | Catalogo |\n|---|---|---|---|---|---|---|---|---|"]
     for nome, kw in rows:
         for n in ("intensivo", "veterano", "regolare", "occasionale"):
             o = run(n, PROFILI[n], **kw); x = o["xp_comp"]
             L.append(f"| {nome} | {n} | giorno {o['prima_stagione']} | {o['stagioni_365']} | {x['stagioni']:,} | {o['xp_totale']:,} | {x['stagioni']/o['xp_totale']*100:.0f}% | giorno {o['variante']} | giorno {o['catalogo']} |")
-    L.append("\n**Squilibri**: con la regola dell'utente il regolare passa da ~19 a ~40 Stagioni/anno (≈ una ogni 9 giorni) e le Stagioni diventano il 43–50% degli XP simulati; ogni Stagione (500 XP) vale più del tetto settimanale di 300 XP dei rinnovabili. Il motivo è che il sigillo dei Rapporti è quasi quotidiano (5 al giorno-attivo-settimana) e pesa da solo metà della Stagione. Tempi di catalogo, Variante Prima e tutte le soglie restano invariati (le Stagioni non sono un requisito di catalogo oltre a «Prima Stagione» e «Due Stagioni»). Nessuna ricompensa è stata modificata: le alternative B/C sono solo numeri per la tua decisione.\n")
+    L.append("\n**Esito della regola definitiva (Opzione B)**: il regolare ottiene ~30 Stagioni/anno (una ogni ~12 giorni; prima ~19) e le Stagioni valgono il 31–48% degli XP simulati (36% per il regolare). Resta il fatto che una Stagione (500 XP) vale più del tetto settimanale di 300 XP dei rinnovabili: è una conseguenza accettata dall'utente, da ricontrollare nel collaudo. Con «Nastro completo» a 4 Ordini il catalogo dell'intensivo si chiude al giorno 28, due giorni sotto l'obiettivo indicativo 30–45 (nessun obbligo: segnalato, non corretto). Gli altri profili restano nei range.\n")
     return "\n".join(L) + "\n"
 
 if __name__ == "__main__":
