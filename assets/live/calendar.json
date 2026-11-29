@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T14:18:00+00:00",
+ "generated_at": "2026-11-29T14:20:52+00:00",
  "items": [
   {
    "category": "film",
@@ -18,18 +18,10 @@
    "key": "tmdb:movie:1003596",
    "kind": "movie",
    "missing": [],
-   "officialDates": [
-    {
-     "channel": "Marvel Entertainment",
-     "date": "2026-12-16",
-     "market": "UK",
-     "title": "Avengers: Doomsday | Final Trailer | In UK Cinemas December 16",
-     "url": "https://www.youtube.com/watch?v=hGaXQ8L_Z28"
-    }
-   ],
+   "officialDates": [],
    "poster": "/6uOkzW0gF1ANWz2flhwXfTUQuLY.jpg",
    "precision": "day",
-   "reason": "Data da TMDB, non confermata da una fonte ufficiale. In post-produzione. Fonti ufficiali per altri mercati, non valide per l Italia: Regno Unito 16 dic 2026",
+   "reason": "Data da TMDB, non confermata da una fonte ufficiale. In post-produzione",
    "signals": [
     "company",
     "keyword"
