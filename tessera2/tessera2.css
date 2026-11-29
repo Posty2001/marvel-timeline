@@ -310,7 +310,7 @@ html:has(#tesseraToggle:checked ~ .tessera-overlay.t2-on) .sidebar { visibility:
 .t2-stage[data-rar="l"] .t2-front::after, .t2-stage[data-rar="l"] .t2-bk::after { opacity: .9; }
 .t2-stage[data-rar="l"] .t2-front::before, .t2-stage[data-rar="l"] .t2-bk::before { box-shadow: inset 0 0 0 1px rgba(255,236,196,.5), inset 0 2px 3px rgba(255,255,255,.16), inset 0 -3px 6px rgba(0,0,0,.4), inset 0 0 26px rgba(246,200,100,.18); }
 @media (prefers-reduced-motion: no-preference) { .t2-front::after, .t2-bk::after { animation: t2Holo 9s ease-in-out infinite alternate; } .t2-static .t2-front::after, .t2-static .t2-bk::after, .t2-paused .t2-front::after, .t2-noanim .t2-front::after { animation: none; } }
-@keyframes t2Holo { to { background-position: 100% 0; } }
+@keyframes t2Holo { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
 .t2-flipping .t2-3d { transition: transform .75s cubic-bezier(.25,.8,.25,1); } .t2-flipping .t2-card { filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); }
 .t2-card { perspective: 1400px; }
 
@@ -394,7 +394,7 @@ html:has(#tesseraToggle:checked ~ .tessera-overlay.t2-on) .sidebar { visibility:
 .t2-tilting .t2-3d { transition-duration: .1s; transition-timing-function: ease-out; }
 .t2-front::before, .t2-bk::before {
   background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, rgba(0,0,0,0) 1px 3px),            /* microtexture metallica spazzolata */
+    repeating-linear-gradient(90deg, rgba(255,255,255,.009) 0 1px, rgba(0,0,0,0) 1px 5px),            /* microtexture metallica: appena percepibile (t8) */
     radial-gradient(120% 70% at 12% 0%, rgba(255,255,255,.13), rgba(255,255,255,0) 55%),               /* luce di taglio dall'alto */
     linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 22%, rgba(0,0,0,0) 66%, rgba(0,0,0,.26) 100%);
   box-shadow: inset 0 0 0 1px rgba(255,236,196,.34), inset 0 0 0 3px rgba(0,0,0,.35), inset 0 0 0 4px rgba(255,236,196,.1), inset 0 3px 4px rgba(255,255,255,.12), inset 0 -4px 7px rgba(0,0,0,.45), inset 0 0 26px rgba(0,0,0,.3);
@@ -417,3 +417,8 @@ html:has(#tesseraToggle:checked ~ .tessera-overlay.t2-on) .sidebar { visibility:
 .t2-grid-ct > .t2-ct { break-inside: avoid; -webkit-column-break-inside: avoid; margin: 0 0 .55rem; width: 100%; box-sizing: border-box; }
 @media (min-width: 768px) and (min-height: 600px) { .t2-grid-ct { column-count: auto; column-width: 176px; column-gap: .75rem; } .t2-grid-ct > .t2-ct { margin-bottom: .75rem; }
   .t2-fbar { position: sticky; top: calc(max(0px, env(safe-area-inset-top, 0px)) + 112px); z-index: 28; background: var(--t2-bg); padding: .35rem 0; } }
+
+/* ===== t8 (release candidate): riflesso olografico solo transform (compositor), focus ovunque, microtexture discreta ===== */
+.t2-front::after, .t2-bk::after { inset: 0 -100%; width: auto; background: linear-gradient(115deg, transparent 40%, rgba(255,120,200,.20) 44%, rgba(120,220,255,.24) 49%, rgba(255,235,150,.22) 54%, transparent 59%); background-size: 100% 100%; background-position: 0 0; transform: translateX(calc(var(--hxn, 0) * 12%)); transition: transform .12s linear; }
+.t2-tilting .t2-front::after, .t2-tilting .t2-bk::after { animation: none; }
+.t2 summary:focus-visible, .t2 [role="button"]:focus-visible, .t2 a:focus-visible, .t2 select:focus-visible, .t2 textarea:focus-visible, .t2-back:focus-visible, .t2-ct-main:focus-visible, .t2-tile:focus-visible { outline: 2px solid var(--t2-amb); outline-offset: 2px; }

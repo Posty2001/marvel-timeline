@@ -143,8 +143,8 @@
   function bindTilt(box) {
     if (box._tl) return; box._tl = 1; var down = null, moved = false;
     function c3() { return box.querySelector('.t2-3d'); }
-    function tilt(e) { var c = c3(); if (!c || side !== 'front' || !tiltOn()) return; var r = box.getBoundingClientRect(); var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; stage.classList.add('t2-tilting'); stage.style.setProperty('--hx', Math.round(Math.max(0, Math.min(1, px)) * 100) + '%'); stage.style.setProperty('--hy', Math.round(Math.max(0, Math.min(1, py)) * 100) + '%'); c.style.transform = 'rotateX(' + ((py - .5) * -9).toFixed(1) + 'deg) rotateY(' + ((px - .5) * 12).toFixed(1) + 'deg)'; }
-    function rest() { var c = c3(); if (c) c.style.transform = ''; stage.classList.remove('t2-tilting'); }
+    function tilt(e) { var c = c3(); if (!c || side !== 'front' || !tiltOn()) return; var r = box.getBoundingClientRect(); var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; stage.classList.add('t2-tilting'); stage.style.setProperty('--hx', Math.round(Math.max(0, Math.min(1, px)) * 100) + '%'); stage.style.setProperty('--hxn', ((Math.max(0, Math.min(1, px)) - .5) * 2).toFixed(2)); stage.style.setProperty('--hy', Math.round(Math.max(0, Math.min(1, py)) * 100) + '%'); c.style.transform = 'rotateX(' + ((py - .5) * -9).toFixed(1) + 'deg) rotateY(' + ((px - .5) * 12).toFixed(1) + 'deg)'; }
+    function rest() { var c = c3(); if (c) c.style.transform = ''; stage.classList.remove('t2-tilting'); stage.style.removeProperty('--hxn'); }
     box.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY }; moved = false; tilt(e); });
     box.addEventListener('pointermove', function (e) { if (down && (Math.abs(e.clientX - down.x) > 6 || Math.abs(e.clientY - down.y) > 6)) moved = true; if (down || e.pointerType === 'mouse') tilt(e); });
     box.addEventListener('pointerup', function () { var tap = down && !moved; down = null; rest(); if (tap) flip(); });
@@ -559,8 +559,17 @@
   function hash32(str) { var h = 2166136261, i; str = String(str); for (i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   /* apre la scheda nell'Atlante (best effort: nessun effetto se il modulo non risponde; i dati della Tessera non cambiano) */
   function openInAtlas(id) {
-    try { var tab = $('appTabAtlante'); if (tab) tab.click(); } catch (e) {} var n = 0;
-    (function tryGo() { n++; try { if (W.tvaA3 && W.tvaA3.go) { W.tvaA3.go(id); return; } } catch (e) {} if (n < 12) W.setTimeout(tryGo, 400); })();
+    try { var tab = $('appTabAtlante'); if (tab) tab.click(); } catch (e) {} var n = 0, asked = false, banner = false;
+    (function tryGo() {
+      n++;
+      try {
+        if (W.tvaA3 && W.tvaA3.go) { W.tvaA3.go(id); return; }
+        /* TVA Atlas (A3) è lazy: l'API ufficiale lo carica se la preferenza «v2» è attiva; altrimenti si passa dal banner «TVA Atlas» già presente nella Home classica */
+        if (!asked && W.tvaAtlasOpen) { asked = true; if (W.tvaAtlasOpen(id)) return; }
+        if (!banner) { var bn = D.querySelector('.a3-ban'); if (bn) { banner = true; bn.click(); } }
+      } catch (e) {}
+      if (n < 24) W.setTimeout(tryGo, 400);
+    })();
   }
   function secIdentita(b) {
     if (!AT) loadAtlas(function (ok) { if (ok && sec === 'identita' && !draft) renderPanel(); });
@@ -591,6 +600,7 @@
   function renderPanel() {
     if (!panel) return; var keep = OV.scrollTop; panel.textContent = ''; var b = el('div', 't2-sec'); panel.appendChild(b);
     try { ({ tessera: secTessera, carriera: secCarriera, atelier: secAtelier, collezione: secCollezione, identita: secIdentita })[sec](b); } catch (e) { b.appendChild(el('p', 't2-dim', 'Sezione momentaneamente non disponibile.')); if (W.console) W.console.error('Tessera TVA 3.0:', e); }
+    Array.prototype.forEach.call(panel.querySelectorAll('input.t2-in'), function (i) { i.setAttribute('autocomplete', 'off'); i.setAttribute('spellcheck', 'false'); });
     if (sec !== 'tessera') { try { OV.scrollTop = keep; } catch (e) {} }
   }
   function applyMode() {

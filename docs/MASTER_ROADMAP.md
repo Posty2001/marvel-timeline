@@ -458,3 +458,7 @@ Base t6 (`5833f6c`). 7 sfondi riscritti + scala Il Vuoto, finiture carta e rifle
 
 ### Storico — Agent Skills grafiche e TVA Design System (29/11/2026)
 Installate in `.claude/skills/`: `tva-design-system` (personalizzata), `frontend-design`, `webapp-testing`, `ui-ux-pro-max`, `web-design-guidelines` (0 €, licenze Apache-2.0/MIT, v. `docs/AGENT_SKILLS_VALUTAZIONE.md`). Strumenti: `visual_check.py`, `compare_shots.py`, `tokens_audit.py`; rubrica a 10 criteri. Obbligo registrato in `CLAUDE.md` (uso per ogni attività grafica; aggiornamento di TVA Design System dopo ogni macro-fase approvata). Nessuna modifica a interfaccia, dati, funzionalità o produzione. Tessera TVA 3.0 resta in attesa di approvazione definitiva.
+
+
+### Storico — Tessera TVA 3.0 Release Candidate t8 (29/11, `20261129-0230-t8rc`)
+Base t7. Microtexture carta ridotta (0,028→0,009, passo 5 px), riflesso olografico solo transform, **link Passaporto→Atlante corretto** (`tvaA3` lazy: ora via `tvaAtlasOpen`/banner; Atlante invariato), focus visibile esteso. **Rankings N1: causa = test troppo stretto** (feed TVA Live richiesto all'avvio dal modulo Live); corretta solo la whitelist del test, Rankings 77/77. Esiti: T0 56/56, censimento OK, core 12, UI 110/110, a5 46 + a5_ui 17, a7 110, db_integrazione 24, db 18, verifiche sintetiche (ritratto, Atlante, persistenza, 9 larghezze, Atelier 214 ms) OK. Report `docs/TESSERA_TVA_3_0_T8_RC_REPORT.md`. In attesa di collaudo Apple e approvazione; Missioni ed Evolution NON avviate; non dichiarare «completata».

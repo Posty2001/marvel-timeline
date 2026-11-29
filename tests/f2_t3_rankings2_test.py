@@ -129,7 +129,7 @@ with sync_playwright() as p:
     ck(pg.evaluate("getComputedStyle(document.querySelector('.rk-btn')).transitionDuration")in('0s','0s, 0s'),'M1 prefers-reduced-motion: nessuna transizione'); c.close()
     # ---- E) assenza di rete esterna, nessuna dipendenza CDN ----
     c=newctx(b); pg=c.new_page(); reqs=[]; pg.on('request',lambda r:reqs.append(r.url)); enter(pg,base); pg.evaluate("tvaRankingsUI.open()"); pg.wait_for_timeout(1000)
-    ext=[u for u in reqs if not u.startswith(base) and not u.startswith('data:') and not u.startswith('blob:') and 'fonts.g' not in u and 'tmdb' not in u and 'gstatic' not in u and 'firebase' not in u.lower() and 'googleapis' not in u]
+    ext=[u for u in reqs if not u.startswith(base) and not u.startswith('data:') and not u.startswith('blob:') and 'fonts.g' not in u and 'tmdb' not in u and 'gstatic' not in u and 'firebase' not in u.lower() and 'googleapis' not in u and 'tva-live-scheduler/v1/' not in u]  # feed TVA Live: richiesto all'avvio dal modulo Live (index.html), non da Rankings
     ck(not ext,'N1 nessuna nuova dipendenza esterna aperta da Rankings',ext[:3]); c.close()
     b.close()
 srv.terminate(); shutil.rmtree(tmp,ignore_errors=True); summary()
