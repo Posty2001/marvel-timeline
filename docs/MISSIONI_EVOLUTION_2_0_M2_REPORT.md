@@ -1,4 +1,15 @@
-# M2 «Campagne» — report funzionale e grafico (build 20261129-2300-m2b)
+# M2 «Campagne» — report funzionale e grafico (build 20261129-2330-m2c)
+
+Stato: in TEST, in attesa di collaudo Apple e approvazione. Non dichiarata «completata». M0/M1 non congelate. M3 non avviata. **m2c = m2b (revisione grafica) + correzione del bug «personaggio preferito» emerso nel collaudo reale; nessuno ZIP intermedio.**
+
+## Bug collaudo reale: personaggio preferito del Passaporto (causa radice e correzione)
+- **Sintomo:** scegliendo un personaggio nel Passaporto continuava a comparire il valore precedente (Charles Xavier).
+- **Causa radice (riprodotta con test rosso):** `tvaIdentity.get()` restituiva `fav-char || identity.ch`, cioè lo specchio del profilo classico aveva SEMPRE la precedenza. La scelta del Passaporto (`set({ch},{fromTessera:true})`) salvava solo `identity-v1` e non riscriveva `fav-char` (il flag `fromTessera` serviva a evitare il ciclo col selettore classico ma escludeva anche la Tessera); inoltre il selettore classico accetta solo i nomi del suo elenco, quindi per nomi d'Atlante diversi lo specchio non poteva essere allineato. Valeva per qualsiasi personaggio e anche per lo svuotamento.
+- **Correzione generale (nessun caso speciale):** l'identità condivisa è la fonte canonica; `fav-char` resta specchio legacy usato solo se l'identità non ha valore e non è stata svuotata esplicitamente. `set({ch})` marca la scelta come esplicita (`chx:1`, additivo, anche nel validatore di importazione e nel profilo/backup) e riallinea lo specchio quando il nome esiste nell'elenco classico; il selettore classico usa `fromClassic` (nessun ciclo). Nessun dato cancellato o azzerato; i dati già divergenti (identità = nuova scelta, specchio = vecchio) tornano corretti senza riscritture. Design della Tessera invariato.
+- **Verificato** (`tests/tessera_pref_ch_test.py`, 13 controlli, rosso sul codice precedente: 10 FAIL; verde ora): salvataggio e visibilità immediata, nomi dentro/fuori dall'elenco classico, specchio non corrotto, persistenza dopo ricarica, secondo cambio, selettore classico, svuotamento, dati legacy divergenti, esportazione (`identity.ch`+`chx`) e importazione/ripristino, nessun errore. Guardie: T0 56/56, censimento, tessera2 core/UI 110, identità F2B (24/54/48), migrazione F2 21/21, `friends_release` (whitelist delle chiavi M0/M1 resa coerente: i due FAIL erano preesistenti, dovuti a `missioni-v2*` e `live-state-v1`).
+- **Limite noto:** per un nome d'Atlante fuori dall'elenco classico, la vista classica della Tessera può mostrare ancora il vecchio specchio finché non si sceglie lì un personaggio; Passaporto, carta, profilo e Friends usano l'identità canonica.
+
+## Report m2b
 
 Stato: in TEST, in attesa di collaudo Apple e approvazione. Non dichiarata «completata». M0/M1 non congelate (attesa conferma dati reali). M3 non avviata. Decisioni funzionali approvate il 29/11 20:33; grafica 2100-m2 NON approvata (7/10) → revisione profonda in m2b.
 

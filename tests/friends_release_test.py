@@ -1,5 +1,5 @@
 # TVA Friends - controlli pre-rilascio: cloud disattivato a runtime, F-A2/F-A3 spenti, import/export sicuri, file alterati rifiutati.
-import json,re,os,sys,socket,subprocess,time,base64,tempfile
+import re, json,re,os,sys,socket,subprocess,time,base64,tempfile
 ROOT=os.environ.get('TVA_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def freeport():
     s=socket.socket(); s.bind(('127.0.0.1',0)); p=s.getsockname()[1]; s.close(); return p
@@ -41,7 +41,7 @@ def st(pg): return pg.evaluate("(k)=>localStorage.getItem(k)",KEY) or '{}'
 def imp(pg,c):
     pg.evaluate("()=>{const d=document.getElementById('tfImp'); if(d) d.open=true}")
     pg.fill('#tfImpText',c); pg.click('#tfImpBtn'); pg.wait_for_timeout(250); return pg.inner_text('#tfToast')
-def others(pg): return {k:v for k,v in pg.evaluate("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o}").items() if k not in (KEY,'marvel-ultimate-timeline-auto-backup','marvel-ultimate-timeline-user-name','marvel-ultimate-timeline-fav-char','marvel-ultimate-timeline-identity-v1','marvel-ultimate-timeline-identity-premigration-v1','marvel-ultimate-timeline-tessera-id')}  # Friends 2.0: nome/personaggio/identity sono l'identita' condivisa con la Tessera (per design)
+def others(pg): return {k:v for k,v in pg.evaluate("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o}").items() if not re.search(r'-(missioni-v2(-bak|-oggi)?|live-state-v1)$', k) and k not in (KEY,'marvel-ultimate-timeline-auto-backup','marvel-ultimate-timeline-user-name','marvel-ultimate-timeline-fav-char','marvel-ultimate-timeline-identity-v1','marvel-ultimate-timeline-identity-premigration-v1','marvel-ultimate-timeline-tessera-id')}  # Friends 2.0: nome/personaggio/identity sono l'identita' condivisa con la Tessera (per design)
 html=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
 ck('var CLOUD_ENABLED = false;' in html and 'var ACCT_SYNC_ENABLED = false;' in html,'build: CLOUD_ENABLED=false e ACCT_SYNC_ENABLED=false')
 with sync_playwright() as p:
