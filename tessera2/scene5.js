@@ -346,6 +346,21 @@
       o += sparkle(cx - 8, 62, 7, '#fff', 3, 0) + sparkle(cx + 6, 150, 6, '#4fd0ff', 3.6, 1.2);
       return svg(rg(u + 'bg', [[0, '#0e2430'], [.6, '#081018'], [1, '#030609']], .5, .5, .9) + rg(u + 'g1', [[0, '#4fd0ff', .3], [1, '#4fd0ff', 0]]) + vgDef(u, .6), o + vignette(u));
     },
+
+    /* ---- M3 · Variante Prima (ricompensa esclusiva del mandato leggendario): anello a quattro archi con i colori delle specializzazioni, rombo d'oro, onde e polvere di luce ---- */
+    'variante-prima': function (u) {
+      var R = rng(64), o = '', i, cx = 160, cy = 100, cols = ['#E3C79B', '#4fd0ff', '#b48ae0', '#ff5c5f'];
+      o += '<rect width="320" height="200" fill="url(#' + u + 'bg)"/>' + glow(u, 'g1', 160, 100, 130, '', 1);
+      for (i = 0; i < 3; i++) o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (52 + i * 26) + '" fill="none" stroke="#E3C79B" stroke-opacity=".28" stroke-width=".8"' + an('t2a-ripple', 5.5 + i, i * 1.5, 'center') + '/>';
+      var ring = '';
+      for (i = 0; i < 4; i++) { var a0 = -Math.PI / 2 + i * Math.PI / 2 + .13, a1 = -Math.PI / 2 + (i + 1) * Math.PI / 2 - .13, r = 46; ring += '<path d="M' + n1(cx + r * Math.cos(a0)) + ' ' + n1(cy + r * Math.sin(a0)) + 'A' + r + ' ' + r + ' 0 0 1 ' + n1(cx + r * Math.cos(a1)) + ' ' + n1(cy + r * Math.sin(a1)) + '" fill="none" stroke="' + cols[i] + '" stroke-width="9" stroke-linecap="round" stroke-opacity=".92"/>'; }
+      o += '<g' + an('t2a-spin', 90, 0, cx + 'px ' + cy + 'px') + '>' + ring + '</g>';
+      o += '<circle cx="' + cx + '" cy="' + cy + '" r="64" fill="none" stroke="#f6dc9c" stroke-opacity=".5" stroke-width="1" stroke-dasharray="1.5 5" stroke-linecap="round"/>';
+      o += '<g' + an('t2a-pulse', 4.5, 0, cx + 'px ' + cy + 'px') + '><path d="M' + cx + ' ' + (cy - 20) + 'L' + (cx + 17) + ' ' + cy + 'L' + cx + ' ' + (cy + 20) + 'L' + (cx - 17) + ' ' + cy + 'Z" fill="#E3C79B" stroke="#f6dc9c" stroke-width="1.6" stroke-linejoin="round"/><path d="M' + cx + ' ' + (cy - 11) + 'L' + (cx + 8) + ' ' + cy + 'L' + cx + ' ' + (cy + 11) + 'L' + (cx - 8) + ' ' + cy + 'Z" fill="#fff" fill-opacity=".55"/></g>';
+      for (i = 0; i < 20; i++) o += '<circle cx="' + n1(R() * 320) + '" cy="' + n1(R() * 200) + '" r="' + n1(.5 + R() * 1) + '" fill="' + cols[i % 4] + '" fill-opacity="' + n1(.35 + R() * .45) + '"' + an('t2a-rise', 6 + R() * 5, R() * 6) + '/>';
+      o += sparkle(cx, cy - 46, 7, '#fff', 3.2, 0) + sparkle(cx + 46, cy, 6, '#4fd0ff', 3.8, 1) + sparkle(cx, cy + 46, 6, '#b48ae0', 3.4, 2) + sparkle(cx - 46, cy, 6, '#ff5c5f', 4, .6);
+      return svg(rg(u + 'bg', [[0, '#241a0c'], [.6, '#100b06'], [1, '#040302']], .5, .5, .9) + rg(u + 'g1', [[0, '#E3C79B', .28], [1, '#E3C79B', 0]]) + vgDef(u, .6), o + vignette(u));
+    },
   };
   W.tvaT2Scenes5 = { scene: function (id, uid) { var f = N[id]; return f ? f('t2s' + (uid || '') + id.replace(/[^a-z]/g, '').slice(0, 6)) : ''; }, ids: Object.keys(N) };
 })(window);

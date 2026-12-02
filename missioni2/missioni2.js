@@ -18,14 +18,17 @@
       if (!r.ev.length && !forza && !aperto && cnt % 12 !== 0 && giorno === giornoVisto && lastView && lastView.pronto === r.ctx.pronto) return null;
       giornoVisto = giorno;
       var cr = W.tvaCamp && r.ctx.camp ? W.tvaCamp.tick(M, st, r.ctx.camp, r.ev, now) : null;   /* M2: Campagne (prima dell'engine: `campCap` alimenta la sostitutiva S3) */
+      var er = W.tvaEvo && r.ctx.evo ? W.tvaEvo.tick(M, st, r.ctx.evo, r.ev, now) : null;   /* M3: Evolution (specializzazioni, mandati, leggendari): sola registrazione nel registro permanente */
       var evs = cr && cr.eventi.length ? r.ev.concat(cr.eventi) : r.ev;
       var res = E.tick(M, st, r.ctx, evs, now);
       if (cr && (cr.cambiato || cr.crediti.length)) { res.cambiato = true; res.crediti = res.crediti.concat(cr.crediti); }
+      if (er && (er.cambiato || er.crediti.length)) { res.cambiato = true; res.crediti = res.crediti.concat(er.crediti); }
       if (res.cambiato || res.crediti.length) M.save(st);
       if (r.ev.length) W.tvaM1Segnali.invalida();
       lastView = E.vista(M, st, r.ctx, now);
       if (res.crediti.length) { notifica(res.crediti); try { W.dispatchEvent(new CustomEvent('tva:m1-xp')); } catch (e) {} }
       if (cr && cr.crediti.length) { try { D.dispatchEvent(new CustomEvent('tva:campagne', { detail: { crediti: cr.crediti } })); } catch (e) {} if (W.tvaCampUI) W.tvaCampUI.dopoTick(cr.crediti); }
+      if (er && er.crediti.length) { try { D.dispatchEvent(new CustomEvent('tva:evolution', { detail: { crediti: er.crediti } })); } catch (e) {} if (W.tvaEvoUI) W.tvaEvoUI.dopoTick(er.crediti); }
       if (aperto) disegna(lastView);
       return res;
     } catch (e) { return null; } finally { busy = false; }
@@ -84,7 +87,7 @@
   var tab = 'oggi';
   function tabBar() {   /* Oggi | Campagne (Stagione ed Evoluzione arriveranno con le macro-fasi successive: nessuno slot vuoto) */
     var n = el('nav', 'm2-tabs'); n.setAttribute('aria-label', 'Sezioni della Centrale Operazioni');
-    [['oggi', 'Oggi'], ['camp', 'Campagne']].forEach(function (x) { var b = el('button', 'm2-tab' + (tab === x[0] ? ' on' : ''), x[1]); b.type = 'button'; b.setAttribute('aria-pressed', tab === x[0] ? 'true' : 'false'); b.addEventListener('click', function () { if (tab !== x[0]) { tab = x[0]; if (lastView) disegna(lastView); ov.scrollTop = 0; } }); n.appendChild(b); });
+    [['oggi', 'Oggi'], ['camp', 'Campagne']].concat(W.tvaEvoUI ? [['evo', 'Evoluzione']] : []).forEach(function (x) { var b = el('button', 'm2-tab' + (tab === x[0] ? ' on' : ''), x[1]); b.type = 'button'; b.setAttribute('aria-pressed', tab === x[0] ? 'true' : 'false'); b.addEventListener('click', function () { if (tab !== x[0]) { tab = x[0]; if (lastView) disegna(lastView); ov.scrollTop = 0; } }); n.appendChild(b); });
     return n;
   }
   function disegna(v) {
@@ -93,9 +96,11 @@
     var tt = el('div', 'm2-tt'); tt.appendChild(el('div', 'm2-kick', dataIt(v.day) + ' · settimana ' + v.week.split('-W')[1])); tt.appendChild(el('div', 'm2-ttl', 'Oggi'));
     var wx = el('div', 'm2-wxp' + (v.tetto.restanti <= 0 ? ' full' : '')); wx.setAttribute('role', 'progressbar'); wx.setAttribute('aria-valuenow', String(v.tetto.usati)); wx.setAttribute('aria-valuemax', String(v.tetto.max)); wx.setAttribute('aria-label', 'XP settimanali delle missioni: ' + v.tetto.usati + ' su ' + v.tetto.max + '. Oltre il tetto le missioni restano completabili con 0 XP.');
     var wl = el('span', null); wl.appendChild(el('b', null, String(v.tetto.usati))); wl.appendChild(D.createTextNode('/' + v.tetto.max + ' XP')); wx.appendChild(wl); var bar = el('s'), bi = el('i'); bi.style.width = Math.min(100, Math.round(v.tetto.usati / v.tetto.max * 100)) + '%'; bar.appendChild(bi); wx.appendChild(bar);
-    top.appendChild(back); top.appendChild(tt); if (tab !== 'camp') top.appendChild(wx); body.appendChild(top);   /* il tetto settimanale riguarda Rapporti/Ordine/sostitute, non le Campagne */
+    top.appendChild(back); top.appendChild(tt); if (tab === 'oggi') top.appendChild(wx); body.appendChild(top);   /* il tetto settimanale riguarda Rapporti/Ordine/sostitute, non le Campagne */
     if (tab === 'camp' && W.tvaCampUI) tt.lastChild.textContent = 'Campagne';
+    if (tab === 'evo' && W.tvaEvoUI) tt.lastChild.textContent = 'Evoluzione';
     body.appendChild(tabBar());
+    if (tab === 'evo' && W.tvaEvoUI) { W.tvaEvoUI.disegna(body, { st: M.load(), ctx: ultimoCtx, refresh: function () { if (lastView) disegna(lastView); } }); return; }
     if (tab === 'camp' && W.tvaCampUI) { W.tvaCampUI.disegna(body, { st: M.load(), ctx: ultimoCtx, refresh: function () { if (lastView) disegna(lastView); } }); return; }
     if (v.orologio === 'regressione' || v.orologio === 'riancorato') body.appendChild(el('div', 'm2-note', 'Orologio del dispositivo modificato: i crediti restano al sicuro e nessuno viene duplicato.'));
     var grid = el('div', 'm2-grid'), colA = el('div', 'm2-col'), colB = el('div', 'm2-col'); grid.appendChild(colA); grid.appendChild(colB); body.appendChild(grid);
@@ -141,7 +146,7 @@
     if (ov) return; ov = el('div', 'm2-ov'); ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Centrale Operazioni'); body = el('div', 'm2-in'); ov.appendChild(body); D.body.appendChild(ov);
     D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov && !ov.hidden) chiudi(); });
   }
-  function apri(t) { if (t === 'camp' || t === 'oggi') tab = t; costruisci(); tick(); ov.hidden = false; D.documentElement.style.overflow = 'hidden'; if (lastView) disegna(lastView); var b = ov.querySelector('.m2-x'); if (b) b.focus(); }
+  function apri(t) { if (t === 'camp' || t === 'oggi' || t === 'evo') tab = t; costruisci(); tick(); ov.hidden = false; D.documentElement.style.overflow = 'hidden'; if (lastView) disegna(lastView); var b = ov.querySelector('.m2-x'); if (b) b.focus(); }
   function chiudi() { if (ov) ov.hidden = true; D.documentElement.style.overflow = ''; }
 
   function ingresso() {   /* scheda di accesso in cima al pannello Missioni della Centrale TVA (additiva) */

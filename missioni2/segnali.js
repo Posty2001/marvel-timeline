@@ -289,6 +289,32 @@
     return { ev: ev, ctx: contesto(c, st) };
   }
   /* dati reali per le Campagne (M2): sola lettura dello stato già letto; nessuna rete */
+  /* ---------- M3 · Evolution: contatori reali in SOLA LETTURA (nessuna scrittura; le registrazioni monotone le fa tvaEvo nel registro permanente) ---------- */
+  function arcadeCompletati() {   /* Arcade non ha un registro cumulativo: si leggono i salvataggi esistenti. Definizione operativa di «completato» (da approvare): Who Am I = sfida vinta; Time Crisis = sfida con punteggio; Escape = episodio con 4 enigmi risolti; Draft = partita conclusa. Solo prestigio, mai XP. */
+    var out = [], L = 0, i, k, v;
+    try { L = W.localStorage.length; } catch (e) { return out; }
+    for (i = 0; i < L && i < 4000; i++) {
+      try { k = W.localStorage.key(i) || ''; } catch (e) { continue; }
+      var m = null;
+      if (k.indexOf('tva-who-daily-v1-') === 0) { v = rd(k); m = isObj(v) && v.won === true ? { g: 'who-am-i', id: k.slice(17, 40) } : null; }
+      else if (k.indexOf('tva-crisis-daily-v1:') === 0) { v = rd(k); m = isObj(v) && Number.isInteger(v.score) && v.score > 0 ? { g: 'time-crisis', id: k.slice(20, 43) } : null; }
+      else if (k.indexOf('tva-escape-v2:') === 0) { v = rd(k); var sv = isObj(v) && isObj(v.solved) ? v.solved : v; m = isObj(sv) && Object.keys(sv).filter(function (x) { return sv[x] === true; }).length >= 4 ? { g: 'escape', id: k.slice(14, 40).replace(/[^a-z0-9-]/gi, '').toLowerCase() || 'ep' } : null; }
+      if (m && /^[A-Za-z0-9._-]{1,30}$/.test(m.id)) out.push(m);
+    }
+    var d = rd('tva-draft-save-v2'); if (isObj(d) && d.phase === 'done' && typeof d.seed === 'string' && d.seed) out.push({ g: 'draft', id: hash8(d.seed) });
+    return out;
+  }
+  function evoCtx(c, M, pronto) {
+    var T = M ? M.tit : {}, vis = Object.keys(c.vis).filter(function (n) { return T[n]; }), sag = {}; vis.forEach(function (n) { sag[T[n].sagaH] = 1; });
+    var elig = M ? M.eligSet : {}, esp = {}; Object.keys(c.esp).forEach(function (id) { var k = M && M.red[id] || id; if (elig[k]) esp[k] = 1; });
+    var un = M ? visitedUnis(c.esp, M) : {}, rel = Object.keys(c.rel);
+    var q = []; c.hist.forEach(function (g) { if (validaQuiz(g)) q.push(g.ts); });
+    var mondi = []; if (mondo.quiz && mondo.quiz.worlds) mondo.quiz.worlds.forEach(function (w) { if (w.levels.some(function (l) { return (c.pl[l.id] || 0) > 0; })) mondi.push(w.id); });
+    var at = rd('tva-atlante-v2'), uniDone = isObj(at) ? keys(at.uni).slice(0, 400) : [];
+    return { pronto: !!pronto, tit: vis.length, sag: Object.keys(sag).length, nota: Object.keys(c.nota).filter(function (n) { return T[n]; }).length, voto: Object.keys(c.voto).filter(function (n) { return T[n]; }).length,
+      ep: Object.keys(c.epv).length, dos: Object.keys(esp).length, uni: Object.keys(un).length, rel: rel.length, quiz: q, mondi: mondi, arcade: arcadeCompletati(), uniDone: uniDone,
+      confrontoPrima: !!(isObj(at) && isObj(at.ric) && at.ric['primo-confronto']) };
+  }
   function campCtx(c, M, pronto) {
     var T = M ? M.tit : {};
     return { pronto: pronto !== undefined ? pronto : (!!M && mondo.fine), vis: c.vis, esp: c.esp, app: M ? M.app : {}, elig: M ? M.eligSet : {}, red: M ? M.red : {}, hubTit: M ? M.hubTit : {}, tit: T, nomeTit: function (n) { return T[n] ? T[n].nome : n; } };
@@ -299,7 +325,7 @@
     if (!cacheCtx || now - cacheT > 15000 || cacheDay !== today() || cachePronto !== !!pronto) { var d = disponibilita(c, st); cacheCtx = d; cacheT = now; cacheDay = today(); cachePronto = !!pronto; }   /* mai una disponibilità calcolata prima che i dati reali fossero caricati */
     var T = M ? M.tit : {};
     var Wn = { nomeTit: function (n) { return T[n] ? T[n].nome : n; }, nomeUni: function (u) { return M && M.unis[u] ? M.unis[u] : u; }, nomeSaga: function (h) { return M && M.nomeSaga[h] || 'saga'; } };
-    return { pronto: !!pronto, av: cacheCtx.av, cls: cacheCtx.cls, saghe: cacheCtx.saghe, W: Wn, camp: campCtx(c, M, !!pronto) };
+    return { pronto: !!pronto, av: cacheCtx.av, cls: cacheCtx.cls, saghe: cacheCtx.saghe, W: Wn, camp: campCtx(c, M, !!pronto), evo: evoCtx(c, M, !!pronto && !!(M && M.atl)) };
   }
   function emit(e) { if (e && typeof e.k === 'string' && typeof e.id === 'string') coda.push({ k: e.k, id: String(e.id).slice(0, 120), g: isObj(e.g) ? e.g : {} }); }
   function invalida() { cacheCtx = null; }

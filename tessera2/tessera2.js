@@ -57,7 +57,7 @@
   function led() { try { return JSON.parse(W.localStorage.getItem('marvel-ultimate-timeline-missioni-v2') || 'null'); } catch (e) { return null; } }   /* registro delle Campagne (M2): sola lettura */
   function snap() {
     var x = W.marvelXpInfo || {}, all = D.querySelectorAll('.watch-check'), done = D.querySelectorAll('.watch-check:checked').length, L = led();
-    return { campSpider: C.campDone(L, 'spider-verse') ? 1 : 0, campOltre: C.campDone(L, 'oltre-il-tempo') ? 1 : 0, level: typeof x.livello === 'number' ? x.livello : null, pct: all.length ? Math.round(done / all.length * 100) : null, dossier: atCounts ? atCounts.dossier : null, uni: atCounts ? atCounts.uni : null, spider: atCounts ? atCounts.spider : null };
+    return { campSpider: C.campDone(L, 'spider-verse') ? 1 : 0, campOltre: C.campDone(L, 'oltre-il-tempo') ? 1 : 0, evoVP: C.campDone(L, 'evo-leg-variante-prima') ? 1 : 0, level: typeof x.livello === 'number' ? x.livello : null, pct: all.length ? Math.round(done / all.length * 100) : null, dossier: atCounts ? atCounts.dossier : null, uni: atCounts ? atCounts.uni : null, spider: atCounts ? atCounts.spider : null };
   }
   var toastT = 0;
   function toast(msg) { var t = $('t2Toast'); if (!t) return; t.textContent = msg; t.classList.add('on'); W.clearTimeout(toastT); toastT = W.setTimeout(function () { t.classList.remove('on'); }, 3800); }

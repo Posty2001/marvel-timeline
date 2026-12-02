@@ -20,7 +20,9 @@
     { id: 'infinito', n: 'Infinito', cond: { k: 'pct', n: 100 } },
     /* M2 (30/11): ricompense esclusive delle Campagne — sblocco retroattivo e permanente alla conclusione della campagna (nessun XP) */
     { id: 'rete-di-ragnatele', n: 'Rete di Ragnatele', cond: { k: 'campSpider', n: 1 } },
-    { id: 'orologio-spezzato', n: 'Orologio Spezzato', cond: { k: 'campOltre', n: 1 } }
+    { id: 'orologio-spezzato', n: 'Orologio Spezzato', cond: { k: 'campOltre', n: 1 } },
+    /* M3 (29/11): ricompensa esclusiva del mandato leggendario Variante Prima — sblocco retroattivo e permanente (nessun XP) */
+    { id: 'variante-prima', n: 'Variante Prima', cond: { k: 'evoVP', n: 1 } }
   ];
   var BG_BY = {}; BGS.forEach(function (b) { BG_BY[b.id] = b; });
   var CATEGORIES = ['carta', 'identita', 'rango', 'titolo', 'preferiti', 'statistiche', 'emblemi', 'vetrina'];   /* D6: controlli di visibilità (predisposizione, nessuna rete) */
@@ -41,7 +43,7 @@
   function gLocked(kind, id) { var G = root.tvaCampGuard; return !!(G && G.locked(kind, id)); }
   function validItem(it) {
     if (!isObj(it)) return null;
-    if (it.t === 'emblema') { var n = Number(String(it.id).replace(/^e/, '')); return isFinite(n) && n >= 0 && n < 60 && Math.floor(n) === n ? { t: 'emblema', id: 'e' + n } : null; }
+    if (it.t === 'emblema') { var n = Number(String(it.id).replace(/^e/, '')); return isFinite(n) && n >= 0 && n < 64 && Math.floor(n) === n ? { t: 'emblema', id: 'e' + n } : null; }
     if ((it.t === 'badge' || it.t === 'ricompensa') && typeof it.id === 'string' && ITEM_ID.test(it.id)) return { t: it.t, id: it.id };
     return null;
   }
@@ -82,7 +84,7 @@
     BGS.forEach(function (b) { if (isFree(b) || out.sbloccati[b.id]) return; var r = evalCond(b.cond, snap); if (r.ok) { out.sbloccati[b.id] = today; newly.push(b.id); } });
     return { state: out, newly: newly };
   }
-  var LBL = { campSpider: 'Operazione Spider-Verse', campOltre: 'Operazione Oltre il Tempo', level: 'Livello', dossier: 'Dossier verificati esplorati', pct: 'Timeline completata', uni: 'Universi verificati esplorati', spider: 'Identità verificate legate a Spider-Man esplorate' };
+  var LBL = { campSpider: 'Operazione Spider-Verse', campOltre: 'Operazione Oltre il Tempo', evoVP: 'Mandato Variante Prima', level: 'Livello', dossier: 'Dossier verificati esplorati', pct: 'Timeline completata', uni: 'Universi verificati esplorati', spider: 'Identità verificate legate a Spider-Man esplorate' };
   function reqText(c) {
     if (c.k === 'free') return 'Disponibile subito';
     if (c.k === 'level') return 'Raggiungi il livello ' + c.n;
@@ -92,9 +94,10 @@
     if (c.k === 'spider') return 'Esplora ' + c.n + ' identità verificate legate a Spider-Man';
     if (c.k === 'campSpider') return 'Concludi l\'Operazione Spider-Verse (Centrale Operazioni › Campagne)';
     if (c.k === 'campOltre') return 'Concludi l\'Operazione Oltre il Tempo (Centrale Operazioni › Campagne)';
+    if (c.k === 'evoVP') return 'Ottieni il mandato leggendario Variante Prima (Centrale Operazioni › Evoluzione)';
     return '';
   }
-  function progText(c, r) { if (c.k === 'free') return ''; if (c.k === 'campSpider' || c.k === 'campOltre') return r.pend ? 'Calcolo in corso…' : (r.ok ? 'Campagna compiuta' : 'Campagna non ancora compiuta'); if (r.pend) return 'Calcolo in corso…'; return Math.min(r.have, r.need) + ' / ' + r.need + (c.k === 'pct' ? ' %' : ''); }
+  function progText(c, r) { if (c.k === 'free') return ''; if (c.k === 'campSpider' || c.k === 'campOltre') return r.pend ? 'Calcolo in corso…' : (r.ok ? 'Campagna compiuta' : 'Campagna non ancora compiuta'); if (c.k === 'evoVP') return r.pend ? 'Calcolo in corso…' : (r.ok ? 'Mandato ottenuto' : 'Mandato non ancora ottenuto'); if (r.pend) return 'Calcolo in corso…'; return Math.min(r.have, r.need) + ' / ' + r.need + (c.k === 'pct' ? ' %' : ''); }
 
   /* ---- conteggi Atlas (stessa regola di a5.js `eligible`: solo dossier effettivi e verificati; «fonte singola» e segnaposto esclusi) ---- */
   function eligible(v) { return !!v && v.k !== 'c' && v.t !== 'h' && v.t !== 'm' && !v.s && !v.sv && (!v.db || v.lv === 'A' || v.lv === 'B' || v.lv === 'C'); }
@@ -107,8 +110,8 @@
   }
 
   /* Emblemi di campagna (indici 56–59): bloccati finché la campagna non è conclusa. `ledger` = registro `missioni-v2` (sola lettura). */
-  var CAMP_EMB = { 56: 'spider-verse', 57: 'genesi-mutante', 58: 'infinito', 59: 'oltre-il-tempo' };
-  function campDone(ledger, id) { return !!(ledger && isObj(ledger.ric) && isObj(ledger.ric['camp-' + id])); }
+  var CAMP_EMB = { 56: 'spider-verse', 57: 'genesi-mutante', 58: 'infinito', 59: 'oltre-il-tempo', 60: 'evo-sig-cronista-1', 61: 'evo-sig-cartografo-1', 62: 'evo-sig-analista-1', 63: 'evo-sig-agente-1' };
+  function campDone(ledger, id) { var k = /^evo-/.test(id) ? id : 'camp-' + id; return !!(ledger && isObj(ledger.ric) && isObj(ledger.ric[k])); }
   function embLocked(ledger, n) { var c = CAMP_EMB[n]; return !!c && !campDone(ledger, c); }
   var Core = { CAMP_EMB: CAMP_EMB, campDone: campDone, embLocked: embLocked, KEY: KEY, SLOTS: SLOTS, TITLE_MAX: TITLE_MAX, BGS: BGS, BG_BY: BG_BY, CATEGORIES: CATEGORIES, LBL: LBL, defaults: defaults, sane: sane, validTitle: validTitle, validItem: validItem, effVetrina: effVetrina,
     evalCond: evalCond, isFree: isFree, isUnlocked: isUnlocked, evaluate: evaluate, reqText: reqText, progText: progText, eligible: eligible, canon: canon, atlasCounts: atlasCounts };

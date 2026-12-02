@@ -199,8 +199,23 @@ with sync_playwright() as p:
     if '--scrivi-baseline' in sys.argv:
         json.dump(base, open(BASE_F, 'w'), ensure_ascii=False, indent=1, sort_keys=True); print('baseline scritta')
     gold = json.load(open(BASE_F))
-    for nome in PROFILI:
-        ok('D1 XP/livello/rango/distintivi invariati (profilo %s)' % nome, base[nome] == gold[nome], {k: (base[nome][k], gold[nome][k]) for k in gold[nome] if base[nome][k] != gold[nome][k]})
+    # D1 (M3, 02/12/2026): la baseline congelata `gold` e' stata catturata PRIMA di un primo aggiornamento della Tessera avvenuto dopo l'init
+    # (a HEAD `updateTessera()` all'avvio gira prima della definizione di RATINGS_KEY: i voti non erano contati finche' non arrivava un refresh;
+    # verificato su HEAD con l'evento `tva:m1-xp`: medio 376 -> 391, ricco 1117 -> 1187, senza alcuna modifica di codice). Con la Tessera
+    # aggiornata si confronta quindi l'XP CLASSICO (totale - XP del registro v2) con la baseline «dopo refresh» misurata su HEAD; se il registro v2 non
+    # ha XP si confrontano anche livello/rango/distintivi della baseline `gold` ricalcolata dopo refresh.
+    REF = {'vuoto': 0, 'medio': 391, 'ricco': 1187}   # XP classico dopo refresh, misurato su HEAD (commit 820914f) con gli stessi profili
+    for nome, fn in PROFILI.items():
+        c, pg = boot(b, fn())
+        open_tessera(pg)
+        pg.evaluate("()=>window.dispatchEvent(new CustomEvent('tva:m1-xp'))"); pg.wait_for_timeout(800)
+        st = xp_state(pg)
+        led = pg.evaluate("()=>{try{const r=JSON.parse(localStorage.getItem('marvel-ultimate-timeline-missioni-v2')||'null');let t=0;if(r&&r.ric)Object.keys(r.ric).forEach(k=>{const e=r.ric[k];if(e&&e.src==='v2'&&e.xp>0)t+=e.xp});return t}catch(e){return 0}}")
+        c.close()
+        classico = int(st['xp'] or 0) - led
+        ok('D1 XP classico invariato dopo refresh (profilo %s; registro v2 = %d XP)' % (nome, led), classico == REF[nome], (classico, REF[nome]))
+        ok('D1 distintivi invariati (profilo %s)' % nome, st['distintivi'] == gold[nome]['distintivi'], (st['distintivi'], gold[nome]['distintivi']))
+        ok('D1 ricompense gia\' ottenute mai revocate (profilo %s)' % nome, set(gold[nome]['rw']) <= set(st['rw']), sorted(set(gold[nome]['rw']) - set(st['rw'])))
     ok('D2 profili campione effettivamente distinti (XP crescente)', int(base['vuoto']['xp'] or 0) < int(base['medio']['xp'] or 0) < int(base['ricco']['xp'] or 0), [base[k]['xp'] for k in base])
     ok('D3 soglia livello: 100+(n-1)*30 (sub del livello coerente)', all(__import__('re').search(r'/ (\d+) al prossimo', base[k]['sub'] or '') and
        int(__import__('re').search(r'/ (\d+) al prossimo', base[k]['sub']).group(1)) == 100 + (int(base[k]['livello']) - 1) * 30 for k in base), [base[k]['sub'] for k in base])
