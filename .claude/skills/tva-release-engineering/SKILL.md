@@ -35,3 +35,5 @@ Dopo ogni macro-fase approvata: nuove guardie, nuove cartelle runtime, nuovi inc
 
 ## M5 (03/12/2026)
 I test UI usano server locale sulla porta 8124 (`python3 -m http.server 8124 --bind 127.0.0.1` dalla radice del repo) da avviare prima delle suite. `d3a_test` richiede una baseline mancante (preesistente).
+
+**Aggiornamento 03/12/2026:** congelamento = tag e branch `release/<area>-<build>` sul commit approvato + ZIP definitivo (copia del pacchetto Netlify della build approvata, rinominato) + report. Lezioni: un test automatico che salta i contenitori tematici può nascondere difetti (caso «Conclusa», `tests/m52_chip_test.py`); CSS `:is()` eredita la specificità dell'argomento più forte (usare `:where()` nei pin). Regressione ridotta ammessa se le modifiche sono solo CSS, dichiarandolo.

@@ -39,3 +39,5 @@ Stato 29/11: Tessera 3.0 approvata e congelata (`tessera2/`, chiave `tessera-v2`
 
 ## M5 (03/12/2026)
 Missioni integrate nella Centrale TVA (`#cenPan-missioni`, host inline `.m2-emb`, globali `tvaArc`, `tvaArcUI`, `tvaCentrale.host`); alias di sotto-sezione in `SUBALIAS`. Nuove schede = griglia tablet: dichiarare `grid-column:1/-1`.
+
+**Aggiornamento 03/12/2026:** `missioni2/` (lazy: `core.js` puro, `engine.js`, `segnali.js`, `missioni2.js`, campagne, evoluzione, stagioni, archivio, obiettivi, `coerenza.css` generato da `tools/m52_gen_coerenza.py`); navigazione unica nella Centrale TVA (Oggi/Campagne/Stagione/Evoluzione); area CONGELATA (macro-fase 5, `release/missioni-evolution-2.0-m52b`). Unica riga additiva in Tessera: `leggiXpMissioni2()`.

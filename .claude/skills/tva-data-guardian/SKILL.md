@@ -41,3 +41,5 @@ Dopo ogni macro-fase approvata: aggiungere le nuove chiavi/store (con decisione 
 
 ## M5 (03/12/2026)
 Nuove chiavi nel registro `missioni-v2`: `arc-<id>`, `arc:init`, `sge:`/`sgs:` continui. Nessuna chiave nuova esterna. Caso due dispositivi: nessun progresso legittimo perso, nessun doppio premio.
+
+**Aggiornamento 03/12/2026 (Missioni ed Evolution 2.0 congelata):** chiave registro `marvel-ultimate-timeline-missioni-v2` (con `-bak`; a sola crescita, senza tetto; voci `ob`, `evo-*`, `sgs:/sgi:/sge:/sgu:1/stg-<n>`), stato locale `…-missioni-v2-oggi` fuori dal profilo; profilo esteso con `missioniV2`/`atlanteV2`/`tesseraV2`/`quiz` (backup/sync/import/export, merge commutativo, mai ripristini su dati reali). Ricompense mai revocate; ricompense esclusive protette anche in validatori/import/sync.
