@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     chk('4 vista: 3/4 capitoli, epilogo corrente, ricompensa non ancora ottenuta', s['fatti'] == 3 and s['corrente'] == 4 and not s['conclusa'] and not any(r['ottenuta'] for r in s['ric']))
     tk(p, 1200); chk('5 idempotente: nessun nuovo credito senza azioni', xp2(p) == 0)
     put_atl(p, d1 + d2 + d3 + extra_t); tk(p, 1800)
-    L = led(p); chk('6 azione nuova su Atlante → epilogo vivo +30 e chiusura +150 (campagna conclusa)', L['ric'].get('cap-spider-verse-4', {}).get('xp') == 30 and L['ric'].get('camp-spider-verse', {}).get('xp') == 150 and xp2(p) == 180, xp2(p))
+    L = led(p); chk('6 azione nuova su Atlante → epilogo vivo +30 e chiusura +150 (campagna conclusa)', L['ric'].get('cap-spider-verse-4', {}).get('xp') == 30 and L['ric'].get('camp-spider-verse', {}).get('xp') == 150 and xp2(p) == 190 and L['ric'].get('arc-ultimo-capitolo', {}).get('xp') == 10, xp2(p))   # +10: voce d'archivio «Ultimo capitolo» (catalogo §7), non un doppio conteggio della campagna
     chk('7 schermata di completamento con timbro COMPIUTA, ricompense ed «Equipaggia dalla Tessera»', p.locator('.cm-fin .cm-stamp').count() == 1 and 'COMPIUTA' in p.locator('.cm-fin').inner_text() and 'Equipaggia dalla Tessera' in p.locator('.cm-fin').inner_text() and 'Rete di Ragnatele' in p.locator('.cm-fin').inner_text())
     chk('7b completamento opaco a schermo intero, linguetta Miss Minutes nascosta, ricompense con anteprima reale', p.evaluate("(()=>{var f=document.querySelector('.cm-fin'),r=f.getBoundingClientRect(),fab=document.getElementById('mmFab');return getComputedStyle(f).backgroundColor==='rgb(11, 10, 8)'&&r.width>=innerWidth-1&&r.height>=innerHeight-1&&(!fab||getComputedStyle(fab).visibility==='hidden')&&f.querySelectorAll('.cm-fr .cm-pv svg').length>=1&&f.querySelectorAll('.cm-fr').length>=2})()"))
     p.screenshot(path='/tmp/m2_fin.png')
@@ -105,7 +105,7 @@ with sync_playwright() as pw:
     b, c, p = mk(pw, {P + 'watched': json.dumps({t: True for t in ess + cons}), 'tva-atlante-v2': atl(i1 + i2)})
     L = led(p); chk('21 Incursione: capitoli I–II riconosciuti (derived, 0 XP)', all(L['ric'].get('cap-incursione-%d' % n, {}).get('src') == 'derived' for n in (1, 2)) and xp2(p) == 0, xp2(p))
     put_atl(p, i1 + i2 + ex); tk(p, 1800); L = led(p)
-    chk('22 Incursione conclusa con 0 XP (nessun doppio +300)', 'camp-incursione' in L['ric'] and L['ric']['camp-incursione']['xp'] == 0 and xp2(p) == 0, (L['ric'].get('camp-incursione'), xp2(p)))
+    chk('22 Incursione conclusa con 0 XP (nessun doppio +300)', 'camp-incursione' in L['ric'] and L['ric']['camp-incursione']['xp'] == 0 and xp2(p) - sum((e.get('xp') or 0) for k, e in L['ric'].items() if k.startswith('arc-')) == 0, (L['ric'].get('camp-incursione'), xp2(p)))
     print('   rtd keys:', [k for k in p.evaluate('Object.keys(localStorage)') if 'doom' in k.lower() or 'road' in k.lower()])
     v = p.evaluate("window.tvaM2.campagne()"); o = [x for x in v if x['id'] == 'oltre-il-tempo'][0]
     chk('23 Oltre il Tempo si apre dopo una campagna conclusa', o['sbloccata'] and o['stato'] == 'attiva')

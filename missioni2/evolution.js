@@ -64,7 +64,7 @@
   function activeDays(st) {   /* giorni con almeno un'azione registrata (mai consecutivi: nessuna penalità) */
     var o = {}; Object.keys(st.days || {}).forEach(function (d) { if (st.days[d] && (st.days[d].rap > 0 || st.days[d].xp > 0)) o[d] = 1; });
     Object.keys(st.cons || {}).forEach(function (k) { o[st.cons[k]] = 1; });
-    Object.keys(st.ric || {}).forEach(function (k) { var d = st.ric[k] && st.ric[k].d; if (d && k.indexOf('evo-') !== 0) o[d] = 1; });
+    Object.keys(st.ric || {}).forEach(function (k) { var d = st.ric[k] && st.ric[k].d; if (d && k.indexOf('evo-') !== 0 && k.indexOf('arc-') !== 0) o[d] = 1; });
     return Object.keys(o).length;
   }
   function stagFatte(st) {   /* M4: Stagioni realmente completate = registro canonico (`stg-<n>` con credito reale) scritto da stagioni.js; sostituisce il contatore provvisorio (M3.1) */

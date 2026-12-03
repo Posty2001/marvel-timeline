@@ -144,4 +144,41 @@ t('M4.1 titoli di prestigio: 1/3/6/10 Stagioni, nessun XP aggiuntivo, derivati d
   v = S.vista(M, st, T0 + 101 * DAY); assert.deepStrictEqual(v.titoli.map(x => x.got), [true, true, true, true]); assert.strictEqual(M.totalXp(st), 5000, 'solo i +500 delle Stagioni');
   const st3 = mk(); S.tick(M, st3, T0); for (let i = 0; i < 30; i++) sost(st3, i, 'w' + i); S.tick(M, st3, T0 + 40 * DAY); assert.deepStrictEqual(S.vista(M, st3, T0 + 40 * DAY).titoli.map(x => x.got), [true, true, false, false]);
 });
+
+/* ---- M5: caso della revisione indipendente — due dispositivi con progressi classici DIFFERENTI, uno già unificato (`sgu:1`) ---- */
+const bankUnion = (a, b) => { const o = [], seen = {}; a.concat(b).forEach(k => { if (!seen[k]) { seen[k] = 1; o.push(k); } }); return o; };
+t('M5 due dispositivi: A unificato (3 ereditate), B con altre 5 missioni classiche: dopo l\'unione nessun progresso legittimo perso, nessun XP duplicato, convergenza in ogni ordine', () => {
+  const comuni = classicList(10, '2026-W30'), trA = ['2026-W44-settimanale', '2026-W45-tematica-x', '2026-W46-saga-y'], trB = ['2026-W43-tematica-b0', '2026-W44-tematica-b1', '2026-W46-tematica-b2', '2026-W47-tematica-b3', '2026-W48-saga-b4'];
+  const base = mk(); S.tick(M, base, T0);
+  const A = JSON.parse(JSON.stringify(base)), B = JSON.parse(JSON.stringify(base));
+  const clA = { ric: comuni.concat(trA), fest: 1 }, clB = { ric: comuni.concat(trB), fest: 1 };
+  S.tick(M, A, T0 + DAY, clA);                                            /* A unifica: 3 ereditate */
+  assert.ok(A.cons['sgu:1']); assert.strictEqual(S.vista(M, A, T0 + DAY, clA).sigilli, 3);
+  const U = M.mergeLedger(A, B); assert.deepStrictEqual(U, M.mergeLedger(B, A), 'unione commutativa');
+  const clU1 = { ric: bankUnion(clA.ric, clB.ric), fest: 1 }, clU2 = { ric: bankUnion(clB.ric, clA.ric), fest: 1 };   /* ordine del registro classico unito: dipende da chi riceve */
+  const U1 = JSON.parse(JSON.stringify(U)), U2 = JSON.parse(JSON.stringify(U));
+  let r = S.tick(M, U1, T0 + 2 * DAY, clU1); S.tick(M, U2, T0 + 2 * DAY, clU2);
+  assert.strictEqual(r.eredi, 5, 'le 5 missioni dell\'altro dispositivo vengono ereditate');
+  trB.forEach(k => assert.ok(U1.cons['sgs:' + k] && U1.cons['sge:' + k], 'registrata: ' + k)); trA.forEach(k => assert.ok(U1.cons['sgs:' + k]));
+  assert.strictEqual(S.vista(M, U1, T0 + 2 * DAY, clU1).sigilli, 8); assert.strictEqual(M.totalXp(U1), 0, 'nessun XP dalla sola eredità'); assert.strictEqual(stg(U1).length, 0, 'nessuna Stagione coniata');
+  assert.deepStrictEqual(Object.keys(U1.cons).filter(k => /^sg[se]:/.test(k)).sort(), Object.keys(U2.cons).filter(k => /^sg[se]:/.test(k)).sort(), 'stesso risultato con l\'ordine inverso del registro classico');
+  const j = JSON.stringify([U1.ric, U1.cons]); r = S.tick(M, U1, T0 + 3 * DAY, clU1); assert.strictEqual(r.eredi, 0); assert.strictEqual(JSON.stringify([U1.ric, U1.cons]), j, 'idempotente');
+  /* la seconda unione con B (che ripassa dal proprio tick) non duplica nulla */
+  const B2 = JSON.parse(JSON.stringify(B)); S.tick(M, B2, T0 + 2 * DAY, clB); const U3 = M.mergeLedger(U1, B2); S.tick(M, U3, T0 + 4 * DAY, clU1);
+  assert.strictEqual(S.vista(M, U3, T0 + 4 * DAY, clU1).sigilli, 8); assert.strictEqual(M.totalXp(U3), 0);
+});
+t('M5 due dispositivi: le missioni classiche eredite non superano mai 9 e non coniano una Stagione; un solo sigillo nuovo la chiude una sola volta', () => {
+  const comuni = classicList(10, '2026-W30'), trA = classicList(6, '2026-W44'), trB = classicList(6, '2026-W46').map(k => k.replace('-c', '-d'));
+  const base = mk(); S.tick(M, base, T0); const A = JSON.parse(JSON.stringify(base)); const clA = { ric: comuni.concat(trA), fest: 1 }; S.tick(M, A, T0 + DAY, clA);
+  const clU = { ric: bankUnion(clA.ric, comuni.concat(trB)), fest: 1 };   /* tratto = 12 chiavi: idx 2 > fest 1, tutte precedenti all'attivazione → Stagione classica matura (la assegna il blocco classico) */
+  assert.ok(S.legacyMatura(clU, S.startWeek(A)));
+  let r = S.tick(M, A, T0 + 2 * DAY, clU); assert.strictEqual(r.eredi, 0, 'attesa: nulla viene convertito finché il blocco classico non assegna la Stagione'); assert.strictEqual(S.vista(M, A, T0 + 2 * DAY, clU).sigilli, 6);
+  clU.fest = 2;   /* il blocco classico ha assegnato la sua Stagione (una volta sola) */
+  r = S.tick(M, A, T0 + 3 * DAY, clU); assert.strictEqual(r.eredi, 2, 'le prime 10 del tratto sono la Stagione classica assegnata; le 2 chiavi residue (oltre fest×10) sono progressi legittimi: ereditate'); const v = S.vista(M, A, T0 + 3 * DAY, clU); assert.strictEqual(v.sigilli, 8); assert.strictEqual(stg(A).length, 0); assert.strictEqual(M.totalXp(A), 0);
+  sost(A, 3, 'nuova'); S.tick(M, A, T0 + 4 * DAY, clU); S.tick(M, A, T0 + 5 * DAY, clU); assert.ok(stg(A).length <= 1);
+});
+t('M5 un tratto non toccato dall\'altro dispositivo: l\'eredità continua non registra mai chiavi di settimane successive all\'attivazione né altre non-classiche', () => {
+  const st = mk(); S.tick(M, st, T0); const cl = { ric: classicList(2, '2026-W30').concat(['2026-W52-settimanale', 'road-to-doomsday-v1']), fest: 0 };
+  const r = S.tick(M, st, T0 + DAY, cl); assert.strictEqual(r.eredi, 2); assert.ok(!st.cons['sgs:2026-W52-settimanale'] && r.nonRapp === 1);
+});
 console.log(ok + ' PASS, ' + bad + ' FAIL'); process.exit(bad ? 1 : 0);

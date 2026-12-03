@@ -9,6 +9,7 @@
    Trasferimento UNA tantum (`sgu:1`) del tratto classico in corso (le 0–9 missioni dopo l'ultima Stagione classica completata) come sigilli «ereditati» (`sgs:<chiave>` + marcatore `sge:<chiave>`):
    solo chiavi di settimane NON successive all'attivazione (quelle successive contano già per regola) e non già registrate → nessuna attività contata due volte; mai più di 9 ereditati (la sola migrazione non può coniare una Stagione).
    Attivazione = la settimana PIÙ ANTICA tra i dispositivi (nessuna attività autentica persa nella sincronizzazione). Autenticità: voce `v2` con giorno valido, istante > 0 e non futura.
+   M5: eredità CONTINUA (v. `eredita`): le missioni classiche di un altro dispositivo non unificato si registrano comunque, una volta sola, anche dopo `sgu:1`.
    Coerenza dopo l'unione di registri divergenti: Stagioni concluse = max(⌊sigilli/10⌋, `stg-n` già assegnate); il percorso riparte da lì (mai negativo). */
 (function (W) {
   'use strict';
@@ -52,11 +53,21 @@
   function fatte(st) { var n = 0; Object.keys(st.ric).forEach(function (k) { if (RE_STG.test(k) && st.ric[k] && st.ric[k].src === 'v2') n++; }); return n; }
   /* tick: registra i nuovi sigilli e assegna le Stagioni completate (una sola volta per numero). Mai su dati non pronti. */
   /* trasferimento una tantum del tratto classico in corso (v. intestazione). `cl` = { ric: [chiavi nell'ordine del registro classico], fest: Stagioni classiche già festeggiate } */
+  /* M5 — EREDITÀ CONTINUA: il passaggio non è più «una tantum e basta». Dopo `sgu:1` ogni tick riesamina il registro classico (unione tra dispositivi) e registra, una sola volta per chiave,
+     le missioni classiche del tratto in corso che un altro dispositivo aveva e che l'unificazione non conosceva (caso: due dispositivi con progressi classici diversi, uno già unificato).
+     Tratto in corso = chiavi oltre le Stagioni classiche già assegnate (`fest × 10`); mai più di 9 ereditati in totale; mai chiavi già registrate (`sgs:`); mai chiavi di settimane successive
+     all'attivazione (già contate dalla regola ordinaria). Una Stagione classica «matura» fatta SOLO di progressi precedenti all'attivazione (l'unione dei due dispositivi la completa) non si converte in
+     sigilli: la assegna il blocco classico una volta sola (`legacyMatura`), poi il tratto riparte. Nessun XP nuovo dalla sola eredità. */
+  function legacyMatura(cl, start) {
+    if (!cl || !Array.isArray(cl.ric) || !start) return false; var fest = typeof cl.fest === 'number' ? cl.fest : 0, t = cl.ric.slice(fest * SEAL, fest * SEAL + SEAL);
+    if (t.length < SEAL) return false;
+    return t.every(function (k) { var m = typeof k === 'string' ? RE_CLS.exec(k) : null; return !!m && m[1] <= start; });
+  }
   function eredita(M, st, now, cl, start, out) {
-    if (!cl || !Array.isArray(cl.ric) || !start || own(st.cons, 'sgu:1')) return;
-    var len = cl.ric.length, idx = Math.floor(len / SEAL), fest = typeof cl.fest === 'number' ? cl.fest : 0;
-    if (idx > fest) return;   /* una Stagione classica già maturata ma non ancora assegnata: si attende che il blocco classico la assegni (nulla va perso) */
-    cl.ric.slice(idx * SEAL).forEach(function (k) {
+    if (!cl || !Array.isArray(cl.ric) || !start) return;
+    var len = cl.ric.length, idx = Math.floor(len / SEAL), fest = typeof cl.fest === 'number' ? cl.fest : 0, unif = own(st.cons, 'sgu:1');
+    if (idx > fest && (!unif || legacyMatura(cl, start))) return;   /* Stagione classica già maturata ma non assegnata (solo progressi precedenti all'attivazione): si attende che il blocco classico la assegni (nulla va perso) */
+    cl.ric.slice(fest * SEAL).forEach(function (k) {
       var m = typeof k === 'string' ? RE_CLS.exec(k) : null; if (!m) { out.nonRapp++; return; }   /* chiavi non rappresentabili come sigillo (es. mandati speciali): documentate, mai inventate */
       if (m[1] > start) return;                     /* già conteggiata dalla regola ordinaria (settimana successiva all'attivazione) */
       if (own(st.cons, 'sgs:' + k) || ('sge:' + k).length > 200) return;   /* già registrata come sigillo: mai due volte */
@@ -97,6 +108,6 @@
       return { ric: b && Array.isArray(b.ricompensate) ? b.ricompensate.filter(function (k) { return typeof k === 'string'; }) : [], fest: isFinite(f) && f > 0 ? f : 0, tit: Array.isArray(t) ? t.filter(function (x) { return typeof x === 'string'; }) : [] };
     } catch (e) { return { ric: [], fest: 0, tit: [] }; }
   }
-  W.tvaStag = { SEAL: SEAL, XP: XP, RAP_WEEK: RAP_WEEK, NOMI: NOMI, TIPI: TIPI, tick: tick, vista: vista, classico: classico, titoli: titoli, TITOLI: TITOLI, autentico: autentico, fatte: fatte, sigilli: sigilli, startWeek: startWeek };
+  W.tvaStag = { SEAL: SEAL, XP: XP, RAP_WEEK: RAP_WEEK, NOMI: NOMI, TIPI: TIPI, tick: tick, vista: vista, classico: classico, legacyMatura: legacyMatura, titoli: titoli, TITOLI: TITOLI, autentico: autentico, fatte: fatte, sigilli: sigilli, startWeek: startWeek };
   if (typeof module !== 'undefined' && module.exports) module.exports = W.tvaStag;
 })(typeof window !== 'undefined' ? window : globalThis);

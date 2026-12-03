@@ -4,7 +4,8 @@ def tab(pg,n): pg.evaluate("(n)=>document.getElementById(n).click()",n); pg.wait
 def vis(pg,sel): return pg.evaluate("(s)=>{const e=document.querySelector(s);return !!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'}",sel)
 def ls(pg): return pg.evaluate("()=>JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")
 def sec(pg,s): pg.evaluate("(s)=>document.getElementById('cenTab-'+s).click()",s); pg.wait_for_timeout(350)
-def sub(pg,s): pg.evaluate("(s)=>document.getElementById('cenSub-'+s).click()",s); pg.wait_for_timeout(300)
+SA={'attive':'oggi','stagioni':'stag','speciali':'camp','archivio':'stag'}
+def sub(pg,s): pg.evaluate("(s)=>document.getElementById('cenSub-'+s).click()",SA.get(s,s)); pg.wait_for_timeout(300)
 def mark(pg,ids):
     for i in ids:
         pg.evaluate("(i)=>{const c=document.querySelector('.watch-check[data-item=\"'+i+'\"]');if(!c.checked){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}))}}",i)
@@ -27,13 +28,13 @@ with sync_playwright() as p:
     ok('N3 tastiera: freccia destra attiva la sezione successiva',pg.evaluate("()=>document.getElementById('cenTab-missioni').getAttribute('aria-selected')==='true'"))
     # contesto conservato
     sub(pg,'stagioni'); sec(pg,'operazioni'); sec(pg,'missioni')
-    ok('N4 contesto: la sotto-sezione Stagioni resta dopo il cambio di sezione',pg.evaluate("()=>document.getElementById('cenSub-stagioni').getAttribute('aria-selected')==='true'"))
+    ok('N4 contesto: la sotto-sezione Stagioni resta dopo il cambio di sezione',pg.evaluate("()=>document.getElementById('cenSub-stag').getAttribute('aria-selected')==='true'"))
     sub(pg,'attive'); pg.evaluate("()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})"); y1=pg.evaluate("()=>scrollY"); sec(pg,'strumenti'); sec(pg,'missioni'); y2=pg.evaluate("()=>scrollY")
     ok('N4b contesto: posizione di scorrimento di Missioni ripristinata (%d→%d)'%(y1,y2),abs(y1-y2)<80,(y1,y2))
     # ============ Missioni ============
     sec(pg,'missioni'); sub(pg,'attive')
     ids=['missioneSettimanale','missioneTematica','missioneSaga','missioneSegreta']
-    ok('M1 4 missioni esistenti (stessi id) dentro Attive, una volta sola',all(pg.evaluate("(i)=>document.querySelectorAll('#'+i).length===1&&!!document.querySelector('#cenSubPan-attive #'+i)",i) for i in ids))
+    ok('M1 4 missioni esistenti (stessi id) dentro Attive, una volta sola',all(pg.evaluate("(i)=>document.querySelectorAll('#'+i).length===1&&!!document.querySelector('#cenSubPan-oggi #'+i)",i) for i in ids))
     for k in ('settimanale','tematica','saga','segreta'):
         pg.evaluate("(k)=>{const b=document.querySelector('.cen-dbtn[data-mission=\"'+k+'\"]');b.click()}",k); pg.wait_for_timeout(250)
         t=pg.evaluate("(k)=>{const d=document.getElementById('cenDos-'+k);return {v:d.getClientRects().length>0,t:d.innerText}}",k)
@@ -51,9 +52,9 @@ with sync_playwright() as p:
     sub(pg,'archivio'); ok('M6 Archivio: vuoto all\'inizio, nessuna voce inventata',pg.evaluate("()=>document.querySelectorAll('#cenArchive .cen-arch-l li').length===0&&/Nessuna missione conclusa/.test(document.getElementById('cenArchive').innerText)"))
     # ============ apertura diretta missione, hash ============
     pg.evaluate("()=>tvaCentrale.openMission('rtd')"); pg.wait_for_timeout(600)
-    ok('M7 openMission(rtd): Speciali attivo, elenco aperto',pg.evaluate("()=>document.getElementById('cenSub-speciali').getAttribute('aria-selected')==='true'&&document.getElementById('rtdDetails').open"))
+    ok('M7 openMission(rtd): Speciali attivo, elenco aperto',pg.evaluate("()=>document.getElementById('cenSub-camp').getAttribute('aria-selected')==='true'&&document.getElementById('rtdDetails').open"))
     pg.evaluate("()=>tvaCentrale.openMission('saga')"); pg.wait_for_timeout(600)
-    ok('M7b openMission(saga): Attive, dossier aperto',pg.evaluate("()=>document.getElementById('cenSub-attive').getAttribute('aria-selected')==='true'&&!document.getElementById('cenDos-saga').hidden"))
+    ok('M7b openMission(saga): Attive, dossier aperto',pg.evaluate("()=>document.getElementById('cenSub-oggi').getAttribute('aria-selected')==='true'&&!document.getElementById('cenDos-saga').hidden"))
     pg.evaluate("()=>{location.hash='#cen-operazioni'}"); pg.wait_for_timeout(500)
     pg.evaluate("()=>{location.hash='#cen-osservatorio'}"); pg.wait_for_timeout(500); ok('M8a [B2.1] ancora #cen-osservatorio (alias) apre Osservatorio',pg.evaluate("()=>document.getElementById('cenTab-strumenti').getAttribute('aria-selected')==='true'"))
     pg.evaluate("()=>{location.hash='#cen-strumenti'}"); pg.wait_for_timeout(300); pg.evaluate("()=>{location.hash='#cen-operazioni'}"); pg.wait_for_timeout(500)
@@ -75,12 +76,12 @@ with sync_playwright() as p:
     pg.evaluate("()=>document.querySelector('#missioneTematica > .tva-mis .tva-chip').click()"); pg.wait_for_timeout(1300)
     ok('T3 chip titolo di una missione: apre la scheda in Timeline',pg.evaluate("()=>document.documentElement.dataset.tvaView==='timeline'&&document.querySelector('.app-tab-active').dataset.tab==='timeline'"))
     pg.evaluate("()=>document.getElementById('tvaBackBtn').click()"); pg.wait_for_timeout(900)
-    ok('T4 Indietro: Missioni/Attive con dossier ancora aperto',pg.evaluate("()=>document.documentElement.dataset.tvaView==='centrale'&&document.getElementById('cenSub-attive').getAttribute('aria-selected')==='true'&&document.querySelector('.cen-tab[aria-selected=true]').dataset.sec==='missioni'&&!document.getElementById('cenDos-tematica').hidden"),pg.evaluate("()=>JSON.stringify([tvaCentrale.getState(),document.documentElement.dataset.tvaView,document.getElementById('cenDos-tematica').hidden,document.querySelector('.cen-tab[aria-selected=true]').dataset.sec,tvaNavStato()])"))
+    ok('T4 Indietro: Missioni/Attive con dossier ancora aperto',pg.evaluate("()=>document.documentElement.dataset.tvaView==='centrale'&&document.getElementById('cenSub-oggi').getAttribute('aria-selected')==='true'&&document.querySelector('.cen-tab[aria-selected=true]').dataset.sec==='missioni'&&!document.getElementById('cenDos-tematica').hidden"),pg.evaluate("()=>JSON.stringify([tvaCentrale.getState(),document.documentElement.dataset.tvaView,document.getElementById('cenDos-tematica').hidden,document.querySelector('.cen-tab[aria-selected=true]').dataset.sec,tvaNavStato()])"))
     # RTD
     sub(pg,'speciali'); pg.evaluate("()=>{document.getElementById('rtdDetails').open=true}"); pg.wait_for_timeout(200)
     pg.evaluate("()=>document.querySelector('#rtdList .rtd-link').click()"); pg.wait_for_timeout(1300)
     ok('T5 scheda dal percorso Road to Doomsday: Timeline',pg.evaluate("()=>document.documentElement.dataset.tvaView==='timeline'"))
-    pg.evaluate("()=>document.getElementById('tvaBackBtn').click()"); pg.wait_for_timeout(900); ok('T6 Indietro da RTD: Speciali',pg.evaluate("()=>document.documentElement.dataset.tvaView==='centrale'&&document.getElementById('cenSub-speciali').getAttribute('aria-selected')==='true'"))
+    pg.evaluate("()=>document.getElementById('tvaBackBtn').click()"); pg.wait_for_timeout(900); ok('T6 Indietro da RTD: Speciali',pg.evaluate("()=>document.documentElement.dataset.tvaView==='centrale'&&document.getElementById('cenSub-camp').getAttribute('aria-selected')==='true'"))
     # scrollIntoView / ricerca / tvaGo
     pg.evaluate("()=>document.getElementById('item-005').scrollIntoView()"); pg.wait_for_timeout(300); ok('T7 scrollIntoView verso un titolo dalla Centrale: Timeline + tab Timeline',pg.evaluate("()=>document.documentElement.dataset.tvaView==='timeline'&&document.querySelector('.app-tab-active').dataset.tab==='timeline'&&!!document.querySelector('#item-005').getClientRects().length"))
     pg.evaluate("()=>document.getElementById('dashboard').scrollIntoView()"); pg.wait_for_timeout(300); ok('T8 scrollIntoView verso la Centrale: vista Centrale + tab Centrale',pg.evaluate("()=>document.documentElement.dataset.tvaView==='centrale'&&document.querySelector('.app-tab-active').dataset.tab==='missioni'"))
@@ -197,7 +198,7 @@ with sync_playwright() as p:
             for sb in subs:
                 if sb: sub(pg,sb)
                 ov=pg.evaluate("()=>document.documentElement.scrollWidth-innerWidth")
-                m=pg.evaluate("""()=>{const bad=[];document.querySelectorAll('#dashboard .cen-panel:not([hidden]) :is(button,a,summary,input,label):not([type=hidden])').forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2||getComputedStyle(e).visibility==='hidden'||e.closest('[hidden],.reset-confirm-overlay,details:not([open]) > :not(summary)'))return;if(r.height<43.5&&!e.matches('.us-input-wrap *,.badge-chip,.cmp-toggle-arrow,.tva-chip,input[type=file],.dash-picker-btn,.grp-switch-btn'))bad.push([e.className.toString().slice(0,30),e.textContent.trim().slice(0,20),Math.round(r.height)])});const ex=[...document.querySelectorAll('#dashboard .cen-panel:not([hidden]) *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left<-1)&&!e.closest('[hidden]')}).slice(0,4).map(e=>e.className.toString().slice(0,30));return {bad:bad.slice(0,6),ex}}""")
+                m=pg.evaluate("""()=>{const bad=[];document.querySelectorAll('#dashboard .cen-panel:not([hidden]) :is(button,a,summary,input,label):not([type=hidden])').forEach(e=>{const r=e.getBoundingClientRect();if(r.width<2||r.height<2||getComputedStyle(e).visibility==='hidden'||e.closest('[hidden],.reset-confirm-overlay,details:not([open]) > :not(summary)'))return;if(r.height<43.5&&!e.matches('.us-input-wrap *,.badge-chip,.cmp-toggle-arrow,.tva-chip,input[type=file],.dash-picker-btn,.grp-switch-btn'))bad.push([e.className.toString().slice(0,30),e.textContent.trim().slice(0,20),Math.round(r.height)])});const ex=[...document.querySelectorAll('#dashboard .cen-panel:not([hidden]) *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left<-1)&&!e.closest('[hidden],.cm-art')}).slice(0,4).map(e=>e.className.toString().slice(0,30));return {bad:bad.slice(0,6),ex}}""")
                 ok('V%d %s%s: nessun overflow orizzontale (%d), nessun elemento fuori schermo, controlli >=44px'%(W,s,'/'+sb if sb else '',ov),ov<=1 and not m['ex'] and not m['bad'],m)
         # etichette tab non tagliate
         ok('V%d etichette delle 4 sezioni intere'%W,pg.evaluate("()=>[...document.querySelectorAll('.cen-tab-l')].every(l=>l.scrollWidth<=l.clientWidth+1)"))

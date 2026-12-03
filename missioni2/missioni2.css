@@ -59,3 +59,13 @@ button.m2-r{cursor:pointer;-webkit-tap-highlight-color:transparent}button.m2-r:a
  .m2-grid{grid-template-columns:1.15fr 1fr;gap:22px;align-items:start;margin-top:16px}.m2-ttl{font-size:28px}.m2-fasc h3{font-size:30px}.m2-lead{font-size:16px}
  .m2-steps,.m2-rap{--row:62px}.m2-tx b{font-size:16px}.m2-r{grid-template-columns:38px 1fr auto}.m2-st{width:36px;height:36px}.m2-wxp{min-width:110px;font-size:12px}.m2-wxp s{width:110px}.m2-kk{font-size:13px}}
 @media (min-width:768px) and (max-height:599px){.m2-in{max-width:760px}}
+
+/* M5 — schede in linea nella Centrale TVA (nessuna schermata a sé): il contenitore eredita carattere e colori della vecchia schermata, il guscio è quello della Centrale */
+.m2-ov.m2-emb{position:static;inset:auto;z-index:auto;overflow:visible;-webkit-overflow-scrolling:auto;background:none;color:#f1e8d8;font:15px/1.5 'Spectral',Georgia,serif}
+.m2-emb .m2-in{max-width:none;margin:0;padding:4px 0 10px}
+.m2-emb .m2-top{grid-template-columns:1fr auto;min-height:36px;margin-bottom:2px}
+.m2-emb .m2-x{display:none}
+.m2-emb .m2-in:empty::before{content:"Caricamento…";display:block;padding:14px;border-radius:12px;border:1px dashed #4a3f2f;color:#a8997f;font:14px/1.5 'Spectral',Georgia,serif}
+.cen-legacy[hidden],.cen-subpanel:has(.sg-root) .cen-legacy{display:none}   /* la card classica della Stagione resta nel DOM (stessi id) ma non si duplica accanto alla Stagione v2 */
+/* M5 — la navigazione integrata occupa l'intera larghezza anche nella griglia a due colonne della Centrale su tablet (layout a due pannelli di Campagne/Stagioni preservato) */
+.cen-panel > .cen-subnav, .cen-panel > .cen-subpanel, .cen-panel > .cen-subtabs { grid-column: 1 / -1; }

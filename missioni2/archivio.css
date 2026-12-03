@@ -1,0 +1,28 @@
+/* TVA Archives — M5 «Archivio sigillato». Stessa identità di Stagioni m4 (ambra #F59A23, oro #E3C79B su nero #0b0a08; nessun colore nuovo). Un solo livello di navigazione; bersagli ≥ 44 px; nessuna animazione continua. */
+.ar-root{margin-top:14px;display:flex;flex-direction:column;gap:10px;--gold:#E3C79B;--amb:#F59A23;--mut:#a8997f;--ln:#3a3022;padding:14px;border-radius:16px;border:1px solid rgba(227,199,155,.4);background:radial-gradient(120% 100% at 0% 0%,rgba(245,154,35,.10),rgba(0,0,0,0) 60%),linear-gradient(180deg,#1a150e,#14100a)}
+.ar-head{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center}
+.ar-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);color:var(--gold);background:rgba(227,199,155,.07)}.ar-ic svg{width:20px;height:20px}
+.ar-ht{min-width:0}.ar-ht h3{margin:0;font:600 20px/1.15 'Spectral',Georgia,serif;color:#f1e8d8}.ar-ht p{margin:2px 0 0;font:12.5px/1.4 'Spectral',Georgia,serif;color:#cdbf9f}
+.ar-chip{font:600 11px/1 'IBM Plex Mono',ui-monospace,monospace;color:var(--amb);border:1px solid rgba(245,154,35,.55);background:rgba(245,154,35,.08);border-radius:999px;padding:6px 9px;white-space:nowrap}
+.ar-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.5fr) minmax(0,.95fr);gap:6px}
+.ar-tab{min-height:44px;padding:0 4px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.02);color:#cdbf9f;font:600 11.5px/1.15 'IBM Plex Mono',ui-monospace,monospace;cursor:pointer;letter-spacing:-.03em;overflow-wrap:normal;white-space:nowrap}
+.ar-tab.on{color:#1a1208;background:linear-gradient(#ffd68a,#F59A23);border-color:#ffd68a}.ar-tab:focus-visible,.ar-btn:focus-visible{outline:2px solid #4fd0ff;outline-offset:2px}
+.ar-pan{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ar-sec h5{margin:0 0 6px;font:600 12px/1.2 'IBM Plex Mono',ui-monospace,monospace;color:var(--gold);letter-spacing:.04em}
+.ar-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ar-r{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;padding:6px 10px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.015)}
+.ar-r.ok{border-color:rgba(227,199,155,.4);background:rgba(227,199,155,.05)}
+.ar-st{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px dashed #5a4d38;color:var(--mut)}.ar-st svg{width:16px;height:16px}
+.ar-r.ok .ar-st{border:1.5px solid var(--gold);background:var(--gold);color:#1a1208}
+.ar-tx{display:flex;flex-direction:column;min-width:0}.ar-tx b{font:600 15px/1.25 'Spectral',Georgia,serif;color:#f1e8d8;overflow-wrap:anywhere}.ar-r.lk .ar-tx b{color:#8f826b;font-weight:500}
+.ar-tx small{font:11.5px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:var(--mut);overflow-wrap:anywhere}
+.ar-dx{font:700 12px/1 'IBM Plex Mono',ui-monospace,monospace;font-style:normal;color:var(--amb);white-space:nowrap}.ar-r.ok .ar-dx{color:var(--gold)}
+.ar-note,.ar-empty{margin:0;font:12px/1.55 'IBM Plex Mono',ui-monospace,monospace;color:var(--mut)}.ar-empty{padding:10px 12px;border-radius:12px;border:1px dashed #4a3f2f}
+.ar-sum{margin:0;font:600 13px/1.3 'IBM Plex Mono',ui-monospace,monospace;color:#cdbf9f}
+.ar-tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ar-tot div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.02);text-align:center}
+.ar-tot b{font:700 18px/1 'IBM Plex Mono',ui-monospace,monospace;color:var(--gold)}.ar-tot small{font:10.5px/1.2 'IBM Plex Mono',ui-monospace,monospace;color:var(--mut);overflow-wrap:anywhere}
+.ar-btn{min-height:46px;border-radius:12px;border:1px solid rgba(227,199,155,.6);color:var(--gold);background:rgba(227,199,155,.06);font:600 13px/1 'IBM Plex Mono',ui-monospace,monospace;cursor:pointer;width:100%}
+.ar-pan .cen-arch{margin:0}
+.cen-storico[hidden]{display:none}
+@media (max-width:380px){.ar-head{grid-template-columns:40px 1fr}.ar-chip{grid-column:1/-1;justify-self:start}.ar-tab{font-size:10.5px;letter-spacing:-.05em}.ar-tot b{font-size:16px}}
+@media (min-width:768px) and (min-height:600px){.ar-pan:has(.ar-sec) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;align-items:start}.ar-pan>.ar-note,.ar-pan>.ar-btn,.ar-pan>.ar-sum,.ar-pan>.ar-tot{grid-column:1/-1}}

@@ -36,3 +36,6 @@ Regole estratte dal codice reale e dalle decisioni approvate. Precedenza: parole
 Stato 29/11: Tessera 3.0 approvata e congelata (`tessera2/`, chiave `tessera-v2`, `tvaTessera3`, `tvaRankInfo` sola lettura): nuovi moduli la usano solo via contratti window. Dopo ogni macro-fase approvata: aggiungere nuovi moduli/globali/chiavi alla «Mappa reale», le lezioni nuove alle regole, togliere ciò che non è più vero. Registrare l'aggiornamento nello storico della roadmap.
 **Aggiornamento 03/12:** moduli lazy `missioni2/` (core, engine, segnali, campagne, evolution*, stagioni, stagioni_art, stagioni_ui, missioni2.js/css) caricati dal loader di index.html e precache in `sw.js` `A3_FILES`; globali `tvaM2`, `tvaEvo`/`tvaEvoUI`, `tvaStag`/`tvaStagUI`/`tvaStagArt`, `tvaCampGuard`. Stagioni = lettura del ledger, nessuna nuova chiave.
 **Aggiornamento 03/12 (M4.1):** `tvaStag.classico()` (lettura sola-lettura dei dati classici) e `tvaStag.tick(M,st,now,cl)`; il blocco classico di index.html si disattiva con `stagioniUnificate()`; la card Home è aggiornata da `missioni2.js` (cardHome).
+
+## M5 (03/12/2026)
+Missioni integrate nella Centrale TVA (`#cenPan-missioni`, host inline `.m2-emb`, globali `tvaArc`, `tvaArcUI`, `tvaCentrale.host`); alias di sotto-sezione in `SUBALIAS`. Nuove schede = griglia tablet: dichiarare `grid-column:1/-1`.

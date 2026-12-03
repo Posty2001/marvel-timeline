@@ -132,3 +132,5 @@
 @media (min-width:768px) and (min-height:600px){.m2-in:has(.cm-two){max-width:1120px}}
 @media (min-width:768px) and (max-width:1023px){.cm-split{grid-template-columns:minmax(0,1fr)}.cm-two{grid-template-columns:minmax(0,1fr)}.cm-two>*,.cm-split>*{min-width:0}.cm-rail{position:static}.cm-rlist{flex-direction:row;overflow-x:auto;gap:10px;padding-bottom:4px}.cm-card.rail{flex:0 0 250px}.cm-split{grid-template-columns:1fr}.cm-split-r{position:static}}
 @media (prefers-reduced-motion:reduce){.cm-drift,.cm-pulse,.cm-tw,.cm-fin,.cm-stamp,.cm-ink,.cm-seal.on{animation:none}.cm-fk,.cm-fin-in h2,.cm-fin-scene,.cm-fxpb,.cm-fr,.cm-fac{animation:none;opacity:1}.cm-card{transition:none}.cm-ink{display:none}}
+/* M5 — l'intestazione «Capitoli · avanzamento» va a capo senza sovrapporsi nelle colonne strette (iPad a due pannelli) */
+.cm-sec{flex-wrap:wrap;gap:2px 12px;line-height:1.35}.cm-sec>b{min-width:0}

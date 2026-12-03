@@ -175,7 +175,7 @@
     w.appendChild(hd); w.appendChild(el('p', 'ev-lead', 'Quattro specializzazioni che crescono da ciò che fai davvero. Non toccano il tuo livello né il tuo rango: aggiungono prestigio e ricompense esclusive.'));
     w.appendChild(bar(V.sigilli, 12, null)); return w;
   }
-  function ridisegna() { if (W.tvaM2 && W.tvaM2.apri) { try { W.tvaM2.apri('evo'); } catch (e) {} } }
+  function ridisegna() { if (W.tvaM2 && W.tvaM2.ridisegna) { try { W.tvaM2.ridisegna('evo'); } catch (e) {} } else if (W.tvaM2 && W.tvaM2.apri) { try { W.tvaM2.apri('evo'); } catch (e) {} } }
 
   /* ================= CELEBRAZIONI ================= */
   function chiudiFin() { if (layer && layer.parentNode) layer.parentNode.removeChild(layer); layer = null; D.documentElement.classList.remove('cm-fin-open'); var n = coda.shift(); if (n) setTimeout(function () { celebra(n); }, ridotto() ? 0 : 280); }

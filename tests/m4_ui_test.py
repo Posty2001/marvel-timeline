@@ -16,11 +16,11 @@ def ledger(n_sost, extra=None):
     return {P + 'missioni-v2': json.dumps({'v': 1, 'ric': ric, 'days': {}, 'weeks': {}, 'cons': {}, 'clock': {'last': 0, 'tz': 0}})}
 def apri(p):
     p.evaluate("window.tvaM2.apri('stag')"); p.wait_for_selector('.sg-root', timeout=15000); p.wait_for_timeout(900)
-def piccoli(p): return p.evaluate("()=>[...document.querySelectorAll('.sg-root button, .m2-tab, .m2-ov .m2-x')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&r.height<43.5}).length")
+def piccoli(p): return p.evaluate("()=>[...document.querySelectorAll('.sg-root button, #cenPan-missioni .cen-stab')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&r.height<43.5}).length")
 with sync_playwright() as pw:
     # 1. profilo vuoto
     b, c, p = mk(pw, {})
-    tabs = p.evaluate("()=>{window.tvaM2.apri('oggi');return [...document.querySelectorAll('.m2-tab')].map(e=>e.textContent.trim())}")
+    tabs = p.evaluate("()=>{window.tvaM2.apri('oggi');return [...document.querySelectorAll('#cenPan-missioni .cen-stab')].map(e=>e.textContent.trim())}")
     chk('barra: Oggi, Campagne, Stagione, Evoluzione (ordine finale M5)', tabs == ['Oggi', 'Campagne', 'Stagione', 'Evoluzione'], tabs)
     apri(p)
     chk('vuoto: Stagione 01, 0/10, nessuna Stagione conclusa, nessun XP', p.evaluate("()=>document.querySelector('.sg-ringc b').textContent=='01'&&document.querySelector('.sg-ringc span').textContent=='0/10'&&document.body.innerText.includes('Nessuna Stagione ancora conclusa')") and xp2(p) == 0)

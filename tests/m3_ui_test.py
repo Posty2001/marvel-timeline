@@ -36,15 +36,15 @@ def apri(p, tab='evo'):
     p.evaluate("t=>window.tvaM2.apri(t)", tab); p.wait_for_selector('.ev-root', timeout=15000); p.wait_for_timeout(900)
 def shot(p, nome):
     if SHOTS: p.screenshot(path=os.path.join(SHOTS, nome + '.png'))
-def overflow(p): return p.evaluate("()=>{const o=document.querySelector('.m2-ov');if(!o)return -1;let m=0;o.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1)m=Math.max(m,r.right-innerWidth)});return Math.round(Math.max(m,o.scrollWidth-o.clientWidth,document.documentElement.scrollWidth-innerWidth))}")
-def piccoli(p): return p.evaluate("()=>[...document.querySelectorAll('.ev-root button, .m2-tab, .m2-ov .ev-back')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.height<43.5||r.width<43.5)&&getComputedStyle(e).visibility!=='hidden'}).map(e=>(e.className+'|'+(e.textContent||'').slice(0,20)+'|'+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height)))")
+def overflow(p): return p.evaluate("()=>{const o=document.querySelector('.m2-emb:not([hidden])');if(!o)return -1;let m=0;o.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>innerWidth+1)m=Math.max(m,r.right-innerWidth)});return Math.round(Math.max(m,o.scrollWidth-o.clientWidth,document.documentElement.scrollWidth-innerWidth))}")
+def piccoli(p): return p.evaluate("()=>[...document.querySelectorAll('.ev-root button, #cenPan-missioni .cen-stab, .m2-emb .ev-back')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.height&&(r.height<43.5||r.width<43.5)&&getComputedStyle(e).visibility!=='hidden'}).map(e=>(e.className+'|'+(e.textContent||'').slice(0,20)+'|'+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height)))")
 
 with sync_playwright() as pw:
     # ---- 1. profilo vuoto: nessun credito, vista onesta ----
     b, c, p = mk(pw, {})
     chk('vuoto: nessun credito Evolution e 0 XP dal registro', not [k for k in led(p)['ric'] if k.startswith('evo-')] and xp2(p) == 0, led(p)['ric'])
     apri(p)
-    tabs = p.evaluate("()=>[...document.querySelectorAll('.m2-tab')].map(e=>e.textContent.trim())")
+    tabs = p.evaluate("()=>[...document.querySelectorAll('#cenPan-missioni .cen-stab')].map(e=>e.textContent.trim())")
     chk('barra: Oggi, Campagne, Stagione, Evoluzione (M4 aggiunge Stagione)', tabs == ['Oggi', 'Campagne', 'Stagione', 'Evoluzione'], tabs)
     n_sc = p.locator('.ev-list > button, .ev-list .ev-card').count()
     chk('home: quattro specializzazioni + Variante Prima visibili', p.evaluate("()=>document.body.innerText.includes('Cronista del Tempo')&&document.body.innerText.includes('Cartografo del Multiverso')&&document.body.innerText.includes('Analista')&&document.body.innerText.includes('Agente sul Campo')&&document.body.innerText.includes('Variante Prima')"))

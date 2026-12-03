@@ -68,7 +68,7 @@ with sync_playwright() as p:
     # dati esistenti intatti
     other1 = pg.evaluate("()=>Object.keys(localStorage).filter(k=>!k.startsWith('tva-atlante-v2')&&!k.startsWith('tva-a3')).sort().map(k=>[k,localStorage.getItem(k)])")
     keep = [x for x in other0 if not x[0].startswith('tva-a3')]
-    changed = [k for k, v in keep if dict(other1).get(k) != v and not k.endswith('-ts') and 'last' not in k and not k.endswith('-missioni-v2-oggi') and not k.endswith('-missioni-v2')]
+    changed = [k for k, v in keep if dict(other1).get(k) != v and not k.endswith('-ts') and 'last' not in k and not k.endswith('-missioni-v2-oggi') and not k.endswith(('-missioni-v2', '-missioni-v2-bak'))]   # registro Missioni 2.0 e sua copia di sicurezza (M0): scritti dal motore Missioni, non dall'Atlante
     ok('Nessuna chiave esistente riscritta dall\'Atlante A5', not [k for k in changed if k.startswith('marvel-ultimate-timeline')], changed[:5])
     # Tessera: XP con e senza chiave, accredito futuro non conta
     pg.close()

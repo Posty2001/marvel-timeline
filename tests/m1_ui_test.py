@@ -16,7 +16,7 @@ def seed(items): return "if(!localStorage.getItem('__s')){" + ''.join("localStor
 def ls(p, k): v = p.evaluate("k=>localStorage.getItem(k)", k); return json.loads(v) if v else None
 OFFER = """(m)=>{var M=window.tvaM0,st=M.load(),d=M.dayKey(M.effectiveNow(st,Date.now()).now,st.clock.tz);m.forEach(function(x,i){M.consume(st,'sel','r'+d+'~'+i+'~3~'+x,Date.now())});M.save(st);window.tvaM1Segnali.invalida();return d}"""
 def pronto(p): p.wait_for_function("window.tvaM2 && window.tvaM1Segnali && window.tvaM2.vista() && window.tvaM2.vista().pronto", timeout=60000)
-def xp(p): return sum((e.get('xp') or 0) for e in (ls(p, P + 'missioni-v2') or {}).get('ric', {}).values() if e.get('src') == 'v2')
+def xp(p): return sum((e.get('xp') or 0) for k, e in (ls(p, P + 'missioni-v2') or {}).get('ric', {}).items() if e.get('src') == 'v2' and not k.startswith(('evo-', 'camp-', 'cap-', 'arc-', 'stg-')))   # solo Rapporti/Ordini/sigilli del giorno: i crediti di Campagne/Evolution/Archivio/Stagioni sono verificati dalle rispettive suite
 def mk(pw, items=None, extra=None):
     b = pw.chromium.launch(); c = b.new_context(viewport={'width': 390, 'height': 844}, bypass_csp=True); c.add_init_script(seed(items or SEED)); p = c.new_page()
     p.errs = []; p.on('pageerror', lambda e: p.errs.append(str(e))); p.goto(URL); pronto(p); p.wait_for_timeout(3200); return b, c, p

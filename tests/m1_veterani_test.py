@@ -51,7 +51,7 @@ with sync_playwright() as pw:
     # ---- 8) consultazioni REALI: dossier già esplorato ≥ 10 s e hub già esplorato ≥ 10 s ----
     p.evaluate("""(m)=>{var M=window.tvaM0,st=M.load(),d=M.dayKey(M.effectiveNow(st,Date.now()).now,st.clock.tz);m.forEach(function(x,i){M.consume(st,'sel','r'+d+'~'+i+'~3~'+x,Date.now())});M.save(st);window.tvaM1Segnali.invalida()}""", ['R1', 'R2', 'R3'])
     p.evaluate("window.tvaM2.tick(true)")
-    xp0 = lambda: sum((e.get('xp') or 0) for e in (ls(p, P + 'missioni-v2') or {}).get('ric', {}).values() if e.get('src') == 'v2')
+    xp0 = lambda: sum((e.get('xp') or 0) for k, e in (ls(p, P + 'missioni-v2') or {}).get('ric', {}).items() if e.get('src') == 'v2' and not k.startswith(('evo-', 'camp-', 'cap-', 'arc-', 'stg-')))   # solo consultazioni rinnovabili (R1–R4/Ordini): Campagne/Evolution/Archivio/Stagioni hanno suite proprie
     x0 = xp0(); idd = D['elig'][0]
     p.evaluate("()=>document.getElementById('appTabAtlante').click()"); p.wait_for_timeout(800)
     p.evaluate("()=>document.getElementById('a2Entry').click()"); p.wait_for_timeout(800); p.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); p.wait_for_function("window.tvaA3Ctx&&window.tvaA3Ctx().api", timeout=30000)
