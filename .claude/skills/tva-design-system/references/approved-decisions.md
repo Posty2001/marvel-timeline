@@ -28,4 +28,4 @@ Rimandi: `CLAUDE.md`, `docs/MASTER_ROADMAP.md`. Qui il riassunto operativo per i
 `docs/tessera2/anteprime/` (t5, t6, t7) e `docs/atlante2/revisione2/`. Usarli come baseline per `compare_shots.py`.
 
 ## Coerenza cromatica M5.2 (direzione APPROVATA 03/12/2026, 9,5/10)
-Riferimento ufficiale per le macro-fase successive: `references/coerenza-cromatica-m52.md`. **Macro-fase Missioni ed Evolution 2.0 APPROVATA e CONGELATA il 03/12/2026** (build `20261203-2000-m52b`, commit `799a65d`, tag `release/missioni-evolution-2.0-m52b`); baseline visiva `docs/missioni2/m52/confronto/`. Componenti: Oggi/Campagne/Stagione/Evoluzione, Archivio sigillato, obiettivi personali.
+Riferimento ufficiale per le macro-fase successive: `references/coerenza-cromatica-m52.md`. **Macro-fase Missioni ed Evolution 2.0 APPROVATA e CONGELATA il 03/12/2026** (build `20261203-2000-m52b`, commit `799a65d`, branch `release/missioni-evolution-2.0-m52b`); baseline visiva `docs/missioni2/m52/confronto/`. Componenti: Oggi/Campagne/Stagione/Evoluzione, Archivio sigillato, obiettivi personali.

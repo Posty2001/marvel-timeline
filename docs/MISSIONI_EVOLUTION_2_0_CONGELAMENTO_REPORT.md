@@ -7,7 +7,8 @@
 |---|---|
 | Build | `20261203-2000-m52b` |
 | Commit approvato | `799a65d` (branch `test/tva-archives`) |
-| Branch di release / tag | `release/missioni-evolution-2.0-m52b` |
+| Branch di release | `release/missioni-evolution-2.0-m52b` (pushato) |
+| Tag | `release/missioni-evolution-2.0-m52b-approvata` su `799a65d`: creato in locale, **push rifiutato dal server (HTTP 403)**; da pubblicare dall'utente (`git push origin release/missioni-evolution-2.0-m52b-approvata`) |
 | ZIP definitivo | `MISSIONI_EVOLUTION_2_0_APPROVATA_m52b.zip` (pacchetto Netlify della build approvata, 15,81 MB, 847 file; identico a `NETLIFY_TEST_20261203-2000-m52b.zip`) |
 | Produzione | `main` NON modificato; nessun deploy |
 
