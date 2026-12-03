@@ -31,13 +31,16 @@
       var sr = W.tvaStag && r.ctx.evo ? W.tvaStag.tick(M, st, now, W.tvaStag.classico()) : null;   /* M4: Stagioni (registro canonico) PRIMA di Evolution: Variante Prima e Due Stagioni leggono questo registro */
       var er = W.tvaEvo && r.ctx.evo ? W.tvaEvo.tick(M, st, r.ctx.evo, r.ev, now) : null;   /* M3: Evolution (specializzazioni, mandati, leggendari): sola registrazione nel registro permanente */
       var ar = W.tvaArc && r.ctx.evo ? W.tvaArc.tick(M, st, r.ctx.evo, now) : null;   /* M5: Archivio sigillato (8 voci, dopo Campagne, Stagioni ed Evolution: legge i loro registri) */
+      var obr = W.tvaOb && r.ctx.evo ? W.tvaOb.tick(M, st, W.tvaOb.snapshot(M, st, r.ctx, W, prefSpoiler()), now) : null;   /* M5.1: obiettivi personali (solo riconoscimento del completamento: nessun XP) */
       var evs = cr && cr.eventi.length ? r.ev.concat(cr.eventi) : r.ev;
       var res = E.tick(M, st, r.ctx, evs, now);
       if (cr && (cr.cambiato || cr.crediti.length)) { res.cambiato = true; res.crediti = res.crediti.concat(cr.crediti); }
       if (er && (er.cambiato || er.crediti.length)) { res.cambiato = true; res.crediti = res.crediti.concat(er.crediti); }
       if (sr && sr.cambiato) res.cambiato = true;
       if (ar && (ar.cambiato || ar.crediti.length)) { res.cambiato = true; res.crediti = res.crediti.concat(ar.crediti); }
+      if (obr && obr.cambiato) res.cambiato = true;
       if (res.cambiato || res.crediti.length) M.save(st);
+      if (obr && obr.completati.length) { try { var ot = el('div', 'm2-toast', 'Obiettivo raggiunto · ' + (W.tvaObUI ? W.tvaObUI.frase(obr.completati[0]) : 'completato') + (obr.completati.length > 1 ? ' (+' + (obr.completati.length - 1) + ')' : '')); ot.setAttribute('role', 'status'); D.body.appendChild(ot); setTimeout(function () { if (ot.parentNode) ot.parentNode.removeChild(ot); }, 3600); } catch (e) {} }
       if (r.ev.length) W.tvaM1Segnali.invalida();
       lastView = E.vista(M, st, r.ctx, now);
       if (res.crediti.length) { notifica(res.crediti); try { W.dispatchEvent(new CustomEvent('tva:m1-xp')); } catch (e) {} }
@@ -106,9 +109,10 @@
   var tab = 'oggi';
   function hostEl(k) { var h = D.getElementById('cenHost-' + k); return h ? h.querySelector('.m2-in') : null; }
   function visibile(k) { var h = D.getElementById('cenHost-' + k); return !!(h && h.getClientRects().length); }   /* scheda attualmente a schermo (pannello e sotto-scheda aperti) */
-  function disegna(v) {
-    var body = hostEl(tab); if (!body || !v) return; if (W.tvaArcUI) W.tvaArcUI.rilascia(); while (body.firstChild) body.removeChild(body.firstChild);
-    var ctxBase = { st: M.load(), ctx: ultimoCtx, refresh: function () { if (lastView) disegna(lastView); } };
+  function disegna(v, forza) {
+    var body = hostEl(tab); if (!body || !v) return; if (!forza && tab === 'oggi' && W.tvaObUI && W.tvaObUI.editing() && body.querySelector('#obRoot')) return;   /* M5.1: durante la modifica di un obiettivo la scheda non si ridisegna (l'input non si perde) */
+    if (W.tvaArcUI) W.tvaArcUI.rilascia(); while (body.firstChild) body.removeChild(body.firstChild);
+    var ctxBase = { st: M.load(), ctx: ultimoCtx, refresh: function () { if (lastView) disegna(lastView, true); } };
     if (tab === 'stag' && W.tvaStagUI) { W.tvaStagUI.disegna(body, ctxBase); if (W.tvaArcUI) W.tvaArcUI.disegna(body, ctxBase); return; }
     if (tab === 'evo' && W.tvaEvoUI) { W.tvaEvoUI.disegna(body, ctxBase); return; }
     if (tab === 'camp' && W.tvaCampUI) { W.tvaCampUI.disegna(body, ctxBase); return; }
@@ -156,6 +160,7 @@
       v.sostitute.forEach(function (s) { sb.appendChild(riga({ done: s.done, vai: true, d: dest(s.k), t: s.t, sub: 'Al posto di: ' + s.nome, cnt: s.n > 1 ? s.have + '/' + s.n : '', xpt: s.done ? xpTxt(s.xp, s.cap) : '+' + E.SOST_XP + ' XP' })); });
       colB.appendChild(sb);
     }
+    if (W.tvaObUI) W.tvaObUI.disegna(body, ctxBase);   /* M5.1: «I miei obiettivi» (fino a 3, nessun XP) */
   }
   /* API di compatibilità: `apri(scheda)` porta alla scheda nella Centrale TVA (nessuna schermata intermedia); `chiudi()` non ha più nulla da chiudere; `ridisegna()` ridisegna la scheda corrente senza navigare. */
   function apri(t) {

@@ -17,14 +17,20 @@
     var tx = el('span', 'ar-tx'); tx.appendChild(el('b', null, titolo)); if (sub) tx.appendChild(el('small', null, sub)); r.appendChild(tx);
     if (dx) r.appendChild(el('i', 'ar-dx', dx)); return r;
   }
+  /* M5.1: voce ancora sigillata, su una sola riga compatta (area dichiarata; XP detto una volta nella nota, ma letto anche dallo screen reader) */
+  function sigillata(area, xp) {
+    var r = el('li', 'ar-r lk cmp'), st = el('span', 'ar-st'); st.appendChild(ico('lock')); r.appendChild(st);
+    var tx = el('span', 'ar-tx'); tx.appendChild(el('b', null, 'Voce sigillata')); tx.appendChild(el('small', null, 'si apre con: ' + area)); r.appendChild(tx);
+    r.setAttribute('aria-label', 'Voce sigillata. Si apre con una tua attività in ' + area + '. Vale +' + xp + ' XP.'); return r;
+  }
   function lista() { return el('ul', 'ar-l'); }
 
   /* ---- 1) TRAGUARDI: le otto voci sigillate ---- */
   function pTraguardi(p, A) {
     var u = el('ul', 'ar-l'); A.voci.forEach(function (v) {
-      u.appendChild(v.got ? riga(true, v.n, v.desc + ' · aperta il ' + data(v.d), '+' + v.xp + ' XP') : riga(false, 'Voce sigillata', 'Si apre con una tua attività in: ' + v.area, '+' + A.xp + ' XP'));
+      u.appendChild(v.got ? riga(true, v.n, v.desc + ' · aperta il ' + data(v.d), '+' + v.xp + ' XP') : sigillata(v.area, A.xp));
     });
-    p.appendChild(u); p.appendChild(el('p', 'ar-note', 'Ogni voce si apre una sola volta e non si richiude. Titolo e descrizione restano sigillati finché non la apri; l’area interessata è sempre dichiarata.'));
+    p.appendChild(u); p.appendChild(el('p', 'ar-note', 'Ogni voce si apre una sola volta e non si richiude e vale +' + A.xp + ' XP. Titolo e descrizione restano sigillati finché non la apri; l’area interessata è sempre dichiarata.'));
   }
   /* ---- 2) OPERAZIONI CONCLUSE ---- */
   function pOperazioni(p, S, M) {

@@ -1,0 +1,21 @@
+/* TVA Archives — M5.1 «I miei obiettivi». Stessa identità (ambra #F59A23, oro #E3C79B su nero #0b0a08; nessun colore nuovo). Bersagli ≥ 44 px, nessuna animazione. */
+.ob-root{margin-top:14px;padding:12px 12px 10px;border-radius:14px;border:1px solid rgba(227,199,155,.35);background:linear-gradient(180deg,#1b150d,#14100a);--gold:#E3C79B;--amb:#F59A23;--mut:#a8997f;--ln:#3a3022;display:flex;flex-direction:column;gap:8px}
+.ob-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}.ob-ht{min-width:0}.ob-ht h3{margin:0;font:600 18px/1.15 'Spectral',Georgia,serif;color:#f1e8d8}.ob-ht p{margin:2px 0 0;font:12px/1.4 'Spectral',Georgia,serif;color:#cdbf9f}
+.ob-chip{font:600 11px/1 'IBM Plex Mono',ui-monospace,monospace;color:var(--amb);border:1px solid rgba(245,154,35,.55);background:rgba(245,154,35,.08);border-radius:999px;padding:6px 9px;white-space:nowrap}
+.ob-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ob-r{border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.015);overflow:hidden}.ob-r.ok{border-color:rgba(227,199,155,.4);background:rgba(227,199,155,.05)}
+.ob-rh{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:52px;padding:6px 10px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ob-st{width:24px;height:24px;border-radius:50%;border:1.5px dashed #5a4d38;display:grid;place-items:center;font:700 13px/1 'IBM Plex Mono',monospace;color:#1a1208}.ob-r.ok .ob-st{border:1.5px solid var(--gold);background:var(--gold)}
+.ob-tx{display:flex;flex-direction:column;min-width:0;gap:3px}.ob-tx b{font:600 14.5px/1.25 'Spectral',Georgia,serif;color:#f1e8d8;overflow-wrap:anywhere}.ob-tx small{font:11.5px/1.35 'IBM Plex Mono',ui-monospace,monospace;color:var(--mut)}
+.ob-bar{display:block;height:4px;border-radius:2px;background:#251e13;overflow:hidden;text-decoration:none}.ob-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amb),var(--gold))}
+.ob-az{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 10px 10px}.ob-az p{flex:1 1 100%;margin:0}
+.ob-b{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.03);color:#e8dcc3;font:600 12.5px/1 'IBM Plex Mono',ui-monospace,monospace;cursor:pointer}
+.ob-b.pri{color:#1a1208;background:linear-gradient(#ffd68a,var(--amb));border-color:#ffd68a}.ob-b.dang{border-color:rgba(255,120,100,.6);color:#ffb4a6}.ob-b.add{align-self:flex-start;border-color:rgba(227,199,155,.5);color:var(--gold)}.ob-b:disabled{opacity:.55;cursor:default}
+.ob-rh:focus-visible,.ob-b:focus-visible,.ob-sel:focus-visible,.ob-num:focus-visible{outline:2px solid #4fd0ff;outline-offset:2px}
+.ob-form{display:flex;flex-direction:column;gap:8px;padding:10px;border-top:1px dashed var(--ln)}.ob-root>.ob-form{border:1px solid var(--ln);border-radius:12px}
+.ob-lab{font:600 11.5px/1.2 'IBM Plex Mono',ui-monospace,monospace;color:var(--gold)}
+.ob-sel,.ob-num{min-height:44px;width:100%;box-sizing:border-box;padding:0 10px;border-radius:10px;border:1px solid var(--ln);background:#0f0c08;color:#f1e8d8;font:15px/1.2 'Spectral',Georgia,serif}
+.ob-step{display:grid;grid-template-columns:44px minmax(64px,96px) 44px minmax(0,1fr);gap:8px;align-items:center}.ob-pm{min-height:44px;border-radius:10px;border:1px solid var(--ln);background:rgba(255,255,255,.03);color:var(--gold);font:700 20px/1 monospace;cursor:pointer}.ob-num{text-align:center}.ob-un{font:12px/1.3 'IBM Plex Mono',monospace;color:var(--mut)}
+.ob-hint,.ob-empty{margin:0;font:12px/1.5 'IBM Plex Mono',ui-monospace,monospace;color:var(--mut)}.ob-empty{padding:8px 10px;border-radius:10px;border:1px dashed #4a3f2f}.ob-err{margin:0;min-height:0;font:12px/1.4 'IBM Plex Mono',monospace;color:#ffb4a6}.ob-err:empty{display:none}
+/* la regola globale dei campi in modalità scura (html.marvel-dark-mode:not(#rs) …) ridurrebbe l'altezza: specificità alzata solo per questi controlli (bersaglio >= 44 px) */
+#obRoot .ob-sel.ob-sel:not(#rs),#obRoot .ob-num.ob-num:not(#rs){min-height:44px;height:44px}

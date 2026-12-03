@@ -59,8 +59,47 @@
     if (isObj(o.weeks)) Object.keys(o.weeks).forEach(function (w) { var r = o.weeks[w]; if (RE_WEEK.test(w) && isObj(r)) s.weeks[w] = { xp: num(r.xp) && r.xp >= 0 ? r.xp : 0 }; });
     if (isObj(o.cons)) Object.keys(o.cons).forEach(function (k) { if (RE_KEY.test(k) && typeof o.cons[k] === 'string' && RE_DAY.test(o.cons[k])) s.cons[k] = o.cons[k]; });
     if (isObj(o.clock)) { s.clock.last = num(o.clock.last) && o.clock.last >= 0 ? Math.floor(o.clock.last) : 0; s.clock.tz = num(o.clock.tz) && Math.abs(o.clock.tz) <= 900 ? Math.round(o.clock.tz) : 0; }
+    if (isObj(o.ob)) { var ob0 = obSane(o.ob); if (Object.keys(ob0).length) s.ob = ob0; }
     if (isObj(o.mig) && typeof o.mig.from === 'string') s.mig = { from: o.mig.from.slice(0, 20), n: num(o.mig.n) ? Math.floor(o.mig.n) : 0, at: num(o.mig.at) ? Math.floor(o.mig.at) : 0, tot0: num(o.mig.tot0) ? o.mig.tot0 : 0, ver: 1 };
     return s;
+  }
+
+  /* ================= M5.1 · Obiettivi personali (campo opzionale `ob` del registro; NESSUN XP, nessun effetto su ricompense o progressi) =================
+     id -> { t: tipo, p: parametri, b: base (solo quantitativi), c: creato, ts: ultima modifica, x: 1 = eliminato (tombstone), d: giorno di completamento (legato alla versione `ts`) }.
+     Unione: vince la versione con `ts` maggiore (a parità, ordine stabile); il completamento si conserva solo se appartiene alla versione vincente (stesso `ts`), il più antico. */
+  var OB_TIPI = { saga: 1, titoli: 1, episodi: 1, dossier: 1, universi: 1, campagna: 1, sigillo: 1 }, OB_MAX_TOMB = 60, OB_TOMB_MS = 180 * 86400e3, OB_MAX = 80;
+  function obParam(t, p) {
+    if (!isObj(p)) return null;
+    if (t === 'saga') return typeof p.h === 'string' && /^[a-z0-9]{1,16}$/.test(p.h) ? { h: p.h } : null;
+    if (t === 'campagna') return typeof p.id === 'string' && /^[a-z0-9-]{1,30}$/.test(p.id) ? { id: p.id } : null;
+    if (t === 'sigillo') return typeof p.s === 'string' && /^[a-z0-9-]{1,30}$/.test(p.s) && num(p.i) && p.i >= 1 && p.i <= 3 && Math.floor(p.i) === p.i ? { s: p.s, i: p.i } : null;
+    return num(p.n) && p.n >= 1 && p.n <= 500 && Math.floor(p.n) === p.n ? { n: p.n } : null;
+  }
+  function obSaneOne(g) {
+    if (!isObj(g) || !OB_TIPI[g.t]) return null;
+    var p = obParam(g.t, g.p), o = { t: g.t }; if (!p) return null; o.p = p;
+    if (g.t === 'titoli' || g.t === 'episodi' || g.t === 'dossier' || g.t === 'universi') { if (!(num(g.b) && g.b >= 0 && g.b <= 100000)) return null; o.b = Math.floor(g.b); }
+    o.c = num(g.c) && g.c >= 0 ? Math.floor(g.c) : 0; o.ts = num(g.ts) && g.ts >= 0 ? Math.floor(g.ts) : o.c;
+    if (g.x === 1) o.x = 1; else if (typeof g.d === 'string' && RE_DAY.test(g.d)) o.d = g.d;
+    return o;
+  }
+  function obSane(ob) {
+    var o = {}, n = 0; if (!isObj(ob)) return o;
+    Object.keys(ob).forEach(function (id) { if (n >= OB_MAX * 2 || !/^[a-z0-9]{4,20}$/.test(id)) return; var g = obSaneOne(ob[id]); if (g) { o[id] = g; n++; } });
+    return o;
+  }
+  function obMerge(a, b) {
+    var A = obSane(a), B = obSane(b), o = {};
+    Object.keys(A).concat(Object.keys(B)).forEach(function (id) {
+      if (own(o, id)) return; var x = A[id], y = B[id], w;
+      if (!x || !y) { o[id] = clone(x || y); return; }
+      w = x.ts > y.ts ? x : y.ts > x.ts ? y : (stable(x) >= stable(y) ? x : y); var l = w === x ? y : x, out = clone(w);
+      if (!out.x) { var dd = [w.d, l.ts === w.ts && !l.x ? l.d : null].filter(Boolean).sort(); if (dd.length) out.d = dd[0]; else delete out.d; }
+      o[id] = out;
+    });
+    var tomb = Object.keys(o).filter(function (id) { return o[id].x === 1; }).sort(function (i, j) { return o[j].ts - o[i].ts || (i < j ? -1 : 1); });
+    tomb.forEach(function (id, k) { if (k >= OB_MAX_TOMB || (o[id].ts && o[id].ts < Date.now() - OB_TOMB_MS && k >= 5)) delete o[id]; });
+    return o;
   }
   function has(st, key) { return own(st.ric, key); }
 
@@ -141,6 +180,7 @@
       o.clock.last = Math.max(o.clock.last, s.clock.last); if (s.clock.last >= o.clock.last) o.clock.tz = s.clock.tz;
       if (s.mig && (!o.mig || s.mig.n > o.mig.n)) o.mig = clone(s.mig);
     });
+    if (x.ob || y.ob) { var om = obMerge(x.ob, y.ob); if (Object.keys(om).length) o.ob = om; }
     return o;
   }
   /* Mappa modificabile (preferiti, collezioni, voci Quiz da rivedere…): fusione a 3 vie. `base` = ultimo stato condiviso noto.
@@ -217,7 +257,7 @@
   }
   function validateMissioni(o) {
     if (!isObj(o)) return ko('“missioni” non è un oggetto.'); if (o.v !== 1) return ko('“missioni” ha una versione non supportata.');
-    var allowed = { v: 1, ric: 1, days: 1, weeks: 1, cons: 1, clock: 1, mig: 1 }, bad = Object.keys(o).filter(function (k) { return !allowed[k]; }); if (bad.length) return ko('“missioni” contiene un campo non ammesso (' + bad[0].slice(0, 20) + ').');
+    var allowed = { v: 1, ric: 1, days: 1, weeks: 1, cons: 1, clock: 1, mig: 1, ob: 1 }, bad = Object.keys(o).filter(function (k) { return !allowed[k]; }); if (bad.length) return ko('“missioni” contiene un campo non ammesso (' + bad[0].slice(0, 20) + ').');
     var n = 0;
     for (var k in o.ric || {}) { n++; var r = o.ric[k]; if (!RE_KEY.test(k) || !isObj(r)) return ko('“missioni.ric” contiene una voce non valida.');
       if (r.xp !== null && r.xp !== undefined && !(num(r.xp) && r.xp >= 0 && r.xp <= 100000)) return ko('“missioni.ric” ha un XP non valido.');
@@ -226,6 +266,7 @@
     for (var d in o.days || {}) { n++; if (!RE_DAY.test(d) || !isObj(o.days[d]) || !num(o.days[d].rap) || !num(o.days[d].xp) || o.days[d].rap < 0 || o.days[d].xp < 0) return ko('“missioni.days” non è valido.'); }
     for (var w in o.weeks || {}) { n++; if (!RE_WEEK.test(w) || !isObj(o.weeks[w]) || !num(o.weeks[w].xp) || o.weeks[w].xp < 0) return ko('“missioni.weeks” non è valido.'); }
     for (var c in o.cons || {}) { n++; if (!RE_KEY.test(c) || typeof o.cons[c] !== 'string' || !RE_DAY.test(o.cons[c])) return ko('“missioni.cons” non è valido.'); }
+    if (o.ob !== undefined) { if (!isObj(o.ob)) return ko('“missioni.ob” non è valido.'); for (var oi in o.ob) { n++; if (!/^[a-z0-9]{4,20}$/.test(oi) || !obSaneOne(o.ob[oi])) return ko('“missioni.ob” contiene un obiettivo non valido.'); } }
     if (n > LIM.maxEntries) return ko('“missioni” è troppo grande.');
     if (o.clock !== undefined && !(isObj(o.clock) && num(o.clock.last) && o.clock.last >= 0 && num(o.clock.tz) && Math.abs(o.clock.tz) <= 900)) return ko('“missioni.clock” non è valido.');
     return okv(sane(o));
@@ -302,7 +343,7 @@
     empty: empty, sane: sane, has: has, grant: grant, consume: consume, weekStatus: weekStatus, totalXp: totalXp,
     dayKey: dayKey, isoWeek: isoWeek, effectiveNow: effectiveNow,
     migrateFromClassic: migrateFromClassic, verifyMigration: verifyMigration, classicXpOfKey: classicXpOfKey, mergeBank: mergeBank,
-    mergeLedger: mergeLedger, protect: protect, merge3: merge3, mergeAtlante: mergeAtlante, mergeTessera: mergeTessera, mergeQuiz: mergeQuiz,
+    obSane: obSane, obMerge: obMerge, OB_TIPI: OB_TIPI, mergeLedger: mergeLedger, protect: protect, merge3: merge3, mergeAtlante: mergeAtlante, mergeTessera: mergeTessera, mergeQuiz: mergeQuiz,
     validateMissioni: validateMissioni, validateAtlante: validateAtlante, validateTessera: validateTessera, validateQuiz: validateQuiz,
     /* persistenza (browser): lettura difensiva, scrittura con copia `-bak` e riletture; mai lancia */
     load: function () { try { var raw = root.localStorage.getItem(KEY); if (raw) return sane(JSON.parse(raw)); } catch (e) { try { var b = root.localStorage.getItem(BAK); if (b) return sane(JSON.parse(b)); } catch (e2) {} } return empty(); },

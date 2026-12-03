@@ -167,15 +167,15 @@ t('M5 due dispositivi: A unificato (3 ereditate), B con altre 5 missioni classic
   const B2 = JSON.parse(JSON.stringify(B)); S.tick(M, B2, T0 + 2 * DAY, clB); const U3 = M.mergeLedger(U1, B2); S.tick(M, U3, T0 + 4 * DAY, clU1);
   assert.strictEqual(S.vista(M, U3, T0 + 4 * DAY, clU1).sigilli, 8); assert.strictEqual(M.totalXp(U3), 0);
 });
-t('M5 due dispositivi: le missioni classiche eredite non superano mai 9 e non coniano una Stagione; un solo sigillo nuovo la chiude una sola volta', () => {
+t('M5.1 due dispositivi: un tratto con chiavi GIÀ ereditate non diventa mai anche Stagione classica (+500); le eredite non superano 9 e un solo sigillo nuovo chiude la Stagione v2 una volta sola', () => {
   const comuni = classicList(10, '2026-W30'), trA = classicList(6, '2026-W44'), trB = classicList(6, '2026-W46').map(k => k.replace('-c', '-d'));
   const base = mk(); S.tick(M, base, T0); const A = JSON.parse(JSON.stringify(base)); const clA = { ric: comuni.concat(trA), fest: 1 }; S.tick(M, A, T0 + DAY, clA);
-  const clU = { ric: bankUnion(clA.ric, comuni.concat(trB)), fest: 1 };   /* tratto = 12 chiavi: idx 2 > fest 1, tutte precedenti all'attivazione → Stagione classica matura (la assegna il blocco classico) */
-  assert.ok(S.legacyMatura(clU, S.startWeek(A)));
-  let r = S.tick(M, A, T0 + 2 * DAY, clU); assert.strictEqual(r.eredi, 0, 'attesa: nulla viene convertito finché il blocco classico non assegna la Stagione'); assert.strictEqual(S.vista(M, A, T0 + 2 * DAY, clU).sigilli, 6);
-  clU.fest = 2;   /* il blocco classico ha assegnato la sua Stagione (una volta sola) */
-  r = S.tick(M, A, T0 + 3 * DAY, clU); assert.strictEqual(r.eredi, 2, 'le prime 10 del tratto sono la Stagione classica assegnata; le 2 chiavi residue (oltre fest×10) sono progressi legittimi: ereditate'); const v = S.vista(M, A, T0 + 3 * DAY, clU); assert.strictEqual(v.sigilli, 8); assert.strictEqual(stg(A).length, 0); assert.strictEqual(M.totalXp(A), 0);
-  sost(A, 3, 'nuova'); S.tick(M, A, T0 + 4 * DAY, clU); S.tick(M, A, T0 + 5 * DAY, clU); assert.ok(stg(A).length <= 1);
+  const clU = { ric: bankUnion(clA.ric, comuni.concat(trB)), fest: 1 };   /* tratto in corso (ordine canonico) = 12 chiavi, 6 già ereditate da A: la Stagione classica NON si assegna (doppio conteggio), le altre 6 sono progressi legittimi */
+  assert.ok(!S.legacyMatura(clU, S.startWeek(A), A), 'con chiavi già ereditate la Stagione classica matura non vale: niente +500 classico per le stesse attività');
+  assert.ok(S.legacyMatura(clU, S.startWeek(A)), 'senza il registro v2 (nessuna chiave ereditata nota) la regola di maturazione resta quella ordinaria');
+  let r = S.tick(M, A, T0 + 2 * DAY, clU); assert.strictEqual(r.eredi, 6, 'le 6 chiavi dell\'altro dispositivo vengono ereditate (nulla di legittimo si perde)'); const v = S.vista(M, A, T0 + 2 * DAY, clU); assert.strictEqual(v.sigilli, 9, 'al massimo 9 sigilli contati'); assert.strictEqual(stg(A).length, 0, 'la sola eredità non conia una Stagione');
+  r = S.tick(M, A, T0 + 3 * DAY, clU); assert.strictEqual(r.eredi, 0, 'idempotente');
+  sost(A, 3, 'nuova'); S.tick(M, A, T0 + 4 * DAY, clU); S.tick(M, A, T0 + 5 * DAY, clU); assert.strictEqual(stg(A).length, 1, 'un solo sigillo nuovo chiude la Stagione, una volta sola');
 });
 t('M5 un tratto non toccato dall\'altro dispositivo: l\'eredità continua non registra mai chiavi di settimane successive all\'attivazione né altre non-classiche', () => {
   const st = mk(); S.tick(M, st, T0); const cl = { ric: classicList(2, '2026-W30').concat(['2026-W52-settimanale', 'road-to-doomsday-v1']), fest: 0 };

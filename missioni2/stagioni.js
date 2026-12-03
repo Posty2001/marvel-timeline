@@ -58,17 +58,22 @@
      Tratto in corso = chiavi oltre le Stagioni classiche già assegnate (`fest × 10`); mai più di 9 ereditati in totale; mai chiavi già registrate (`sgs:`); mai chiavi di settimane successive
      all'attivazione (già contate dalla regola ordinaria). Una Stagione classica «matura» fatta SOLO di progressi precedenti all'attivazione (l'unione dei due dispositivi la completa) non si converte in
      sigilli: la assegna il blocco classico una volta sola (`legacyMatura`), poi il tratto riparte. Nessun XP nuovo dalla sola eredità. */
-  function legacyMatura(cl, start) {
-    if (!cl || !Array.isArray(cl.ric) || !start) return false; var fest = typeof cl.fest === 'number' ? cl.fest : 0, t = cl.ric.slice(fest * SEAL, fest * SEAL + SEAL);
+  /* M5.1 — ORDINE CANONICO: il registro classico è un elenco la cui posizione dipende dall'ordine di unione tra dispositivi (mergeBank accoda «locale + ricevuto»). Per identificare il tratto
+     già assegnato (le prime fest × 10 chiavi) e quello in corso si usa l'ordine cronologico (settimana, poi tipo), identico su ogni dispositivo: stesso insieme, stesso risultato, in qualunque ordine di sincronizzazione. */
+  function canonico(cl) { var seen = {}, out = []; (cl && Array.isArray(cl.ric) ? cl.ric : []).forEach(function (k) { if (typeof k === 'string' && !seen[k]) { seen[k] = 1; out.push(k); } }); return out.sort(); }
+  /* Una Stagione classica «matura» dopo l'unione conta solo se NESSUNA delle sue chiavi è già un sigillo ereditato: la stessa attività non può dare un +500 classico E un sigillo v2 (doppio conteggio). */
+  function legacyMatura(cl, start, st) {
+    if (!cl || !Array.isArray(cl.ric) || !start) return false; var fest = typeof cl.fest === 'number' ? cl.fest : 0, t = canonico(cl).slice(fest * SEAL, fest * SEAL + SEAL);
     if (t.length < SEAL) return false;
-    return t.every(function (k) { var m = typeof k === 'string' ? RE_CLS.exec(k) : null; return !!m && m[1] <= start; });
+    if (st && t.some(function (k) { return own(st.cons, 'sge:' + k); })) return false;
+    return t.every(function (k) { var m = RE_CLS.exec(k); return !!m && m[1] <= start; });
   }
   function eredita(M, st, now, cl, start, out) {
     if (!cl || !Array.isArray(cl.ric) || !start) return;
-    var len = cl.ric.length, idx = Math.floor(len / SEAL), fest = typeof cl.fest === 'number' ? cl.fest : 0, unif = own(st.cons, 'sgu:1');
-    if (idx > fest && (!unif || legacyMatura(cl, start))) return;   /* Stagione classica già maturata ma non assegnata (solo progressi precedenti all'attivazione): si attende che il blocco classico la assegni (nulla va perso) */
-    cl.ric.slice(fest * SEAL).forEach(function (k) {
-      var m = typeof k === 'string' ? RE_CLS.exec(k) : null; if (!m) { out.nonRapp++; return; }   /* chiavi non rappresentabili come sigillo (es. mandati speciali): documentate, mai inventate */
+    var len = canonico(cl).length, idx = Math.floor(len / SEAL), fest = typeof cl.fest === 'number' ? cl.fest : 0, unif = own(st.cons, 'sgu:1');
+    if (idx > fest && (!unif || legacyMatura(cl, start, st))) return;   /* Stagione classica già maturata ma non assegnata (solo progressi precedenti all'attivazione e nessuna chiave già ereditata): si attende che il blocco classico la assegni (nulla va perso) */
+    canonico(cl).slice(fest * SEAL).forEach(function (k) {
+      var m = RE_CLS.exec(k); if (!m) { out.nonRapp++; return; }   /* chiavi non rappresentabili come sigillo (es. mandati speciali): documentate, mai inventate */
       if (m[1] > start) return;                     /* già conteggiata dalla regola ordinaria (settimana successiva all'attivazione) */
       if (own(st.cons, 'sgs:' + k) || ('sge:' + k).length > 200) return;   /* già registrata come sigillo: mai due volte */
       if (M.consume(st, 'sgs', k, now)) { M.consume(st, 'sge', k, now); out.eredi++; out.cambiato = true; }
@@ -108,6 +113,6 @@
       return { ric: b && Array.isArray(b.ricompensate) ? b.ricompensate.filter(function (k) { return typeof k === 'string'; }) : [], fest: isFinite(f) && f > 0 ? f : 0, tit: Array.isArray(t) ? t.filter(function (x) { return typeof x === 'string'; }) : [] };
     } catch (e) { return { ric: [], fest: 0, tit: [] }; }
   }
-  W.tvaStag = { SEAL: SEAL, XP: XP, RAP_WEEK: RAP_WEEK, NOMI: NOMI, TIPI: TIPI, tick: tick, vista: vista, classico: classico, legacyMatura: legacyMatura, titoli: titoli, TITOLI: TITOLI, autentico: autentico, fatte: fatte, sigilli: sigilli, startWeek: startWeek };
+  W.tvaStag = { SEAL: SEAL, XP: XP, RAP_WEEK: RAP_WEEK, NOMI: NOMI, TIPI: TIPI, tick: tick, vista: vista, classico: classico, legacyMatura: legacyMatura, canonico: canonico, titoli: titoli, TITOLI: TITOLI, autentico: autentico, fatte: fatte, sigilli: sigilli, startWeek: startWeek };
   if (typeof module !== 'undefined' && module.exports) module.exports = W.tvaStag;
 })(typeof window !== 'undefined' ? window : globalThis);

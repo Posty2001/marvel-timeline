@@ -319,13 +319,17 @@
     var T = M ? M.tit : {};
     return { pronto: pronto !== undefined ? pronto : (!!M && mondo.fine), vis: c.vis, esp: c.esp, app: M ? M.app : {}, elig: M ? M.eligSet : {}, red: M ? M.red : {}, hubTit: M ? M.hubTit : {}, tit: T, nomeTit: function (n) { return T[n] ? T[n].nome : n; } };
   }
+  function obCtx(c, M) {   /* M5.1: avanzamento reale per saga (solo titoli USCITI della saga), sola lettura */
+    var sg = {}; if (M) Object.keys(M.sagaT).forEach(function (h) { var L = M.sagaT[h].filter(function (n) { return M.tit[n] && M.tit[n].usc; }); if (L.length) sg[h] = { n: M.nomeSaga[h] || 'Saga', tot: L.length, vis: L.filter(function (n) { return c.vis[n]; }).length }; });
+    return { sagas: sg };
+  }
   var cacheCtx = null, cacheT = 0, cacheDay = '', cachePronto = false;
   function contesto(c, st) {
     var M = derivati(), now = Date.now(), pronto = !!M && mondo.fine;
     if (!cacheCtx || now - cacheT > 15000 || cacheDay !== today() || cachePronto !== !!pronto) { var d = disponibilita(c, st); cacheCtx = d; cacheT = now; cacheDay = today(); cachePronto = !!pronto; }   /* mai una disponibilità calcolata prima che i dati reali fossero caricati */
     var T = M ? M.tit : {};
     var Wn = { nomeTit: function (n) { return T[n] ? T[n].nome : n; }, nomeUni: function (u) { return M && M.unis[u] ? M.unis[u] : u; }, nomeSaga: function (h) { return M && M.nomeSaga[h] || 'saga'; } };
-    return { pronto: !!pronto, av: cacheCtx.av, cls: cacheCtx.cls, saghe: cacheCtx.saghe, W: Wn, camp: campCtx(c, M, !!pronto), evo: evoCtx(c, M, !!pronto && !!(M && M.atl)) };
+    return { pronto: !!pronto, av: cacheCtx.av, cls: cacheCtx.cls, saghe: cacheCtx.saghe, W: Wn, camp: campCtx(c, M, !!pronto), evo: evoCtx(c, M, !!pronto && !!(M && M.atl)), ob: obCtx(c, M) };
   }
   function emit(e) { if (e && typeof e.k === 'string' && typeof e.id === 'string') coda.push({ k: e.k, id: String(e.id).slice(0, 120), g: isObj(e.g) ? e.g : {} }); }
   function invalida() { cacheCtx = null; }
