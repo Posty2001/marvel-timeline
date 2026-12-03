@@ -37,3 +37,4 @@ Veterano delle Incursioni (1 Stagione), Custode delle Stagioni (3), Signore dell
 
 ## Verifiche e limiti
 Tabella nel messaggio di consegna. Chromium emulato: nessuna verifica su Safari/iPad reali. Decisioni aperte: (1) le Stagioni classiche già concluse contano per i mandati Variante Prima / Due Stagioni? (2) numerazione unificata? (3) M5: integrazione nella Centrale TVA.
+Commit M4.1: `4074328`
