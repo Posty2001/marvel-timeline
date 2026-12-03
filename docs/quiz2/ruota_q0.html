@@ -1,0 +1,36 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruota Quiz 2.0 — anteprima Q0</title>
+<style>:root{--bg:#101014;--pn:#16161c;--tx:#eadac2;--mu:#b4a28a;--go:#d9b87f}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui;text-align:center}main{max-width:520px;margin:auto;padding:20px}h1{font:600 28px Georgia,serif;margin:.3em 0}canvas{width:100%;max-width:440px;height:auto}button{width:90%;max-width:420px;min-height:48px;border:1px solid #e6ceaa;border-radius:10px;background:linear-gradient(110deg,#977347,#e0c49a,#ad8957);font-weight:700;letter-spacing:2px;color:#171310}button:disabled{opacity:.6}small,#chk{color:var(--mu)}#now{min-height:1.6em;font-weight:700}#res{min-height:2.4em}.ok{color:#8fd6a5}.ko{color:#f08b7b}#log{font:12px ui-monospace,monospace;color:var(--mu)}</style>
+<main><small>QUIZ MARVEL 2.0 · ANTEPRIMA Q0 · DIREZIONE ESTETICA, NON GRAFICA FINALE</small><h1>Ruota del Multiverso</h1>
+<canvas id="cv" width="760" height="760" role="img" aria-label="Ruota a otto settori"></canvas>
+<div id="now" aria-live="polite">Tocca Gira</div><div id="res"></div>
+<button id="spin">GIRA LA RUOTA</button><p><label><input id="snd" type="checkbox"> Effetti sonori</label> · <label><input id="rm" type="checkbox"> Movimento ridotto</label></p>
+<div id="chk">Verifica esito = settore sotto il puntatore: <span id="v">—</span></div><div id="log"></div>
+<small>Funzioni <code>wheelProg</code> e <code>sectorAt</code> copiate dal codice reale del Quiz; l'esito è estratto PRIMA dell'animazione (come <code>E.spin</code>); nessuna probabilità modificata nel motore reale. Prototipo autonomo: non sostituisce il motore.</small></main>
+<script>
+const CATS=['MCU','FUMETTI','SPIDER-MAN','X-MEN','AVENGERS','MULTIVERSO','NON MCU','ANIMAZIONE'],COL=['#956246','#76639c','#b4413d','#44886a','#b48d42','#535f9e','#387d89','#aa6478'],SYM=['▣','▤','✳','✕','Ⓐ','◎','◈','▷'];
+const n=8,A=360/n,T=Math.PI*2,c=document.getElementById('cv'),x=c.getContext('2d');
+/* --- copiate dal motore reale (quiz/index.html) --- */
+let WTAB=null;function wheelProg(u){if(!WTAB){var N=400,acc=0;WTAB=[0];for(var i=1;i<=N;i++){var t=i/N;acc+=(t<0.1?t/0.1:1)*Math.pow(1-t,2.2);WTAB.push(acc)}for(i=0;i<=N;i++)WTAB[i]/=acc}var p=u*400,k=Math.floor(p);if(k>=400)return 1;return WTAB[k]+(WTAB[k+1]-WTAB[k])*(p-k)}
+function sectorAt(angle,n){var A=360/n;return(((Math.round(-angle/A))%n)+n)%n}
+/* --- fine copia --- */
+let ang=0,busy=false,ac,tickAt=0;
+function tone(f){if(!snd.checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.03,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.045);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(e){}}
+function metal(r){const g=x.createLinearGradient(-r,-r,r,r);[[0,'#302317'],[.2,'#c7a77a'],[.34,'#f1d8ae'],[.5,'#74542f'],[.7,'#b08c5b'],[.85,'#e1c396'],[1,'#42301e']].forEach(z=>g.addColorStop(...z));return g}
+function ring(r,w){x.beginPath();x.arc(0,0,r,0,T);x.strokeStyle=metal(r);x.lineWidth=w;x.stroke()}
+function draw(t){x.clearRect(0,0,760,760);x.save();x.translate(380,380);x.scale(2,2);x.fillStyle='#1d1b1a';x.beginPath();x.arc(0,0,174,0,T);x.fill();ring(171,8);ring(163,2);
+for(let i=0;i<24;i++){const p=i*T/24;x.beginPath();x.arc(Math.sin(p)*157,-Math.cos(p)*157,2.6,0,T);const on=busy&&((i+Math.floor(t/90))%4===0);x.fillStyle=on?'#fff0c8':'#a78961';x.shadowColor='#f5cb87';x.shadowBlur=on?9:2;x.fill();x.shadowBlur=0}
+x.save();x.rotate(ang*Math.PI/180);for(let i=0;i<n;i++){const p=i*A*Math.PI/180-Math.PI/2-Math.PI/n+.011,q=p+T/n-.022;x.beginPath();x.arc(0,0,148,p,q);x.arc(0,0,44,q,p,true);x.closePath();const g=x.createRadialGradient(0,0,40,0,0,150);g.addColorStop(0,'#17171b');g.addColorStop(1,COL[i]);x.fillStyle=g;x.fill();x.strokeStyle='rgba(230,206,170,.55)';x.lineWidth=1;x.stroke();
+x.save();x.rotate(i*T/n);x.translate(0,-104);x.fillStyle='#f6ead5';x.textAlign='center';x.font='24px system-ui';x.fillText(SYM[i],0,0);x.font='700 8.5px system-ui';x.fillText(CATS[i],0,14);x.restore()}x.restore();
+x.beginPath();x.arc(0,0,44,0,T);x.fillStyle='#17140f';x.fill();ring(44,4);x.fillStyle='#e6ceaa';x.textAlign='center';x.font='700 19px Georgia';x.fillText('TVA',0,4);
+x.restore();x.save();x.translate(380,380);x.scale(2,2);x.beginPath();x.moveTo(0,-136);x.lineTo(-13,-176);x.lineTo(13,-176);x.closePath();x.fillStyle='#f5c88b';x.strokeStyle='#100e0b';x.lineWidth=2;x.fill();x.stroke();x.restore()}
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let seed=20261204;
+spin.onclick=()=>{if(busy)return;busy=true;spin.disabled=true;res.textContent='';
+ const r=rng(seed++),idx=Math.floor(r()*n),jit=(r()-.5)*A*.6;  /* 1) ESITO DECISO E “SALVATO” PRIMA */
+ const saved={idx,cat:CATS[idx]};try{sessionStorage.setItem('q0-wheel',JSON.stringify(saved))}catch(e){}
+ const from=ang%360,target=-(idx*A)+jit,base=360*(5+Math.floor(r()*2)),fin=base+((((target-base)%360)+360)%360);
+ const done=()=>{ang=fin;draw(0);const l=sectorAt(fin,n),ok=l===saved.idx;v.textContent=(ok?'OK ':'ERRORE ')+'— estratto '+saved.cat+', sotto il puntatore '+CATS[l];v.className=ok?'ok':'ko';now.textContent=CATS[l];res.textContent='Categoria: '+CATS[l];busy=false;spin.disabled=false;ang=fin%360;log.textContent='Giri: '+(fin/360).toFixed(2)+' · durata 5,2 s';};
+ if(rm.checked||matchMedia('(prefers-reduced-motion: reduce)').matches){done();return}
+ let t0=null,last=0;const DUR=5200;(function step(ts){if(t0===null)t0=ts;const u=Math.min(1,(ts-t0)/DUR);ang=from+(fin-from)*wheelProg(u);const ix=Math.floor((ang+A/2)/A);if(ix!==last){last=ix;now.textContent=CATS[sectorAt(ang,n)];if(ts-tickAt>45){tickAt=ts;tone(520+Math.random()*60)}}draw(ts);u<1?requestAnimationFrame(step):done()})(performance.now())};
+draw(0);
+</script></html>
