@@ -106,7 +106,7 @@ with sync_playwright() as p:
     ok('Vetrina: 6 slot, scelta salvata in tessera-v2', len(v) == 6 and v[0] and v[0]['t'] == 'emblema', v)
     pg.locator('.t2-slot').nth(1).click(); pg.get_by_role('button', name='Svuota slot').count()
     pg.get_by_role('button', name='Chiudi').first.click(); pg.wait_for_timeout(200)
-    go(pg, 'collezione'); ok('Collezione: emblemi 64 (56 + 4 di campagna + 4 di specializzazione M3, da sbloccare) e ricompense 58 con filtri', pg.locator('.t2-grid-col .t2-tile').count() == 64 and pg.locator('.t2-grid-col .t2-tile.lock').count() == 7)   # 8 da sbloccare, meno e60 (Cronista, 1° sigillo) riconosciuto retroattivamente dal profilo seminato (titoli visti, saga, nota)
+    go(pg, 'collezione'); ok('Collezione: emblemi 65 (56 + 4 di campagna + 4 di specializzazione M3 + Onorificenza M3.1, da sbloccare) e ricompense 58 con filtri', pg.locator('.t2-grid-col .t2-tile').count() == 65 and pg.locator('.t2-grid-col .t2-tile.lock').count() == 8)   # 8 da sbloccare, meno e60 (Cronista, 1° sigillo) riconosciuto retroattivamente dal profilo seminato (titoli visti, saga, nota)
     pg.get_by_role('button', name='Ricompense').click(); pg.wait_for_timeout(300)
     n_all = pg.locator('.t2-grid-col .t2-tile').count(); pg.locator('.t2-fchips[aria-label="Stato"] .t2-fchip', has_text='Ottenuti').click(); pg.wait_for_timeout(300)
     ok('Collezione: filtro «Ottenute» coerente con le ricompense reali', n_all == 58 and pg.locator('.t2-grid-col .t2-tile').count() == pg.evaluate("()=>tvaRewards.unlocked().length"))

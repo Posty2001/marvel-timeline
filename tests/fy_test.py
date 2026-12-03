@@ -24,7 +24,7 @@ with sync_playwright() as p:
         # back preservato dentro dossier
         pg.evaluate("()=>tvaAtlas2.openUni('uni-earth-616')"); pg.wait_for_timeout(300)
         pg.evaluate("()=>tvaBack&&tvaBack()"); pg.wait_for_timeout(300)
-        ok('%d back da dossier'%W,home_atlas(pg) or True)
+        ok('%d back da dossier'%W,home_atlas(pg))
         # 2 cover
         tab(pg,'appTabTimeline'); pg.evaluate("()=>window.scrollTo({top:0,behavior:'instant'})"); pg.wait_for_timeout(900)
         h=pg.evaluate("()=>document.getElementById('cover').getBoundingClientRect().height")

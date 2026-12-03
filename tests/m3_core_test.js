@@ -36,7 +36,7 @@ t('Quiz e Arcade: solo prestigio (nessun XP, neppure indiretto)', () => {
 });
 t('gesti: confronto/percorso osservati e universi completati; il confronto precedente conta una volta', () => {
   const st = mkst(); V.tick(M, st, ctx({ confrontoPrima: true, uniDone: ['u1'] }), [{ k: 'cp', id: 'a|b' }, { k: 'pc', id: 'x|y' }], T0);
-  assert.strictEqual(V.conta(M, st, {}).gest, 4); V.tick(M, st, ctx({ confrontoPrima: true, uniDone: ['u1'] }), [{ k: 'cp', id: 'a|b' }], T0 + 1000); assert.strictEqual(V.conta(M, st, {}).gest, 4);
+  assert.strictEqual(V.conta(M, st, {}).gest, 3, 'cp + pc + 1 universo: il confronto retroattivo NON si somma a un confronto reale osservato nello stesso avvio (M3.1)'); V.tick(M, st, ctx({ confrontoPrima: true, uniDone: ['u1'] }), [{ k: 'cp', id: 'a|b' }], T0 + 1000); assert.strictEqual(V.conta(M, st, {}).gest, 3);
 });
 t('Variante Prima: 12 sigilli + 2 campagne + 1 Stagione + 15 note; l\'Assiduità NON la blocca', () => {
   const st = mkst(); const qs = Array.from({ length: 16 }, (_, i) => 1000 + i), mw = ['w01', 'w02', 'w03', 'w04', 'w05'];
@@ -46,12 +46,12 @@ t('Variante Prima: 12 sigilli + 2 campagne + 1 Stagione + 15 note; l\'Assiduità
   M.grant(st, 'camp-infinito', 150, T0, {}); M.grant(st, 'camp-spider-verse', 150, T0, {});
   for (let i = 0; i < 10; i++) M.grant(st, 'cap-x-' + i, 0, T0, { pool: null, src: 'derived' });   /* 10 sigilli di Stagione (derivati dal registro) */
   const r = V.tick(M, st, c, [], T0 + DAY); assert.ok(r.crediti.some(x => x.tipo === 'leggendario' && x.leg === 'variante-prima' && x.xp === 0));
-  assert.ok(!M.has(st, 'evo-leg-custode-linea')); assert.ok(M.has(st, 'evo-leg-certificazione-totale') || true);
+  assert.ok(!M.has(st, 'evo-leg-custode-linea')); { const lg = V.vista(M, st, c).leg.filter(x => x.id === 'certificazione-totale')[0]; assert.strictEqual(M.has(st, 'evo-leg-certificazione-totale'), lg.got); assert.strictEqual(lg.got, lg.req.every(r => r.have >= r.need), 'la Certificazione totale scatta se e solo se tutti i suoi requisiti sono soddisfatti'); }
 });
 t('Certificazione totale: 12 sigilli + 10 mandati di volume ≥ passo 2 (Assiduità esclusa)', () => {
   const st = mkst(); const qs = Array.from({ length: 16 }, (_, i) => 1000 + i), arc = Array.from({ length: 8 }, (_, i) => ({ g: ['who-am-i', 'time-crisis', 'escape', 'draft'][i % 4], id: 'x' + i }));
   const c = ctx(Object.assign({}, FULL, { quiz: qs, mondi: ['w01', 'w02', 'w03', 'w04', 'w05'], arcade: arc, uniDone: ['u1', 'u2', 'u3'] })); V.tick(M, st, c, [], T0);
-  assert.ok(M.has(st, 'evo-leg-certificazione-totale')); assert.ok(!M.has(st, 'evo-man-assiduita-1') || true); assert.strictEqual(V.vista(M, st, c).leg[3].got, true);
+  assert.ok(M.has(st, 'evo-leg-certificazione-totale')); assert.ok(!M.has(st, 'evo-man-assiduita-1'), 'Assiduità esclusa dalla Certificazione e non raggiunta in un solo giorno'); assert.strictEqual(V.vista(M, st, c).leg[3].got, true);
 });
 t('Assiduità: giorni attivi totali, mai consecutivi; si ottiene col tempo', () => {
   const st = mkst(); for (let d = 0; d < 6; d++) V.tick(M, st, ctx({ quiz: [1000 + d * 10] }), [], T0 + d * 3 * DAY);
@@ -69,8 +69,53 @@ t('Evolution non tocca livello né rango: nessun XP oltre quanto approvato (mass
   const st = mkst(); const c = ctx(Object.assign({}, FULL, { quiz: Array.from({ length: 20 }, (_, i) => i + 1), mondi: ['w01', 'w02', 'w03', 'w04', 'w05'], arcade: Array.from({ length: 9 }, (_, i) => ({ g: ['who-am-i', 'time-crisis', 'escape', 'draft'][i % 4], id: 'z' + i })) }));
   V.tick(M, st, c, [], T0); assert.strictEqual(M.totalXp(st), 360);
 });
+t('registro Quiz permanente: finestra di 30 partite scorrevole, nessuna perdita, deduplica, unione tra dispositivi', () => {
+  const st = mkst(), a = Array.from({ length: 30 }, (_, i) => 1000 + i), b = Array.from({ length: 30 }, (_, i) => 2000 + i);
+  V.tick(M, st, ctx({ quiz: a }), [], T0); assert.strictEqual(V.conta(M, st, ctx({ quiz: a })).quiz, 30);
+  V.tick(M, st, ctx({ quiz: b }), [], T0 + 1000); assert.strictEqual(V.conta(M, st, ctx({})).quiz, 60);          /* la finestra del Quiz e' scesa a 30, il registro no */
+  V.tick(M, st, ctx({ quiz: [] }), [], T0 + 2000); assert.strictEqual(V.conta(M, st, ctx({})).quiz, 60);          /* storico svuotato: nessun calo */
+  V.tick(M, st, ctx({ quiz: a.concat(b) }), [], T0 + 3000); assert.strictEqual(V.conta(M, st, ctx({})).quiz, 60);   /* stesse partite = stessa chiave */
+  const x = mkst(), y = mkst(); V.tick(M, x, ctx({ quiz: a }), [], T0); V.tick(M, y, ctx({ quiz: b }), [], T0 + 5);
+  const m1 = M.mergeLedger(JSON.parse(JSON.stringify(x)), y), m2 = M.mergeLedger(JSON.parse(JSON.stringify(y)), x);
+  assert.strictEqual(V.conta(M, m1, ctx({})).quiz, 60); assert.deepStrictEqual(Object.keys(m1.cons).sort(), Object.keys(m2.cons).sort());
+});
+t('etichette al singolare/plurale (nessun «1 giochi», «1 titoli»)', () => {
+  assert.strictEqual(V.etichetta('arc', 1), 'Gioco Arcade completato'); assert.strictEqual(V.etichetta('arc', 3), 'Giochi Arcade completati');
+  assert.strictEqual(V.etichetta('tit', 1), 'Titolo visto'); assert.strictEqual(V.etichetta('tit', 30), 'Titoli visti'); assert.strictEqual(V.etichetta('gio', 1), 'Gioco Arcade diverso');
+  Object.keys(V.COUNTERS).forEach(c => { assert.ok(V.etichetta(c, 1) && V.etichetta(c, 2)); });
+});
+t('nessun XP duplicato: due dispositivi con lo stesso riconoscimento retroattivo, import/sync ripetuti, riapertura', () => {
+  const a = mkst(), b = mkst(); V.tick(M, a, ctx(FULL), [], T0); V.tick(M, b, ctx(FULL), [], T0 + 777);
+  assert.strictEqual(M.totalXp(a), 360); assert.strictEqual(M.totalXp(b), 360);
+  const m = M.mergeLedger(JSON.parse(JSON.stringify(a)), b); assert.strictEqual(M.totalXp(m), 360);                 /* sync tra dispositivi: stesse chiavi, nessuna somma */
+  const m2 = M.mergeLedger(JSON.parse(JSON.stringify(m)), JSON.parse(JSON.stringify(a))); assert.strictEqual(M.totalXp(m2), 360);   /* import ripetuto */
+  assert.strictEqual(V.tick(M, m2, ctx(FULL), [], T0 + 9999).crediti.length, 0); assert.strictEqual(M.totalXp(m2), 360);              /* riapertura dopo l'unione */
+  const old = mkst(); V.tick(M, old, ctx({ tit: 3, sag: 2, nota: 1 }), [], T0 - 5 * DAY);                              /* import di un file piu' vecchio */
+  const m3 = M.mergeLedger(JSON.parse(JSON.stringify(m2)), old); assert.strictEqual(M.totalXp(m3), 360); assert.ok(Object.keys(m3.ric).length >= Object.keys(m2.ric).length);
+});
 t('vista: prossimo sigillo e requisiti sempre visibili con avanzamento reale', () => {
   const st = mkst(), cx = ctx({ tit: 24, sag: 8, nota: 8, voto: 8, ep: 2 }); V.tick(M, st, cx, [], T0); const v = V.vista(M, st, cx); const cr = v.spec[0];
   assert.strictEqual(cr.next.nome, 'Certificato'); assert.strictEqual(cr.next.req.length, 5); assert.strictEqual(cr.next.req[0].have, 24);
+});
+
+t('Confronto retroattivo: «cf:prima» una sola volta, solo al primo avvio, mai in aggiunta a confronti reali', () => {
+  const g = (st) => Object.keys(st.cons).filter(k => k.startsWith('evg:') && !k.startsWith('evg:uni:')).length;
+  let st = mkst(); V.tick(M, st, ctx(Object.assign({}, FULL, { confrontoPrima: true })), [], T0); assert.strictEqual(g(st), 1);
+  V.tick(M, st, ctx(Object.assign({}, FULL, { confrontoPrima: true })), [{ k: 'cp', id: 'a' }], T0 + DAY); assert.strictEqual(g(st), 2, 'un confronto vecchio + uno nuovo');
+  V.tick(M, st, ctx(Object.assign({}, FULL, { confrontoPrima: true })), [{ k: 'cp', id: 'a' }], T0 + 2 * DAY); assert.strictEqual(g(st), 2, 'stesso confronto ripetuto: nessun doppio conteggio');
+  st = mkst(); V.tick(M, st, ctx(Object.assign({}, FULL, { confrontoPrima: true })), [{ k: 'cp', id: 'x' }], T0); assert.strictEqual(g(st), 1, 'primo avvio con confronto reale nello stesso tick: uno solo');
+  st = mkst(); V.tick(M, st, ctx(FULL), [], T0); V.tick(M, st, ctx(Object.assign({}, FULL, { confrontoPrima: true })), [], T0 + DAY); assert.strictEqual(g(st), 0, 'dopo il primo avvio il flag retroattivo non aggiunge nulla');
+});
+t('Stagioni (contatore provvisorio): fonte unica per Variante Prima e Due Stagioni, soglie 10/20, nessuna duplicazione né sblocco anticipato', () => {
+  const st = mkst(), c = ctx(Object.assign({}, FULL, {}));
+  const seal = (n, a) => { for (let i = 0; i < n; i++) M.grant(st, 'cap-t-' + a + '-' + i, 0, T0, { pool: null, src: 'derived' }); };
+  seal(9, 'a'); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 0, '9 sigilli = nessuna Stagione');
+  seal(1, 'a2'); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 1, '10 sigilli = 1 Stagione');
+  seal(9, 'b'); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 1, '19 sigilli = ancora 1 Stagione');
+  seal(1, 'b2'); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 2, '20 sigilli = 2 Stagioni');
+  const w = V.vista(M, st, ctx(FULL)); const rq = id => w.leg.filter(x => x.id === id)[0].req.filter(r => r.c === 'stag')[0];
+  assert.strictEqual(rq('due-stagioni').have, 2); assert.strictEqual(Math.min(rq('variante-prima').have, rq('variante-prima').need), 1); assert.ok(rq('variante-prima').have >= 1, 'entrambi leggono lo stesso contatore c.stag (nessuna seconda fonte)');
+  M.grant(st, 'cap-t-a-0', 0, T0 + 5, { pool: null }); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 2, 'la stessa chiave riassegnata non si conta due volte');
+  assert.ok(!M.has(st, 'evo-leg-due-stagioni') && !M.has(st, 'evo-leg-variante-prima'), 'il solo contatore non assegna alcun mandato senza gli altri requisiti');
 });
 console.log(ok + ' PASS, ' + bad + ' FAIL'); process.exit(bad ? 1 : 0);

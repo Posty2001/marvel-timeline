@@ -92,7 +92,7 @@ Volume + varietà + gesto qualitativo. Ricompense: Provvisorio 0 XP, Autorizzato
 | **Cronista del Tempo** (Timeline) | 3 titoli, 2 saghe diverse, 1 nota | 14 titoli, 5 saghe, 4 note, 4 voti | 30 titoli, 8 saghe, 8 note, 8 voti, 8 episodi |
 | **Cartografo del Multiverso** (Atlante) | 6 dossier, 2 universi, 2 relazioni | 30 dossier, 7 universi, 10 relazioni, 1 gesto* | 70 dossier, 13 universi, 25 relazioni, 3 gesti* |
 | **Analista** (Quiz) | 1 partita valida, 1 mondo | 5 partite, 3 mondi | 12 partite, 5 mondi |
-| **Agente sul Campo** (Arcade) | 1 gioco, 1 titolo | 3 giochi completati, 3 diversi | 5 completamenti, tutti e 4 i giochi |
+| **Agente sul Campo** (Arcade) | 1 gioco completato, 1 gioco diverso (refuso «1 titolo» corretto in M3.1) | 3 giochi completati, 3 diversi | 5 completamenti, tutti e 4 i giochi |
 
 \* gesto = un confronto tra universi, un percorso tra identità o un universo completato (definizione A5). **Variante Prima** (leggendario): i 12 sigilli + 2 campagne concluse + 1 Stagione + 15 note.
 

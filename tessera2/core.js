@@ -43,7 +43,7 @@
   function gLocked(kind, id) { var G = root.tvaCampGuard; return !!(G && G.locked(kind, id)); }
   function validItem(it) {
     if (!isObj(it)) return null;
-    if (it.t === 'emblema') { var n = Number(String(it.id).replace(/^e/, '')); return isFinite(n) && n >= 0 && n < 64 && Math.floor(n) === n ? { t: 'emblema', id: 'e' + n } : null; }
+    if (it.t === 'emblema') { var n = Number(String(it.id).replace(/^e/, '')); return isFinite(n) && n >= 0 && n < 65 && Math.floor(n) === n ? { t: 'emblema', id: 'e' + n } : null; }
     if ((it.t === 'badge' || it.t === 'ricompensa') && typeof it.id === 'string' && ITEM_ID.test(it.id)) return { t: it.t, id: it.id };
     return null;
   }
@@ -110,7 +110,7 @@
   }
 
   /* Emblemi di campagna (indici 56–59): bloccati finché la campagna non è conclusa. `ledger` = registro `missioni-v2` (sola lettura). */
-  var CAMP_EMB = { 56: 'spider-verse', 57: 'genesi-mutante', 58: 'infinito', 59: 'oltre-il-tempo', 60: 'evo-sig-cronista-1', 61: 'evo-sig-cartografo-1', 62: 'evo-sig-analista-1', 63: 'evo-sig-agente-1' };
+  var CAMP_EMB = { 56: 'spider-verse', 57: 'genesi-mutante', 58: 'infinito', 59: 'oltre-il-tempo', 60: 'evo-sig-cronista-1', 61: 'evo-sig-cartografo-1', 62: 'evo-sig-analista-1', 63: 'evo-sig-agente-1', 64: 'evo-leg-variante-prima' };
   function campDone(ledger, id) { var k = /^evo-/.test(id) ? id : 'camp-' + id; return !!(ledger && isObj(ledger.ric) && isObj(ledger.ric[k])); }
   function embLocked(ledger, n) { var c = CAMP_EMB[n]; return !!c && !campDone(ledger, c); }
   var Core = { CAMP_EMB: CAMP_EMB, campDone: campDone, embLocked: embLocked, KEY: KEY, SLOTS: SLOTS, TITLE_MAX: TITLE_MAX, BGS: BGS, BG_BY: BG_BY, CATEGORIES: CATEGORIES, LBL: LBL, defaults: defaults, sane: sane, validTitle: validTitle, validItem: validItem, effVetrina: effVetrina,

@@ -11,6 +11,10 @@
     tit: 'Titoli visti', sag: 'Saghe diverse', nota: 'Note scritte', voto: 'Titoli votati', ep: 'Episodi guardati', dos: 'Dossier esplorati', uni: 'Universi visitati', rel: 'Relazioni del Nexus seguite',
     gest: 'Gesti (confronto, percorso o universo completato)', quiz: 'Partite Quiz valide', mon: 'Mondi del Quiz giocati', arc: 'Giochi Arcade completati', gio: 'Giochi Arcade diversi', att: 'Giorni attivi', camp: 'Campagne concluse', note: 'Note scritte'
   };
+  /* M3.1: forma singolare (n = 1) delle etichette dei contatori: nessun «1 titoli», «1 giochi» */
+  var SING = { tit: 'Titolo visto', sag: 'Saga diversa', nota: 'Nota scritta', voto: 'Titolo votato', ep: 'Episodio guardato', dos: 'Dossier esplorato', uni: 'Universo visitato', rel: 'Relazione del Nexus seguita',
+    gest: 'Gesto (confronto, percorso o universo completato)', quiz: 'Partita Quiz valida', mon: 'Mondo del Quiz giocato', arc: 'Gioco Arcade completato', gio: 'Gioco Arcade diverso', att: 'Giorno attivo', camp: 'Campagna conclusa', note: 'Nota scritta' };
+  function etichetta(c, n) { return Number(n) === 1 && SING[c] ? SING[c] : (COUNTERS[c] || c); }
   /* ---------- 4 specializzazioni (§5) ---------- */
   function R(c, n) { return { c: c, n: n }; }
   var SPEC = [
@@ -43,7 +47,7 @@
   /* ---------- 4 Mandati leggendari (§8): solo prestigio ---------- */
   var LEG = [
     { id: 'variante-prima', n: 'Variante Prima', r: [['sigilli', 12, 'Sigilli (su 12)'], ['camp', 2, 'Campagne concluse'], ['stag', 1, 'Stagioni compiute'], ['note', 15, 'Note scritte']],
-      titolo: { id: 'titolo-variante-prima', n: 'Variante Prima' }, sfondo: { id: 'variante-prima', n: 'Variante Prima' } },
+      titolo: { id: 'titolo-variante-prima', n: 'Variante Prima' }, sfondo: { id: 'variante-prima', n: 'Variante Prima' }, emb: 64 },
     { id: 'custode-linea', n: 'Custode della Linea', r: [['camp', 5, 'Campagne iniziali concluse (su 5)']], titolo: { id: 'titolo-custode-della-linea', n: 'Custode della Linea' } },
     { id: 'due-stagioni', n: 'Due Stagioni', r: [['stag', 2, 'Stagioni compiute']], titolo: { id: 'titolo-due-stagioni', n: 'Due Stagioni' } },
     { id: 'certificazione-totale', n: 'Certificazione totale', r: [['sigilli', 12, 'Sigilli (su 12)'], ['mand2', 10, 'Mandati di volume almeno al passo 2 (su 10)']], titolo: { id: 'titolo-certificato-totale', n: 'Certificato Totale' } }
@@ -82,7 +86,7 @@
     var m2 = 0; VOLUME.forEach(function (m) { if (c[m.c] >= m.st[1]) m2++; }); c.mand2 = m2;
     return c;
   }
-  function reqState(c, r) { var have = c[r.c] || 0; return { c: r.c, l: COUNTERS[r.c] || r.c, have: Math.min(have, r.n), raw: have, need: r.n, ok: have >= r.n }; }
+  function reqState(c, r) { var have = c[r.c] || 0; return { c: r.c, l: etichetta(r.c, r.n), have: Math.min(have, r.n), raw: have, need: r.n, ok: have >= r.n }; }
   function sealReqs(c, s, i) { return s.sig[i].map(function (r) { return reqState(c, r); }); }
   function allOk(L) { return L.every(function (x) { return x.ok; }); }
 
@@ -93,8 +97,10 @@
     (ctx.mondi || []).forEach(function (w) { if (typeof w === 'string' && RE_ID.test(w)) cons('evm', w); });
     (ctx.arcade || []).forEach(function (a) { if (a && RE_ID.test(a.g || '') && typeof a.id === 'string') cons('eva', a.g + ':' + a.id); });
     (ctx.uniDone || []).forEach(function (u) { if (typeof u === 'string') cons('evg', 'uni:' + u); });
-    if (ctx.confrontoPrima && countPrefix(st, 'evg:cp:') === 0) cons('evg', 'cf:prima');   /* confronto già registrato da Atlas prima di M3 (una sola volta) */
-    (ev || []).forEach(function (e) { if (e && (e.k === 'cp' || e.k === 'pc') && typeof e.id === 'string') cons('evg', e.k + ':' + e.id); });
+    /* M3.1: prima gli eventi reali (cp/pc), poi il riconoscimento retroattivo. «evg:cf:prima» vale SOLO al primo avvio di Evolution (marcatore evo:init non ancora consumato),
+       solo se Atlas ricorda un confronto e non esiste alcun confronto osservato (né in questa chiamata né già nel registro): un confronto fatto dopo non può quindi contarsi due volte. */
+    var haEv = false; (ev || []).forEach(function (e) { if (e && (e.k === 'cp' || e.k === 'pc') && typeof e.id === 'string') { haEv = true; cons('evg', e.k + ':' + e.id); } });
+    if (ctx.confrontoPrima && !own(st.cons, 'evo:init') && !haEv && countPrefix(st, 'evg:cp:') === 0 && countPrefix(st, 'evg:pc:') === 0) cons('evg', 'cf:prima');
     return nuovi;
   }
 
@@ -148,11 +154,11 @@
     });
     var leg = LEG.map(function (l) {
       var got = M.has(st, kLeg(l.id)), req = l.r.map(function (r) { var have = c[r[0]] || 0; return { c: r[0], l: r[2], have: Math.min(have, r[1]), raw: have, need: r[1], ok: have >= r[1] }; });
-      return { id: l.id, n: l.n, got: got, d: got ? st.ric[kLeg(l.id)].d : null, req: req, titolo: l.titolo, sfondo: l.sfondo || null };
+      return { id: l.id, n: l.n, got: got, d: got ? st.ric[kLeg(l.id)].d : null, req: req, titolo: l.titolo, sfondo: l.sfondo || null, emb: l.emb === undefined ? null : l.emb };
     });
     return { pronto: pronto, c: c, spec: spec, man: man, leg: leg, sigilli: c.sigilli, mandatiTot: man.reduce(function (a, m) { return a + m.passo; }, 0), variante: leg[0] };
   }
 
-  var api = { SPEC: SPEC, MAND: MAND, LEG: LEG, VOLUME: VOLUME, CAMP_IDS: CAMP_IDS, COUNTERS: COUNTERS, SEAL_NAME: SEAL_NAME, kSig: kSig, kMan: kMan, kLeg: kLeg, conta: conta, tick: tick, vista: vista, seasonSeals: seasonSeals };
+  var api = { SPEC: SPEC, MAND: MAND, LEG: LEG, VOLUME: VOLUME, CAMP_IDS: CAMP_IDS, COUNTERS: COUNTERS, etichetta: etichetta, SEAL_NAME: SEAL_NAME, kSig: kSig, kMan: kMan, kLeg: kLeg, conta: conta, tick: tick, vista: vista, seasonSeals: seasonSeals };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.tvaEvo = api;
 })(typeof window !== 'undefined' ? window : globalThis);

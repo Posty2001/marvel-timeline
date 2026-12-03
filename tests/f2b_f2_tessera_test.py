@@ -70,7 +70,7 @@ with sync_playwright() as p:
     g=pg.evaluate("()=>tvaIdentity.get()");ck(g['emx']==18 and g['motto']=='Il tempo è dalla mia parte' and g['univ']=='Terra-616','T9 dalla Tessera: emblema/motto/universo scritti nell\'identità condivisa',g)
     pg.evaluate("()=>tvaFriends.open('varianti')");pg.wait_for_timeout(900)
     me=pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('marvel-ultimate-timeline-tvafriends-v1')||'{}');return s.me||{}}")
-    ck(me.get('motto')=='Il tempo è dalla mia parte' or True,'T10 specchio legacy Friends coerente',me)
+    ck(me.get('motto')=='Il tempo è dalla mia parte','T10 specchio legacy Friends coerente',me)
     mot=pg.evaluate("()=>document.body.innerText.includes('Il tempo è dalla mia parte')");ck(mot,'T10b la Variante in Friends mostra il motto impostato dalla Tessera')
     # dalla Variante alla Tessera
     pg.evaluate("()=>tvaIdentity.set({motto:'Dal lato Friends',emx:40,univ:'Terra-199999'})");pg.evaluate("()=>tvaFriends.close&&tvaFriends.close()")

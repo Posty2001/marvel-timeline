@@ -6,7 +6,7 @@ function mkWin(ledger) { const store = {}; if (ledger) store['marvel-ultimate-ti
 const C = require('../missioni2/campagne.js'); const Core = require('../tessera2/core.js');
 t('mappa del guard = ricompense di campagna di campagne.js', () => {
   const W = mkWin(null), m = W.tvaCampGuard.maps; C.CAMP.forEach(c => c.ric.forEach(r => { if (r.t === 'emblema') assert.strictEqual(m.emx[Number(r.id.slice(1))], c.id); if (r.t === 'sfondo') assert.strictEqual(m.sfondo[r.id], c.id); if (r.t === 'titolo' && !r.esist) assert.strictEqual(m.titolo[r.id], c.id); }));
-  assert.strictEqual(Object.keys(m.emx).length, 8);   /* 4 campagne (e56–e59) + 4 specializzazioni Evolution (e60–e63, M3) */
+  assert.strictEqual(Object.keys(m.emx).length, 9);   /* 4 campagne (e56–e59) + 4 specializzazioni Evolution (e60–e63, M3) + Onorificenza Variante Prima (e64, M3.1) */
   const E = require('../missioni2/evolution.js'); E.SPEC.forEach((sp, i) => assert.strictEqual(m.emx[60 + i], 'evo-sig-' + sp.id + '-1'));
 });
 t('bloccato senza campagna conclusa, sbloccato con il registro', () => {

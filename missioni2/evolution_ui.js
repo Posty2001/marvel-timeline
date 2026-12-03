@@ -12,6 +12,7 @@
   function tablet() { return W.innerWidth >= 768 && W.innerHeight >= 600; }
   function ridotto() { try { return W.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
   function emb(id, o) { return W.tvaEvoArt ? W.tvaEvoArt.svg(id, o) : el('span'); }
+  function sealM(n, id, o) { return W.tvaEvoArt ? W.tvaEvoArt.seal(n, id, o) : el('span'); }
   function ico(n) {
     var P = { back: 'M15 5l-7 7 7 7', check: 'M5 12.5l4.5 4.5L19 7.5', lock: 'M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3', chev: 'M9 6l6 6-6 6', shield: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z' }[n] || '';
     var s = D.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('focusable', 'false'); s.setAttribute('class', 'ev-i');
@@ -22,40 +23,50 @@
   function data(d) { if (!d) return ''; var p = d.split('-'); return +p[2] + '/' + +p[1] + '/' + p[0]; }
   function nm(n, u) { return n.toLocaleString('it-IT') + (u ? ' ' + u : ''); }
   var SN = ['Provv.', 'Autor.', 'Cert.'];
-  function chain(s, tot) { var w = el('span', 'ev-chain'); s.seals.forEach(function (q, i) { var c = el('span', q.got ? 'f' : (i === s.got ? 'n' : ''), SN[i]); c.setAttribute('aria-label', q.nome + (q.got ? ' ottenuto' : '')); w.appendChild(c); }); return w; }
+  function chain(s, tot, sz) {   /* M3.1: tre medaglie in miniatura (bronzo/argento/oro), la prossima da ottenere evidenziata */
+    var w = el('span', 'ev-chain'); s.seals.forEach(function (q, i) { var c = el('span', 'ev-cm' + (q.got ? ' f' : (i === s.got ? ' n' : ''))); c.setAttribute('aria-label', q.nome + (q.got ? ' ottenuto' : ' da ottenere')); c.appendChild(sealM(i + 1, s.id, { size: sz || 30, got: q.got })); w.appendChild(c); }); return w;
+  }
   function primaMancante(q) { return q.req.filter(function (r) { return !r.ok; })[0] || q.req[0]; }
   function riga(s) {   /* una sola riga di avanzamento, onesta: il requisito più vicino del prossimo sigillo */
     if (!s.next) return s.n === 'Analista' || s.n === 'Agente sul Campo' ? 'Tre sigilli ottenuti · specializzazione compiuta' : 'Tre sigilli ottenuti · specializzazione compiuta';
     var r = primaMancante(s.next); return (s.got ? s.got + ' sigill' + (s.got === 1 ? 'o' : 'i') + ' · ' : 'Nessun sigillo ancora · ') + nm(r.have) + ' / ' + nm(r.need) + ' ' + r.l.toLowerCase() + ' per il ' + s.next.nome.toLowerCase();
   }
   function caricaScene(cb) {
-    if (W.tvaT2Scenes) { cb(); return; } sq.push(cb); if (sceneCarico) return; sceneCarico = true;
-    var B = (D.querySelector('meta[name="tva-build"]') || {}).content || 'x', f = ['tessera2/scene5.js', 'tessera2/sfondi.js'], i = 0;
-    (function next() { if (i >= f.length) { scenePronte = true; var q = sq.splice(0); q.forEach(function (x) { try { x(); } catch (e) {} }); return; } var s = D.createElement('script'); s.src = f[i++] + '?v=' + encodeURIComponent(B); s.onload = next; s.onerror = next; D.head.appendChild(s); })();
+    /* M3.1: servono sia scene5.js (sfondi della t5+, tra cui «variante-prima») sia sfondi.js (registro); se la Tessera ne ha caricato solo uno, si carica quello mancante */
+    if (W.tvaT2Scenes && W.tvaT2Scenes5) { cb(); return; } sq.push(cb); if (sceneCarico) return; sceneCarico = true;
+    var B = (D.querySelector('meta[name="tva-build"]') || {}).content || 'x', f = [], i = 0;
+    if (!W.tvaT2Scenes5) f.push('tessera2/scene5.js'); if (!W.tvaT2Scenes) f.push('tessera2/sfondi.js');
+    (function next() { if (i >= f.length) { scenePronte = true; sceneCarico = false; var q = sq.splice(0); q.forEach(function (x) { try { x(); } catch (e) {} }); return; } var s = D.createElement('script'); s.src = f[i++] + '?v=' + encodeURIComponent(B); s.onload = next; s.onerror = next; D.head.appendChild(s); })();
   }
   function scena(id, host) {
-    host.appendChild(el('span', 'ev-ph'));
-    caricaScene(function () { var sc = W.tvaT2Scenes && W.tvaT2Scenes.scene(id, 'ev' + id); if (!sc || !host.parentNode && !host.isConnected) return; try { var d = new DOMParser().parseFromString(sc, 'image/svg+xml'), sv = D.importNode(d.documentElement, true); sv.setAttribute('class', 'ev-sc'); sv.setAttribute('preserveAspectRatio', 'xMidYMid slice'); sv.removeAttribute('width'); sv.removeAttribute('height'); host.textContent = ''; host.appendChild(sv); } catch (e) {} });
+    /* M3.1: l'anteprima non resta mai vuota: segnaposto con gradiente subito, scena inserita appena il nodo e' nel documento (il vecchio controllo usciva se il nodo non era ancora collegato e non riprovava) */
+    host.appendChild(el('span', 'ev-ph')); var tent = 0;
+    function riempi() {
+      var sc = W.tvaT2Scenes && W.tvaT2Scenes.scene(id, 'ev' + id); if (!sc) return;
+      if (!host.isConnected) { if (tent++ < 40) setTimeout(riempi, 50); return; }
+      try { var d = new DOMParser().parseFromString(sc, 'image/svg+xml'), sv = D.importNode(d.documentElement, true); sv.setAttribute('class', 'ev-sc'); sv.setAttribute('preserveAspectRatio', 'xMidYMid slice'); sv.removeAttribute('width'); sv.removeAttribute('height'); host.textContent = ''; host.appendChild(sv); } catch (e) {}
+    }
+    caricaScene(riempi);
   }
 
   /* ================= PANORAMICA ================= */
   function cardSpec(s, pronto, sel) {
     var b = el('button', 'ev-card ev-spec' + (sel ? ' sel' : '') + (s.got === 3 ? ' ok' : '')); b.type = 'button'; b.style.setProperty('--ec', s.col);
     b.setAttribute('aria-label', s.n + ' — ' + s.got + ' sigilli su 3' + (s.prestigio ? ', solo prestigio' : '')); if (sel) b.setAttribute('aria-current', 'true');
-    var e = el('span', 'ev-eb'); e.appendChild(emb(s.id, { size: 76, got: s.got > 0, glow: s.got > 0 })); b.appendChild(e);
+    var e = el('span', 'ev-eb'); e.appendChild(emb(s.id, { size: 92, got: s.got > 0, glow: s.got > 0 })); b.appendChild(e);
     var t = el('span', 'ev-tx'); t.appendChild(el('small', null, s.sez + (s.prestigio ? ' · prestigio' : ''))); t.appendChild(el('b', null, s.n)); t.appendChild(chain(s));
     t.appendChild(el('em', null, pronto ? riga(s) : 'Calcolo in corso…')); b.appendChild(t); b.addEventListener('click', function () { S.v = 'spec'; S.spec = s.id; ridisegna(); }); return b;
   }
   function cardVariante(V, sel) {
     var l = V.variante, got = l.got, b = el('button', 'ev-card ev-vp' + (got ? ' ok' : '') + (sel ? ' sel' : '')); b.type = 'button';
     b.setAttribute('aria-label', 'Variante Prima — ' + (got ? 'ottenuta' : V.sigilli + ' sigilli su 12')); if (sel) b.setAttribute('aria-current', 'true');
-    var e = el('span', 'ev-eb'); e.appendChild(emb('variante', { size: 72, got: got || V.sigilli > 0, glow: got })); b.appendChild(e);
+    var e = el('span', 'ev-eb'); e.appendChild(emb('variante', { size: 78, got: got || V.sigilli > 0, glow: got, ribbon: true })); b.appendChild(e);
     var t = el('span', 'ev-tx'); t.appendChild(el('small', null, 'Leggendario')); t.appendChild(el('b', null, 'Variante Prima'));
-    t.appendChild(el('em', null, got ? 'Ottenuta il ' + data(l.d) + ' · il vertice di Evoluzione' : l.req.map(function (r) { return nm(r.have) + (r.c === 'sigilli' ? ' sigilli su ' + r.need : r.c === 'camp' ? ' campagne' : r.c === 'stag' ? (r.have === 1 ? ' Stagione' : ' Stagioni') : ' note'); }).join(' · ')));
+    t.appendChild(el('em', null, got ? 'Ottenuta il ' + data(l.d) + ' · il vertice di Evoluzione' : l.req.map(function (r) { return nm(r.have) + (r.c === 'sigilli' ? (r.have === 1 ? ' sigillo' : ' sigilli') + ' su ' + r.need : r.c === 'camp' ? (r.have === 1 ? ' campagna' : ' campagne') : r.c === 'stag' ? (r.have === 1 ? ' Stagione' : ' Stagioni') : (r.have === 1 ? ' nota' : ' note')); }).join(' · ')));
     b.appendChild(t); b.addEventListener('click', function () { S.v = 'vp'; ridisegna(); }); return b;
   }
   function cardLink(tit, sub, fn, on) { var b = el('button', 'ev-link' + (on ? ' sel' : '')); b.type = 'button'; var t = el('span'); t.appendChild(el('b', null, tit)); t.appendChild(el('small', null, sub)); b.appendChild(t); b.appendChild(ico('chev')); b.addEventListener('click', fn); return b; }
-  function nRic(V) { var n = V.spec.filter(function (s) { return s.embOk; }).length + V.spec.filter(function (s) { return s.titoloOk; }).length + V.leg.filter(function (l) { return l.got; }).length + (V.variante.got ? 1 : 0); return [n, 13]; }   /* 4 emblemi + 4 titoli di specializzazione + 4 titoli leggendari + 1 sfondo */
+  function nRic(V) { var n = V.spec.filter(function (s) { return s.embOk; }).length + V.spec.filter(function (s) { return s.titoloOk; }).length + V.leg.filter(function (l) { return l.got; }).length + (V.variante.got ? 1 : 0); return [n, 14]; }   /* 4 emblemi + 4 titoli di specializzazione + 4 titoli leggendari + 1 sfondo + 1 emblema «Onorificenza» (Variante Prima) */
   function lista(V, sel) {
     var w = el('div', 'ev-list'); V.spec.forEach(function (s) { w.appendChild(cardSpec(s, V.pronto, sel === 'spec:' + s.id)); });
     w.appendChild(cardVariante(V, sel === 'vp'));
@@ -75,15 +86,15 @@
   function dossier(s, tabletMode) {
     var w = el('div', 'ev-det'); w.style.setProperty('--ec', s.col);
     if (!tabletMode) w.appendChild(indietro(function () { S.v = 'home'; S.spec = null; ridisegna(); }, 'Specializzazione', s.n));
-    var hero = el('section', 'ev-hero'); hero.appendChild(ap(el('span', 'ev-eb big'), emb(s.id, { size: 112, got: s.got > 0, glow: s.got > 0 })));
+    var hero = el('section', 'ev-hero'); hero.appendChild(ap(el('span', 'ev-eb big'), emb(s.id, { size: 124, got: s.got > 0, glow: s.got > 0 })));
     var t = el('div', 'ev-tx'); t.appendChild(el('small', null, s.sez + ' · ' + s.got + ' sigill' + (s.got === 1 ? 'o' : 'i') + ' su 3')); t.appendChild(el('h3', null, tabletMode ? s.n : s.n.replace(/ del .*$/, '')));
-    t.appendChild(chain(s)); t.appendChild(el('p', null, s.prestigio ? 'Solo prestigio: nessun XP, ricompense esclusive nella Tessera.' : 'Sigilli: Provvisorio 0 XP · Autorizzato +25 XP · Certificato +50 XP.')); hero.appendChild(t); w.appendChild(hero);
+    t.appendChild(chain(s, 0, 34)); t.appendChild(el('p', null, s.prestigio ? 'Solo prestigio: nessun XP, ricompense esclusive nella Tessera.' : 'Sigilli: Provvisorio 0 XP · Autorizzato +25 XP · Certificato +50 XP.')); hero.appendChild(t); w.appendChild(hero);
     if (s.next) {
       var c = el('section', 'ev-panel'); var hd = el('div', 'ev-ph2'); hd.appendChild(el('span', null, 'Sigillo ' + s.next.nome)); hd.appendChild(el('b', null, s.next.xp ? '+' + s.next.xp + ' XP' : 'prestigio')); c.appendChild(hd);
       c.appendChild(reqRows(s.next.req, s.col)); w.appendChild(c);
     } else w.appendChild(ap(el('section', 'ev-panel ok'), el('p', 'ev-done', 'Specializzazione compiuta: tutti e tre i sigilli sono tuoi.')));
     var sg = el('section', 'ev-seals'); sg.appendChild(el('h4', null, 'Sigilli'));
-    var g = el('div', 'ev-sg3'); s.seals.forEach(function (q) { var k = el('div', 'ev-sg' + (q.got ? ' ok' : '')); k.appendChild(emb(s.id, { size: 56, got: q.got })); k.appendChild(el('b', null, q.nome)); k.appendChild(el('small', null, q.got ? 'Ottenuto il ' + data(q.d) : (q.xp ? '+' + q.xp + ' XP' : 'prestigio'))); g.appendChild(k); }); sg.appendChild(g); w.appendChild(sg);
+    var g = el('div', 'ev-sg3'); s.seals.forEach(function (q) { var k = el('div', 'ev-sg t' + (s.seals.indexOf(q) + 1) + (q.got ? ' ok' : '')); k.appendChild(sealM(q.n || (s.seals.indexOf(q) + 1), s.id, { size: 74, got: q.got, glow: q.got })); k.appendChild(el('b', null, q.nome)); k.appendChild(el('small', null, q.got ? 'Ottenuto il ' + data(q.d) : (q.xp ? '+' + q.xp + ' XP' : 'prestigio'))); g.appendChild(k); }); sg.appendChild(g); w.appendChild(sg);
     var rw = el('section', 'ev-rws'); rw.appendChild(el('h4', null, 'Ricompense di questa specializzazione'));
     rw.appendChild(rewardItem('Emblema', s.n, s.embOk, s.embOk ? 'Ottenuto · si equipaggia dalla Tessera' : 'Si ottiene con il sigillo Provvisorio', emb(s.id, { size: 44, got: s.embOk })));
     rw.appendChild(rewardItem('Titolo', '«' + s.titolo.n + '»', s.titoloOk, s.titoloOk ? 'Ottenuto · si equipaggia dalla Tessera' : 'Si ottiene con il sigillo Certificato', null)); w.appendChild(rw);
@@ -94,7 +105,7 @@
   /* ================= VARIANTE PRIMA ================= */
   function dossierVP(V) {
     var l = V.variante, w = el('div', 'ev-det ev-vpd'); if (!tablet()) w.appendChild(indietro(function () { S.v = 'home'; ridisegna(); }, 'Mandato leggendario', 'Variante Prima'));
-    var hero = el('section', 'ev-hero foil'); hero.appendChild(ap(el('span', 'ev-eb big'), emb('variante', { size: 128, got: l.got || V.sigilli > 0, glow: l.got })));
+    var hero = el('section', 'ev-hero foil'); hero.appendChild(ap(el('span', 'ev-eb big'), emb('variante', { size: 150, got: l.got || V.sigilli > 0, glow: l.got, ribbon: true })));
     var t = el('div', 'ev-tx'); t.appendChild(el('small', null, 'Leggendario · solo prestigio')); t.appendChild(el('h3', null, 'Variante Prima'));
     t.appendChild(el('p', null, l.got ? 'Ottenuta il ' + data(l.d) + '. Sei la variante che ha percorso tutta la TVA.' : 'Il vertice di Evoluzione: dodici sigilli, campagne concluse, una Stagione e il tuo archivio di note. Nessuna scadenza, nessun obbligo di rivedere i titoli.')); hero.appendChild(t); w.appendChild(hero);
     var c = el('section', 'ev-panel'); c.appendChild(el('div', 'ev-ph2', 'Requisiti')); c.appendChild(reqRows(l.req, '#E3C79B')); w.appendChild(c);
@@ -102,7 +113,8 @@
     var rw = el('section', 'ev-rws'); rw.appendChild(el('h4', null, 'Ricompense esclusive'));
     var sc = el('span', 'ev-scene'); scena('variante-prima', sc);
     rw.appendChild(rewardItem('Titolo', '«Variante Prima»', l.got, l.got ? 'Ottenuto · si equipaggia dalla Tessera' : 'Si ottiene con il mandato', null));
-    rw.appendChild(rewardItem('Sfondo animato', 'Variante Prima', l.got, l.got ? 'Ottenuto · si equipaggia dalla Tessera' : 'Si ottiene con il mandato', sc)); w.appendChild(rw);
+    rw.appendChild(rewardItem('Sfondo animato', 'Variante Prima', l.got, l.got ? 'Ottenuto · si equipaggia dalla Tessera' : 'Si ottiene con il mandato', sc));
+    rw.appendChild(rewardItem('Emblema · Onorificenza', 'Variante Prima', l.got, l.got ? 'Ottenuto · si equipaggia dalla Tessera' : 'Si ottiene con il mandato', emb('variante', { size: 44, got: l.got }))); w.appendChild(rw);
     if (l.got) w.appendChild(btn('Equipaggia dalla Tessera', 'pri', function () { chiudiTutto(); H() && H().vai('tessera'); }));
     return w;
   }
@@ -135,8 +147,9 @@
     var titoli = []; V.spec.forEach(function (s) { titoli.push([s.titolo.n, s.titoloOk, 'Sigillo Certificato · ' + s.n]); }); V.leg.forEach(function (l) { titoli.push([l.titolo.n, l.got, 'Mandato leggendario']); });
     var h2 = el('div', 'ev-sec'); h2.appendChild(el('span', null, 'Titoli')); h2.appendChild(el('b', null, titoli.filter(function (x) { return x[1]; }).length + ' di ' + titoli.length)); w.appendChild(h2);
     var tl = el('div', 'ev-panel'); titoli.forEach(function (x) { var r = el('div', 'ev-req' + (x[1] ? ' ok' : '')), ck = el('span', 'ev-ck'); if (x[1]) ck.appendChild(ico('check')); r.appendChild(ck); var tx = el('span', 'ev-rl'); tx.appendChild(D.createTextNode('«' + x[0] + '»')); r.appendChild(tx); r.appendChild(el('span', 'ev-rv', x[2])); tl.appendChild(r); }); w.appendChild(tl);
-    var h3 = el('div', 'ev-sec'); h3.appendChild(el('span', null, 'Emblemi')); h3.appendChild(el('b', null, V.spec.filter(function (s) { return s.embOk; }).length + ' di 4')); w.appendChild(h3);
-    var g = el('div', 'ev-eg'); V.spec.forEach(function (s) { var k = el('div', 'ev-ei' + (s.embOk ? ' ok' : '')); k.style.setProperty('--ec', s.col); k.appendChild(emb(s.id, { size: 64, got: s.embOk, glow: s.embOk })); k.appendChild(el('small', null, s.embOk ? s.n.split(' ')[0] : 'Sigillo Provv.')); g.appendChild(k); }); w.appendChild(g);
+    var h3 = el('div', 'ev-sec'); h3.appendChild(el('span', null, 'Emblemi')); h3.appendChild(el('b', null, V.spec.filter(function (s) { return s.embOk; }).length + (V.variante.got ? 1 : 0) + ' di 5')); w.appendChild(h3);
+    var g = el('div', 'ev-eg'); V.spec.forEach(function (s) { var k = el('div', 'ev-ei' + (s.embOk ? ' ok' : '')); k.style.setProperty('--ec', s.col); k.appendChild(emb(s.id, { size: 64, got: s.embOk, glow: s.embOk })); k.appendChild(el('small', null, s.embOk ? s.n.split(' ')[0] : 'Sigillo Provv.')); g.appendChild(k); });
+    var kv = el('div', 'ev-ei vp' + (V.variante.got ? ' ok' : '')); kv.appendChild(emb('variante', { size: 64, got: V.variante.got, glow: V.variante.got })); kv.appendChild(el('small', null, V.variante.got ? 'Onorificenza' : 'Mandato Variante Prima')); g.appendChild(kv); w.appendChild(g);
     w.appendChild(btn('Apri la Tessera', 'sec', function () { chiudiTutto(); H() && H().vai('tessera'); }));
     return w;
   }
@@ -172,18 +185,22 @@
     if (layer) { coda.push(cr); return; }
     var spec = cr.tipo === 'sigillo-evo' ? W.tvaEvo.SPEC.filter(function (s) { return s.id === cr.spec; })[0] : null, vp = cr.tipo === 'leggendario' && cr.leg === 'variante-prima';
     var leg = cr.tipo === 'leggendario' ? W.tvaEvo.LEG.filter(function (l) { return l.id === cr.leg; })[0] : null;
-    layer = el('div', 'ev-fin' + (vp ? ' vp' : '')); layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-modal', 'true'); layer.setAttribute('aria-label', vp ? 'Variante Prima ottenuta' : cr.nome + ' ottenuto');
+    layer = el('div', 'ev-fin' + (vp ? ' vp' : '') + (spec ? ' sl t' + cr.n : '') + (leg && !vp ? ' lg' : '')); layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-modal', 'true'); layer.setAttribute('aria-label', vp ? 'Variante Prima ottenuta' : cr.nome + ' ottenuto');
     var col = spec ? spec.col : '#E3C79B'; layer.style.setProperty('--ec', col); D.documentElement.classList.add('cm-fin-open');
     layer.appendChild(el('div', 'ev-fin-vig')); var in_ = el('div', 'ev-fin-in');
     in_.appendChild(el('span', 'ev-fk', vp ? 'Mandato leggendario' : cr.tipo === 'leggendario' ? 'Mandato leggendario' : 'Sigillo ottenuto'));
-    var big = el('div', 'ev-fe'); big.appendChild(emb(vp || cr.tipo === 'leggendario' ? 'variante' : cr.spec, { size: vp ? 190 : 150, got: true, glow: true })); big.appendChild(el('span', 'ev-ring')); in_.appendChild(big);
+    var big = el('div', 'ev-fe'); if (vp) { for (var ri = 0; ri < 3; ri++) big.appendChild(el('span', 'ev-ring r' + ri)); big.appendChild(el('span', 'ev-rays')); }
+    else { big.appendChild(el('span', 'ev-ring')); if (spec && cr.n >= 2) big.appendChild(el('span', 'ev-rays')); }
+    big.appendChild(spec ? sealM(cr.n, cr.spec, { size: cr.n === 3 ? 210 : 190, got: true, glow: true }) : emb('variante', { size: vp ? 220 : 160, got: true, glow: true, ribbon: vp })); in_.appendChild(big);
+    if (spec && cr.n === 3) for (var sp = 0; sp < 10; sp++) { var sk = el('i', 'ev-spk'); sk.style.setProperty('--x', (8 + sp * 9.2).toFixed(0) + '%'); sk.style.setProperty('--d', (0.3 + (sp % 5) * .28).toFixed(2) + 's'); layer.appendChild(sk); }
+    if (vp) for (var sv = 0; sv < 14; sv++) { var sj = el('i', 'ev-spk g'); sj.style.setProperty('--x', (4 + sv * 7).toFixed(0) + '%'); sj.style.setProperty('--d', (0.2 + (sv % 6) * .3).toFixed(2) + 's'); layer.appendChild(sj); }
     in_.appendChild(el('h2', null, vp ? 'Variante Prima' : cr.tipo === 'leggendario' ? leg.n : SEALNAME(cr)));
     in_.appendChild(el('p', 'ev-fp', vp ? 'Dodici sigilli, campagne concluse, una Stagione. Time Variance Authority · Ufficio Evoluzione — fascicolo sigillato.' : cr.tipo === 'leggendario' ? 'Mandato leggendario certificato. Solo prestigio.' : spec.n + ' · sigillo ' + W.tvaEvo.SEAL_NAME[cr.n - 1] + ' certificato.'));
     var xb = el('div', 'ev-fxp'); if (cr.xp > 0) { var xn = el('b', null, '+0 XP'); xb.appendChild(xn); xb.appendChild(el('small', null, 'ricompensa del sigillo')); setTimeout(function () { if (layer) conta(xn, 0, cr.xp, 1000); }, ridotto() ? 0 : 1500); } else xb.appendChild(el('small', null, 'Solo prestigio: nessun XP, ricompense esclusive.')); in_.appendChild(xb);
     var rw = el('div', 'ev-frw'), ric = [];
     if (spec && cr.n === 1) ric.push(['Emblema', spec.n, emb(cr.spec, { size: 48, got: true })]);
     if (spec && cr.n === 3) ric.push(['Titolo', '«' + spec.titolo.n + '»', null]);
-    if (leg) { ric.push(['Titolo', '«' + leg.titolo.n + '»', null]); if (leg.sfondo) { var sc = el('span', 'ev-scene'); scena(leg.sfondo.id, sc); ric.push(['Sfondo animato', leg.sfondo.n, sc]); } }
+    if (leg) { ric.push(['Titolo', '«' + leg.titolo.n + '»', null]); if (vp) ric.push(['Emblema · Onorificenza', 'Variante Prima', emb('variante', { size: 48, got: true })]); if (leg.sfondo) { var sc = el('span', 'ev-scene'); scena(leg.sfondo.id, sc); ric.push(['Sfondo animato', leg.sfondo.n, sc]); } }
     if (ric.length) { rw.appendChild(el('h3', null, ric.length > 1 ? 'Ricompense sbloccate' : 'Ricompensa sbloccata')); ric.forEach(function (r, i) { var q = el('div', 'ev-fr'); q.style.setProperty('--d', (2 + i * .6).toFixed(1) + 's'); var pv = el('span', 'ev-pv'); if (r[2]) pv.appendChild(r[2]); else pv.appendChild(emb('variante', { size: 40, got: true })); q.appendChild(pv); var t = el('span', 'ev-rt'); t.appendChild(el('small', null, r[0])); t.appendChild(el('b', null, r[1])); q.appendChild(t); rw.appendChild(q); }); in_.appendChild(rw); }
     var ac = el('div', 'ev-fac');
     if (ric.length) ac.appendChild(btn('Equipaggia dalla Tessera', 'pri', function () { chiudiTutto(); H() && H().vai('tessera'); }));

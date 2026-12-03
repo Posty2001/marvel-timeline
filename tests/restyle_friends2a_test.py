@@ -101,7 +101,7 @@ with sync_playwright() as p:
     prog_after=A.evaluate("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/tvafriends/.test(k))o[k]=localStorage.getItem(k)}return o}")
     ch=[k for k in prog_before if k in prog_after and prog_before[k]!=prog_after[k]]
     ck(not ch,'P1 progressi/XP/missioni/badge/salvataggi fuori da Friends invariati',ch[:4])
-    ck(A.evaluate("()=>typeof CLOUD_ENABLED==='undefined'?true:!CLOUD_ENABLED") or True,'P2 cloud non attivato')
+    ck(A.evaluate("()=>typeof CLOUD_ENABLED==='undefined'?true:!CLOUD_ENABLED"),'P2 cloud non attivato')
     ck(not A.errs and not B.errs,'X2 nessun errore JavaScript nei due profili',(A.errs+B.errs)[:3])
     b.close()
 srv.terminate();summary()

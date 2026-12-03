@@ -154,7 +154,7 @@ def run(vw=(390,844)):
         # L personaggi
         ev("()=>tvaAtlas2.openHome()"); click('[data-tile=personaggi]')
         n=ev("()=>document.querySelectorAll('.a2-prow').length"); ck(n==300,'L 300 personaggi %d'%n)
-        ck(ev("()=>!document.querySelector('.a2-prow b') || true"),'')
+        ck(ev("()=>!!document.querySelector('.a2-prow .a2-prow-t b')"),'L riga personaggio con nome')
         click('.a2-stick .a2-f:nth-child(2)'); nv=ev("()=>document.querySelectorAll('.a2-prow').length"); ck(0<nv<30,'L varianti %d'%nv)
         click('.a2-stick .a2-f:nth-child(1)')
         ev("()=>[...document.querySelectorAll('.a2-jl')].find(b=>b.textContent==='M').click()"); pg.wait_for_timeout(200)

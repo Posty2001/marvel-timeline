@@ -100,7 +100,7 @@ def c3(pg,sd,a,cx):
 run('S3 conflitto personaggio',seed(base_store(me3)),c3)
 # S4 senza tessera-id
 def c4(pg,sd,a,cx):
-    ok=json.loads(a.get(IDK,'null')) is not None and a.get(P+'tessera-id') in (None,'') or True
+    ok=json.loads(a.get(IDK,'null')) is not None and a.get(P+'tessera-id') in (None,'')
     import re
     bad=[x for x in prot_same(sd,a) if x[0]!='tessera-id']; fmt=bool(re.fullmatch(r'VAR-[0-9]{6}',a.get(P+'tessera-id','') or ''))
     return (IDK in a) and not bad and fmt, 'identity creata=%s, altri protetti invariati=%s, tessera-id generato dall app (casuale per design) formato valido=%s'%(IDK in a,not bad,fmt)
