@@ -1,4 +1,4 @@
-# Missioni ed Evolution 2.0 — M5.2 «Coerenza cromatica» (build `20261203-1930-m52`)
+# Missioni ed Evolution 2.0 — M5.2 «Coerenza cromatica» (build `20261203-2000-m52b`)
 
 Stato: **in TEST, in attesa di collaudo Apple e approvazione definitiva; NON completata.** Solo colore: nessuna modifica a layout, navigazione, funzioni, salvataggi, soglie, XP.
 
@@ -23,3 +23,10 @@ Identità 9 · Composizione 9 (invariata) · Tipografia 9 · Coerenza cromatica 
 
 ## Limiti
 Chromium emulato, non Safari/iPad reali (da collaudare). In chiaro alcune copertine/blocchi tematici restano scuri per scelta. Il pulsante ☰ si sovrappone al titolo di sezione su iPad: preesistente, non toccato. Roadmap, CLAUDE.md, Design System e skill NON aggiornati (dopo l'approvazione).
+
+## m52b (03/12, dopo l'approvazione della direzione grafica, 9,5/10) — correzioni prima del congelamento
+- **Pulsante ☰ sui titoli**: causa = scorrimento programmatico (`scrollIntoView`, ancore) che porta il titolo a ~20 px dal bordo, sotto il pulsante fisso. Correzione: `scroll-padding-top`/`scroll-margin-top` ≥ 4,4 rem sulle radici di Missioni (nessun cambio di layout a riposo).
+- **«Conclusa» sulle copertine**: **difetto introdotto da me in m52** (il «pin» dei contenitori tematici usava `:is()`, che ha ereditato specificità e ha reso ivory il testo del chip su oro, rapporto 1,34, in scuro e chiaro). Corretto con `:where()`; ora #1a1208 su #E3C79B (≈10:1). L'audit automatico non lo vedeva perché salta le copertine → nuovo `tests/m52_chip_test.py` (rosso prima: 1,34 e titoli a 22 px; verde dopo: 38 controlli).
+- Matrice requisiti estesa a M0–M5.2 (`docs/missioni2/M5_MATRICE_REQUISITI.md`) e dipendenze/verifiche legacy in `docs/MISSIONI_EVOLUTION_2_0_DIPENDENZE_E_VERIFICHE.md`.
+- TVA Design System: aggiunto `references/coerenza-cromatica-m52.md` come riferimento ufficiale (richiesta esplicita dell'utente).
+- Non eseguiti (dopo collaudo e conferma integrità dati): aggiornamento roadmap/CLAUDE.md/skill TVA, tag e branch di release, ZIP definitivo, congelamento.

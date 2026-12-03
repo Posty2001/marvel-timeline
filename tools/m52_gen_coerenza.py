@@ -40,7 +40,7 @@ HEAD = '''/* TVA Archives — M5.2 «Coerenza cromatica» di Missioni ed Evoluti
 html.marvel-dark-mode :where(#cenPan-missioni){--c5-bg:#101014;--c5-s1:#16161c;--c5-s2:#1d1d25;--c5-row:rgba(242,232,216,.03);--c5-input:#101014;--c5-line:rgba(242,232,216,.10);--c5-line2:rgba(242,232,216,.18);--c5-dash:rgba(242,232,216,.16);--c5-dot:rgba(242,232,216,.30);--c5-track:rgba(242,232,216,.10);--c5-ink:#F2E8D8;--c5-ink2:rgba(242,232,216,.82);--c5-mute:rgba(242,232,216,.62);--c5-gold:#E3C79B;--c5-amb:#F59A23;--c5-danger:#ffb4a6;--c5-acc-line:rgba(227,199,155,.45);--c5-acc-tint:rgba(227,199,155,.07);--c5-btn:#1d1d25;--c5-btn-ink:#F2E8D8}
 html:not(.marvel-dark-mode) :where(#cenPan-missioni){--c5-bg:#efe4c9;--c5-s1:rgba(36,29,20,.035);--c5-s2:rgba(36,29,20,.06);--c5-row:rgba(255,255,255,.38);--c5-input:rgba(255,255,255,.62);--c5-line:#c3ad82;--c5-line2:#b39a6b;--c5-dash:rgba(107,66,38,.32);--c5-dot:rgba(107,66,38,.45);--c5-track:rgba(36,29,20,.13);--c5-ink:#241d14;--c5-ink2:#3d3324;--c5-mute:#5b4e3a;--c5-gold:#6b4226;--c5-amb:#923f08;--c5-danger:#9c3b2e;--c5-acc-line:rgba(107,66,38,.5);--c5-acc-tint:rgba(200,96,12,.07);--c5-btn:rgba(36,29,20,.05);--c5-btn-ink:#241d14}
 /* contenitori TEMATICI scuri (copertine, carte di specializzazione, hero Stagione/Evolution, foil): i token di testo tornano ai valori scuri anche in modalità chiara, così i testi interni mantengono il contrasto originale */
-:where(#cenPan-missioni) :is(.sg-hero,.ev-card,.ev-hero,.ev-vp,.ev-leg,.ev-sbg,.ev-pv,.cm-card,.cm-hero,.cm-cov,.cm-caphero,.cm-pv,.cm-art,.cm-fasc,.cm-rw,.cm-ch.sigillato,.cm-chip){color:#F2E8D8;--c5-ink:#F2E8D8;--c5-ink2:rgba(242,232,216,.82);--c5-mute:rgba(242,232,216,.62);--c5-gold:#E3C79B;--c5-amb:#F59A23;--c5-danger:#ffb4a6;--mut:#a8997f;--gold:#E3C79B;--amb:#F59A23}
+:where(#cenPan-missioni) :where(.sg-hero,.ev-card,.ev-hero,.ev-vp,.ev-leg,.ev-sbg,.ev-pv,.cm-card,.cm-hero,.cm-cov,.cm-caphero,.cm-pv,.cm-art,.cm-fasc,.cm-rw,.cm-ch.sigillato,.cm-chip){color:#F2E8D8;--c5-ink:#F2E8D8;--c5-ink2:rgba(242,232,216,.82);--c5-mute:rgba(242,232,216,.62);--c5-gold:#E3C79B;--c5-amb:#F59A23;--c5-danger:#ffb4a6;--mut:#a8997f;--gold:#E3C79B;--amb:#F59A23}
 :where(#cenPan-missioni) :is(.ev-card,.ev-hero:not(.foil)){--ln:rgba(242,232,216,.14)}
 :where(#cenPan-missioni) :is(.cm-card,.cm-hero,.cm-cov,.cm-caphero){--ln:#3a3022}
 /* linee e tracce dei moduli: variabile locale riallineata ai token (le copertine mantengono la propria) */
@@ -82,6 +82,8 @@ html:not(.marvel-dark-mode) :where(#cenPan-missioni){--c5-bg:#efe4c9;--c5-s1:rgb
 html:not(.marvel-dark-mode) .cen-stab:not(.cen-on){color:#3d3324;background:rgba(36,29,20,.05);border-color:#c3ad82}
 html:not(.marvel-dark-mode) #dashboard.cen .cen-head h2{color:#241d14}\nhtml:not(.marvel-dark-mode) #dashboard.cen .cen-head .part-sub{color:#5b4e3a}
 html:not(.marvel-dark-mode) #cenPan-missioni :where(.ob-r.ok .ob-st,.ar-r.ok .ar-st){color:#efe4c9}
+html[data-tva-view="centrale"]{scroll-padding-top:calc(var(--sat,0px) + 4.4rem)}
+#cenPan-missioni :where(.cen-subpanel,.m2-ov,.cm-root,.sg-root,.ev-root,.ob-root,.ar-root,[id^="cenHost-"],#dashMissioni){scroll-margin-top:calc(var(--sat,0px) + 4.4rem)}
 html:not(.marvel-dark-mode) #cenPan-missioni .ev-ph2 b{color:var(--c5-gold)}
 html:not(.marvel-dark-mode) #cenPan-missioni .cm-tag{color:#0b5f80;border-color:rgba(11,95,128,.5)}
 html:not(.marvel-dark-mode) #cenPan-missioni :is(.cm-xp,.cm-kick,.cm-n){color:var(--c5-gold)}

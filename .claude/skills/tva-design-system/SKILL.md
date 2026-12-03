@@ -28,6 +28,7 @@ Fonte di verità del design di **TVA Archives**, estratta dal codice reale (`ind
 - `references/accessibility-states.md` — contrasto, bersagli, focus; stati vuoti/caricamento/errore/bloccato/ricompensa; iconografia.
 - `references/anti-patterns.md` — cosa non fare (look da template AI, incoerenze).
 - `references/quality-rubric.md` — rubrica 10 criteri + protocollo di chiusura.
+- `references/coerenza-cromatica-m52.md` — **riferimento ufficiale della coerenza cromatica** (base antracite, token `--c5-*`, accenti, modalità chiara, contenitori tematici): vale per tutte le macro-fase successive.
 - `references/approved-decisions.md` — decisioni grafiche approvate e aree congelate.
 - `references/skill-stack.md` — come usare le altre skill installate.
 - `references/update-protocol.md` — come aggiornare questa skill dopo ogni macro-fase approvata.

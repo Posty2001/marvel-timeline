@@ -26,3 +26,6 @@ Rimandi: `CLAUDE.md`, `docs/MASTER_ROADMAP.md`. Qui il riassunto operativo per i
 
 ## Riferimenti visivi (anteprime reali nel repo)
 `docs/tessera2/anteprime/` (t5, t6, t7) e `docs/atlante2/revisione2/`. Usarli come baseline per `compare_shots.py`.
+
+## Coerenza cromatica M5.2 (direzione APPROVATA 03/12/2026, 9,5/10)
+Riferimento ufficiale per le macro-fase successive: `references/coerenza-cromatica-m52.md`. Il congelamento della macro-fase Missioni ed Evolution 2.0 avviene dopo il collaudo finale e la conferma dell'integrità dei dati.
