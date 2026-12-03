@@ -38,3 +38,4 @@ D-A Arcade solo prestigio · D-B tetto 300 XP/settimana (Rapporti, Ordine, sosti
 
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: riportare nuovi valori/regole **solo se approvati** (con data e riferimento al documento), spostare «Missioni ed Evolution» da «non anticipare» a regole definitive quando l'utente le avrà decise.
+**Aggiornamento 03/12 (M3.1/M4):** Evolution = ledger additivo `evo-*`; Stagioni = registro permanente (`sgs:<attività>`, `sgi:<settimana>`, `stg-<n>`, +500 idempotente, 10 sigilli, max 3 sigilli Rapporti/settimana, nessuna penalità); migrate/retroattive/importazioni NON generano sigilli; Variante Prima/Due Stagioni leggono `stagFatte`. Aperto (M5): sovrapposizione con la Stagione TVA classica. Dipendenza Arcade: Time Crisis rimosso/Multiverse Escape sospeso → soglie «Agente sul Campo» da rivedere (non modificate).

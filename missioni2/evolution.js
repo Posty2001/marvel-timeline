@@ -67,12 +67,8 @@
     Object.keys(st.ric || {}).forEach(function (k) { var d = st.ric[k] && st.ric[k].d; if (d && k.indexOf('evo-') !== 0) o[d] = 1; });
     return Object.keys(o).length;
   }
-  function seasonSeals(M, st) {   /* sigilli di Stagione (D-D, Opzione B): 3 Rapporti in un giorno, Ordine, sostitutiva, capitolo, campagna, classica. Lettura derivata: l'assegnazione (+500) è di M5 */
-    var n = 0; Object.keys(st.ric).forEach(function (k) {
-      if (k.indexOf('sigillo-') === 0 || k.indexOf('ord-') === 0 || k.indexOf('sost-') === 0 || k.indexOf('cap-') === 0 || k.indexOf('camp-') === 0) n++;
-      else if (/-settimanale$/.test(k) || /-tematica-/.test(k) || /-saga-/.test(k) || /-segreta-/.test(k)) n++;
-    });
-    return n;
+  function stagFatte(st) {   /* M4: Stagioni realmente completate = registro canonico (`stg-<n>` con credito reale) scritto da stagioni.js; sostituisce il contatore provvisorio (M3.1) */
+    var n = 0; Object.keys(st.ric).forEach(function (k) { if (/^stg-\d{1,5}$/.test(k) && st.ric[k] && st.ric[k].src === 'v2') n++; }); return n;
   }
   function sealsDone(st) { var n = 0; SPEC.forEach(function (s) { for (var i = 1; i <= 3; i++) if (own(st.ric, kSig(s.id, i))) n++; }); return n; }
   function conta(M, st, ev) {
@@ -82,7 +78,7 @@
     };
     var g = {}; Object.keys(st.cons).forEach(function (k) { if (k.indexOf('eva:') === 0) g[k.split(':')[1]] = 1; }); c.gio = Object.keys(g).length;
     var cd = 0; CAMP_IDS.forEach(function (id) { if (own(st.ric, 'camp-' + id)) cd++; }); c.camp = cd;
-    c.sigilli = sealsDone(st); c.stag = Math.floor(seasonSeals(M, st) / 10);
+    c.sigilli = sealsDone(st); c.stag = stagFatte(st);
     var m2 = 0; VOLUME.forEach(function (m) { if (c[m.c] >= m.st[1]) m2++; }); c.mand2 = m2;
     return c;
   }
@@ -159,6 +155,6 @@
     return { pronto: pronto, c: c, spec: spec, man: man, leg: leg, sigilli: c.sigilli, mandatiTot: man.reduce(function (a, m) { return a + m.passo; }, 0), variante: leg[0] };
   }
 
-  var api = { SPEC: SPEC, MAND: MAND, LEG: LEG, VOLUME: VOLUME, CAMP_IDS: CAMP_IDS, COUNTERS: COUNTERS, etichetta: etichetta, SEAL_NAME: SEAL_NAME, kSig: kSig, kMan: kMan, kLeg: kLeg, conta: conta, tick: tick, vista: vista, seasonSeals: seasonSeals };
+  var api = { SPEC: SPEC, MAND: MAND, LEG: LEG, VOLUME: VOLUME, CAMP_IDS: CAMP_IDS, COUNTERS: COUNTERS, etichetta: etichetta, SEAL_NAME: SEAL_NAME, kSig: kSig, kMan: kMan, kLeg: kLeg, conta: conta, tick: tick, vista: vista, stagFatte: stagFatte };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.tvaEvo = api;
 })(typeof window !== 'undefined' ? window : globalThis);

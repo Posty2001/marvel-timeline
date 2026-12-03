@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     v2 = lj(p, K['v2']); cl = lj(p, K['bank'])
     chk('1a migrazione: registro v2 creato con tutte le 210 chiavi classiche + RTD derivata', v2 and len(v2['ric']) == 211 and v2['ric']['road-to-doomsday-v1']['src'] == 'derived', str(len(v2['ric']) if v2 else None))
     chk('1b nessun XP creato dalla migrazione; totale classico invariato (7777); elenco classico non troncato (210, nessun limite)', all(x['xp'] is None for x in v2['ric'].values()) and cl['totale'] == 7777 and len(cl['ricompensate']) == 210)
-    chk('1c migrazione idempotente: ricaricando nulla cambia', (p.reload(), p.wait_for_function("window.tvaM0"), p.wait_for_timeout(1000), lj(p, K['v2']) == v2)[3])
+    chk('1c migrazione idempotente: ricaricando nulla cambia', (p.reload(), p.wait_for_function("window.tvaM0"), p.wait_for_timeout(1000), lj(p, K['v2'])['ric'] == v2['ric'])[3])   # M4: l'attivazione delle Stagioni (cons «sgi:», orologio) avviene al primo avvio del Centro Missioni, dopo questa lettura: la migrazione riguarda il solo `ric`
     c.close()
     # 2) anti-riaccredito end-to-end: RTD con chiave uscita dal vecchio elenco e flag perso, 16 titoli visti → nessun secondo credito
     only_derived = {K['bank']: {'totale': 7777, 'ricompensate': ['2026-W40-settimanale']}, K['watched']: {i: True for i in RTD},

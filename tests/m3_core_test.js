@@ -44,7 +44,7 @@ t('Variante Prima: 12 sigilli + 2 campagne + 1 Stagione + 15 note; l\'Assiduità
   const c = ctx(Object.assign({}, FULL, { quiz: qs, mondi: mw, arcade: arc, uniDone: ['u1', 'u2', 'u3'] }));
   V.tick(M, st, c, [], T0); const v0 = V.vista(M, st, c); assert.strictEqual(v0.sigilli, 12); assert.ok(!v0.variante.got); assert.ok(v0.c.att < 5);   /* un solo giorno attivo */
   M.grant(st, 'camp-infinito', 150, T0, {}); M.grant(st, 'camp-spider-verse', 150, T0, {});
-  for (let i = 0; i < 10; i++) M.grant(st, 'cap-x-' + i, 0, T0, { pool: null, src: 'derived' });   /* 10 sigilli di Stagione (derivati dal registro) */
+  M.grant(st, 'stg-1', 500, T0, { pool: null });   /* M4: Stagione completata nel registro canonico (prima: 10 sigilli derivati) */
   const r = V.tick(M, st, c, [], T0 + DAY); assert.ok(r.crediti.some(x => x.tipo === 'leggendario' && x.leg === 'variante-prima' && x.xp === 0));
   assert.ok(!M.has(st, 'evo-leg-custode-linea')); { const lg = V.vista(M, st, c).leg.filter(x => x.id === 'certificazione-totale')[0]; assert.strictEqual(M.has(st, 'evo-leg-certificazione-totale'), lg.got); assert.strictEqual(lg.got, lg.req.every(r => r.have >= r.need), 'la Certificazione totale scatta se e solo se tutti i suoi requisiti sono soddisfatti'); }
 });
@@ -106,16 +106,16 @@ t('Confronto retroattivo: «cf:prima» una sola volta, solo al primo avvio, mai 
   st = mkst(); V.tick(M, st, ctx(Object.assign({}, FULL, { confrontoPrima: true })), [{ k: 'cp', id: 'x' }], T0); assert.strictEqual(g(st), 1, 'primo avvio con confronto reale nello stesso tick: uno solo');
   st = mkst(); V.tick(M, st, ctx(FULL), [], T0); V.tick(M, st, ctx(Object.assign({}, FULL, { confrontoPrima: true })), [], T0 + DAY); assert.strictEqual(g(st), 0, 'dopo il primo avvio il flag retroattivo non aggiunge nulla');
 });
-t('Stagioni (contatore provvisorio): fonte unica per Variante Prima e Due Stagioni, soglie 10/20, nessuna duplicazione né sblocco anticipato', () => {
-  const st = mkst(), c = ctx(Object.assign({}, FULL, {}));
-  const seal = (n, a) => { for (let i = 0; i < n; i++) M.grant(st, 'cap-t-' + a + '-' + i, 0, T0, { pool: null, src: 'derived' }); };
-  seal(9, 'a'); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 0, '9 sigilli = nessuna Stagione');
-  seal(1, 'a2'); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 1, '10 sigilli = 1 Stagione');
-  seal(9, 'b'); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 1, '19 sigilli = ancora 1 Stagione');
-  seal(1, 'b2'); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 2, '20 sigilli = 2 Stagioni');
+t('Stagioni (M4, fonte canonica): Variante Prima e Due Stagioni leggono il registro `stg-<n>`; soglie 1/2; nessuna duplicazione', () => {
+  const st = mkst();
+  for (let i = 0; i < 40; i++) M.grant(st, 'cap-t-a-' + i, 0, T0, { pool: null, src: 'derived' });   /* capitoli retroattivi: NON creano Stagioni */
+  assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 0, 'sigilli derivati/migrati non sono Stagioni');
+  M.grant(st, 'stg-1', 500, T0, { pool: null }); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 1);
+  M.grant(st, 'stg-1', 500, T0 + 5, { pool: null }); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 1, 'la stessa Stagione non si conta due volte');
+  M.grant(st, 'stg-2', 500, T0, { pool: null }); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 2);
   const w = V.vista(M, st, ctx(FULL)); const rq = id => w.leg.filter(x => x.id === id)[0].req.filter(r => r.c === 'stag')[0];
-  assert.strictEqual(rq('due-stagioni').have, 2); assert.strictEqual(Math.min(rq('variante-prima').have, rq('variante-prima').need), 1); assert.ok(rq('variante-prima').have >= 1, 'entrambi leggono lo stesso contatore c.stag (nessuna seconda fonte)');
-  M.grant(st, 'cap-t-a-0', 0, T0 + 5, { pool: null }); assert.strictEqual(V.conta(M, st, ctx(FULL)).stag, 2, 'la stessa chiave riassegnata non si conta due volte');
-  assert.ok(!M.has(st, 'evo-leg-due-stagioni') && !M.has(st, 'evo-leg-variante-prima'), 'il solo contatore non assegna alcun mandato senza gli altri requisiti');
+  assert.strictEqual(rq('due-stagioni').have, 2); assert.ok(rq('variante-prima').have >= 1, 'stessa fonte canonica');
+  assert.ok(!M.has(st, 'evo-leg-due-stagioni') && !M.has(st, 'evo-leg-variante-prima'), 'la sola Stagione non assegna alcun mandato senza gli altri requisiti');
+  const tot = st.ric['stg-1'].xp; assert.strictEqual(tot, 500);
 });
 console.log(ok + ' PASS, ' + bad + ' FAIL'); process.exit(bad ? 1 : 0);

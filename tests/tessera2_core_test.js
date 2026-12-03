@@ -4,8 +4,8 @@ const assert = require('assert'); const fs = require('fs'); const path = require
 const C = require('../tessera2/core.js'); const A5 = require('../atlante2/a5.js');
 let n = 0; const t = (name, f) => { try { f(); n++; console.log('PASS ' + name); } catch (e) { console.log('FAIL ' + name + ' ' + e.message); process.exitCode = 1; } };
 const snap = (o) => Object.assign({ level: 1, pct: 0, dossier: 0, uni: 0, spider: 0 }, o);
-t('14 sfondi: 4 liberi + 8 sbloccabili con le condizioni approvate + 2 di campagna (M2, additivi)', () => {
-  assert.strictEqual(C.BGS.length, 14); assert.deepStrictEqual(C.BGS.slice(0, 12).map(b => b.id), ['sacra-linea', 'terminale-tva', 'multiverso', 'archivio-dorato', 'yggdrasil', 'dimensione-specchio', 'dimensione-oscura', 'regno-quantico', 'bifrost', 'il-vuoto', 'spider-verse', 'infinito']); assert.deepStrictEqual(C.BGS.filter(b => C.isFree(b)).map(b => b.id), ['sacra-linea', 'terminale-tva', 'multiverso', 'archivio-dorato']);
+t('15 sfondi: 4 liberi + 8 sbloccabili con le condizioni approvate + 2 di campagna (M2) + Variante Prima (M3), additivi', () => {
+  assert.strictEqual(C.BGS.length, 15); assert.deepStrictEqual(C.BGS.slice(0, 12).map(b => b.id), ['sacra-linea', 'terminale-tva', 'multiverso', 'archivio-dorato', 'yggdrasil', 'dimensione-specchio', 'dimensione-oscura', 'regno-quantico', 'bifrost', 'il-vuoto', 'spider-verse', 'infinito']); assert.deepStrictEqual(C.BGS.filter(b => C.isFree(b)).map(b => b.id), ['sacra-linea', 'terminale-tva', 'multiverso', 'archivio-dorato']);
   const exp = { yggdrasil: ['level', 10], 'dimensione-specchio': ['dossier', 50], 'dimensione-oscura': ['level', 15], 'regno-quantico': ['pct', 25], bifrost: ['uni', 10], 'il-vuoto': ['pct', 50], 'spider-verse': ['spider', 10], infinito: ['pct', 100] };
   Object.keys(exp).forEach(id => { assert.strictEqual(C.BG_BY[id].cond.k, exp[id][0]); assert.strictEqual(C.BG_BY[id].cond.n, exp[id][1]); });
 });
@@ -15,7 +15,7 @@ t('M2: sfondi di campagna sbloccati solo a campagna conclusa, in modo permanente
   assert.ok(!lo.state.sbloccati['rete-di-ragnatele'] && hi.state.sbloccati['rete-di-ragnatele'] && !hi.state.sbloccati['orologio-spezzato']);
   const dopo = C.evaluate(hi.state, snap({ campSpider: 0 }), '2026-12-01'); assert.ok(dopo.state.sbloccati['rete-di-ragnatele'], 'permanente');
   assert.ok(C.embLocked(null, 56) && !C.embLocked({ ric: { 'camp-spider-verse': {} } }, 56) && !C.embLocked(null, 10) && C.embLocked({ ric: {} }, 59));
-  assert.ok(C.validItem({ t: 'emblema', id: 'e59' }) && !C.validItem({ t: 'emblema', id: 'e60' }));
+  assert.ok(C.validItem({ t: 'emblema', id: 'e59' }) && C.validItem({ t: 'emblema', id: 'e64' }) && !C.validItem({ t: 'emblema', id: 'e65' })); /* M3/M3.1: e60–e64 aggiunti */
 });
 t('sblocco esatto alla soglia (n-1 no, n sì)', () => {
   [['yggdrasil', 'level', 10], ['dimensione-specchio', 'dossier', 50], ['dimensione-oscura', 'level', 15], ['regno-quantico', 'pct', 25], ['bifrost', 'uni', 10], ['il-vuoto', 'pct', 50], ['spider-verse', 'spider', 10], ['infinito', 'pct', 100]].forEach(([id, k, nn]) => {

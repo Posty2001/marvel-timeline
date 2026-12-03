@@ -109,7 +109,7 @@
     var t = el('div', 'ev-tx'); t.appendChild(el('small', null, 'Leggendario · solo prestigio')); t.appendChild(el('h3', null, 'Variante Prima'));
     t.appendChild(el('p', null, l.got ? 'Ottenuta il ' + data(l.d) + '. Sei la variante che ha percorso tutta la TVA.' : 'Il vertice di Evoluzione: dodici sigilli, campagne concluse, una Stagione e il tuo archivio di note. Nessuna scadenza, nessun obbligo di rivedere i titoli.')); hero.appendChild(t); w.appendChild(hero);
     var c = el('section', 'ev-panel'); c.appendChild(el('div', 'ev-ph2', 'Requisiti')); c.appendChild(reqRows(l.req, '#E3C79B')); w.appendChild(c);
-    w.appendChild(el('p', 'ev-note', 'L’Assiduità e gli obiettivi a tempo non servono a Variante Prima. «Stagioni compiute» è letto dal registro (10 sigilli = 1 Stagione); le Stagioni complete arrivano con una fase successiva.'));
+    w.appendChild(el('p', 'ev-note', 'L’Assiduità e gli obiettivi a tempo non servono a Variante Prima. «Stagioni compiute» sono quelle del registro delle Stagioni (scheda Stagione): 10 sigilli = 1 Stagione.'));
     var rw = el('section', 'ev-rws'); rw.appendChild(el('h4', null, 'Ricompense esclusive'));
     var sc = el('span', 'ev-scene'); scena('variante-prima', sc);
     rw.appendChild(rewardItem('Titolo', '«Variante Prima»', l.got, l.got ? 'Ottenuto · si equipaggia dalla Tessera' : 'Si ottiene con il mandato', null));

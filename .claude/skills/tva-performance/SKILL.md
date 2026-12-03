@@ -32,3 +32,4 @@ Tessera 3.0 approvata: ZIP Netlify 15,66 MB / 822 file (`tools/release_history.j
 
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: aggiornare «Fatti misurati» con i numeri nuovi (`release_history.json`), aggiungere i colli di bottiglia incontrati e i risultati dei collaudi Apple.
+**Aggiornamento 03/12:** celebrazioni Evolution/Stagioni e anelli SVG animano solo transform/opacity, con reduced-motion; moduli stagioni lazy.

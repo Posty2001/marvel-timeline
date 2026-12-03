@@ -19,5 +19,10 @@ Rimandi: `CLAUDE.md`, `docs/MASTER_ROADMAP.md`. Qui il riassunto operativo per i
 - **Friends 3.0 (vincolo futuro)**: UNA sola identità digitale; la Tessera è il centro di gestione, Friends la rappresenta senza duplicare profilo/personalizzazione.
 - Tessera congelata (29/11). Decisioni definitive di collaudo: sfondo contenuto nella carta; testi ≥ 4,5:1 su tutti i 12 sfondi; Passaporto con righe compatte; linguetta Miss Minutes senza deriva (`tva-mm-fab-t`); personaggio preferito per identità/continuità. Prossima macro-fase: Missioni ed Evolution 2.0 (solo progetto finché non approvato), che dovrà riusare token, componenti (`card`, `.t2-pbar`, `.t2-ladder`, scene `scene5.js`) e linguaggio nero/oro/Spectral.
 
+## Missioni ed Evolution 2.0 — direzioni grafiche approvate
+- Campagne M2d (9,2/10): copertine immersive, completamento cinematografico, iPad a due pannelli.
+- Evolution M3.1 (APPROVATA 03/12, 9,3/10): medaglie/sigilli a tre livelli, specializzazioni, emblema e64 «Onorificenza», celebrazioni a livelli; **nessun ulteriore restyling**.
+- Stagioni M4 (in collaudo): identità ambra/oro (#F59A23/#E3C79B su #0b0a08), anello a dieci segmenti, percorso dei dieci sigilli, celebrazione con barre/raggi (z 2700, nasconde la linguetta Miss Minutes), solo transform/opacity, reduced-motion, iPad due colonne. Coerente con Campagne ed Evolution; nessuna navigazione ridondante (integrazione in M5).
+
 ## Riferimenti visivi (anteprime reali nel repo)
 `docs/tessera2/anteprime/` (t5, t6, t7) e `docs/atlante2/revisione2/`. Usarli come baseline per `compare_shots.py`.

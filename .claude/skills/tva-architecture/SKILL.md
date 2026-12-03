@@ -34,3 +34,4 @@ Regole estratte dal codice reale e dalle decisioni approvate. Precedenza: parole
 
 ## Aggiornare questa skill
 Stato 29/11: Tessera 3.0 approvata e congelata (`tessera2/`, chiave `tessera-v2`, `tvaTessera3`, `tvaRankInfo` sola lettura): nuovi moduli la usano solo via contratti window. Dopo ogni macro-fase approvata: aggiungere nuovi moduli/globali/chiavi alla «Mappa reale», le lezioni nuove alle regole, togliere ciò che non è più vero. Registrare l'aggiornamento nello storico della roadmap.
+**Aggiornamento 03/12:** moduli lazy `missioni2/` (core, engine, segnali, campagne, evolution*, stagioni, stagioni_art, stagioni_ui, missioni2.js/css) caricati dal loader di index.html e precache in `sw.js` `A3_FILES`; globali `tvaM2`, `tvaEvo`/`tvaEvoUI`, `tvaStag`/`tvaStagUI`/`tvaStagArt`, `tvaCampGuard`. Stagioni = lettura del ledger, nessuna nuova chiave.
