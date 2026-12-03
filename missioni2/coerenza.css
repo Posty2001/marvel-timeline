@@ -1,0 +1,226 @@
+/* TVA Archives — M5.2 «Coerenza cromatica» di Missioni ed Evolution 2.0. File GENERATO da tools/m52_gen_coerenza.py (non modificare a mano).
+   Obiettivo: Missioni come parte NATIVA dell'app. Token = Design System generale: scuro = antracite neutro dell'app (--rs-bg #101014, --rs-s1 #16161c, --rs-s2 #1d1d25, bordi avorio 10/18%),
+   chiaro = carta/inchiostro/linea (#efe4c9, #241d14, #c3ad82). Bronzo, oro e ambra restano COLORI DISTINTIVI (bordi, accenti, testi, stati), non sfondo di ogni componente.
+   Preservati INTEGRALMENTE (palette tematiche proprie): copertine cinematografiche, medaglioni/carte di specializzazione, sigilli, anello delle Stagioni, celebrazioni, foil leggendari.
+   Nessuna modifica a layout, navigazione, funzioni, salvataggi, soglie o XP: solo colore. Specificità pari alle regole originali (:where) e caricato per ultimo: gli stati (ok, attivo, bloccato) restano vincenti. */
+:where(#cenPan-missioni){--c5-feat:#17171d;--c5-feat2:#131318}
+html.marvel-dark-mode :where(#cenPan-missioni){--c5-bg:#101014;--c5-s1:#16161c;--c5-s2:#1d1d25;--c5-row:rgba(242,232,216,.03);--c5-input:#101014;--c5-line:rgba(242,232,216,.10);--c5-line2:rgba(242,232,216,.18);--c5-dash:rgba(242,232,216,.16);--c5-dot:rgba(242,232,216,.30);--c5-track:rgba(242,232,216,.10);--c5-ink:#F2E8D8;--c5-ink2:rgba(242,232,216,.82);--c5-mute:rgba(242,232,216,.62);--c5-gold:#E3C79B;--c5-amb:#F59A23;--c5-danger:#ffb4a6;--c5-acc-line:rgba(227,199,155,.45);--c5-acc-tint:rgba(227,199,155,.07);--c5-btn:#1d1d25;--c5-btn-ink:#F2E8D8}
+html:not(.marvel-dark-mode) :where(#cenPan-missioni){--c5-bg:#efe4c9;--c5-s1:rgba(36,29,20,.035);--c5-s2:rgba(36,29,20,.06);--c5-row:rgba(255,255,255,.38);--c5-input:rgba(255,255,255,.62);--c5-line:#c3ad82;--c5-line2:#b39a6b;--c5-dash:rgba(107,66,38,.32);--c5-dot:rgba(107,66,38,.45);--c5-track:rgba(36,29,20,.13);--c5-ink:#241d14;--c5-ink2:#3d3324;--c5-mute:#5b4e3a;--c5-gold:#6b4226;--c5-amb:#923f08;--c5-danger:#9c3b2e;--c5-acc-line:rgba(107,66,38,.5);--c5-acc-tint:rgba(200,96,12,.07);--c5-btn:rgba(36,29,20,.05);--c5-btn-ink:#241d14}
+/* contenitori TEMATICI scuri (copertine, carte di specializzazione, hero Stagione/Evolution, foil): i token di testo tornano ai valori scuri anche in modalità chiara, così i testi interni mantengono il contrasto originale */
+:where(#cenPan-missioni) :is(.sg-hero,.ev-card,.ev-hero,.ev-vp,.ev-leg,.ev-sbg,.ev-pv,.cm-card,.cm-hero,.cm-cov,.cm-caphero,.cm-pv,.cm-art,.cm-fasc,.cm-rw,.cm-ch.sigillato,.cm-chip){color:#F2E8D8;--c5-ink:#F2E8D8;--c5-ink2:rgba(242,232,216,.82);--c5-mute:rgba(242,232,216,.62);--c5-gold:#E3C79B;--c5-amb:#F59A23;--c5-danger:#ffb4a6;--mut:#a8997f;--gold:#E3C79B;--amb:#F59A23}
+:where(#cenPan-missioni) :is(.ev-card,.ev-hero:not(.foil)){--ln:rgba(242,232,216,.14)}
+:where(#cenPan-missioni) :is(.cm-card,.cm-hero,.cm-cov,.cm-caphero){--ln:#3a3022}
+/* linee e tracce dei moduli: variabile locale riallineata ai token (le copertine mantengono la propria) */
+:where(#cenPan-missioni) :is(.ob-root,.ar-root,.sg-root,.cm-root,.ev-root){--ln:var(--c5-line);--mut:var(--c5-mute);--gold:var(--c5-gold);--amb:var(--c5-amb)}
+/* 1) SUPERFICI ORDINARIE: base neutra, bordo e ombra uniformi (come le missioni classiche) */
+:where(#cenPan-missioni) :is(.m2-fasc,.m2-rap,.ob-root,.ar-root,.sg-wk,.sg-panel,.ev-panel,.ev-link,.ev-rw,.ev-mand,.cm-ob,.cm-tt,.cm-chb){background:var(--c5-s1);border-color:var(--c5-line);box-shadow:none}
+:where(#cenPan-missioni) .m2-fasc.big{background:linear-gradient(180deg,var(--c5-acc-tint),transparent 48%),var(--c5-s1);border-color:var(--c5-acc-line);box-shadow:none}
+:where(#cenPan-missioni) .ob-r,:where(#cenPan-missioni) .ar-r{background:var(--c5-row)}
+:where(#cenPan-missioni) .ob-r.ok,:where(#cenPan-missioni) .ar-r.ok{background:var(--c5-acc-tint);border-color:var(--c5-acc-line)}
+:where(#cenPan-missioni) .sg-hist li{background:var(--c5-s2);border-color:var(--c5-acc-line)}
+:where(#cenPan-missioni) :is(.ev-sg,.ev-ei).ok{background:var(--c5-s2)}
+:where(#cenPan-missioni) :is(.m2-fasc,.m2-rap):before{border-right-color:var(--c5-dash);background:radial-gradient(circle at 10px 50%,var(--c5-bg) 3.6px,transparent 4.2px) 0 0/20px 24px repeat-y}
+/* carte di FEATURE tematiche (specializzazioni, hero Stagione, hero Evolution): si conserva tinta, medaglione, anello e bordo; cambia solo la base marrone → antracite (in entrambe le modalità) */
+:where(#cenPan-missioni) .ev-card{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--ec) 16%,transparent),rgba(0,0,0,0) 58%),linear-gradient(180deg,var(--c5-feat),var(--c5-feat2));box-shadow:0 16px 30px -18px rgba(0,0,0,.7)}
+:where(#cenPan-missioni) .ev-hero:not(.foil){background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--ec) 20%,transparent),rgba(0,0,0,0) 60%),linear-gradient(180deg,var(--c5-feat),var(--c5-feat2))}
+:where(#cenPan-missioni) .sg-hero{background:radial-gradient(110% 130% at 0% 0%,rgba(245,154,35,.18),rgba(0,0,0,0) 62%),linear-gradient(var(--c5-feat),var(--c5-feat)) padding-box,linear-gradient(135deg,#f6dc9c,#8a6a35 40%,#F59A23 70%,#a67c3a) border-box;box-shadow:0 18px 34px -20px rgba(0,0,0,.7),0 0 40px -24px rgba(245,154,35,.5)}
+/* 2) LINEE: tratteggi, punti e tracce neutri (gli stati ok/attivo restano accenti) */
+:where(#cenPan-missioni) :is(.m2-r,.m2-foot,.cm-rwi,.cm-or,.cm-t,.cm-alt,.ev-req){border-color:var(--c5-dash)}
+:where(#cenPan-missioni) :is(.m2-empty,.ob-empty,.ar-empty,.cm-empty,.ob-form,.ev-sg:not(.ok),.ev-ei:not(.ok)){border-color:var(--c5-dash)}
+:where(#cenPan-missioni) :is(.m2-st,.m2-pips i,.m2-tape i,.ob-st,.ar-st,.sg-pips i,.ev-ck,.ev-tape i,.cm-n,.cm-cb,.cm-t i,.cm-lockb){border-color:var(--c5-dot)}
+:where(#cenPan-missioni) :is(.m2-st em){background:var(--c5-bg);border-color:var(--c5-dot)}
+:where(#cenPan-missioni) :is(.cm-n,.cm-cb){background:var(--c5-bg)}
+:where(#cenPan-missioni) :is(.m2-wxp s,.ob-bar,.ev-bar){background:var(--c5-track)}
+:where(#cenPan-missioni) :is(.m2-pips i.f,.m2-tape i.f){box-shadow:0 0 0 2px var(--c5-s1),0 0 0 3px rgba(227,199,155,.6)}
+:where(#cenPan-missioni) .m2-tape i.c{box-shadow:0 0 0 2px var(--c5-s1),0 0 0 3px rgba(245,154,35,.5)}
+:where(#cenPan-missioni) .sg-pips i.f{box-shadow:0 0 0 2px var(--c5-s1),0 0 0 3px rgba(245,154,35,.6)}
+:where(#cenPan-missioni) .ev-tape i.f{box-shadow:0 0 0 2px var(--c5-s1),0 0 0 3px rgba(227,199,155,.7)}
+:where(#cenPan-missioni) .ev-tape i.c{box-shadow:0 0 0 2px var(--c5-s1),0 0 0 3px rgba(245,154,35,.5)}
+/* 3) PULSANTI e CAMPI: stessa famiglia dell'app (secondario neutro, attivo = oro pieno come le schede della Centrale, CTA = contorno oro) */
+:where(#cenPan-missioni) .ob-b{background:var(--c5-btn);border-color:var(--c5-line2);color:var(--c5-btn-ink)}
+:where(#cenPan-missioni) .ob-b.pri,:where(#cenPan-missioni) .ar-tab.on{color:#1a120c;background:#D2B184;border-color:#D2B184}
+:where(#cenPan-missioni) .ob-b.add{background:transparent;border-color:var(--c5-acc-line);color:var(--c5-gold)}
+:where(#cenPan-missioni) .ar-tab{background:var(--c5-btn);border-color:var(--c5-line2);color:var(--c5-btn-ink)}
+:where(#cenPan-missioni) .ar-tab.on{background:#D2B184;border-color:#D2B184;color:#1a120c}
+:where(#cenPan-missioni) :is(.ar-btn,.sg-btn,.ev-btn){background:transparent;border-color:var(--c5-acc-line);color:var(--c5-gold)}
+#cenPan-missioni .ob-sel.ob-sel:not(#rs),#cenPan-missioni .ob-num.ob-num:not(#rs){background:var(--c5-input);border-color:var(--c5-line2);color:var(--c5-ink)}
+.m2-toast{background:#1d1d25;border-color:rgba(227,199,155,.55);color:#F2E8D8}
+/* 4) MODALITÀ CHIARA: sotto-schede e titolo della Centrale illeggibili (testo chiaro su carta) → inchiostro; solo colore */
+html:not(.marvel-dark-mode) .cen-stab:not(.cen-on){color:#3d3324;background:rgba(36,29,20,.05);border-color:#c3ad82}
+html:not(.marvel-dark-mode) #dashboard.cen .cen-head h2{color:#241d14}
+html:not(.marvel-dark-mode) #dashboard.cen .cen-head .part-sub{color:#5b4e3a}
+html:not(.marvel-dark-mode) #cenPan-missioni :where(.ob-r.ok .ob-st,.ar-r.ok .ar-st){color:#efe4c9}
+html:not(.marvel-dark-mode) #cenPan-missioni .ev-ph2 b{color:var(--c5-gold)}
+html:not(.marvel-dark-mode) #cenPan-missioni .cm-tag{color:#0b5f80;border-color:rgba(11,95,128,.5)}
+html:not(.marvel-dark-mode) #cenPan-missioni :is(.cm-xp,.cm-kick,.cm-n){color:var(--c5-gold)}
+html:not(.marvel-dark-mode) #cenPan-missioni .cm-btn.sec{background:transparent;border-color:var(--c5-acc-line)}
+html:not(.marvel-dark-mode) #cenPan-missioni .cen-dl dt,html:not(.marvel-dark-mode) #cenPan-missioni .cen-dbtn{color:#6b4226}
+html:not(.marvel-dark-mode) #cenPan-missioni .cen-dbtn{border-color:rgba(107,66,38,.45)}
+html:not(.marvel-dark-mode) #cenPan-missioni .cen-dl dd,html:not(.marvel-dark-mode) #cenPan-missioni .cen-pr,html:not(.marvel-dark-mode) #cenPan-missioni .cen-work{color:#241d14}
+html:not(.marvel-dark-mode) #cenPan-missioni :is(.cen-help,.cen-note,.cen-work-n){color:#5b4e3a}
+/* 5) TESTI: rimappatura sistematica dei colori caldi (ink/ink2/mute/gold/amb) sui moduli, esclusi gli elementi tematici */
+:where(#cenPan-missioni) .m2-card-entry{color:var(--c5-ink)}
+:where(#cenPan-missioni) .m2-card-entry small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-card-entry b{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-card-entry .m2-go{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-x{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-kick{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-wxp{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-wxp b{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-wxp.full b{color:var(--c5-amb)}
+:where(#cenPan-missioni) .m2-note{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-kk{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-kk em{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-chip.pr{color:var(--c5-amb)}
+:where(#cenPan-missioni) .m2-chip.ok{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-lead{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .m2-st{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-st em{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-tx .m2-ti{color:var(--c5-ink)}
+:where(#cenPan-missioni) .m2-tx small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-r.ok .m2-tx .m2-ti{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .m2-r.lk .m2-tx .m2-ti{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-xp{color:var(--c5-amb)}
+:where(#cenPan-missioni) .m2-r.ok .m2-xp{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-cnt{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-lkt{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-sg small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-foot{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-foot b{color:var(--c5-amb)}
+:where(#cenPan-missioni) .m2-stamp{color:var(--c5-amb)}
+:where(#cenPan-missioni) .m2-stamp.gold{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-empty{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-toast{color:var(--c5-ink)}
+:where(#cenPan-missioni) .m2-ov.m2-emb{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ob-ht h3{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ob-ht p{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .ob-chip{color:var(--c5-amb)}
+:where(#cenPan-missioni) .ob-tx b{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ob-tx small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ob-b{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ob-b.dang{color:var(--c5-danger)}
+:where(#cenPan-missioni) .ob-b.add{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ob-lab{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ob-sel{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ob-num{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ob-pm{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ob-un{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ob-hint{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ob-empty{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ob-err{color:var(--c5-danger)}
+:where(#cenPan-missioni) .ar-ic{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ar-ht h3{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ar-ht p{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .ar-chip{color:var(--c5-amb)}
+:where(#cenPan-missioni) .ar-tab{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .ar-sec h5{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ar-st{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ar-tx b{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ar-r.lk .ar-tx b{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ar-tx small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ar-dx{color:var(--c5-amb)}
+:where(#cenPan-missioni) .ar-r.ok .ar-dx{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ar-note{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ar-empty{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ar-sum{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .ar-tot b{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ar-tot small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ar-btn{color:var(--c5-gold)}
+:where(#cenPan-missioni) .sg-ht h3{color:var(--c5-ink)}
+:where(#cenPan-missioni) .sg-ht p{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .sg-xp b{color:var(--c5-amb)}
+:where(#cenPan-missioni) .sg-xp span{color:var(--c5-mute)}
+:where(#cenPan-missioni) .sg-wkt{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .sg-wkn{color:var(--c5-gold)}
+:where(#cenPan-missioni) .sg-panel h4{color:var(--c5-gold)}
+:where(#cenPan-missioni) .sg-node b{color:var(--c5-gold)}
+:where(#cenPan-missioni) .sg-node:not(.got) b{color:var(--c5-mute)}
+:where(#cenPan-missioni) .sg-node small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .sg-node.last:not(.got) small{color:var(--c5-amb)}
+:where(#cenPan-missioni) .sg-rules li{color:var(--c5-ink)}
+:where(#cenPan-missioni) .sg-note{color:var(--c5-mute)}
+:where(#cenPan-missioni) .sg-ht2 small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .sg-btn{color:var(--c5-gold)}
+:where(#cenPan-missioni) .sg-fk{color:var(--c5-gold)}
+:where(#cenPan-missioni) .sg-fp{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .sg-fxp b{color:var(--c5-amb)}
+:where(#cenPan-missioni) .sg-fxp small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .sg-tit li small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .sg-tit li.got b{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ev-sub{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-lead{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .ev-card{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ev-tx small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-tx em{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .ev-link{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ev-link small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-link .ev-i{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ev-top small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-back{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ev-hero p{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .ev-ph2{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ev-done{color:var(--c5-ink)}
+:where(#cenPan-missioni) .ev-rv{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-req.ok .ev-rv{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ev-seals h4{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-rws h4{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-sg small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-rt small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-rs{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ev-rw:not(.ok) .ev-rs{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-note{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-sbt small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-ei small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-sec{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-sec b{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ev-mv{color:var(--c5-amb)}
+:where(#cenPan-missioni) .ev-mand small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-lh small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-btn{color:var(--c5-gold)}
+:where(#cenPan-missioni) .ev-fp{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .ev-fxp b{color:var(--c5-amb)}
+:where(#cenPan-missioni) .ev-fxp small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .ev-frw h3{color:var(--c5-gold)}
+:where(#cenPan-missioni) .m2-tab{color:var(--c5-mute)}
+:where(#cenPan-missioni) .m2-tab.on{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-sub{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-lead{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .cm-chip.pr{color:var(--c5-amb)}
+:where(#cenPan-missioni) .cm-chip.lk{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .cm-chip.xp{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-card{color:var(--c5-ink)}
+:where(#cenPan-missioni) .cm-card .cm-tx small{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .cm-htx small{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .cm-back{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-syn{color:var(--c5-ink)}
+:where(#cenPan-missioni) .cm-sec{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-sec b{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-n{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .cm-xp{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-ctx small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-rw h3{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-rwt small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-rwi.on small{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-lockb{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .cm-pv-t{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-pv-t b{color:var(--c5-ink)}
+:where(#cenPan-missioni) .cm-empty{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-cptop small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-fa-rg small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-fa-rg b{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-fasc p{color:var(--c5-ink)}
+:where(#cenPan-missioni) .cm-done small{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .cm-oh h4{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-tt h4{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-oh b{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-or.ok b{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-or-r em{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-or>.cm-i{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-t small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-alt small{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-note{color:var(--c5-mute)}
+:where(#cenPan-missioni) .cm-btn.sec{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-fp{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .cm-xpn{color:var(--c5-gold)}
+:where(#cenPan-missioni) .cm-fxpb small{color:var(--c5-ink2)}
+:where(#cenPan-missioni) .cm-frw h3{color:var(--c5-gold)}
