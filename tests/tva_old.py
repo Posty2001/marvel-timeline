@@ -1,6 +1,7 @@
 from playwright.sync_api import sync_playwright
 import json,sys
-F='file:///home/claude/work/old_base/index.html'
+import os
+F=os.environ.get('TVA_OLD_BASE','file:///home/claude/work/old_base/index.html')   # baseline vecchia: variabile d'ambiente per puntare a una copia ricostruita
 fails=[]
 def ck(c,m):
     if not c: fails.append(m); print('FAIL',m)

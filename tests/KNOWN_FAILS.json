@@ -4,10 +4,8 @@
   "why": "nessun FAIL atteso: i selettori obsoleti sono stati aggiornati (C5)"
  },
  "fy_test": {
-  "checks": [
-   "cap0 tag"
-  ],
-  "why": "FAIL storico, identico sulla build pre-M3.4 (tag Capitolo 0 cambiato)"
+  "checks": [],
+  "why": "nessun FAIL atteso: il controllo «cap0 tag» era obsoleto (tag rimosso da M3.3 Prologo compatto), sostituito con la verifica dell'intestazione attuale"
  },
  "bl_test": {
   "checks": [
@@ -101,5 +99,11 @@
    "migrazione: dati locali"
   ],
   "why": "FAIL osservati il 25/11/2026 anche sul commit precedente ad A3 (8b6e667, worktree pulito): stessi due controlli in due esecuzioni isolate, quindi non causati da A3. Probabile dipendenza temporale/ambiente dei mock Firebase; da analizzare in un intervento separato. Il controllo «conflitto: dati locali del dispositivo 2» e' instabile (presente solo in alcune esecuzioni)."
+ },
+ "tva_old": {
+  "checks": [
+   "<non eseguibile>"
+  ],
+  "why": "richiede la baseline storica /home/claude/work/old_base (build precedente alle modifiche dell'Atlante) che non è conservata né ricostruibile da un riferimento Git univoco; provate main (82a73c7) e release/atlante-baseline-a0: build con funzionalità diverse, falliscono i controlli di setup. Impossibile verificare; script parametrizzato con TVA_OLD_BASE"
  }
 }

@@ -22,7 +22,7 @@ Rimandi: `CLAUDE.md`, `docs/MASTER_ROADMAP.md`. Qui il riassunto operativo per i
 ## Missioni ed Evolution 2.0 — direzioni grafiche approvate
 - Campagne M2d (9,2/10): copertine immersive, completamento cinematografico, iPad a due pannelli.
 - Evolution M3.1 (APPROVATA 03/12, 9,3/10): medaglie/sigilli a tre livelli, specializzazioni, emblema e64 «Onorificenza», celebrazioni a livelli; **nessun ulteriore restyling**.
-- Stagioni M4 (in collaudo): identità ambra/oro (#F59A23/#E3C79B su #0b0a08), anello a dieci segmenti, percorso dei dieci sigilli, celebrazione con barre/raggi (z 2700, nasconde la linguetta Miss Minutes), solo transform/opacity, reduced-motion, iPad due colonne. Coerente con Campagne ed Evolution; nessuna navigazione ridondante (integrazione in M5).
+- Stagioni M4 (APPROVATA 03/12, 9,4/10, design invariato; M4.1 aggiunge solo pannelli «Titoli delle Stagioni» e «Dalle Stagioni classiche» con lo stesso stile): identità ambra/oro (#F59A23/#E3C79B su #0b0a08), anello a dieci segmenti, percorso dei dieci sigilli, celebrazione con barre/raggi (z 2700, nasconde la linguetta Miss Minutes), solo transform/opacity, reduced-motion, iPad due colonne. Coerente con Campagne ed Evolution; nessuna navigazione ridondante (integrazione in M5).
 
 ## Riferimenti visivi (anteprime reali nel repo)
 `docs/tessera2/anteprime/` (t5, t6, t7) e `docs/atlante2/revisione2/`. Usarli come baseline per `compare_shots.py`.

@@ -106,10 +106,10 @@ with sync_playwright() as p:
     ok('Vetrina: 6 slot, scelta salvata in tessera-v2', len(v) == 6 and v[0] and v[0]['t'] == 'emblema', v)
     pg.locator('.t2-slot').nth(1).click(); pg.get_by_role('button', name='Svuota slot').count()
     pg.get_by_role('button', name='Chiudi').first.click(); pg.wait_for_timeout(200)
-    go(pg, 'collezione'); ok('Collezione: emblemi 65 (56 + 4 di campagna + 4 di specializzazione M3 + Onorificenza M3.1, da sbloccare) e ricompense 58 con filtri', pg.locator('.t2-grid-col .t2-tile').count() == 65 and pg.locator('.t2-grid-col .t2-tile.lock').count() == 8)   # 8 da sbloccare, meno e60 (Cronista, 1° sigillo) riconosciuto retroattivamente dal profilo seminato (titoli visti, saga, nota)
+    go(pg, 'collezione'); ok('Collezione: emblemi 65 (56 + 4 di campagna + 4 di specializzazione M3 + Onorificenza M3.1, da sbloccare) e ricompense 62 con filtri (58 + 4 titoli di Stagione M4.1)', pg.locator('.t2-grid-col .t2-tile').count() == 65 and pg.locator('.t2-grid-col .t2-tile.lock').count() == 8)   # 8 da sbloccare, meno e60 (Cronista, 1° sigillo) riconosciuto retroattivamente dal profilo seminato (titoli visti, saga, nota)
     pg.get_by_role('button', name='Ricompense').click(); pg.wait_for_timeout(300)
     n_all = pg.locator('.t2-grid-col .t2-tile').count(); pg.locator('.t2-fchips[aria-label="Stato"] .t2-fchip', has_text='Ottenuti').click(); pg.wait_for_timeout(300)
-    ok('Collezione: filtro «Ottenute» coerente con le ricompense reali', n_all == 58 and pg.locator('.t2-grid-col .t2-tile').count() == pg.evaluate("()=>tvaRewards.unlocked().length"))
+    ok('Collezione: filtro «Ottenute» coerente con le ricompense reali', n_all == 62 and pg.locator('.t2-grid-col .t2-tile').count() == pg.evaluate("()=>tvaRewards.unlocked().length"))
     go(pg, 'identita'); pg.locator('.t2-sw input').nth(1).uncheck() if False else None
     sw = pg.locator('#t2Panel .t2-sw input[type=checkbox]'); sw.nth(1).check(); pg.wait_for_timeout(200)
     ok('Identità: privacy salvata in tessera-v2 (predisposizione, nessuna rete)', 'a' in json.loads(ls(pg, 'tessera-v2'))['privacy'].values())

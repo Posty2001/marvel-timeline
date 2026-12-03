@@ -16,7 +16,7 @@ def run(vw=(390,844)):
         def click(sel): ev("(s)=>document.querySelector(s).click()".replace('(s)=>','()=>')[:0] or "()=>document.querySelector(%s).click()"%json.dumps(sel)); pg.wait_for_timeout(350)
         def backchip(): ev("()=>document.getElementById('tvaBackBtn').click()"); pg.wait_for_timeout(700)
         fresh()
-        ls0=ev("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/backup|tvaHomeMiss/i.test(k))o[k]=localStorage.getItem(k)}return o}")
+        ls0=ev("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/missioni-v2-(oggi|bak)$/.test(k))continue;if(!/backup|tvaHomeMiss/i.test(k)){const v=localStorage.getItem(k);o[k]=/missioni-v2$/.test(k)?(()=>{try{return 'ric:'+JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(v).ric).filter(([x])=>!/^(rap|sigillo)-/.test(x))))}catch(e){return v}})():v}}return o}")
         # A ingresso
         ck(ev("()=>!!document.getElementById('a2Entry')"),'A entry card assente')
         click('#a2Entry'); s=st()
@@ -154,7 +154,7 @@ def run(vw=(390,844)):
         # L personaggi
         ev("()=>tvaAtlas2.openHome()"); click('[data-tile=personaggi]')
         n=ev("()=>document.querySelectorAll('.a2-prow').length"); ck(n==300,'L 300 personaggi %d'%n)
-        ck(ev("()=>!!document.querySelector('.a2-prow .a2-prow-t b')"),'L riga personaggio con nome')
+        ck(ev("()=>!!(document.querySelector('.a2-prow .a2-lrow-t b')||{}).textContent"),'L riga personaggio con nome')
         click('.a2-stick .a2-f:nth-child(2)'); nv=ev("()=>document.querySelectorAll('.a2-prow').length"); ck(0<nv<30,'L varianti %d'%nv)
         click('.a2-stick .a2-f:nth-child(1)')
         ev("()=>[...document.querySelectorAll('.a2-jl')].find(b=>b.textContent==='M').click()"); pg.wait_for_timeout(200)
@@ -184,8 +184,11 @@ def run(vw=(390,844)):
         for i in range(25):
             click('#a2Entry'); click('[data-tile=personaggi]'); click('.a2-back'); click('.a2-exit')
         ck(st()['d']==0 and not st()['on'],'P cicli: stack pulito')
-        ls1=ev("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!/backup|tvaHomeMiss/i.test(k))o[k]=localStorage.getItem(k)}return o}")
-        ck(ls0==ls1,'Q localStorage modificato: %s'%[k for k in set(ls0)|set(ls1) if ls0.get(k)!=ls1.get(k)])
+        ls1=ev("()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/missioni-v2-(oggi|bak)$/.test(k))continue;if(!/backup|tvaHomeMiss/i.test(k)){const v=localStorage.getItem(k);o[k]=/missioni-v2$/.test(k)?(()=>{try{return 'ric:'+JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(v).ric).filter(([x])=>!/^(rap|sigillo)-/.test(x))))}catch(e){return v}})():v}}return o}")
+        def _rk(v):
+            try: return json.loads(v[4:]) if isinstance(v,str) and v.startswith('ric:') else {}
+            except Exception: return {}
+        ck(ls0==ls1,'Q localStorage modificato: %s %s'%([k for k in set(ls0)|set(ls1) if ls0.get(k)!=ls1.get(k)],[(k,_rk(ls1.get(kk,''))[k]) for kk in ls1 if kk.endswith('missioni-v2') for k in set(_rk(ls1[kk]))-set(_rk(ls0.get(kk,'')))][:6]))
         ck(not errs,'errori JS %s'%errs)
         b.close()
 for vw in ((390,844),(320,568),(844,390)):

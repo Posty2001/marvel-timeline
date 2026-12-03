@@ -46,6 +46,17 @@
     if (!V.storico.length) st.appendChild(el('p', 'sg-note', 'Nessuna Stagione ancora conclusa. Quando ne chiudi una, resta qui per sempre.'));
     else { var hl = el('ul', 'sg-hist'); V.storico.forEach(function (s) { var li = el('li'); var m = el('span', 'sg-hm'); m.appendChild(ring({ size: 44, cur: 10, got: true })); li.appendChild(m); var t = el('span', 'sg-ht2'); t.appendChild(el('b', null, 'Stagione ' + String(s.n).padStart(2, '0') + ' · ' + s.nome)); t.appendChild(el('small', null, (s.d ? 'Conclusa il ' + data(s.d) + ' · ' : '') + '+' + (s.xp || 0) + ' XP')); li.appendChild(t); hl.appendChild(li); }); st.appendChild(hl); }
     side.appendChild(st);
+    /* M4.1: titoli di prestigio (nessun XP) */
+    var tp = el('section', 'sg-panel'); tp.appendChild(el('h4', null, 'Titoli delle Stagioni')); var tl = el('ul', 'sg-hist sg-tit');
+    V.titoli.forEach(function (t) { var li = el('li', t.got ? 'got' : 'off'); var t2 = el('span', 'sg-ht2'); t2.appendChild(el('b', null, t.nome)); t2.appendChild(el('small', null, t.got ? 'Ottenuto · equipaggiabile nella Tessera' : 'Si ottiene con ' + t.n + ' ' + sing(t.n, 'Stagione conclusa', 'Stagioni concluse'))); li.appendChild(t2); li.setAttribute('aria-label', t.nome + (t.got ? ': ottenuto' : ': con ' + t.n + ' Stagioni')); tl.appendChild(li); });
+    tp.appendChild(tl); tp.appendChild(el('p', 'sg-note', 'Solo prestigio: nessun XP aggiuntivo e nessun obbligo di grinding.')); side.appendChild(tp);
+    /* M4.1: sistema unico — archivio classico e sigilli ereditati */
+    if (V.unificata || (V.archivio && V.archivio.n)) {
+      var ar = el('section', 'sg-panel'); ar.appendChild(el('h4', null, 'Dalle Stagioni classiche'));
+      var n0 = V.archivio ? V.archivio.n : 0;
+      ar.appendChild(el('p', 'sg-note', (n0 ? n0 + ' ' + sing(n0, 'Stagione classica conclusa', 'Stagioni classiche concluse') + ': XP, titoli e storico restano tuoi. ' : '') + 'Da ora le Stagioni sono un sistema unico: ogni missione conta una sola volta.' + (V.eredi ? ' ' + V.eredi + ' ' + sing(V.eredi, 'missione classica in corso è stata trasferita', 'missioni classiche in corso sono state trasferite') + ' come ' + sing(V.eredi, 'sigillo ereditato', 'sigilli ereditati') + '.' : '')));
+      side.appendChild(ar);
+    }
     if (tablet()) { root.appendChild(main); root.appendChild(side); } else { root.appendChild(main); root.appendChild(side); }
   }
 

@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     shot(p, 'iphone_stagione_storico'); apri(p); shot(p, 'iphone_stagione_conclusa')
     # celebrazione: non assegna nulla
     r0 = json.dumps(led(p), sort_keys=True)
-    p.evaluate("window.tvaStagUI.celebra({tipo:'stagione',n:7,nome:'Il Concilio dei Kang',xp:500,retro:false})"); p.wait_for_timeout(3500); shot(p, 'iphone_stagione_celebrazione')
+    p.evaluate("window.tvaStagUI.celebra({tipo:'stagione',n:7,nome:window.tvaStag.NOMI[(7-1)%6],xp:500,retro:false})"); p.wait_for_timeout(3500); shot(p, 'iphone_stagione_celebrazione')
     chk('celebrazione: bande, anello e XP presenti', p.evaluate("()=>!!document.querySelector('.sg-fin .sg-bar.t')&&!!document.querySelector('.sg-fin svg.sg-ring.got')&&document.querySelector('.sg-fxp b').textContent.startsWith('+')"))
     chk('celebrazione contenuta nello schermo', p.evaluate("()=>{const r=document.querySelector('.sg-fin-in').getBoundingClientRect();return r.width<=window.innerWidth+1}"))
     p.evaluate("document.querySelector('.sg-fin .sg-btn:last-child').click()"); p.wait_for_timeout(400)
@@ -64,4 +64,38 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(); cx = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce', bypass_csp=True); cx.add_init_script(g['seed'](ledger(3))); pg = cx.new_page(); pg.goto(URL := g['URL']); g['pronto'](pg); pg.evaluate(g['ENTER']); pg.wait_for_timeout(3000)
     pg.evaluate("window.tvaStagUI.celebra({tipo:'stagione',n:1,nome:'x',xp:500})"); pg.wait_for_timeout(500)
     chk('reduced-motion: celebrazione visibile e senza bande/animazioni infinite', pg.evaluate("()=>{const f=document.querySelector('.sg-fin');return getComputedStyle(f).animationName==='none'&&getComputedStyle(document.querySelector('.sg-rays')).animationName==='none'}")); b.close()
+    # 6. M4.1 — sistema unico: trasferimento, nessun nuovo +500 classico, card Home, titoli in Tessera
+    BK, FEST, TIT = 'marvel-ultimate-timeline-missioni-xp-bonus', 'marvel-ultimate-timeline-stagione-festeggiata', 'marvel-ultimate-timeline-titoli-stagione'
+    def classico(n, fest, tratto_wk='2026-W44'):
+        ric = ['2026-W%02d-tematica-c%d' % (10 + i % 30, i) for i in range(n - 3)] + ['%s-settimanale' % tratto_wk, '%s-tematica-x' % tratto_wk, '%s-saga-y' % tratto_wk]
+        return {P + 'missioni-xp-bonus': json.dumps({'totale': 7000, 'ricompensate': ric}), P + 'stagione-festeggiata': str(fest), P + 'titoli-stagione': json.dumps(['Custode delle Incursioni', 'Cacciatore di Varianti Kang'])}
+    it = classico(23, 2); b, c, p = mk(pw, it); p.evaluate("window.tvaM2.tick(true)"); p.wait_for_timeout(900)
+    L = led(p); cons = L.get('cons', {}); eredi = [k for k in cons if k.startswith('sge:')]
+    chk('M4.1 trasferimento: 3 sigilli ereditati, una sola unificazione', len(eredi) == 3 and 'sgu:1' in cons, (eredi, 'sgu:1' in cons))
+    bank0 = json.loads(p.evaluate("k=>localStorage.getItem(k)", P + 'missioni-xp-bonus'))
+    chk('M4.1 storico classico intatto: XP, elenco, Stagioni festeggiate e titoli invariati', bank0['totale'] == 7000 and len(bank0['ricompensate']) == 23 and p.evaluate("k=>localStorage.getItem(k)", P + 'stagione-festeggiata') == '2' and len(json.loads(p.evaluate("k=>localStorage.getItem(k)", P + 'titoli-stagione'))) == 2)
+    chk('M4.1 la sola migrazione non crea XP né Stagioni v2', xp2(p) == 0 and not [k for k in L['ric'] if k.startswith('stg-')])
+    apri(p); chk('M4.1 scheda: 3/10 e nota sui sigilli ereditati', p.evaluate("()=>document.querySelector('.sg-ringc span').textContent=='3/10'&&document.body.innerText.includes('sigilli ereditati')"))
+    p.evaluate("window.tvaM2.tick(true)"); p.wait_for_timeout(500); cons2 = led(p)['cons']
+    chk('M4.1 idempotente: nessun nuovo marcatore', sorted(k for k in cons2 if k.startswith(('sge:', 'sgs:'))) == sorted(k for k in cons if k.startswith(('sge:', 'sgs:'))))
+    # la Stagione classica NON assegna più: 7 nuove missioni classiche in settimane successive portano il registro classico a 30 (classica idx 3 > festeggiate 2)
+    bank0['ricompensate'] += ['2099-W01-tematica-n%d' % i for i in range(7)]; bank0['totale'] += 0
+    p.evaluate("([k,v])=>localStorage.setItem(k,v)", [P + 'missioni-xp-bonus', json.dumps(bank0)]); p.reload(); g['pronto'](p); p.evaluate(g['ENTER']); p.wait_for_timeout(3500)
+    chk('M4.1 nessun nuovo +500 classico: totale classico e festeggiate invariati', json.loads(p.evaluate("k=>localStorage.getItem(k)", P + 'missioni-xp-bonus'))['totale'] == 7000 and p.evaluate("k=>localStorage.getItem(k)", P + 'stagione-festeggiata') == '2')
+    chk('M4.1 card Home = Stagione v2', p.evaluate("()=>document.getElementById('stagioneTvaNum').textContent.startsWith('STAGIONE 01')&&document.getElementById('stagioneTvaFrac').textContent=='3/10'"), p.evaluate("()=>document.getElementById('stagioneTvaFrac').textContent"))
+    chk('M4.1 nessun errore di pagina (unificazione)', not p.errs, p.errs); b.close()
+    # prima dell'unificazione (Stagione classica matura ma non assegnata) il blocco classico premia ancora una volta
+    b, c, p = mk(pw, classico(23, 1)); p.wait_for_timeout(2500); p.evaluate("window.tvaM2.tick(true)"); p.wait_for_timeout(600)
+    chk('M4.1 Stagione classica matura: la unificazione attende', 'sgu:1' not in led(p).get('cons', {}))
+    p.evaluate("window.marvelUpdateMissioni()"); p.wait_for_timeout(800); p.evaluate("window.tvaM2.tick(true)"); p.wait_for_timeout(800)
+    chk('M4.1 dopo l\'assegnazione classica avviene la unificazione (3 ereditati)', 'sgu:1' in led(p).get('cons', {}) and len([k for k in led(p)['cons'] if k.startswith('sge:')]) == 3)
+    chk('M4.1 Stagione classica già maturata: assegnata dal blocco classico (nulla perso), poi unificazione', p.evaluate("k=>localStorage.getItem(k)", P + 'stagione-festeggiata') == '2' and json.loads(p.evaluate("k=>localStorage.getItem(k)", P + 'missioni-xp-bonus'))['totale'] == 7500, (p.evaluate("k=>localStorage.getItem(k)", P + 'stagione-festeggiata'), json.loads(p.evaluate("k=>localStorage.getItem(k)", P + 'missioni-xp-bonus'))['totale'])); b.close()
+    # titoli di prestigio in Tessera
+    b, c, p = mk(pw, ledger(10)); p.evaluate("window.tvaM2.tick(true)"); p.wait_for_timeout(800)
+    chk('M4.1 titolo «Veterano delle Incursioni» sbloccato dalla prima Stagione; gli altri bloccati', p.evaluate("()=>window.tvaCampGuard.locked('titolo','titolo-veterano-delle-incursioni')===false&&['titolo-custode-delle-stagioni','titolo-signore-delle-linee-temporali','titolo-eterno-del-multiverso'].every(x=>window.tvaCampGuard.locked('titolo',x)===true)"))
+    chk('M4.1 il titolo è nel catalogo ricompense e risulta sbloccato', p.evaluate("()=>{try{return window.tvaRewards.isUnlocked('titolo-veterano-delle-incursioni')===true&&window.tvaRewards.isUnlocked('titolo-eterno-del-multiverso')===false}catch(e){return null}}"))
+    apri(p); chk('M4.1 scheda: quattro titoli, uno ottenuto, nessun XP promesso', p.locator('.sg-tit li').count() == 4 and p.locator('.sg-tit li.got').count() == 1 and p.evaluate("()=>document.body.innerText.includes('nessun XP aggiuntivo')"))
+    san = p.evaluate("""()=>{const K={rewards:'r',identity:'i',tesseraStyle:'s',tesseraV2:'v'};const sc={r:JSON.stringify({v:1,u:{'titolo-eterno-del-multiverso':'2026-12-01','titolo-veterano-delle-incursioni':'2026-12-01'}}),i:'{}',s:'{}',v:'{}'};const t=window.tvaCampGuard.sanitizeProfile(sc,K);return {t,r:sc.r}}""")
+    chk('M4.1 import/sync: titolo non guadagnato rimosso, quello guadagnato conservato', 'eterno' not in san['r'] and 'veterano' in san['r'], san)
+    shot(p, 'iphone_stagione_titoli'); chk('M4.1 nessun errore di pagina (titoli)', not p.errs, p.errs); b.close()
 print('%d superati, %d falliti' % (g['ok'], g['bad'])); sys.exit(1 if g['bad'] else 0)

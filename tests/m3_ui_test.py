@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     chk('vuoto: nessun credito Evolution e 0 XP dal registro', not [k for k in led(p)['ric'] if k.startswith('evo-')] and xp2(p) == 0, led(p)['ric'])
     apri(p)
     tabs = p.evaluate("()=>[...document.querySelectorAll('.m2-tab')].map(e=>e.textContent.trim())")
-    chk('barra: Oggi, Campagne, Evoluzione', tabs == ['Oggi', 'Campagne', 'Evoluzione'], tabs)
+    chk('barra: Oggi, Campagne, Stagione, Evoluzione (M4 aggiunge Stagione)', tabs == ['Oggi', 'Campagne', 'Stagione', 'Evoluzione'], tabs)
     n_sc = p.locator('.ev-list > button, .ev-list .ev-card').count()
     chk('home: quattro specializzazioni + Variante Prima visibili', p.evaluate("()=>document.body.innerText.includes('Cronista del Tempo')&&document.body.innerText.includes('Cartografo del Multiverso')&&document.body.innerText.includes('Analista')&&document.body.innerText.includes('Agente sul Campo')&&document.body.innerText.includes('Variante Prima')"))
     chk('vuoto: nessun overflow orizzontale (iPhone)', overflow(p) <= 0, overflow(p))

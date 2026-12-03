@@ -10,6 +10,16 @@
   
   /* Disponibilità reale, segnali e classiche non raggiungibili: calcolati da `segnali.js` sui dati reali dell'app (mai ipotesi). */
   var cnt = 0, ultimoCtx = null, giornoVisto = '';
+  /* M4.1: dopo la unificazione la card «Stagione TVA» della Home mostra la Stagione v2 corrente (il blocco classico non la scrive più) */
+  function cardHome(M, st, now) {
+    if (!M.has || !st.cons || !Object.prototype.hasOwnProperty.call(st.cons, 'sgu:1')) return;
+    var V = W.tvaStag.vista(M, st, now), q = function (i) { return D.getElementById(i); };
+    if (q('stagioneTvaNum')) q('stagioneTvaNum').textContent = 'STAGIONE ' + String(V.num).padStart(2, '0');
+    if (q('stagioneTvaNome')) q('stagioneTvaNome').textContent = V.nome;
+    if (q('stagioneTvaFrac')) q('stagioneTvaFrac').textContent = V.cur + '/10';
+    if (q('stagioneTvaFill')) q('stagioneTvaFill').style.width = (V.cur * 10) + '%';
+  }
+
   function tick(forza) {
     if (busy) return null; busy = true;
     try {
@@ -18,7 +28,7 @@
       if (!r.ev.length && !forza && !aperto && cnt % 12 !== 0 && giorno === giornoVisto && lastView && lastView.pronto === r.ctx.pronto) return null;
       giornoVisto = giorno;
       var cr = W.tvaCamp && r.ctx.camp ? W.tvaCamp.tick(M, st, r.ctx.camp, r.ev, now) : null;   /* M2: Campagne (prima dell'engine: `campCap` alimenta la sostitutiva S3) */
-      var sr = W.tvaStag && r.ctx.evo ? W.tvaStag.tick(M, st, now) : null;   /* M4: Stagioni (registro canonico) PRIMA di Evolution: Variante Prima e Due Stagioni leggono questo registro */
+      var sr = W.tvaStag && r.ctx.evo ? W.tvaStag.tick(M, st, now, W.tvaStag.classico()) : null;   /* M4: Stagioni (registro canonico) PRIMA di Evolution: Variante Prima e Due Stagioni leggono questo registro */
       var er = W.tvaEvo && r.ctx.evo ? W.tvaEvo.tick(M, st, r.ctx.evo, r.ev, now) : null;   /* M3: Evolution (specializzazioni, mandati, leggendari): sola registrazione nel registro permanente */
       var evs = cr && cr.eventi.length ? r.ev.concat(cr.eventi) : r.ev;
       var res = E.tick(M, st, r.ctx, evs, now);
@@ -32,6 +42,7 @@
       if (cr && cr.crediti.length) { try { D.dispatchEvent(new CustomEvent('tva:campagne', { detail: { crediti: cr.crediti } })); } catch (e) {} if (W.tvaCampUI) W.tvaCampUI.dopoTick(cr.crediti); }
       if (er && er.crediti.length) { try { D.dispatchEvent(new CustomEvent('tva:evolution', { detail: { crediti: er.crediti } })); } catch (e) {} if (W.tvaEvoUI) W.tvaEvoUI.dopoTick(er.crediti); }
       if (sr && sr.crediti.length) { try { W.dispatchEvent(new CustomEvent('tva:m1-xp')); D.dispatchEvent(new CustomEvent('tva:stagioni', { detail: { crediti: sr.crediti } })); } catch (e) {} if (W.tvaStagUI) W.tvaStagUI.dopoTick(sr.crediti); }
+      try { if (W.tvaStag) cardHome(M, st, now); } catch (e) {}
       if (aperto) disegna(lastView);
       return res;
     } catch (e) { return null; } finally { busy = false; }

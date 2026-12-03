@@ -31,3 +31,4 @@ Nessun problema noto irrisolto · nessuna funzionalità approvata incompleta · 
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: nuove guardie, nuove cartelle runtime, nuovi incidenti di rilascio, esito della verifica del punto 3.
 **Aggiornamento 03/12:** build M4 `20261203-1700-m4`; nuovi file runtime `missioni2/stagioni*.js/.css` nel precache `A3_FILES`; test legacy con `|| true` resi reali; `tessera2_core_test.js` aggiornato (15 sfondi, emblemi fino a e64). Non eseguire le suite in parallelo.
+**Aggiornamento 03/12 (M4.1):** build `20261203-2100-m41`; test legacy corretti (tva_test, fy_test), tva_old documentato come non eseguibile; non reintrodurre `|| true`.

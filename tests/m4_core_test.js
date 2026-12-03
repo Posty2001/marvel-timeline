@@ -61,4 +61,87 @@ t('Variante Prima / Due Stagioni leggono il registro canonico; nessun mandato se
   V.tick(M, st, { pronto: true, quiz: [], mondi: [], arcade: [], uniDone: [] }, [], T0 + 201 * DAY); assert.ok(!M.has(st, 'evo-leg-variante-prima')); 
 });
 t('non pronto / chiavi fuori standard: nessun errore', () => { const st = mk(); st.ric['sigillo-xx'] = { xp: 0, d: day(0), ts: 0, src: 'v2' }; S.tick(M, st, T0); S.tick(M, st, T0 + DAY); assert.strictEqual(S.vista(M, st, T0).sigilli, 0); });
+
+/* ============ M4.1 — unificazione, revisione tecnica, titoli ============ */
+const fs = require('fs');
+const wkOf = i => M.isoWeek(day(i));
+const cls = (w, n) => w + '-' + n;   /* chiave classica */
+const classicList = (n, wk) => Array.from({ length: n }, (_, i) => wk + '-tematica-c' + i);   /* n chiavi classiche (settimana wk) */
+t('M4.1 nomi: la rotazione delle Stagioni v2 coincide con le 6 Stagioni classiche (codice reale, non solo anteprima)', () => {
+  const html = fs.readFileSync(__dirname + '/../index.html', 'utf8'), blk = html.slice(html.indexOf('var STAGIONI_TVA = ['), html.indexOf('var CAT_MISSIONE_NOMI'));
+  const nomi = [...blk.matchAll(/nome: (?:'([^']*)'|"([^"]*)")/g)].map(m => (m[1] || m[2]).replace(/'/g, '’'));
+  assert.deepStrictEqual(nomi, S.NOMI.map(x => x.replace(/'/g, '’')));
+  const st = mk(); S.tick(M, st, T0); for (let i = 0; i < 70; i++) sost(st, i, 'n' + i);
+  const r = S.tick(M, st, T0 + 71 * DAY); assert.strictEqual(r.crediti.length, 7);
+  r.crediti.forEach(c => assert.strictEqual(c.nome, S.NOMI[(c.n - 1) % 6])); assert.strictEqual(r.crediti[6].nome, 'La Guerra delle Incursioni', 'Stagione 07 = prima del ciclo');
+});
+t('M4.1 sync con settimane di attivazione diverse: vale la più antica, nessuna attività autentica persa, commutativo', () => {
+  const A = mk(), B = mk(); A.cons['sgi:2026-W46'] = '2026-11-10'; B.cons['sgi:2026-W50'] = '2026-12-07';
+  const k = '2026-W47-settimanale'; A.ric[k] = { xp: null, d: null, ts: 0, src: 'classic' }; B.ric[k] = { xp: null, d: null, ts: 0, src: 'classic' };
+  const ab = M.mergeLedger(A, B), ba = M.mergeLedger(B, A); assert.deepStrictEqual(ab, ba);
+  assert.strictEqual(S.startWeek(ab), '2026-W46'); S.tick(M, ab, T0); assert.ok(M.has(ab, k) && ab.cons['sgs:' + k], 'la missione del W47 (dopo l\'attivazione del dispositivo A) conta');
+  const st = M.mergeLedger(ab, A); S.tick(M, st, T0 + DAY); assert.strictEqual(S.vista(M, st, T0 + DAY).sigilli, 1, 'nessun doppio');
+});
+t('M4.1 autenticità: giorno non valido, istante 0 o data futura non generano sigilli', () => {
+  const st = mk(); S.tick(M, st, T0);
+  st.ric['ord-2026-W50-a'] = { xp: 0, d: day(0), ts: 0, src: 'v2' };            /* ts 0 (copia/import) */
+  st.ric['ord-2026-W50-b'] = { xp: 0, d: null, ts: T0, src: 'v2' };             /* senza giorno */
+  st.ric['ord-2026-W50-c'] = { xp: 0, d: day(40), ts: T0, src: 'v2' };          /* futura */
+  st.ric['sigillo-' + day(50)] = { xp: 0, d: day(0), ts: T0, src: 'v2' };       /* giorno della chiave futuro */
+  st.ric['ord-2026-W50-ok'] = { xp: 0, d: day(0), ts: T0, src: 'v2' };
+  S.tick(M, st, T0 + DAY); assert.strictEqual(S.vista(M, st, T0 + DAY).sigilli, 1);
+});
+t('M4.1 classiche della settimana di attivazione: NON riconosciute (nessuna evidenza affidabile: le copie migrate hanno ts 0)', () => {
+  const st = mk(); S.tick(M, st, T0); const k = wkOf(0) + '-settimanale'; st.ric[k] = { xp: null, d: null, ts: 0, src: 'classic' };
+  S.tick(M, st, T0 + 2 * DAY); assert.strictEqual(S.vista(M, st, T0 + 2 * DAY).sigilli, 0);
+  const k2 = wkOf(7) + '-settimanale'; st.ric[k2] = { xp: null, d: null, ts: 0, src: 'classic' }; S.tick(M, st, T0 + 9 * DAY); assert.strictEqual(S.vista(M, st, T0 + 9 * DAY).sigilli, 1);
+});
+t('M4.1 coerenza dopo unione di registri divergenti: Stagioni concluse, sigilli e percorso mai incoerenti', () => {
+  const A = mk(); S.tick(M, A, T0); for (let i = 0; i < 20; i++) sost(A, i, 'a' + i); S.tick(M, A, T0 + 21 * DAY); assert.strictEqual(S.fatte(A), 2);
+  /* B ha Rapporti in giorni più antichi nella stessa settimana: il tetto di 3/settimana può sostituire quelli di A */
+  const B = mk(); B.cons['sgi:2026-W50'] = '2026-12-07'; for (let i = 0; i < 3; i++) { B.ric['sigillo-' + day(i)] = { xp: 0, d: day(i), ts: T0 + i * DAY, src: 'v2' }; }
+  for (let i = 0; i < 3; i++) { A.ric['sigillo-' + day(3 + i)] = { xp: 0, d: day(3 + i), ts: T0 + (3 + i) * DAY, src: 'v2' }; }
+  S.tick(M, A, T0 + 22 * DAY); const unione = M.mergeLedger(A, B); S.tick(M, unione, T0 + 23 * DAY);
+  const v = S.vista(M, unione, T0 + 23 * DAY); assert.ok(v.fatte >= 2); assert.ok(v.cur >= 0 && v.cur <= 9); assert.ok(v.sigilli >= 0);
+  assert.strictEqual(v.fatte, S.fatte(unione)); assert.strictEqual(v.storico.length, v.fatte); assert.strictEqual(v.num, Math.max(Math.floor(v.sigilli / 10), v.fatte) + 1, 'numero Stagione coerente');
+  assert.strictEqual(v.path.filter(x => x.got).length, v.cur === 0 ? v.path.filter(x => x.got).length : v.cur);
+  assert.strictEqual(M.totalXp(unione) , M.totalXp(M.mergeLedger(B, A)), 'commutativo sugli XP');
+});
+t('M4.1 trasferimento: tratto classico in corso → sigilli ereditati, una volta, mai doppi con quelli già contati', () => {
+  const st = mk(); S.tick(M, st, T0);                                     /* attivazione W50 */
+  const vecchie = classicList(20, '2026-W40'), tratto = ['2026-W44-settimanale', '2026-W45-tematica-x', '2026-W46-saga-y'];
+  const nuove = ['2026-W51-settimanale'];                                  /* settimana successiva: conta già per regola */
+  const cl = { ric: vecchie.concat(tratto, nuove), fest: 2 };             /* 24 chiavi: 2 Stagioni classiche, tratto = ultime 4 */
+  st.ric[nuove[0]] = { xp: null, d: null, ts: 0, src: 'classic' };
+  let r = S.tick(M, st, T0 + 8 * DAY, cl);                                 /* settimana 51: la nuova conta per regola */
+  assert.strictEqual(r.eredi, 3, 'solo le 3 di settimane ≤ attivazione; la quarta è già contata per regola'); assert.ok(st.cons['sgu:1']);
+  tratto.forEach(k => assert.ok(st.cons['sgs:' + k] && st.cons['sge:' + k])); assert.ok(st.cons['sgs:' + nuove[0]] && !st.cons['sge:' + nuove[0]], 'mai ereditata e contata due volte');
+  assert.strictEqual(S.vista(M, st, T0 + 8 * DAY).sigilli, 4); assert.strictEqual(M.totalXp(st), 0, 'nessun XP dalla sola migrazione');
+  const j = JSON.stringify([st.ric, st.cons]); r = S.tick(M, st, T0 + 9 * DAY, cl); assert.strictEqual(JSON.stringify([st.ric, st.cons]), j, 'idempotente'); assert.strictEqual(r.eredi, 0);
+});
+t('M4.1 trasferimento: mai più di 9 ereditati, la sola migrazione non assegna +500; un sigillo nuovo chiude la Stagione una sola volta', () => {
+  const st = mk(); S.tick(M, st, T0); const tratto = classicList(9, '2026-W45'); const cl = { ric: classicList(30, '2026-W30').concat(tratto), fest: 3 };
+  let r = S.tick(M, st, T0 + DAY, cl); assert.strictEqual(r.eredi, 9); assert.strictEqual(r.crediti.length, 0); assert.strictEqual(M.totalXp(st), 0);
+  sost(st, 1, 'nuova'); r = S.tick(M, st, T0 + 2 * DAY, cl); assert.strictEqual(r.crediti.length, 1); assert.strictEqual(M.totalXp(st), 500);
+  /* limite di sicurezza in lettura: anche con 14 marcatori il reader ne usa al più 9 */
+  const st2 = mk(); S.tick(M, st2, T0); for (let i = 0; i < 14; i++) { M.consume(st2, 'sgs', '2026-W40-tematica-z' + i, T0); M.consume(st2, 'sge', '2026-W40-tematica-z' + i, T0); } assert.strictEqual(S.vista(M, st2, T0).sigilli, 9);
+});
+t('M4.1 trasferimento: attesa se una Stagione classica è matura ma non ancora assegnata; chiavi non rappresentabili documentate, mai inventate', () => {
+  const st = mk(); S.tick(M, st, T0); const cl = { ric: classicList(23, '2026-W40'), fest: 1 };   /* idx 2 > fest 1: il blocco classico deve prima assegnare */
+  let r = S.tick(M, st, T0 + DAY, cl); assert.ok(!st.cons['sgu:1'] && r.eredi === 0); cl.fest = 2; r = S.tick(M, st, T0 + 2 * DAY, cl); assert.ok(st.cons['sgu:1']); assert.strictEqual(r.eredi, 3);
+  const st3 = mk(); S.tick(M, st3, T0); r = S.tick(M, st3, T0 + DAY, { ric: ['road-to-doomsday-v1', 'xyz'], fest: 0 }); assert.strictEqual(r.nonRapp, 2); assert.strictEqual(S.vista(M, st3, T0 + DAY).sigilli, 0);
+});
+t('M4.1 trasferimento tra dispositivi: due dispositivi che migrano in modo indipendente convergono senza duplicazioni', () => {
+  const base = mk(); S.tick(M, base, T0); const cl = { ric: classicList(10, '2026-W30').concat(['2026-W44-settimanale', '2026-W45-settimanale']), fest: 1 };
+  const A = JSON.parse(JSON.stringify(base)), B = JSON.parse(JSON.stringify(base)); S.tick(M, A, T0 + DAY, cl); S.tick(M, B, T0 + 2 * DAY, cl);
+  const u = M.mergeLedger(A, B); assert.deepStrictEqual(u, M.mergeLedger(B, A)); S.tick(M, u, T0 + 3 * DAY, cl);
+  assert.strictEqual(S.vista(M, u, T0 + 3 * DAY).sigilli, 2); assert.strictEqual(M.totalXp(u), 0);
+});
+t('M4.1 titoli di prestigio: 1/3/6/10 Stagioni, nessun XP aggiuntivo, derivati dal registro canonico', () => {
+  const st = mk(); S.tick(M, st, T0); let v = S.vista(M, st, T0); assert.deepStrictEqual(v.titoli.map(x => x.got), [false, false, false, false]);
+  assert.deepStrictEqual(S.TITOLI.map(x => x.nome), ['Veterano delle Incursioni', 'Custode delle Stagioni', 'Signore delle Linee Temporali', 'Eterno del Multiverso']);
+  for (let i = 0; i < 100; i++) sost(st, i, 'q' + i); S.tick(M, st, T0 + 101 * DAY); assert.strictEqual(S.fatte(st), 10);
+  v = S.vista(M, st, T0 + 101 * DAY); assert.deepStrictEqual(v.titoli.map(x => x.got), [true, true, true, true]); assert.strictEqual(M.totalXp(st), 5000, 'solo i +500 delle Stagioni');
+  const st3 = mk(); S.tick(M, st3, T0); for (let i = 0; i < 30; i++) sost(st3, i, 'w' + i); S.tick(M, st3, T0 + 40 * DAY); assert.deepStrictEqual(S.vista(M, st3, T0 + 40 * DAY).titoli.map(x => x.got), [true, true, false, false]);
+});
 console.log(ok + ' PASS, ' + bad + ' FAIL'); process.exit(bad ? 1 : 0);

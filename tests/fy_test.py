@@ -45,7 +45,7 @@ with sync_playwright() as p:
         sub=pg.evaluate("()=>document.querySelector('#cvContinueBtn .cv-c-sub').textContent"); ok('%d continua → N°006 (%s)'%(W,sub),'006' in sub,sub)
         # cap0
         ok('%d cap0 5 voci integre'%W,pg.evaluate("()=>document.querySelectorAll('#cap0 details.card').length")==5)
-        ok('%d cap0 tag'%W,pg.evaluate("()=>!!document.querySelector('#cap0 .cap0-tag')"))
+        ok('%d cap0 intestazione compatta (M3.3: «N letture» + sottotitolo; il vecchio tag .cap0-tag è stato rimosso di proposito)'%W,pg.evaluate("()=>{const n=document.querySelector('#cap0 .cap0-sub .cap0-n'),t=document.querySelector('#cap0 .cap0-sub .cap0-st');return !!n&&/5 letture/.test(n.textContent)&&!!t&&t.textContent.trim().length>3}"))
         ok('%d cap0 espandibile'%W,pg.evaluate("()=>{const d=document.querySelector('#cap0 details.card');d.open=true;return d.querySelector('.detail-panel').getBoundingClientRect().height>20}"))
         ok('%d timeline no overflow x'%W,ovf()<=1,ovf())
         # 3 overlay

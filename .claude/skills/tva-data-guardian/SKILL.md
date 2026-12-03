@@ -37,3 +37,4 @@ Il profilo (export/backup/sync) include `missioniV2` (`marvel-ultimate-timeline-
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: aggiungere le nuove chiavi/store (con decisione profilo/locale), le regole Firebase effettivamente adottate e gli incidenti nuovi. Non annotare mai valori di dati personali.
 **Aggiornamento 03/12:** il ledger `marvel-ultimate-timeline-missioni-v2` (profilo: `missioniV2`) contiene anche `evo-*`, `sgs:`, `sgi:`, `stg-<n>`; unione grow-only per import/sync; nessun dato retroattivo creato da importazioni.
+**Aggiornamento 03/12 (M4.1):** ledger v2 con `sgi:`/`sgs:`/`sge:`/`sgu:1`/`stg-<n>` (grow-only); la unificazione stagionale legge solo-lettura i dati classici (bank, festeggiata, titoli) e non li riscrive mai; protezione import/sync dei titoli di Stagione via `tvaCampGuard` (chiavi `stg-`).
