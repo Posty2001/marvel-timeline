@@ -1,6 +1,6 @@
 # Missioni ed Evolution 2.0 — M5 «Integrazione definitiva e consolidamento»
 
-Build `20261203-2330-m5` · branch `test/tva-archives` · ZIP `NETLIFY_TEST_20261203-2330-m5.zip` (15,79 MB, 843 file, 0 errori; avviso preesistente «crawl index.html»). **IN TEST, in attesa di collaudo Apple e approvazione. NON completata.** Verifiche: Chromium emulato, NON Safari/iPad reali.
+Build `20261203-2330-m5` (commit `cf0f34c`) · branch `test/tva-archives` · ZIP `NETLIFY_TEST_20261203-2330-m5.zip` (15,79 MB, 843 file, 0 errori; avviso preesistente «crawl index.html»). **IN TEST, in attesa di collaudo Apple e approvazione. NON completata.** Verifiche: Chromium emulato, NON Safari/iPad reali.
 
 ## 1. Navigazione definitiva
 - Missioni è una sezione della Centrale TVA con **quattro schede dirette: Oggi · Campagne · Stagione · Evoluzione**. Eliminati il pulsante/passaggio «Centrale Operazioni» e l'overlay: i moduli v2 si rendono *inline* (host `.m2-emb`).
