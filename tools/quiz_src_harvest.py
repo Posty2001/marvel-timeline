@@ -81,7 +81,7 @@ def pulisci(txt):
 def harvest(out):
     out = pathlib.Path(out); mp = titoli(); done = {p.stem[4:] for p in out.glob('src_*.json')}
     for c, ts in mp.items():
-        if c in done: continue
+        if c in done and len(json.load(open(out / ('src_%s.json' % c)))['pagine']) >= len(ts): continue
         pag = []
         for t in ts:
             d, _ = get(q(SITI['wikipedia'] + '/w/api.php', action='query', prop='extracts|revisions', explaintext='1', exsectionformat='wiki', redirects='1', rvprop='ids|timestamp', titles=t))
@@ -116,7 +116,7 @@ def episodi(out):
         if len(f) > 6 and not l.startswith('#') and f[6] in ('serie', 'anim', 'miniserie'): serie.add(f[0])
     for c, ts in mp.items():
         ef = out / ('ep_%s.json' % c)
-        if c not in serie or (ef.exists() and any(p['episodi'] for p in json.load(open(ef))['pagine'])): continue
+        if c not in serie or (ef.exists() and any(p['episodi'] for p in json.load(open(ef))['pagine']) and len(json.load(open(ef))['pagine']) >= len(ts)): continue
         pag = []
         for t in ts:
             d, _ = get(q(SITI['wikipedia'] + '/w/api.php', action='parse', prop='wikitext|revid', redirects='1', page=t))
