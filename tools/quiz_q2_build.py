@@ -59,7 +59,7 @@ def legacy_questions():
 
 def parse_questions(works, errs):
     qs = []
-    for fp in sorted(glob.glob(os.path.join(D, 'src/*.tsv'))):
+    for fp in sorted(glob.glob(os.path.join(D, 'src/*.tsv')) + glob.glob(os.path.join(D, 'src_gen/*.tsv'))):
         for n, f in lines(fp):
             loc = os.path.basename(fp) + ':' + str(n)
             if len(f) != 10: errs.append(loc + ' colonne=%d (attese 10)' % len(f)); continue
@@ -96,9 +96,10 @@ def verifica_stato(x, w):
 VER = {}
 SCART = []
 def load_ver():
-    p = os.path.join(D, 'verifiche.tsv')
-    if os.path.exists(p):
-        for n, f in lines(p): VER[f[0]] = (f[1], f[2] if len(f) > 2 else '')
+    for nm in ('verifiche.tsv', 'verifiche_gen.tsv'):
+        p = os.path.join(D, nm)
+        if os.path.exists(p):
+            for n, f in lines(p): VER[f[0]] = (f[1], f[2] if len(f) > 2 else '')
 
 def build(write=False):
     errs = []; works = load_works(); idx = wiki_index(); fm = fonti_map(works, idx); load_ver(); leg = legacy_questions()
@@ -107,6 +108,7 @@ def build(write=False):
     for x in qs:
         w = works[x['w']]; st, ev = verifica_stato(x, w)
         src = [fm.get(x['w']) or {'n': 'Catalogo TVA Archives', 'u': 'app://catalogo'}]
+        if ev.startswith('http'): src.insert(0, {'n': 'Fonte della relazione verificata', 'u': ev})
         cat = 'multiverso' if x['tm'] == 'V' else w['cat']
         h = hashlib.sha1((x['k']).encode()).hexdigest()[:8]
         o = dict(id='Q2-%s-%s' % (w['g'], h), ver=1, cat=cat, diff=x['d'], t='mc', q=x['q'], ex=x['ex'], src=src, v='pubblica', tag=x['k'], opts=x['opts'],
@@ -130,7 +132,7 @@ def build(write=False):
                per_sottogruppo=collections.Counter(works[x['w']]['g'] + '.' + works[x['w']]['sg'] for x in qs),
                per_tema=collections.Counter(x['tm'] for x in qs), per_diff=collections.Counter(x['d'] for x in qs),
                per_opera=collections.Counter(x['w'] for x in qs), per_verifica=collections.Counter(o['q2']['vf'] for v in shards.values() for o in v),
-               profili=len(profs), concetti_unici=len(set(x['k'] for x in qs)), fonti_url=sum(1 for v in shards.values() for o in v if o['src'][0]['u'].startswith('http')))
+               profili=len(profs), concetti_unici=len(set(x['k'] for x in qs)), fonti_url=sum(1 for v in shards.values() for o in v if any(s['u'].startswith('http') for s in o['src'])), scartati=len(SCART))
     if write:
         os.makedirs(OUT, exist_ok=True)
         for f in glob.glob(OUT + '/*.json'): os.remove(f)

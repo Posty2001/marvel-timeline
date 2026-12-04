@@ -1,0 +1,59 @@
+S1¦1¦P0¦s1-uncle¦Chi è lo zio di Peter Parker che muore nel primo «Spider-Man» (2002)?¦Ben¦Max¦Harry¦Norman¦Lo zio Ben viene ucciso da un rapinatore a cui Peter non aveva voluto fermare la fuga.
+S1¦2¦P1¦s1-goblin¦Chi diventa Green Goblin nel film del 2002?¦Norman Osborn¦Harry Osborn¦Flash Thompson¦J. Jonah Jameson¦Norman usa un siero sperimentale della Oscorp su se stesso.
+S1¦2¦P0¦s1-mj¦Chi è Mary Jane Watson per Peter?¦La vicina di casa di cui è innamorato¦La sua professoressa¦La sorella¦Una collega del Bugle¦MJ è interpretata da Kirsten Dunst.
+S1¦2¦W1¦s1-spider-bite¦Dove viene morso Peter dal ragno modificato?¦In un laboratorio della Columbia University¦All'Oscorp¦Al Daily Bugle¦In un museo¦Durante una gita scolastica il ragno geneticamente modificato lo morde.
+S1¦3¦T1¦s1-wrestling¦Come guadagna i primi soldi Peter con le sue capacità?¦Partecipando a un incontro di wrestling¦Vendendo foto¦Facendo il fattorino¦Come stuntman¦Si iscrive a un torneo per comprare un'auto.
+S1¦3¦T2¦s1-goblin-death¦Come muore Norman Osborn alla fine del film?¦Colpito dal suo stesso aliante¦Cadendo da un edificio¦Colpito da una bomba¦Ucciso da Peter¦Il Goblin cerca di colpire Peter ma l'aliante lo trafigge.
+S1¦3¦T1¦s1-bridge¦Che cosa tenta di fare il Goblin sul ponte di Queensboro?¦Costringere Peter a scegliere tra MJ e una cabina di funivia di bambini¦Catturare il sindaco¦Distruggere il ponte¦Rubare un'auto¦Il Goblin getta MJ e la cabina: Peter salva entrambi.
+S1¦3¦X0¦s1-jameson¦Quale attore interpreta J. Jonah Jameson nella trilogia di Raimi?¦J.K. Simmons¦Willem Dafoe¦Bruce Campbell¦Topher Grace¦Simmons è tornato anche nell'MCU.
+S1¦4¦W1¦s1-webs¦Che tipo di lanciaragnatele ha Peter nella trilogia di Raimi?¦Organico, prodotto dal suo corpo¦Meccanico¦Ricavato dall'Oscorp¦Un dono di Tony¦A differenza dei film di Webb, le ragnatele sono biologiche.
+S1¦3¦C1¦s1-quote¦Quale frase è tra le più celebri del film?¦«Da un grande potere derivano grandi responsabilità»¦«Io sono Spider-Man»¦«Non ho più paura»¦«La città è mia»¦Lo zio Ben la pronuncia a Peter.
+S2¦1¦P0¦s2-villain¦Chi è il villain di «Spider-Man 2» (2004)?¦Doctor Octopus¦Venom¦Sandman¦Electro¦Otto Octavius è interpretato da Alfred Molina.
+S2¦2¦W1¦s2-arms¦Che cosa sono i tentacoli di Doc Ock?¦Bracci meccanici con intelligenza artificiale¦Un'armatura¦Una mutazione¦Un virus¦Il dispositivo si fonde con la colonna di Octavius.
+S2¦2¦T1¦s2-fusion¦Che cosa esplode nell'esperimento di Octavius?¦Un reattore a fusione¦Una bomba¦Un laboratorio chimico¦Una macchina del tempo¦L'esperimento con il trizio fallisce e uccide sua moglie.
+S2¦3¦P1¦s2-harry¦Quale rancore nutre Harry Osborn verso Spider-Man?¦Lo incolpa della morte del padre¦Lo ritiene un traditore¦Vuole rubargli MJ¦Vuole vendere la sua foto¦Harry vuole vendetta e cerca Octavius.
+S2¦3¦T1¦s2-train¦Dove avviene lo scontro tra Spider-Man e Doc Ock?¦Su un treno sopraelevato¦In un ponte¦In un tunnel¦In una fabbrica¦Spidey blocca il convoglio con le ragnatele a costo di sfinirsi.
+S2¦3¦T2¦s2-ock-end¦Che cosa fa Doc Ock alla fine?¦Si sacrifica per distruggere il reattore¦Fugge¦Viene arrestato¦Uccide Peter¦Octavius ritrova se stesso e affonda il reattore.
+S2¦3¦W1¦s2-powers-loss¦Perché Peter perde i poteri a un certo punto?¦Per un blocco psicologico¦Per una malattia¦Per un siero¦Per la kryptonite¦Il suo stress emotivo ne è la causa.
+S2¦4¦V1¦s2-connors¦Quale scienziato compare come cameo e diventerà Lizard?¦Curt Connors¦Max Dillon¦Otto Octavius¦Norman Osborn¦Dylan Baker interpreta Connors nei film di Raimi.
+S2¦3¦X0¦s2-oscar¦Quale premio Oscar vince «Spider-Man 2»?¦Migliori effetti visivi¦Miglior film¦Miglior regia¦Migliore colonna sonora¦Il film vince il premio per gli effetti visivi.
+S3¦1¦P0¦s3-sandman¦Chi è Sandman nel film?¦Flint Marko¦Max Dillon¦Adrian Toomes¦Eddie Brock¦Marko è un evaso trasformato in uomo di sabbia.
+S3¦2¦P1¦s3-venom¦Chi diventa Venom?¦Eddie Brock¦Peter Parker¦Harry Osborn¦Flint Marko¦Eddie è un fotografo rivale di Peter.
+S3¦2¦W1¦s3-symbiote¦Da dove arriva il simbionte nero?¦Da un meteorite¦Dal laboratorio¦Da Octavius¦Da Oscorp¦Il simbionte cade vicino a Peter e si lega al suo costume.
+S3¦3¦T1¦s3-harry¦Che ruolo assume Harry Osborn nel terzo film?¦Il Nuovo Goblin¦Il Goblin originale¦Un agente¦Un alleato¦Harry usa il siero di Norman.
+S3¦3¦T2¦s3-ben¦Che cosa si scopre su Flint Marko?¦È il vero assassino dello zio Ben¦È innocente¦Ha ucciso May¦Era alleato di Norman¦Il colpo mortale sarebbe stato di Marko.
+S3¦3¦W1¦s3-weakness¦Quale punto debole ha il simbionte?¦I suoni acuti¦Il fuoco¦L'acqua¦La luce¦Peter lo respinge con le campane.
+S3¦3¦T2¦s3-end¦Che cosa succede ad Harry alla fine?¦Muore salvando Peter¦Fugge¦Diventa Venom¦Viene arrestato¦Harry si sacrifica per salvare Peter.
+S3¦4¦P1¦s3-gwen¦Chi è Gwen Stacy nel film?¦Una compagna di università di Peter¦La madre di Peter¦Una nemica¦Una modella¦Gwen compare anche nei Webb in ruolo più grande.
+TA1¦1¦P0¦ta1-actor¦Quale attore interpreta Peter Parker nei film di Marc Webb?¦Andrew Garfield¦Tobey Maguire¦Tom Holland¦Jake Gyllenhaal¦Garfield interpreta Peter in «The Amazing Spider-Man».
+TA1¦2¦P1¦ta1-gwen¦Chi interpreta Gwen Stacy?¦Emma Stone¦Kirsten Dunst¦Zendaya¦Hailee Steinfeld¦Emma Stone è la partner sentimentale di Peter.
+TA1¦2¦P1¦ta1-lizard¦Chi diventa il Lizard?¦Curt Connors¦Norman Osborn¦Adrian Toomes¦Otto Octavius¦Il dottor Connors usa un siero sulle lucertole.
+TA1¦3¦T1¦ta1-parents¦Che cosa è successo ai genitori di Peter?¦Sono scomparsi in un incidente aereo¦Sono morti in un incendio¦Sono in prigione¦Sono vivi¦Il padre Richard lavora con Connors.
+TA1¦3¦W1¦ta1-webshooter¦Come ottiene Peter le ragnatele?¦Costruisce lanciaragnatele meccanici¦Le produce¦Le prende dall'Oscorp¦Le riceve da Stark¦I dispositivi sono ispirati alla tecnologia Oscorp.
+TA1¦3¦T2¦ta1-stacy¦Che cosa promette Peter al padre di Gwen prima che muoia?¦Di stare lontano da lei¦Di sposarla¦Di aiutarlo¦Di nascondersi¦Il capitano Stacy muore dopo lo scontro con il Lizard.
+TA2¦1¦P0¦ta2-villain¦Quale villain compare in «The Amazing Spider-Man 2»?¦Electro¦Venom¦Sandman¦Vulture¦Max Dillon è Electro.
+TA2¦2¦P1¦ta2-harry¦Chi interpreta Harry Osborn?¦Dane DeHaan¦James Franco¦Andrew Garfield¦Paul Giamatti¦DeHaan è un Harry malato.
+TA2¦3¦T2¦ta2-gwen-death¦Dove muore Gwen Stacy?¦Alla torre dell'orologio¦Al Ponte¦A casa¦All'Oscorp¦Gwen cade durante lo scontro con il Goblin.
+TA2¦3¦P1¦ta2-rhino¦Chi è Aleksei Sytsevich?¦Il criminale che usa un'armatura Rhino¦Un agente¦Un amico¦Un dirigente Oscorp¦Rhino è interpretato da Paul Giamatti.
+TA2¦3¦X0¦ta2-director¦Chi ha diretto i due «The Amazing Spider-Man»?¦Marc Webb¦Sam Raimi¦Jon Watts¦Matt Reeves¦Webb ha anche diretto «500 giorni insieme».
+VN1¦1¦P0¦vn1-eddie¦Chi è Eddie Brock nel film «Venom» (2018)?¦Un giornalista¦Uno scienziato¦Un poliziotto¦Un avvocato¦Eddie viene ospitato dal simbionte.
+VN1¦2¦P1¦vn1-drake¦Chi è Carlton Drake?¦Il capo della Life Foundation¦Un agente¦Un reporter¦Un poliziotto¦Drake conduce esperimenti sui simbionti.
+VN1¦2¦X0¦vn1-hardy¦Quale attore interpreta Venom ed Eddie Brock?¦Tom Hardy¦Jared Leto¦Aaron Taylor-Johnson¦Jake Gyllenhaal¦Hardy dà anche la voce a Venom.
+VN1¦3¦T1¦vn1-riot¦Chi è Riot?¦Un simbionte che si lega a Drake¦Il nome del boss¦Un robot¦Una nave¦Riot è il nemico finale.
+VN2¦2¦P1¦vn2-carnage¦Chi è Carnage?¦Cletus Kasady legato a un simbionte¦Eddie¦Anne¦Detective¦Cletus (Woody Harrelson) diventa Carnage.
+VN2¦3¦P1¦vn2-shriek¦Chi è Frances Barrison/Shriek?¦L'amata di Cletus con un urlo sonico¦La sorella di Eddie¦Una poliziotta¦Un'avvocata¦Shriek è una mutante.
+VN3¦3¦P1¦vn3-knull¦Chi è Knull?¦Il dio dei simbionti¦Un robot¦Un militare¦Un dottore¦Knull vuole il Codex.
+MB¦2¦P1¦mb-morbius¦Chi è Michael Morbius?¦Un medico che si trasforma in vampiro¦Un militare¦Un chimico¦Un agente¦Morbius è interpretato da Jared Leto.
+MB¦3¦P1¦mb-milo¦Chi è Milo?¦L'amico malato di Michael che diventa suo nemico¦Un fratello¦Un poliziotto¦Un medico¦Milo si cura con il siero.
+MW¦3¦P1¦mw-cassandra¦Quale potere ha Cassandra Webb?¦Vede il futuro¦Vola¦Forza¦Invisibilità¦Cassandra è interpretata da Dakota Johnson.
+KR¦3¦P1¦kr-kraven¦Chi è Sergei Kravinoff?¦Un cacciatore con superforza¦Un soldato¦Un medico¦Uno scienziato¦Kraven ha ricevuto poteri da un leone.
+SV1¦1¦P0¦sv1-miles¦Chi è il protagonista di «Spider-Man: Un nuovo universo»?¦Miles Morales¦Peter Parker¦Gwen Stacy¦Peter B. Parker¦Miles è un ragazzo di Brooklyn morso da un ragno.
+SV1¦2¦P1¦sv1-peter-b¦Chi è Peter B. Parker?¦Uno Spider-Man di un altro universo, più anziano¦Il padre di Miles¦Un cattivo¦Un agente¦Peter B. aiuta Miles ad addestrarsi.
+SV1¦2¦P1¦sv1-gwen¦Chi è Spider-Gwen?¦Gwen Stacy con i poteri di ragno¦Mary Jane¦Peni¦Cindy¦Gwen è una Spider-Woman di un'altra Terra.
+SV1¦3¦T1¦sv1-kingpin¦Quale villain apre il collider?¦Kingpin¦Green Goblin¦Doc Ock¦Prowler¦Fisk vuole ricongiungersi alla famiglia.
+SV1¦3¦X0¦sv1-oscar¦Quale premio vince «Spider-Man: Un nuovo universo» ai Premi Oscar?¦Miglior film d'animazione¦Miglior film¦Migliori effetti¦Migliore colonna¦Il film conquista la statuetta nel 2019.
+SV1¦4¦P2¦sv1-prowler¦Chi è il Prowler?¦Aaron Davis, zio di Miles¦Jefferson¦Kingpin¦Ganke¦Aaron si ritrova a dover scegliere.
+SV2¦2¦P1¦sv2-miguel¦Chi è Miguel O'Hara?¦Spider-Man 2099¦Un amico di Miles¦Un cattivo¦Un poliziotto¦Miguel guida la Spider-Society.
+SV2¦3¦P1¦sv2-spot¦Chi è The Spot?¦Un cattivo capace di creare portali¦Un alleato¦Un padre¦Una spia¦Spot usa buchi neri per spostarsi.
+SV2¦3¦P1¦sv2-hobie¦Chi è Hobie Brown?¦Spider-Punk¦Spider-Man Noir¦Peter B.¦Miguel¦Hobie è un ribelle in stile punk.
+SV2¦4¦T2¦sv2-end¦Come si chiude «Across the Spider-Verse»?¦Con un cliffhanger: Miles ritrova la sua Terra¦Con la sconfitta di Spot¦Con la morte di Miles¦Con la pace¦La storia continua in «Beyond the Spider-Verse».
