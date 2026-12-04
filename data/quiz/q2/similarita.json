@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "accettate_distinte": 37,
- "domande": 851,
+ "domande": 886,
  "A_esatti": [],
  "B_semantici": [],
  "C_concettuali": [],
@@ -17,6 +17,10 @@
    ],
    [
     "thor",
+    3
+   ],
+   [
+    "falcon",
     3
    ],
    [
@@ -67,7 +71,7 @@
    ],
    [
     "MCU:Qual",
-    16
+    17
    ],
    [
     "MCU:Tony Stark",
@@ -80,6 +84,10 @@
    [
     "MCU:Steve",
     11
+   ],
+   [
+    "MCU:Terra",
+    10
    ],
    [
     "MCU:Peter",
@@ -95,10 +103,6 @@
    ],
    [
     "SPI:Venom",
-    9
-   ],
-   [
-    "XMN:Deadpool",
     9
    ]
   ],
@@ -124,16 +128,16 @@
     22
    ],
    [
+    "FFS",
+    22
+   ],
+   [
     "GG1",
     21
    ],
    [
     "BNW",
     20
-   ],
-   [
-    "AN2",
-    19
    ]
   ]
  },
