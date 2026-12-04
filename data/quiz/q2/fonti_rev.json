@@ -1,0 +1,890 @@
+{
+"AAA": [
+{
+"titolo": "Agatha All Along",
+"url": "https://en.wikipedia.org/wiki/Agatha_All_Along",
+"revid": 1387187405
+}
+],
+"AC": [
+{
+"titolo": "Agent Carter (TV series)",
+"url": "https://en.wikipedia.org/wiki/Agent_Carter_(TV_series)",
+"revid": 1387495185
+},
+{
+"titolo": "The Defenders (miniseries)",
+"url": "https://en.wikipedia.org/wiki/The_Defenders_(miniseries)",
+"revid": 1387203412
+}
+],
+"AM1": [
+{
+"titolo": "Ant-Man (film)",
+"url": "https://en.wikipedia.org/wiki/Ant-Man_(film)",
+"revid": 1389454636
+}
+],
+"AMW": [
+{
+"titolo": "Ant-Man and the Wasp",
+"url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp",
+"revid": 1389456683
+}
+],
+"AN1": [
+{
+"titolo": "X-Men: The Animated Series",
+"url": "https://en.wikipedia.org/wiki/X-Men:_The_Animated_Series",
+"revid": 1388674208
+},
+{
+"titolo": "X-Men '97",
+"url": "https://en.wikipedia.org/wiki/X-Men_'97",
+"revid": 1389309230
+}
+],
+"AN2": [
+{
+"titolo": "Spider-Man: The Animated Series",
+"url": "https://en.wikipedia.org/wiki/Spider-Man:_The_Animated_Series",
+"revid": 1388967595
+},
+{
+"titolo": "Ultimate Spider-Man",
+"url": "https://en.wikipedia.org/wiki/Ultimate_Spider-Man",
+"revid": 1380277206
+}
+],
+"AN3": [
+{
+"titolo": "What If...? (TV series)",
+"url": "https://en.wikipedia.org/wiki/What_If...?_(TV_series)",
+"revid": 1389459837
+},
+{
+"titolo": "Avengers Assemble (TV series)",
+"url": "https://en.wikipedia.org/wiki/Avengers_Assemble_(TV_series)",
+"revid": 1388246302
+}
+],
+"AN4": [
+{
+"titolo": "Hulk and the Agents of S.M.A.S.H.",
+"url": "https://en.wikipedia.org/wiki/Hulk_and_the_Agents_of_S.M.A.S.H.",
+"revid": 1387221948
+},
+{
+"titolo": "Guardians of the Galaxy (TV series)",
+"url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(TV_series)",
+"revid": 1387216920
+},
+{
+"titolo": "Iron Man: Armored Adventures",
+"url": "https://en.wikipedia.org/wiki/Iron_Man:_Armored_Adventures",
+"revid": 1387224264
+}
+],
+"AN5": [
+{
+"titolo": "Big Hero 6 (film)",
+"url": "https://en.wikipedia.org/wiki/Big_Hero_6_(film)",
+"revid": 1387998212
+},
+{
+"titolo": "Marvel Animated Features",
+"url": "https://en.wikipedia.org/wiki/Marvel_Animated_Features",
+"revid": 1381905812
+}
+],
+"APO": [
+{
+"titolo": "X-Men: Apocalypse",
+"url": "https://en.wikipedia.org/wiki/X-Men:_Apocalypse",
+"revid": 1387443689
+}
+],
+"AS": [
+{
+"titolo": "Agents of S.H.I.E.L.D.",
+"url": "https://en.wikipedia.org/wiki/Agents_of_S.H.I.E.L.D.",
+"revid": 1389160279
+},
+{
+"titolo": "List of Agents of S.H.I.E.L.D. episodes",
+"url": "https://en.wikipedia.org/wiki/List_of_Agents_of_S.H.I.E.L.D._episodes",
+"revid": 1371760475
+}
+],
+"AV1": [
+{
+"titolo": "The Avengers (2012 film)",
+"url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)",
+"revid": 1389452234
+}
+],
+"AV2": [
+{
+"titolo": "Avengers: Age of Ultron",
+"url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron",
+"revid": 1389454610
+}
+],
+"BA1": [
+{
+"titolo": "Daredevil: Born Again",
+"url": "https://en.wikipedia.org/wiki/Daredevil:_Born_Again",
+"revid": 1389234533
+},
+{
+"titolo": "Daredevil: Born Again",
+"url": "https://en.wikipedia.org/wiki/Daredevil:_Born_Again",
+"revid": 1389234533
+}
+],
+"BL": [
+{
+"titolo": "Blade (disambiguation)",
+"url": "https://en.wikipedia.org/wiki/Blade_(disambiguation)",
+"revid": 1386941879
+},
+{
+"titolo": "Blade II",
+"url": "https://en.wikipedia.org/wiki/Blade_II",
+"revid": 1386661138
+},
+{
+"titolo": "Blade: Trinity",
+"url": "https://en.wikipedia.org/wiki/Blade:_Trinity",
+"revid": 1388576276
+}
+],
+"BNW": [
+{
+"titolo": "Captain America: Brave New World",
+"url": "https://en.wikipedia.org/wiki/Captain_America:_Brave_New_World",
+"revid": 1387438504
+}
+],
+"BP": [
+{
+"titolo": "Black Panther (film)",
+"url": "https://en.wikipedia.org/wiki/Black_Panther_(film)",
+"revid": 1389456478
+}
+],
+"BW": [
+{
+"titolo": "Black Widow (2021 film)",
+"url": "https://en.wikipedia.org/wiki/Black_Widow_(2021_film)",
+"revid": 1389459395
+}
+],
+"CA1": [
+{
+"titolo": "Captain America: The First Avenger",
+"url": "https://en.wikipedia.org/wiki/Captain_America:_The_First_Avenger",
+"revid": 1389452208
+}
+],
+"CA2": [
+{
+"titolo": "Captain America: The Winter Soldier",
+"url": "https://en.wikipedia.org/wiki/Captain_America:_The_Winter_Soldier",
+"revid": 1389454519
+}
+],
+"CF1": [
+{
+"titolo": "Stan Lee",
+"url": "https://en.wikipedia.org/wiki/Stan_Lee",
+"revid": 1387999457
+},
+{
+"titolo": "Jack Kirby",
+"url": "https://en.wikipedia.org/wiki/Jack_Kirby",
+"revid": 1389235255
+},
+{
+"titolo": "Steve Ditko",
+"url": "https://en.wikipedia.org/wiki/Steve_Ditko",
+"revid": 1387125774
+},
+{
+"titolo": "Timely Comics",
+"url": "https://en.wikipedia.org/wiki/Timely_Comics",
+"revid": 1381796588
+},
+{
+"titolo": "Marvel Comics",
+"url": "https://en.wikipedia.org/wiki/Marvel_Comics",
+"revid": 1389528794
+}
+],
+"CF2": [
+{
+"titolo": "Secret Wars (disambiguation)",
+"url": "https://en.wikipedia.org/wiki/Secret_Wars_(disambiguation)",
+"revid": 1387216154
+},
+{
+"titolo": "Civil War (comics)",
+"url": "https://en.wikipedia.org/wiki/Civil_War_(comics)",
+"revid": 1389431365
+},
+{
+"titolo": "The Infinity Gauntlet",
+"url": "https://en.wikipedia.org/wiki/The_Infinity_Gauntlet",
+"revid": 1388190653
+},
+{
+"titolo": "Secret Invasion",
+"url": "https://en.wikipedia.org/wiki/Secret_Invasion",
+"revid": 1381106281
+}
+],
+"CF3": [
+{
+"titolo": "X-Men",
+"url": "https://en.wikipedia.org/wiki/X-Men",
+"revid": 1389431842
+},
+{
+"titolo": "The Dark Phoenix Saga",
+"url": "https://en.wikipedia.org/wiki/The_Dark_Phoenix_Saga",
+"revid": 1384711960
+},
+{
+"titolo": "Days of Future Past",
+"url": "https://en.wikipedia.org/wiki/Days_of_Future_Past",
+"revid": 1383650096
+}
+],
+"CF4": [
+{
+"titolo": "Spider-Man",
+"url": "https://en.wikipedia.org/wiki/Spider-Man",
+"revid": 1388633418
+},
+{
+"titolo": "The Night Gwen Stacy Died",
+"url": "https://en.wikipedia.org/wiki/The_Night_Gwen_Stacy_Died",
+"revid": 1389081206
+},
+{
+"titolo": "Spider-Verse",
+"url": "https://en.wikipedia.org/wiki/Spider-Verse",
+"revid": 1387232457
+}
+],
+"CF5": [
+{
+"titolo": "Kree–Skrull War",
+"url": "https://en.wikipedia.org/wiki/Kree–Skrull_War",
+"revid": 1356633365
+},
+{
+"titolo": "Annihilation (comics)",
+"url": "https://en.wikipedia.org/wiki/Annihilation_(comics)",
+"revid": 1382917909
+},
+{
+"titolo": "Thanos",
+"url": "https://en.wikipedia.org/wiki/Thanos",
+"revid": 1386105335
+}
+],
+"CM": [
+{
+"titolo": "Captain Marvel (film)",
+"url": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)",
+"revid": 1389456716
+}
+],
+"CW": [
+{
+"titolo": "Captain America: Civil War",
+"url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War",
+"revid": 1389456323
+}
+],
+"DD": [
+{
+"titolo": "Daredevil (TV series)",
+"url": "https://en.wikipedia.org/wiki/Daredevil_(TV_series)",
+"revid": 1387644702
+},
+{
+"titolo": "Daredevil (TV series)",
+"url": "https://en.wikipedia.org/wiki/Daredevil_(TV_series)",
+"revid": 1387644702
+}
+],
+"DDF": [
+{
+"titolo": "Daredevil (film)",
+"url": "https://en.wikipedia.org/wiki/Daredevil_(film)",
+"revid": 1388421198
+},
+{
+"titolo": "Elektra (2005 film)",
+"url": "https://en.wikipedia.org/wiki/Elektra_(2005_film)",
+"revid": 1388018205
+}
+],
+"DOFP": [
+{
+"titolo": "X-Men: Days of Future Past",
+"url": "https://en.wikipedia.org/wiki/X-Men:_Days_of_Future_Past",
+"revid": 1389281437
+}
+],
+"DP1": [
+{
+"titolo": "Deadpool (film)",
+"url": "https://en.wikipedia.org/wiki/Deadpool_(film)",
+"revid": 1389436964
+}
+],
+"DP2": [
+{
+"titolo": "Deadpool 2",
+"url": "https://en.wikipedia.org/wiki/Deadpool_2",
+"revid": 1388121137
+}
+],
+"DPH": [
+{
+"titolo": "Dark Phoenix (film)",
+"url": "https://en.wikipedia.org/wiki/Dark_Phoenix_(film)",
+"revid": 1386840395
+}
+],
+"DPW": [
+{
+"titolo": "Deadpool & Wolverine",
+"url": "https://en.wikipedia.org/wiki/Deadpool_&_Wolverine",
+"revid": 1389313321
+}
+],
+"DS": [
+{
+"titolo": "Doctor Strange (2016 film)",
+"url": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)",
+"revid": 1389456344
+}
+],
+"EC": [
+{
+"titolo": "Echo (miniseries)",
+"url": "https://en.wikipedia.org/wiki/Echo_(miniseries)",
+"revid": 1387206730
+}
+],
+"EG": [
+{
+"titolo": "Avengers: Endgame",
+"url": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+"revid": 1389456746
+}
+],
+"ET": [
+{
+"titolo": "Eternals (film)",
+"url": "https://en.wikipedia.org/wiki/Eternals_(film)",
+"revid": 1389459447
+}
+],
+"FC": [
+{
+"titolo": "X-Men: First Class",
+"url": "https://en.wikipedia.org/wiki/X-Men:_First_Class",
+"revid": 1387556724
+}
+],
+"FF": [
+{
+"titolo": "Fantastic Four (2005 film)",
+"url": "https://en.wikipedia.org/wiki/Fantastic_Four_(2005_film)",
+"revid": 1387130077
+},
+{
+"titolo": "Fantastic Four: Rise of the Silver Surfer",
+"url": "https://en.wikipedia.org/wiki/Fantastic_Four:_Rise_of_the_Silver_Surfer",
+"revid": 1386986831
+},
+{
+"titolo": "Fantastic Four (2015 film)",
+"url": "https://en.wikipedia.org/wiki/Fantastic_Four_(2015_film)",
+"revid": 1389549214
+}
+],
+"FFH": [
+{
+"titolo": "Spider-Man: Far From Home",
+"url": "https://en.wikipedia.org/wiki/Spider-Man:_Far_From_Home",
+"revid": 1389527826
+}
+],
+"FFS": [
+{
+"titolo": "The Fantastic Four: First Steps",
+"url": "https://en.wikipedia.org/wiki/The_Fantastic_Four:_First_Steps",
+"revid": 1389294227
+}
+],
+"FWS": [
+{
+"titolo": "The Falcon and the Winter Soldier",
+"url": "https://en.wikipedia.org/wiki/The_Falcon_and_the_Winter_Soldier",
+"revid": 1389459692
+},
+{
+"titolo": "The Falcon and the Winter Soldier",
+"url": "https://en.wikipedia.org/wiki/The_Falcon_and_the_Winter_Soldier",
+"revid": 1389459692
+}
+],
+"GG1": [
+{
+"titolo": "Guardians of the Galaxy (film)",
+"url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)",
+"revid": 1389454533
+}
+],
+"GG2": [
+{
+"titolo": "Guardians of the Galaxy Vol. 2",
+"url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2",
+"revid": 1389456365
+}
+],
+"GG3": [
+{
+"titolo": "Guardians of the Galaxy Vol. 3",
+"url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3",
+"revid": 1383445533
+}
+],
+"GR": [
+{
+"titolo": "Ghost Rider (disambiguation)",
+"url": "https://en.wikipedia.org/wiki/Ghost_Rider_(disambiguation)",
+"revid": 1366348289
+}
+],
+"HC": [
+{
+"titolo": "Spider-Man: Homecoming",
+"url": "https://en.wikipedia.org/wiki/Spider-Man:_Homecoming",
+"revid": 1389456377
+}
+],
+"HE": [
+{
+"titolo": "Hawkeye (miniseries)",
+"url": "https://en.wikipedia.org/wiki/Hawkeye_(miniseries)",
+"revid": 1389460062
+},
+{
+"titolo": "List of Hawkeye episodes",
+"url": "https://en.wikipedia.org/wiki/List_of_Hawkeye_episodes",
+"revid": 1364951906
+}
+],
+"HU": [
+{
+"titolo": "Hulk (film)",
+"url": "https://en.wikipedia.org/wiki/Hulk_(film)",
+"revid": 1387579989
+}
+],
+"IF": [
+{
+"titolo": "Iron Fist (TV series)",
+"url": "https://en.wikipedia.org/wiki/Iron_Fist_(TV_series)",
+"revid": 1387224237
+},
+{
+"titolo": "Iron Fist (TV series)",
+"url": "https://en.wikipedia.org/wiki/Iron_Fist_(TV_series)",
+"revid": 1387224237
+}
+],
+"IH": [
+{
+"titolo": "The Incredible Hulk (film)",
+"url": "https://en.wikipedia.org/wiki/The_Incredible_Hulk_(film)",
+"revid": 1389452111
+}
+],
+"IM1": [
+{
+"titolo": "Iron Man (2008 film)",
+"url": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)",
+"revid": 1389452024
+}
+],
+"IM2": [
+{
+"titolo": "Iron Man 2",
+"url": "https://en.wikipedia.org/wiki/Iron_Man_2",
+"revid": 1389452140
+}
+],
+"IM3": [
+{
+"titolo": "Iron Man 3",
+"url": "https://en.wikipedia.org/wiki/Iron_Man_3",
+"revid": 1389454481
+}
+],
+"IW": [
+{
+"titolo": "Avengers: Infinity War",
+"url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War",
+"revid": 1389456524
+}
+],
+"JJ": [
+{
+"titolo": "Jessica Jones (TV series)",
+"url": "https://en.wikipedia.org/wiki/Jessica_Jones_(TV_series)",
+"revid": 1389468982
+},
+{
+"titolo": "Jessica Jones (TV series)",
+"url": "https://en.wikipedia.org/wiki/Jessica_Jones_(TV_series)",
+"revid": 1389468982
+}
+],
+"KR": [
+{
+"titolo": "Kraven the Hunter (film)",
+"url": "https://en.wikipedia.org/wiki/Kraven_the_Hunter_(film)",
+"revid": 1388416740
+}
+],
+"LC": [
+{
+"titolo": "Luke Cage (TV series)",
+"url": "https://en.wikipedia.org/wiki/Luke_Cage_(TV_series)",
+"revid": 1387233171
+},
+{
+"titolo": "Luke Cage (TV series)",
+"url": "https://en.wikipedia.org/wiki/Luke_Cage_(TV_series)",
+"revid": 1387233171
+}
+],
+"LG": [
+{
+"titolo": "Logan (film)",
+"url": "https://en.wikipedia.org/wiki/Logan_(film)",
+"revid": 1389188116
+}
+],
+"LK1": [
+{
+"titolo": "Loki (TV series)",
+"url": "https://en.wikipedia.org/wiki/Loki_(TV_series)",
+"revid": 1389459709
+},
+{
+"titolo": "Loki (TV series)",
+"url": "https://en.wikipedia.org/wiki/Loki_(TV_series)",
+"revid": 1389459709
+}
+],
+"LT": [
+{
+"titolo": "Thor: Love and Thunder",
+"url": "https://en.wikipedia.org/wiki/Thor:_Love_and_Thunder",
+"revid": 1389488872
+}
+],
+"MB": [
+{
+"titolo": "Morbius (film)",
+"url": "https://en.wikipedia.org/wiki/Morbius_(film)",
+"revid": 1382055852
+}
+],
+"MK": [
+{
+"titolo": "Moon Knight (miniseries)",
+"url": "https://en.wikipedia.org/wiki/Moon_Knight_(miniseries)",
+"revid": 1389460113
+}
+],
+"MR": [
+{
+"titolo": "The Marvels",
+"url": "https://en.wikipedia.org/wiki/The_Marvels",
+"revid": 1389323173
+}
+],
+"MSM": [
+{
+"titolo": "Ms. Marvel (miniseries)",
+"url": "https://en.wikipedia.org/wiki/Ms._Marvel_(miniseries)",
+"revid": 1389460135
+},
+{
+"titolo": "Ms. Marvel (miniseries)",
+"url": "https://en.wikipedia.org/wiki/Ms._Marvel_(miniseries)",
+"revid": 1389460135
+}
+],
+"MW": [
+{
+"titolo": "Madame Web (film)",
+"url": "https://en.wikipedia.org/wiki/Madame_Web_(film)",
+"revid": 1387417141
+}
+],
+"MoM": [
+{
+"titolo": "Doctor Strange in the Multiverse of Madness",
+"url": "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness",
+"revid": 1389459525
+}
+],
+"NM": [
+{
+"titolo": "The New Mutants (film)",
+"url": "https://en.wikipedia.org/wiki/The_New_Mutants_(film)",
+"revid": 1389161664
+}
+],
+"NWH": [
+{
+"titolo": "Spider-Man: No Way Home",
+"url": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
+"revid": 1389459464
+}
+],
+"PU": [
+{
+"titolo": "The Punisher (TV series)",
+"url": "https://en.wikipedia.org/wiki/The_Punisher_(TV_series)",
+"revid": 1387245342
+}
+],
+"QM": [
+{
+"titolo": "Ant-Man and the Wasp: Quantumania",
+"url": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+"revid": 1386230340
+}
+],
+"RAG": [
+{
+"titolo": "Thor: Ragnarok",
+"url": "https://en.wikipedia.org/wiki/Thor:_Ragnarok",
+"revid": 1389456455
+}
+],
+"S1": [
+{
+"titolo": "Spider-Man (2002 film)",
+"url": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+"revid": 1389358227
+}
+],
+"S2": [
+{
+"titolo": "Spider-Man 2",
+"url": "https://en.wikipedia.org/wiki/Spider-Man_2",
+"revid": 1389428389
+}
+],
+"S3": [
+{
+"titolo": "Spider-Man 3",
+"url": "https://en.wikipedia.org/wiki/Spider-Man_3",
+"revid": 1388898435
+}
+],
+"SC": [
+{
+"titolo": "Shang-Chi and the Legend of the Ten Rings",
+"url": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings",
+"revid": 1389459415
+}
+],
+"SHL": [
+{
+"titolo": "She-Hulk: Attorney at Law",
+"url": "https://en.wikipedia.org/wiki/She-Hulk:_Attorney_at_Law",
+"revid": 1389460160
+},
+{
+"titolo": "She-Hulk: Attorney at Law",
+"url": "https://en.wikipedia.org/wiki/She-Hulk:_Attorney_at_Law",
+"revid": 1389460160
+}
+],
+"SI": [
+{
+"titolo": "Secret Invasion (miniseries)",
+"url": "https://en.wikipedia.org/wiki/Secret_Invasion_(miniseries)",
+"revid": 1387249027
+}
+],
+"SV1": [
+{
+"titolo": "Spider-Man: Into the Spider-Verse",
+"url": "https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse",
+"revid": 1388884360
+}
+],
+"SV2": [
+{
+"titolo": "Spider-Man: Across the Spider-Verse",
+"url": "https://en.wikipedia.org/wiki/Spider-Man:_Across_the_Spider-Verse",
+"revid": 1389075743
+}
+],
+"TA1": [
+{
+"titolo": "The Amazing Spider-Man (film)",
+"url": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_(film)",
+"revid": 1388484499
+}
+],
+"TA2": [
+{
+"titolo": "The Amazing Spider-Man 2",
+"url": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_2",
+"revid": 1388002565
+}
+],
+"TB": [
+{
+"titolo": "Thunderbolts*",
+"url": "https://en.wikipedia.org/wiki/Thunderbolts*",
+"revid": 1389019304
+}
+],
+"TH": [
+{
+"titolo": "Thor (film)",
+"url": "https://en.wikipedia.org/wiki/Thor_(film)",
+"revid": 1389452178
+}
+],
+"TH2": [
+{
+"titolo": "Thor: The Dark World",
+"url": "https://en.wikipedia.org/wiki/Thor:_The_Dark_World",
+"revid": 1389454497
+}
+],
+"VN1": [
+{
+"titolo": "Venom (2018 film)",
+"url": "https://en.wikipedia.org/wiki/Venom_(2018_film)",
+"revid": 1388486493
+}
+],
+"VN2": [
+{
+"titolo": "Venom: Let There Be Carnage",
+"url": "https://en.wikipedia.org/wiki/Venom:_Let_There_Be_Carnage",
+"revid": 1376601569
+}
+],
+"VN3": [
+{
+"titolo": "Venom: The Last Dance",
+"url": "https://en.wikipedia.org/wiki/Venom:_The_Last_Dance",
+"revid": 1386727881
+}
+],
+"WBN": [
+{
+"titolo": "Werewolf by Night (TV special)",
+"url": "https://en.wikipedia.org/wiki/Werewolf_by_Night_(TV_special)",
+"revid": 1389460236
+}
+],
+"WF": [
+{
+"titolo": "Black Panther: Wakanda Forever",
+"url": "https://en.wikipedia.org/wiki/Black_Panther:_Wakanda_Forever",
+"revid": 1389459564
+}
+],
+"WI1": [
+{
+"titolo": "What If...? (TV series)",
+"url": "https://en.wikipedia.org/wiki/What_If...?_(TV_series)",
+"revid": 1389459837
+},
+{
+"titolo": "What If...? (TV series)",
+"url": "https://en.wikipedia.org/wiki/What_If...?_(TV_series)",
+"revid": 1389459837
+}
+],
+"WO": [
+{
+"titolo": "X-Men Origins: Wolverine",
+"url": "https://en.wikipedia.org/wiki/X-Men_Origins:_Wolverine",
+"revid": 1388487469
+}
+],
+"WV": [
+{
+"titolo": "WandaVision",
+"url": "https://en.wikipedia.org/wiki/WandaVision",
+"revid": 1389459627
+},
+{
+"titolo": "WandaVision",
+"url": "https://en.wikipedia.org/wiki/WandaVision",
+"revid": 1389459627
+}
+],
+"WV2": [
+{
+"titolo": "The Wolverine (film)",
+"url": "https://en.wikipedia.org/wiki/The_Wolverine_(film)",
+"revid": 1388485498
+}
+],
+"XM1": [
+{
+"titolo": "X-Men (film)",
+"url": "https://en.wikipedia.org/wiki/X-Men_(film)",
+"revid": 1388487441
+}
+],
+"XM2": [
+{
+"titolo": "X2 (film)",
+"url": "https://en.wikipedia.org/wiki/X2_(film)",
+"revid": 1387058441
+}
+],
+"XM3": [
+{
+"titolo": "X-Men: The Last Stand",
+"url": "https://en.wikipedia.org/wiki/X-Men:_The_Last_Stand",
+"revid": 1386987571
+}
+],
+"YF1": [
+{
+"titolo": "Your Friendly Neighborhood Spider-Man",
+"url": "https://en.wikipedia.org/wiki/Your_Friendly_Neighborhood_Spider-Man",
+"revid": 1387263209
+},
+{
+"titolo": "Your Friendly Neighborhood Spider-Man",
+"url": "https://en.wikipedia.org/wiki/Your_Friendly_Neighborhood_Spider-Man",
+"revid": 1387263209
+}
+]
+}

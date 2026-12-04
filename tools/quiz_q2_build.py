@@ -57,9 +57,9 @@ def legacy_questions():
     m = re.search(r'id="quizBankData"[^>]*>(.*?)</script>', s, re.S); b = json.loads(m.group(1))['q']
     return [norm(q['q']) + '|' + norm((q.get('opts') or [''])[0]) for q in b], [q['q'] for q in b]
 
-def parse_questions(works, errs):
+def parse_questions(works, errs, dirs=('src', 'src_doc', 'src_gen')):
     qs = []
-    for fp in sorted(glob.glob(os.path.join(D, 'src/*.tsv')) + glob.glob(os.path.join(D, 'src_gen/*.tsv'))):
+    for fp in sorted(sum((glob.glob(os.path.join(D, d_ + '/*.tsv')) for d_ in dirs), [])):
         for n, f in lines(fp):
             loc = os.path.basename(fp) + ':' + str(n)
             if len(f) != 10: errs.append(loc + ' colonne=%d (attese 10)' % len(f)); continue
@@ -71,7 +71,7 @@ def parse_questions(works, errs):
             opts = [c, x1, x2, x3]
             if len(set(map(norm, opts))) != 4 or any(not o or len(o) > 120 for o in opts): errs.append(loc + ' opzioni'); continue
             if not (10 <= len(q) <= 300) or not (10 <= len(ex) <= 400): errs.append(loc + ' lunghezze'); continue
-            qs.append(dict(w=w, d=int(d), tm=t[0], sp=int(t[1]), dim=(t[3:] or None), k=k, q=q, opts=opts, ex=ex, loc=loc))
+            qs.append(dict(w=w, d=int(d), tm=t[0], sp=int(t[1]), dim=(t[3:] or None), k=k, q=q, opts=opts, ex=ex, loc=loc, doc=('/src_doc/' in fp)))
     return qs
 
 REV_RIT = {}
@@ -114,10 +114,19 @@ def dedup(qs, errs, leg):
 def verifica_stato(x, w):
     """Stato di verifica DICHIARATO: nessuna verifica senza evidenza. Le domande curate partono 'indicata' (fonte dell'opera indicata,
     nessuna seconda fonte indipendente) salvo promozione esplicita in data/quiz/q2/verifiche.tsv (chiave¦stato¦evidenza)."""
+    if x.get('doc') and x['k'] not in VER:
+        pg = FREV.get(x['w'], [])
+        if pg:
+            p = pg[1] if (x['k'].startswith(('ep-', 'w3ep-')) and len(pg) > 1) else pg[0]
+            return ('documentata', 'https://en.wikipedia.org/w/index.php?title=%s&oldid=%s' % (p['url'].rsplit('/', 1)[1], p['revid']))
     return VER.get(x['k'], ('indicata', ''))
 
 VER = {}
 SCART = []
+FREV = {}
+def load_frev():
+    p = os.path.join(D, 'fonti_rev.json')
+    if os.path.exists(p): FREV.update(json.load(open(p, encoding='utf-8')))
 def load_ver():
     for nm in ('verifiche.tsv', 'verifiche_gen.tsv'):
         p = os.path.join(D, nm)
@@ -125,13 +134,21 @@ def load_ver():
             for n, f in lines(p): VER[f[0]] = (f[1], f[2] if len(f) > 2 else '')
 
 def build(write=False):
-    errs = []; works = load_works(); idx = wiki_index(); fm = fonti_map(works, idx); load_ver(); leg = legacy_questions()
+    errs = []; works = load_works(); idx = wiki_index(); fm = fonti_map(works, idx); load_ver(); load_frev(); leg = legacy_questions()
     qs = dedup(apply_revisioni(parse_questions(works, errs), errs), errs, leg)
+    # STAGING (non verificate, basate sulla conoscenza delle opere): mai nel pool ufficiale prima della revisione; deduplicate contro il pool
+    serr = []; stg = parse_questions(works, serr, dirs=('staging',)); poolk = {x['k'] for x in qs}; poolt = [(toks(x['q']), norm(x['opts'][0])) for x in qs]
+    stg_ok = []
+    for x in stg:
+        tk = toks(x['q'])
+        if x['k'] in poolk or any(len(set(tk) & set(t)) / max(1, len(set(tk) | set(t))) >= .8 and a == norm(x['opts'][0]) for t, a in poolt): SCART.append(x['loc'] + ' staging duplicato del pool'); continue
+        stg_ok.append(x)
+    errs += ['staging ' + e for e in serr]
     shards = collections.defaultdict(list)
     for x in qs:
         w = works[x['w']]; st, ev = verifica_stato(x, w)
         src = [fm.get(x['w']) or {'n': 'Catalogo TVA Archives', 'u': 'app://catalogo'}]
-        if ev.startswith('http'): src.insert(0, {'n': 'Fonte della relazione verificata', 'u': ev})
+        if ev.startswith('http'): src.insert(0, {'n': 'Fonte della relazione verificata' if st == 'verificata' else 'Wikipedia (revisione citata)', 'u': ev})
         cat = 'multiverso' if x['tm'] == 'V' else w['cat']
         h = hashlib.sha1((x['k']).encode()).hexdigest()[:8]
         o = dict(id='Q2-%s-%s' % (w['g'], h), ver=1, cat=cat, diff=x['d'], t='mc', q=x['q'], ex=x['ex'], src=src, v='pubblica', tag=x['k'], opts=x['opts'],
@@ -155,7 +172,7 @@ def build(write=False):
                per_sottogruppo=collections.Counter(works[x['w']]['g'] + '.' + works[x['w']]['sg'] for x in qs),
                per_tema=collections.Counter(x['tm'] for x in qs), per_diff=collections.Counter(x['d'] for x in qs),
                per_opera=collections.Counter(x['w'] for x in qs), per_verifica=collections.Counter(o['q2']['vf'] for v in shards.values() for o in v),
-               profili=len(profs), concetti_unici=len(set(x['k'] for x in qs)), fonti_url=sum(1 for v in shards.values() for o in v if any(s['u'].startswith('http') for s in o['src'])), scartati=len(SCART))
+               staging=len(stg_ok), staging_per_gruppo=collections.Counter(works[x['w']]['g'] for x in stg_ok), profili=len(profs), concetti_unici=len(set(x['k'] for x in qs)), fonti_url=sum(1 for v in shards.values() for o in v if any(s['u'].startswith('http') for s in o['src'])), scartati=len(SCART))
     # registro ID append-only: ogni ID emesso resta per sempre (attiva/ritirata + motivo)
     rp = os.path.join(D, 'registro_id.json'); reg = json.load(open(rp, encoding='utf-8')) if os.path.exists(rp) else {}
     attivi = {o['id']: o['tag'] for v in shards.values() for o in v}

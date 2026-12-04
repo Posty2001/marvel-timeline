@@ -1086,8 +1086,8 @@
 },
 "Q2-MCU-48e51ad1": {
 "k": "w2-im2-whiplash",
-"motivo": "",
-"stato": "attiva"
+"motivo": "Stesso fatto di «im2-vanko-weapon» (fruste elettriche di Vanko)",
+"stato": "ritirata"
 },
 "Q2-MCU-497bec06": {
 "k": "av1-coulson",
@@ -1271,8 +1271,8 @@
 },
 "Q2-MCU-5a10edc6": {
 "k": "w2-ca2-soldier",
-"motivo": "",
-"stato": "attiva"
+"motivo": "Stesso fatto di «ca2-winter» (identità del Soldato d'Inverno)",
+"stato": "ritirata"
 },
 "Q2-MCU-5b2caab5": {
 "k": "amw-ghost",
@@ -1331,8 +1331,8 @@
 },
 "Q2-MCU-617767d3": {
 "k": "w2-gg2-yondu",
-"motivo": "",
-"stato": "attiva"
+"motivo": "Stesso fatto di «gg2-yondu-death» (sacrificio di Yondu)",
+"stato": "ritirata"
 },
 "Q2-MCU-61fa6668": {
 "k": "q2g-rival-bushmaster-4f8b0",
@@ -1396,8 +1396,8 @@
 },
 "Q2-MCU-6877b6ed": {
 "k": "w2-cw-siberia",
-"motivo": "",
-"stato": "attiva"
+"motivo": "Stesso fatto di «cw-siberia» (Tony scopre in Siberia chi ha ucciso i suoi genitori)",
+"stato": "ritirata"
 },
 "Q2-MCU-68feb35d": {
 "k": "w2-ca1-schmidt",
@@ -1906,8 +1906,8 @@
 },
 "Q2-MCU-99826fa4": {
 "k": "w2-av2-hulkbuster",
-"motivo": "",
-"stato": "attiva"
+"motivo": "Inversa di «av2-hulkbuster» (armatura Hulkbuster contro Hulk)",
+"stato": "ritirata"
 },
 "Q2-MCU-9b6ac189": {
 "k": "sc-cameo",
@@ -2111,8 +2111,8 @@
 },
 "Q2-MCU-ab41119c": {
 "k": "w2-av1-shawarma",
-"motivo": "",
-"stato": "attiva"
+"motivo": "Stesso fatto di «av1-post-2» (shawarma dopo la battaglia)",
+"stato": "ritirata"
 },
 "Q2-MCU-ac0d1375": {
 "k": "w3-ba1-mayor",
@@ -2671,8 +2671,8 @@
 },
 "Q2-MCU-dd1503c2": {
 "k": "w2-ds-dormammu",
-"motivo": "",
-"stato": "attiva"
+"motivo": "Stesso fatto di «ds-dormammu» (loop temporale contro Dormammu)",
+"stato": "ritirata"
 },
 "Q2-MCU-dd317983": {
 "k": "qm-kang",
@@ -3286,8 +3286,8 @@
 },
 "Q2-SER-af23d2c5": {
 "k": "w2-sx-loki-tva",
-"motivo": "",
-"stato": "attiva"
+"motivo": "Stesso fatto di «lk1-tva» (che cos'è la TVA)",
+"stato": "ritirata"
 },
 "Q2-SER-b02e4195": {
 "k": "if-fist",
@@ -3434,6 +3434,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-04eb728d": {
+"k": "d-mw-factory",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-05a6fbf4": {
 "k": "w2-s1-goblin-fight",
 "motivo": "",
@@ -3464,8 +3469,33 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-18466e57": {
+"k": "d-mw-ezekiel-death",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-186b135d": {
+"k": "d-kr-nikolai-death",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-1e11a1e9": {
 "k": "w2-sv1-city",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-228ff8d8": {
+"k": "d-mw-girls",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-22c7028d": {
+"k": "d-kr-aleksei",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-23d962a0": {
+"k": "d-mw-merced",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3491,6 +3521,11 @@
 },
 "Q2-SPI-2cd52cf7": {
 "k": "ta2-rhino",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-2f4a7612": {
+"k": "d-mw-why",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3524,6 +3559,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-43b92ee4": {
+"k": "d-kr-foreigner-death",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-46bfcfde": {
 "k": "sv1-gwen",
 "motivo": "",
@@ -3539,6 +3579,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-4d5d5cf3": {
+"k": "d-mw-spider",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-51df1906": {
+"k": "d-mw-end",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-586e088f": {
 "k": "sv2-miguel",
 "motivo": "",
@@ -3551,6 +3601,11 @@
 },
 "Q2-SPI-5b5cc591": {
 "k": "w2-ta1-connors",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-5ea23479": {
+"k": "d-mw-prologue",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3574,6 +3629,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-6634b6ac": {
+"k": "d-mw-vision",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-68ba2078": {
 "k": "s1-jameson",
 "motivo": "",
@@ -3589,13 +3649,43 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-6c440344": {
+"k": "d-mw-actor",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-6c4feb0e": {
 "k": "vn3-knull",
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-6efc4d56": {
+"k": "d-kr-tarot",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-6fc8ede0": {
 "k": "ta2-harry",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-7346b950": {
+"k": "d-kr-foreigner",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-7c46d516": {
+"k": "d-kr-stampede",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-81376b5b": {
+"k": "d-mw-betray",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-81a92cab": {
+"k": "d-kr-london",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3616,6 +3706,11 @@
 },
 "Q2-SPI-8affa396": {
 "k": "sv1-prowler",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-8c9d2857": {
+"k": "d-kr-serum",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3644,8 +3739,33 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-92a8ba90": {
+"k": "d-kr-kidnap",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-943ffa1f": {
+"k": "d-kr-vest",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-9d682cc7": {
 "k": "sv1-miles",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-9e65d623": {
+"k": "d-mw-ben",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-9ea3bf92": {
+"k": "d-kr-actor",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-a17527ac": {
+"k": "d-kr-monastery",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3669,6 +3789,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-a5456f40": {
+"k": "d-mw-job",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-a86e8722": {
 "k": "vn1-drake",
 "motivo": "",
@@ -3679,6 +3804,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-ab42629e": {
+"k": "d-mw-hunt",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-ad48d5d8": {
+"k": "d-kr-crowe",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-af7b2183": {
 "k": "s1-wrestling",
 "motivo": "",
@@ -3686,6 +3821,16 @@
 },
 "Q2-SPI-b1ddbecc": {
 "k": "s2-ock-end",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-b5067438": {
+"k": "d-kr-dmitri-end",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-b94834b4": {
+"k": "d-kr-nikolai",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3701,6 +3846,11 @@
 },
 "Q2-SPI-bee04876": {
 "k": "s1-uncle",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-c16d0961": {
+"k": "d-kr-calypso",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3754,6 +3904,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-d2af1436": {
+"k": "d-kr-flee",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-da0d8ba5": {
 "k": "mb-morbius",
 "motivo": "",
@@ -3761,6 +3916,11 @@
 },
 "Q2-SPI-dc973300": {
 "k": "w2-sv2-miguel",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-df9fa4de": {
+"k": "d-kr-dmitri",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3789,6 +3949,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-efe83357": {
+"k": "d-mw-santiago",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-f50f644b": {
 "k": "s2-harry",
 "motivo": "",
@@ -3796,6 +3961,11 @@
 },
 "Q2-SPI-f5440690": {
 "k": "ta2-villain",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-fd90653f": {
+"k": "d-mw-station",
 "motivo": "",
 "stato": "attiva"
 },

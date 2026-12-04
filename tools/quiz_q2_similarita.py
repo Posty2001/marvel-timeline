@@ -59,7 +59,15 @@ def analizza(qs):
             if m.lower() not in STOP: ent[(q['q2']['g'], m)] += 1
     D = dict(risposte_ripetute=[(a, c) for a, c in ans.most_common(15) if c >= 3], entita_frequenti=[(f'{g}:{m}', c) for (g, m), c in ent.most_common(15)],
              opere_sbilanciate=[(w, c) for w, c in per_w.most_common(8)])
-    return dict(schema=1, domande=n, A_esatti=A, B_semantici=B, C_concettuali=C, D_concentrazione=D, E_inverse=E,
+    # coppie giudicate DISTINTE in revisione editoriale (data/quiz/q2/similarita_ok.tsv: chiaveA¦chiaveB¦motivo): non più segnalate, ma contate
+    okp = set(); okf = os.path.join(R, 'data/quiz/q2/similarita_ok.tsv'); tag = {q['id']: q['tag'] for q in qs}
+    if os.path.exists(okf):
+        for l in open(okf, encoding='utf-8'):
+            f = l.rstrip('\n').split('¦')
+            if len(f) >= 3 and not l.startswith('#'): okp.add(frozenset((f[0], f[1])))
+    ok = lambda x: frozenset((tag.get(x['a']), tag.get(x['b']))) in okp
+    acc = sum(1 for x in B + C if ok(x)); B = [x for x in B if not ok(x)]; C = [x for x in C if not ok(x)]
+    return dict(schema=1, accettate_distinte=acc, domande=n, A_esatti=A, B_semantici=B, C_concettuali=C, D_concentrazione=D, E_inverse=E,
                 sintesi=dict(A=len(A), B_bloccanti=sum(1 for x in B if x['livello'] == 'bloccante'), B_dubbi=sum(1 for x in B if x['livello'] == 'dubbio'), C=len(C), E=len(E)))
 if __name__ == '__main__':
     r = analizza(load()); json.dump(r, open(R + '/data/quiz/q2/similarita.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

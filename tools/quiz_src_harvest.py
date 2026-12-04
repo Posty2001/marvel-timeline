@@ -8,7 +8,8 @@ Uso: python3 tools/quiz_src_harvest.py probe|harvest <out_dir>"""
 import json, sys, time, pathlib, re, urllib.request, urllib.parse, urllib.error
 R = pathlib.Path(__file__).resolve().parent.parent
 UA = 'TVA-Archives-Quiz/1.0 (progetto personale non commerciale, sola lettura; https://github.com/Posty2001/marvel-timeline)'
-PAUSA = 5.0  # robots.txt di Wikimedia: Crawl-delay 5; ERR = []
+PAUSA = 5.0  # robots.txt di Wikimedia: Crawl-delay 5
+ERR = []
 def get(url, tries=4, raw=False):
     last = ''
     for i in range(tries):

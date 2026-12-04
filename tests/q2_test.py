@@ -14,7 +14,7 @@ n = sum(s['n'] for s in sh.values()); ok(n == cnt['domande'], 'shard coerenti co
 qs = [q for s in sh.values() for q in s['q']]
 ok(len(set(q['q2']['cn'] for q in qs)) == len(qs), 'un concetto per domanda, nessun duplicato')
 ok(all(len(q['opts']) == 4 and len(set(q['opts'])) == 4 for q in qs), '4 opzioni distinte, la corretta è opts[0]')
-ok(all(q['q2']['vf'] in ('indicata', 'verificata', 'catalogo') for q in qs), 'stati di verifica ammessi')
+ok(all(q['q2']['vf'] in ('indicata', 'verificata', 'catalogo', 'documentata') for q in qs), 'stati di verifica ammessi')
 ok(all(q['q2']['vf'] != 'verificata' or any(s['u'].startswith('http') for s in q['src']) for q in qs), 'ogni «verificata» ha una fonte URL')
 ok(all(q['q2']['vf'] != 'indicata' or not any(s['u'].startswith('http') and q['q2']['vf'] == 'verificata' for s in []) for q in qs), 'indicata mai spacciata per verificata')
 ok(all(q['cat'] in ('mcu','fumetti','spider','xmen','avengers','multiverso','nonmcu','animazione','tva') for q in qs), 'categoria legacy tra le 9 originali')
