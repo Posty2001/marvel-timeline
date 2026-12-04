@@ -1,0 +1,106 @@
+# codice¦titolo¦gruppo¦sottogruppo¦N°catalogo¦anno¦mezzo¦categoria-legacy
+IM1¦Iron Man¦MCU¦F1¦045¦2008¦film¦mcu
+IH¦L'incredibile Hulk¦MCU¦F1¦049¦2008¦film¦mcu
+IM2¦Iron Man 2¦MCU¦F1¦047¦2010¦film¦mcu
+TH¦Thor¦MCU¦F1¦050¦2011¦film¦mcu
+CA1¦Captain America: Il primo Vendicatore¦MCU¦F1¦041¦2011¦film¦mcu
+AV1¦The Avengers¦MCU¦F1¦051¦2012¦film¦avengers
+IM3¦Iron Man 3¦MCU¦F2¦053¦2013¦film¦mcu
+TH2¦Thor: The Dark World¦MCU¦F2¦055¦2013¦film¦mcu
+CA2¦Captain America: The Winter Soldier¦MCU¦F2¦056¦2014¦film¦mcu
+GG1¦Guardiani della Galassia¦MCU¦F2¦058¦2014¦film¦mcu
+AV2¦Avengers: Age of Ultron¦MCU¦F2¦062¦2015¦film¦avengers
+AM1¦Ant-Man¦MCU¦F2¦063¦2015¦film¦mcu
+CW¦Captain America: Civil War¦MCU¦F3¦067¦2016¦film¦avengers
+DS¦Doctor Strange¦MCU¦F3¦070¦2016¦film¦mcu
+GG2¦Guardiani della Galassia Vol. 2¦MCU¦F3¦059¦2017¦film¦mcu
+HC¦Spider-Man: Homecoming¦MCU¦F3¦075¦2017¦film¦mcu
+RAG¦Thor: Ragnarok¦MCU¦F3¦076¦2017¦film¦mcu
+BP¦Black Panther¦MCU¦F3¦078¦2018¦film¦mcu
+IW¦Avengers: Infinity War¦MCU¦F3¦084¦2018¦film¦avengers
+AMW¦Ant-Man and the Wasp¦MCU¦F3¦085¦2018¦film¦mcu
+CM¦Captain Marvel¦MCU¦F3¦088¦2019¦film¦mcu
+EG¦Avengers: Endgame¦MCU¦F3¦089¦2019¦film¦avengers
+FFH¦Spider-Man: Far From Home¦MCU¦F3¦090¦2019¦film¦mcu
+BW¦Black Widow¦MCU¦F4¦069¦2021¦film¦mcu
+WV¦WandaVision¦MCU¦F4¦093¦2021¦serie¦mcu
+FWS¦The Falcon and the Winter Soldier¦MCU¦F4¦094¦2021¦serie¦mcu
+LK1¦Loki (stagione 1)¦MCU¦F4¦095¦2021¦serie¦mcu
+WI1¦What If...? (stagione 1)¦MCU¦F4¦096¦2021¦serie¦mcu
+SC¦Shang-Chi e la leggenda dei Dieci Anelli¦MCU¦F4¦097¦2021¦film¦mcu
+ET¦Eternals¦MCU¦F4¦098¦2021¦film¦mcu
+NWH¦Spider-Man: No Way Home¦MCU¦F4¦099¦2021¦film¦mcu
+HE¦Hawkeye¦MCU¦F4¦100¦2021¦serie¦mcu
+MK¦Moon Knight¦MCU¦F4¦101¦2022¦serie¦mcu
+MoM¦Doctor Strange nel Multiverso della Follia¦MCU¦F4¦102¦2022¦film¦mcu
+MSM¦Ms. Marvel¦MCU¦F4¦103¦2022¦serie¦mcu
+LT¦Thor: Love and Thunder¦MCU¦F4¦104¦2022¦film¦mcu
+SHL¦She-Hulk: Attorney at Law¦MCU¦F4¦105¦2022¦serie¦mcu
+WBN¦Werewolf by Night¦MCU¦F4¦106¦2022¦serie¦mcu
+WF¦Black Panther: Wakanda Forever¦MCU¦F4¦108¦2022¦film¦mcu
+QM¦Ant-Man and the Wasp: Quantumania¦MCU¦F5¦109¦2023¦film¦mcu
+GG3¦Guardiani della Galassia Vol. 3¦MCU¦F5¦110¦2023¦film¦mcu
+SI¦Secret Invasion¦MCU¦F5¦111¦2023¦serie¦mcu
+LK2¦Loki (stagione 2)¦MCU¦F5¦112¦2023¦serie¦mcu
+MR¦The Marvels¦MCU¦F5¦113¦2023¦film¦mcu
+WI2¦What If...? (stagione 2)¦MCU¦F5¦114¦2023¦serie¦mcu
+EC¦Echo¦MCU¦F5¦116¦2024¦serie¦mcu
+AAA¦Agatha All Along¦MCU¦F5¦118¦2024¦serie¦mcu
+YF1¦Your Friendly Neighborhood Spider-Man (stagione 1)¦MCU¦F5¦120¦2025¦serie¦mcu
+BNW¦Captain America: Brave New World¦MCU¦F5¦121¦2025¦film¦mcu
+BA1¦Daredevil: Born Again (stagione 1)¦MCU¦F5¦122¦2025¦serie¦mcu
+TB¦Thunderbolts*¦MCU¦F5¦123¦2025¦film¦mcu
+FFS¦I Fantastici Quattro: Gli inizi¦MCU¦F5¦125¦2025¦film¦mcu
+MCX¦MCU trasversale (Gemme, Multiverso, TVA, S.H.I.E.L.D., Fasi, crossover)¦MCU¦TR¦¦¦trasv¦mcu
+S1¦Spider-Man (2002)¦SPI¦RAIMI¦001¦2002¦film¦spider
+S2¦Spider-Man 2¦SPI¦RAIMI¦002¦2004¦film¦spider
+S3¦Spider-Man 3¦SPI¦RAIMI¦003¦2007¦film¦spider
+TA1¦The Amazing Spider-Man¦SPI¦WEBB¦004¦2012¦film¦spider
+TA2¦The Amazing Spider-Man 2¦SPI¦WEBB¦005¦2014¦film¦spider
+VN1¦Venom¦SPI¦SSU¦006¦2018¦film¦spider
+VN2¦Venom: Let There Be Carnage¦SPI¦SSU¦007¦2021¦film¦spider
+MB¦Morbius¦SPI¦SSU¦008¦2022¦film¦spider
+MW¦Madame Web¦SPI¦SSU¦009¦2024¦film¦spider
+KR¦Kraven il cacciatore¦SPI¦SSU¦010¦2024¦film¦spider
+VN3¦Venom: The Last Dance¦SPI¦SSU¦011¦2024¦film¦spider
+SV1¦Spider-Man: Un nuovo universo¦SPI¦SV¦025¦2018¦film¦spider
+SV2¦Spider-Man: Across the Spider-Verse¦SPI¦SV¦026¦2023¦film¦spider
+SPX¦Spider-Man trasversale (cinema live action)¦SPI¦TR¦¦¦trasv¦spider
+XM1¦X-Men¦XMN¦XMEN¦015¦2000¦film¦xmen
+XM2¦X2¦XMN¦XMEN¦016¦2003¦film¦xmen
+XM3¦X-Men: Conflitto finale¦XMN¦XMEN¦017¦2006¦film¦xmen
+FC¦X-Men: L'inizio¦XMN¦XMEN¦012¦2011¦film¦xmen
+DOFP¦X-Men: Giorni di un futuro passato¦XMN¦XMEN¦013¦2014¦film¦xmen
+APO¦X-Men: Apocalisse¦XMN¦XMEN¦014¦2016¦film¦xmen
+DPH¦X-Men: Dark Phoenix¦XMN¦XMEN¦020¦2019¦film¦xmen
+NM¦I nuovi mutanti¦XMN¦XMEN¦021¦2020¦film¦xmen
+DP1¦Deadpool¦XMN¦DEAD¦022¦2016¦film¦xmen
+DP2¦Deadpool 2¦XMN¦DEAD¦023¦2018¦film¦xmen
+DPW¦Deadpool & Wolverine¦XMN¦DEAD¦117¦2024¦film¦xmen
+WO¦X-Men le origini: Wolverine¦XMN¦WOLV¦018¦2009¦film¦xmen
+WV2¦Wolverine - L'immortale¦XMN¦WOLV¦019¦2013¦film¦xmen
+LG¦Logan - The Wolverine¦XMN¦WOLV¦024¦2017¦film¦xmen
+AS¦Agents of S.H.I.E.L.D.¦SER¦AOS¦057¦2013¦serie¦mcu
+DD¦Daredevil (Netflix)¦SER¦DD¦060¦2015¦serie¦mcu
+JJ¦Jessica Jones¦SER¦JJ¦061¦2015¦serie¦mcu
+LC¦Luke Cage¦SER¦LC¦068¦2016¦serie¦mcu
+IF¦Iron Fist¦SER¦IF¦072¦2017¦serie¦mcu
+PU¦The Punisher (Netflix)¦SER¦PU¦074¦2017¦serie¦mcu
+AC¦Agent Carter / The Defenders¦SER¦ACDF¦043¦2015¦serie¦mcu
+SX¦Altre serie live action Marvel¦SER¦ALTRE¦¦¦serie¦nonmcu
+BL¦Blade (trilogia)¦ALT¦BLADE¦032¦1998¦film¦nonmcu
+FF¦I Fantastici Quattro (cinema)¦ALT¦FF¦029¦2005¦film¦nonmcu
+GR¦Ghost Rider (film)¦ALT¦GR¦037¦2007¦film¦nonmcu
+DDF¦Daredevil (2003) ed Elektra¦ALT¦DDEL¦035¦2003¦film¦nonmcu
+HU¦Hulk (2003) e altri film non MCU¦ALT¦HULK¦040¦2003¦film¦nonmcu
+AX¦Altri adattamenti¦ALT¦ALTRI¦¦¦film¦nonmcu
+AN1¦X-Men: The Animated Series e X-Men '97¦ANI¦XMA¦130¦1992¦anim¦animazione
+AN2¦Spider-Man animato (serie)¦ANI¦SMA¦¦1994¦anim¦animazione
+AN3¦Avengers e serie animate Marvel recenti¦ANI¦AVA¦¦2010¦anim¦animazione
+AN4¦Guardiani, Hulk, Iron Man e altre serie animate¦ANI¦ALT¦¦¦anim¦animazione
+AN5¦Film d'animazione Marvel¦ANI¦FILM¦¦¦anim¦animazione
+CF1¦Fumetti: creatori ed età d'oro e d'argento¦FUM¦ERE¦¦¦fumetto¦fumetti
+CF2¦Fumetti: grandi eventi e saghe¦FUM¦EVE¦¦¦fumetto¦fumetti
+CF3¦Fumetti: X-Men¦FUM¦XMC¦¦¦fumetto¦fumetti
+CF4¦Fumetti: Spider-Man¦FUM¦SMC¦¦¦fumetto¦fumetti
+CF5¦Fumetti: cosmico e altro¦FUM¦ALT¦¦¦fumetto¦fumetti

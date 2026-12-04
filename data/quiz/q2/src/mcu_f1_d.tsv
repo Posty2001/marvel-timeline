@@ -1,0 +1,43 @@
+TH¦1¦X0¦th-actor¦Quale attore interpreta Thor nel primo film «Thor» (2011)?¦Chris Hemsworth¦Chris Evans¦Chris Pratt¦Liam Hemsworth¦Hemsworth è Thor dal 2011.
+TH¦2¦X0¦th-director¦Chi ha diretto «Thor» (2011)?¦Kenneth Branagh¦Joss Whedon¦Taika Waititi¦Alan Taylor¦Branagh, noto per le trasposizioni shakespeariane, firma il primo film su Thor.
+TH¦1¦P0¦th-odin¦Chi è Odino per Thor?¦Suo padre e re di Asgard¦Suo fratello¦Il suo maestro¦Il suo nemico¦Odino regna su Asgard e ha due figli: Thor e Loki.
+TH¦2¦P1¦th-loki-bio¦Qual è il vero legame di sangue tra Loki e Odino nel film?¦Loki è figlio del re dei Giganti di Ghiaccio, adottato da Odino¦Loki è figlio biologico di Odino¦Loki è un cugino di Thor¦Loki è un servo di Odino¦Loki scopre di essere nato Gigante di Ghiaccio, figlio di Laufey.
+TH¦2¦T1¦th-banish¦Perché Odino manda Thor sulla Terra senza i suoi poteri?¦Ha violato la tregua attaccando Jotunheim¦Ha ucciso un re¦Ha rubato Gungnir¦Ha tradito Asgard¦Thor e i suoi amici attaccano i Giganti di Ghiaccio e rompono la tregua.
+TH¦2¦T0¦th-earth-state¦In quale Stato americano finisce Thor dopo l'esilio?¦New Mexico¦Texas¦Nevada¦Arizona¦Thor cade vicino a Puente Antiguo, nel New Mexico.
+TH¦2¦P0¦th-jane¦Qual è il lavoro di Jane Foster nel film?¦Astrofisica¦Medico¦Giornalista¦Archeologa¦Jane studia fenomeni atmosferici e anomalie dello spazio-tempo.
+TH¦3¦P1¦th-selvig¦Chi interpreta Erik Selvig?¦Stellan Skarsgård¦Anthony Hopkins¦Mads Mikkelsen¦Idris Elba¦Skarsgård è il mentore di Jane e tornerà in «The Avengers».
+TH¦2¦W0¦th-mjolnir-power¦Quale potere ha Mjolnir nel primo «Thor»?¦Può essere sollevato solo da chi ne è degno¦Rende invisibili¦Cambia le leggi fisiche¦Teletrasporta il portatore¦Il martello è sigillato da Odino: solo un degno può sollevarlo.
+TH¦3¦W1¦th-destroyer¦Che cosa è il Distruttore inviato da Loki sulla Terra?¦Un'armatura animata da un fuoco antico¦Un mostro di ghiaccio¦Un drone S.H.I.E.L.D.¦Un cyborg Chitauri¦L'armatura difende la Camera del Tesoro di Asgard e viene attivata da Loki.
+TH¦3¦T1¦th-worthy¦Che gesto rende di nuovo degno Thor di Mjolnir?¦Si sacrifica per salvare gli umani¦Affronta Loki in duello¦Pronuncia un giuramento¦Sconfigge il Distruttore¦Offre la sua vita per fermare il Distruttore: allora il martello torna da lui.
+TH¦3¦W1¦th-bifrost¦Che cos'è il Bifrost nel film?¦Un ponte che collega Asgard agli altri mondi¦Una spada¦Un martello¦Una nave¦Heimdall lo custodisce, aprendo i varchi tra i regni.
+TH¦3¦T2¦th-finale-bridge¦Che cosa fa Thor con il Bifrost nel finale?¦Lo distrugge per fermare Loki¦Lo ripara¦Lo usa per tornare sulla Terra¦Lo consegna a Odino¦Thor spezza il ponte per impedire che Loki distrugga Jotunheim, isolandosi da Jane.
+TH¦3¦T2¦th-loki-fall¦Che cosa accade a Loki alla fine di «Thor»?¦Cade nel vuoto dopo aver lasciato la lancia di Odino¦Viene imprigionato¦Muore in battaglia¦Torna sovrano¦Dopo la rivelazione, Loki si lascia cadere nello spazio.
+TH¦2¦P1¦th-heimdall¦Quale attore interpreta Heimdall?¦Idris Elba¦Tom Hiddleston¦Josh Brolin¦Ray Stevenson¦Elba recita come guardiano del Bifrost e ritorna in vari film.
+TH¦3¦P1¦th-warriors-three¦Quali sono i Tre Guerrieri di Asgard accanto a Thor?¦Fandral, Volstagg e Hogun¦Sif, Odino e Heimdall¦Loki, Balder e Tyr¦Fandral, Skurge e Korg¦Accompagnano Thor insieme a Sif.
+TH¦3¦V1¦th-hawkeye-cameo¦Chi compare in un breve cameo a New Mexico, con arco e frecce?¦Clint Barton¦Nick Fury¦Phil Coulson¦Steve Rogers¦Barton osserva Mjolnir con l'arco puntato.
+TH¦3¦V1¦th-post-credit¦Quale oggetto studia Selvig nella scena dopo i titoli di coda?¦Il Tesseract¦Il martello¦La Gemma del Potere¦Il Guanto¦Fury mostra il Tesseract a Selvig, preludio di «The Avengers».
+TH¦2¦P1¦th-sif¦Chi è Sif?¦Una guerriera asgardiana e amica di Thor¦La madre di Thor¦La regina dei Giganti¦Una cacciatrice di taglie¦Sif è una guerriera di Asgard che sostiene Thor.
+TH¦4¦P2¦th-laufey¦Qual è il ruolo di Laufey nel film?¦Re dei Giganti di Ghiaccio¦Un vecchio mago¦Un servo di Odino¦Capo dei Dieci Anelli¦Laufey regna su Jotunheim e viene ucciso da Loki.
+TH¦4¦W2¦th-casket¦Quale reliquia asgardiana è rubata dai Giganti di Ghiaccio all'inizio del film?¦Lo Scrigno degli Antichi Inverni¦Il Cubo cosmico¦La Gemma della Realtà¦La Spada¦Lo Scrigno è la fonte del potere dei Giganti di Ghiaccio.
+TH¦3¦C1¦th-quote-hammer¦Che cosa è inciso sul martello Mjolnir?¦Chi lo solleva, se ne è degno, possiederà il potere di Thor¦Chiunque lo impugni sarà re¦Solo un dio lo solleverà¦Chi lo tocca morirà¦L'iscrizione è la promessa della scena in cui Thor non riesce a sollevarlo.
+CA1¦1¦P0¦ca1-steve-actor¦Quale attore interpreta Steve Rogers in «Captain America: Il primo Vendicatore»?¦Chris Evans¦Chris Hemsworth¦Sebastian Stan¦Chris Pine¦Evans è Cap dal 2011.
+CA1¦2¦X0¦ca1-director¦Chi ha diretto «Captain America: Il primo Vendicatore»?¦Joe Johnston¦Joe Russo¦Joss Whedon¦Jon Favreau¦Johnston ha diretto il film d'epoca ambientato nella Seconda guerra mondiale.
+CA1¦2¦P1¦ca1-erskine¦Chi è il dottor Abraham Erskine?¦Lo scienziato che crea il siero del supersoldato¦Un agente dell'Hydra¦Il padre di Steve¦Il medico di Brooklyn¦Erskine sceglie Steve perché è «un brav'uomo».
+CA1¦2¦T1¦ca1-reject¦Perché Steve Rogers è scartato all'inizio dal reclutamento?¦Per la sua salute fragile¦Per l'età¦Per la bassa vista¦Per precedenti penali¦Steve è piccolo e malaticcio, ma ritenta più volte.
+CA1¦2¦P0¦ca1-peggy¦Chi è Peggy Carter?¦Un'agente dell'intelligence britannica¦Una giornalista¦Una scienziata dell'Hydra¦La sorella di Steve¦Peggy affianca Erskine e Steve.
+CA1¦2¦P0¦ca1-bucky¦Chi è James «Bucky» Barnes?¦L'amico d'infanzia di Steve¦Un agente S.H.I.E.L.D.¦Un collega scienziato¦Il fratello di Peggy¦Bucky è soldato e migliore amico di Steve.
+CA1¦3¦T1¦ca1-howard¦Quale ruolo ha Howard Stark nel film?¦Progetta l'equipaggiamento e lo scudo di Cap¦Guida l'Hydra¦È il medico di Steve¦Capo dei Commando¦Howard costruisce l'equipaggiamento di Steve, scudo compreso.
+CA1¦3¦W1¦ca1-shield-metal¦Di quale metallo è fatto lo scudo di Captain America nel film?¦Vibranio¦Adamantio¦Acciaio¦Uru¦Howard Stark lo realizza in vibranio, che assorbe gli urti.
+CA1¦3¦T1¦ca1-hydra-leader¦Chi guida l'Hydra nella Seconda guerra mondiale?¦Johann Schmidt¦Arnim Zola¦Erskine¦Howard Stark¦Schmidt, noto come Teschio Rosso, vuole usare il Tesseract.
+CA1¦3¦X0¦ca1-schmidt-actor¦Quale attore interpreta Johann Schmidt/Teschio Rosso?¦Hugo Weaving¦Toby Jones¦Tommy Lee Jones¦Dominic Cooper¦Weaving, già Agente Smith in «Matrix», interpreta il villain.
+CA1¦3¦T1¦ca1-zola¦Chi è Arnim Zola nel film?¦Lo scienziato dell'Hydra¦Un agente di Schmidt¦Un comandante inglese¦Il padre di Peggy¦Zola costruisce armi per l'Hydra con il Tesseract.
+CA1¦2¦W0¦ca1-tesseract¦Quale oggetto potente cerca Teschio Rosso in «Captain America»?¦Il Tesseract¦Il Guanto¦Il Mantello¦Il Cubo cosmico¦Il Tesseract è un cubo energetico che contiene la Gemma dello Spazio.
+CA1¦4¦T2¦ca1-ending¦Che cosa fa Steve nel finale del film?¦Fa precipitare l'aereo dell'Hydra nell'Artico¦Distrugge il Tesseract¦Viene catturato¦Uccide Zola¦Rogers sacrifica se stesso: l'aereo si schianta e lui resta congelato.
+CA1¦3¦T2¦ca1-wake¦Dove si risveglia Steve Rogers dopo il lungo sonno?¦A New York, nel 2011¦A Londra¦A Brooklyn nel 1945¦A Washington¦Si ritrova in una stanza S.H.I.E.L.D. e scappa a Times Square.
+CA1¦3¦V1¦ca1-fury-end¦Chi dà il benvenuto a Steve nel XXI secolo?¦Nick Fury¦Phil Coulson¦Tony Stark¦Peggy Carter¦Fury gli dice che ha dormito per quasi 70 anni.
+CA1¦4¦P2¦ca1-bucky-fall¦Come sembra morire Bucky nel film?¦Cade da un treno sulle Alpi¦Muore in un'esplosione¦È ucciso da Schmidt¦Muore in battaglia¦Steve vede Bucky precipitare nel vuoto dal treno dell'Hydra.
+CA1¦3¦T1¦ca1-tour¦Che attività svolge Steve in patria prima di partire per il fronte?¦Si esibisce in spettacoli teatrali di propaganda¦Lavora a Stark Industries¦Fa il pilota¦Insegna alle scuole¦Cap è usato come testimonial per vendere buoni di guerra.
+CA1¦3¦T1¦ca1-rescue¦Dove salva Steve il battaglione di Bucky?¦In una base dell'Hydra a Azzano¦Sulle Alpi¦A Berlino¦A Londra¦Steve entra in territorio nemico e libera i prigionieri.
+CA1¦4¦X0¦ca1-tommy¦Quale attore interpreta il colonnello Chester Phillips?¦Tommy Lee Jones¦Stanley Tucci¦Hugo Weaving¦Dominic Cooper¦Il colonnello è un ufficiale scettico verso Steve.
+CA1¦4¦V1¦ca1-commandos¦Come si chiama il gruppo scelto di soldati che accompagna Steve?¦Howling Commandos¦Winter Soldiers¦Avengers¦Strike Team¦I Commando Ululanti operano con Cap contro l'Hydra.
+CA1¦3¦C1¦ca1-quote-all-day¦Quale frase pronuncia Steve quando viene picchiato?¦«Posso farlo tutto il giorno»¦«Non mi arrendo»¦«Sono di Brooklyn»¦«Devo raggiungere Bucky»¦È la frase simbolo di Steve fin dal primo film.
