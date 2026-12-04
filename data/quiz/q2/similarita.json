@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "accettate_distinte": 31,
- "domande": 752,
+ "accettate_distinte": 34,
+ "domande": 787,
  "A_esatti": [],
  "B_semantici": [],
  "C_concettuali": [],
@@ -86,6 +86,10 @@
     9
    ],
    [
+    "SPI:Venom",
+    9
+   ],
+   [
     "XMN:Deadpool",
     9
    ],
@@ -95,10 +99,6 @@
    ],
    [
     "MCU:Man",
-    8
-   ],
-   [
-    "MCU:Scott",
     8
    ]
   ],

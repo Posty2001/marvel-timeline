@@ -3454,8 +3454,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-0c00e32a": {
+"k": "d-vn3-sadie",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-0c9a7786": {
 "k": "vn1-riot",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-0ddcd47a": {
+"k": "d-vn3-actor",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3464,8 +3474,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-0f04f248": {
+"k": "d-vn3-release",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-1304a0a1": {
 "k": "s2-powers-loss",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-177aa870": {
+"k": "d-vn3-chen",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3481,6 +3501,16 @@
 },
 "Q2-SPI-1e11a1e9": {
 "k": "w2-sv1-city",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-1ead7b6b": {
+"k": "d-vn3-sacrifice",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-223e2943": {
+"k": "d-vn3-imperium",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3569,6 +3599,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-477941e1": {
+"k": "d-vn3-strickland",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-47820ab9": {
+"k": "d-vn3-credits",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-48cf55e0": {
 "k": "s1-bridge",
 "motivo": "",
@@ -3584,8 +3624,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-4d9f1d3e": {
+"k": "d-vn3-statue",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-51df1906": {
 "k": "d-mw-end",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-586d1b97": {
+"k": "d-vn3-suspect",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3649,6 +3699,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-6bb7fd36": {
+"k": "d-vn3-xenophage",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-6c440344": {
 "k": "d-mw-actor",
 "motivo": "",
@@ -3676,6 +3731,11 @@
 },
 "Q2-SPI-7c46d516": {
 "k": "d-kr-stampede",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-7eded0f2": {
+"k": "d-vn3-lift",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3794,6 +3854,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-a55bf27c": {
+"k": "d-vn3-codex",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-a7a9848a": {
+"k": "d-vn3-teddy",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-a86e8722": {
 "k": "vn1-drake",
 "motivo": "",
@@ -3829,6 +3899,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-b7243c79": {
+"k": "d-vn3-knull",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-b7eb59ea": {
+"k": "d-vn3-mulligan",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-b94834b4": {
 "k": "d-kr-nikolai",
 "motivo": "",
@@ -3846,6 +3926,11 @@
 },
 "Q2-SPI-bee04876": {
 "k": "s1-uncle",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-bf382010": {
+"k": "d-vn3-start",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3944,6 +4029,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-ebaa3658": {
+"k": "d-vn3-expunge",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-ed295a2b": {
 "k": "w3-spx-watts",
 "motivo": "",
@@ -3988,6 +4078,11 @@
 "k": "q2g-rival-william-stryker-c1937",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-XMN-01c52f4c": {
+"k": "d-nm-dani-power",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-XMN-02ab30e8": {
 "k": "q2g-famig-laura-x-23-be9d3",
@@ -4034,6 +4129,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-23b41d04": {
+"k": "d-nm-dani",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-25196dff": {
 "k": "dpw-void",
 "motivo": "",
@@ -4054,10 +4154,20 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-37aaa48b": {
+"k": "d-nm-tornado",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-37db7d02": {
 "k": "apo-end",
 "motivo": "La risposta è contenuta nel titolo dell'opera («Apocalisse»)",
 "stato": "ritirata"
+},
+"Q2-XMN-3df76e72": {
+"k": "d-nm-order",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-XMN-41511a51": {
 "k": "dph-vuk",
@@ -4079,6 +4189,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-48ff9677": {
+"k": "d-nm-bear",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-4953ce08": {
 "k": "q2g-mento-jean-grey-fenice-c62ed",
 "motivo": "",
@@ -4091,6 +4206,11 @@
 },
 "Q2-XMN-51f91acb": {
 "k": "xm1-rogue",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-5292f13c": {
+"k": "d-nm-cast",
 "motivo": "",
 "stato": "attiva"
 },
@@ -4139,8 +4259,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-60146c6f": {
+"k": "d-nm-xmen",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-6220e57c": {
 "k": "xm2-stryker",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-641a8428": {
+"k": "d-nm-rahne",
 "motivo": "",
 "stato": "attiva"
 },
@@ -4166,6 +4296,11 @@
 },
 "Q2-XMN-86a97fb9": {
 "k": "xm3-xavier",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-8e233d28": {
+"k": "d-nm-barrier",
 "motivo": "",
 "stato": "attiva"
 },
@@ -4229,6 +4364,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-a379b1b3": {
+"k": "d-nm-essex",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-ab7c6a97": {
 "k": "w2-xm1-school",
 "motivo": "",
@@ -4254,6 +4394,11 @@
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-XMN-ba3a4453": {
+"k": "d-nm-roberto",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-bb9da52c": {
 "k": "q2g-partn-wade-wilson-deadpool-8e35f",
 "motivo": "",
@@ -4261,6 +4406,16 @@
 },
 "Q2-XMN-bcc7defe": {
 "k": "apo-horsemen",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-c33450d6": {
+"k": "d-nm-lockheed",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-c7c95d3a": {
+"k": "d-nm-kill",
 "motivo": "",
 "stato": "attiva"
 },
@@ -4319,6 +4474,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-dedc2283": {
+"k": "d-nm-sam",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-e3e91d35": {
 "k": "xm1-magneto",
 "motivo": "",
@@ -4326,6 +4486,11 @@
 },
 "Q2-XMN-e4b5de46": {
 "k": "w2-lg-canada",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-e509b3a2": {
+"k": "d-nm-illyana",
 "motivo": "",
 "stato": "attiva"
 },
@@ -4349,10 +4514,20 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-f02fcc8f": {
+"k": "d-nm-smiling",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-f04334c3": {
 "k": "q2g-partn-vanessa-8afb5",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-XMN-f1d5db17": {
+"k": "d-nm-reyes",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-XMN-f53315d8": {
 "k": "wv2-silver",

@@ -1,14 +1,14 @@
 {
  "conteggi": {
-  "concetti_unici": 752,
-  "domande": 752,
-  "fonti_url": 90,
-  "id_emessi": 876,
+  "concetti_unici": 787,
+  "domande": 787,
+  "fonti_url": 125,
+  "id_emessi": 911,
   "id_ritirati": 124,
   "per_diff": {
-   "1": 222,
-   "2": 309,
-   "3": 186,
+   "1": 234,
+   "2": 325,
+   "3": 193,
    "4": 35
   },
   "per_gruppo": {
@@ -17,8 +17,8 @@
    "FUM": 18,
    "MCU": 475,
    "SER": 49,
-   "SPI": 109,
-   "XMN": 65
+   "SPI": 127,
+   "XMN": 82
   },
   "per_opera": {
    "AAA": 3,
@@ -92,7 +92,7 @@
    "MSM": 2,
    "MW": 17,
    "MoM": 5,
-   "NM": 1,
+   "NM": 18,
    "NWH": 5,
    "PU": 4,
    "QM": 3,
@@ -114,7 +114,7 @@
    "TH2": 14,
    "VN1": 4,
    "VN2": 2,
-   "VN3": 1,
+   "VN3": 19,
    "WBN": 6,
    "WF": 5,
    "WI1": 3,
@@ -158,25 +158,25 @@
    "SER.LC": 5,
    "SER.PU": 4,
    "SPI.RAIMI": 33,
-   "SPI.SSU": 45,
+   "SPI.SSU": 63,
    "SPI.SV": 13,
    "SPI.TR": 3,
    "SPI.WEBB": 15,
    "XMN.DEAD": 17,
    "XMN.WOLV": 10,
-   "XMN.XMEN": 38
+   "XMN.XMEN": 55
   },
   "per_tema": {
    "C": 7,
-   "P": 290,
-   "T": 299,
+   "P": 304,
+   "T": 319,
    "V": 48,
    "W": 67,
-   "X": 41
+   "X": 42
   },
   "per_verifica": {
    "catalogo": 3,
-   "documentata": 34,
+   "documentata": 69,
    "indicata": 659,
    "verificata": 56
   },
