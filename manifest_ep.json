@@ -1,6 +1,9 @@
 {
- "data": "2026-12-04T11:07:55Z",
+ "data": "2026-12-04T14:25:36Z",
  "serie": 26,
- "episodi": 100,
- "errori": []
+ "episodi": 786,
+ "errori": [
+  "parse fallito: List of Guardians of the Galaxy (TV series) episodes",
+  "parse fallito: List of Iron Man: The Animated Series episodes"
+ ]
 }
