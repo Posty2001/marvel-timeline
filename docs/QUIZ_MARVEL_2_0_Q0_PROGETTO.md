@@ -1,8 +1,35 @@
 # Quiz Marvel 2.0 — Macro-fase 6 · Q0 «Analisi, progetto e pianificazione»
 
-Data 04/12/2026 · Stato: **SOLO ANALISI E PROGETTAZIONE — nessuna riga dell'app modificata.** Nessuna voce di questo documento è approvata finché l'utente non la approva (sezione 14). Non «completata».
+Data 04/12/2026 · Revisione 2 (decisioni dell'utente recepite, 04/12 00:52). Stato: **Q0 approvata nell'architettura generale con le decisioni della sezione 0; Q1 in esecuzione; Q2 NON avviare.** Le voci della sezione 0.3 restano da approvare. Non «completata».
 
 Fonti: `01_PROGETTO_Q0.md` (pacchetto utente), `quiz/index.html` (misurato nel codice), `missioni2/`, `tools/friends/`, `sw.js`, roadmap, CLAUDE.md, skill TVA (architecture, data-guardian, gamification, design-system, performance, marvel-knowledge, release). Anteprime: `docs/quiz2/anteprima_q0.html`, `docs/quiz2/ruota_q0.html`.
+
+---
+
+## 0. Decisioni dell'utente (04/12/2026) — recepite in questa revisione
+
+### 0.1 Approvate
+| ID | Decisione approvata | Dove si applica |
+|---|---|---|
+| D1 | 3.000+ domande editoriali (concetti distinti) · **5.000+ concetti giocabili distinti complessivi** (concilia la roadmap con Q0; concetti condivisi tra banca editoriale e generatore **non si sommano due volte**) · 10.000+ fatti strutturati verificati · 500+ profili indizi. Politica db9 invariata; nessuna fonte singola generica presentata come verifica completa; contenuti non verificati in staging/archivio senza cancellare ID né invalidare progressi; **il Quiz non deve diventare inutilizzabile durante la transizione**; Misto S30/P20/W15/V15/M15/X5 con correzione di Allenamento e della sottorappresentazione di Animazione e Non MCU | Q2 |
+| D2–D3 | Chiave `tvaquiz-v2`, modularizzazione additiva, vecchia UI come fallback; **una sola fonte canonica dei nuovi progressi**, nessuna divergenza tra i due salvataggi, nessun progresso del fallback perso; migrazione idempotente e recuperabile | **Q1 (eseguita)** |
+| D4 | Idonee alla Missione Quiz: Partita rapida ≥10 domande, Allenamento ordinario, Ascesa, Ruota, Duelli, Campagna. Escluse: Sopravvivenza, ripasso mirato degli errori, Giornaliera, Prove Supreme, partite <10. Restano soglia 80 %, partita completata, conteggio univoco; collegamenti M0–M5.2b intatti; nessuna nuova fonte di XP | **Q1 (eseguita)** + Q3 |
+| D5 | Modifiche minime ai moduli congelati per integrare Quiz v2 nel sistema TVA; nessun backup separato; verifica di TUTTI i punti di import/export/sync/ripristino; IndexedDB ammesso per lo storico esteso ma i dati personali devono stare nel backup generale (un estratto parziale non basta); test di migrazione, rollback, backup vecchi, sync divergente, duplicati, ricompense; nessun progresso perso dopo rollback; generatore e cataloghi legacy dei duelli Friends preservati | **Q1 (eseguita)** |
+| D6 | Gradi interni del Quiz approvati, chiaramente distinti dai ranghi Tessera; nessuna duplicazione di identità o progressione generale | Q6 |
+| D8 | Integrazione in SOLA LETTURA con Timeline ed Episodes; tre opzioni: contenuti già visti · spoiler moderati · nessuna restrizione; prudenza con domande senza collegamenti certi e con pool insufficienti; fumetti con controllo dedicato fino alla Comics Library | Q3 |
+| D9 | 12 formati (scelta multipla, vero/falso, ordinamento, indizi, associazione, risposte multiple corrette, intruso, citazioni, identificazione universo, personaggio e artefatto, varianti, ricostruzione eventi); distinguere meccaniche di interazione da tipologie tematiche; i 60 trofei saranno progettati e approvati in Q6 | Q3, Q6 |
+| D10 | Gioca, Campagna, Collezione, Statistiche; **Regole accessibili dalle impostazioni e dalle rispettive modalità, non nascoste nella Collezione** | Q7 |
+| D11–D12 | Riferimento M5.2; direzione meccanica della Ruota preferita ma grafica finale da approvare; motore, animazione, probabilità degli eventi (18 % e 10 %), persistenza e accessibilità preservati integralmente | Q3, Q7 |
+| Campagna | 90 livelli (45 principali + 45 facoltativi): +37 opzionali agli 8 esistenti; ID originali immutabili, nessuno sblocco revocato, nessun livello nuovo obbligatorio; 9 Prove Supreme × 3 atti con soglie originali | Q4–Q5 |
+
+### 0.2 Non approvata: formula Carriera (D7)
+La formula «risposte corrette + bonus vittoria + tetto giornaliero rigido» è **respinta**. Alternativa preliminare indicata dall'utente (valori NON definitivi, nessuna implementazione prima dell'approvazione in Q6): nuovo concetto Principiante +1 / Intermedia +2 / Esperto +3 / Leggenda +4 · errore realmente consolidato +2 · primo completamento livello +5 · prima Prova Suprema +25 · prima medaglia d'oro per Prova +15 · prima vittoria Leggenda +30 · ripetizione di concetti già padroneggiati: nessun PC. Simulazione nella sezione 10 (strumento `tools/quiz_q0_sim_carriera.py`).
+
+### 0.3 Ancora da approvare (nessuna decisione presa)
+1. **D7**: interpretazione dei bonus «prima Prova / primo oro / prima Leggenda» (per ciascuna delle 9 Prove, ipotesi della simulazione, oppure una sola volta in assoluto); definizione di «concetto padroneggiato» e di «errore realmente consolidato» (proposte in sezione 10); scala delle soglie degli otto gradi.
+2. **D9**: classificazione dei 12 formati in meccaniche e tipologie (proposta in sezione 4.1) e quali formati arrivano in Q3.
+3. **D8**: comportamento esatto per domande senza collegamento certo e per pool insufficienti (proposta: escluse in «già visti»; avviso e fallback guidato se il pool scende sotto la soglia).
+4. **Q1**: nessuna decisione bloccante; scelta dell'identificativo delle modalità «rapida»/«ascesa» (riservati nella whitelist D4) da confermare in Q3.
 
 ---
 
@@ -73,7 +100,7 @@ Legenda: **L** = esistente da preservare · **N** = nuovo richiesto dal pacchett
 | R14 | 12 formati proposti (distinguere interazione da tema) | N | Q3 | elenco formati completo del pacchetto: **?** vedi D9 |
 | R15 | Campagna 90 livelli (45 + 45), stelle 8/9/10 su 10 | N | Q4 | 37 nuovi opzionali |
 | R16 | 9 mondi + Prove Supreme 9×3 atti, bronzo 70 / argento 85 / oro 95, Leggenda da 85 | N | Q5 | regole atto-per-atto attuali da mantenere |
-| R17 | Carriera 8 gradi in Punti Carriera (0/100/250/500/850/1300/1900/2500) | N | Q6 | formula PC **non specificata** → proposta §9 |
+| R17 | Carriera 8 gradi in Punti Carriera | N | Q6 | D7: formula preliminare dell'utente in simulazione (§10); soglie da ricalibrare (×2 candidata); NON implementare |
 | R18 | 60 nuovi trofei (12/8/10/9/6/5/5/5) | N | Q6 | elenco da approvare (§8) |
 | R19 | Maestria per categoria, registro errori con ripetizione spaziata locale | N | Q3/Q6 | |
 | R20 | Ruota 2.0: rAF, 5,2 s, 5–6 giri, easing, tick, lampadine, audio opz., esito allineato, ×2 e 50/50, persistenza prima dell'animazione, reduced motion | N/L | Q3 | quasi tutto già esistente |
@@ -89,7 +116,7 @@ Legenda: **L** = esistente da preservare · **N** = nuovo richiesto dal pacchett
 
 ## 4. Progetto tecnico
 
-**Principio: strangler additivo.** `quiz/index.html` resta il fallback funzionante; il nuovo codice vive in `quiz2/` (lazy) e si attiva per preferenza (`tvaquiz-ui=v2`), come per Atlas.
+**Principio: strangler additivo con fonte canonica unica (D2–D3, realizzato in Q1).** `quiz/index.html` resta il fallback funzionante; il nuovo codice vive in `quiz2/` (lazy) e si attiva per preferenza (`tvaquiz-ui=v2`), come per Atlas.
 
 ```
 quiz/index.html            (invariato fino a Q7; riga additiva di bootstrap lazy)
@@ -100,9 +127,9 @@ quiz2/data/<categoria>.json (shard lazy; indice leggero)
 quiz2/data/legacy-duel.json (congelato: generatore duelli Friends)
 ```
 
-- **Salvataggio v2**: chiave nuova `tvaquiz-v2` (+ `-bak`), campi versionati; **`tvaquiz-lab-v1` non viene mai riscritta da migrazioni**, solo letta; migrazione = copia derivata, idempotente (chiave `mig:1`), con test prima/dopo su profili vuoto/medio/pieno/corrotto, rollback = ignorare v2.
+- **Salvataggio (REALIZZATO in Q1)**: `tvaquiz-lab-v1` = fonte canonica di tutto ciò che ha già una forma legacy (statistiche, stelle, medaglie, titoli, sigilli, serie, duelli, partita in corso, impostazioni; scritta da entrambe le UI); `tvaquiz-v2` = fonte canonica dei SOLI progressi nuovi (archivio storico esteso + registro permanente). Nessun dato in due copie ⇒ nessuna divergenza; il rollback non perde nulla. v1 non viene mai riscritta dalla migrazione; copia di sicurezza pre-migrazione `tvaquiz-v2-pre` (una sola volta, locale, rimossa da «Resetta tutto»). Dettagli in `docs/QUIZ_MARVEL_2_0_Q1_REPORT.md`.
 - **Ponte Missioni (transitorio)**: finché D5 non è deciso, `quiz2` continua ad aggiornare in modo additivo i campi attesi di `tvaquiz-lab-v1` (`stats.hist`, `campaign.levels`, `daily`) tramite un adattatore con whitelist; nessun nuovo campo in v1.
-- **Backup/sync**: v2 non è nei profili esportati oggi. Opzioni in D5: (a) eccezione minima autorizzata a `missioni2/core.js` + riga in `PROFILE_OBJ_KEYS` (come M0 per Atlas/Tessera); (b) modulo nuovo di backup Quiz proprio (come Arcade). Raccomandazione: (a), con test di round-trip.
+- **Backup/sync (REALIZZATO in Q1)**: `quizV2` entra in `PROFILE_OBJ_KEYS` con validatore e protezione propri in `quiz2/core.js` (nessuna modifica a `missioni2/core.js`; unica modifica a un modulo congelato: whitelist D4 in `missioni2/segnali.js`). Backup, import, ripristino, sync, copia automatica e reset passano tutti dallo stesso canale.
 - **IndexedDB**: valutato solo per lo **storico esteso** e gli shard dati in cache; mai come unica copia dei progressi (le Missioni leggono localStorage). Quota/corruzione: fallback automatico a localStorage, nessun blocco.
 - **Dati**: shard per categoria, hash di contenuto, lazy-load, nessun `JSON.parse` >1 MB all'avvio; ID domande immutabili (alias per quelle sostituite).
 - **Friends**: `legacyDuel` e banca duelli congelati e coperti da test di riproducibilità (stesso seed → stesse domande, byte per byte).
@@ -110,10 +137,16 @@ quiz2/data/legacy-duel.json (congelato: generatore duelli Friends)
 - **SW/pacchetto**: manifest precache quiz2, allowlist runtime, `cold_offline_check`.
 - **Sicurezza**: nessun `innerHTML` da dati, whitelist in `sane()`, codice duello validato, nessuna rete nuova.
 
+### 4.1 Formati: meccaniche di interazione e tipologie tematiche (PROPOSTA di classificazione, D9 da confermare in Q3)
+| Meccaniche (come si risponde) | Tipologie tematiche (che cosa si chiede) |
+|---|---|
+| Scelta multipla · Vero/falso · Ordinamento · Associazione · Risposte multiple corrette · Intruso · Indizi progressivi | Citazioni · Identificazione universo · Personaggio e artefatto · Varianti · Ricostruzione eventi (usa la meccanica Ordinamento) |
+Ogni domanda avrà una meccanica e, se serve, una tipologia: la tipologia guida la selezione per concetto, la meccanica guida l'interfaccia. Oggi nel motore esistono: scelta multipla, vero/falso, riempimento, numerico, associazione, ordinamento, linea del tempo, «chi sono», intruso.
+
 ---
 
 ## 5. Valutazione IndexedDB (decisione tecnica proposta)
-Sì per: cache shard e storico oltre i limiti legacy. No per: progressi primari, ricompense, segnali Missioni. Motivo: C2/C3 e la regola «dati personali mai persi» (un solo punto di guasto sarebbe peggiore). Esportazione/importazione includono comunque l'estratto compatto in localStorage.
+**Decisione D5 recepita.** In Q1 NON si usa IndexedDB: l'archivio storico (fino a 8.000 partite ≈ 320 KB) sta in `tvaquiz-v2` (localStorage) ed entra per intero nel backup generale. IndexedDB potrà ospitare uno storico più grande o gli shard dati in cache solo se, nella stessa fase, l'esportazione/importazione/sync includono l'INTERO contenuto (non un estratto) e il fallback a localStorage è testato; i segnali delle Missioni continuano a leggere localStorage. Quota/corruzione: nessun blocco, nessuna perdita.
 
 ---
 
@@ -164,16 +197,16 @@ Differenza dichiarata: la richiesta «5–6 giri» è già soddisfatta (5 o 6). 
 **Selezione (200 partite seed fisso)**: bilanciamento Misto rispetta le quote (S30 P20 W15 V15 M15 X5); nessuna ripetizione di concetto nella stessa partita (0 duplicati); dopo 4.000 partite 1.405 di 3.615 istanze viste → il pool attuale si esaurisce per i giocatori assidui (motivo per Q2).
 **Allenamento attuale** non bilanciato (X 62 %): da correggere in Allenamento 2.0.
 **Durata Campagna (ipotesi 4 min/livello, 12 min/Prova)**: principali 45×4 + 9×12 = **288 min**; con 45 opzionali **468 min** (~8 h).
-**Carriera (proposta di formula, NON approvata)**: PC = risposte corrette + 5 se partita vinta (≥10 domande, ≥80 %); tetto giornaliero 80 PC (anti-farming); partita da 10 domande ≈ 4 min.
+**Carriera — formula PRELIMINARE indicata dall'utente (D7, 04/12; valori non definitivi).** Modello del giocatore e parametri = ipotesi (strumento `tools/quiz_q0_sim_carriera.py`, 120 giocatori simulati per profilo, 85 % di giorni attivi, 0,4 min/domanda, probabilità di risposta corretta 93/85/75/55 % per Principiante/Intermedia/Esperto/Leggenda, **75 % di concetti nuovi finché ne restano — ipotesi non ancora misurata sul motore reale**, 90 livelli a ~1 ogni 2 giorni attivi, una nuova Prova ogni ~9 giorni dopo 20 giorni; bonus Prova/oro/Leggenda interpretati PER CIASCUNA delle 9 Prove). «Padroneggiato» = risposta corretta in un giorno successivo alla prima; «errore consolidato» = risposta corretta in un giorno successivo all'ultimo errore (+2 una volta per concetto). Deduplica: unità = concetto (`tag||id`), PC una sola volta per concetto.
 
-| Profilo | PC/giorno | Ricercatore | Archivista | Maestro | Onnisciente |
-|---|---|---|---|---|---|
-| 10 min/g, 70 % | 17,5 | 6 gg | 15 gg | 75 gg | 143 gg |
-| 15 min/g, 80 % | 48,8 | 3 gg | 6 gg | 27 gg | 52 gg |
-| 30 min/g, 85 % | 80 (tetto) | 2 gg | 4 gg | 17 gg | 32 gg |
+| Soglie | Giorni mediani a **Onnisciente** (pool 5.000 concetti) 10 / 20 / 45 min al giorno | Note |
+|---|---|---|
+| attuali 0/100/250/500/850/1.300/1.900/2.500 | **73 / 39 / 18** | troppo rapido: in 2,5 mesi a soli 10 min/giorno |
+| ×2 (0/200/500/1.000/1.700/2.600/3.800/5.000) | 148 / 79 / 36 | candidata: 5 mesi casual, ~1 mese intenso |
+| ×3 (0/300/750/1.500/2.550/3.900/5.700/7.500) | 225 / 119 / 55 | con pool 3.000 solo il 28–80 % lo raggiunge (saturazione): serve il pool a 5.000 |
+Lettura: con questa formula i PC maturano soprattutto dai concetti nuovi, quindi la progressione dipende dal ritmo con cui il motore propone concetti non ancora visti e non dalla ripetizione (nessun grind da ripetizione); i tempi sono indipendenti dalla dimensione del pool finché il pool non si esaurisce. Le soglie attuali, pensate per la formula respinta, sono troppo basse; si propone ×2 come punto di partenza e di vincolare «Onnisciente» anche a un oro in Prove Supreme. **Nulla è implementato; decisione in Q6 dopo misurazione del tasso reale di concetti nuovi.**
 
-Lettura: con tetto 80 PC il grado massimo è raggiungibile in ~1 mese da un giocatore intenso → proposta di legare Onnisciente anche a un oro in Prove Supreme (D7). Tutti i numeri sono ipotesi da calibrare con il collaudo.
-**Anti-farming**: PC solo da partite valide, tetto giornaliero, nessuna ripetizione della stessa partita (`counted`), nessuna modalità di allenamento ripetibile a PC pieni.
+**Anti-farming**: PC una sola volta per concetto e per livello/prova (registro permanente idempotente `led`), nessun tetto giornaliero rigido, ripetizioni di concetti padroneggiati = 0 PC.
 
 ---
 
@@ -212,21 +245,5 @@ Regressioni sempre eseguite: `tessera_t0_test.py`, censimento, suite Missioni M0
 
 ---
 
-## 14. Decisioni ancora da approvare (nessuna è presa)
-
-| ID | Decisione | Mia raccomandazione |
-|---|---|---|
-| D1 | Cosa si conta come «domanda editoriale» (concetto vs istanza) e quale obiettivo vale (3.000 del pacchetto vs 5.000 della roadmap) | concetti verificati; 3.000 come obiettivo, misurato per categoria |
-| D2 | Chiave nuova `tvaquiz-v2` con `tvaquiz-lab-v1` intatto | sì |
-| D3 | Skin v2 con attivazione per preferenza (strangler), vecchia UI come fallback fino all'approvazione | sì |
-| D4 | Quali nuove modalità valgono per la Missione Quiz | Rapida 10/20/30 e Ascesa sì; Allenamento, Sopravvivenza no |
-| D5 | Backup/sync di v2: eccezione minima a `missioni2/core.js` + chiave profilo, oppure backup Quiz proprio | eccezione minima con test round-trip |
-| D6 | Nomi dei titoli e coordinamento con i ranghi Tessera | prefisso «Quiz:» o nomi distinti |
-| D7 | Formula PC, tetto giornaliero, requisito oro Prove per «Onnisciente» | formula §10 da calibrare |
-| D8 | Lettura in sola lettura della modalità spoiler dell'app | sì, opzionale |
-| D9 | Elenco definitivo dei 12 formati e dei 60 trofei (il pacchetto li fissa come «proposti», non nominali) | lista nominale in Q3/Q6 |
-| D10 | Posizione di «Regole» (scheda propria vs dentro Collezione) | dentro Collezione |
-| D11 | Approvazione della direzione grafica dell'anteprima e dell'arancio→oro del pulsante Ruota | da valutare sulle anteprime |
-| D12 | Probabilità degli eventi della Ruota invariate (18 % / 10 %) | invariate |
-
-**Non ho avviato né implementato nulla. Attendo la tua approvazione di Q0 (e le decisioni D1–D12) prima di toccare l'app.**
+## 14. Stato delle decisioni (aggiornato 04/12/2026)
+Vedi la sezione 0: D1–D6, D8–D12 e Campagna approvate (con le precisazioni indicate); **D7 non approvata** (alternativa in simulazione); restano da approvare i punti della sezione 0.3. Q1 è stata eseguita senza richiedere decisioni aggiuntive; **Q2 non parte prima dell'approvazione di Q1.**

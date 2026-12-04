@@ -91,7 +91,9 @@
     return c;
   }
   function visitedUnis(esp, M) { var o = {}; Object.keys(esp).forEach(function (id) { var v = M.voci[id]; if (v && v.u) o[v.u] = 1; }); return o; }
-  function validaQuiz(g) { return g && g.mode !== 'giornaliera' && g.mode !== 'boss' && g.n >= 10 && g.ok / g.n >= 0.8; }
+  /* Q1 (D4, 04/12): elenco ESPLICITO delle modalità valide (stesso insieme di quiz2/core.js ELIGIBLE_MODES; allineamento verificato da tests/q1_core_test.js). Per i dati esistenti il risultato è identico a prima (tutte le modalità attuali tranne giornaliera/boss); le modalità nuove (Sopravvivenza, ripasso mirato…) non contano mai per errore. */
+  var QUIZ_MODI = { sfida: 1, categoria: 1, misto: 1, allenamento: 1, ruota: 1, duello: 1, cpu: 1, campagna: 1, rapida: 1, ascesa: 1 };
+  function validaQuiz(g) { return !!g && Object.prototype.hasOwnProperty.call(QUIZ_MODI, g.mode) && g.n >= 10 && g.ok / g.n >= 0.8; }
 
   /* ---------- eventi: differenze tra due letture (solo-crescita) ---------- */
   function eventi(a, c, st) {
