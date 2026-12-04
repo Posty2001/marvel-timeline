@@ -576,3 +576,4 @@ Collaudo su dispositivo reale confermato dall'utente. Riferimento: build `202612
 
 
 - 04/12/2026 · Quiz Marvel 2.0 · Q2 Database Expansion Quiz · build `20261204-1800-q2b` · IN TEST, NON approvata, NON completata · 726/3.100 domande, 726 concetti, 31 profili, 212 relazioni verificate + 4 dal pilota web (obiettivi NON ridimensionati; revisione, anti-ripetizione A–E, copertura 13 dimensioni, difficoltà 30/40/25/5 euristica, simulazione regole Q3) · ZIP `NETLIFY_TEST_20261204-1800-q2b.zip` · report `docs/QUIZ_MARVEL_2_0_Q2_REPORT.md` · Q3 non avviata.
+- 04/12/2026 · Quiz Marvel 2.0 · Modifica D11 (decisione dell'utente) · la Ruota del Multiverso attuale è il riferimento estetico DEFINITIVO; restyling meccanico annullato; grafica, colori, simboli, animazioni, effetti sonori e meccaniche preservati; ritocchi solo marginali e preventivamente approvati · nessun intervento sulla Ruota ora, Q2 non interrotta.

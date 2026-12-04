@@ -20,7 +20,7 @@ Fonti: `01_PROGETTO_Q0.md` (pacchetto utente), `quiz/index.html` (misurato nel c
 | D8 | Integrazione in SOLA LETTURA con Timeline ed Episodes; tre opzioni: contenuti già visti · spoiler moderati · nessuna restrizione; prudenza con domande senza collegamenti certi e con pool insufficienti; fumetti con controllo dedicato fino alla Comics Library | Q3 |
 | D9 | 12 formati (scelta multipla, vero/falso, ordinamento, indizi, associazione, risposte multiple corrette, intruso, citazioni, identificazione universo, personaggio e artefatto, varianti, ricostruzione eventi); distinguere meccaniche di interazione da tipologie tematiche; i 60 trofei saranno progettati e approvati in Q6 | Q3, Q6 |
 | D10 | Gioca, Campagna, Collezione, Statistiche; **Regole accessibili dalle impostazioni e dalle rispettive modalità, non nascoste nella Collezione** | Q7 |
-| D11–D12 | Riferimento M5.2; direzione meccanica della Ruota preferita ma grafica finale da approvare; motore, animazione, probabilità degli eventi (18 % e 10 %), persistenza e accessibilità preservati integralmente | Q3, Q7 |
+| D11–D12 | Riferimento M5.2; **D11 MODIFICATA (04/12): la Ruota del Multiverso attuale è il riferimento estetico DEFINITIVO, restyling meccanico annullato** (grafica, colori, simboli, animazioni, effetti sonori e meccaniche originali preservati; solo ritocchi marginali preventivamente approvati); motore, animazione, probabilità degli eventi (18 % e 10 %), persistenza e accessibilità preservati integralmente | Q3, Q7 |
 | Campagna | 90 livelli (45 principali + 45 facoltativi): +37 opzionali agli 8 esistenti; ID originali immutabili, nessuno sblocco revocato, nessun livello nuovo obbligatorio; 9 Prove Supreme × 3 atti con soglie originali | Q4–Q5 |
 
 ### 0.2 Formula Carriera (D7): direzione e bonus decisi (04/12 01:48), implementazione in Q6
@@ -255,3 +255,6 @@ Regressioni sempre eseguite: `tessera_t0_test.py`, censimento, suite Missioni M0
 
 ## 14. Stato delle decisioni (aggiornato 04/12/2026)
 Vedi la sezione 0: D1–D6, D8–D12 e Campagna approvate (con le precisazioni indicate); **D7 non approvata** (alternativa in simulazione); restano da approvare i punti della sezione 0.3. Q1 è stata eseguita senza richiedere decisioni aggiuntive; Q1.1 recepisce la revisione tecnica del 04/12 01:48 (storico scalabile, registro senza tetto, `gid`, capacità/quota/corruzione, D7 bonus, KNOWN_FAILS); **Q2 non parte prima dell'approvazione di Q1/Q1.1.**
+
+## Modifica D11 (04/12/2026 11:24, decisione dell'utente)
+Preferito lo stile grafico originale della Ruota del Multiverso. Il restyling meccanico proposto è **annullato**; la ruota attuale è il riferimento estetico definitivo. Preservati grafica, colori, simboli, animazioni, effetti sonori e meccaniche originali (oltre a motore, probabilità 18 %/10 %, persistenza, accessibilità). Eventuali miglioramenti estetici: solo marginali e approvati prima. Nessun intervento sulla Ruota ora; Q2 prosegue.
