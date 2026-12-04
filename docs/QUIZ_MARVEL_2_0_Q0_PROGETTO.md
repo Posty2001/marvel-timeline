@@ -118,7 +118,7 @@ Legenda: **L** = esistente da preservare · **N** = nuovo richiesto dal pacchett
 | R28 | Limiti residui di compattazione dello storico tra dispositivi (stima per difetto; partita in mese già compattato con orologio arretrato non alza la vista) | ? | macro-fase 12 | registrato 04/12; non bloccante; **Q1.1 approvata e congelata 04/12** |
 | R29 | Persistenza a quota esaurita (stato in memoria + avviso, nulla sovrascritto; quota reale Safari iOS non misurata) e capacità fisica (limite d'ingresso 3 MiB, 685 KB–1,3 MB agli obiettivi D1, localStorage ≈5 MB condiviso) | ? | Q1.1 / collaudo Apple | registrato 04/12 |
 | R30 | Protezione delle ricompense permanenti garantita già in Q6 | N | Q6 | richiesta dell'utente 04/12 |
-| R31 | Catalogo Q2 (3.100+ domande, distribuzione per gruppo editoriale, classificazioni indipendenti, profili indizi, pipeline incrementale a 0 €) | N→in corso | Q2.0–Q2.7 | avviata 04/12 dopo il collaudo Q1.1 |
+| R31 | Catalogo Q2 (3.100+ domande, distribuzione per gruppo editoriale, classificazioni indipendenti, profili indizi, pipeline incrementale a 0 €) | N→Q2 in TEST: 699/3.100 domande, 31/500 profili (vedi report Q2) | Q2.0–Q2.7 | avviata 04/12 dopo il collaudo Q1.1 |
 
 ---
 

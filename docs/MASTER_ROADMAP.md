@@ -574,3 +574,5 @@ Revisione tecnica di Q1.1 (commit `6398ebf`) favorevole. **In attesa della confe
 ### Storico — Macro-fase 6 «Quiz Marvel 2.0» · Q1.1 APPROVATA e CONGELATA (04/12/2026 10:23)
 Collaudo su dispositivo reale confermato dall'utente. Riferimento: build `20261204-0300-q11`, commit `6398ebf`, branch `release/quiz-marvel-q11`, tag locale `release/quiz-marvel-q11-approvata` (push del tag rifiutato dal server, come in precedenza), ZIP `QUIZ_MARVEL_Q1_1_APPROVATA_q11.zip`. Limiti residui e verifiche in sospeso conservati (v. `docs/QUIZ_MARVEL_2_0_Q1_1_REPORT.md`). Skill TVA da aggiornare alla chiusura dell'intera macro-fase 6. **Q2 avviata** su autorizzazione dell'utente (ondate Q2.0–Q2.7, obiettivi D1-rev).
 
+
+- 04/12/2026 · Quiz Marvel 2.0 · Q2 Database Expansion Quiz · build `20261204-1500-q2` · IN TEST, in attesa di collaudo/approvazione, NON completata · 699/3.100 domande, 699 concetti, 31 profili, 212 fatti verificati (obiettivi non raggiunti; dichiarato) · ZIP `NETLIFY_TEST_20261204-1500-q2.zip` · report `docs/QUIZ_MARVEL_2_0_Q2_REPORT.md` · Q3 non avviata.
