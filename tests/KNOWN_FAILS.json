@@ -72,7 +72,8 @@
   "cop_test": "selettore obsoleto: .a2-tiles (Home Atlante ridisegnata con .hm-p)",
   "f3_test": "selettore obsoleto: .a2-all (Home Atlante ridisegnata)",
   "uf_test": "selettore obsoleto/flusso: #mvUniversoBannerChiudi non cliccabile (banner non presente nel flusso)",
-  "uf_test_3b": "idem uf_test"
+  "uf_test_3b": "idem uf_test",
+  "f2_t3_quiz_ritorno_test": "selettore obsoleto: #hhPlayQuiz non è più nella Home (Page.click timeout 30 s); identico sul commit precedente a Q1 (50db677). Prova in docs/quiz2/regressioni/; da riscrivere con la specifica attuale"
  },
  "f4b_test": {
   "checks": [
@@ -105,5 +106,13 @@
    "<non eseguibile>"
   ],
   "why": "richiede la baseline storica /home/claude/work/old_base (build precedente alle modifiche dell'Atlante) che non è conservata né ricostruibile da un riferimento Git univoco; provate main (82a73c7) e release/atlante-baseline-a0: build con funzionalità diverse, falliscono i controlli di setup. Impossibile verificare; script parametrizzato con TVA_OLD_BASE"
+ },
+ "friends_test": {
+  "checks": [
+   "M6 il pacchetto ricevuto non modifica i dati di B",
+   "PRIVACY: voti, note, progressi, XP, badge, missioni di A identici",
+   "PRIVACY: le sole chiavi esterne modificate"
+  ],
+  "why": "3 FAIL IDENTICI sul commit precedente a Q1 (50db677; log byte-identici, md5 c5a896df…) e su Q1.1: il perimetro «chiavi modificabili» del test è anteriore alle Missioni v2 (chiave additiva marvel-ultimate-timeline-missioni-v2-oggi) e all'identità Tessera 3.0. Prova in docs/quiz2/regressioni/. Da riscrivere nella macro-fase Friends 3.0; funzionalità Friends non toccate"
  }
 }

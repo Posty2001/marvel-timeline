@@ -55,7 +55,7 @@ t('rollback: i progressi fatti DOPO la migrazione (nel formato legacy) restano t
 t('nessuna divergenza: v2 non contiene copie di stelle, medaglie, titoli, sigilli o statistiche di v1', () => {
   const s = fakeStore(), Qs = loadWith(s); s.setItem(Q.KEY_V1, JSON.stringify(v1of(mkHist(0, 8)))); Qs.sync(T0); const j = s.getItem(Q.KEY);
   ['campaign', 'unlocked', 'stats', 'equipped', 'claims', 'daily', 'counted', 'seen', 'wrong'].forEach(k => assert.ok(!new RegExp('"' + k + '"').test(j), 'duplicato: ' + k));
-  assert.deepStrictEqual(Object.keys(JSON.parse(j)).sort(), ['hist', 'led', 'mig', 'v']);
+  assert.deepStrictEqual(Object.keys(JSON.parse(j)).sort(), ['agg', 'hist', 'led', 'mem', 'mig', 'v']);   /* Q1.1: agg/mem additivi e vuoti; nessuna copia di dati v1 */
 });
 t('chiave v2 assente = primo avvio/azzeramento voluto: la copia `-bak` non la resuscita; chiave illeggibile → recupero dalla `-bak`', () => {
   const s = fakeStore(), Qs = loadWith(s); s.setItem(Q.KEY_V1, JSON.stringify(v1of(mkHist(0, 4)))); Qs.sync(T0); const st = Qs.load(); Qs.grant(st, 'pc:x', 5); Qs.save(st); Qs.grant(st, 'pc:y', 6); Qs.save(st);   /* -bak = stato precedente */
@@ -105,7 +105,7 @@ t('validate accetta il registro valido e RIFIUTA (non ripara) campi estranei, ve
   const bad = [null, [], { v: 1 }, { v: 2, extra: 1 }, { v: 2, game: {} }, { v: 2, mig: { v: 1 } }, { v: 2, hist: [] }, { v: 2, hist: { 'x': [10, 5, 1] } }, { v: 2, hist: { '1796000000000:misto': [10, 11, 1] } },
     { v: 2, hist: { '1796000000000:Misto': [10, 5, 1] } }, { v: 2, led: { 'PC:x': 1 } }, { v: 2, led: { 'pc:x': 'testo' } }, { v: 2, led: { 'pc:x': { a: [1] } } }, { v: 2, led: { '__proto__:x': 1 } }];
   bad.forEach((b, i) => assert.ok(!Q.validate(b).ok, 'doveva rifiutare #' + i));
-  const big = Q.fresh(); for (let i = 0; i < Q.LIM.maxHist + 1; i++) big.hist[(1796000000000 + i) + ':misto'] = [10, 5, 1]; assert.ok(!Q.validate(big).ok);
+  const big = Q.fresh(); for (let i = 0; i < Q.LIM.maxHistIn + 1; i++) big.hist[(1796000000000 + i) + ':misto'] = [10, 5, 1]; assert.ok(!Q.validate(big).ok);
 });
 t('validate/sane: nessuna iniezione (chiavi pericolose, stringhe di controllo) né pollution di Object.prototype', () => {
   const evil = JSON.parse('{"v":2,"led":{"pc:ok":{"__proto__":{"x":1}}},"hist":{}}'); assert.ok(!Q.validate(evil).ok); Q.sane(evil); assert.strictEqual({}.x, undefined);

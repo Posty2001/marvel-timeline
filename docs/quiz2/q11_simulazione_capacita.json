@@ -1,0 +1,129 @@
+{
+ "limiteIngressoByte": 3145728,
+ "avvisoByte": 1572864,
+ "scenari": {
+  "obiettivi_compatto": {
+   "righe": {
+    "hist": 3000,
+    "agg": 360,
+    "led": 5177,
+    "mem": 7000
+   },
+   "byte": 701282,
+   "perParte": {
+    "hist": 158097,
+    "agg": 13921,
+    "led": 201175,
+    "mem": 328001
+   },
+   "margineSulLimiteIngresso": 4.49,
+   "valida": true,
+   "ms": {
+    "validate": 10.3,
+    "sane": 14.8,
+    "merge": 70.5,
+    "stringify": 6,
+    "parse": 5.8,
+    "recordGameMedio": 22.8
+   }
+  },
+  "obiettivi_conservativo": {
+   "righe": {
+    "hist": 3000,
+    "agg": 360,
+    "led": 20177,
+    "mem": 7000
+   },
+   "byte": 1327286,
+   "perParte": {
+    "hist": 158101,
+    "agg": 13921,
+    "led": 771175,
+    "mem": 384001
+   },
+   "margineSulLimiteIngresso": 2.37,
+   "valida": true,
+   "ms": {
+    "validate": 18.9,
+    "sane": 18.9,
+    "merge": 99.5,
+    "stringify": 9.5,
+    "parse": 8.5,
+    "recordGameMedio": 44.3
+   }
+  },
+  "capienza": {
+   "byteSuConcettoCompatto": 105.8,
+   "concettiMassimiStimati": 28059,
+   "volteObiettivo5000": 5.6
+  },
+  "stress3x": {
+   "compatto": {
+    "concetti": 15000,
+    "byte": 1267259,
+    "valida": true
+   },
+   "conservativo": {
+    "concetti": 15000,
+    "fatti": 30000,
+    "byte": 3065327,
+    "valida": true
+   }
+  },
+  "divergenti": {
+   "righeA": 5177,
+   "righeB": 5123,
+   "righeFuse": 6677,
+   "commutativa": true,
+   "idempotente": true,
+   "autoFusione": true,
+   "nessunaPerdita": true,
+   "ms": 23.2
+  },
+  "quota": [
+   {
+    "passo": "spazio per principale + copia",
+    "ok": true,
+    "saved": true,
+    "bakPresente": true,
+    "usatoByte": 1342101
+   },
+   {
+    "passo": "quota stretta: si libera la copia -bak e il principale si salva",
+    "ok": true,
+    "saved": true,
+    "bakLiberata": true,
+    "bakPresente": false,
+    "partitaInArchivio": true
+   },
+   {
+    "passo": "quota esaurita: errore dichiarato, nulla perso al ritorno dello spazio",
+    "falsaConferma": false,
+    "errore": "quota",
+    "statoErrore": true,
+    "dopoLiberato": true,
+    "partiteRecuperate": true,
+    "ledgerIntatto": true
+   }
+  ],
+  "corruzione": {
+   "recuperoDa": "copia",
+   "originaleConservato": true,
+   "chiavePrincipaleRiparata": true,
+   "righeLedger": 5177,
+   "ms": 23.8
+  },
+  "backup": {
+   "quizV2KB": 685,
+   "limiteProfiloMB": 5,
+   "percentualeDelLimite": 13.4
+  },
+  "compattazione": {
+   "prima": 6000,
+   "dopo": 1890,
+   "mesiPiegati": 10,
+   "partite": 6000,
+   "ms": 5.8
+  }
+ }
+}

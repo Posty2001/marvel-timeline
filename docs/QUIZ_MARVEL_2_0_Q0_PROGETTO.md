@@ -1,6 +1,6 @@
 # Quiz Marvel 2.0 — Macro-fase 6 · Q0 «Analisi, progetto e pianificazione»
 
-Data 04/12/2026 · Revisione 2 (decisioni dell'utente recepite, 04/12 00:52). Stato: **Q0 approvata nell'architettura generale con le decisioni della sezione 0; Q1 in esecuzione; Q2 NON avviare.** Le voci della sezione 0.3 restano da approvare. Non «completata».
+Data 04/12/2026 · Revisione 2 (decisioni dell'utente recepite, 04/12 00:52). Stato: **Q0 approvata nell'architettura generale con le decisioni della sezione 0; Q1 consegnata e Q1.1 (consolidamento tecnico, 04/12 01:48) consegnata, entrambe in attesa di approvazione; Q2 NON avviare.** Le voci della sezione 0.3 restano da approvare. Non «completata».
 
 Fonti: `01_PROGETTO_Q0.md` (pacchetto utente), `quiz/index.html` (misurato nel codice), `missioni2/`, `tools/friends/`, `sw.js`, roadmap, CLAUDE.md, skill TVA (architecture, data-guardian, gamification, design-system, performance, marvel-knowledge, release). Anteprime: `docs/quiz2/anteprima_q0.html`, `docs/quiz2/ruota_q0.html`.
 
@@ -22,11 +22,14 @@ Fonti: `01_PROGETTO_Q0.md` (pacchetto utente), `quiz/index.html` (misurato nel c
 | D11–D12 | Riferimento M5.2; direzione meccanica della Ruota preferita ma grafica finale da approvare; motore, animazione, probabilità degli eventi (18 % e 10 %), persistenza e accessibilità preservati integralmente | Q3, Q7 |
 | Campagna | 90 livelli (45 principali + 45 facoltativi): +37 opzionali agli 8 esistenti; ID originali immutabili, nessuno sblocco revocato, nessun livello nuovo obbligatorio; 9 Prove Supreme × 3 atti con soglie originali | Q4–Q5 |
 
-### 0.2 Non approvata: formula Carriera (D7)
-La formula «risposte corrette + bonus vittoria + tetto giornaliero rigido» è **respinta**. Alternativa preliminare indicata dall'utente (valori NON definitivi, nessuna implementazione prima dell'approvazione in Q6): nuovo concetto Principiante +1 / Intermedia +2 / Esperto +3 / Leggenda +4 · errore realmente consolidato +2 · primo completamento livello +5 · prima Prova Suprema +25 · prima medaglia d'oro per Prova +15 · prima vittoria Leggenda +30 · ripetizione di concetti già padroneggiati: nessun PC. Simulazione nella sezione 10 (strumento `tools/quiz_q0_sim_carriera.py`).
+### 0.2 Formula Carriera (D7): direzione e bonus decisi (04/12 01:48), implementazione in Q6
+La formula «risposte corrette + bonus vittoria + tetto giornaliero rigido» è **respinta**. Formula alternativa dell'utente (valori ancora preliminari, **NON implementare la Carriera prima di Q6**): nuovo concetto Principiante +1 / Intermedia +2 / Esperto +3 / Leggenda +4 · errore realmente consolidato +2 · primo completamento livello +5 · ripetizione di concetti già padroneggiati: nessun PC.
+**Bonus una tantum CONFERMATI, per ciascuna delle 9 Prove Supreme:** primo superamento **+25 PC** · primo oro **+15 PC** · prima vittoria Leggenda **+30 PC** → massimo complessivo 9 × 70 = **630 PC** (registro permanente `pv:*`, una sola volta per chiave).
+**Soglie:** il raddoppio indiscriminato NON è approvato. Soglie indicative da simulare in Q6: **0 / 100 / 250 / 500 / 850 / 1.500 / 2.500 / 4.000 PC**. **Onnisciente** avrà anche requisiti qualitativi di conoscenza e completamento (da definire in Q6). Restano da definire in Q6: «concetto padroneggiato», «errore realmente consolidato», regole di deduplica (unità = concetto), tempi e soglie con la simulazione sul motore reale.
+Simulazione preliminare nella sezione 10 (strumento `tools/quiz_q0_sim_carriera.py`).
 
 ### 0.3 Ancora da approvare (nessuna decisione presa)
-1. **D7**: interpretazione dei bonus «prima Prova / primo oro / prima Leggenda» (per ciascuna delle 9 Prove, ipotesi della simulazione, oppure una sola volta in assoluto); definizione di «concetto padroneggiato» e di «errore realmente consolidato» (proposte in sezione 10); scala delle soglie degli otto gradi.
+1. **D7** (rinviato a Q6): definizione di «concetto padroneggiato» e di «errore realmente consolidato» (proposte in sezione 10); requisiti qualitativi di Onnisciente; verifica delle soglie 0/100/250/500/850/1.500/2.500/4.000 con la simulazione sul motore reale.
 2. **D9**: classificazione dei 12 formati in meccaniche e tipologie (proposta in sezione 4.1) e quali formati arrivano in Q3.
 3. **D8**: comportamento esatto per domande senza collegamento certo e per pool insufficienti (proposta: escluse in «già visti»; avviso e fallback guidato se il pool scende sotto la soglia).
 4. **Q1**: nessuna decisione bloccante; scelta dell'identificativo delle modalità «rapida»/«ascesa» (riservati nella whitelist D4) da confermare in Q3.
@@ -146,7 +149,7 @@ Ogni domanda avrà una meccanica e, se serve, una tipologia: la tipologia guida 
 ---
 
 ## 5. Valutazione IndexedDB (decisione tecnica proposta)
-**Decisione D5 recepita.** In Q1 NON si usa IndexedDB: l'archivio storico (fino a 8.000 partite ≈ 320 KB) sta in `tvaquiz-v2` (localStorage) ed entra per intero nel backup generale. IndexedDB potrà ospitare uno storico più grande o gli shard dati in cache solo se, nella stessa fase, l'esportazione/importazione/sync includono l'INTERO contenuto (non un estratto) e il fallback a localStorage è testato; i segnali delle Missioni continuano a leggere localStorage. Quota/corruzione: nessun blocco, nessuna perdita.
+**Decisione D5 recepita.** In Q1/Q1.1 NON si usa IndexedDB: lo storico (dettaglio recente senza perdita + aggregati mensili dopo la compattazione, v. `docs/QUIZ_MARVEL_2_0_Q1_1_REPORT.md`) e il registro permanente stanno in `tvaquiz-v2` (localStorage) ed entrano per intero nel backup generale; con gli obiettivi D1 al 100 % lo stato pesa ≈ 0,7 MB (layout compatto), 1,3 MB nel caso conservativo. IndexedDB potrà ospitare uno storico più grande o gli shard dati in cache solo se, nella stessa fase, l'esportazione/importazione/sync includono l'INTERO contenuto (non un estratto) e il fallback a localStorage è testato; i segnali delle Missioni continuano a leggere localStorage. Quota/corruzione: nessun blocco, nessuna perdita.
 
 ---
 
@@ -204,7 +207,7 @@ Differenza dichiarata: la richiesta «5–6 giri» è già soddisfatta (5 o 6). 
 | attuali 0/100/250/500/850/1.300/1.900/2.500 | **73 / 39 / 18** | troppo rapido: in 2,5 mesi a soli 10 min/giorno |
 | ×2 (0/200/500/1.000/1.700/2.600/3.800/5.000) | 148 / 79 / 36 | candidata: 5 mesi casual, ~1 mese intenso |
 | ×3 (0/300/750/1.500/2.550/3.900/5.700/7.500) | 225 / 119 / 55 | con pool 3.000 solo il 28–80 % lo raggiunge (saturazione): serve il pool a 5.000 |
-Lettura: con questa formula i PC maturano soprattutto dai concetti nuovi, quindi la progressione dipende dal ritmo con cui il motore propone concetti non ancora visti e non dalla ripetizione (nessun grind da ripetizione); i tempi sono indipendenti dalla dimensione del pool finché il pool non si esaurisce. Le soglie attuali, pensate per la formula respinta, sono troppo basse; si propone ×2 come punto di partenza e di vincolare «Onnisciente» anche a un oro in Prove Supreme. **Nulla è implementato; decisione in Q6 dopo misurazione del tasso reale di concetti nuovi.**
+Lettura: con questa formula i PC maturano soprattutto dai concetti nuovi, quindi la progressione dipende dal ritmo con cui il motore propone concetti non ancora visti e non dalla ripetizione (nessun grind da ripetizione); i tempi sono indipendenti dalla dimensione del pool finché il pool non si esaurisce. Le soglie attuali, pensate per la formula respinta, sono troppo basse; **il ×2 indiscriminato NON è stato approvato (04/12 01:48)**: in Q6 si simulano le soglie 0/100/250/500/850/1.500/2.500/4.000 con requisiti qualitativi per Onnisciente. **Nulla è implementato; decisione in Q6 dopo misurazione del tasso reale di concetti nuovi.**
 
 **Anti-farming**: PC una sola volta per concetto e per livello/prova (registro permanente idempotente `led`), nessun tetto giornaliero rigido, ripetizioni di concetti padroneggiati = 0 PC.
 
@@ -246,4 +249,4 @@ Regressioni sempre eseguite: `tessera_t0_test.py`, censimento, suite Missioni M0
 ---
 
 ## 14. Stato delle decisioni (aggiornato 04/12/2026)
-Vedi la sezione 0: D1–D6, D8–D12 e Campagna approvate (con le precisazioni indicate); **D7 non approvata** (alternativa in simulazione); restano da approvare i punti della sezione 0.3. Q1 è stata eseguita senza richiedere decisioni aggiuntive; **Q2 non parte prima dell'approvazione di Q1.**
+Vedi la sezione 0: D1–D6, D8–D12 e Campagna approvate (con le precisazioni indicate); **D7 non approvata** (alternativa in simulazione); restano da approvare i punti della sezione 0.3. Q1 è stata eseguita senza richiedere decisioni aggiuntive; Q1.1 recepisce la revisione tecnica del 04/12 01:48 (storico scalabile, registro senza tetto, `gid`, capacità/quota/corruzione, D7 bonus, KNOWN_FAILS); **Q2 non parte prima dell'approvazione di Q1/Q1.1.**

@@ -1,6 +1,6 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://image.tmdb.org; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#100e0b"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><meta name="tva-quiz-lab" content="1.0.0"><meta name="tva-build" content="20261204-0130-q1"><title>TVA Quiz LAB</title>
+<meta name="theme-color" content="#100e0b"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><meta name="tva-quiz-lab" content="1.0.0"><meta name="tva-build" content="20261204-0300-q11"><title>TVA Quiz LAB</title>
 <style>:root{--bg:#100e0b;--bg2:#1a1612;--panel:#221d17;--line:rgba(210,177,132,.24);--ink:#f3ecdf;--soft:#b9ad96;--gold:#d2b184;--tva:#e8742c;--good:#59c98b;--bad:#e5584b;--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px);--top-inset:env(safe-area-inset-top,0px);--next-h:0px;--tabs-h:0px;--vv-bottom:0px;--cc:#d2b184}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
@@ -1985,10 +1985,20 @@ function init() {
   try { raw = s && s.getItem(STORE_KEY); if (raw) ST = sanitize(JSON.parse(raw)); } catch (e) { ST = null; }
   if (!ST && s) { try { var b = s.getItem(STORE_BAK); if (b) ST = sanitize(JSON.parse(b)); } catch (e2) { ST = null; } }
   if (!ST) ST = freshState();
+  q2note();   /* Q1.1: sincronizzazione iniziale dell'archivio v2 al caricamento (anche se si apre il Quiz prima della shell), PRIMA che la finestra di 30 partite di v1 scorra */
   return ST;
 }
 /* Q1: dopo un salvataggio, archivio dello storico esteso in `tvaquiz-v2` (quiz2/core.js, caricato dalla pagina); differito e accorpato, mai scrive v1, nessun effetto se il modulo manca. */
 var _q2t = 0;
+/* Q1.1 (D): avviso a schermo se l'archivio avanzato non salva o si è recuperato da dati corrotti (testo semplice, ruolo `alert`, chiudibile; nessuna falsa conferma). */
+try { if (typeof window !== 'undefined' && window.addEventListener) { var q2Seen = {}; window.addEventListener('tva:quiz2-status', function (ev) { var d = ev && ev.detail || {}, k = (d.ok ? 'ok' : 'err:' + d.error) + '|' + (d.recovered || ''); if (q2Seen[k]) return; q2Seen[k] = 1;
+  var msg = !d.ok ? 'I progressi avanzati non sono stati salvati (' + (d.error === 'quota' ? 'spazio del browser esaurito' : 'archivio non disponibile') + '). Restano in memoria finché la pagina è aperta: esporta un backup e libera spazio.' : d.recovered === 'copia' ? 'Archivio avanzato ripristinato dalla copia di sicurezza; l\u2019originale illeggibile è stato conservato a parte.' : d.recovered === 'azzerato' ? 'Archivio avanzato illeggibile e senza copia valida: ripartito da zero (originale conservato a parte).' : d.recovered === 'voci-scartate' ? 'Alcune voci dell\u2019archivio avanzato non erano valide e sono state scartate (' + d.dropped + ').' : null; if (!msg) return;
+  var b = document.createElement('div'); b.setAttribute('role', 'alert'); b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(var(--sab,0px) + 72px);z-index:99;background:var(--panel);border:1px solid var(--bad);color:var(--ink);border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui;display:flex;gap:10px;align-items:flex-start';
+  var sp = document.createElement('span'); sp.style.flex = '1'; sp.textContent = msg; var x = document.createElement('button'); x.type = 'button'; x.textContent = 'Chiudi'; x.style.cssText = 'min-height:44px;min-width:44px;border:1px solid var(--line);background:transparent;color:var(--gold);border-radius:10px'; x.onclick = function () { if (b.parentNode) b.parentNode.removeChild(b); };
+  b.appendChild(sp); b.appendChild(x); document.body.appendChild(b); }); } } catch (e) { }
+/* Q1.1 (C): ogni partita conclusa si registra nell'archivio v2 con il suo `gid` PERMANENTE (stessi valori della voce v1: ts, modalità, domande, corrette, punti). Idempotente; se il modulo manca o la
+   scrittura fallisce non cambia nulla per il gioco (lo stato di errore è dichiarato da tvaQuiz2.status() e dall'avviso a schermo). Non scrive mai v1. */
+function q2rec(gid, e) { try { if (typeof window !== 'undefined' && window.tvaQuiz2 && e) window.tvaQuiz2.recordGame({ gid: gid, ts: e.ts, mode: e.mode, n: e.n, ok: e.ok, pts: e.pts }); } catch (x) { } }
 function q2note() { try { if (typeof window === 'undefined' || !window.tvaQuiz2 || _q2t) return; _q2t = setTimeout(function () { _q2t = 0; try { window.tvaQuiz2.sync(); } catch (e) { } }, 1200); } catch (e) { } }
 function save() {
   var s = store(); if (!s || !ST) return false;
@@ -2172,6 +2182,7 @@ function finish(g) {
   var s = ST.stats; s.games++; if (g.result.win && !isBoss) s.wins++;
   var bm = s.bestByMode[g.mode]; if (!bm || g.pts > bm.pts) s.bestByMode[g.mode] = { pts: g.pts, ok: ok, n: tot, ts: g.ended };
   s.hist.push({ ts: g.ended, mode: g.mode, n: tot, ok: ok, pts: g.pts }); if (s.hist.length > 30) s.hist = s.hist.slice(-30);
+  q2rec(g.gid, s.hist[s.hist.length - 1]);
   g.mission = missionApply(g);
   if (g.mode === 'campagna' && g.lvl) g.camp = levelApply(g);
   g.unlocked = checkUnlocks(g);
@@ -2186,6 +2197,7 @@ function finishTrial(g) {
   g.records = { first: !prevBm, points: sm.total > 0 && (!prevBm || sm.total > prevBm.pts), prevPts: prevBm ? prevBm.pts : 0, combo: false };
   g.medal = trialMedal(sm.total, g.trial.legend); s.games++; if (!prevBm || sm.total > prevBm.pts) s.bestByMode.boss = { pts: sm.total, ok: g.result.ok, n: TRIAL_ACTS, ts: g.ended };
   s.hist.push({ ts: g.ended, mode: 'boss', n: TRIAL_ACTS, ok: g.result.ok, pts: sm.total }); if (s.hist.length > 30) s.hist = s.hist.slice(-30);
+  q2rec(g.gid, s.hist[s.hist.length - 1]);
   g.mission = missionApply(g); g.camp = trialApply(g); g.unlocked = checkUnlocks(g); ST.game = null; ST.lastGame = undefined; save(); return g;
 }
 /* Q1 (D4): elenco ESPLICITO delle modalità valide per la Missione Quiz (identico a quiz2/core.js ELIGIBLE_MODES; verificato da tests/q1_core_test.js). Prima: «tutte tranne giornaliera/boss» → per le modalità attuali nulla cambia. */

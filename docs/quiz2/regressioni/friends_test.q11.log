@@ -1,0 +1,88 @@
+PASS statica: l'unica chiave scritta/rimossa e' quella di TVA Friends 
+PASS statica: nessun accesso a profilo sincronizzato, motore sync, rooms/ o sync/ 
+PASS statica: letture limitate a: titoli visti (conteggio), id tessera, ordine custom, nome 
+PASS statica: chiavi di note, voti e preferiti mai referenziate 
+PASS cloud: costante di build CLOUD_ENABLED = false 
+PASS statica: nessun innerHTML/eval (contenuti altrui solo come testo) 
+PASS avvio: nessuna chiave Friends creata finche' non si usa 
+PASS Centrale TVA > Operazioni: nessun lancio Friends duplicato (rimosso per decisione); accesso dalla barra FRIENDS 
+PASS Centrale TVA: le 4 sezioni originali intatte 
+PASS 7 moduli presenti 
+PASS M1 Variante salvata (nome, emblema) 
+PASS M1 anteprima: motto NON mostrato finche' non condiviso 
+PASS M1 anteprima aggiornata quando si abilita la condivisione del motto 
+PASS M1 nome limitato a 20 caratteri 
+PASS M2 invito generato 
+PASS M2 l'invito contiene solo la carta pubblica (motto non condiviso assente) 
+PASS M2 B importa l'invito 
+PASS M2 richiesta in attesa: NESSUN legame finche' B non accetta 
+PASS M2 stesso codice importato due volte: rifiutato 
+PASS M2 codice manomesso: rifiutato dal checksum 
+PASS M2 testo casuale: rifiutato con messaggio 
+PASS M2 B accetta: codice di risposta generato 
+PASS M2 B ha il legame con Alice 
+PASS M2 A non e' ancora collegato (serve la risposta) 
+PASS M2 A importa la risposta: legame attivo 
+PASS M2 messaggio da Variante NON collegata: rifiutato 
+PASS M2 risposta Nexus con nonce inventato: rifiutata 
+PASS M2 nessun legame creato dalla risposta falsa 
+PASS M3 squadra creata 
+PASS M3 invito squadra destinato a B 
+PASS M3 B riceve l'invito 
+PASS M3 B e' nella squadra 
+PASS M3 A (capo) importa l'ingresso 
+PASS M3 avanzamento iniziale 0/20 (nessuna condivisione automatica) 
+PASS M3 A condivide SOLO il conteggio dei titoli visti (4) dopo conferma 
+PASS M3 conferma esplicita prima di condividere l'avanzamento 
+PASS M3 B importa l'aggiornamento 
+PASS M3 B vede l'avanzamento di A 
+PASS M3 somma di squadra 8/20 dopo l'avanzamento di B 
+PASS M3 un membro non puo' alterare l'avanzamento di un altro 
+PASS M3 aggiornamento per squadra sconosciuta: rifiutato 
+PASS M4 serata creata 
+PASS M4 inviti generati 
+PASS M4 B riceve l'invito 
+PASS M4 B: risposta iniziale «in attesa» 
+PASS M4 B risponde «Ci sono» 
+PASS M4 A vede la risposta 
+PASS M4 esportazione .ics valida 
+PASS M4 .ics senza dati privati 
+PASS M4/M7 promemoria della serata nelle Comunicazioni (<24h) 
+PASS M4 annullamento propagato a B 
+PASS M4 risposta con valore non valido: rifiutata 
+PASS M5 domanda 1 con 4 opzioni 
+PASS M5 feedback con spiegazione 
+PASS M5 risultato finale mostrato 
+PASS M5 miglior risultato registrato 
+PASS M5 domande tutte diverse 
+PASS M5 sfida generata (10 domande, seme + impronta) 
+PASS M5 B riceve la sfida 
+PASS M5 stesse domande su entrambi i dispositivi (impronta uguale) 
+PASS M5 stesse risposte su stesse domande: stesso punteggio su A e B 
+PASS M5 A importa il risultato di B 
+PASS M5 classifica con 2 giocatori 
+PASS M5 punteggio impossibile (99/10): rifiutato 
+PASS M5 risultato per duello sconosciuto: rifiutato 
+PASS M6 pacchetto di 3 titoli 
+PASS M6 B riceve il pacchetto 
+PASS M6 B vede i 3 titoli (nomi dal catalogo) 
+PASS M6 B vede quali ha gia' visto (solo in locale) 
+FAIL M6 il pacchetto ricevuto non modifica i dati di B 
+PASS M6 ordine custom: richiede ordine esistente/conferma 
+PASS M7 B ha comunicazioni (nexus, squadra, serata, sfida, pacchetto) 
+PASS M7 filtro per tipo 
+PASS M7 segna tutto come letto 
+PASS M7 elimina singola comunicazione 
+PASS PRIVACY: nessuno dei 15 codici generati contiene note/Diario, voti o preferiti 
+PASS PRIVACY: archivio Friends senza dati privati 
+FAIL PRIVACY: voti, note, progressi, XP, badge, missioni di A identici dopo tutti i flussi (Friends 2.0 scrive solo l'identita' condivisa: nome, personaggio, identity) ['marvel-ultimate-timeline-missioni-v2-oggi']
+FAIL PRIVACY: le sole chiavi esterne modificate sono quelle dell'identita' condivisa (per design Tessera 3.0) 
+PASS CLOUD: nessuna richiesta verso Firebase/Google con il cloud disattivato 
+PASS CLOUD: disattivato 
+PASS OFFLINE: indicatore «offline» visibile 
+PASS OFFLINE: i moduli locali funzionano senza rete 
+PASS ERRORI: archivio corrotto -> ripartenza pulita senza crash 
+PASS ERRORI: spazio pieno segnalato (nessun crash) 
+PASS BACKUP: esportazione Friends valida e senza dati privati 
+PASS nessun errore JS 
+FAILS: ['M6 il pacchetto ricevuto non modifica i dati di B', "PRIVACY: voti, note, progressi, XP, badge, missioni di A identici dopo tutti i flussi (Friends 2.0 scrive solo l'identita' condivisa: nome, personaggio, identity)", "PRIVACY: le sole chiavi esterne modificate sono quelle dell'identita' condivisa (per design Tessera 3.0)"]
