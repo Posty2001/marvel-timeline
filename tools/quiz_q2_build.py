@@ -168,11 +168,28 @@ def build(write=False):
     pk = collections.Counter(p['id'] for p in profs)
     for i, c in pk.items():
         if c > 1: errs.append('profilo duplicato ' + i)
+    # fatti strutturati e collegamenti per opera (data/quiz/q2/fatti/*.tsv): documentati dalla fonte citata, NON «verificati» salvo promozione esplicita
+    FREL = {'controlla', 'ha-potere', 'ha-ruolo', 'alleato-di', 'nemico-di', 'parente-di', 'uccide', 'salva', 'crea', 'possiede', 'appare-in', 'avviene-a', 'appartiene-a', 'causa', 'scopre', 'tradisce', 'si-allea-con', 'sconfigge', 'trasforma-in', 'mentore-di', 'ama', 'rapisce', 'contiene', 'proviene-da', 'distrugge'}
+    FTIP = {'personaggio', 'evento', 'artefatto', 'universo', 'luogo', 'gruppo', 'potere', 'organizzazione'}
+    fatti = []; fseen = set()
+    for fp in sorted(glob.glob(os.path.join(D, 'fatti/*.tsv'))):
+        for n, f in lines(fp):
+            loc = os.path.basename(fp) + ':' + str(n)
+            if len(f) != 7: errs.append(loc + ' fatto: 7 colonne (opera¦soggetto¦tipo¦relazione¦oggetto¦tipo¦evidenza)'); continue
+            w_, s_, ts_, r_, o_, to_, ev_ = [x.strip() for x in f]
+            if w_ not in works or r_ not in FREL or ts_ not in FTIP or to_ not in FTIP or not (12 <= len(ev_) <= 220) or norm(s_) == norm(o_) or not s_ or not o_: errs.append(loc + ' fatto non valido'); continue
+            k_ = (w_, norm(s_), r_, norm(o_))
+            if k_ in fseen: errs.append(loc + ' fatto duplicato'); continue
+            fseen.add(k_); fatti.append(dict(w=w_, s=s_, ts=ts_, r=r_, o=o_, to=to_, ev=ev_))
+    conc = set()
+    for x in fatti: conc.add((x['ts'], norm(x['s']))); conc.add((x['to'], norm(x['o'])))
+    for x in qs: conc.add(('q', norm(x['k'])))
     cnt = dict(domande=len(qs), per_gruppo=collections.Counter(w['g'] for w in map(lambda x: works[x['w']], qs)),
                per_sottogruppo=collections.Counter(works[x['w']]['g'] + '.' + works[x['w']]['sg'] for x in qs),
                per_tema=collections.Counter(x['tm'] for x in qs), per_diff=collections.Counter(x['d'] for x in qs),
                per_opera=collections.Counter(x['w'] for x in qs), per_verifica=collections.Counter(o['q2']['vf'] for v in shards.values() for o in v),
                staging=len(stg_ok), staging_per_gruppo=collections.Counter(works[x['w']]['g'] for x in stg_ok), profili=len(profs), concetti_unici=len(set(x['k'] for x in qs)), fonti_url=sum(1 for v in shards.values() for o in v if any(s['u'].startswith('http') for s in o['src'])), scartati=len(SCART))
+    cnt['fatti_documentati'] = len(fatti); cnt['fatti_per_gruppo'] = collections.Counter(works[x['w']]['g'] for x in fatti); cnt['fatti_per_relazione'] = collections.Counter(x['r'] for x in fatti); cnt['concetti_complessivi'] = len(conc)
     # registro ID append-only: ogni ID emesso resta per sempre (attiva/ritirata + motivo)
     rp = os.path.join(D, 'registro_id.json'); reg = json.load(open(rp, encoding='utf-8')) if os.path.exists(rp) else {}
     attivi = {o['id']: o['tag'] for v in shards.values() for o in v}

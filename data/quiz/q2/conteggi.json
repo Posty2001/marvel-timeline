@@ -1,7 +1,11 @@
 {
  "conteggi": {
+  "concetti_complessivi": 886,
   "concetti_unici": 886,
   "domande": 886,
+  "fatti_documentati": 0,
+  "fatti_per_gruppo": {},
+  "fatti_per_relazione": {},
   "fonti_url": 224,
   "id_emessi": 1010,
   "id_ritirati": 124,
