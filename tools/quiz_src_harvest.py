@@ -115,7 +115,8 @@ def episodi(out):
         f = l.split('¦')
         if len(f) > 6 and not l.startswith('#') and f[6] in ('serie', 'anim', 'miniserie'): serie.add(f[0])
     for c, ts in mp.items():
-        if c not in serie or (out / ('ep_%s.json' % c)).exists(): continue
+        ef = out / ('ep_%s.json' % c)
+        if c not in serie or (ef.exists() and any(p['episodi'] for p in json.load(open(ef))['pagine'])): continue
         pag = []
         for t in ts:
             d, _ = get(q(SITI['wikipedia'] + '/w/api.php', action='parse', prop='wikitext|revid', redirects='1', page=t))
