@@ -1,40 +1,40 @@
-# Quiz Marvel 2.0 · Q2 «Database Expansion Quiz» — report editoriale (build `20261204-1500-q2`)
+# Quiz Marvel 2.0 — Q2 «Database Expansion Quiz» · Report (build `20261204-1800-q2b`)
 
-Stato: **IN TEST, in attesa di collaudo e approvazione; NON completata. Obiettivi quantitativi NON raggiunti** (vedi sotto). Q3 non avviata; motore Quiz, `quiz2/core.js`, giochi, XP e Arcade non toccati.
+**Stato: IN TEST, NON approvata, NON completata. Obiettivi quantitativi NON raggiunti e NON ridimensionati.** Q3 non avviata (motore Quiz, `quiz2/core.js`, Arcade non toccati).
 
-## Conteggi reali (da `python3 tools/quiz_q2_build.py --conteggi`, `data/quiz/q2/conteggi.json`)
-| Gruppo | Obiettivo | Realizzato |
+## Conteggi (da `data/quiz/q2/conteggi.json`)
+| Voce | Obiettivo | Attuale |
 |---|---|---|
-| MCU | 1.200 | 481 |
-| Spider-Man (Raimi/Webb/SSU/Spider-Verse) | 500 | 59 |
-| X-Men / Deadpool / Wolverine | 500 | 68 |
-| Serie live action | 350 | 61 |
-| Altri adattamenti | 300 | 16 |
-| Animazione | 150 | 6 |
-| Fumetti | 100 | 8 |
-| **Totale domande editoriali** | **3.100** | **699** (22,5 %) |
-| Concetti giocabili distinti | 5.000 | 699 (= domande; nessun concetto doppio) |
-| Fatti strutturati verificati | 10.000 | 212 relazioni «verificate» nel registro Atlas (161 usate nelle domande) |
-| Profili a indizi | 500 | 31 |
+| Domande editoriali attive | 3.100+ | **726** (MCU 482, SPI 75, XMN 65, SER 50, ALT 23, FUM 18, ANI 13) |
+| Concetti distinti | 5.000+ | 726 (un concetto per domanda; nessun doppio conteggio) |
+| Fatti verificati | 10.000+ | 212 relazioni Atlas verificate (registro) + 4 fatti verificati dal pilota web |
+| Profili a indizi | 500+ | 31 |
+| ID emessi / ritirati | — | 842 / 116 (registro append-only, nessun ID cancellato; i ritirati hanno motivo) |
 
-Per tema: P 377, T 173, W 60, V 48, X 33, C 8 (mix editoriale richiesto non raggiunto: troppo peso su P). Difficoltà 1/2/3/4 = 42/186/352/119.
+Distribuzione per universo vs obiettivo: MCU 482/1.200, Spider-Man 75/500, X-Men 65/500, serie 50/350, altri adattamenti 23/300, animazione 13/150, fumetti 18/100. Scostamenti dichiarati, nessuna forzatura.
 
-## Verifica (politica db9, nessuna gonfiatura)
-- `verificata` 161: generate dal registro relazioni verificate dell'Atlas, con URL di fonte già presente nel repository.
-- `indicata` 535: scritte a mano da conoscenza dell'opera e **non verificate in modo indipendente** (la shell non raggiunge Wikipedia/Wikidata). Non vengono mai presentate come verificate. Verifica editoriale effettiva ≈ 23 % (161/699).
-- `catalogo` 3: dati interni del catalogo.
-- Fonti: nessun URL inventato; per le «indicate» la fonte è `app://catalogo`. Per promuovere a «verificata» servono `fonti.tsv`/`verifiche.tsv` con evidenze reali.
+## Revisione delle 699 domande iniziali
+Controllate ambiguità, accuratezza, continuità, qualità delle alternative, spiegazioni. Ritirate (con motivo) le non difendibili (ambigue, soggettive, risposta nel testo, relazioni generate duplicate/reciproche); riscritte le alternative sproporzionate (difetto sistematico «la risposta più lunga è corretta»). Residuo lint: 10 segnalazioni, in gran parte risposte brevi legittime (nomi/citazioni) → in revisione editoriale.
 
-## Qualità, deduplica, varietà
-- Dedup: concetto unico per domanda; 5 scartate perché duplicate della banca legacy o quasi-duplicate (Jaccard ≥ 0,85 a pari risposta). Contenuti legacy intatti.
-- Audit manuale: rimosse domande ambigue/poco valide (es. creatori dei fumetti con più co-creatori, tautologie), corretti ~20 errori nei lotti MCU/Spider-Man. Resta un debito di revisione sulle ondate F4/F5 e sulle ultime scritte in blocco: richiedono un secondo controllo editoriale prima di qualunque uso nel motore (Q3).
-- Simulazione 300 partite × 10 domande (`tools/quiz_q2_sim.py`): 0 concetti ripetuti nella stessa partita, 3,25 gruppi, 3,52 temi e 9,15 opere medi; concetto più frequente 11/300 partite. Il campione è piccolo: la varietà reale cresce con il database.
+## Anti-ripetizione A–E (`tools/quiz_q2_similarita.py`)
+A duplicati testuali: **0** · B semantici bloccanti: **0**, dubbi 46 (in revisione) · C concettuali: 2 · E domande inverse: 0 · D concentrazione: risposte ripetute max 4 (Fantastic Four, Nick Fury); opere più dense IM1 35, TH 31, AV1 27. Le domande distinte sullo stesso personaggio non sono state eliminate.
 
-## Perché gli obiettivi non sono raggiunti
-Autoriale a mano (~100 token/domanda) senza accesso di rete alle fonti: raggiungere 3.100 domande **verificate** non è possibile in questa sessione senza inventare o gonfiare. Si è preferito consegnare meno contenuti, onesti e dichiarati, più pipeline incrementale gratuita.
+## Difficoltà e temi
+Difficoltà 30/40/25/5 (217/295/179/35) raggiunta per **assegnazione euristica** (popolarità opera, spoiler, tipo): da calibrare con dati di gioco reali. Distribuzione tematica non ancora sul 35/25/20/10/5/5 approvato (lo squilibrio è visibile in `copertura.json`).
 
-## Pipeline incrementale (0 €)
-Aggiungere righe TSV in `data/quiz/q2/src/*.tsv` (10 colonne, separatore `¦`) o profili in `src/profili/*.tsv`; `python3 tools/quiz_q2_gen.py` rigenera le domande da relazioni verificate; `python3 tools/quiz_q2_build.py --verifica|--scrivi` valida (codici, opzioni, dedup, indizi) e scrive gli shard lazy in `quiz2/data/q2/` (496 KB). Test: `python3 tests/q2_test.py` (12 controlli). Metadati Q3 pronti (`q2.pf`: cinema-serie, marvel-completo, solo-fumetti); il motore NON li usa ancora.
+## Copertura per opera (13 dimensioni)
+`docs/quiz2/COPERTURA_Q2.md`: **104/104 opere con almeno una dimensione scoperta**; 40 opere con meno di 5 domande. Aggiunta una ondata mirata (WBN, EC, BA1, CF1, SPX, AN4: prima a zero) con alternative parallele. Ancora senza domande: WI2.
 
-## Lacune residue / prossimi passi proposti (non avviati)
-Ondate da riprendere: Spider-Man (441 mancanti), X-Men (432), MCU (719), serie (289), altri adattamenti (284), animazione (144), fumetti (92), profili (469). Servono: accesso a fonti per la verifica, secondo controllo editoriale, riequilibrio del mix per tema. Q3 NON avviata; non dichiarata «completata».
+## Verifica e fonti
+- Stati: **indicata 667** (non verificata in modo indipendente), **verificata 56** (52 da relazioni Atlas con URL + 4 dal pilota), catalogo 3. Nessuna promozione senza evidenza.
+- **Pilota WebSearch (04/12):** 4 domande confermate da ≥2 fonti indipendenti concordi (T.A.H.I.T.I., collider di Kingpin, Visione e Mjolnir, Hive/Ward); URL presi dai risultati.
+- **Accessibilità fonti:** shell senza Wikipedia/Wikidata (proxy 403); WebFetch solo su URL provenienti da WebSearch o dall'utente; WebSearch fornisce estratti reali ma lenti (≈1 verifica per ricerca). **Per verificare le ~667 restanti servono:** fetch consentito su Wikipedia/Wikidata/MCU Wiki, oppure un dump offline degli articoli, oppure ricerche in lotto.
+- Domande editoriali (curate) distinte dalle istanze generate (`src_gen/`, 53 + 3).
+
+## Regole di selezione Q3 (solo simulazione, `tools/quiz_q3_selezione_sim.py`)
+200 partite × 10: casuale vs a regole → ripetizioni tra partite consecutive 22→0, temi consecutivi uguali 581→59, risposte uguali 1→0, max per opera 1,64→1,49. Eccezioni: pool insufficiente (regole rilassate), categorie specialistiche (pool SPI 72), modalità di apprendimento (ripetizione intenzionale).
+
+## Cosa serve per proseguire
+Capacità editoriale: ~2.370 domande, ~470 profili ancora da scrivere/verificare. Con la verifica web a una domanda per ricerca, serve un accesso a fonti in lotto (vedi sopra) o l'autorizzazione a procedere con «indicata» dichiarata.
+
+Test: `python3 tests/q2_test.py` (0 FAIL).

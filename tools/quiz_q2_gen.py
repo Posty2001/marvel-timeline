@@ -55,14 +55,26 @@ TPL = {'famiglia_genitore': None, 'famiglia_fratelli': 'Quale personaggio è fra
        'mentorato': 'Chi è il mentore di {a}{u}?', 'tradimento': 'Quale personaggio tradisce {a}{u}?', 'rivalita': 'Quale personaggio è un antagonista di {a}{u}?', 'alleanza': 'Quale personaggio è un alleato di {a}{u}?', 'amicizia': 'Quale personaggio è amico di {a}{u}?'}
 SYM = {'famiglia_fratelli', 'famiglia_coniugi', 'partner', 'alleanza', 'amicizia', 'rivalita'}
 seen = set()
+# --- politica anti-ripetizione (Q2.r1): niente relazioni vaghe/multivalore (alleato, amico), una sola direzione per coppia simmetrica,
+# coniugi > partner sulla stessa coppia, tradimento > rivalità sulla stessa coppia, mai coppie tra universi diversi (collisioni di nome), max 3 domande per soggetto
+DROP_TYPES = {'alleanza', 'amicizia'}
+PAIR_TYPES = collections.defaultdict(set)
 for r in REL:
+    if r.get('verifica') == 'verificata': PAIR_TYPES[frozenset((r['da'], r['a']))].add(r['tipo'])
+PER_SUBJ = collections.Counter(); PER_TYPE_SUBJ = set(); SKIPPED = collections.Counter()
+for r in sorted(REL, key=lambda r: (r['tipo'], r['da'], r['a'])):
     if r.get('verifica') != 'verificata' or r['tipo'] not in TPL or not str(r.get('fonte', [''])[0]).startswith('http'): continue
+    if r['tipo'] in DROP_TYPES: SKIPPED['tipo_vago'] += 1; continue
+    _pt = PAIR_TYPES[frozenset((r['da'], r['a']))]
+    if r['tipo'] == 'partner' and 'famiglia_coniugi' in _pt: SKIPPED['partner_sotto_coniugi'] += 1; continue
+    if r['tipo'] == 'rivalita' and 'tradimento' in _pt: SKIPPED['rivalita_sotto_tradimento'] += 1; continue
+    if r['da'] in INFO and r['a'] in INFO and code_of(r['da'])[1:2] != code_of(r['a'])[1:2]: SKIPPED['universi_diversi'] += 1; continue
     da, a = r['da'], r['a']
     if da not in INFO or a not in INFO: continue
     if r['tipo'] == 'famiglia_genitore' and (r.get('qualifica') or '') not in ('padre', 'madre', 'padre adottivo', 'padre biologico'): continue
     if r['tipo'] in ('amicizia', 'alleanza') and 'rivalita' in PAIRS[frozenset((da, a))]: continue
     if r['tipo'] == 'rivalita' and PAIRS[frozenset((da, a))] & {'amicizia', 'alleanza', 'partner'}: continue
-    pairs = [(da, a)] if r['tipo'] not in SYM else [(da, a), (a, da)]
+    pairs = [(da, a)] if r['tipo'] not in SYM else [((da, a) if (pop(a), a) >= (pop(da), da) else (a, da))]  # una sola direzione: soggetto = il più presente
     for x, y in pairs:  # domanda su y, risposta x
         code, g, sg = code_of(y)
         if not g: continue
@@ -74,11 +86,13 @@ for r in REL:
         else:
             q = TPL[r['tipo']].format(a=NAME[y], u='')
         if r['tipo'] in ('rivalita', 'alleanza', 'amicizia') and len(related[y]) > 12: continue
+        if (r['tipo'], y) in PER_TYPE_SUBJ and r['tipo'] != 'famiglia_genitore': SKIPPED['tipo_gia_per_soggetto'] += 1; continue
+        if PER_SUBJ[y] >= 3: SKIPPED['tetto_soggetto'] += 1; continue
         o = opts3(y, x)
         if o is None: continue
         k = 'q2g-%s-%s-%s' % (r['tipo'][:5], slug(NAME[y])[:24], hashlib.sha1((x + y + r['tipo']).encode()).hexdigest()[:5])
         if k in seen: continue
-        seen.add(k)
+        seen.add(k); PER_SUBJ[y] += 1; PER_TYPE_SUBJ.add((r['tipo'], y))
         d = 2 if min(pop(x), pop(y)) >= 5 else 3 if min(pop(x), pop(y)) >= 2 else 4
         ex = '%s — relazione «%s» documentata nel registro TVA Atlas e verificata su fonte esterna.' % (NAME[x], r['tipo'].replace('_', ' '))
         add(wc, d, 'P0', k, q, NAME[x], o, ex, r['fonte'][0])
@@ -98,7 +112,7 @@ for r in REL:
 os.makedirs(os.path.join(D, 'src_gen'), exist_ok=True)
 open(os.path.join(D, 'src_gen/relazioni.tsv'), 'w', encoding='utf-8').write('\n'.join(LINES) + '\n')
 open(os.path.join(D, 'verifiche_gen.tsv'), 'w', encoding='utf-8').write('\n'.join(VERS) + '\n')
-print('generate', len(LINES), collections.Counter(l.split(SEP)[0] for l in LINES).most_common(12))
+print('scartate dalla politica anti-ripetizione', dict(SKIPPED)); print('generate', len(LINES), collections.Counter(l.split(SEP)[0] for l in LINES).most_common(12))
 
 # ---- apparizioni: «In quale di questi titoli compare X?» (dati del catalogo interno: stato 'catalogo', NON verifica esterna) ----
 AL = []; AV = []

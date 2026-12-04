@@ -1,0 +1,29 @@
+S1¦1¦T0:lu¦w2-s1-city¦In quale città è ambientato il «Spider-Man» di Raimi?¦New York¦Chicago¦Los Angeles¦Boston¦Peter vive nel Queens.
+S1¦2¦T1:mo¦w2-s1-peter-motive¦Perché Peter decide di diventare un eroe?¦Per la morte dello zio Ben, ucciso per sua mancanza di intervento¦Per vincere un premio al liceo¦Per impressionare Mary Jane¦Per ordine del Daily Bugle¦La frase dello zio lo accompagna.
+S1¦3¦T1:ba¦w2-s1-goblin-fight¦Dove si svolge lo scontro finale tra Spider-Man e il Green Goblin?¦In un edificio in costruzione¦Sul ponte di Brooklyn¦Nel laboratorio Oscorp¦In un cimitero¦Il Goblin cade sull'aliante.
+S1¦2¦W1:po¦w2-s1-powers¦Quali poteri ottiene Peter dopo il morso?¦Forza, agilità e senso di ragno¦Volo e supervelocità¦Telecinesi¦Poteri cosmici¦Peter può anche aderire alle pareti.
+S2¦2¦T1:ba¦w2-s2-bank¦Dove avviene il primo scontro tra Spider-Man e Doc Ock?¦In una banca¦In un ospedale¦Al ponte¦Alla stazione¦Octavius cerca fondi.
+S2¦3¦T1:ev¦w2-s2-mj-wedding¦Che cosa succede a Mary Jane nel finale?¦Lascia il matrimonio per correre da Peter¦Sposa Harry¦Diventa Venom¦Parte per l'Europa¦Mary Jane abbandona il promesso sposo.
+S3¦2¦T1:ba¦w2-s3-venom-fight¦Quali nemici affronta Spider-Man nel finale del terzo film?¦Venom e Sandman¦Goblin e Doc Ock¦Lizard e Electro¦Rhino e Vulture¦Insieme a Harry riescono a sconfiggerli.
+S3¦3¦T1:co¦w2-s3-dance¦Quale scena è tra le più discusse del terzo film?¦Peter con il simbionte che balla per strada¦Peter che sposa MJ¦Harry che si trasforma¦Il funerale dello zio¦Il simbionte lo rende arrogante.
+TA1¦2¦T1:mo¦w2-ta1-connors¦Perché Curt Connors usa il siero?¦Vuole rigenerare il braccio perduto¦Vuole fermare Oscorp¦Vuole vendicare Peter¦Vuole salvare Gwen¦Il siero lo trasforma nel Lizard.
+TA1¦3¦T1:ba¦w2-ta1-bridge¦Dove viene affrontato il Lizard nel finale?¦Alla Oscorp Tower, dove Connors vuole disperdere il gas¦Sul ponte di Manhattan¦In una scuola¦Alla Stark Tower¦Spider-Man ferma il piano del dottore.
+TA2¦2¦T1:mo¦w2-ta2-electro¦Perché Max Dillon diventa nemico di Spider-Man?¦Si sente tradito e ignorato dopo essere stato salvato¦Vuole vendicare Harry¦Vuole il siero¦Vuole uccidere Gwen¦Dillon è ossessionato da Spider-Man.
+TA2¦3¦T2:co¦w2-ta2-harry¦Che cosa accade ad Harry Osborn alla fine?¦Diventa il Goblin¦Muore¦Fugge¦Salva Peter¦Harry usa il siero del padre.
+SV1¦2¦T1:ba¦w2-sv1-collider¦Che cosa vuole fare Kingpin con il collider?¦Aprire portali verso altri universi per ritrovare la famiglia¦Distruggere Brooklyn¦Rubare l'Oscorp¦Fermare gli Spider¦Fisk causa il disastro.
+SV1¦3¦T1:lu¦w2-sv1-city¦In quale città vive Miles Morales?¦Brooklyn¦Queens¦Manhattan¦Harlem¦Miles studia in un'accademia.
+SV2¦3¦T1:mo¦w2-sv2-miguel¦Perché Miguel O'Hara vuole fermare Miles?¦Per proteggere il canone ed evitare il collasso del Multiverso¦Per vendicare Gwen¦Per diventare re¦Per sconfiggere Spot¦Miguel teme gli effetti degli eventi canonici.
+XM1¦2¦T1:lu¦w2-xm1-school¦Dove si trova la scuola per giovani dotati di Xavier?¦A Westchester, New York¦A Boston¦A Chicago¦In Canada¦La scuola è nascosta in una villa.
+XM1¦3¦T1:ba¦w2-xm1-statue¦Dove avviene lo scontro finale del primo film?¦Sulla Statua della Libertà¦All'ONU¦A Washington¦Alla Casa Bianca¦Gli X-Men fermano Magneto.
+XM2¦2¦T1:ba¦w2-xm2-school¦Che cosa succede alla scuola di Xavier in «X2»?¦Viene attaccata dalle truppe di Stryker¦Viene chiusa¦Viene distrutta da Magneto¦Viene venduta¦Gli studenti vengono rapiti.
+XM2¦3¦W1:ar¦w2-xm2-adamantium¦Come hanno ottenuto gli artigli?¦Mediante un esperimento di Stryker con l'adamantio¦Per una mutazione¦Da un dono¦Da un incidente¦Logan scopre il suo passato.
+FC¦2¦T1:mo¦w2-fc-shaw¦Che cosa vuole provocare Shaw?¦Una guerra nucleare tra USA e URSS¦Una guerra tra mutanti¦La caduta del Cremlino¦Un'invasione aliena¦Shaw vuole mutanti al potere.
+FC¦3¦T1:ev¦w2-fc-brotherhood¦Come nasce la Confraternita?¦Erik e altri mutanti si separano da Charles¦Xavier crea un gruppo¦Raven la fonda¦Shaw la crea¦Erik ha idee radicali.
+DOFP¦2¦T1:ba¦w2-dofp-pentagon¦Dove Magneto solleva uno stadio?¦A Washington¦A New York¦A Parigi¦A Mosca¦Erik lo piazza attorno alla Casa Bianca.
+DOFP¦3¦T1:co¦w2-dofp-future¦Che cosa viene cambiato alla fine?¦Il futuro dei Sentinelle viene evitato¦Il passato resta¦Charles muore¦Logan muore¦Wolverine si risveglia in un futuro diverso.
+DP1¦1¦T1:mo¦w2-dp1-motive¦Che cosa vuole Wade da Ajax?¦Una cura per il suo volto¦Soldi¦Una nuova identità¦Vendetta contro Vanessa¦Wade cerca il suo aspetto di un tempo.
+DP2¦2¦T1:co¦w2-dp2-cable¦Che cosa accade a Cable alla fine?¦Resta nel presente dopo un cambiamento della storia¦Muore¦Torna al futuro¦Fugge¦Deadpool cambia il corso degli eventi.
+DPW¦2¦T1:ba¦w2-dpw-final¦Con chi si scontrano Deadpool e Wolverine nel finale?¦Cassandra Nova¦Magneto¦Apocalisse¦Mr. Paradox¦Cassandra vuole distruggere il Multiverso.
+WO¦2¦T1:ba¦w2-wo-sabretooth¦Con chi combatte Wolverine alla centrale?¦Con il fratello¦Con Stryker¦Con Weapon XI¦Con Gambit¦Logan affronta Victor.
+LG¦2¦T1:lu¦w2-lg-canada¦Dove vogliono arrivare Logan e Laura?¦In un luogo chiamato Eden, nel Canada¦In Messico¦In Texas¦In Alaska¦Il luogo si rivela una speranza.
+LG¦3¦T1:ev¦w2-lg-x24¦Chi è X-24?¦Un clone di Logan¦Un mutante¦Un robot¦Un agente¦Transigen crea una versione giovane.

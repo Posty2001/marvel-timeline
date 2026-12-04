@@ -1,0 +1,531 @@
+{
+ "schema": 1,
+ "domande": 726,
+ "A_esatti": [],
+ "B_semantici": [
+  {
+   "a": "Q2-FUM-4c99af92",
+   "b": "Q2-SPI-c2f95916",
+   "s": 0.7,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-84115d0d",
+   "b": "Q2-MCU-dbb39969",
+   "s": 0.82,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-84115d0d",
+   "b": "Q2-MCU-9f82c95c",
+   "s": 0.73,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-84115d0d",
+   "b": "Q2-MCU-3ec9bf61",
+   "s": 0.81,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-24cb9517",
+   "b": "Q2-MCU-eb384c82",
+   "s": 0.8,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-c843662e",
+   "b": "Q2-MCU-48e51ad1",
+   "s": 0.72,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-aae11ae6",
+   "b": "Q2-SER-c73c71a9",
+   "s": 0.9,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-ba37886b",
+   "b": "Q2-MCU-3184f14b",
+   "s": 0.82,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-dbb39969",
+   "b": "Q2-MCU-d94323ff",
+   "s": 0.7,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-dbb39969",
+   "b": "Q2-MCU-9f82c95c",
+   "s": 0.74,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-dbb39969",
+   "b": "Q2-MCU-3ec9bf61",
+   "s": 0.82,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-f90cb774",
+   "b": "Q2-MCU-ab41119c",
+   "s": 0.75,
+   "ans": true,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-7416254b",
+   "b": "Q2-MCU-2875da35",
+   "s": 0.75,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-2875da35",
+   "b": "Q2-MCU-0d518559",
+   "s": 0.73,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-eb384c82",
+   "b": "Q2-XMN-7daa1a1e",
+   "s": 0.74,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-c8e53566",
+   "b": "Q2-MCU-435a910c",
+   "s": 0.74,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-9b79c64b",
+   "b": "Q2-MCU-5a10edc6",
+   "s": 0.72,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-1b8e6ce7",
+   "b": "Q2-MCU-7e59680b",
+   "s": 0.79,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-f04b9f9d",
+   "b": "Q2-MCU-99826fa4",
+   "s": 0.8,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-31d70505",
+   "b": "Q2-MCU-6fb7fcb9",
+   "s": 0.76,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-9d66a268",
+   "b": "Q2-MCU-bbea9589",
+   "s": 0.76,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-9d66a268",
+   "b": "Q2-MCU-6a1fa4c9",
+   "s": 0.73,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-9f82c95c",
+   "b": "Q2-MCU-3ec9bf61",
+   "s": 0.73,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-9f82c95c",
+   "b": "Q2-MCU-d11c7b6d",
+   "s": 0.76,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-a421c697",
+   "b": "Q2-MCU-6877b6ed",
+   "s": 0.83,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-0564fdf7",
+   "b": "Q2-MCU-dd1503c2",
+   "s": 0.74,
+   "ans": true,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-46c6a098",
+   "b": "Q2-MCU-617767d3",
+   "s": 0.77,
+   "ans": true,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-80e84344",
+   "b": "Q2-MCU-1b7310a8",
+   "s": 0.7,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-79726331",
+   "b": "Q2-SER-af23d2c5",
+   "s": 0.8,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-750f37fc",
+   "b": "Q2-MCU-a083c643",
+   "s": 0.75,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-750f37fc",
+   "b": "Q2-XMN-41a6385e",
+   "s": 0.73,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-a083c643",
+   "b": "Q2-XMN-41a6385e",
+   "s": 0.8,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-113c96e8",
+   "b": "Q2-MCU-5e6aac9f",
+   "s": 0.75,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-dbcbfc0c",
+   "b": "Q2-MCU-597b5116",
+   "s": 0.79,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-597b5116",
+   "b": "Q2-MCU-237f5e1c",
+   "s": 0.72,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-597b5116",
+   "b": "Q2-MCU-8ee0f6e2",
+   "s": 0.71,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-2890b8ea",
+   "b": "Q2-MCU-48bbc7e9",
+   "s": 0.7,
+   "ans": true,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-063f1295",
+   "b": "Q2-MCU-8e0cdfde",
+   "s": 0.82,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SER-3416d0de",
+   "b": "Q2-SER-dac45bd0",
+   "s": 0.78,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-e6d5e40d",
+   "b": "Q2-SPI-3c770a80",
+   "s": 0.93,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-30b80064",
+   "b": "Q2-SPI-a3629759",
+   "s": 0.76,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-c2f95916",
+   "b": "Q2-SPI-c30a1ee4",
+   "s": 0.9,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-c2f95916",
+   "b": "Q2-SPI-a46edb23",
+   "s": 0.85,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-c30a1ee4",
+   "b": "Q2-SPI-a46edb23",
+   "s": 0.76,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-6a37c14f",
+   "b": "Q2-SPI-ca3355ae",
+   "s": 0.72,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-586e088f",
+   "b": "Q2-SPI-dc973300",
+   "s": 0.71,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  }
+ ],
+ "C_concettuali": [
+  {
+   "a": "Q2-SPI-07f95f34",
+   "b": "Q2-SPI-31c9515b",
+   "s": 0.62,
+   "ans": true,
+   "stessa_opera": false
+  },
+  {
+   "a": "Q2-XMN-51e7fedd",
+   "b": "Q2-XMN-4953ce08",
+   "s": 0.7,
+   "ans": true,
+   "stessa_opera": false
+  }
+ ],
+ "D_concentrazione": {
+  "risposte_ripetute": [
+   [
+    "fantastic four",
+    4
+   ],
+   [
+    "nick fury",
+    4
+   ],
+   [
+    "thor",
+    3
+   ],
+   [
+    "il tesseract",
+    3
+   ],
+   [
+    "new york",
+    3
+   ],
+   [
+    "thanos",
+    3
+   ],
+   [
+    "bucky barnes",
+    3
+   ],
+   [
+    "agatha harkness",
+    3
+   ]
+  ],
+  "entita_frequenti": [
+   [
+    "MCU:Iron Man",
+    28
+   ],
+   [
+    "MCU:Tony",
+    27
+   ],
+   [
+    "MCU:Thor",
+    26
+   ],
+   [
+    "MCU:Loki",
+    20
+   ],
+   [
+    "SPI:Spider",
+    19
+   ],
+   [
+    "SPI:Man",
+    17
+   ],
+   [
+    "MCU:Qual",
+    16
+   ],
+   [
+    "MCU:Tony Stark",
+    13
+   ],
+   [
+    "MCU:Hulk",
+    13
+   ],
+   [
+    "MCU:Steve",
+    11
+   ],
+   [
+    "SPI:Peter",
+    9
+   ],
+   [
+    "XMN:Deadpool",
+    9
+   ],
+   [
+    "MCU:Peter",
+    8
+   ],
+   [
+    "MCU:Scott",
+    8
+   ],
+   [
+    "XMN:Logan",
+    8
+   ]
+  ],
+  "opere_sbilanciate": [
+   [
+    "IM1",
+    35
+   ],
+   [
+    "TH",
+    31
+   ],
+   [
+    "AV1",
+    27
+   ],
+   [
+    "CA1",
+    25
+   ],
+   [
+    "IH",
+    22
+   ],
+   [
+    "GG1",
+    21
+   ],
+   [
+    "IM2",
+    20
+   ],
+   [
+    "AM1",
+    19
+   ]
+  ]
+ },
+ "E_inverse": [],
+ "sintesi": {
+  "A": 0,
+  "B_bloccanti": 0,
+  "B_dubbi": 46,
+  "C": 2,
+  "E": 0
+ }
+}

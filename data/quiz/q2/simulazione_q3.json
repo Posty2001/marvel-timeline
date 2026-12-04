@@ -1,0 +1,37 @@
+{
+ "domande": 703,
+ "partite": 200,
+ "casuale": {
+  "concetti_duplicati_in_partita": 0,
+  "risposte_uguali_in_partita": 1,
+  "ripetizioni_tra_partite_consecutive": 22,
+  "quota_mai_incontrati": 0.334,
+  "max_per_opera_medio": 1.64,
+  "temi_consecutivi_uguali": 581,
+  "partite_incomplete": 0
+ },
+ "a_regole": {
+  "concetti_duplicati_in_partita": 0,
+  "risposte_uguali_in_partita": 0,
+  "ripetizioni_tra_partite_consecutive": 0,
+  "quota_mai_incontrati": 0.351,
+  "max_per_opera_medio": 1.49,
+  "temi_consecutivi_uguali": 59,
+  "partite_incomplete": 0
+ },
+ "specialistica_SPI_pool": 72,
+ "specialistica_SPI_regole": {
+  "concetti_duplicati_in_partita": 0,
+  "risposte_uguali_in_partita": 0,
+  "ripetizioni_tra_partite_consecutive": 0,
+  "quota_mai_incontrati": 0.18,
+  "max_per_opera_medio": 2.0,
+  "temi_consecutivi_uguali": 9,
+  "partite_incomplete": 0
+ },
+ "eccezioni": [
+  "pool insufficiente: regole rilassate in ordine (ultimi incontri → tetto per opera → alternanza)",
+  "categorie specialistiche: pool filtrato (può esaurirsi prima)",
+  "modalità di apprendimento: ripetizione intenzionale ammessa"
+ ]
+}

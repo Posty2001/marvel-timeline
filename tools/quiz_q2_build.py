@@ -66,13 +66,36 @@ def parse_questions(works, errs):
             w, d, t, k, q, c, x1, x2, x3, ex = [x.strip() for x in f]
             if w not in works: errs.append(loc + ' opera sconosciuta ' + w); continue
             if not re.fullmatch(r'[1-4]', d): errs.append(loc + ' difficoltà'); continue
-            if not re.fullmatch(r'[TPWVCX][0-2]', t): errs.append(loc + ' tema/spoiler ' + t); continue
+            if not re.fullmatch(r'[TPWVCX][0-2](:(tr|ev|sc|pe|mo|re|ba|po|ar|lu|co|cl|cu))?', t): errs.append(loc + ' tema/spoiler ' + t); continue
             if not re.fullmatch(r'[a-z0-9][a-z0-9\-:]{2,70}', k): errs.append(loc + ' chiave ' + k); continue
             opts = [c, x1, x2, x3]
             if len(set(map(norm, opts))) != 4 or any(not o or len(o) > 120 for o in opts): errs.append(loc + ' opzioni'); continue
             if not (10 <= len(q) <= 300) or not (10 <= len(ex) <= 400): errs.append(loc + ' lunghezze'); continue
-            qs.append(dict(w=w, d=int(d), tm=t[0], sp=int(t[1]), k=k, q=q, opts=opts, ex=ex, loc=loc))
+            qs.append(dict(w=w, d=int(d), tm=t[0], sp=int(t[1]), dim=(t[3:] or None), k=k, q=q, opts=opts, ex=ex, loc=loc))
     return qs
+
+REV_RIT = {}
+def apply_revisioni(qs, errs):
+    """Revisione editoriale tracciata (data/quiz/q2/revisioni.tsv): chiave¦RITIRA¦motivo | chiave¦OPZ¦corretta¦e1¦e2¦e3[¦spiegazione] | chiave¦Q¦nuova domanda | chiave¦EX¦nuova spiegazione | chiave¦DIFF¦1-4.
+    I sorgenti non vengono riscritti; la chiave (e quindi l'ID) resta invariata. Le ritirate finiscono nel registro ID (mai cancellate)."""
+    p = os.path.join(D, 'revisioni.tsv'); by = {x['k']: x for x in qs}
+    if not os.path.exists(p): return qs
+    for n, f in lines(p):
+        loc = 'revisioni.tsv:%d' % n; k, op = f[0].strip(), f[1].strip()
+        if k not in by: errs.append(loc + ' chiave inesistente ' + k); continue
+        x = by[k]
+        if op == 'RITIRA': REV_RIT[k] = f[2].strip() if len(f) > 2 else 'ritirata in revisione'
+        elif op == 'OPZ':
+            o = [t.strip() for t in f[2:6]]
+            if len(o) != 4 or len(set(map(norm, o))) != 4 or any(not t or len(t) > 120 for t in o): errs.append(loc + ' opzioni'); continue
+            x['opts'] = o
+            if len(f) > 6 and f[6].strip(): x['ex'] = f[6].strip()
+        elif op == 'Q': x['q'] = f[2].strip()
+        elif op == 'EX' and 10 <= len(f[2].strip()) <= 400: x['ex'] = f[2].strip()
+        elif op == 'DIFF' and re.fullmatch(r'[1-4]', f[2].strip()): x['d'] = int(f[2])
+        else: errs.append(loc + ' operazione ' + op)
+        x['rev'] = True
+    return [x for x in qs if x['k'] not in REV_RIT]
 
 def dedup(qs, errs, leg):
     keys = {}; out = []; seen = []; legset = set(leg[0])
@@ -103,7 +126,7 @@ def load_ver():
 
 def build(write=False):
     errs = []; works = load_works(); idx = wiki_index(); fm = fonti_map(works, idx); load_ver(); leg = legacy_questions()
-    qs = dedup(parse_questions(works, errs), errs, leg)
+    qs = dedup(apply_revisioni(parse_questions(works, errs), errs), errs, leg)
     shards = collections.defaultdict(list)
     for x in qs:
         w = works[x['w']]; st, ev = verifica_stato(x, w)
@@ -113,7 +136,7 @@ def build(write=False):
         h = hashlib.sha1((x['k']).encode()).hexdigest()[:8]
         o = dict(id='Q2-%s-%s' % (w['g'], h), ver=1, cat=cat, diff=x['d'], t='mc', q=x['q'], ex=x['ex'], src=src, v='pubblica', tag=x['k'], opts=x['opts'],
                  canon=True, web=False, tp=TP[x['tm']], st=TOPIC_SLUG[x['tm']], spoil=x['sp'],
-                 q2=dict(g=w['g'], sg=w['sg'], w=x['w'], opera=w['titolo'], N=w['N'], mezzo=w['mezzo'], tm=x['tm'], cn=x['k'], vf=st, ev=ev,
+                 q2=dict(g=w['g'], sg=w['sg'], w=x['w'], opera=w['titolo'], N=w['N'], mezzo=w['mezzo'], tm=x['tm'], cn=x['k'], dim=x.get('dim'), vf=st, ev=ev,
                          fmt='mc4', pf=['cinema-serie', 'marvel-completo'] if w['g'] != 'FUM' else ['marvel-completo', 'solo-fumetti']))
         shards[w['g']].append(o)
     profs = []
@@ -133,7 +156,16 @@ def build(write=False):
                per_tema=collections.Counter(x['tm'] for x in qs), per_diff=collections.Counter(x['d'] for x in qs),
                per_opera=collections.Counter(x['w'] for x in qs), per_verifica=collections.Counter(o['q2']['vf'] for v in shards.values() for o in v),
                profili=len(profs), concetti_unici=len(set(x['k'] for x in qs)), fonti_url=sum(1 for v in shards.values() for o in v if any(s['u'].startswith('http') for s in o['src'])), scartati=len(SCART))
+    # registro ID append-only: ogni ID emesso resta per sempre (attiva/ritirata + motivo)
+    rp = os.path.join(D, 'registro_id.json'); reg = json.load(open(rp, encoding='utf-8')) if os.path.exists(rp) else {}
+    attivi = {o['id']: o['tag'] for v in shards.values() for o in v}
+    for i, k in attivi.items(): reg[i] = dict(k=k, stato='attiva', motivo=reg.get(i, {}).get('motivo', '') if reg.get(i, {}).get('stato') == 'attiva' else '')
+    for i, r in list(reg.items()):
+        if i not in attivi:
+            kk = r['k']; reg[i] = dict(k=kk, stato='ritirata', motivo=REV_RIT.get(kk) or r.get('motivo') or 'non più prodotta dalla pipeline (politica anti-ripetizione)')
+    cnt['id_emessi'] = len(reg); cnt['id_ritirati'] = sum(1 for r in reg.values() if r['stato'] == 'ritirata')
     if write:
+        json.dump(reg, open(rp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
         os.makedirs(OUT, exist_ok=True)
         for f in glob.glob(OUT + '/*.json'): os.remove(f)
         for g, v in shards.items(): json.dump(dict(schema=1, gruppo=g, n=len(v), q=v), open('%s/%s.json' % (OUT, g), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

@@ -1,0 +1,23 @@
+WBN¦1¦P0:pe¦w3-wbn-wolf¦Chi è il licantropo protagonista di «Werewolf by Night»?¦Jack Russell¦Eric Brooks¦Bruce Banner¦Logan Howlett¦Jack Russell si trasforma nella creatura chiamata Werewolf.
+WBN¦1¦T1:ev¦w3-wbn-prize¦Che cosa si contendono i cacciatori di mostri nella tenuta di Bloodstone?¦La Pietra di Sangue¦La Gemma del Tempo¦Il Cubo Cosmico¦L'Occhio di Agamotto¦I cacciatori gareggiano per ereditare la reliquia lasciata da Ulysses Bloodstone.
+WBN¦2¦P1:re¦w3-wbn-elsa¦Chi è Elsa Bloodstone nel mediometraggio?¦La figlia del defunto Ulysses che compete per la Pietra¦La moglie del cacciatore Ulysses¦Una cacciatrice al servizio del Collezionista¦Una strega alleata dell'Alto Evoluzionario¦Elsa è la figlia del capo dei cacciatori morto all'inizio.
+WBN¦2¦P1:pe¦w3-wbn-ted¦Che creatura è Ted, che Elsa e Jack incontrano nella tenuta?¦Una Man-Thing, creatura di palude¦Un robot di Ultron¦Un mutante nascosto¦Un Skrull travestito¦Ted è un essere vegetale che aiuta Jack.
+WBN¦2¦X0:co¦w3-wbn-bw¦Con quale scelta visiva è girato «Werewolf by Night»?¦In bianco e nero, omaggio ai film horror classici¦In animazione stop-motion¦Interamente in prima persona¦Con colori al neon¦La scelta richiama l'horror Universal degli anni Trenta.
+WBN¦2¦X0:cu¦w3-wbn-dir¦Chi dirige «Werewolf by Night»?¦Michael Giacchino¦Kevin Feige¦James Gunn¦Taika Waititi¦Giacchino è anche il compositore delle musiche.
+EC¦1¦P0:pe¦w3-ec-maya¦Chi è la protagonista di «Echo»?¦Maya Lopez¦Kate Bishop¦Yelena Belova¦Wanda Maximoff¦Maya è già apparsa in «Hawkeye».
+EC¦2¦P1:pe¦w3-ec-deaf¦Quale caratteristica rende unica Maya Lopez tra gli eroi dell'MCU?¦È sorda e comunica con la lingua dei segni¦È cieca e usa il radar¦È muta e usa la telepatia¦È senza un braccio e usa una protesi¦Maya è interpretata da Alaqua Cox, attrice sorda.
+EC¦2¦P1:re¦w3-ec-fisk¦Quale legame ha Maya con Wilson Fisk?¦Fisk l'ha cresciuta dopo la morte del padre¦È la figlia biologica di Fisk¦È la sua socia in affari¦È la sua guardia del corpo¦Fisk le ha fatto da tutore dopo aver ucciso il padre William.
+EC¦2¦T1:cu¦w3-ec-choctaw¦A quale popolo nativo americano appartiene la famiglia di Maya?¦I Choctaw¦I Navajo¦I Cherokee¦I Sioux¦La serie racconta le sue radici nell'Oklahoma.
+BA1¦1¦P0:pe¦w3-ba1-matt¦Chi è l'avvocato cieco protagonista di «Daredevil: Born Again»?¦Matt Murdock¦Danny Rand¦Luke Cage¦Frank Castle¦Charlie Cox interpreta Matt Murdock.
+BA1¦2¦P1:pe¦w3-ba1-mayor¦Quale carica politica ottiene Wilson Fisk in «Born Again»?¦Sindaco di New York¦Governatore dello Stato¦Procuratore distrettuale¦Senatore degli Stati Uniti¦Fisk punta alla città con un'immagine pulita.
+BA1¦2¦T1:ev¦w3-ba1-foggy¦Chi muore all'inizio della prima stagione di «Born Again»?¦Foggy Nelson¦Karen Page¦Frank Castle¦Hector Ayala¦Foggy è ucciso da Benjamin Poindexter, noto come Bullseye.
+BA1¦3¦P1:mo¦w3-ba1-poindexter¦Come si chiama il killer che uccide Foggy, noto come Bullseye?¦Benjamin Poindexter¦Wilson Fisk¦Jack Duquesne¦Wade Wilson¦Poindexter è interpretato da Wilson Bethel.
+CF1¦1¦P0:cl¦w3-cf1-ff¦Chi creò i Fantastici Quattro insieme a Stan Lee?¦Jack Kirby¦Steve Ditko¦John Romita¦Joe Simon¦Il primo numero uscì nel 1961.
+CF1¦2¦P0:cl¦w3-cf1-cap¦Chi creò Capitan America?¦Joe Simon e Jack Kirby¦Stan Lee e Steve Ditko¦Bill Everett e Carl Burgos¦Jim Starlin e John Byrne¦Debutta nel 1941 in «Captain America Comics» n. 1.
+CF1¦2¦X0:cu¦w3-cf1-timely¦Con quale nome si chiamava la casa editrice che precedette la Marvel?¦Timely Comics¦Atlas Wire¦Dynamic Press¦Excelsior Books¦Il primo fumetto Marvel uscì nel 1939.
+CF1¦3¦P1:cl¦w3-cf1-namor¦Chi creò Namor, uno dei primi personaggi Marvel?¦Bill Everett¦Jack Kirby¦Stan Lee¦Steve Ditko¦Namor debutta nel 1939, prima dell'era di Stan Lee.
+SPX¦1¦X0:cu¦w3-spx-first¦Chi è il protagonista del primo film live action di Raimi?¦Tobey Maguire¦Andrew Garfield¦Tom Holland¦Jake Gyllenhaal¦Il film esce nel 2002.
+SPX¦2¦X0:cu¦w3-spx-cw¦In quale film debutta Tom Holland come Spider-Man?¦Captain America: Civil War¦Avengers: Infinity War¦Spider-Man: Homecoming¦Avengers: Endgame¦Debutta nel 2016, prima di Homecoming.
+SPX¦2¦X0:cu¦w3-spx-watts¦Chi dirige la trilogia MCU di Spider-Man con Tom Holland?¦Jon Watts¦Sam Raimi¦Marc Webb¦Joss Whedon¦Watts dirige Homecoming, Far From Home e No Way Home.
+AN4¦2¦P1:pe¦w3-an4-smash¦Quale personaggio è Rick Jones in «Hulk and the Agents of S.M.A.S.H.»?¦A-Bomb¦Skaar¦Red Hulk¦She-Hulk¦La serie mostra una squadra di cinque Hulk.
+AN4¦3¦P1:pe¦w3-an4-team¦Quale personaggio NON fa parte degli Agenti di S.M.A.S.H.?¦Thor¦Skaar¦She-Hulk¦Red Hulk¦La squadra comprende Hulk, A-Bomb, Red Hulk, She-Hulk e Skaar.

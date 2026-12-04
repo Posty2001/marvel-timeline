@@ -18,6 +18,15 @@ ok(all(q['q2']['vf'] in ('indicata', 'verificata', 'catalogo') for q in qs), 'st
 ok(all(q['q2']['vf'] != 'verificata' or any(s['u'].startswith('http') for s in q['src']) for q in qs), 'ogni «verificata» ha una fonte URL')
 ok(all(q['q2']['vf'] != 'indicata' or not any(s['u'].startswith('http') and q['q2']['vf'] == 'verificata' for s in []) for q in qs), 'indicata mai spacciata per verificata')
 ok(all(q['cat'] in ('mcu','fumetti','spider','xmen','avengers','multiverso','nonmcu','animazione','tva') for q in qs), 'categoria legacy tra le 9 originali')
+reg = json.load(open(R + '/data/quiz/q2/registro_id.json', encoding='utf-8'))
+att = {i for i, r in reg.items() if r['stato'] == 'attiva'}
+ok(att == {q['id'] for q in qs}, 'registro ID append-only coerente con gli shard (%d emessi, %d attivi)' % (len(reg), len(att)))
+ok(all(r['stato'] == 'attiva' or r['motivo'] for r in reg.values()), 'ogni ID ritirato ha un motivo')
+sim = json.load(open(R + '/data/quiz/q2/similarita.json', encoding='utf-8')) if os.path.exists(R + '/data/quiz/q2/similarita.json') else {}
+ok(subprocess.run([sys.executable, R + '/tools/quiz_q2_similarita.py'], capture_output=True, text=True).stdout.split('\n')[0].find('"A": 0') >= 0, 'similarità A: nessun duplicato testuale esatto')
+import collections
+dc = collections.Counter(q['diff'] for q in qs); tot = len(qs)
+ok(all(abs(100 * dc[d] / tot - t) <= 3 for d, t in ((1, 30), (2, 40), (3, 25), (4, 5))), 'difficoltà vicina al 30/40/25/5 (%s)' % dict(sorted(dc.items())))
 p = json.load(open(R + '/quiz2/data/q2/profili.json', encoding='utf-8'))['profili']
 ok(all(c and p_['name'].lower() not in ' '.join(p_['clues']).lower() for p_ in p for c in [1]), 'indizi dei profili non rivelano il nome')
 ok(p and all(len(x['clues']) >= 3 for x in p), 'profili con ≥3 indizi (%d)' % len(p))

@@ -1,0 +1,24 @@
+{
+ "risposta_nella_domanda": [
+  "w2-cf5-kree-skrull",
+  "gg1-groot-line"
+ ],
+ "alternative_sproporzionate": [
+  "th2-collector",
+  "qm-kang"
+ ],
+ "spiegazione_povera": [
+  "w2-av2-mjolnir",
+  "w2-s1-city",
+  "w2-s2-bank",
+  "w2-sv1-collider",
+  "w3-spx-first"
+ ],
+ "risposta_piu_lunga": [
+  "w3-wbn-bw",
+  "w2-sv1-collider"
+ ],
+ "opzione_spia": [
+  "w2-sv1-collider"
+ ]
+}
