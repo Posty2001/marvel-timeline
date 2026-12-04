@@ -1,24 +1,95 @@
 {
- "risposta_nella_domanda": [
-  "w2-cf5-kree-skrull",
-  "gg1-groot-line"
- ],
- "alternative_sproporzionate": [
-  "th2-collector",
-  "qm-kang"
+ "opzione_spia": [
+  "c9-bl-tr-virus",
+  "c9-ff-07-meteora",
+  "c9-ddf-03-identita",
+  "c9-hu-03-reattore",
+  "c1-im1-secret",
+  "c1-im2-secret",
+  "c1-av1-weapons",
+  "c1-th2-selvig",
+  "c2-gg1-ronan-minaccia",
+  "c2-gg2-poteri-perdita",
+  "c3-iw-futuri",
+  "c3-amw-cura-janet",
+  "c3-ffh-elementali-fusi",
+  "c4-et-giudizio",
+  "c4-lt-zeus",
+  "c4-gg3-bombardamento",
+  "c4-mr-aladna",
+  "c4-tb-bob-ordine",
+  "c4-tb-abbraccio",
+  "w2-sv1-collider",
+  "c7-s2-incendio",
+  "c8-vn2-patto",
+  "c5-xm2-cerebro-due",
+  "c5-xm3-rogue-cura",
+  "c6-dp2-paracadute",
+  "c6-dp1-uomini"
  ],
  "spiegazione_povera": [
+  "c9-ff-05-johnny-poteri",
+  "c9-ff-15-doom-fine",
+  "c9-ff-15-reboot",
+  "c9-hu-03-custode",
+  "c9-hu-03-cavo",
+  "c9-hu-03-amazzonia",
   "w2-av2-mjolnir",
+  "c2-av2-natasha-hulk",
+  "c2-ds-ancient-segreto",
+  "c2-ds-pangborn-scelta",
+  "c2-ds-thor-loki",
+  "c2-hc-gargan",
+  "c2-hc-liz-via",
+  "c2-hc-may",
+  "c3-eg-pym-particelle",
+  "c3-eg-morag",
+  "c3-eg-scudo",
+  "c4-mom-sacrificio",
+  "c4-gg3-controterra",
+  "c4-gg3-quill-lascia",
   "w2-s1-city",
   "w2-s2-bank",
   "w2-sv1-collider",
-  "w3-spx-first"
+  "w3-spx-first",
+  "c7-s2-banca",
+  "c7-s3-bacio",
+  "c7-ta1-prova",
+  "c7-ta1-fogne",
+  "c7-ta1-scuola",
+  "c7-ta2-harry",
+  "c7-sv1-peterkp",
+  "c7-sv1-decadimento",
+  "c7-sv1-prove",
+  "c7-sv2-nueva",
+  "c7-sv2-margo",
+  "c7-sv2-terra42",
+  "c5-xm3-fenice-magneto",
+  "c5-apo-nucleare",
+  "c5-lg-fonderia",
+  "c5-lg-oklahoma",
+  "c5-lg-rice",
+  "c5-lg-munson-uccisi",
+  "c5-lg-proiettile",
+  "c5-lg-colture",
+  "c6-wo-alias"
+ ],
+ "risposta_nella_domanda": [
+  "w2-cf5-kree-skrull",
+  "gg1-groot-line",
+  "c5-xm1-erik-eta"
+ ],
+ "alternative_sproporzionate": [
+  "th2-collector",
+  "qm-kang",
+  "c1-ih-betty-save",
+  "c2-gg1-tregua",
+  "c2-am1-ostaggio",
+  "c4-sc-wong",
+  "c5-lg-rice-morte"
  ],
  "risposta_piu_lunga": [
   "w3-wbn-bw",
-  "w2-sv1-collider"
- ],
- "opzione_spia": [
   "w2-sv1-collider"
  ]
 }

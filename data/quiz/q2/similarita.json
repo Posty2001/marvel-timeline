@@ -1,14 +1,26 @@
 {
  "schema": 1,
- "accettate_distinte": 37,
- "domande": 886,
+ "accettate_distinte": 65,
+ "domande": 2441,
  "A_esatti": [],
  "B_semantici": [],
  "C_concettuali": [],
  "D_concentrazione": {
   "risposte_ripetute": [
    [
+    "bucky barnes",
+    5
+   ],
+   [
+    "magneto",
+    5
+   ],
+   [
     "fantastic four",
+    4
+   ],
+   [
+    "thor",
     4
    ],
    [
@@ -16,7 +28,23 @@
     4
    ],
    [
-    "thor",
+    "clint barton",
+    4
+   ],
+   [
+    "visione",
+    4
+   ],
+   [
+    "hank mccoy",
+    4
+   ],
+   [
+    "mystique",
+    4
+   ],
+   [
+    "san francisco",
     3
    ],
    [
@@ -32,121 +60,123 @@
     3
    ],
    [
+    "loki",
+    3
+   ],
+   [
     "thanos",
-    3
-   ],
-   [
-    "bucky barnes",
-    3
-   ],
-   [
-    "agatha harkness",
     3
    ]
   ],
   "entita_frequenti": [
    [
+    "XMN:Logan",
+    73
+   ],
+   [
     "MCU:Thor",
-    29
+    71
    ],
    [
-    "MCU:Iron Man",
-    28
-   ],
-   [
-    "MCU:Tony",
-    25
-   ],
-   [
-    "SPI:Spider",
-    21
-   ],
-   [
-    "MCU:Loki",
-    20
-   ],
-   [
-    "SPI:Man",
-    19
-   ],
-   [
-    "MCU:Qual",
-    17
-   ],
-   [
-    "MCU:Tony Stark",
-    14
-   ],
-   [
-    "MCU:Hulk",
-    13
-   ],
-   [
-    "MCU:Steve",
-    11
-   ],
-   [
-    "MCU:Terra",
-    10
+    "ALT:Blade",
+    63
    ],
    [
     "MCU:Peter",
-    10
-   ],
-   [
-    "MCU:Man",
-    10
+    53
    ],
    [
     "SPI:Peter",
-    9
+    52
    ],
    [
-    "SPI:Venom",
-    9
+    "MCU:Tony",
+    50
+   ],
+   [
+    "ALT:Fantastic Four",
+    47
+   ],
+   [
+    "XMN:Wade",
+    43
+   ],
+   [
+    "MCU:Scott",
+    36
+   ],
+   [
+    "SPI:Spider",
+    36
+   ],
+   [
+    "XMN:Xavier",
+    36
+   ],
+   [
+    "MCU:Steve",
+    34
+   ],
+   [
+    "MCU:Loki",
+    33
+   ],
+   [
+    "MCU:Strange",
+    33
+   ],
+   [
+    "SPI:Man",
+    30
    ]
   ],
   "opere_sbilanciate": [
    [
+    "BL",
+    66
+   ],
+   [
+    "FF",
+    56
+   ],
+   [
     "IM1",
-    35
-   ],
-   [
-    "TH",
-    31
-   ],
-   [
-    "AV1",
-    26
-   ],
-   [
-    "CA1",
-    25
-   ],
-   [
-    "IH",
-    22
-   ],
-   [
-    "FFS",
-    22
+    52
    ],
    [
     "GG1",
-    21
+    47
    ],
    [
-    "BNW",
-    20
+    "TH",
+    46
+   ],
+   [
+    "CA2",
+    44
+   ],
+   [
+    "CA1",
+    43
+   ],
+   [
+    "AM1",
+    43
    ]
   ]
  },
- "E_inverse": [],
+ "E_inverse": [
+  {
+   "a": "Q2-ALT-3d386ad6",
+   "b": "Q2-ALT-6935190a",
+   "opera": "FF"
+  }
+ ],
  "sintesi": {
   "A": 0,
   "B_bloccanti": 0,
   "B_dubbi": 0,
   "C": 0,
-  "E": 0
+  "E": 1
  }
 }

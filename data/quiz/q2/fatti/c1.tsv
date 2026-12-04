@@ -1,0 +1,323 @@
+IM1¦Tony Stark¦personaggio¦appare-in¦Iron Man¦evento¦Tony Stark è il protagonista del film e guida la Stark Industries
+IM1¦Tony Stark¦personaggio¦appartiene-a¦Stark Industries¦organizzazione¦Tony eredita dal defunto padre Howard l'azienda di armamenti Stark Industries
+IM1¦Tony Stark¦personaggio¦avviene-a¦Afghanistan¦luogo¦Tony va in Afghanistan per mostrare il missile Jericho e il suo convoglio viene attaccato
+IM1¦Dieci Anelli¦organizzazione¦rapisce¦Tony Stark¦personaggio¦Il gruppo terroristico tiene Tony prigioniero in una grotta dopo l'imboscata al convoglio
+IM1¦Ho Yinsen¦personaggio¦salva¦Tony Stark¦personaggio¦Il dottor Yinsen impianta un elettromagnete nel petto di Tony per fermare le schegge
+IM1¦Ho Yinsen¦personaggio¦alleato-di¦Tony Stark¦personaggio¦Yinsen e Tony costruiscono insieme reattore e armatura per fuggire
+IM1¦Tony Stark¦personaggio¦crea¦Reattore Arc¦artefatto¦Tony e Yinsen costruiscono un piccolo generatore elettrico che alimenta l'elettromagnete
+IM1¦Tony Stark¦personaggio¦crea¦Armatura Mark I¦artefatto¦Nella grotta Tony costruisce un prototipo di armatura per fuggire
+IM1¦Raza¦personaggio¦appartiene-a¦Dieci Anelli¦organizzazione¦Raza è il capo del gruppo terroristico che rapisce Tony
+IM1¦Raza¦personaggio¦nemico-di¦Tony Stark¦personaggio¦Raza offre la libertà in cambio di un missile ma Tony non si fida
+IM1¦Tony Stark¦personaggio¦distrugge¦Armi dei Dieci Anelli¦artefatto¦Fuggendo dalla grotta Tony brucia le armi del gruppo
+IM1¦James Rhodes¦personaggio¦salva¦Tony Stark¦personaggio¦Dopo lo schianto nel deserto Rhodey recupera Tony
+IM1¦James Rhodes¦personaggio¦alleato-di¦Tony Stark¦personaggio¦Rhodey è il migliore amico di Tony e il suo collegamento con l'aeronautica
+IM1¦Obadiah Stane¦personaggio¦ha-ruolo¦Direttore di Stark Industries¦potere¦Stane è il vecchio socio di Howard e gestisce l'azienda
+IM1¦Obadiah Stane¦personaggio¦nemico-di¦Tony Stark¦personaggio¦Stane trama contro Tony per prendere il controllo dell'azienda
+IM1¦Obadiah Stane¦personaggio¦tradisce¦Tony Stark¦personaggio¦Stane ingaggia i Dieci Anelli per uccidere Tony
+IM1¦Pepper Potts¦personaggio¦alleato-di¦Tony Stark¦personaggio¦Pepper è l'assistente personale di Tony e lo aiuta nel finale
+IM1¦Pepper Potts¦personaggio¦possiede¦Primo reattore Arc¦artefatto¦Pepper mette il reattore originale in una teca di vetro
+IM1¦Tony Stark¦personaggio¦crea¦Armatura Mark III¦artefatto¦A casa Tony costruisce un'armatura più snella e potente con un nuovo reattore
+IM1¦Christine Everhart¦personaggio¦scopre¦Armi ai Dieci Anelli¦evento¦La reporter informa Tony che armi della sua azienda sono finite al gruppo
+IM1¦Tony Stark¦personaggio¦salva¦Villaggio di Yinsen¦luogo¦Tony vola in Afghanistan e salva gli abitanti dai terroristi
+IM1¦Obadiah Stane¦personaggio¦si-allea-con¦Dieci Anelli¦organizzazione¦Stane trafficava armi con i terroristi
+IM1¦Obadiah Stane¦personaggio¦uccide¦Dieci Anelli gruppo di Raza¦gruppo¦Stane sottomette Raza e fa uccidere il suo gruppo
+IM1¦Obadiah Stane¦personaggio¦crea¦Armatura di Iron Monger¦artefatto¦Stane ricostruisce una grande armatura dai resti di quella di Tony
+IM1¦Pepper Potts¦personaggio¦scopre¦Tradimento di Stane¦evento¦Pepper accede al database e scopre che Stane ha ingaggiato i Dieci Anelli
+IM1¦Pepper Potts¦personaggio¦alleato-di¦Phil Coulson¦personaggio¦Pepper informa l'agente Coulson delle attività di Stane
+IM1¦Phil Coulson¦personaggio¦appartiene-a¦S.H.I.E.L.D.¦organizzazione¦Coulson è un agente dell'agenzia di intelligence S.H.I.E.L.D.
+IM1¦Obadiah Stane¦personaggio¦possiede¦Reattore Arc di Tony¦artefatto¦Stane stordisce Tony e gli toglie il reattore dal petto
+IM1¦Obadiah Stane¦personaggio¦sconfigge¦Agenti S.H.I.E.L.D.¦gruppo¦Stane indossa l'armatura e sopraffà gli agenti venuti ad arrestarlo
+IM1¦Tony Stark¦personaggio¦nemico-di¦Obadiah Stane¦personaggio¦Tony affronta Stane in un combattimento sul tetto dell'edificio
+IM1¦Pepper Potts¦personaggio¦distrugge¦Grande reattore Arc¦artefatto¦Su richiesta di Tony Pepper sovraccarica il reattore che alimenta l'edificio
+IM1¦Tony Stark¦personaggio¦ha-ruolo¦Iron Man¦potere¦Alla conferenza stampa Tony ammette di essere il supereroe Iron Man
+IM1¦Nick Fury¦personaggio¦scopre¦Avengers Initiative¦evento¦Fury dice a Tony che fa parte di un universo più grande e parla dell'iniziativa Avengers
+IM1¦Nick Fury¦personaggio¦appartiene-a¦S.H.I.E.L.D.¦organizzazione¦Fury è il direttore dell'S.H.I.E.L.D.
+IM1¦Ho Yinsen¦personaggio¦proviene-da¦Villaggio afghano¦luogo¦Il villaggio attaccato dai Dieci Anelli è quello di Yinsen
+IM1¦Howard Stark¦personaggio¦parente-di¦Tony Stark¦personaggio¦Howard è il defunto padre di Tony e fondatore dell'azienda
+IM1¦Tony Stark¦personaggio¦controlla¦J.A.R.V.I.S.¦artefatto¦Tony usa l'intelligenza artificiale J.A.R.V.I.S. nel suo laboratorio
+IH¦Bruce Banner¦personaggio¦appare-in¦L'incredibile Hulk¦evento¦Banner è lo scienziato che si trasforma in Hulk
+IH¦Bruce Banner¦personaggio¦trasforma-in¦Hulk¦personaggio¦Banner diventa Hulk se si arrabbia o il battito supera 200
+IH¦Thaddeus Ross¦personaggio¦ha-ruolo¦Generale dell'esercito¦potere¦Ross è un generale statunitense che guida la caccia a Banner
+IH¦Thaddeus Ross¦personaggio¦nemico-di¦Bruce Banner¦personaggio¦Ross vuole catturare Banner e sfruttare Hulk come arma
+IH¦Betty Ross¦personaggio¦parente-di¦Thaddeus Ross¦personaggio¦Betty è la figlia del generale Ross
+IH¦Betty Ross¦personaggio¦ama¦Bruce Banner¦personaggio¦Betty è legata a Banner e lo ritrova all'università
+IH¦Hulk¦personaggio¦distrugge¦Laboratorio di Culver¦luogo¦La prima trasformazione distrugge il laboratorio e ferisce Ross e Betty
+IH¦Bruce Banner¦personaggio¦proviene-da¦Rio de Janeiro¦luogo¦Banner si nasconde a Rio e lavora in uno stabilimento di imbottigliamento
+IH¦Bruce Banner¦personaggio¦alleato-di¦Samuel Sterns¦personaggio¦Banner collabora online con Sterns, noto come Mr. Blue
+IH¦Samuel Sterns¦personaggio¦ha-ruolo¦Biologo cellulare¦potere¦Sterns sviluppa un possibile antidoto alla condizione di Banner
+IH¦Thaddeus Ross¦personaggio¦scopre¦Posizione di Banner¦evento¦Ross rintraccia Banner dalla bottiglia di soda con il suo sangue
+IH¦Emil Blonsky¦personaggio¦nemico-di¦Hulk¦personaggio¦Blonsky guida la squadra che attacca Banner in Brasile
+IH¦Hulk¦personaggio¦sconfigge¦Squadra di Blonsky¦gruppo¦Hulk sconfigge la squadra, ma Blonsky sopravvive
+IH¦Emil Blonsky¦personaggio¦ha-potere¦Super soldato¦potere¦Dopo il siero Blonsky ottiene velocità, forza e agilità
+IH¦Leonard Samson¦personaggio¦ama¦Betty Ross¦personaggio¦Samson è il nuovo fidanzato di Betty
+IH¦Hulk¦personaggio¦salva¦Betty Ross¦personaggio¦Hulk salva Betty dal fuoco militare e fugge con lei
+IH¦Samuel Sterns¦personaggio¦scopre¦Antidoto¦artefatto¦Sterns testa un antidoto che può invertire solo la prima trasformazione
+IH¦Samuel Sterns¦personaggio¦crea¦Scorta di sangue sintetizzato¦artefatto¦Sterns sintetizza una grande scorta con il sangue di Banner
+IH¦Bruce Banner¦personaggio¦proviene-da¦Culver University¦luogo¦Banner lavorava alla Culver University in Virginia
+IH¦Emil Blonsky¦personaggio¦trasforma-in¦Abominio¦personaggio¦Con il sangue di Banner Blonsky si trasforma in Abominio
+IH¦Abominio¦personaggio¦nemico-di¦Hulk¦personaggio¦Abominio devasta Harlem e affronta Hulk
+IH¦Hulk¦personaggio¦sconfigge¦Abominio¦personaggio¦Hulk lo quasi strangola con una catena
+IH¦Bruce Banner¦personaggio¦si-allea-con¦Thaddeus Ross¦personaggio¦Banner convince Ross a liberarlo per fermare Abominio
+IH¦Bruce Banner¦personaggio¦proviene-da¦Bella Coola¦luogo¦Un mese dopo Banner si trova in Columbia Britannica
+IH¦Tony Stark¦personaggio¦si-allea-con¦Thaddeus Ross¦personaggio¦Tony avvicina Ross in un bar dicendo che si forma una squadra
+IH¦Thaddeus Ross¦personaggio¦crea¦Programma super soldato¦evento¦Ross tenta di ricreare il programma del supersoldato
+IH¦Bruce Banner¦personaggio¦possiede¦Tecniche di yoga¦potere¦Banner usa yoga e respirazione per controllarsi
+IM2¦Ivan Vanko¦personaggio¦appare-in¦Iron Man 2¦evento¦Vanko è l'antagonista principale
+IM2¦Ivan Vanko¦personaggio¦parente-di¦Anton Vanko¦personaggio¦Ivan è il figlio di Anton, ex dipendente Stark
+IM2¦Ivan Vanko¦personaggio¦crea¦Reattore Arc di Vanko¦artefatto¦Ivan costruisce un reattore dai vecchi progetti del padre
+IM2¦Tony Stark¦personaggio¦avviene-a¦Stark Expo¦luogo¦Tony riapre la Stark Expo a New York
+IM2¦Tony Stark¦personaggio¦nemico-di¦Justin Hammer¦personaggio¦Tony resiste alle pressioni di Hammer sulle armature
+IM2¦Tony Stark¦personaggio¦scopre¦Avvelenamento da palladio¦evento¦Tony scopre che il nucleo di palladio lo sta avvelenando
+IM2¦Natasha Romanoff¦personaggio¦appartiene-a¦S.H.I.E.L.D.¦organizzazione¦Natasha è un agente che si finge Natalie Rushman, assistente di Tony
+IM2¦Ivan Vanko¦personaggio¦nemico-di¦Tony Stark¦personaggio¦Vanko attacca Tony durante il Gran Premio di Monaco
+IM2¦Ivan Vanko¦personaggio¦possiede¦Fruste elettriche¦artefatto¦Vanko usa fruste elettriche alimentate dal reattore
+IM2¦Justin Hammer¦personaggio¦salva¦Ivan Vanko¦personaggio¦Hammer fa evadere Vanko fingendone la morte
+IM2¦Ivan Vanko¦personaggio¦crea¦Droni armati¦artefatto¦Vanko decide di costruire droni senza pilota per Hammer
+IM2¦James Rhodes¦personaggio¦nemico-di¦Tony Stark¦personaggio¦Rhodey indossa un prototipo per fermarlo ma finisce in stallo
+IM2¦James Rhodes¦personaggio¦possiede¦Prototipo di armatura¦artefatto¦Rhodey porta l'armatura all'aeronautica militare
+IM2¦Nick Fury¦personaggio¦scopre¦Natasha Romanoff identità¦evento¦Fury rivela che Rushman è Natasha Romanoff
+IM2¦Howard Stark¦personaggio¦appartiene-a¦S.H.I.E.L.D.¦organizzazione¦Howard fu uno dei fondatori dell'S.H.I.E.L.D.
+IM2¦Howard Stark¦personaggio¦tradisce¦Anton Vanko¦personaggio¦Howard fece deportare Anton che voleva vendere il reattore
+IM2¦Anton Vanko¦personaggio¦proviene-da¦Gulag¦luogo¦I sovietici mandarono Anton in un gulag
+IM2¦Tony Stark¦personaggio¦scopre¦Nuovo elemento¦artefatto¦Tony trova il diagramma di un nuovo elemento nel diorama del 1974
+IM2¦Tony Stark¦personaggio¦crea¦Nuovo elemento¦artefatto¦Tony sintetizza l'elemento che sostituisce il palladio
+IM2¦Justin Hammer¦personaggio¦crea¦Droni di Hammer¦artefatto¦Hammer presenta i droni all'esposizione
+IM2¦James Rhodes¦personaggio¦ha-ruolo¦War Machine¦potere¦Rhodes guida i droni con una versione armata del prototipo
+IM2¦Ivan Vanko¦personaggio¦controlla¦Armatura di Rhodes¦artefatto¦Vanko prende il controllo dei droni e dell'armatura di Rhodes
+IM2¦Natasha Romanoff¦personaggio¦salva¦James Rhodes¦personaggio¦Natasha restituisce a Rhodes il controllo dell'armatura
+IM2¦Happy Hogan¦personaggio¦alleato-di¦Natasha Romanoff¦personaggio¦Happy e Natasha si infiltrano nella fabbrica di Hammer
+IM2¦Ivan Vanko¦personaggio¦distrugge¦Droni di Hammer¦artefatto¦Vanko muore facendo esplodere la sua armatura e i droni
+IM2¦Tony Stark¦personaggio¦sconfigge¦Ivan Vanko¦personaggio¦Tony e Rhodes sconfiggono Vanko
+IM2¦Nick Fury¦personaggio¦ha-ruolo¦Consulente¦potere¦Fury usa Tony solo come consulente dello S.H.I.E.L.D.
+IM2¦Phil Coulson¦personaggio¦scopre¦Martello in New Mexico¦artefatto¦Coulson trova un grande martello nella scena dopo i titoli
+IM2¦Pepper Potts¦personaggio¦ha-ruolo¦CEO¦potere¦Pepper diventa CEO di Stark Industries
+IM1¦Tony Stark¦personaggio¦avviene-a¦Stark Industries sede¦luogo¦Lo scontro finale si svolge sul tetto dell'edificio della Stark Industries
+IM1¦Jericho¦artefatto¦appartiene-a¦Stark Industries¦organizzazione¦Il missile Jericho è un'arma dell'azienda mostrata in Afghanistan
+IM1¦Ten Rings¦organizzazione¦possiede¦Jericho¦artefatto¦Il gruppo usa armi della Stark Industries, tra cui un missile contro Tony
+IM1¦Tony Stark¦personaggio¦ama¦Pepper Potts¦personaggio¦Tra Tony e la sua assistente c'è un legame sentimentale emergente
+IM1¦Obadiah Stane¦personaggio¦parente-di¦Howard Stark¦personaggio¦Stane è il vecchio socio del padre di Tony
+IM1¦Stane¦personaggio¦possiede¦Iron Monger¦artefatto¦L'armatura enorme di Stane è il suo mezzo nello scontro finale
+IM1¦Ten Rings¦organizzazione¦nemico-di¦Tony Stark¦personaggio¦I terroristi attaccano Tony due volte: nell'imboscata e nella grotta
+IM1¦Rhodes¦personaggio¦appartiene-a¦Aeronautica militare¦organizzazione¦Rhodey è il collegamento tra Stark Industries e l'aeronautica USA
+IH¦Bruce Banner¦personaggio¦ha-potere¦Trasformazione in Hulk¦potere¦La rabbia o il battito sopra 200 scatenano la trasformazione
+IH¦Culver University¦luogo¦contiene¦Laboratorio dell'esperimento¦luogo¦Qui avviene l'esperimento fallito e poi lo scontro con Ross
+IH¦Thaddeus Ross¦personaggio¦rapisce¦Bruce Banner¦personaggio¦Ross e Blonsky prendono Banner in custodia dopo l'incontro con Sterns
+IH¦Emil Blonsky¦personaggio¦appartiene-a¦Royal Marines¦organizzazione¦Blonsky è un ufficiale dei Royal Marines prestato a Ross
+IH¦Hulk¦personaggio¦appare-in¦Harlem¦luogo¦Lo scontro finale con Abominio si svolge a Harlem
+IH¦Samuel Sterns¦personaggio¦nemico-di¦Abominio¦personaggio¦Abominio attacca Sterns subito dopo la trasformazione
+IH¦Bruce Banner¦personaggio¦salva¦Betty Ross¦personaggio¦Banner e Betty fuggono insieme dopo l'attacco all'università
+IH¦Bruce Banner¦personaggio¦ha-potere¦Resistenza alle trasformazioni¦potere¦Banner si esercita per controllare la trasformazione a Bella Coola
+IM2¦Ivan Vanko¦personaggio¦ama¦Anton Vanko¦personaggio¦Ivan è spinto dal lutto per il padre
+IM2¦Justin Hammer¦personaggio¦appartiene-a¦Hammer Industries¦organizzazione¦Hammer guida un'azienda rivale di armamenti
+IM2¦Tony Stark¦personaggio¦avviene-a¦Monaco¦luogo¦Il Gran Premio storico di Monaco è dove Vanko compare
+IM2¦Tony Stark¦personaggio¦possiede¦Reattore Arc¦artefatto¦Il reattore tiene in vita Tony e alimenta l'armatura
+IM2¦Pepper Potts¦personaggio¦alleato-di¦Tony Stark¦personaggio¦Pepper è nominata CEO e resta vicina a Tony
+IM2¦Natasha Romanoff¦personaggio¦sconfigge¦Hammer Industries software¦artefatto¦Natasha entra nel software di Hammer per riprendere il controllo
+IM2¦Nick Fury¦personaggio¦mentore-di¦Tony Stark¦personaggio¦Fury dà a Tony i materiali del padre che gli servono
+IM2¦Howard Stark¦personaggio¦crea¦Reattore Arc¦artefatto¦Howard e Anton inventarono insieme il reattore Arc
+IM2¦Tony Stark¦personaggio¦ha-potere¦Armatura Mark VI¦potere¦Tony indossa la sua armatura contro Vanko
+IM2¦Rhodes¦personaggio¦ha-ruolo¦War Machine¦potere¦La sua armatura prototipo armata è chiamata War Machine
+TH¦Odino¦personaggio¦ha-ruolo¦Re di Asgard¦potere¦Odino governa Asgard e combatté i Giganti nel 965 d.C.
+TH¦Odino¦personaggio¦sconfigge¦Giganti di Ghiaccio¦gruppo¦Odino sconfisse i Giganti di Ghiaccio e prese lo Scrigno degli antichi inverni
+TH¦Laufey¦personaggio¦ha-ruolo¦Capo dei Giganti di Ghiaccio¦potere¦Laufey guida i Giganti di Jotunheim
+TH¦Scrigno degli antichi inverni¦artefatto¦appartiene-a¦Giganti di Ghiaccio¦gruppo¦È la fonte del potere dei Giganti, sottratta da Odino
+TH¦Loki¦personaggio¦tradisce¦Thor¦personaggio¦Loki lascia entrare di nascosto i Giganti durante l'incoronazione
+TH¦Thor¦personaggio¦nemico-di¦Laufey¦personaggio¦Contro il volere di Odino Thor attacca Jotunheim
+TH¦Odino¦personaggio¦salva¦Thor¦personaggio¦Odino interviene a Jotunheim ma spezza la tregua
+TH¦Odino¦personaggio¦trasforma-in¦Thor mortale¦personaggio¦Odino toglie i poteri a Thor e lo esilia sulla Terra
+TH¦Mjolnir¦artefatto¦appartiene-a¦Thor¦personaggio¦Il martello segue Thor sulla Terra, protetto da un incantesimo
+TH¦Thor¦personaggio¦avviene-a¦New Mexico¦luogo¦Thor atterra in New Mexico, dove lo trovano Jane, Darcy e Selvig
+TH¦Jane Foster¦personaggio¦ha-ruolo¦Astrofisica¦potere¦Jane studia i fenomeni celesti e il wormhole
+TH¦Jane Foster¦personaggio¦ama¦Thor¦personaggio¦Tra Thor e Jane nasce un legame
+TH¦Erik Selvig¦personaggio¦salva¦Thor¦personaggio¦Selvig aiuta Thor a liberarsi dalla struttura dello S.H.I.E.L.D.
+TH¦Phil Coulson¦personaggio¦scopre¦Mjolnir¦artefatto¦Coulson sequestra il martello trovato nel deserto
+TH¦S.H.I.E.L.D.¦organizzazione¦possiede¦Dati di Jane¦artefatto¦Coulson requisisce i dati sul wormhole di Jane
+TH¦Thor¦personaggio¦rapisce¦Mjolnir tentativo¦evento¦Thor prova a sollevare Mjolnir nella struttura ma non ci riesce
+TH¦Loki¦personaggio¦scopre¦Origine di Laufey¦evento¦Loki scopre di essere figlio biologico di Laufey
+TH¦Loki¦personaggio¦parente-di¦Laufey¦personaggio¦Loki è il figlio biologico di Laufey, adottato da Odino
+TH¦Odino¦personaggio¦ha-potere¦Sonno di Odino¦potere¦Dopo lo scontro con Loki Odino cade nel Sonno
+TH¦Loki¦personaggio¦ha-ruolo¦Reggente di Asgard¦potere¦Loki prende il trono mentre Odino dorme
+TH¦Loki¦personaggio¦si-allea-con¦Laufey¦personaggio¦Loki offre a Laufey di uccidere Odino e riprendere lo Scrigno
+TH¦Heimdall¦personaggio¦ha-ruolo¦Guardiano del Bifrost¦potere¦Heimdall controlla il passaggio tra i mondi
+TH¦Heimdall¦personaggio¦alleato-di¦Sif¦personaggio¦Heimdall fa passare Sif e i Tre Guerrieri verso la Terra
+TH¦Loki¦personaggio¦crea¦Distruttore invio¦evento¦Loki manda il Distruttore a inseguire Thor sulla Terra
+TH¦Distruttore¦artefatto¦sconfigge¦Tre Guerrieri¦gruppo¦Il Distruttore sopraffà Sif e i Tre Guerrieri
+TH¦Thor¦personaggio¦sconfigge¦Distruttore¦artefatto¦Dopo aver riavuto Mjolnir Thor batte il Distruttore
+TH¦Thor¦personaggio¦ha-potere¦Degno di Mjolnir¦potere¦Offrendosi al Distruttore Thor dimostra il suo valore
+TH¦Loki¦personaggio¦uccide¦Laufey¦personaggio¦Loki tradisce e uccide Laufey ad Asgard
+TH¦Loki¦personaggio¦distrugge¦Jotunheim piano¦evento¦Loki pianifica di distruggere Jotunheim con il Bifrost
+TH¦Thor¦personaggio¦distrugge¦Bifrost¦artefatto¦Thor distrugge il ponte per fermare il piano
+TH¦Odino¦personaggio¦salva¦Loki¦personaggio¦Odino afferra i fratelli prima della caduta nell'abisso
+TH¦Loki¦personaggio¦ha-ruolo¦Caduto nell'abisso¦potere¦Loki si lascia cadere dopo il rifiuto di Odino
+TH¦Thor¦personaggio¦ama¦Jane Foster¦personaggio¦Thor desidera rivedere Jane e dice a Odino di non essere pronto
+TH¦Jane Foster¦personaggio¦scopre¦Portale per Asgard¦evento¦Jane e il suo gruppo cercano un modo per aprire un portale
+TH¦Nick Fury¦personaggio¦scopre¦Cubo misterioso¦artefatto¦Fury mostra a Selvig un cubo che potrebbe avere grande potere
+TH¦Loki¦personaggio¦controlla¦Erik Selvig¦personaggio¦Loki, invisibile sulla Terra, spinge Selvig ad accettare
+TH¦Sif¦personaggio¦alleato-di¦Thor¦personaggio¦Sif è amica d'infanzia di Thor
+TH¦Volstagg¦personaggio¦appartiene-a¦Tre Guerrieri¦gruppo¦Volstagg è uno dei Tre Guerrieri
+TH¦Hogun¦personaggio¦appartiene-a¦Tre Guerrieri¦gruppo¦Hogun è tra i Tre Guerrieri ed è l'unico non Asgardiano
+TH¦Fandral¦personaggio¦appartiene-a¦Tre Guerrieri¦gruppo¦Fandral è il terzo dei compagni di Thor
+TH¦Darcy Lewis¦personaggio¦alleato-di¦Jane Foster¦personaggio¦Darcy è l'assistente di Jane
+TH¦Odino¦personaggio¦parente-di¦Loki¦personaggio¦Odino ha adottato Loki dopo la guerra
+TH¦Thor¦personaggio¦appare-in¦Jotunheim¦luogo¦Thor affronta i Giganti di Ghiaccio a Jotunheim
+TH¦Frigga¦personaggio¦parente-di¦Thor¦personaggio¦Frigga è la moglie di Odino e madre di Thor
+TH¦Giganti di Ghiaccio¦gruppo¦nemico-di¦Asgard¦luogo¦I Giganti tentano di riprendere lo Scrigno ad Asgard
+CA1¦Steve Rogers¦personaggio¦ha-ruolo¦Giovane gracile¦potere¦Steve è rifiutato dall'esercito per la sua statura e salute
+CA1¦Abraham Erskine¦personaggio¦salva¦Steve Rogers¦personaggio¦Erskine lo ammette al programma dopo averlo sentito parlare
+CA1¦Abraham Erskine¦personaggio¦mentore-di¦Steve Rogers¦personaggio¦Erskine guida Steve nel progetto del supersoldato
+CA1¦Strategic Scientific Reserve¦organizzazione¦contiene¦Peggy Carter¦personaggio¦Peggy è agente britannica nel progetto della SSR
+CA1¦Howard Stark¦personaggio¦appartiene-a¦Strategic Scientific Reserve¦organizzazione¦Howard lavora al progetto con Erskine, Phillips e Carter
+CA1¦Chester Phillips¦personaggio¦nemico-di¦Steve Rogers¦personaggio¦Phillips dubita di Steve finché non vede il suo gesto altruista
+CA1¦Steve Rogers¦personaggio¦salva¦Soldati dell'esercito¦gruppo¦Steve si getta su una granata di prova
+CA1¦Johann Schmidt¦personaggio¦ha-ruolo¦Capo dell'Hydra¦potere¦Schmidt comanda l'Hydra
+CA1¦Johann Schmidt¦personaggio¦possiede¦Tesseract¦artefatto¦Schmidt ruba il Tesseract a Tønsberg nel 1942
+CA1¦Johann Schmidt¦personaggio¦ha-potere¦Super forza deformante¦potere¦Il prototipo del siero lo rende forte ma ne cambia l'aspetto
+CA1¦Abraham Erskine¦personaggio¦proviene-da¦Hydra¦organizzazione¦Erskine era scienziato sotto Schmidt
+CA1¦Arnim Zola¦personaggio¦appartiene-a¦Hydra¦organizzazione¦Zola è lo scienziato che usa l'energia del Tesseract
+CA1¦Heinz Kruger¦personaggio¦uccide¦Abraham Erskine¦personaggio¦Kruger assassina Erskine dopo la trasformazione di Steve
+CA1¦Steve Rogers¦personaggio¦sconfigge¦Heinz Kruger¦personaggio¦Steve lo cattura ma Kruger si uccide con il cianuro
+CA1¦Steve Rogers¦personaggio¦trasforma-in¦Captain America¦personaggio¦Steve diventa il soldato potenziato e la mascotte per i bond
+CA1¦Senatore Brandt¦personaggio¦ha-ruolo¦Promotore dei bond¦potere¦Brandt manda Steve in tour per le vendite dei buoni di guerra
+CA1¦Steve Rogers¦personaggio¦salva¦Bucky Barnes¦personaggio¦Steve libera Bucky e gli altri prigionieri a Azzano
+CA1¦Steve Rogers¦personaggio¦sconfigge¦Johann Schmidt¦personaggio¦Steve affronta Schmidt che fugge dopo aver rivelato il volto
+CA1¦Steve Rogers¦personaggio¦mentore-di¦Howling Commandos¦gruppo¦Steve recluta Bucky e altri prigionieri come commando
+CA1¦Howard Stark¦personaggio¦crea¦Scudo di vibranio¦artefatto¦Howard realizza lo scudo circolare di vibranio
+CA1¦Steve Rogers¦personaggio¦ama¦Peggy Carter¦personaggio¦Steve e Peggy si innamorano durante le missioni
+CA1¦Steve Rogers¦personaggio¦sconfigge¦Treno di Zola¦evento¦Il gruppo assalta un treno e cattura Zola
+CA1¦Bucky Barnes¦personaggio¦appare-in¦Treno¦luogo¦Bucky cade dal treno e sembra morire
+CA1¦Arnim Zola¦personaggio¦tradisce¦Johann Schmidt¦personaggio¦Le informazioni estratte a Zola svelano l'ultima base
+CA1¦Johann Schmidt¦personaggio¦ha-potere¦Armi di distruzione di massa¦potere¦Schmidt vuole colpire le principali città americane
+CA1¦Steve Rogers¦personaggio¦sconfigge¦Bombardiere di Schmidt¦artefatto¦Steve sale a bordo del super-bombardiere
+CA1¦Tesseract¦artefatto¦distrugge¦Johann Schmidt¦personaggio¦Schmidt prende il Tesseract e viene risucchiato in un portale
+CA1¦Steve Rogers¦personaggio¦salva¦Città americane¦luogo¦Steve fa schiantare l'aereo nell'Artico
+CA1¦Howard Stark¦personaggio¦scopre¦Tesseract recuperato¦artefatto¦Howard recupera il Tesseract dal fondo oceanico
+CA1¦Steve Rogers¦personaggio¦avviene-a¦New York¦luogo¦Steve si risveglia dopo quasi settant'anni
+CA1¦Nick Fury¦personaggio¦salva¦Steve Rogers¦personaggio¦Fury accoglie Steve nel presente
+CA1¦Nick Fury¦personaggio¦scopre¦Missione mondiale¦evento¦Fury propone a Steve una missione nella scena finale
+CA1¦Howling Commandos¦gruppo¦sconfigge¦Operazioni Hydra¦evento¦Il gruppo sabota varie operazioni dell'Hydra
+CA1¦Johann Schmidt¦personaggio¦rapisce¦Bucky Barnes¦personaggio¦La sua unità finisce prigioniera in una fortezza dell'Hydra
+CA1¦Peggy Carter¦personaggio¦alleato-di¦Steve Rogers¦personaggio¦Peggy organizza con Stark il volo per il salvataggio
+CA1¦Chester Phillips¦personaggio¦ha-ruolo¦Colonnello SSR¦potere¦Phillips guida il progetto dei supersoldati
+CA1¦Steve Rogers¦personaggio¦alleato-di¦Bucky Barnes¦personaggio¦Bucky è il migliore amico d'infanzia di Steve
+AV1¦Loki¦personaggio¦si-allea-con¦Chitauri¦gruppo¦Loki ottiene dall'Altro un esercito di Chitauri in cambio del Tesseract
+AV1¦Loki¦personaggio¦rapisce¦Tesseract¦artefatto¦Loki ruba il Tesseract usando il portale aperto dal cubo
+AV1¦Loki¦personaggio¦controlla¦Erik Selvig¦personaggio¦Con lo scettro Loki rende schiavi Selvig e altri agenti
+AV1¦Loki¦personaggio¦controlla¦Clint Barton¦personaggio¦Barton è fra gli agenti asserviti da Loki
+AV1¦Nick Fury¦personaggio¦crea¦Avengers Initiative¦evento¦Fury riattiva l'Iniziativa Avengers dopo il furto
+AV1¦Natasha Romanoff¦personaggio¦scopre¦Bruce Banner¦personaggio¦Natasha va a Calcutta per reclutare Banner
+AV1¦Bruce Banner¦personaggio¦ha-ruolo¦Rintracciatore del Tesseract¦potere¦Banner segue il Tesseract dalle emissioni gamma
+AV1¦Nick Fury¦personaggio¦alleato-di¦Steve Rogers¦personaggio¦Fury va da Steve a parlare del Tesseract
+AV1¦Phil Coulson¦personaggio¦alleato-di¦Tony Stark¦personaggio¦Coulson visita Tony per controllare la ricerca di Selvig
+AV1¦Clint Barton¦personaggio¦rapisce¦Iridio¦artefatto¦A Stoccarda Barton ruba l'iridio che stabilizza il Tesseract
+AV1¦Loki¦personaggio¦avviene-a¦Stoccarda¦luogo¦Loki si fa trovare a Stoccarda prima di arrendersi
+AV1¦Steve Rogers¦personaggio¦sconfigge¦Loki¦personaggio¦Rogers, Stark e Romanoff lo costringono alla resa a Stoccarda
+AV1¦Thor¦personaggio¦salva¦Loki¦personaggio¦Thor libera Loki sperando di riportarlo ad Asgard
+AV1¦S.H.I.E.L.D.¦organizzazione¦possiede¦Helicarrier¦artefatto¦La base volante dove Loki viene imprigionato
+AV1¦S.H.I.E.L.D.¦organizzazione¦crea¦Armi dal Tesseract¦artefatto¦Lo S.H.I.E.L.D. vuole costruire armi con l'energia del Tesseract
+AV1¦Bruce Banner¦personaggio¦trasforma-in¦Hulk¦personaggio¦Banner si trasforma nel caos dell'attacco all'Helicarrier
+AV1¦Thor¦personaggio¦nemico-di¦Hulk¦personaggio¦Thor tenta di fermare Hulk sull'Helicarrier
+AV1¦Tony Stark¦personaggio¦salva¦Helicarrier¦artefatto¦Tony e Steve riavviano il motore danneggiato
+AV1¦Natasha Romanoff¦personaggio¦salva¦Clint Barton¦personaggio¦Natasha lo sottomette e lo libera dal controllo di Loki
+AV1¦Loki¦personaggio¦uccide¦Phil Coulson¦personaggio¦Loki ferisce a morte Coulson e fugge
+AV1¦Nick Fury¦personaggio¦alleato-di¦Avengers¦gruppo¦Fury usa la morte di Coulson per unire la squadra
+AV1¦Loki¦personaggio¦crea¦Portale su Stark Tower¦artefatto¦Con il Tesseract e un generatore apre un portale sopra la torre
+AV1¦Erik Selvig¦personaggio¦crea¦Generatore del portale¦artefatto¦Selvig costruisce il generatore per Loki
+AV1¦Chitauri¦gruppo¦nemico-di¦Avengers¦gruppo¦La flotta Chitauri invade New York
+AV1¦Avengers¦gruppo¦sconfigge¦Chitauri¦gruppo¦Sei eroi lavorano insieme per proteggere New York
+AV1¦Hulk¦personaggio¦sconfigge¦Loki¦personaggio¦Hulk lo incapacita nella torre
+AV1¦Consiglio di Sicurezza Mondiale¦organizzazione¦distrugge¦Midtown Manhattan¦luogo¦Lancia un missile nucleare per fermare l'invasione
+AV1¦Tony Stark¦personaggio¦distrugge¦Nave madre Chitauri¦artefatto¦Tony porta il missile nel varco e distrugge la nave madre
+AV1¦Hulk¦personaggio¦salva¦Tony Stark¦personaggio¦Hulk afferra Tony in caduta libera
+AV1¦Natasha Romanoff¦personaggio¦distrugge¦Portale¦artefatto¦Natasha usa lo scettro per chiudere il varco
+AV1¦Erik Selvig¦personaggio¦scopre¦Punto debole del generatore¦evento¦Selvig, libero, rivela che lo scettro può spegnere il generatore
+AV1¦Thor¦personaggio¦rapisce¦Loki¦personaggio¦Thor riporta Loki e il Tesseract ad Asgard
+AV1¦Altro¦personaggio¦appartiene-a¦Chitauri¦gruppo¦L'Altro è il rappresentante della razza aliena
+AV1¦Altro¦personaggio¦nemico-di¦Avengers¦gruppo¦Nella scena a metà titoli l'Altro riferisce al suo padrone del fallimento
+AV1¦Loki¦personaggio¦ha-ruolo¦Prigioniero¦potere¦Loki è imprigionato nella cella dell'Helicarrier
+AV1¦Maria Hill¦personaggio¦appartiene-a¦S.H.I.E.L.D.¦organizzazione¦Hill è agente dello S.H.I.E.L.D. a bordo
+AV1¦Tony Stark¦personaggio¦possiede¦Stark Tower¦luogo¦Tony ha adattato la torre come reattore
+AV1¦Steve Rogers¦personaggio¦ha-ruolo¦Capo della squadra¦potere¦Steve guida l'assalto a New York
+AV1¦Loki¦personaggio¦parente-di¦Thor¦personaggio¦Thor è il fratello adottivo di Loki
+AV1¦Clint Barton¦personaggio¦ha-ruolo¦Arciere¦potere¦Barton è un maestro arciere agente
+AV1¦Loki¦personaggio¦distrugge¦Helicarrier ala¦evento¦Gli agenti di Loki attaccano la base volante
+AV1¦Tesseract¦artefatto¦contiene¦Gemma dell'Infinito¦artefatto¦Il Tesseract è fonte di energia di potenziale ignoto
+AV1¦Tesseract¦artefatto¦causa¦Portale per la Terra¦evento¦Il cubo si attiva e permette a Loki di raggiungere la Terra
+AV1¦Fury¦personaggio¦alleato-di¦Natasha Romanoff¦personaggio¦Natasha è inviata da Fury a Calcutta
+IM3¦Tony Stark¦personaggio¦scopre¦Maya Hansen¦personaggio¦Tony conosce Maya Hansen nel Capodanno del 1999
+IM3¦Maya Hansen¦personaggio¦crea¦Extremis¦artefatto¦Hansen è l'inventrice del trattamento rigenerativo
+IM3¦Aldrich Killian¦personaggio¦crea¦A.I.M.¦organizzazione¦Killian fonda la Advanced Idea Mechanics
+IM3¦Tony Stark¦personaggio¦nemico-di¦Aldrich Killian¦personaggio¦Tony rifiuta la sua offerta nel 1999
+IM3¦Tony Stark¦personaggio¦ha-ruolo¦Insonne con attacchi di panico¦potere¦Dopo New York soffre di stress post-traumatico
+IM3¦Tony Stark¦personaggio¦crea¦Decine di armature¦artefatto¦Costruisce molte armature contro l'insonnia
+IM3¦Tony Stark¦personaggio¦ama¦Pepper Potts¦personaggio¦La fidanzata è in tensione con lui
+IM3¦Mandarino¦personaggio¦rapisce¦Attentati¦evento¦Una serie di bombardamenti è attribuita al Mandarino
+IM3¦Happy Hogan¦personaggio¦ha-ruolo¦Ferito e in coma¦potere¦Happy viene ferito gravemente in un attacco
+IM3¦Tony Stark¦personaggio¦nemico-di¦Mandarino¦personaggio¦Tony lo sfida in tv e rivela il suo indirizzo
+IM3¦Mandarino¦personaggio¦distrugge¦Casa di Tony a Malibu¦luogo¦Elicotteri armati distruggono la villa
+IM3¦Maya Hansen¦personaggio¦salva¦Pepper Potts¦personaggio¦Hansen sopravvive all'attacco con Pepper
+IM3¦J.A.R.V.I.S.¦personaggio¦salva¦Tony Stark¦personaggio¦J.A.R.V.I.S. porta l'armatura in Tennessee
+IM3¦Harley Keener¦personaggio¦alleato-di¦Tony Stark¦personaggio¦Il ragazzo aiuta Tony in Tennessee
+IM3¦Tony Stark¦personaggio¦scopre¦Attentati Extremis¦evento¦Scopre che le esplosioni erano soldati che rigettavano il trattamento
+IM3¦A.I.M.¦organizzazione¦causa¦Attentati falsi¦evento¦L'A.I.M. li attribuisce a un terrorista
+IM3¦Tony Stark¦personaggio¦uccide¦Ellen Brandt¦personaggio¦Tony uccide Brandt e incapacita Savin
+IM3¦Aldrich Killian¦personaggio¦rapisce¦Pepper Potts¦personaggio¦Killian rapisce Pepper con l'aiuto di Hansen
+IM3¦James Rhodes¦personaggio¦ha-ruolo¦Iron Patriot¦potere¦Rhodes opera la nuova armatura
+IM3¦James Rhodes¦personaggio¦salva¦Presidente Ellis¦personaggio¦Rhodes porta il presidente al sicuro sulla petroliera
+IM3¦Tony Stark¦personaggio¦scopre¦Trevor Slattery¦personaggio¦A Miami scopre che il Mandarino è un attore
+IM3¦Trevor Slattery¦personaggio¦ha-ruolo¦Finto Mandarino¦potere¦È un attore ignaro delle azioni compiute a suo nome
+IM3¦Aldrich Killian¦personaggio¦controlla¦Trevor Slattery¦personaggio¦Killian ideò la copertura del Mandarino
+IM3¦Aldrich Killian¦personaggio¦trasforma-in¦Pepper Potts Extremis¦personaggio¦Killian le inocula Extremis sperando che Tony ne risolva i difetti
+IM3¦Aldrich Killian¦personaggio¦uccide¦Maya Hansen¦personaggio¦La uccide dopo il suo tradimento
+IM3¦Eric Savin¦personaggio¦controlla¦Iron Patriot¦artefatto¦Savin comanda l'armatura rubata
+IM3¦Tony Stark¦personaggio¦uccide¦Eric Savin¦personaggio¦Tony lo uccide salvando i passeggeri
+IM3¦Aldrich Killian¦personaggio¦rapisce¦Presidente Ellis¦personaggio¦Killian rapisce Ellis
+IM3¦Aldrich Killian¦personaggio¦ha-ruolo¦Mente del piano¦potere¦Vuole un vicepresidente fantoccio
+IM3¦J.A.R.V.I.S.¦personaggio¦controlla¦Armature di Tony¦artefatto¦Le armature agiscono a distanza
+IM3¦Pepper Potts¦personaggio¦ha-potere¦Extremis¦potere¦Sopravvive grazie ai poteri di Extremis
+IM3¦Pepper Potts¦personaggio¦uccide¦Aldrich Killian¦personaggio¦Uccide Killian per salvare Tony
+IM3¦Tony Stark¦personaggio¦distrugge¦Armature di Tony¦artefatto¦Ordina a J.A.R.V.I.S. di distruggerle
+IM3¦Tony Stark¦personaggio¦salva¦Pepper Potts¦personaggio¦Aiuta a stabilizzare gli effetti
+IM3¦Tony Stark¦personaggio¦distrugge¦Reattore Arc¦artefatto¦Getta in mare il vecchio reattore
+IM3¦Happy Hogan¦personaggio¦salva¦Coma di Happy¦evento¦Happy si risveglia
+IM3¦Matthew Ellis¦personaggio¦ha-ruolo¦Presidente USA¦potere¦Bersaglio del rapimento
+IM3¦Vicepresidente Rodriguez¦personaggio¦si-allea-con¦Aldrich Killian¦personaggio¦Complice per la cura della figlia
+IM3¦Trevor Slattery¦personaggio¦ha-ruolo¦Arrestato¦potere¦Viene arrestato alla fine
+TH2¦Bor¦personaggio¦parente-di¦Odino¦personaggio¦Bor è il padre di Odino
+TH2¦Bor¦personaggio¦sconfigge¦Malekith¦personaggio¦Bor sconfigge le forze di Malekith su Svartalfheim
+TH2¦Bor¦personaggio¦rapisce¦Aether¦artefatto¦Bor lo invia in un mondo nascosto
+TH2¦Malekith¦personaggio¦ha-ruolo¦Sovrano degli Elfi Oscuri¦potere¦Governa i Dark Elves di Svartalfheim
+TH2¦Malekith¦personaggio¦possiede¦Aether¦artefatto¦Vuole usare l'arma sui Nove Regni
+TH2¦Algrim¦personaggio¦alleato-di¦Malekith¦personaggio¦Algrim è il luogotenente
+TH2¦Malekith¦personaggio¦ha-ruolo¦Animazione sospesa¦potere¦Dorme dopo la fuga
+TH2¦Odino¦personaggio¦rapisce¦Loki¦personaggio¦Odino lo imprigiona per i crimini sulla Terra
+TH2¦Thor¦personaggio¦avviene-a¦Vanaheim¦luogo¦Respinge predoni
+TH2¦Bifrost¦artefatto¦appartiene-a¦Asgard¦luogo¦Distrutto due anni prima, ricostruito
+TH2¦Convergenza¦evento¦causa¦Portali tra mondi¦evento¦Allineamento dei Nove Regni
+TH2¦Jane Foster¦personaggio¦scopre¦Portale a Londra¦evento¦In una fabbrica abbandonata
+TH2¦Aether¦artefatto¦contiene¦Jane Foster¦personaggio¦Entra nel corpo di Jane
+TH2¦Thor¦personaggio¦salva¦Jane Foster¦personaggio¦La porta ad Asgard
+TH2¦Odino¦personaggio¦nemico-di¦Jane Foster¦personaggio¦Ne disapprova la presenza
+TH2¦Malekith¦personaggio¦nemico-di¦Asgard¦luogo¦Attacca cercando Jane
+TH2¦Malekith¦personaggio¦uccide¦Frigga¦personaggio¦Frigga muore proteggendo Jane
+TH2¦Thor¦personaggio¦si-allea-con¦Loki¦personaggio¦Si allea per vendicare Frigga
+TH2¦Loki¦personaggio¦scopre¦Portale segreto¦luogo¦Conosce il portale verso Svartalfheim
+TH2¦Loki¦personaggio¦sconfigge¦Algrim¦personaggio¦Muore apparentemente uccidendolo
+TH2¦Loki¦personaggio¦salva¦Jane Foster¦personaggio¦Con un'illusione estrae l'Aether
+TH2¦Malekith¦personaggio¦trasforma-in¦Fuso con Aether¦personaggio¦Si fonde con l'Aether
+TH2¦Malekith¦personaggio¦distrugge¦Universo piano¦evento¦Vuole gettare l'universo nell'oscurità
+TH2¦Greenwich¦luogo¦contiene¦Centro Convergenza¦evento¦Punto in cui liberare l'Aether
+TH2¦Thor¦personaggio¦sconfigge¦Malekith¦personaggio¦Combatte tra più mondi
+TH2¦Jane Foster¦personaggio¦distrugge¦Malekith teletrasporto¦evento¦Il gruppo lo trasporta su Svartalfheim
+TH2¦Malekith¦personaggio¦ha-ruolo¦Schiacciato dalla nave¦potere¦Muore sotto la nave
+TH2¦Odino¦personaggio¦ha-ruolo¦Offre il trono¦potere¦Thor rifiuta
+TH2¦Loki¦personaggio¦tradisce¦Odino¦personaggio¦Si finge Odino
+TH2¦Volstagg¦personaggio¦alleato-di¦Collezionista¦personaggio¦Affida l'Aether insieme a Sif
+TH2¦Sif¦personaggio¦alleato-di¦Volstagg¦personaggio¦Visita il Collezionista
+TH2¦Taneleer Tivan¦personaggio¦possiede¦Aether¦artefatto¦Riceve in custodia
+TH2¦Taneleer Tivan¦personaggio¦ha-ruolo¦Collezionista¦potere¦Vuole le altre Gemme
+TH2¦Tesseract¦artefatto¦appartiene-a¦Asgard¦luogo¦Già custodito ad Asgard
+TH2¦Aether¦artefatto¦ha-potere¦Gemma dell'Infinito¦potere¦L'Aether è una delle Gemme dell'Infinito
+TH2¦Selvig¦personaggio¦alleato-di¦Jane Foster¦personaggio¦Selvig è il mentore e collega di Jane Foster
+TH2¦Jane Foster¦personaggio¦ama¦Thor¦personaggio¦Si riuniscono sulla Terra
+TH2¦Frigga¦personaggio¦parente-di¦Thor¦personaggio¦Frigga è la madre di Thor e moglie di Odino
+TH2¦Odino¦personaggio¦ha-ruolo¦Re¦potere¦Re di Asgard

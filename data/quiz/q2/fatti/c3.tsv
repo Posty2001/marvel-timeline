@@ -1,0 +1,343 @@
+RAG¦Surtur¦personaggio¦nemico-di¦Thor¦personaggio¦Surtur tiene prigioniero Thor all'inizio e annuncia il Ragnarok
+RAG¦Thor¦personaggio¦sconfigge¦Surtur¦personaggio¦Thor si libera e sconfigge Surtur prendendogli la corona
+RAG¦Fiamma Eterna¦artefatto¦appartiene-a¦Odino¦personaggio¦La Fiamma Eterna arde nel caveau di Odino ad Asgard
+RAG¦Loki¦personaggio¦trasforma-in¦Odino¦personaggio¦Loki si finge Odino ad Asgard dopo aver ingannato il padre
+RAG¦Thor¦personaggio¦alleato-di¦Loki¦personaggio¦Thor costringe Loki ad aiutarlo a cercare Odino
+RAG¦Odino¦personaggio¦avviene-a¦Norvegia¦luogo¦Thor e Loki ritrovano Odino in Norvegia
+RAG¦Odino¦personaggio¦ha-ruolo¦Re di Asgard¦gruppo¦Odino regna su Asgard e muore poco dopo aver rivelato la verità
+RAG¦Hela¦personaggio¦parente-di¦Odino¦personaggio¦Hela è la primogenita di Odino, imprigionata e cancellata dalla storia
+RAG¦Hela¦personaggio¦proviene-da¦Hel¦luogo¦Hela è sigillata a Hel e si libera alla morte di Odino
+RAG¦Odino¦personaggio¦crea¦Prigione di Hel¦luogo¦Odino aveva imprigionato Hela perché troppo sanguinaria
+RAG¦Hela¦personaggio¦distrugge¦Mjolnir¦artefatto¦Hela distrugge il martello di Thor
+RAG¦Hela¦personaggio¦sconfigge¦Esercito di Asgard¦gruppo¦Hela sconfigge l'esercito di Asgard e uccide i Tre Guerrieri
+RAG¦Hela¦personaggio¦uccide¦Tre Guerrieri¦gruppo¦Hela uccide Volstagg, Fandral e Hogun ad Asgard
+RAG¦Hela¦personaggio¦possiede¦Fenris¦personaggio¦Hela resuscita il suo gigantesco lupo Fenris
+RAG¦Hela¦personaggio¦ha-ruolo¦Skurge¦personaggio¦Hela nomina Skurge suo boia
+RAG¦Heimdall¦personaggio¦possiede¦Spada del Bifrost¦artefatto¦Heimdall prende la spada che controlla il Bifrost
+RAG¦Heimdall¦personaggio¦salva¦Cittadini di Asgard¦gruppo¦Heimdall nasconde i cittadini di Asgard dalle forze di Hela
+RAG¦Thor¦personaggio¦avviene-a¦Sakaar¦luogo¦Thor precipita su Sakaar, pianeta discarica con tunnel spaziali
+RAG¦Gran Maestro¦personaggio¦controlla¦Sakaar¦luogo¦Il Gran Maestro è il sovrano di Sakaar
+RAG¦Valchiria¦personaggio¦rapisce¦Thor¦personaggio¦La cacciatrice 142 cattura Thor con un disco dell'obbedienza
+RAG¦Disco dell'obbedienza¦artefatto¦appartiene-a¦Valchiria¦personaggio¦Valchiria usa il disco per sottomettere Thor
+RAG¦Gran Maestro¦personaggio¦possiede¦Thor¦personaggio¦Il Gran Maestro compra Thor come gladiatore
+RAG¦Loki¦personaggio¦si-allea-con¦Gran Maestro¦personaggio¦Loki si è ingraziato il Gran Maestro su Sakaar
+RAG¦Thor¦personaggio¦nemico-di¦Hulk¦personaggio¦Thor affronta Hulk nel Torneo dei Campioni
+RAG¦Gran Maestro¦personaggio¦tradisce¦Thor¦personaggio¦Il Gran Maestro sabota il combattimento per far vincere Hulk
+RAG¦Thor¦personaggio¦ha-potere¦Fulmini¦potere¦Thor evoca i fulmini nell'arena
+RAG¦Natasha Romanoff¦personaggio¦salva¦Hulk¦personaggio¦La registrazione di Natasha riporta Hulk a essere Banner
+RAG¦Hulk¦personaggio¦trasforma-in¦Bruce Banner¦personaggio¦Per la prima volta dopo Sokovia Hulk torna Banner
+RAG¦Hulk¦personaggio¦distrugge¦Quinjet¦artefatto¦Hulk distrugge per errore il Quinjet che lo aveva portato su Sakaar
+RAG¦Korg¦personaggio¦alleato-di¦Thor¦personaggio¦Korg e Miek incitano i gladiatori alla rivolta
+RAG¦Valchiria¦personaggio¦ha-ruolo¦Guerriera Valchiria¦gruppo¦Valchiria apparteneva a una schiera sterminata da Hela
+RAG¦Valchiria¦personaggio¦alleato-di¦Thor¦personaggio¦Valchiria decide di aiutare Thor a salvare Asgard
+RAG¦Loki¦personaggio¦tradisce¦Thor¦personaggio¦Loki tenta di tradire il fratello su Sakaar ma Thor lo prevede
+RAG¦Hulk¦personaggio¦sconfigge¦Fenris¦personaggio¦Hulk sconfigge Fenris ad Asgard
+RAG¦Skurge¦personaggio¦salva¦Cittadini di Asgard¦gruppo¦Skurge si sacrifica per salvare i cittadini
+RAG¦Loki¦personaggio¦causa¦Ragnarok¦evento¦Loki mette la corona di Surtur nella Fiamma Eterna
+RAG¦Surtur¦personaggio¦distrugge¦Asgard¦luogo¦Surtur rinasce e distrugge Asgard
+RAG¦Surtur¦personaggio¦uccide¦Hela¦personaggio¦La distruzione di Asgard uccide Hela
+RAG¦Thor¦personaggio¦ha-ruolo¦Re di Asgard¦gruppo¦Thor, ora re, guida il suo popolo sulla Statesman
+RAG¦Statesman¦artefatto¦contiene¦Asgardiani¦gruppo¦I superstiti viaggiano sulla Statesman verso la Terra
+RAG¦Gran Maestro¦personaggio¦nemico-di¦Gladiatori¦gruppo¦Il Gran Maestro è deposto dopo la rivolta dei gladiatori
+BP¦Vibranio¦artefatto¦appartiene-a¦Meteorite¦artefatto¦Cinque tribù combattono per un meteorite contenente vibranio
+BP¦Erba a forma di cuore¦artefatto¦ha-potere¦Pantera Nera¦potere¦L'erba conferisce abilità sovrumane al guerriero Pantera Nera
+BP¦Prima Pantera Nera¦personaggio¦crea¦Wakanda¦universo¦Il primo Pantera Nera unisce le tribù tranne i Jabari
+BP¦Wakanda¦universo¦contiene¦Vibranio¦artefatto¦Il Wakanda sfrutta il vibranio per tecnologie avanzate
+BP¦T'Chaka¦personaggio¦parente-di¦N'Jobu¦personaggio¦T'Chaka visita suo fratello N'Jobu a Oakland
+BP¦N'Jobu¦personaggio¦alleato-di¦Ulysses Klaue¦personaggio¦N'Jobu aiutava Klaue a rubare vibranio
+BP¦T'Chaka¦personaggio¦uccide¦N'Jobu¦personaggio¦T'Chaka uccide N'Jobu dopo l'attacco a Zuri
+BP¦Zuri¦personaggio¦alleato-di¦T'Chaka¦personaggio¦Zuri è un wakandiano sotto copertura
+BP¦Erik Killmonger¦personaggio¦parente-di¦N'Jobu¦personaggio¦Erik è N'Jadaka, figlio di N'Jobu
+BP¦T'Challa¦personaggio¦ha-ruolo¦Re del Wakanda¦gruppo¦T'Challa assume il trono dopo la morte di T'Chaka
+BP¦T'Challa¦personaggio¦sconfigge¦M'Baku¦personaggio¦T'Challa batte M'Baku nel combattimento rituale
+BP¦M'Baku¦personaggio¦ha-ruolo¦Capo dei Jabari¦gruppo¦M'Baku guida la tribù dei Jabari
+BP¦Okoye¦personaggio¦ha-ruolo¦Capo delle Dora Milaje¦gruppo¦Okoye comanda la guardia reale
+BP¦Nakia¦personaggio¦ama¦T'Challa¦personaggio¦Nakia è l'ex amata di T'Challa
+BP¦Shuri¦personaggio¦parente-di¦T'Challa¦personaggio¦Shuri è la sorella minore di T'Challa
+BP¦Ramonda¦personaggio¦parente-di¦T'Challa¦personaggio¦Ramonda è la madre di T'Challa
+BP¦W'Kabi¦personaggio¦alleato-di¦T'Challa¦personaggio¦W'Kabi è amico di T'Challa e marito di Okoye
+BP¦Ulysses Klaue¦personaggio¦alleato-di¦Erik Killmonger¦personaggio¦Klaue e Erik rubano un manufatto a Londra
+BP¦Ulysses Klaue¦personaggio¦avviene-a¦Busan¦luogo¦La vendita del manufatto sfocia in uno scontro a Busan
+BP¦Everett Ross¦personaggio¦salva¦Nakia¦personaggio¦Ross viene ferito proteggendo Nakia
+BP¦T'Challa¦personaggio¦salva¦Everett Ross¦personaggio¦T'Challa porta Ross in Wakanda per curarlo
+BP¦Shuri¦personaggio¦salva¦Everett Ross¦personaggio¦Shuri cura Ross in Wakanda
+BP¦Erik Killmonger¦personaggio¦uccide¦Ulysses Klaue¦personaggio¦Killmonger uccide Klaue e ne porta il corpo in Wakanda
+BP¦Erik Killmonger¦personaggio¦sconfigge¦T'Challa¦personaggio¦Killmonger ferisce gravemente T'Challa e lo getta nella cascata
+BP¦Erik Killmonger¦personaggio¦uccide¦Zuri¦personaggio¦Killmonger uccide Zuri durante il duello
+BP¦Erik Killmonger¦personaggio¦controlla¦Wakanda¦universo¦Killmonger prende il trono e vuole distribuire armi
+BP¦Jabari¦gruppo¦salva¦T'Challa¦personaggio¦I Jabari salvano T'Challa in segno di riconoscenza
+BP¦Nakia¦personaggio¦salva¦T'Challa¦personaggio¦Nakia porta un'erba che guarisce T'Challa
+BP¦W'Kabi¦personaggio¦tradisce¦T'Challa¦personaggio¦W'Kabi sostiene Killmonger con il suo esercito
+BP¦Okoye¦personaggio¦sconfigge¦W'Kabi¦personaggio¦Okoye affronta W'Kabi che si arrende
+BP¦Ross¦personaggio¦distrugge¦Velivoli di armi¦artefatto¦Ross abbatte da remoto gli aerei con le armi
+BP¦T'Challa¦personaggio¦uccide¦Erik Killmonger¦personaggio¦T'Challa lo ferisce nella miniera e Killmonger muore
+BP¦Erik Killmonger¦personaggio¦ha-potere¦Tuta nanotecnologica¦artefatto¦Killmonger indossa una tuta simile a quella di T'Challa
+BP¦T'Challa¦personaggio¦crea¦Centro di aiuto¦luogo¦T'Challa apre un centro dove morì N'Jobu
+BP¦T'Challa¦personaggio¦scopre¦Verità del Wakanda¦evento¦T'Challa rivela il Wakanda alle Nazioni Unite
+BP¦Bucky Barnes¦personaggio¦alleato-di¦Shuri¦personaggio¦Shuri aiuta Bucky nella riabilitazione
+BP¦Ulysses Klaue¦personaggio¦scopre¦Civiltà avanzata¦evento¦Klaue rivela a Ross che il Wakanda è avanzato
+BP¦Zuri¦personaggio¦mentore-di¦T'Challa¦personaggio¦Zuri spiega a T'Challa la storia di N'Jobu
+BP¦Erik Killmonger¦personaggio¦ha-ruolo¦Navy SEAL¦gruppo¦Erik è un operativo statunitense
+IW¦Thanos¦personaggio¦possiede¦Gemma del Potere¦artefatto¦Thanos ha già preso la Gemma del Potere su Xandar
+IW¦Thanos¦personaggio¦sconfigge¦Thor¦personaggio¦Thanos sottomette Thor sulla nave asgardiana
+IW¦Thanos¦personaggio¦sconfigge¦Hulk¦personaggio¦Thanos supera Hulk in combattimento
+IW¦Thanos¦personaggio¦uccide¦Loki¦personaggio¦Thanos uccide Loki sulla nave degli asgardiani
+IW¦Thanos¦personaggio¦uccide¦Heimdall¦personaggio¦Thanos ferisce a morte Heimdall
+IW¦Thanos¦personaggio¦possiede¦Gemma dello Spazio¦artefatto¦Thanos estrae la Gemma dello Spazio dal Tesseract
+IW¦Tesseract¦artefatto¦contiene¦Gemma dello Spazio¦artefatto¦La Gemma dello Spazio è dentro il Tesseract
+IW¦Heimdall¦personaggio¦salva¦Hulk¦personaggio¦Heimdall manda Hulk sulla Terra con il Bifrost
+IW¦Hulk¦personaggio¦trasforma-in¦Bruce Banner¦personaggio¦Atterrato a New York Hulk torna Banner
+IW¦Bruce Banner¦personaggio¦alleato-di¦Stephen Strange¦personaggio¦Banner avverte Strange e Wong del piano di Thanos
+IW¦Ebony Maw¦personaggio¦nemico-di¦Stephen Strange¦personaggio¦Maw cattura Strange per prendere la Gemma del Tempo
+IW¦Stephen Strange¦personaggio¦possiede¦Gemma del Tempo¦artefatto¦Strange custodisce la Gemma del Tempo
+IW¦Tony Stark¦personaggio¦alleato-di¦Peter Parker¦personaggio¦Stark e Parker salgono di nascosto sulla nave di Maw
+IW¦Tony Stark¦personaggio¦uccide¦Ebony Maw¦personaggio¦Stark e Parker uccidono Maw e salvano Strange
+IW¦Cull Obsidian¦personaggio¦alleato-di¦Ebony Maw¦personaggio¦Obsidian arriva con Maw a New York
+IW¦Thor¦personaggio¦alleato-di¦Rocket¦personaggio¦Thor viaggia con Rocket e Groot
+IW¦Thor¦personaggio¦crea¦Stormbreaker¦artefatto¦Thor forgia Stormbreaker a Nidavellir
+IW¦Eitri¦personaggio¦crea¦Stormbreaker¦artefatto¦Eitri aiuta a creare l'ascia Stormbreaker
+IW¦Guardiani della Galassia¦gruppo¦salva¦Thor¦personaggio¦I Guardiani rispondono alla richiesta di aiuto e salvano Thor
+IW¦Collezionista¦personaggio¦possiede¦Gemma della Realtà¦artefatto¦Il Collezionista la custodisce su Knowhere
+IW¦Thanos¦personaggio¦possiede¦Gemma della Realtà¦artefatto¦Thanos ha già la Gemma della Realtà quando i Guardiani arrivano
+IW¦Thanos¦personaggio¦rapisce¦Gamora¦personaggio¦Thanos rapisce Gamora
+IW¦Gamora¦personaggio¦tradisce¦Gemma dell'Anima¦artefatto¦Gamora rivela la posizione della Gemma per salvare Nebula
+IW¦Teschio Rosso¦personaggio¦ha-ruolo¦Custode della Gemma dell'Anima¦gruppo¦Teschio Rosso custodisce la Gemma dell'Anima su Vormir
+IW¦Thanos¦personaggio¦uccide¦Gamora¦personaggio¦Thanos sacrifica Gamora per ottenere la Gemma dell'Anima
+IW¦Thanos¦personaggio¦possiede¦Gemma dell'Anima¦artefatto¦Il sacrificio di Gamora dà a Thanos la Gemma
+IW¦Proxima Midnight¦personaggio¦nemico-di¦Wanda Maximoff¦personaggio¦Midnight e Glaive attaccano Wanda e Visione a Edimburgo
+IW¦Visione¦personaggio¦contiene¦Gemma della Mente¦artefatto¦La Gemma della Mente è sulla fronte di Visione
+IW¦Steve Rogers¦personaggio¦salva¦Visione¦personaggio¦Steve, Natasha e Sam salvano Wanda e Visione
+IW¦Steve Rogers¦personaggio¦alleato-di¦T'Challa¦personaggio¦Steve porta Visione in Wakanda
+IW¦Shuri¦personaggio¦salva¦Visione¦personaggio¦Shuri tenta di estrarre la Gemma dalla fronte di Visione
+IW¦Nebula¦personaggio¦alleato-di¦Guardiani della Galassia¦gruppo¦Nebula convoca i Guardiani su Titano
+IW¦Titano¦luogo¦appartiene-a¦Thanos¦personaggio¦Titano è il mondo distrutto di Thanos
+IW¦Stephen Strange¦personaggio¦scopre¦Futuri possibili¦evento¦Strange vede milioni di futuri e uno solo favorevole
+IW¦Peter Quill¦personaggio¦nemico-di¦Thanos¦personaggio¦Quill attacca Thanos dopo aver saputo di Gamora
+IW¦Thanos¦personaggio¦sconfigge¦Tony Stark¦personaggio¦Thanos ferisce gravemente Stark su Titano
+IW¦Stephen Strange¦personaggio¦salva¦Tony Stark¦personaggio¦Strange cede la Gemma del Tempo per salvare Stark
+IW¦Bruce Banner¦personaggio¦ha-potere¦Hulkbuster¦artefatto¦Banner combatte in Wakanda con l'armatura Hulkbuster
+IW¦Thor¦personaggio¦salva¦Wakanda¦universo¦Thor, Rocket e Groot rinforzano i difensori
+IW¦Wanda Maximoff¦personaggio¦distrugge¦Visione¦personaggio¦Wanda distrugge Visione e la Gemma
+IW¦Thanos¦personaggio¦ha-potere¦Gemma del Tempo¦potere¦Thanos usa la Gemma del Tempo per riavvolgere la distruzione
+IW¦Thor¦personaggio¦sconfigge¦Thanos¦personaggio¦Thor ferisce Thanos con Stormbreaker ma troppo tardi
+IW¦Thanos¦personaggio¦causa¦Schiocco¦evento¦Thanos schiocca le dita e metà della vita si dissolve
+IW¦Thanos¦personaggio¦avviene-a¦Pianeta remoto¦luogo¦Thanos osserva un'alba su un pianeta remoto
+AMW¦Hank Pym¦personaggio¦crea¦Tunnel quantico¦artefatto¦Hank e Hope aprono un tunnel verso il Regno Quantico
+AMW¦Janet van Dyne¦personaggio¦proviene-da¦Regno Quantico¦luogo¦Janet è rimasta intrappolata nel Regno Quantico dal 1987
+AMW¦Hank Pym¦personaggio¦parente-di¦Hope van Dyne¦personaggio¦Hope è figlia di Hank Pym
+AMW¦Hank Pym¦personaggio¦ama¦Janet van Dyne¦personaggio¦Hank vuole riportare la moglie a casa
+AMW¦Scott Lang¦personaggio¦alleato-di¦Janet van Dyne¦personaggio¦Scott è legato quanticamente a Janet
+AMW¦Jimmy Woo¦personaggio¦ha-ruolo¦Agente FBI¦gruppo¦Woo sorveglia gli arresti di Scott
+AMW¦Hank Pym¦personaggio¦rapisce¦Scott Lang¦personaggio¦Hank e Hope rapiscono Scott
+AMW¦Hope van Dyne¦personaggio¦ha-potere¦Costume da Wasp¦artefatto¦Hope indossa il costume di Wasp per combattere
+AMW¦Sonny Burch¦personaggio¦tradisce¦Hank Pym¦personaggio¦Burch li tradisce per sfruttare la ricerca
+AMW¦Ava Starr¦personaggio¦ha-potere¦Instabilità quantica¦potere¦Ava è instabile e soffre di dolore costante
+AMW¦Ava Starr¦personaggio¦parente-di¦Elihas Starr¦personaggio¦Elihas è il padre di Ava
+AMW¦Elihas Starr¦personaggio¦alleato-di¦Hank Pym¦personaggio¦Elihas era un ex socio di Pym
+AMW¦Ava Starr¦personaggio¦rapisce¦Laboratorio di Pym¦artefatto¦Ava porta via il laboratorio rimpicciolito
+AMW¦Bill Foster¦personaggio¦alleato-di¦Ava Starr¦personaggio¦Foster aiuta Ava a cercare una cura
+AMW¦Bill Foster¦personaggio¦nemico-di¦Hank Pym¦personaggio¦Foster è un ex socio con cui Pym ha litigato
+AMW¦Ava Starr¦personaggio¦nemico-di¦Hank Pym¦personaggio¦Ava cattura Pym e i suoi alleati
+AMW¦Hank Pym¦personaggio¦salva¦Janet van Dyne¦personaggio¦Hank entra nel Regno Quantico e la ritrova viva
+AMW¦Janet van Dyne¦personaggio¦salva¦Ava Starr¦personaggio¦Janet dona parte della sua energia per stabilizzarla
+AMW¦Sonny Burch¦personaggio¦nemico-di¦Scott Lang¦personaggio¦Burch insegue Scott e Hope a San Francisco
+AMW¦Luis¦personaggio¦alleato-di¦Scott Lang¦personaggio¦Luis avverte Scott
+AMW¦Luis¦personaggio¦sconfigge¦Sonny Burch¦personaggio¦Luis, Dave e Kurt mettono fuori gioco Burch
+AMW¦Sonny Burch¦personaggio¦scopre¦Posizione dei protagonisti¦evento¦Burch la scopre con il siero della verità
+AMW¦Sonny Burch¦personaggio¦alleato-di¦FBI¦gruppo¦Burch informa un contatto FBI
+AMW¦Jimmy Woo¦personaggio¦alleato-di¦FBI¦gruppo¦Woo è un agente FBI
+AMW¦Hank Pym¦personaggio¦nemico-di¦Jimmy Woo¦personaggio¦Hank e Hope vengono arrestati dall'FBI
+AMW¦Scott Lang¦personaggio¦ha-ruolo¦Ant-Man¦gruppo¦Scott agisce come Ant-Man
+AMW¦Scott Lang¦personaggio¦sconfigge¦Ava Starr¦personaggio¦Scott e Hope fermano Ava
+AMW¦Hope van Dyne¦personaggio¦sconfigge¦Sonny Burch¦personaggio¦Hope combatte Burch e i suoi uomini
+AMW¦Janet van Dyne¦personaggio¦ha-potere¦Energia quantica¦potere¦L'energia di Janet può stabilizzare Ava
+AMW¦Scott Lang¦personaggio¦avviene-a¦San Francisco¦luogo¦Il lungo inseguimento avviene a San Francisco
+AMW¦Ava Starr¦personaggio¦avviene-a¦Laboratorio rimpicciolito¦luogo¦Ava prende il controllo del laboratorio
+AMW¦Scott Lang¦personaggio¦alleato-di¦Hope van Dyne¦personaggio¦Scott e Hope collaborano nonostante le tensioni
+AMW¦Ava Starr¦personaggio¦ha-ruolo¦Ghost¦gruppo¦Ava è la figura mascherata chiamata Ghost
+AMW¦Hank Pym¦personaggio¦alleato-di¦Scott Lang¦personaggio¦Hank contatta Scott nonostante il rancore
+AMW¦Hank Pym¦personaggio¦scopre¦Messaggio di Janet¦evento¦Hank crede che il messaggio confermi Janet viva
+CM¦Carol Danvers¦personaggio¦proviene-da¦Hala¦luogo¦Vers vive su Hala come membro della Starforce
+CM¦Yon-Rogg¦personaggio¦mentore-di¦Carol Danvers¦personaggio¦Yon-Rogg addestra Vers a controllare le sue capacità
+CM¦Intelligenza Suprema¦personaggio¦controlla¦Kree¦gruppo¦L'Intelligenza Suprema governa i Kree
+CM¦Talos¦personaggio¦rapisce¦Carol Danvers¦personaggio¦Talos cattura Vers e ne scandaglia la memoria
+CM¦Carol Danvers¦personaggio¦avviene-a¦Los Angeles¦luogo¦Vers precipita a Los Angeles
+CM¦Nick Fury¦personaggio¦uccide¦Skrull impostore¦personaggio¦Fury uccide uno Skrull travestito da Coulson
+CM¦Talos¦personaggio¦trasforma-in¦Keller¦personaggio¦Talos si finge Keller
+CM¦Carol Danvers¦personaggio¦scopre¦Passato umano¦evento¦Vers scopre di essere una pilota dell'aeronautica
+CM¦Mar-Vell¦personaggio¦ha-ruolo¦Scienziata Kree¦gruppo¦Mar-Vell progettava il motore e aiutava gli Skrull
+CM¦Wendy Lawson¦personaggio¦trasforma-in¦Mar-Vell¦personaggio¦Lawson era in realtà Mar-Vell
+CM¦Yon-Rogg¦personaggio¦uccide¦Mar-Vell¦personaggio¦Yon-Rogg uccide Mar-Vell per recuperare il motore
+CM¦Carol Danvers¦personaggio¦distrugge¦Motore a velocità luce¦artefatto¦Carol distrugge il motore e ne assorbe l'energia
+CM¦Carol Danvers¦personaggio¦ha-potere¦Energia del motore¦potere¦Assorbe l'energia e possiede i poteri
+CM¦Goose¦personaggio¦salva¦Nick Fury¦personaggio¦Goose fugge con Vers e Fury nel jet
+CM¦Goose¦personaggio¦trasforma-in¦Flerken¦personaggio¦Goose è un Flerken
+CM¦Goose¦personaggio¦distrugge¦Occhio di Fury¦artefatto¦Goose graffia Fury all'occhio sinistro
+CM¦Maria Rambeau¦personaggio¦alleato-di¦Carol Danvers¦personaggio¦Maria era la migliore amica di Carol
+CM¦Monica Rambeau¦personaggio¦parente-di¦Maria Rambeau¦personaggio¦Monica è figlia di Maria
+CM¦Talos¦personaggio¦alleato-di¦Carol Danvers¦personaggio¦Talos dice di essere un profugo e si allea con lei
+CM¦Skrull¦gruppo¦proviene-da¦Kree¦gruppo¦Gli Skrull fuggono dalla guerra dei Kree
+CM¦Talos¦personaggio¦scopre¦Registrazione della scatola nera¦artefatto¦Talos mostra a Carol la scatola nera
+CM¦Carol Danvers¦personaggio¦scopre¦Morte di Mar-Vell¦evento¦Carol ricorda l'uccisione di Mar-Vell
+CM¦Laboratorio di Lawson¦luogo¦contiene¦Tesseract¦artefatto¦Il laboratorio custodisce il Tesseract
+CM¦Laboratorio di Lawson¦luogo¦contiene¦Skrull¦gruppo¦Lawson nasconde la famiglia di Talos
+CM¦Tesseract¦artefatto¦appartiene-a¦Motore¦artefatto¦Il Tesseract alimenta il motore
+CM¦Carol Danvers¦personaggio¦distrugge¦Impianto Kree¦artefatto¦Carol rimuove l'impianto che limitava i poteri
+CM¦Carol Danvers¦personaggio¦sconfigge¦Bombardiere Kree¦artefatto¦Carol distrugge un bombardiere Kree
+CM¦Carol Danvers¦personaggio¦sconfigge¦Yon-Rogg¦personaggio¦Carol lo batte e lo rimanda a Hala
+CM¦Ronan l'Accusatore¦personaggio¦nemico-di¦Carol Danvers¦personaggio¦Ronan si ritira dopo la distruzione del bombardiere
+CM¦Goose¦personaggio¦distrugge¦Tesseract¦artefatto¦Goose inghiotte il Tesseract
+CM¦Carol Danvers¦personaggio¦salva¦Skrull¦gruppo¦Carol parte per aiutare gli Skrull
+CM¦Nick Fury¦personaggio¦possiede¦Cercapersone¦artefatto¦Carol lascia a Fury un cercapersone
+CM¦Carol Danvers¦personaggio¦ha-ruolo¦Avenger¦gruppo¦Il nominativo radio di Carol ispira il nome
+CM¦Carol Danvers¦personaggio¦alleato-di¦Nick Fury¦personaggio¦Vers e Fury collaborano sotto la guida di Keller
+CM¦Nick Fury¦personaggio¦appartiene-a¦S.H.I.E.L.D.¦organizzazione¦Fury è un agente dello S.H.I.E.L.D.
+CM¦Phil Coulson¦personaggio¦appartiene-a¦S.H.I.E.L.D.¦organizzazione¦Coulson indaga con Fury
+CM¦Project Pegasus¦luogo¦contiene¦Prove su Carol¦evento¦L'installazione contiene indizi sul passato di Vers
+CM¦Skrull¦gruppo¦nemico-di¦Kree¦gruppo¦Kree e Skrull sono in guerra
+CM¦Kree¦gruppo¦controlla¦Hala¦luogo¦Hala è la capitale dei Kree
+CM¦Carol Danvers¦personaggio¦avviene-a¦Louisiana¦luogo¦Carol e Fury vanno in Louisiana
+CM¦Yon-Rogg¦personaggio¦tradisce¦Mar-Vell¦personaggio¦Yon-Rogg uccide Mar-Vell per recuperare il motore
+EG¦Carol Danvers¦personaggio¦salva¦Tony Stark¦personaggio¦Carol soccorre Stark e Nebula nello spazio
+EG¦Carol Danvers¦personaggio¦salva¦Nebula¦personaggio¦Carol riporta sulla Terra anche Nebula
+EG¦Thor¦personaggio¦uccide¦Thanos¦personaggio¦Thor decapita Thanos dopo aver scoperto che le Gemme sono distrutte
+EG¦Thanos¦personaggio¦distrugge¦Gemme dell'Infinito¦artefatto¦Thanos ha distrutto le Gemme per impedirne l'uso
+EG¦Scott Lang¦personaggio¦proviene-da¦Regno Quantico¦luogo¦Scott esce dal Regno Quantico dopo cinque anni
+EG¦Regno Quantico¦luogo¦contiene¦Viaggio nel tempo¦potere¦Gli Avengers teorizzano che permetta il viaggio nel tempo
+EG¦Tony Stark¦personaggio¦crea¦Macchina del tempo¦artefatto¦Stark, Rocket e Banner costruiscono la macchina del tempo
+EG¦Bruce Banner¦personaggio¦ha-potere¦Intelligenza di Hulk¦potere¦Banner unisce la propria intelligenza alla forza di Hulk
+EG¦Bruce Banner¦personaggio¦scopre¦Realtà alternative¦evento¦Banner teorizza che cambiare il passato crei realtà alternative
+EG¦Thor¦personaggio¦avviene-a¦New Asgard¦luogo¦Thor vive nel rifugio asgardiano in Norvegia
+EG¦Rocket¦personaggio¦alleato-di¦Bruce Banner¦personaggio¦Banner e Rocket recuperano Thor
+EG¦Natasha Romanoff¦personaggio¦alleato-di¦Clint Barton¦personaggio¦Natasha recluta Clint a Tokyo
+EG¦Clint Barton¦personaggio¦ha-ruolo¦Giustiziere¦gruppo¦Clint diventa vigilante dopo la perdita della famiglia
+EG¦Bruce Banner¦personaggio¦possiede¦Gemma del Tempo¦artefatto¦Banner possiede la Gemma del Tempo dall'Antica nel 2012
+EG¦Steve Rogers¦personaggio¦scopre¦Gemma della Mente¦artefatto¦Steve la recupera dagli agenti dormienti dell'Hydra
+EG¦Loki¦personaggio¦possiede¦Gemma dello Spazio¦artefatto¦Il Loki del 2012 fugge con il Tesseract
+EG¦Tony Stark¦personaggio¦alleato-di¦Howard Stark¦personaggio¦Stark incontra il padre nel 1970
+EG¦Camp Lehigh¦luogo¦contiene¦Gemma dello Spazio¦artefatto¦A Camp Lehigh Stark possiede una versione precedente
+EG¦Steve Rogers¦personaggio¦possiede¦Particelle Pym¦artefatto¦Steve le sottrae a Hank Pym
+EG¦Steve Rogers¦personaggio¦ama¦Peggy Carter¦personaggio¦Steve rivede Peggy nel 1970
+EG¦Rocket¦personaggio¦scopre¦Gemma della Realtà¦artefatto¦Rocket la estrae da Jane Foster
+EG¦Jane Foster¦personaggio¦contiene¦Gemma della Realtà¦artefatto¦La Gemma è dentro Jane Foster nel 2013
+EG¦Frigga¦personaggio¦alleato-di¦Thor¦personaggio¦Frigga incoraggia Thor ad Asgard
+EG¦Thor¦personaggio¦possiede¦Mjolnir¦artefatto¦Thor recupera il vecchio Mjolnir
+EG¦Nebula¦personaggio¦scopre¦Gemma del Potere¦artefatto¦Nebula e Rhodes rubano la Gemma su Morag
+EG¦Natasha Romanoff¦personaggio¦salva¦Clint Barton¦personaggio¦Natasha si sacrifica su Vormir per dare la Gemma a Clint
+EG¦Teschio Rosso¦personaggio¦ha-ruolo¦Custode della Gemma dell'Anima¦gruppo¦Il custode richiede il sacrificio di una persona amata
+EG¦Nebula¦personaggio¦tradisce¦Thanos del 2014¦personaggio¦Il collegamento degli impianti permette a Thanos di scoprire il piano
+EG¦Thanos del 2014¦personaggio¦rapisce¦Nebula¦personaggio¦Thanos del 2014 cattura la Nebula del futuro
+EG¦Nebula del 2014¦personaggio¦trasforma-in¦Nebula del futuro¦personaggio¦La Nebula del 2014 si finge la versione futura
+EG¦Bruce Banner¦personaggio¦distrugge¦Schiocco di Thanos¦evento¦Banner usa il Guanto per annullare la distruzione
+EG¦Thanos del 2014¦personaggio¦distrugge¦Avengers Compound¦luogo¦Thanos del 2014 distrugge il Compound
+EG¦Thanos del 2014¦personaggio¦controlla¦Esercito di Thanos¦gruppo¦Thanos richiama il suo esercito
+EG¦Gamora del 2014¦personaggio¦tradisce¦Thanos del 2014¦personaggio¦Nebula convince Gamora a tradirlo
+EG¦Nebula¦personaggio¦uccide¦Nebula del 2014¦personaggio¦Nebula uccide la sua versione passata
+EG¦Carol Danvers¦personaggio¦distrugge¦Nave di Thanos¦artefatto¦Carol distrugge la nave di Thanos
+EG¦Thanos del 2014¦personaggio¦sconfigge¦Carol Danvers¦personaggio¦Thanos la supera e prende il Guanto
+EG¦Tony Stark¦personaggio¦uccide¦Thanos del 2014¦personaggio¦Stark disintegra Thanos con le Gemme
+EG¦Tony Stark¦personaggio¦distrugge¦Esercito di Thanos¦gruppo¦Lo schiocco di Stark disintegra l'esercito
+EG¦Valchiria¦personaggio¦ha-ruolo¦Re di New Asgard¦gruppo¦Thor nomina Valchiria nuova sovrana
+EG¦Steve Rogers¦personaggio¦possiede¦Mjolnir¦artefatto¦Steve brandisce Mjolnir contro Thanos
+EG¦Steve Rogers¦personaggio¦trasforma-in¦Anziano¦evento¦Steve rientra anziano nel presente
+EG¦Steve Rogers¦personaggio¦alleato-di¦Sam Wilson¦personaggio¦Steve consegna lo scudo a Sam
+EG¦Sam Wilson¦personaggio¦ha-ruolo¦Capitan America¦gruppo¦Sam eredita lo scudo
+EG¦Peggy Carter¦personaggio¦ama¦Steve Rogers¦personaggio¦Steve resta nel passato per vivere con Peggy
+EG¦Tony Stark¦personaggio¦possiede¦Guanto dell'Infinito¦artefatto¦Stark, Banner e Rocket costruiscono il Guanto
+FFH¦Nick Fury¦personaggio¦alleato-di¦Quentin Beck¦personaggio¦Fury e Hill reclutano Beck
+FFH¦Peter Parker¦personaggio¦ama¦MJ¦personaggio¦Peter vuole rivelare a MJ la sua attrazione
+FFH¦Quentin Beck¦personaggio¦sconfigge¦Elementale dell'Acqua¦personaggio¦Beck sconfigge la creatura a Venezia
+FFH¦Nick Fury¦personaggio¦possiede¦Occhiali di Stark¦artefatto¦Fury li consegna a Peter
+FFH¦Occhiali di Stark¦artefatto¦contiene¦E.D.I.T.H.¦artefatto¦Gli occhiali comandano l'IA E.D.I.T.H.
+FFH¦E.D.I.T.H.¦artefatto¦controlla¦Arsenale orbitale¦artefatto¦E.D.I.T.H. comanda un arsenale di armi orbitali
+FFH¦Quentin Beck¦personaggio¦proviene-da¦Realtà alternativa¦universo¦Beck dichiara di venire da un'altra realtà
+FFH¦Quentin Beck¦personaggio¦tradisce¦Peter Parker¦personaggio¦Beck simula tutto per diventare un eroe
+FFH¦Quentin Beck¦personaggio¦distrugge¦Elementale del Fuoco¦personaggio¦Beck distrugge la creatura a Praga
+FFH¦Quentin Beck¦personaggio¦scopre¦Controllo di E.D.I.T.H.¦artefatto¦Beck possiede il comando di E.D.I.T.H.
+FFH¦Quentin Beck¦personaggio¦appartiene-a¦Ex dipendenti Stark¦gruppo¦Beck lavora con ex colleghi di Stark
+FFH¦Quentin Beck¦personaggio¦ha-potere¦Illusioni olografiche¦potere¦Beck simula i poteri e gli Elementali con proiettori
+FFH¦Quentin Beck¦personaggio¦possiede¦Droni orbitali¦artefatto¦Beck vuole usare i droni per ingrandire le illusioni
+FFH¦MJ¦personaggio¦scopre¦Proiettore¦artefatto¦MJ trova un detrito che è un proiettore
+FFH¦MJ¦personaggio¦alleato-di¦Peter Parker¦personaggio¦MJ sa che Peter è Spider-Man
+FFH¦Peter Parker¦personaggio¦avviene-a¦Berlino¦luogo¦Peter va a Berlino per avvisare Fury
+FFH¦Happy Hogan¦personaggio¦salva¦Peter Parker¦personaggio¦Happy porta Peter a Londra
+FFH¦Quentin Beck¦personaggio¦crea¦Fusione degli Elementali¦evento¦Beck orchestra la fusione di tutti gli Elementali
+FFH¦Quentin Beck¦personaggio¦nemico-di¦Amici di Peter¦gruppo¦Beck vuole eliminare chi lo smaschererebbe
+FFH¦Peter Parker¦personaggio¦sconfigge¦Quentin Beck¦personaggio¦Peter riprende E.D.I.T.H. e lo sconfigge
+FFH¦Quentin Beck¦personaggio¦alleato-di¦William Ginter Riva¦personaggio¦Riva è un suo collaboratore
+FFH¦J. Jonah Jameson¦personaggio¦tradisce¦Spider-Man¦personaggio¦Jameson trasmette un filmato manipolato
+FFH¦Quentin Beck¦personaggio¦crea¦Filmato manipolato¦artefatto¦Il filmato lo ritrae come vittima di Spider-Man
+FFH¦J. Jonah Jameson¦personaggio¦scopre¦Identità di Spider-Man¦evento¦Jameson rivela l'identità di Peter
+FFH¦Talos¦personaggio¦trasforma-in¦Nick Fury¦personaggio¦Fury e Hill sono Skrull
+FFH¦Soren¦personaggio¦trasforma-in¦Maria Hill¦personaggio¦Soren si finge Hill
+FFH¦Nick Fury¦personaggio¦controlla¦Skrull¦gruppo¦Il vero Fury comanda Skrull nello spazio
+FFH¦Peter Parker¦personaggio¦alleato-di¦MJ¦personaggio¦Peter e MJ iniziano una relazione
+NWH¦Controllo Danni¦organizzazione¦rapisce¦Peter Parker¦personaggio¦Il Controllo Danni arresta Peter e i suoi cari
+NWH¦Matt Murdock¦personaggio¦salva¦Peter Parker¦personaggio¦Murdock fa cadere le accuse
+NWH¦Peter Parker¦personaggio¦alleato-di¦Stephen Strange¦personaggio¦Peter chiede aiuto a Strange
+NWH¦Stephen Strange¦personaggio¦ha-potere¦Incantesimo di oblio¦potere¦Strange inizia un incantesimo per far dimenticare l'identità
+NWH¦Peter Parker¦personaggio¦causa¦Incantesimo corrotto¦evento¦Le richieste di Peter corrompono l'incantesimo
+NWH¦Otto Octavius¦personaggio¦nemico-di¦Peter Parker¦personaggio¦Octavius attacca Peter
+NWH¦Otto Octavius¦personaggio¦possiede¦Nanotecnologia Iron Spider¦artefatto¦Octavius strappa nanotecnologia dalla tuta di Peter
+NWH¦Peter Parker¦personaggio¦controlla¦Tentacoli¦artefatto¦Peter controlla i tentacoli grazie alla nanotecnologia
+NWH¦Norman Osborn¦personaggio¦nemico-di¦Peter Parker¦personaggio¦Osborn arriva e attacca
+NWH¦Stephen Strange¦personaggio¦salva¦Peter Parker¦personaggio¦Strange teletrasporta Peter al Sanctum
+NWH¦Stephen Strange¦personaggio¦rapisce¦Otto Octavius¦personaggio¦Strange lo rinchiude accanto a Connors
+NWH¦Curt Connors¦personaggio¦proviene-da¦Altro universo¦universo¦Connors è tra i richiamati dall'incantesimo
+NWH¦Incantesimo corrotto¦evento¦causa¦Richiamo di persone¦evento¦L'incantesimo richiama persone che conoscono Spider-Man
+NWH¦Peter Parker¦personaggio¦rapisce¦Max Dillon¦personaggio¦Peter, MJ e Ned recuperano Dillon e Marko
+NWH¦Peter Parker¦personaggio¦rapisce¦Flint Marko¦personaggio¦Peter, MJ e Ned recuperano Marko
+NWH¦Norman Osborn¦personaggio¦trasforma-in¦Goblin¦personaggio¦Osborn ha una personalità Goblin
+NWH¦Norman Osborn¦personaggio¦distrugge¦Maschera del Goblin¦artefatto¦Osborn distrugge la maschera
+NWH¦May Parker¦personaggio¦alleato-di¦Norman Osborn¦personaggio¦May lo aiuta
+NWH¦Norman Osborn¦personaggio¦scopre¦Morte imminente¦evento¦Osborn e gli altri capiscono di essere stati portati via prima della morte
+NWH¦Peter Parker¦personaggio¦rapisce¦Incantesimo¦artefatto¦Peter ruba l'incantesimo
+NWH¦Peter Parker¦personaggio¦rapisce¦Stephen Strange¦personaggio¦Peter lo intrappola nella Dimensione Specchio
+NWH¦Peter Parker¦personaggio¦salva¦Otto Octavius¦personaggio¦Peter cura Octavius con tecnologia Stark
+NWH¦Goblin¦personaggio¦tradisce¦Peter Parker¦personaggio¦Il Goblin convince gli altri a tradire Peter
+NWH¦Goblin¦personaggio¦uccide¦May Parker¦personaggio¦Il Goblin ferisce mortalmente May
+NWH¦May Parker¦personaggio¦mentore-di¦Peter Parker¦personaggio¦May dice la frase sul grande potere
+NWH¦Ned Leeds¦personaggio¦scopre¦Portali¦artefatto¦Ned crea portali con l'anello di Strange
+NWH¦MJ¦personaggio¦alleato-di¦Ned Leeds¦personaggio¦MJ e Ned cercano Peter
+NWH¦Peter-Due¦personaggio¦alleato-di¦Peter Parker¦personaggio¦Peter-Due condivide la sua storia
+NWH¦Peter-Tre¦personaggio¦alleato-di¦Peter Parker¦personaggio¦Peter-Tre aiuta Peter-Uno
+NWH¦Peter-Due¦personaggio¦salva¦Goblin¦personaggio¦Peter-Due ferma Peter-Uno dall'uccidere il Goblin
+NWH¦Peter-Tre¦personaggio¦salva¦Norman Osborn¦personaggio¦Peter-Tre aiuta a iniettare la cura al Goblin
+NWH¦Peter-Due¦personaggio¦salva¦Curt Connors¦personaggio¦Peter-Due e Peter-Uno curano Connors
+NWH¦Peter-Uno¦personaggio¦salva¦Flint Marko¦personaggio¦Peter-Uno cura Marko
+NWH¦Otto Octavius¦personaggio¦salva¦Max Dillon¦personaggio¦Octavius aiuta a curare Dillon
+NWH¦Goblin¦personaggio¦distrugge¦Barriere tra universi¦evento¦Il Goblin spezza le barriere tra universi
+NWH¦Stephen Strange¦personaggio¦distrugge¦Memoria di Peter¦evento¦Strange cancella Peter dalla memoria di tutti
+NWH¦Peter Parker¦personaggio¦salva¦Multiverso¦universo¦Peter si cancella per proteggere il multiverso
+NWH¦Eddie Brock¦personaggio¦proviene-da¦Altro universo¦universo¦Eddie torna nel suo universo
+NWH¦Eddie Brock¦personaggio¦possiede¦Simbionte Venom¦artefatto¦Eddie lascia un frammento di Venom
+NWH¦Peter Parker¦personaggio¦crea¦Nuovo costume¦artefatto¦Peter si fabbrica un nuovo costume
+NWH¦Happy Hogan¦personaggio¦alleato-di¦Peter Parker¦personaggio¦Happy parla con Peter alla tomba
+NWH¦Peter Parker¦personaggio¦alleato-di¦MJ¦personaggio¦Peter visita MJ ma rinuncia a rivelarsi
+FFH¦Quentin Beck¦personaggio¦possiede¦Proiettori avanzati¦artefatto¦Beck simula i propri poteri e gli Elementali con proiettori di illusioni
+FFH¦Quentin Beck¦personaggio¦nemico-di¦Peter Parker¦personaggio¦Beck inganna Peter con un'illusione a Berlino e lo fa colpire da un treno
+FFH¦Quentin Beck¦personaggio¦causa¦Attacco degli Elementali¦evento¦Beck mette in scena gli attacchi delle creature per apparire come un eroe
+FFH¦Nick Fury¦personaggio¦alleato-di¦Maria Hill¦personaggio¦Fury e Hill indagano insieme sull'Elementale in Messico e reclutano Beck
+FFH¦Peter Parker¦personaggio¦possiede¦Occhiali di Stark¦artefatto¦Peter riceve gli occhiali di Tony Stark da Fury a Venezia
+FFH¦Peter Parker¦personaggio¦sconfigge¦Droni di Beck¦artefatto¦Peter riprende il controllo di E.D.I.T.H. e batte Beck e i suoi droni
+FFH¦MJ¦personaggio¦scopre¦Inganno di Beck¦evento¦MJ e Peter capiscono che Beck usa proiettori per le illusioni
+FFH¦Peter Parker¦personaggio¦nemico-di¦Mysterio¦personaggio¦Peter affronta Beck alias Mysterio a Londra
+FFH¦Quentin Beck¦personaggio¦appartiene-a¦Stark Industries¦organizzazione¦Beck era uno specialista di illusioni olografiche di Stark, poi licenziato
+FFH¦Midtown School¦organizzazione¦contiene¦Peter Parker¦personaggio¦Peter è uno studente della scuola che organizza la gita
+FFH¦Elementali¦gruppo¦appartiene-a¦Illusioni di Beck¦evento¦Gli Elementali sono simulazioni create da Beck con i suoi proiettori
+FFH¦J. Jonah Jameson¦personaggio¦causa¦Identità di Spider-Man rivelata¦evento¦Jameson trasmette il filmato manipolato e rivela l'identità di Peter
+FFH¦Skrull¦gruppo¦si-allea-con¦Nick Fury¦personaggio¦Talos e Soren agiscono per ordine del vero Fury
+FFH¦William Ginter Riva¦personaggio¦alleato-di¦Quentin Beck¦personaggio¦Riva è un collaboratore di Beck incaricato di recuperare i dati dei droni
+FFH¦Peter Parker¦personaggio¦avviene-a¦Venezia¦luogo¦Peter e i compagni vengono attaccati dall'Elementale dell'Acqua a Venezia
+FFH¦Peter Parker¦personaggio¦avviene-a¦Praga¦luogo¦Peter aiuta Beck contro l'Elementale del Fuoco a Praga
+AMW¦Ava Starr¦personaggio¦alleato-di¦Bill Foster¦personaggio¦Foster aiuta Ava a trovare una cura alla sua instabilità
+AMW¦Scott Lang¦personaggio¦alleato-di¦Luis¦personaggio¦Luis, Dave e Kurt aiutano Scott e Hope contro Burch
+AMW¦Hank Pym¦personaggio¦possiede¦Laboratorio rimpicciolito¦artefatto¦Il laboratorio di Pym può ridursi alle dimensioni di una valigia
+AMW¦Sonny Burch¦personaggio¦nemico-di¦Hope van Dyne¦personaggio¦Hope affronta Burch e i suoi uomini con il costume di Wasp
+AMW¦Ava Starr¦personaggio¦possiede¦Laboratorio rimpicciolito¦artefatto¦Ava porta via il laboratorio e poi ne riprende il controllo
+AMW¦Janet van Dyne¦personaggio¦parente-di¦Hope van Dyne¦personaggio¦Hope è la figlia di Janet e Hank
+AMW¦Jimmy Woo¦personaggio¦nemico-di¦Scott Lang¦personaggio¦Woo sorveglia Scott e sospetta qualcosa alla fine degli arresti
+BP¦Erik Killmonger¦personaggio¦possiede¦Erba a forma di cuore¦artefatto¦Killmonger ingerisce l'erba e ordina di bruciare le altre
+BP¦Nakia¦personaggio¦salva¦Erba a forma di cuore¦artefatto¦Nakia riesce a estrarre un'erba prima che venga incenerita
+BP¦T'Challa¦personaggio¦nemico-di¦Erik Killmonger¦personaggio¦T'Challa e Killmonger si scontrano per il trono
+BP¦Jabari¦gruppo¦alleato-di¦T'Challa¦personaggio¦M'Baku e i Jabari arrivano a rinforzare T'Challa nella battaglia finale

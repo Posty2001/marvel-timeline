@@ -1,0 +1,229 @@
+DP1¦Wade Wilson¦personaggio¦appartiene-a¦Forze speciali canadesi¦organizzazione¦Wade viene congedato con disonore dalle forze speciali canadesi prima di fare il mercenario.
+DP1¦Wade Wilson¦personaggio¦ama¦Vanessa Carlysle¦personaggio¦Wade si fidanza con Vanessa dopo circa un anno di relazione.
+DP1¦Wade Wilson¦personaggio¦ha-potere¦Fattore di guarigione¦potere¦La camera ipobarica attiva in Wade un fattore di guarigione che contrasta il cancro.
+DP1¦Wade Wilson¦personaggio¦ha-ruolo¦Mercenario¦gruppo¦Dopo il congedo Wade lavora come mercenario freelance.
+DP1¦Wade Wilson¦personaggio¦alleato-di¦Weasel¦personaggio¦Weasel è il migliore amico di Wade e lo consiglia dopo la fuga.
+DP1¦Weasel¦personaggio¦crea¦Deadpool¦personaggio¦Il nome Deadpool nasce da Weasel che pesca Wade in una scommessa sui morti.
+DP1¦Wade Wilson¦personaggio¦alleato-di¦Blind Al¦personaggio¦Wade vive in casa di Al, un'anziana donna cieca, durante la caccia ad Ajax.
+DP1¦Wade Wilson¦personaggio¦nemico-di¦Ajax¦personaggio¦Wade dà la caccia ad Ajax per ottenere la cura.
+DP1¦Ajax¦personaggio¦ha-ruolo¦Capo del programma¦organizzazione¦Ajax guida il programma che crea Deadpool con la promessa di una cura.
+DP1¦Ajax¦personaggio¦ha-potere¦Immunità al dolore¦potere¦Ajax non sente dolore e ha forza e riflessi potenziati.
+DP1¦Angel Dust¦personaggio¦ha-potere¦Forza da adrenalina¦potere¦Angel Dust usa l'adrenalina per aumentare forza e resistenza a livelli sovrumani.
+DP1¦Angel Dust¦personaggio¦alleato-di¦Ajax¦personaggio¦Angel Dust lavora con Ajax nel laboratorio e si riunisce a lui dopo l'imboscata.
+DP1¦Il reclutatore¦personaggio¦ha-ruolo¦Reclutatore di Ajax¦organizzazione¦Il reclutatore offre a Wade il trattamento sperimentale come cura.
+DP1¦Il reclutatore¦personaggio¦tradisce¦Ajax¦personaggio¦Dopo la caccia di Wade, il reclutatore rivela dove si trova Ajax.
+DP1¦Ajax¦personaggio¦rapisce¦Vanessa Carlysle¦personaggio¦Ajax rapisce Vanessa dopo aver saputo di lei nel bar di Weasel.
+DP1¦Ajax¦personaggio¦appartiene-a¦Laboratorio di Ajax¦luogo¦Wade viene portato al laboratorio gestito da Ajax e Angel Dust.
+DP1¦Siero mutageno¦artefatto¦ha-potere¦Risveglio di geni mutanti¦potere¦Il siero doveva risvegliare geni mutanti latenti nel corpo di Wade.
+DP1¦Camera ipobarica¦artefatto¦causa¦Fattore di guarigione¦potere¦Portato quasi all'asfissia nella camera, Wade sviluppa il fattore di guarigione.
+DP1¦Camera ipobarica¦artefatto¦appartiene-a¦Laboratorio di Ajax¦luogo¦La camera si trova nel laboratorio dove Wade viene torturato.
+DP1¦Ajax¦personaggio¦uccide¦Wade Wilson¦personaggio¦Ajax lascia Wade per morto, ma Wade sopravvive grazie al suo fattore di guarigione.
+DP1¦Colossus¦personaggio¦ha-potere¦Corpo d'acciaio organico¦potere¦Colossus può trasformare il corpo in acciaio organico.
+DP1¦Colossus¦personaggio¦alleato-di¦Negasonic Teenage Warhead¦personaggio¦Colossus è accompagnato dalla sua allieva Negasonic.
+DP1¦Colossus¦personaggio¦appartiene-a¦X-Men¦gruppo¦Colossus è un membro degli X-Men che tenta di reclutare Wade.
+DP1¦Negasonic Teenage Warhead¦personaggio¦ha-potere¦Esplosioni atomiche¦potere¦Negasonic genera esplosioni atomiche dal proprio corpo.
+DP1¦Negasonic Teenage Warhead¦personaggio¦distrugge¦Helicarrier¦artefatto¦Negasonic distrugge per errore i supporti che tenevano stabile l'Helicarrier.
+DP1¦Colossus¦personaggio¦salva¦Negasonic Teenage Warhead¦personaggio¦Colossus porta in salvo Negasonic mentre l'Helicarrier crolla.
+DP1¦Wade Wilson¦personaggio¦salva¦Vanessa Carlysle¦personaggio¦Wade protegge Vanessa mentre la nave collassa intorno a loro.
+DP1¦Helicarrier¦artefatto¦avviene-a¦Sfasciacarrozze¦luogo¦Lo scontro finale si svolge su un'Helicarrier dismessa in uno sfasciacarrozze.
+DP1¦Ajax¦personaggio¦scopre¦Assenza di una cura¦evento¦Ajax rivela a Wade che non esiste alcuna cura.
+DP1¦Wade Wilson¦personaggio¦uccide¦Ajax¦personaggio¦Wade uccide Ajax nonostante le suppliche di Colossus.
+DP1¦Colossus¦personaggio¦mentore-di¦Wade Wilson¦personaggio¦Colossus cerca di convincere Wade a cambiare strada e unirsi agli X-Men.
+DP1¦Wade Wilson¦personaggio¦sconfigge¦Uomini di Ajax¦gruppo¦Nell'imboscata Wade uccide tutti gli uomini di Ajax.
+DP1¦Wade Wilson¦personaggio¦scopre¦Nome Francis¦evento¦Wade scopre che Ajax si chiama Francis e lo prende in giro.
+DP1¦Wade Wilson¦personaggio¦proviene-da¦Vanessa Carlysle¦personaggio¦Wade lascia Vanessa per non farle vedere la sua morte.
+DP1¦Vanessa Carlysle¦personaggio¦ha-ruolo¦Escort¦gruppo¦Wade incontra Vanessa mentre lei lavora come escort.
+DP1¦Wade Wilson¦personaggio¦appare-in¦Deadpool¦evento¦Il film racconta con flashback come Wade diventa Deadpool.
+DP1¦Wade Wilson¦personaggio¦scopre¦Cable nel sequel¦evento¦Nella scena finale Wade annuncia l'arrivo di Cable nel sequel.
+DP1¦Ajax¦personaggio¦trasforma-in¦Wade Wilson¦personaggio¦Il programma di Ajax trasforma Wade in un mutante sfigurato.
+DP1¦Wade Wilson¦personaggio¦alleato-di¦Colossus¦personaggio¦Wade convince Colossus e Negasonic ad aiutarlo a liberare Vanessa.
+DP1¦Vanessa Carlysle¦personaggio¦si-allea-con¦Wade Wilson¦personaggio¦Vanessa si riconcilia con Wade dopo aver visto il suo volto.
+DP2¦Vanessa Carlysle¦personaggio¦uccide¦Bersaglio di Wade¦personaggio¦Il bersaglio non ucciso da Wade uccide Vanessa senza volerlo.
+DP2¦Wade Wilson¦personaggio¦possiede¦Gettone dello Skee-Ball¦artefatto¦Il gettone dello Skee-Ball resta a Wade come ricordo di Vanessa.
+DP2¦Colossus¦personaggio¦salva¦Wade Wilson¦personaggio¦Colossus recupera il corpo di Wade e lo porta alla Villa degli X-Men.
+DP2¦Wade Wilson¦personaggio¦si-allea-con¦X-Men¦gruppo¦Wade accetta di unirsi agli X-Men perché crede che Vanessa lo avrebbe voluto.
+DP2¦Russell Collins¦personaggio¦appartiene-a¦Orfanotrofio Essex¦luogo¦Russell vive in un orfanotrofio della Essex Corporation, un centro di rieducazione per mutanti.
+DP2¦Russell Collins¦personaggio¦ha-potere¦Pirocinesi¦potere¦Russell controlla il fuoco ed è detto Firefist.
+DP2¦Wade Wilson¦personaggio¦uccide¦Membro del personale¦personaggio¦Wade uccide un membro del personale dopo aver capito che Russell viene maltrattato.
+DP2¦Collari soppressori¦artefatto¦ha-potere¦Soppressione dei poteri¦potere¦I collari applicati a Wade e Russell sopprimono i loro poteri.
+DP2¦Ice Box¦luogo¦contiene¦Russell Collins¦personaggio¦Wade e Russell vengono rinchiusi nell'Ice Box, un carcere per mutanti.
+DP2¦Cable¦personaggio¦proviene-da¦Futuro¦universo¦Cable è un soldato cibernetico che arriva da un futuro.
+DP2¦Cable¦personaggio¦nemico-di¦Russell Collins¦personaggio¦Cable viaggia nel tempo per uccidere Russell.
+DP2¦Cable¦personaggio¦rapisce¦Gettone dello Skee-Ball¦artefatto¦Durante l'attacco all'Ice Box Cable prende il gettone di Vanessa.
+DP2¦Russell Collins¦personaggio¦causa¦Morte della famiglia di Cable¦evento¦Nel futuro di Cable Russell uccide moglie e figlia di Cable.
+DP2¦Wade Wilson¦personaggio¦salva¦Russell Collins¦personaggio¦Wade difende Russell dall'attacco di Cable nell'Ice Box.
+DP2¦Wade Wilson¦personaggio¦crea¦X-Force¦gruppo¦Wade organizza una squadra chiamata X-Force per proteggere Russell.
+DP2¦Domino¦personaggio¦ha-potere¦Manipolazione della fortuna¦potere¦Domino ha il potere di influenzare la fortuna.
+DP2¦Domino¦personaggio¦appartiene-a¦X-Force¦gruppo¦Domino entra nella squadra X-Force di Wade.
+DP2¦X-Force¦gruppo¦distrugge¦Squadra di Deadpool¦gruppo¦Nell'assalto con i paracadute muoiono tutti i membri tranne Wade e Domino.
+DP2¦Juggernaut¦personaggio¦alleato-di¦Russell Collins¦personaggio¦Juggernaut viene liberato da Russell e accetta di aiutarlo.
+DP2¦Juggernaut¦personaggio¦sconfigge¦Wade Wilson¦personaggio¦Juggernaut spezza in due Wade durante l'attacco al convoglio.
+DP2¦Cable¦personaggio¦alleato-di¦Wade Wilson¦personaggio¦Cable offre a Wade e Domino di collaborare per fermare Russell.
+DP2¦Wade Wilson¦personaggio¦si-allea-con¦Cable¦personaggio¦Wade accetta se potrà far cambiare idea a Russell.
+DP2¦Colossus¦personaggio¦alleato-di¦Wade Wilson¦personaggio¦Colossus arriva all'orfanotrofio e distrae Juggernaut.
+DP2¦Wade Wilson¦personaggio¦salva¦Cable¦personaggio¦Wade si getta davanti al proiettile di Cable.
+DP2¦Cable¦personaggio¦salva¦Wade Wilson¦personaggio¦Cable usa la carica per fissare il gettone sul cuore di Wade.
+DP2¦Dispositivo di Cable¦artefatto¦ha-potere¦Viaggio nel tempo¦potere¦Il dispositivo di Cable permette di tornare indietro nel tempo.
+DP2¦Dopinder¦personaggio¦uccide¦Preside dell'orfanotrofio¦personaggio¦Dopinder investe e uccide il preside con il taxi.
+DP2¦Negasonic Teenage Warhead¦personaggio¦ama¦Yukio¦personaggio¦Negasonic ha una ragazza, Yukio.
+DP2¦Negasonic Teenage Warhead¦personaggio¦crea¦Dispositivo riparato¦artefatto¦Negasonic e Yukio riparano il dispositivo di Cable per Wade.
+DP2¦Wade Wilson¦personaggio¦salva¦Peter¦personaggio¦Con il dispositivo Wade salva la vita di Vanessa e di Peter dell'X-Force.
+DP2¦Wade Wilson¦personaggio¦uccide¦Ryan Reynolds¦personaggio¦Nella scena finale Wade uccide Ryan Reynolds mentre legge la sceneggiatura di Lanterna Verde.
+DP2¦Black Tom Cassidy¦personaggio¦appartiene-a¦Ice Box¦luogo¦Black Tom è un detenuto mutante dell'Ice Box.
+DP2¦Cable¦personaggio¦ha-ruolo¦Soldato del futuro¦gruppo¦Cable è un soldato cibernetico che viaggia nel tempo.
+DP2¦Russell Collins¦personaggio¦si-allea-con¦Wade Wilson¦personaggio¦Il sacrificio di Wade convince Russell a non uccidere il preside.
+DPW¦Wade Wilson¦personaggio¦proviene-da¦Terra-10005¦universo¦Wade proviene dalla Terra-10005.
+DPW¦Wade Wilson¦personaggio¦scopre¦Terra-616¦universo¦Wade viaggia verso la Terra-616, chiamata Linea Temporale Sacra.
+DPW¦Happy Hogan¦personaggio¦nemico-di¦Wade Wilson¦personaggio¦Happy Hogan rifiuta Wade che vuole entrare negli Avengers.
+DPW¦Wade Wilson¦personaggio¦ha-ruolo¦Venditore di auto usate¦gruppo¦Sei anni dopo Wade lavora come venditore di auto usate.
+DPW¦Peter Wisdom¦personaggio¦alleato-di¦Wade Wilson¦personaggio¦Peter lavora con Wade e lo incoraggia a tornare Deadpool.
+DPW¦TVA¦organizzazione¦rapisce¦Wade Wilson¦personaggio¦La TVA arresta Wade durante la sua festa di compleanno.
+DPW¦Mr. Paradox¦personaggio¦appartiene-a¦TVA¦organizzazione¦Mr. Paradox è un agente della TVA.
+DPW¦Mr. Paradox¦personaggio¦crea¦Time Ripper¦artefatto¦Paradox pianifica di usare il Time Ripper per accelerare la fine dell'universo di Wade.
+DPW¦Logan¦personaggio¦ha-ruolo¦Essere ancora¦gruppo¦Logan è l'essere ancora dell'universo di Wade.
+DPW¦Terra-10005¦universo¦causa¦Deterioramento¦evento¦La morte di Logan fa deteriorare la Terra-10005.
+DPW¦Wade Wilson¦personaggio¦possiede¦TemPad¦artefatto¦Wade ruba a Paradox un TemPad.
+DPW¦Wade Wilson¦personaggio¦scopre¦Variante di Logan¦personaggio¦Wade cerca nel multiverso una variante di Logan.
+DPW¦Mr. Paradox¦personaggio¦nemico-di¦Wade Wilson¦personaggio¦Paradox manda Wade e Logan nel Vuoto dopo che Wade scopre il suo piano segreto.
+DPW¦Vuoto¦luogo¦contiene¦Cassandra Nova¦personaggio¦Cassandra governa il Vuoto, una landa alla fine del tempo.
+DPW¦Cassandra Nova¦personaggio¦parente-di¦Charles Xavier¦personaggio¦Cassandra è la sorella gemella di Charles Xavier.
+DPW¦Cassandra Nova¦personaggio¦ha-potere¦Telecinesi e telepatia¦potere¦Cassandra possiede poteri telecinetici e telepatici.
+DPW¦Cassandra Nova¦personaggio¦si-allea-con¦TVA¦organizzazione¦Cassandra ha un accordo con la TVA per sorvegliare il Vuoto.
+DPW¦Cassandra Nova¦personaggio¦uccide¦Johnny Storm¦personaggio¦Cassandra uccide Johnny Storm nel Vuoto.
+DPW¦Alioth¦personaggio¦contiene¦Vuoto¦luogo¦Alioth è la creatura che dovrebbe divorare Wade e Logan nel Vuoto.
+DPW¦Nicepool¦personaggio¦alleato-di¦Wade Wilson¦personaggio¦Nicepool indirizza Wade e Logan verso la resistenza.
+DPW¦Dogpool¦personaggio¦alleato-di¦Wade Wilson¦personaggio¦Dogpool indirizza Wade e Logan verso la resistenza.
+DPW¦Laura¦personaggio¦appartiene-a¦Resistenza del Vuoto¦gruppo¦Laura fa parte del gruppo di resistenza contro Cassandra.
+DPW¦Elektra¦personaggio¦appartiene-a¦Resistenza del Vuoto¦gruppo¦Elektra è un membro della resistenza.
+DPW¦Blade¦personaggio¦appartiene-a¦Resistenza del Vuoto¦gruppo¦Blade fa parte della resistenza che combatte Cassandra.
+DPW¦Gambit¦personaggio¦appartiene-a¦Resistenza del Vuoto¦gruppo¦Gambit è un membro della resistenza.
+DPW¦Laura¦personaggio¦alleato-di¦Logan¦personaggio¦Laura convince Logan a unirsi a Wade.
+DPW¦Logan¦personaggio¦ha-potere¦Artigli di adamantio¦potere¦Logan ha artigli retrattili e uno scheletro rivestito di adamantio.
+DPW¦Elmo di Juggernaut¦artefatto¦ha-potere¦Blocco dei poteri¦potere¦L'elmo di Juggernaut blocca i poteri di Cassandra.
+DPW¦Pyro¦personaggio¦tradisce¦Cassandra Nova¦personaggio¦Pyro tradisce Cassandra per conto di Paradox.
+DPW¦Pyro¦personaggio¦ha-potere¦Pirocinesi¦potere¦Pyro controlla il fuoco.
+DPW¦Cassandra Nova¦personaggio¦uccide¦Pyro¦personaggio¦Cassandra uccide Pyro dopo aver saputo del Time Ripper.
+DPW¦Cassandra Nova¦personaggio¦possiede¦Sling Ring¦artefatto¦Cassandra apre con uno Sling Ring un portale verso la Terra-10005.
+DPW¦Cassandra Nova¦personaggio¦scopre¦Time Ripper¦artefatto¦Cassandra scopre il Time Ripper da Pyro.
+DPW¦Cassandra Nova¦personaggio¦crea¦Esercito di Deadpool¦gruppo¦Cassandra evoca un esercito di varianti di Deadpool.
+DPW¦Esercito di Deadpool¦gruppo¦uccide¦Nicepool¦personaggio¦Le varianti uccidono Nicepool.
+DPW¦Peter Wisdom¦personaggio¦salva¦Wade Wilson¦personaggio¦Peter arriva e distrae le varianti di Deadpool.
+DPW¦Wade Wilson¦personaggio¦distrugge¦Time Ripper¦artefatto¦Wade e Logan distruggono il Time Ripper condividendo il sacrificio.
+DPW¦Logan¦personaggio¦sconfigge¦Cassandra Nova¦personaggio¦Distruggendo il Time Ripper Wade e Logan uccidono Cassandra.
+DPW¦Hunter B-15¦personaggio¦appartiene-a¦TVA¦organizzazione¦Hunter B-15 lavora per la TVA e arresta Paradox.
+DPW¦Hunter B-15¦personaggio¦sconfigge¦Mr. Paradox¦personaggio¦Hunter B-15 arresta Paradox alla fine del film.
+DPW¦Logan¦personaggio¦ama¦Wade Wilson¦personaggio¦Logan incoraggia Wade a riconciliarsi con Vanessa.
+DPW¦Mr. Paradox¦personaggio¦appartiene-a¦Terra-10005¦universo¦Paradox voleva far deteriorare la Terra-10005.
+WO¦James Howlett¦personaggio¦uccide¦Thomas Logan¦personaggio¦James uccide Thomas Logan, il guardiano che aveva ucciso suo padre.
+WO¦Thomas Logan¦personaggio¦parente-di¦James Howlett¦personaggio¦Thomas rivela di essere il padre biologico di James.
+WO¦Victor Creed¦personaggio¦parente-di¦James Howlett¦personaggio¦Victor è il fratellastro maggiore di James.
+WO¦Victor Creed¦personaggio¦ha-potere¦Guarigione e artigli¦potere¦Victor ha unghie affilate e un fattore di guarigione.
+WO¦James Howlett¦personaggio¦ha-potere¦Artigli di ossa¦potere¦Dalle nocche di James escono artigli di ossa.
+WO¦Victor Creed¦personaggio¦uccide¦Ufficiale in Vietnam¦personaggio¦In Vietnam Victor uccide un ufficiale che tenta di fermarlo.
+WO¦William Stryker¦personaggio¦crea¦Team X¦gruppo¦Stryker recluta James e Victor in Team X.
+WO¦Agent Zero¦personaggio¦appartiene-a¦Team X¦gruppo¦Agent Zero è un tiratore scelto di Team X.
+WO¦Wade Wilson¦personaggio¦appartiene-a¦Team X¦gruppo¦Wade è un mercenario con katane in Team X.
+WO¦John Wraith¦personaggio¦ha-potere¦Teletrasporto¦potere¦Wraith è un teletrasportatore.
+WO¦Fred Dukes¦personaggio¦ha-potere¦Superforza e invulnerabilità¦potere¦Dukes ha superforza e invulnerabilità.
+WO¦Chris Bradley¦personaggio¦ha-potere¦Tecnopatia¦potere¦Bradley è un tecnopate.
+WO¦Logan¦personaggio¦proviene-da¦James Howlett¦personaggio¦James adotta l'alias Logan in Team X.
+WO¦Logan¦personaggio¦ama¦Kayla Silverfox¦personaggio¦Logan vive in Canada con la compagna Kayla.
+WO¦Kayla Silverfox¦personaggio¦tradisce¦Logan¦personaggio¦Kayla spia Logan per Stryker per proteggere la sorella.
+WO¦Victor Creed¦personaggio¦uccide¦Kayla Silverfox¦personaggio¦Logan crede che Victor abbia ucciso Kayla.
+WO¦Logan¦personaggio¦nemico-di¦Victor Creed¦personaggio¦Logan combatte Victor in un bar e perde.
+WO¦William Stryker¦personaggio¦crea¦Wolverine con adamantio¦personaggio¦Stryker rinforza lo scheletro di Logan con adamantio.
+WO¦Adamantio¦artefatto¦ha-potere¦Indistruttibilità¦potere¦L'adamantio è un metallo quasi indistruttibile.
+WO¦William Stryker¦personaggio¦nemico-di¦Logan¦personaggio¦Stryker vuole cancellare la memoria di Logan.
+WO¦Agent Zero¦personaggio¦uccide¦Coppia di anziani¦personaggio¦Zero uccide la coppia che aveva accolto Logan.
+WO¦Logan¦personaggio¦uccide¦Agent Zero¦personaggio¦Logan abbatte l'elicottero di Zero e lo uccide.
+WO¦Logan¦personaggio¦scopre¦Fred Dukes¦personaggio¦Logan ritrova Dukes e Wraith a Las Vegas.
+WO¦Fred Dukes¦personaggio¦appartiene-a¦Palestra di Las Vegas¦luogo¦Dukes frequenta una palestra di pugilato a Las Vegas.
+WO¦Gambit¦personaggio¦ha-ruolo¦Fuggitivo dell'Isola¦gruppo¦Gambit è l'unico fuggito dall'Isola.
+WO¦Gambit¦personaggio¦alleato-di¦Logan¦personaggio¦Gambit porta Logan a Three Mile Island.
+WO¦Victor Creed¦personaggio¦uccide¦John Wraith¦personaggio¦Victor uccide Wraith ed estrae il suo DNA.
+WO¦Three Mile Island¦luogo¦contiene¦Laboratorio di Stryker¦luogo¦Il laboratorio di Stryker si trova a Three Mile Island.
+WO¦William Stryker¦personaggio¦crea¦Weapon XI¦personaggio¦Stryker attiva Wade come Weapon XI.
+WO¦Weapon XI¦personaggio¦ha-potere¦Poteri multipli¦potere¦Weapon XI ha i poteri di diversi mutanti.
+WO¦Logan¦personaggio¦sconfigge¦Weapon XI¦personaggio¦Logan uccide Weapon XI.
+WO¦William Stryker¦personaggio¦uccide¦Generale Munson¦personaggio¦Stryker ha ucciso il generale Munson per proteggere l'esperimento.
+WO¦Kayla Silverfox¦personaggio¦salva¦Mutanti prigionieri¦gruppo¦Kayla guida i mutanti prigionieri verso Xavier.
+WO¦Kayla Silverfox¦personaggio¦ha-potere¦Persuasione¦potere¦Kayla convince Stryker a camminare finché i piedi sanguinano.
+WO¦Stryker¦personaggio¦ha-ruolo¦Adamantio nega a Victor¦evento¦Stryker nega a Victor l'adamantio perché non sopravviverebbe.
+WO¦Charles Xavier¦personaggio¦salva¦Mutanti prigionieri¦gruppo¦I mutanti prigionieri vengono guidati verso Xavier.
+WO¦Logan¦personaggio¦trasforma-in¦Wolverine¦personaggio¦Dopo la perdita di memoria Logan trova piastrine con Logan e Wolverine.
+WO¦Stryker¦personaggio¦tradisce¦Victor Creed¦personaggio¦Stryker nega a Victor l'adamantio promesso.
+WO¦Logan¦personaggio¦si-allea-con¦Gambit¦personaggio¦Logan accetta di liberare i mutanti insieme a Gambit.
+WV2¦Logan¦personaggio¦salva¦Ichirō Yashida¦personaggio¦Logan protegge Yashida dall'esplosione atomica di Nagasaki.
+WV2¦Logan¦personaggio¦ama¦Jean Grey¦personaggio¦Logan è tormentato dalle allucinazioni di Jean, che ha dovuto uccidere.
+WV2¦Yukio¦personaggio¦ha-potere¦Previsione della morte¦potere¦Yukio può prevedere la morte delle persone.
+WV2¦Yukio¦personaggio¦alleato-di¦Logan¦personaggio¦Yukio trova Logan e infine gli promette di restargli accanto come guardia.
+WV2¦Ichirō Yashida¦personaggio¦ha-ruolo¦Direttore della società¦organizzazione¦Yashida è il direttore di una grande società giapponese.
+WV2¦Ichirō Yashida¦personaggio¦scopre¦Offerta di guarigione¦evento¦Yashida offre di trasferire in sé il fattore di guarigione di Logan.
+WV2¦Logan¦personaggio¦proviene-da¦Yukon¦luogo¦Logan vive come eremita nello Yukon.
+WV2¦Shingen¦personaggio¦parente-di¦Ichirō Yashida¦personaggio¦Shingen è figlio di Yashida.
+WV2¦Mariko¦personaggio¦parente-di¦Ichirō Yashida¦personaggio¦Mariko è la nipote di Yashida.
+WV2¦Dottoressa Green¦personaggio¦nemico-di¦Logan¦personaggio¦La dottoressa Green avvelena Logan mentre dorme.
+WV2¦Dottoressa Green¦personaggio¦ha-potere¦Poteri mutanti¦potere¦La dottoressa Green mostra poteri mutanti.
+WV2¦Yakuza¦organizzazione¦rapisce¦Mariko¦personaggio¦La Yakuza tenta di rapire Mariko al funerale.
+WV2¦Mariko¦personaggio¦ha-ruolo¦Erede della società¦organizzazione¦Yashida lascia a Mariko il controllo dell'azienda.
+WV2¦Noburo Mori¦personaggio¦ha-ruolo¦Ministro della Giustizia¦organizzazione¦Mori è il ministro della Giustizia ed è il fidanzato di Mariko.
+WV2¦Noburo Mori¦personaggio¦si-allea-con¦Shingen¦personaggio¦Mori e Shingen organizzano il rapimento.
+WV2¦Logan¦personaggio¦salva¦Mariko¦personaggio¦Logan e Mariko fuggono insieme dalla Yakuza.
+WV2¦Logan¦personaggio¦ama¦Mariko¦personaggio¦Logan e Mariko si innamorano a Nagasaki.
+WV2¦Harada¦personaggio¦ha-ruolo¦Guardia del corpo¦organizzazione¦Harada è il bodyguard di Yashida.
+WV2¦Harada¦personaggio¦uccide¦Silver Samurai¦artefatto¦La Silver Samurai uccide Harada mentre aiuta Logan.
+WV2¦Parassita robotico¦artefatto¦ha-potere¦Soppressione della guarigione¦potere¦Il parassita sul cuore sopprime la guarigione di Logan.
+WV2¦Logan¦personaggio¦distrugge¦Parassita robotico¦artefatto¦Logan si apre il petto e rimuove il parassita.
+WV2¦Logan¦personaggio¦uccide¦Shingen¦personaggio¦Logan uccide Shingen dopo l'attacco.
+WV2¦Yukio¦personaggio¦sconfigge¦Shingen¦personaggio¦Yukio trattiene Shingen finché Logan si riprende.
+WV2¦Harada¦personaggio¦rapisce¦Mariko¦personaggio¦I ninja guidati da Harada portano via Mariko.
+WV2¦Dottoressa Green¦personaggio¦crea¦Silver Samurai¦artefatto¦La dottoressa Green presenta la Silver Samurai.
+WV2¦Silver Samurai¦artefatto¦ha-potere¦Katane di adamantio¦potere¦Le katane della Silver Samurai sono energizzate e di adamantio.
+WV2¦Silver Samurai¦artefatto¦contiene¦Ichirō Yashida¦personaggio¦Dentro l'armatura c'è Yashida, che aveva finto di morire.
+WV2¦Silver Samurai¦artefatto¦distrugge¦Artigli di adamantio¦potere¦La Silver Samurai recide gli artigli di adamantio di Logan.
+WV2¦Logan¦personaggio¦sconfigge¦Ichirō Yashida¦personaggio¦Logan uccide Yashida gettandolo da una piattaforma.
+WV2¦Mariko¦personaggio¦salva¦Logan¦personaggio¦Mariko libera Logan dalla macchina.
+WV2¦Yukio¦personaggio¦uccide¦Dottoressa Green¦personaggio¦Yukio uccide la dottoressa Green.
+WV2¦Mariko¦personaggio¦sconfigge¦Ichirō Yashida¦personaggio¦Mariko pugnala Yashida con gli artigli di Logan.
+WV2¦Mariko¦personaggio¦ha-ruolo¦Direttrice di Yashida Industries¦organizzazione¦Alla fine Mariko diventa direttrice dell'azienda.
+WV2¦Logan¦personaggio¦scopre¦Addio a Jean¦evento¦Logan decide di lasciar andare Jean dopo l'ultima allucinazione.
+WV2¦Erik Lehnsherr¦personaggio¦alleato-di¦Charles Xavier¦personaggio¦Nella scena a metà dei titoli Erik e Charles avvertono Logan.
+WV2¦Charles Xavier¦personaggio¦scopre¦Ritorno di Charles¦evento¦Charles si rivela vivo nella scena a metà dei titoli di coda.
+WV2¦Ichirō Yashida¦personaggio¦scopre¦Finta morte¦evento¦Yashida finge di morire per estrarre la guarigione di Logan.
+WV2¦Logan¦personaggio¦appartiene-a¦X-Men¦gruppo¦Logan ha lasciato gli X-Men prima del film.
+WV2¦Shingen¦personaggio¦nemico-di¦Mariko¦personaggio¦Shingen vuole il controllo della società lasciata a Mariko.
+WV2¦Logan¦personaggio¦ha-potere¦Fattore di guarigione¦potere¦Logan ha un fattore di guarigione che il parassita rallenta.
+WV2¦Silver Samurai¦artefatto¦rapisce¦Fattore di guarigione¦potere¦La Silver Samurai estrae il fattore di guarigione di Logan.
+NM¦Dani Moonstar¦personaggio¦proviene-da¦Riserva Cheyenne¦luogo¦Dani è l'unica sopravvissuta della sua riserva cheyenne.
+NM¦Dani Moonstar¦personaggio¦ha-potere¦Manifestazione delle paure¦potere¦Dani può materializzare paure e segreti di una mente.
+NM¦Cecilia Reyes¦personaggio¦ha-ruolo¦Direttrice dell'ospedale¦organizzazione¦Reyes dirige l'ospedale dove sono i ragazzi.
+NM¦Cecilia Reyes¦personaggio¦ha-potere¦Barriere di plasma¦potere¦Reyes manipola barriere di energia al plasma.
+NM¦Cecilia Reyes¦personaggio¦appartiene-a¦Essex Corporation¦organizzazione¦Reyes lavora per la Essex Corporation.
+NM¦Cecilia Reyes¦personaggio¦tradisce¦Dani Moonstar¦personaggio¦Reyes tenta di uccidere Dani su ordine della Essex.
+NM¦Rahne Sinclair¦personaggio¦ha-potere¦Trasformazione in lupo¦potere¦Rahne si trasforma in lupo o ibrido.
+NM¦Rahne Sinclair¦personaggio¦uccide¦Sacerdote¦personaggio¦Rahne uccide il sacerdote che la chiamava strega.
+NM¦Sam Guthrie¦personaggio¦ha-potere¦Volo a velocità di jet¦potere¦Sam genera energia per volare e diventare quasi invulnerabile.
+NM¦Roberto da Costa¦personaggio¦ha-potere¦Calore da fornace¦potere¦Roberto emette e manipola calore.
+NM¦Illyana Rasputin¦personaggio¦ha-potere¦Stregoneria interdimensionale¦potere¦Illyana ha poteri di stregoneria interdimensionale.
+NM¦Illyana Rasputin¦personaggio¦possiede¦Soulsword¦artefatto¦Illyana recupera una spada luminosa nella sua dimensione speciale.
+NM¦Dani Moonstar¦personaggio¦crea¦Demon Bear¦personaggio¦L'Orso Demone è una manifestazione delle paure di Dani.
+NM¦Demon Bear¦personaggio¦uccide¦Cecilia Reyes¦personaggio¦L'Orso Demone divora Reyes.
+NM¦Dani Moonstar¦personaggio¦sconfigge¦Demon Bear¦personaggio¦Dani calma e dissolve l'Orso Demone.
+NM¦Smiling Men¦gruppo¦appartiene-a¦Illyana Rasputin¦personaggio¦Gli Smiling Men sono manifestazioni dei suoi abusatori.
+NM¦Rahne Sinclair¦personaggio¦ama¦Dani Moonstar¦personaggio¦Rahne e Dani diventano amiche e poi stanno insieme.
+DPH¦Jean Grey¦personaggio¦appartiene-a¦X-Men¦gruppo¦Jean è una X-Men amata da Xavier.
+DPH¦Jean Grey¦personaggio¦scopre¦Memoria dell'incidente¦evento¦Jean ricorda che i suoi poteri causarono l'incidente d'auto.
+DPH¦Charles Xavier¦personaggio¦crea¦Scuola di Xavier¦luogo¦Xavier porta Jean nella sua scuola.
+DPH¦Charles Xavier¦personaggio¦tradisce¦Jean Grey¦personaggio¦Xavier aveva soppresso il ricordo dell'incidente.
+DPH¦Jean Grey¦personaggio¦ha-potere¦Forza cosmica¦potere¦La forza cosmica amplifica i poteri di Jean.
+DPH¦Jean Grey¦personaggio¦uccide¦Raven Darkhölme¦personaggio¦Jean uccide Raven per errore.
+DPH¦Hank McCoy¦personaggio¦alleato-di¦Erik Lehnsherr¦personaggio¦Hank si allea con Lehnsherr dopo la morte di Raven.
+DPH¦Erik Lehnsherr¦personaggio¦ha-ruolo¦Guida di Genosha¦organizzazione¦Lehnsherr guida il rifugio mutante di Genosha.
+DPH¦Vuk¦personaggio¦ha-ruolo¦Capo dei D'Bari¦gruppo¦Vuk guida i D'Bari, mutaforma alieni.
+DPH¦Vuk¦personaggio¦uccide¦Padre di Jean¦personaggio¦Vuk uccide il padre di Jean.
+DPH¦Forza cosmica¦artefatto¦distrugge¦Pianeta dei D'Bari¦luogo¦La forza cosmica aveva distrutto il pianeta dei D'Bari.
+DPH¦Vuk¦personaggio¦nemico-di¦Jean Grey¦personaggio¦Vuk vuole usare la forza di Jean per conquistare la Terra.
+DPH¦Kurt Wagner¦personaggio¦salva¦Jean Grey¦personaggio¦Kurt teletrasporta gli X-Men a New York.
+DPH¦Scott Summers¦personaggio¦salva¦Jean Grey¦personaggio¦Scott ferma Jean che vuole cedere la forza.
+DPH¦Jean Grey¦personaggio¦uccide¦Vuk¦personaggio¦Jean uccide Vuk nello spazio.
+DPH¦Jean Grey¦personaggio¦trasforma-in¦Fenice¦personaggio¦Jean diventa un essere di energia a forma di fenice.
