@@ -49,3 +49,12 @@ Bonus una tantum **per ciascuna delle 9 Prove**: primo superamento +25, primo or
 
 ## Decisioni/aperti
 Nessuna bloccante. Confermare in Q3 gli ID `rapida`/`ascesa`; in Q2 verificare se serve `mem` per i fatti o solo per i concetti (raccomandato: solo concetti).
+
+## Limiti residui registrati (04/12/2026)
+1. **Compattazione dello storico tra dispositivi**: garanzia esatta su un solo dispositivo; tra dispositivi divergenti la vista è una stima per difetto (mai per eccesso). Una partita giocata in un mese già compattato con orologio arretrato resta nel dettaglio ma non alza la vista di quel mese. I problemi dello storico sincronizzato sono rinviati alla **macro-fase 12**.
+2. **Quota esaurita**: nessun dato sovrascritto; stato mantenuto in memoria con avviso a schermo (`tva:quiz2-status`); si libera prima `-bak`. La quota reale di localStorage su Safari iOS non è misurata (da collaudare su dispositivo).
+3. **Capacità fisica**: limite d'ingresso 3 MiB; agli obiettivi D1 la simulazione stima 685 KB (compatto) – 1,3 MB (conservativo); localStorage ≈5 MB condiviso con il resto dell'app.
+4. **Ricompense permanenti**: la loro protezione deve essere garantita già in **Q6**.
+
+Q1.1 resta in attesa della conferma del collaudo da parte dell'utente: la build NON è congelata e Q2 NON è avviata.
+
