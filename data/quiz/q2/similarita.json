@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "accettate_distinte": 34,
- "domande": 787,
+ "accettate_distinte": 38,
+ "domande": 820,
  "A_esatti": [],
  "B_semantici": [],
  "C_concettuali": [],
@@ -71,7 +71,7 @@
    ],
    [
     "MCU:Tony Stark",
-    13
+    14
    ],
    [
     "MCU:Hulk",
@@ -80,6 +80,14 @@
    [
     "MCU:Steve",
     11
+   ],
+   [
+    "MCU:Peter",
+    10
+   ],
+   [
+    "MCU:Man",
+    10
    ],
    [
     "SPI:Peter",
@@ -92,14 +100,6 @@
    [
     "XMN:Deadpool",
     9
-   ],
-   [
-    "MCU:Peter",
-    8
-   ],
-   [
-    "MCU:Man",
-    8
    ]
   ],
   "opere_sbilanciate": [
@@ -128,11 +128,11 @@
     21
    ],
    [
-    "IM2",
+    "AN2",
     19
    ],
    [
-    "AM1",
+    "IM2",
     19
    ]
   ]

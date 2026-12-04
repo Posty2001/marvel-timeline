@@ -1,21 +1,21 @@
 {
  "conteggi": {
-  "concetti_unici": 787,
-  "domande": 787,
-  "fonti_url": 125,
-  "id_emessi": 911,
+  "concetti_unici": 820,
+  "domande": 820,
+  "fonti_url": 158,
+  "id_emessi": 944,
   "id_ritirati": 124,
   "per_diff": {
-   "1": 234,
-   "2": 325,
-   "3": 193,
+   "1": 241,
+   "2": 338,
+   "3": 206,
    "4": 35
   },
   "per_gruppo": {
    "ALT": 23,
-   "ANI": 13,
+   "ANI": 30,
    "FUM": 18,
-   "MCU": 475,
+   "MCU": 491,
    "SER": 49,
    "SPI": 127,
    "XMN": 82
@@ -26,7 +26,7 @@
    "AM1": 19,
    "AMW": 3,
    "AN1": 4,
-   "AN2": 2,
+   "AN2": 19,
    "AN3": 2,
    "AN4": 2,
    "AN5": 3,
@@ -124,7 +124,7 @@
    "XM1": 10,
    "XM2": 7,
    "XM3": 2,
-   "YF1": 1
+   "YF1": 17
   },
   "per_sottogruppo": {
    "ALT.ALTRI": 1,
@@ -136,7 +136,7 @@
    "ANI.ALT": 2,
    "ANI.AVA": 2,
    "ANI.FILM": 3,
-   "ANI.SMA": 2,
+   "ANI.SMA": 19,
    "ANI.XMA": 4,
    "FUM.ALT": 3,
    "FUM.ERE": 6,
@@ -147,7 +147,7 @@
    "MCU.F2": 99,
    "MCU.F3": 106,
    "MCU.F4": 70,
-   "MCU.F5": 31,
+   "MCU.F5": 47,
    "MCU.TR": 11,
    "SER.ACDF": 3,
    "SER.ALTRE": 3,
@@ -168,15 +168,15 @@
   },
   "per_tema": {
    "C": 7,
-   "P": 304,
-   "T": 319,
+   "P": 320,
+   "T": 331,
    "V": 48,
    "W": 67,
-   "X": 42
+   "X": 47
   },
   "per_verifica": {
    "catalogo": 3,
-   "documentata": 69,
+   "documentata": 102,
    "indicata": 659,
    "verificata": 56
   },
