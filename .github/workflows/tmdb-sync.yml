@@ -67,10 +67,6 @@ on:
         description: Database Expansion W0 - censimento in SOLA LETTURA (conteggi interni + Wikidata/TMDB/Comic Vine se la chiave c e; artifact db-censimento, nessun commit) e salta il resto
         type: boolean
         default: false
-      quiz_modo:
-        description: Quiz Q2 - fonti per opera (probe sonda oppure harvest acquisizione); scrive solo sul branch dati quiz-raw; lascia vuoto per il resto
-        type: string
-        default: ''
       db_w1b:
         description: Database Expansion W1.b - raccolta di FATTI da MCU Wiki e Marvel Database (Fandom, API MediaWiki, CC BY-SA 3.0, solo fatti strutturati) per le voci in staging; scrive SOLO sul branch dati db-raw
         type: boolean
@@ -125,7 +121,7 @@ permissions:
 
 jobs:
   sync:
-    if: ${{ inputs.quiz_modo == '' && !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_w5 && !inputs.db_w5b && !inputs.db_cvmd && !inputs.db_w8 && !inputs.db_w5c && !inputs.db_relv && !inputs.db_w6 && !inputs.db_rel && !inputs.mm_tmdb && !inputs.solo_atlante_pilot && inputs.atlante_job == '' && !((inputs.solo_live_build || inputs.live_recover_from != '') && inputs.live_commit) }}
+    if: ${{ !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_w5 && !inputs.db_w5b && !inputs.db_cvmd && !inputs.db_w8 && !inputs.db_w5c && !inputs.db_relv && !inputs.db_w6 && !inputs.db_rel && !inputs.mm_tmdb && !inputs.solo_atlante_pilot && inputs.atlante_job == '' && !((inputs.solo_live_build || inputs.live_recover_from != '') && inputs.live_commit) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -299,7 +295,7 @@ jobs:
 
   atlante-pilot:
     # Atlante A3.1 pilota: SOLO metadati (percorsi CDN, dimensioni, voti). La chiave resta nei Secret, mai nell output ne nel frontend.
-    if: ${{ !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_rel && !inputs.mm_tmdb && (inputs.solo_atlante_pilot || (inputs.atlante_job != '' && !startsWith(inputs.atlante_job, 'engine'))) }}
+    if: ${{ !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_rel && !inputs.mm_tmdb && (inputs.solo_atlante_pilot || (inputs.atlante_job != '' && !startsWith(inputs.atlante_job, 'engine') && !startsWith(inputs.atlante_job, 'quiz-'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -1272,8 +1268,8 @@ jobs:
         if: always() && steps.raccolta.outcome == 'failure'
         run: echo "::warning::la raccolta ha restituito errore (nessun dato valido o errore grave); i parziali eventuali sono stati salvati. Vedi anomalie nel manifest."
   quiz-src:
-    # Quiz Q2: fonti per opera (API MediaWiki, sola lettura, nessun Secret, 0 EUR). Scrive SOLO sul branch dati quiz-raw.
-    if: ${{ inputs.quiz_modo != '' }}
+    # Quiz Q2: si avvia con atlante_job=quiz-probe oppure quiz-harvest (limite GitHub di 25 input). Fonti per opera (API MediaWiki, sola lettura, nessun Secret, 0 EUR). Scrive SOLO sul branch dati quiz-raw.
+    if: ${{ startsWith(inputs.atlante_job, 'quiz-') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
@@ -1299,7 +1295,8 @@ jobs:
       - name: Esegui
         id: run
         continue-on-error: true
-        run: python3 tools/quiz_src_harvest.py "${{ inputs.quiz_modo }}" raw_out
+        run: |
+          M="${{ inputs.atlante_job }}"; python3 tools/quiz_src_harvest.py "${M#quiz-}" raw_out
       - name: Salva su quiz-raw
         if: always()
         env:
@@ -1313,7 +1310,7 @@ jobs:
           for i in 1 2 3 4 5; do
             if git fetch -q --depth=1 origin quiz-raw 2>/dev/null; then git checkout -q -B quiz-raw FETCH_HEAD; else git checkout -q --orphan quiz-raw; fi
             cp "$GITHUB_WORKSPACE"/raw_out/*.json .
-            git add -A; git commit -q -m "Quiz Q2 fonti: ${{ inputs.quiz_modo }} ($(date -u +%FT%TZ))" || exit 0
+            git add -A; git commit -q -m "Quiz Q2 fonti: ${{ inputs.atlante_job }} ($(date -u +%FT%TZ))" || exit 0
             if git push -q origin quiz-raw; then exit 0; fi
             sleep $((i*5))
           done
