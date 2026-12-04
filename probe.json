@@ -1,0 +1,84 @@
+{
+ "data": "2026-12-04T10:29:38Z",
+ "siti": {
+  "wikipedia": {
+   "api": "non raggiungibile",
+   "rate_headers": {},
+   "robots": "ok",
+   "robots_api_disallow": false,
+   "robots_extra": [
+    "Crawl-delay: 5"
+   ]
+  },
+  "wikidata": {
+   "api": "non raggiungibile",
+   "rate_headers": {},
+   "robots": "ok",
+   "robots_api_disallow": false,
+   "robots_extra": [
+    "Crawl-delay: 5"
+   ]
+  },
+  "mcuwiki": {
+   "api": "ok",
+   "licenza": {
+    "url": "https://www.fandom.com/licensing",
+    "text": "CC-BY-SA"
+   },
+   "generator": "MediaWiki 1.43.10",
+   "rate_headers": {
+    "Server": "cloudflare"
+   },
+   "robots": "non raggiungibile"
+  },
+  "marveldb": {
+   "api": "ok",
+   "licenza": {
+    "url": "https://www.fandom.com/licensing",
+    "text": "CC-BY-SA"
+   },
+   "generator": "MediaWiki 1.43.10",
+   "rate_headers": {
+    "Server": "cloudflare"
+   },
+   "robots": "non raggiungibile"
+  },
+  "wikiquote": {
+   "api": "non raggiungibile",
+   "rate_headers": {},
+   "robots": "ok",
+   "robots_api_disallow": false,
+   "robots_extra": [
+    "Crawl-delay: 5"
+   ]
+  }
+ },
+ "estratto_prova": {
+  "secondi": 1.06,
+  "ok": true,
+  "caratteri": 42508
+ },
+ "dumps_wikimedia": "non raggiungibile",
+ "marvel_com": "non usato (decisione di progetto)",
+ "pagine_mappate": 143,
+ "pagine_mancanti": [
+  "List of Moon Knight episodes",
+  "List of Echo episodes",
+  "List of Agatha All Along episodes",
+  "List of Secret Invasion episodes",
+  "The Punisher (2017 TV series)"
+ ],
+ "errori": [
+  "HTTP 404: https://en.wikipedia.org/api.php?action=query&meta=siteinfo&siprop=rightsinfo%7Cgeneral&format=json&",
+  "HTTP 404: https://www.wikidata.org/api.php?action=query&meta=siteinfo&siprop=rightsinfo%7Cgeneral&format=json&",
+  "HTTP 403: https://marvelcinematicuniverse.fandom.com/robots.txt",
+  "HTTP 403: https://marvel.fandom.com/robots.txt",
+  "HTTP 404: https://en.wikiquote.org/api.php?action=query&meta=siteinfo&siprop=rightsinfo%7Cgeneral&format=json&",
+  "HTTP 404: https://dumps.wikimedia.org/robots.txt"
+ ],
+ "stima": {
+  "richieste_per_acquisizione": 143,
+  "durata_minuti": 6.0,
+  "costo_eur": 0
+ }
+}
