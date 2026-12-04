@@ -944,6 +944,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-003585c6": {
+"k": "s5-an4-sm-latveria",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-00aca6a6": {
+"k": "s5-an3-aa-limbo",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-015f340a": {
 "k": "d-an2-kingpin",
 "motivo": "",
@@ -951,6 +961,11 @@
 },
 "Q2-ANI-026c75ba": {
 "k": "d-an4-team",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-02990d0a": {
+"k": "s5-an4-sm-kree",
 "motivo": "",
 "stato": "attiva"
 },
@@ -964,6 +979,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-08eff4b5": {
+"k": "s4-an2-mordo",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-08f663dd": {
 "k": "d-an2-bell",
 "motivo": "",
@@ -974,8 +994,38 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-0da83007": {
+"k": "s5-an4-sm-iaa-allies",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-0f4bf880": {
+"k": "s5-an4-sm-annihilus",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-129e755f": {
+"k": "s5-an3-aa-impossible",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-1389ec3f": {
+"k": "s5-an4-sm-doppel",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-13e7e5d5": {
 "k": "an1-97",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-14a6aaf5": {
+"k": "s4-an1-dbari",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-15a529bd": {
+"k": "s5-an3-aa-doom-un",
 "motivo": "",
 "stato": "attiva"
 },
@@ -984,8 +1034,28 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-177acfde": {
+"k": "s4-an2-carnage-bomb",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-18dd9f0e": {
 "k": "d-an2-job",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-194ad052": {
+"k": "s5-an3-aa-widow-vamp",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-1a3c527c": {
+"k": "s5-an3-aa-loki-sorcerer",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-1c0cd3dd": {
+"k": "s4-an1-jamaica",
 "motivo": "",
 "stato": "attiva"
 },
@@ -994,8 +1064,38 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-1cbc8ac6": {
+"k": "s4-an2-usm-sixbait",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-1dd7dfa6": {
 "k": "d-an2-first",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-1e3163bb": {
+"k": "s5-an3-aa-beyonder",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-20389b15": {
+"k": "s5-an3-aa-nighthawk",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-20f2f086": {
+"k": "s5-an3-aa-squadron",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-231b97c5": {
+"k": "s4-an2-usm-venom-origin",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-2331e226": {
+"k": "s4-an1-beast-refuse",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1009,8 +1109,88 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-2c2de34e": {
+"k": "s4-an1-wyngarde",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-2cf615c8": {
+"k": "s5-an4-sm-shrink",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-2e388959": {
+"k": "s5-an3-aa-ultron-arsenal",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-31346dfa": {
+"k": "s4-an1-sauron",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3161e58b": {
+"k": "s5-an3-aa-manhattan",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-320de04a": {
 "k": "an2-friendly",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-351ab243": {
+"k": "s5-an3-aa-timegem",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-353ddc34": {
+"k": "s5-an3-aa-loki-cabal",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3595b36c": {
+"k": "s5-an3-aa-adaptoid",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-35bb0669": {
+"k": "s5-an3-aa-powergem",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3672cc1f": {
+"k": "s4-an2-tablet",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3674977f": {
+"k": "s4-an1-rogue-cure",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-36cee315": {
+"k": "s4-an1-97-scattered",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-36e893cc": {
+"k": "s4-an2-electro",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3746e31e": {
+"k": "s4-an2-usm-contest",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3801ae4b": {
+"k": "s5-an3-aa-thunderbolts",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3a27875f": {
+"k": "s4-an2-octobot",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1019,8 +1199,88 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-3b26ded5": {
+"k": "s4-an2-miriam",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3bdc1c67": {
+"k": "s4-an2-usm-connors-arm",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3c6b39d2": {
+"k": "s4-an1-mjnari",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3ef15bc9": {
+"k": "s5-an3-aa-serpent",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3f751e42": {
+"k": "s4-an2-brock-rival",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-3fee7478": {
+"k": "s4-an1-sabretooth-therapy",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-40283dc4": {
+"k": "s5-an3-aa-disguise",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-40611f36": {
+"k": "s4-an2-usm-ankh",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-40c29341": {
+"k": "s5-an3-aa-vision-widow",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-418a1bf1": {
 "k": "w2-an3-whatif",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-41cd23ef": {
+"k": "s4-an2-usm-siege-perilous",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-42aba927": {
+"k": "s5-an3-aa-antman",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-4469cd64": {
+"k": "s4-an1-inuit",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-45b67885": {
+"k": "s4-an2-brock-fired",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-46114865": {
+"k": "s4-an1-database",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-46a6722a": {
+"k": "s5-an3-aa-ringmaster",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-46fe3aa5": {
+"k": "s4-an2-usm-team",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1029,8 +1289,38 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-483be59d": {
+"k": "s4-an1-essex",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-484970f9": {
+"k": "s4-an2-usm-goblin-origin",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-4a54ebec": {
+"k": "s4-an2-usm-freaky",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-4ae185b8": {
+"k": "s5-an3-aa-cap-leaves",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-4d9ce31d": {
+"k": "s4-an1-gambit-feud",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-4e351d04": {
 "k": "d-an2-venom",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-50312e5c": {
+"k": "s4-an1-earth13393",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1039,8 +1329,43 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-51ac54a5": {
+"k": "s4-an1-xavier-magneto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-56ab98db": {
+"k": "s4-an1-statue",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-5937c131": {
+"k": "s4-an1-dofp-unchanged",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-5b510727": {
 "k": "d-an2-mutant",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-5dd5ace5": {
+"k": "s4-an1-mastermold",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-5dfd5cd3": {
+"k": "s4-an2-usm-thor-frog",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-5e3401c2": {
+"k": "s4-an2-venom-war-machine",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-605d58f1": {
+"k": "s5-an3-aa-zemo-serum",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1049,13 +1374,63 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-6288dde9": {
+"k": "s5-an3-aa-winter",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-62c4b01c": {
+"k": "s5-an3-aa-kang-century",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-643a71be": {
+"k": "s5-an3-aa-galactus",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-647c99eb": {
+"k": "s4-an1-97-leader",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-684bbcbc": {
+"k": "s5-an3-aa-valhalla",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-6ab0d31f": {
+"k": "s4-an1-lorna",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-6b32c716": {
 "k": "w2-an5-spiderverse",
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-6dbe4caa": {
+"k": "s4-an1-adler-mystique",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-6de289d3": {
+"k": "s5-an4-sm-ymir",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-6f00af54": {
+"k": "s4-an2-usm-amadeus",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-6fe7a521": {
 "k": "d-an4-skaar",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-74847a6a": {
+"k": "s4-an1-sinister-pieces",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1074,13 +1449,183 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-7d9807c0": {
+"k": "s4-an2-wedding-pays",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-7dc51eac": {
+"k": "s4-an2-spidercarnage-ben",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-7dc91ad1": {
+"k": "s4-an1-trial-moon",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-7f043ca9": {
+"k": "s4-an1-callisto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-7f750245": {
+"k": "s5-an4-sm-earthmover",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-80115472": {
+"k": "s4-an1-genosha",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-870a8f5e": {
+"k": "s4-an2-smythe-cryo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-8948bfa9": {
+"k": "s4-an2-usm-rhino-alex",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-896b6db5": {
+"k": "s5-an3-aa-wi-wanda",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-89e19b35": {
+"k": "s5-an4-sm-hercules",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-8a3cab57": {
+"k": "s5-an3-aa-doom-past",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-8c070100": {
+"k": "s5-an4-sm-mainframe",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-8d2e4039": {
+"k": "s4-an1-cable-infects",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-8df864ec": {
+"k": "s5-an3-aa-liberty",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-90910ac5": {
+"k": "s4-an1-proteus-father",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-92759526": {
 "k": "d-an4-s2",
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-92b03185": {
+"k": "s5-an4-sm-ghostrider",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-930ad96c": {
+"k": "s4-an2-usm-strange-chi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-95962a31": {
+"k": "s5-an4-sm-maestro",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-977a0b25": {
+"k": "s4-an1-apoc-body",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-9a08c048": {
+"k": "s4-an1-sinister-plan",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-9a8b5729": {
+"k": "s4-an2-usm-zodiac",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-9bb8240e": {
+"k": "s4-an2-vulture-six",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-9bc25cc4": {
 "k": "d-an4-banner",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-9c8d8062": {
+"k": "s4-an2-framed-who",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-9ce6242c": {
+"k": "s4-an1-bishop-gambit",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-9dd61caa": {
+"k": "s4-an2-slayer-deal",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-9e76b93b": {
+"k": "s5-an3-aa-destroyer",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-9eae0ec2": {
+"k": "s4-an1-morph-sinister",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-a1533436": {
+"k": "s4-an1-mkraan",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-a2fe9453": {
+"k": "s4-an1-juggernaut",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-a41cba77": {
+"k": "s4-an2-usm-back-in-black",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-a49655d5": {
+"k": "s4-an2-beyonder",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-a4b67c5d": {
+"k": "s4-an2-usm-cloak-dagger",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-a5c1626e": {
+"k": "s5-an4-sm-collector",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-a945eb51": {
+"k": "s5-an4-sm-strange",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1094,13 +1639,83 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-ad0adc37": {
+"k": "s4-an1-monastery",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-aefc75d8": {
+"k": "s4-an1-werewolf",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-afabf269": {
 "k": "d-an3-watcher",
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-afac84c9": {
+"k": "s5-an4-sm-hulkbusted",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-b0cdedad": {
+"k": "s5-an4-sm-deathlok",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-b1f78d9c": {
+"k": "s4-an1-empire",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-b5eb0050": {
+"k": "s5-an4-sm-sakaar",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-bd071d56": {
+"k": "s5-an3-aa-mjolnir",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-bda2aa2e": {
+"k": "s4-an2-usm-kraven-amulet",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-bda91cda": {
 "k": "d-an4-format",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-be953e63": {
+"k": "s4-an2-promethium",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-bf36b295": {
+"k": "s5-an4-sm-banner",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-c261b856": {
+"k": "s5-an3-aa-blackbolt",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-c325c449": {
+"k": "s5-an4-sm-ego",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-c6f0bea0": {
+"k": "s5-an4-sm-goom",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-c97da4e8": {
+"k": "s4-an1-cortez-pod",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1114,8 +1729,38 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-ccfaae63": {
+"k": "s4-an2-four-arms",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-cfcf7ada": {
+"k": "s4-an1-oku",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-d079b0f0": {
+"k": "s5-an3-aa-cosmic",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-d110eeb1": {
+"k": "s5-an4-sm-symbiote",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-d4cd6c6a": {
+"k": "s5-an3-aa-hulk-amnesia",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-d5d42895": {
 "k": "an5-spiderverse",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-d92744df": {
+"k": "s5-an4-sm-orb",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1129,8 +1774,58 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-db7d46c8": {
+"k": "s4-an1-1959",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-dba20299": {
 "k": "d-an4-kree",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-dd17a297": {
+"k": "s4-an2-gargan",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-dd328cba": {
+"k": "s5-an4-sm-sauron",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-dd4d6943": {
+"k": "s4-an2-terry-lee",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-df163de2": {
+"k": "s5-an3-aa-wrecker",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-df5dd1e7": {
+"k": "s4-an1-msmarvel",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-e3740b9d": {
+"k": "s5-an3-aa-hulkvengers",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-e4d3099a": {
+"k": "s4-an1-spirit-weak",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-e4fd2cf1": {
+"k": "s4-an2-omar",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-e52de210": {
+"k": "s5-an4-sm-moloids",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1139,8 +1834,53 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-e6e38152": {
+"k": "s4-an2-black-cat-formula",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-e7b1468d": {
+"k": "s4-an1-cornelius",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-e8b077b0": {
 "k": "w3-an4-team",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-e9646059": {
+"k": "s5-an4-sm-ragnarok",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-e9da239b": {
+"k": "s5-an3-aa-mindswap",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-eb60da6c": {
+"k": "s5-an4-sm-future",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-ee991423": {
+"k": "s5-an3-aa-nogear",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-ef0c581f": {
+"k": "s5-an4-sm-abom",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-ef504d32": {
+"k": "s4-an2-goblin-id",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-f201d925": {
+"k": "s4-an2-hobgoblin-jason",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1149,8 +1889,48 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-f2f8c3c2": {
+"k": "s4-an2-usm-taskmaster-gym",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-f3125f83": {
+"k": "s4-an1-mojo-why",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-f428fa86": {
+"k": "s5-an4-sm-inhumans",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-f4ba9178": {
+"k": "s4-an2-spot",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-f4fc6af6": {
+"k": "s5-an4-sm-stane",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-f5d3ec41": {
+"k": "s4-an1-97-bastion",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-f6078ae8": {
 "k": "d-an4-leader",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-f96657e0": {
+"k": "s4-an1-gyrich",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-fa5f30da": {
+"k": "s5-an3-aa-aaron",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1159,8 +1939,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-fe556ec7": {
+"k": "s4-an2-usm-anti-venom",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-ff2453a8": {
 "k": "an5-ultimate",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-ff65086d": {
+"k": "s5-an3-aa-mojo",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8204,6 +8994,71 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-002e7e93": {
+"k": "s1-as-fifth-street",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-00745371": {
+"k": "s2-dd-lantom-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-00f0b37a": {
+"k": "s3-if-schianto-aereo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-014fcdee": {
+"k": "s3-lc-bushmaster-motivo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-01739341": {
+"k": "s1-as-carter-sharpe",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-01bde2b5": {
+"k": "s3-lc-tilda-figlia",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-02cd2856": {
+"k": "s1-as-strucker-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-02e9f991": {
+"k": "s2-dd-armatura-potter",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-0360f23f": {
+"k": "s2-dd-video-nadeem",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-03b4bad3": {
+"k": "s3-lc-colon-sopravvive",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-04cc190b": {
+"k": "s1-as-lumley",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-05a4c67a": {
+"k": "s2-dd-dex-infanzia",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-0609ce2b": {
+"k": "s1-as-tracks-gamba",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-0649c637": {
 "k": "w2-as-hive",
 "motivo": "",
@@ -8214,13 +9069,103 @@
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-SER-07a8aeb0": {
+"k": "s3-lc-testamento",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-08beee89": {
+"k": "s2-jj-pillole-kozlov",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-0965539b": {
+"k": "s2-dd-stick-abbandono",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-0aa079e2": {
 "k": "q2g-rival-wilson-fisk-mcu-ex-netfl-02b9d",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-SER-0b26b5c9": {
+"k": "s1-as-gordon-raina",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-0b804dd3": {
+"k": "s2-jj-erik-empatia",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-0b814584": {
+"k": "s2-dd-wesley-healy",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-0e67e777": {
+"k": "s2-jj-wendy-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-0ed79686": {
+"k": "s2-dd-dex-paralisi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-0f440ca5": {
+"k": "s3-pu-pilgrim-passato",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-11401d10": {
+"k": "s3-if-ward-uccide-harold",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-12be8c9d": {
+"k": "s3-pu-russo-sfregiato",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-1454d9c9": {
+"k": "s2-jj-simpson-sospetto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-16de8b43": {
+"k": "s3-ac-origini-programmi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-18f28aa9": {
+"k": "s3-lc-piranha",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-1aa1984a": {
 "k": "q2g-tradi-frank-castle-punisher-a8673",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-1c4dab38": {
+"k": "s3-lc-shades-seagate",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-1deb6454": {
+"k": "s1-as-genitori-mack",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-1e7c02bf": {
+"k": "s1-as-0-8-4-codice",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-1e880064": {
+"k": "s2-jj-whizzer",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8229,13 +9174,148 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-208ac13e": {
+"k": "s2-dd-matt-padre-violento",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2131d32f": {
+"k": "s3-lc-comanche-ridenhour",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-21667c8a": {
+"k": "s1-as-chan-ho-yin",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-22099ef7": {
+"k": "s3-lc-rackham-sabotaggio",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-22553276": {
 "k": "w2-ac-ssr",
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-24265574": {
+"k": "s2-dd-dutton-ryker",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-24dd1e8a": {
+"k": "s2-jj-inez-green",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-24e11ee6": {
+"k": "s1-as-loop-enoch",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-25792ac4": {
+"k": "s1-as-quinn-gravita",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-25da1395": {
+"k": "s3-lc-giuda-metallo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-260169b6": {
+"k": "s1-as-terremoto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-265a8395": {
+"k": "s3-ac-black-sky",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-26d06abf": {
+"k": "s3-lc-polvere-fiume",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-282fd416": {
+"k": "s2-dd-dutton-blacksmith",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-286b33cf": {
+"k": "s3-pu-walsh-vittima",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-288f67ee": {
+"k": "s2-dd-urich-moglie",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-28c203fe": {
+"k": "s2-dd-elektra-black-sky",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-28cc1874": {
+"k": "s2-dd-healy-fine",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-298738ac": {
 "k": "sx-runaways",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2a38197e": {
+"k": "s2-dd-elektra-stick",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2a81514e": {
+"k": "s3-ac-cinque-anziani",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2af19b82": {
+"k": "s2-jj-malus-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2c77dc40": {
+"k": "s1-as-dottore",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2c9a8449": {
+"k": "s1-as-fzzt-virus",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2de00374": {
+"k": "s3-lc-boone-stryker",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2e6790ed": {
+"k": "s2-dd-proiettile-singolo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2eaabcc5": {
+"k": "s1-as-bridge-scambio",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2f07b15a": {
+"k": "s1-as-yoyo-veggente",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-2fba5f32": {
+"k": "s3-if-harold-guarigione",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8248,6 +9328,16 @@
 "k": "q2g-rival-danny-rand-iron-fist-44280",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-31e6cb6f": {
+"k": "s3-lc-carbone",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-336aafc5": {
+"k": "s1-as-garrett-deathlok",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-339ffce1": {
 "k": "dd-punisher",
@@ -8264,6 +9354,31 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-3450f5a9": {
+"k": "s2-jj-testa-ruben",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-3487cf35": {
+"k": "s1-as-maveth-ward",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-3a0e4289": {
+"k": "s2-jj-confessione",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-3a3a2116": {
+"k": "s2-dd-cane-punisher",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-3a792d59": {
+"k": "s3-pu-incubi-3am",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-3ac5b218": {
 "k": "q2g-mento-matt-murdock-daredevil-m-dc6d9",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
@@ -8274,8 +9389,68 @@
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-SER-3acdd03f": {
+"k": "s1-as-clairvoyant",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-3c2501ea": {
+"k": "s2-jj-cheng-offerta",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-3ccca2fa": {
 "k": "w2-pu-frank-motive",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-3e80a69d": {
+"k": "s3-if-walker-mary",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-3ea39368": {
+"k": "s3-if-bernivig-ostaggio",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-3f5d94a6": {
+"k": "s2-dd-matt-finge-foggy",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-40139690": {
+"k": "s2-dd-vladimir-info",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-40228659": {
+"k": "s2-dd-nadeem-fisk",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-4125901c": {
+"k": "s3-if-hogarth-contratto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-418cb25b": {
+"k": "s3-lc-tyler-tradimento",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-41db446d": {
+"k": "s3-if-scythe-risparmiato",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-41f3e010": {
+"k": "s2-dd-condizione-karen",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-44438f42": {
+"k": "s1-as-sibyl",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8284,8 +9459,63 @@
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-SER-4830bac1": {
+"k": "s2-jj-virus-kilgrave",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-488a03c8": {
+"k": "s1-as-lash-garner",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-48abb69b": {
+"k": "s3-pu-henderson-baita",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-49f4c3f7": {
+"k": "s1-as-quantico",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-4a28e25d": {
+"k": "s2-dd-foggy-procuratore",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-4ac355ec": {
+"k": "s3-lc-mariah-uccide",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-4b0d52a5": {
+"k": "s1-as-mace-inumano",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-4ba2ea10": {
+"k": "s2-jj-foto-bagno",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-4baa09ae": {
+"k": "s2-jj-sallinger-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-4c6744d3": {
+"k": "s3-if-diagnosi-edmonds",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-4ed94f2b": {
 "k": "as-inhumans",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-4ff0b6b7": {
+"k": "s1-as-kora",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8298,6 +9528,16 @@
 "k": "q2g-amici-jessica-jones-1dedf",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-5159be6f": {
+"k": "s2-jj-reni-autista",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-519056cc": {
+"k": "s2-jj-gazebo",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-5318ef7a": {
 "k": "q2g-rival-luke-cage-685b3",
@@ -8319,8 +9559,43 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-542464ce": {
+"k": "s1-as-bobbi-morse",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-5442f421": {
+"k": "s2-jj-ricatto-soci",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-54965d64": {
+"k": "s2-jj-no-anestesia",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-54b2cb09": {
+"k": "s3-pu-wilson-bomba",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-5639045d": {
+"k": "s1-as-price-cura",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-57873ac5": {
+"k": "s1-as-will-daniels",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-57d7fb71": {
 "k": "w2-sx-hawkeye",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-57df64de": {
+"k": "s3-lc-arresto-finale",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8329,8 +9604,83 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-58ba4671": {
+"k": "s2-dd-fisk-albergo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-5a0877c6": {
+"k": "s3-pu-foto-senatore",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-5b8f2d6d": {
+"k": "s2-jj-simpson-trish",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-5fc4d82d": {
+"k": "s3-pu-amy-nome",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-614388aa": {
+"k": "s2-dd-castle-nonvolevo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-63a2a5e8": {
+"k": "s2-dd-elektra-corpo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-63cfa2c8": {
+"k": "s2-jj-filmato-genitori",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-64408ccb": {
+"k": "s3-ac-consiglio-nove",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-6561b6c4": {
+"k": "s1-as-malick-fratello",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-662de9ae": {
+"k": "s2-jj-ryback-potere",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-66ea72e3": {
+"k": "s2-dd-sweeney",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-67221259": {
+"k": "s3-if-sorelle-crane",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-68363fde": {
+"k": "s3-ac-porta-mistica",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-69218974": {
+"k": "s2-jj-confessione-reva",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-69c79f26": {
 "k": "jj-trish",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-69e042c6": {
+"k": "s3-ac-dooley-sacrificio",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8339,8 +9689,43 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-6c402e60": {
+"k": "s1-as-fzzt-salvataggio",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-6cee8490": {
+"k": "s1-as-triplett-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-6d50bc7b": {
+"k": "s2-dd-karen-accusa",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-6deb7a9d": {
+"k": "s1-as-skye-motivo",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-6e0b3eca": {
 "k": "as-skye",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-6e1cd218": {
+"k": "s3-pu-agent-orange",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-6f28c568": {
+"k": "s3-if-gao-wendell",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-70daa14c": {
+"k": "s3-ac-sousa-gamba",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8349,8 +9734,33 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-71842e8b": {
+"k": "s2-dd-russi-distrutti",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-71a315ef": {
+"k": "s1-as-izel-possesso",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-71fba515": {
 "k": "pu-castle",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-72e4b6d9": {
+"k": "s2-jj-trish-convince",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-7315e394": {
+"k": "s3-pu-russo-ucciso",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-733f29ae": {
+"k": "s2-dd-black-sky-bambino",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8359,18 +9769,113 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-742710e8": {
+"k": "s2-jj-donna-madre",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-74ec82c3": {
+"k": "s3-lc-acido-burstein",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-75fd9c32": {
+"k": "s3-lc-miller-uccisa",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-7743017b": {
+"k": "s2-dd-vanessa-lavoro",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-77c87d22": {
+"k": "s2-dd-cecchino-esu",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-780ee7d7": {
+"k": "s3-pu-schultz-chiesa",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-784988f2": {
+"k": "s1-as-darkhold",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-78f8cdda": {
+"k": "s3-pu-russo-libera-frank",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-7936ce66": {
 "k": "q2g-amici-foggy-nelson-5afa7",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-7a1425df": {
+"k": "s3-if-orson-randall",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-7a89dbfd": {
+"k": "s2-dd-fisk-pubblico",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-7b70a333": {
 "k": "q2g-amici-trish-walker-32e91",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-SER-7ecfbbf8": {
+"k": "s3-pu-cellulare-lieberman",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-7eeb3495": {
+"k": "s3-lc-nightshade",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-7f1615e0": {
+"k": "s2-jj-nussbaumer",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-7f42eb89": {
+"k": "s3-ac-raymond-suicida",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-7f4886e2": {
+"k": "s2-dd-urich-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-7ff02abe": {
+"k": "s1-as-aida-kitsworth",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-80185fc7": {
 "k": "as-ghost-rider",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-80d008f5": {
+"k": "s3-if-bethany-incinta",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-80fa8a5e": {
+"k": "s2-jj-yacht-finale",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-810c5491": {
+"k": "s3-if-porta-kunlun",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8379,10 +9884,30 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-822250e2": {
+"k": "s2-dd-fisk-evasione",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-838e8341": {
+"k": "s3-ac-carter-stark",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-8409ab7c": {
 "k": "q2g-allea-skye-daisy-johnson-dc214",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-842a10d5": {
+"k": "s1-as-lincoln-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-85daa27e": {
+"k": "s2-jj-trish-raft",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-85e5753e": {
 "k": "q2g-rival-jessica-jones-f7a88",
@@ -8399,10 +9924,120 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-88ade9bb": {
+"k": "s3-pu-anvil",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-89a1a559": {
+"k": "s2-dd-castle-processo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-89ac7e6d": {
+"k": "s3-ac-danny-influenza",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-8c634b2e": {
+"k": "s1-as-distruttore",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-8dad324a": {
+"k": "s3-if-yang-ictus",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-8ea39512": {
+"k": "s1-as-reyes-spirito",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-8ea70389": {
+"k": "s1-as-radcliffe-fine",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-8eda3a10": {
+"k": "s2-dd-schoonover",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-8ef8d9dd": {
 "k": "q2g-allea-frank-castle-punisher-ba48f",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-958cafce": {
+"k": "s2-jj-vagone",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-95dc8bf3": {
+"k": "s3-lc-eroina-regola",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-95ef0cff": {
+"k": "s3-if-wing-nuovo-iron-fist",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-96a5bd6d": {
+"k": "s2-jj-arresto-omicidio",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-979ff3c4": {
+"k": "s3-pu-micro-lieberman",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-97f6bcb2": {
+"k": "s2-dd-nome-studio",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-99299e46": {
+"k": "s2-dd-matt-saint-agnes",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-993622d0": {
+"k": "s3-lc-reva-file",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-996e311a": {
+"k": "s1-as-ruby-hale",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-998654aa": {
+"k": "s2-dd-wesley-telefono",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-99f282ef": {
+"k": "s1-as-whitehall",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-99f4631f": {
+"k": "s1-as-chronicom-volti",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-9a764a9c": {
+"k": "s3-lc-crispus",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-9afc9647": {
+"k": "s2-dd-nobu-specialista",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-9b244b4f": {
 "k": "w2-dd-senses",
@@ -8414,8 +10049,58 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-9c936f84": {
+"k": "s2-jj-patsy",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-9d680090": {
+"k": "s2-jj-malus",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-9e9270b0": {
+"k": "s3-if-zhou-cheng",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-9fbacaf2": {
+"k": "s1-as-katya-framework",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a033119b": {
+"k": "s2-dd-hattley-winn",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a039fdb1": {
+"k": "s1-as-peterson-centipede",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a05de55b": {
+"k": "s1-as-citta-diagramma",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-a0ccb077": {
 "k": "w2-lc-harlem",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a0f00c16": {
+"k": "s3-ac-ossa-drago",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a1edec9d": {
+"k": "s1-as-bakshi-talbot",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a2bcb546": {
+"k": "s1-as-shrike",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8424,15 +10109,75 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-a3ff8821": {
+"k": "s1-as-jiaying-guerra",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a5076940": {
+"k": "s2-jj-claire-cura-cage",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-a5ba4767": {
 "k": "q2g-allea-luke-cage-f5419",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-SER-a5e76da9": {
+"k": "s3-pu-zubair",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a621fde4": {
+"k": "s1-as-monolite",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a70d34c2": {
+"k": "s1-as-looking-glass",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a88dc741": {
+"k": "s3-if-ward-eroina",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-a8df7911": {
+"k": "s1-as-vin-tak",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-a8e17bc4": {
 "k": "q2g-allea-phil-coulson-716d8",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-a97158ec": {
+"k": "s3-pu-dumont-terapeuta",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-ac5af399": {
+"k": "s2-dd-owlsley-ascensore",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-aca82c00": {
+"k": "s3-ac-elektra-fugge",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-ad57d434": {
+"k": "s2-jj-chiavi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-ae990698": {
+"k": "s3-ac-sowande-reclutatore",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-aedb73d5": {
 "k": "w2-as-hydra-reveal",
@@ -8444,8 +10189,23 @@
 "motivo": "Stesso fatto di «lk1-tva» (che cos'è la TVA)",
 "stato": "ritirata"
 },
+"Q2-SER-afd6f938": {
+"k": "s2-dd-anatoly-cena",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-b02e4195": {
 "k": "if-fist",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-b044eaf0": {
+"k": "s3-lc-mariah-veleno",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-b0a01048": {
+"k": "s1-as-izel-morte",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8459,10 +10219,80 @@
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-SER-b2eb431f": {
+"k": "s3-ac-bakuto-decapitato",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-b3b58aaf": {
+"k": "s1-as-simboli",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-b4613d47": {
+"k": "s2-jj-playland",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-b61c7861": {
+"k": "s2-jj-cage-poteri",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-b6530cf0": {
+"k": "s3-if-bakuto-mentore",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-b663f8de": {
 "k": "q2g-amici-matt-murdock-daredevil-m-f40af",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-b79b8ccc": {
+"k": "s3-ac-esplosivi-raymond",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-b940e6dc": {
+"k": "s2-dd-claire-cassonetto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-b9a34a7d": {
+"k": "s2-dd-nobu-stick",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-ba08a928": {
+"k": "s3-if-pugno-bloccato",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-bb25bbf6": {
+"k": "s2-dd-castle-famiglia",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-bb389c5b": {
+"k": "s2-dd-padre-ucciso",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-bb3f8abe": {
+"k": "s3-lc-tone-pop",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-bb8372d4": {
+"k": "s1-as-mack-leader",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-bc430e52": {
+"k": "s2-dd-reyes-confessione",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-bc8dc557": {
 "k": "q2g-allea-colleen-wing-6502b",
@@ -8474,15 +10304,90 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-bd46dc0d": {
+"k": "s2-dd-roxxon-giappone",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-bd6ef656": {
+"k": "s1-as-providence",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-bde0838c": {
+"k": "s3-ac-zero-matter",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-be4d736f": {
+"k": "s3-pu-teschio-bianco",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-be528721": {
+"k": "s3-ac-matt-avvocato",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-be553d4e": {
+"k": "s2-dd-reyes-microfono",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-becfd572": {
+"k": "s3-lc-mabel-pete",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-bed3c9af": {
 "k": "q2g-partn-karen-page-5bc58",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-SER-bed5f922": {
+"k": "s2-dd-maggie-madre",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-bf6829a9": {
 "k": "q2g-amici-foggy-nelson-7b688",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-c19c34b6": {
+"k": "s3-lc-registro-scarfe",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c2102753": {
+"k": "s2-dd-sparo-testa",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c26a26d7": {
+"k": "s1-as-coulson-infezione",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c35167e7": {
+"k": "s1-as-randolph",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c5061e2f": {
+"k": "s3-lc-savannah",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c52ad5c9": {
+"k": "s3-if-incidente-aereo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c666da52": {
+"k": "s2-jj-peter-suicidio",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-c73c71a9": {
 "k": "ac-peggy",
@@ -8494,13 +10399,58 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-c79a22f8": {
+"k": "s2-jj-hogarth-sla",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c8ac3e16": {
+"k": "s3-lc-scarfe-chico",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c91af47f": {
+"k": "s2-jj-sallinger-aggressore",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c947ddd8": {
+"k": "s3-ac-midland-circle",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c97c3920": {
+"k": "s3-ac-alexandra-uccisa",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c98df7a4": {
+"k": "s2-jj-jessica-immune",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-c9b9cbfe": {
+"k": "s3-ac-foggy-scagiona",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-c9caba7e": {
 "k": "q2g-allea-misty-knight-b62a4",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-SER-ca145b45": {
+"k": "s1-as-terra-distrutta",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-cad57be8": {
 "k": "jj-kilgrave",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-cc39be5c": {
+"k": "s3-pu-cerberus",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8509,8 +10459,98 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-cd556126": {
+"k": "s3-pu-wilson-muore",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-cf4dc46b": {
+"k": "s2-jj-igh-kozlov",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-cf8b492f": {
+"k": "s3-ac-carter-los-angeles",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-cfec008e": {
+"k": "s1-as-freddy-malick",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d0bd0b43": {
+"k": "s1-as-berserker",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d17dddb3": {
+"k": "s1-as-may-empatia",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d1ade776": {
+"k": "s3-if-bb-morto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d2b2e659": {
+"k": "s2-dd-costume-copia",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d30b1a89": {
+"k": "s3-pu-eroina-cadaveri",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d3ca0068": {
+"k": "s2-jj-clemons-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d43902b5": {
+"k": "s3-lc-tuta-potenziata",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d45421c7": {
+"k": "s1-as-helius",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-d466a8b6": {
 "k": "q2g-partn-matt-murdock-daredevil-m-5dfa2",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d4c041b6": {
+"k": "s2-dd-dex-bulletin",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d4fa78bb": {
+"k": "s3-if-rituale-elementi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d53cb7cf": {
+"k": "s2-jj-simpson-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d59f5d52": {
+"k": "s1-as-koenig-spara",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d63957cf": {
+"k": "s2-dd-castle-marine",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-d671b2ab": {
+"k": "s2-jj-casa-infanzia",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8524,8 +10564,33 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-d9d0a670": {
+"k": "s2-dd-grotto",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-dac45bd0": {
 "k": "lc-power",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-db0ba39b": {
+"k": "s2-dd-fisk-padre",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-db421874": {
+"k": "s3-pu-madani-colpita",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-db6db403": {
+"k": "s1-as-chronicom-fitz",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-dc56bb3c": {
+"k": "s2-dd-ranskahov-incarico",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8539,8 +10604,63 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-df0a878f": {
+"k": "s1-as-thomas-ward",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-df39858d": {
+"k": "s2-jj-milza",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-df6277ca": {
+"k": "s2-jj-ryback-sparo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e0b33c43": {
+"k": "s2-jj-louise-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e1a99ef6": {
+"k": "s2-dd-castle-ptsd",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e25eee6b": {
+"k": "s1-as-whitehall-giovinezza",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e2f16239": {
+"k": "s2-jj-louise-thompson",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e3313e27": {
+"k": "s2-jj-genitori-hope",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e463efed": {
+"k": "s2-dd-matt-karen",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-e47156fa": {
 "k": "dd-kingpin",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e4720fd7": {
+"k": "s2-dd-hoffman-blake",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e47be8a8": {
+"k": "s3-if-davos-rabbia",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8549,10 +10669,50 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-e6ff224b": {
+"k": "s3-lc-scarfe-liberati",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e7c33472": {
+"k": "s2-dd-stahl-studio",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e7c98857": {
+"k": "s3-if-yang-molo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-e8609590": {
+"k": "s2-dd-patto-fisk",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-eab010fa": {
+"k": "s3-ac-suora-finale",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-ebd89929": {
+"k": "s3-lc-braccio-robotico",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-ec7d19fb": {
+"k": "s2-dd-urich-scandalo",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-ec8d150b": {
 "k": "q2g-rival-grant-ward-hive-c966b",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-ec8e06c7": {
+"k": "s1-as-magical-place-ricordi",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-ed96a92e": {
 "k": "q2g-partn-jessica-jones-ca281",
@@ -8564,8 +10724,93 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-ef1d9411": {
+"k": "s3-ac-braccio-knight",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-effa26f3": {
+"k": "s2-jj-trish-vigilante",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f05a5ba7": {
+"k": "s3-lc-carl-poliziotto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f07ac7ec": {
+"k": "s3-ac-jarvis",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f2d558f8": {
+"k": "s2-dd-dogs-of-hell",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f31cba4e": {
+"k": "s1-as-camilla-reyes",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-f3e7c13c": {
 "k": "w2-as-bus",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f468f272": {
+"k": "s3-pu-russo-doppio-gioco",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f493e236": {
+"k": "s2-dd-cardenas-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f49bce4e": {
+"k": "s3-lc-tilda-ingresso",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f4b8b565": {
+"k": "s1-as-creel",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f4fe99d1": {
+"k": "s2-dd-buco-cantiere",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f5d6e0df": {
+"k": "s2-dd-nome-daredevil",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f6a703ce": {
+"k": "s1-as-hill-strucker",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f6f57145": {
+"k": "s3-lc-anansi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f8048360": {
+"k": "s3-pu-valhalla",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f8f880f7": {
+"k": "s1-as-kitson-scommessa",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-f9869b49": {
+"k": "s2-dd-bambini-farm",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8579,13 +10824,43 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-fb1c1872": {
+"k": "s3-lc-giuda-polizia",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-fd5a2748": {
 "k": "as-framework",
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SER-fe0c4cad": {
+"k": "s2-jj-dorothy",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-fe269bbb": {
+"k": "s1-as-lighthouse",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SER-fe90db9e": {
 "k": "lc-cottonmouth",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-ff5611da": {
+"k": "s2-jj-malcolm-fotografo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-ffca5596": {
+"k": "s1-as-deke-leader",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-ffd1842b": {
+"k": "s3-lc-stryker-fratello",
 "motivo": "",
 "stato": "attiva"
 },

@@ -1,18 +1,26 @@
 {
  "schema": 1,
- "accettate_distinte": 65,
- "domande": 2441,
+ "accettate_distinte": 69,
+ "domande": 2896,
  "A_esatti": [],
  "B_semantici": [],
  "C_concettuali": [],
  "D_concentrazione": {
   "risposte_ripetute": [
    [
+    "magneto",
+    6
+   ],
+   [
     "bucky barnes",
+    6
+   ],
+   [
+    "mystique",
     5
    ],
    [
-    "magneto",
+    "loki",
     5
    ],
    [
@@ -21,6 +29,10 @@
    ],
    [
     "thor",
+    4
+   ],
+   [
+    "falcon",
     4
    ],
    [
@@ -40,31 +52,19 @@
     4
    ],
    [
-    "mystique",
-    4
-   ],
-   [
     "san francisco",
     3
    ],
    [
-    "falcon",
+    "eddie brock",
     3
    ],
    [
-    "il tesseract",
+    "norman osborn",
     3
    ],
    [
-    "new york",
-    3
-   ],
-   [
-    "loki",
-    3
-   ],
-   [
-    "thanos",
+    "kingpin",
     3
    ]
   ],
@@ -75,7 +75,7 @@
    ],
    [
     "MCU:Thor",
-    71
+    72
    ],
    [
     "ALT:Blade",
@@ -132,11 +132,27 @@
   ],
   "opere_sbilanciate": [
    [
+    "AS",
+    84
+   ],
+   [
+    "DD",
+    81
+   ],
+   [
     "BL",
     66
    ],
    [
+    "AN2",
+    63
+   ],
+   [
     "FF",
+    56
+   ],
+   [
+    "JJ",
     56
    ],
    [
@@ -144,24 +160,8 @@
     52
    ],
    [
-    "GG1",
-    47
-   ],
-   [
-    "TH",
-    46
-   ],
-   [
-    "CA2",
-    44
-   ],
-   [
-    "CA1",
-    43
-   ],
-   [
-    "AM1",
-    43
+    "AN1",
+    49
    ]
   ]
  },
