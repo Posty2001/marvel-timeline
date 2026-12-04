@@ -1,9 +1,11 @@
 {
- "data": "2026-12-04T14:25:36Z",
- "serie": 26,
- "episodi": 786,
+ "data": "2026-12-04T23:40:19Z",
+ "serie": 27,
+ "episodi": 896,
  "errori": [
   "parse fallito: List of Guardians of the Galaxy (TV series) episodes",
-  "parse fallito: List of Iron Man: The Animated Series episodes"
+  "parse fallito: List of Iron Man: The Animated Series episodes",
+  "parse fallito: Cloak & Dagger (2018 TV series)",
+  "parse fallito: List of Helstrom episodes"
  ]
 }
