@@ -92,6 +92,40 @@ def harvest(out):
         (out / ('src_%s.json' % c)).write_text(json.dumps(dict(codice=c, pagine=pag), ensure_ascii=False))
     man = dict(data=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), opere=len(list(out.glob('src_*.json'))), caratteri=sum(len(p['testo']) for f in out.glob('src_*.json') for p in json.load(open(f))['pagine']), errori=ERR)
     (out / 'manifest.json').write_text(json.dumps(man, ensure_ascii=False, indent=1)); print(json.dumps(man, ensure_ascii=False)[:1500])
+
+def pm(t):
+    t = re.sub(r'<ref[^>]*?/>|<ref[^>]*?>.*?</ref>', '', t, flags=re.S)
+    t = re.sub(r'\{\{[^{}]*\}\}', '', t)
+    t = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', t)
+    t = re.sub(r"'{2,3}|<[^>]+>", '', t)
+    return re.sub(r'\s+', ' ', t).strip()
+def estrai_ep(wt):
+    """Episodi dai template {{Episode list}} (Title, ShortSummary, EpisodeNumber)."""
+    out = []
+    for b in re.split(r'\{\{\s*Episode list', wt, flags=re.I)[1:]:
+        campi = dict((m.group(1).lower(), m.group(2)) for m in re.finditer(r'\|\s*([A-Za-z0-9_ ]+?)\s*=\s*(.*?)(?=\n\s*\|\s*[A-Za-z0-9_ ]+?\s*=|\n\}\}|\Z)', b, re.S))
+        sm = pm(campi.get('shortsummary', ''))
+        if len(sm) < 40: continue
+        out.append(dict(n=pm(campi.get('episodenumber', '')), titolo=pm(campi.get('title', '')).strip('"'), riassunto=sm))
+    return out
+def episodi(out):
+    """Serie: wikitext delle pagine mappate -> riassunti per episodio (ep_<codice>.json). Stessi limiti di harvest."""
+    out = pathlib.Path(out); mp = titoli(); serie = set()
+    for l in (R / 'data/quiz/q2/works.tsv').read_text(encoding='utf-8').splitlines():
+        f = l.split('¦')
+        if len(f) > 6 and not l.startswith('#') and f[6] in ('serie', 'anim', 'miniserie'): serie.add(f[0])
+    for c, ts in mp.items():
+        if c not in serie or (out / ('ep_%s.json' % c)).exists(): continue
+        pag = []
+        for t in ts:
+            d, _ = get(q(SITI['wikipedia'] + '/w/api.php', action='parse', prop='wikitext|revid', redirects='1', page=t))
+            pa = (d or {}).get('parse')
+            if not pa: ERR.append('parse fallito: ' + t); continue
+            pag.append(dict(titolo=pa['title'], url='https://en.wikipedia.org/wiki/' + pa['title'].replace(' ', '_'), revid=pa.get('revid'), licenza='CC BY-SA 4.0', episodi=estrai_ep(pa.get('wikitext', ''))))
+        (out / ('ep_%s.json' % c)).write_text(json.dumps(dict(codice=c, pagine=pag), ensure_ascii=False))
+    man = dict(data=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), serie=len(list(out.glob('ep_*.json'))), episodi=sum(len(p['episodi']) for f in out.glob('ep_*.json') for p in json.load(open(f))['pagine']), errori=ERR)
+    (out / 'manifest_ep.json').write_text(json.dumps(man, ensure_ascii=False, indent=1)); print(json.dumps(man, ensure_ascii=False)[:1500])
+
 if __name__ == '__main__':
     m, o = sys.argv[1], sys.argv[2]; pathlib.Path(o).mkdir(parents=True, exist_ok=True)
-    {'probe': probe, 'harvest': harvest}[m](o)
+    {'probe': probe, 'harvest': harvest, 'episodi': episodi}[m](o)
