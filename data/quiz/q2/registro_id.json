@@ -751,8 +751,8 @@
 },
 "Q2-ALT-701e607b": {
 "k": "c9-gr-hulu",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Premessa errata: la serie Marvel's Ghost Rider per Hulu non è stata prodotta (cancellata prima delle riprese); la fonte acquisita non la tratta",
+"stato": "ritirata"
 },
 "Q2-ALT-7041a4e9": {
 "k": "c9-ddf-03-sprinkler",
@@ -806,8 +806,8 @@
 },
 "Q2-ALT-79e1b5c0": {
 "k": "c9-gr-phantom",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ALT-7a314755": {
 "k": "c9-bl-ii-morbius",
@@ -886,8 +886,8 @@
 },
 "Q2-ALT-84797d80": {
 "k": "w3f-ddf-dd03-copertura",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di c9-ddf-03-kingpin (Wilson Fisk si finge imprenditore rispettabile)",
+"stato": "ritirata"
 },
 "Q2-ALT-849fc93a": {
 "k": "c9-bl-ii-nyssa-fine",
@@ -911,8 +911,8 @@
 },
 "Q2-ALT-88e4c655": {
 "k": "c9-gr-danny",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ALT-8a1de648": {
 "k": "c9-gr-spirit",
@@ -1676,8 +1676,8 @@
 },
 "Q2-ALT-f7dd5671": {
 "k": "c9-gr-aos",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ALT-f80ffe7f": {
 "k": "w3f-gr-gr07-legion",
@@ -1856,8 +1856,8 @@
 },
 "Q2-ANI-1cbc8ac6": {
 "k": "s4-an2-usm-sixbait",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-1dd7dfa6": {
 "k": "d-an2-first",
@@ -1971,8 +1971,8 @@
 },
 "Q2-ANI-3746e31e": {
 "k": "s4-an2-usm-contest",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-3801ae4b": {
 "k": "s5-an3-aa-thunderbolts",
@@ -1996,8 +1996,8 @@
 },
 "Q2-ANI-3bdc1c67": {
 "k": "s4-an2-usm-connors-arm",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-3c6b39d2": {
 "k": "s4-an1-mjnari",
@@ -2026,8 +2026,8 @@
 },
 "Q2-ANI-40611f36": {
 "k": "s4-an2-usm-ankh",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-40c29341": {
 "k": "s5-an3-aa-vision-widow",
@@ -2041,8 +2041,8 @@
 },
 "Q2-ANI-41cd23ef": {
 "k": "s4-an2-usm-siege-perilous",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-42aba927": {
 "k": "s5-an3-aa-antman",
@@ -2086,13 +2086,13 @@
 },
 "Q2-ANI-484970f9": {
 "k": "s4-an2-usm-goblin-origin",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-4a54ebec": {
 "k": "s4-an2-usm-freaky",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-4ae185b8": {
 "k": "s5-an3-aa-cap-leaves",
@@ -2146,8 +2146,8 @@
 },
 "Q2-ANI-5dfd5cd3": {
 "k": "s4-an2-usm-thor-frog",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-5e3401c2": {
 "k": "s4-an2-venom-war-machine",
@@ -2211,8 +2211,8 @@
 },
 "Q2-ANI-6f00af54": {
 "k": "s4-an2-usm-amadeus",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-6fe7a521": {
 "k": "d-an4-skaar",
@@ -2276,8 +2276,8 @@
 },
 "Q2-ANI-8948bfa9": {
 "k": "s4-an2-usm-rhino-alex",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-896b6db5": {
 "k": "s5-an3-aa-wi-wanda",
@@ -2326,8 +2326,8 @@
 },
 "Q2-ANI-930ad96c": {
 "k": "s4-an2-usm-strange-chi",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-95962a31": {
 "k": "s5-an4-sm-maestro",
@@ -2346,8 +2346,8 @@
 },
 "Q2-ANI-9a8b5729": {
 "k": "s4-an2-usm-zodiac",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-9bb8240e": {
 "k": "s4-an2-vulture-six",
@@ -2396,8 +2396,8 @@
 },
 "Q2-ANI-a41cba77": {
 "k": "s4-an2-usm-back-in-black",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-a49655d5": {
 "k": "s4-an2-beyonder",
@@ -2406,8 +2406,8 @@
 },
 "Q2-ANI-a4b67c5d": {
 "k": "s4-an2-usm-cloak-dagger",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-a5c1626e": {
 "k": "s5-an4-sm-collector",
@@ -2471,8 +2471,8 @@
 },
 "Q2-ANI-bda2aa2e": {
 "k": "s4-an2-usm-kraven-amulet",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-bda91cda": {
 "k": "d-an4-format",
@@ -2731,8 +2731,8 @@
 },
 "Q2-ANI-fe556ec7": {
 "k": "s4-an2-usm-anti-venom",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-ff2453a8": {
 "k": "an5-ultimate",
@@ -3971,8 +3971,8 @@
 },
 "Q2-MCU-2783093d": {
 "k": "c4-gg3-controterra",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-27b54388": {
 "k": "c4-sc-mille-anni",
@@ -4121,8 +4121,8 @@
 },
 "Q2-MCU-2ca6d466": {
 "k": "c2-ds-specchio",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-2cee49cf": {
 "k": "c3-amw-ex-soci",
@@ -4246,8 +4246,8 @@
 },
 "Q2-MCU-31a131e7": {
 "k": "c3-rag-surtur-odino-caveau",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di c3-rag-corona-fiamma (Fiamma Eterna nel caveau di Odino)",
+"stato": "ritirata"
 },
 "Q2-MCU-31d70505": {
 "k": "am1-rudd",
@@ -8136,8 +8136,8 @@
 },
 "Q2-MCU-c60986bc": {
 "k": "c4-mom-prologo",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-c6099564": {
 "k": "c3-rag-sabotaggio",
@@ -8936,8 +8936,8 @@
 },
 "Q2-MCU-dfd2e94d": {
 "k": "c1-ih-sickness",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di c1-ih-soda (stessa vicenda della soda col sangue); la spiegazione di una svela la risposta dell'altra. Il fatto (anziano a Milwaukee ammalato) è comunqu",
+"stato": "ritirata"
 },
 "Q2-MCU-e033dff2": {
 "k": "c3-cm-motore",
@@ -10636,8 +10636,8 @@
 },
 "Q2-SER-63a2a5e8": {
 "k": "s2-dd-elektra-corpo",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-63cfa2c8": {
 "k": "s2-jj-filmato-genitori",
@@ -11391,8 +11391,8 @@
 },
 "Q2-SER-b9a34a7d": {
 "k": "s2-dd-nobu-stick",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-ba08a928": {
 "k": "s3-if-pugno-bloccato",
@@ -11821,8 +11821,8 @@
 },
 "Q2-SER-e463efed": {
 "k": "s2-dd-matt-karen",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-e47156fa": {
 "k": "dd-kingpin",
@@ -12306,8 +12306,8 @@
 },
 "Q2-SPI-177a1370": {
 "k": "w3b-vn3-acid",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di d-vn3-sacrifice (Venom porta gli Xenophage nelle vasche di acido); inoltre gli Xenophage sono distrutti dalle granate di Strickland",
+"stato": "ritirata"
 },
 "Q2-SPI-177aa870": {
 "k": "d-vn3-chen",
@@ -12521,8 +12521,8 @@
 },
 "Q2-SPI-29eb0fa1": {
 "k": "w3b-mb-blood",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di c8-mb-sangue (sangue artificiale per placare la sete)",
+"stato": "ritirata"
 },
 "Q2-SPI-29f26ab5": {
 "k": "c8-mb-prigione",
@@ -12736,8 +12736,8 @@
 },
 "Q2-SPI-3e765d2f": {
 "k": "w3b-mb-stroud",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di c8-mb-filmato (filmato dell'attacco diffuso ai media)",
+"stato": "ritirata"
 },
 "Q2-SPI-3e87adb8": {
 "k": "c8-kr-semyon",
@@ -12816,8 +12816,8 @@
 },
 "Q2-SPI-45b0f027": {
 "k": "w3b-vn3-secret",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di d-vn3-expunge (cancellazione dei precedenti in cambio del silenzio)",
+"stato": "ritirata"
 },
 "Q2-SPI-462cac15": {
 "k": "c7-s1-ultimo",
@@ -12911,8 +12911,8 @@
 },
 "Q2-SPI-501c2e9e": {
 "k": "w3b-mw-constance",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di d-mw-why (stesso motivo per cui la madre cercava il ragno: salvare Cassie dalla miastenia grave)",
+"stato": "ritirata"
 },
 "Q2-SPI-50527d5f": {
 "k": "w3a-s1-corpo",
@@ -13171,8 +13171,8 @@
 },
 "Q2-SPI-6671a530": {
 "k": "w3b-vn2-ravencroft",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di c8-vn2-prologo: stesso fatto (al Ravencroft i poteri di Frances sono limitati)",
+"stato": "ritirata"
 },
 "Q2-SPI-66eef3b5": {
 "k": "w3a-ta1-scuola",
@@ -13436,8 +13436,8 @@
 },
 "Q2-SPI-83dab8c6": {
 "k": "w3b-vn3-cates",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SPI-848d937e": {
 "k": "w3b-vn3-purpose",
@@ -13711,8 +13711,8 @@
 },
 "Q2-SPI-9ded8c97": {
 "k": "c8-vn3-condizione",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di d-vn3-sacrifice e w3b-vn3-venomsac (il Codex si distrugge solo se muore Eddie o Venom)",
+"stato": "ritirata"
 },
 "Q2-SPI-9e65d623": {
 "k": "d-mw-ben",
@@ -13736,8 +13736,8 @@
 },
 "Q2-SPI-9fd75226": {
 "k": "w3b-mb-toomes",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di c8-mb-toomes (Toomes nelle scene a meta titoli)",
+"stato": "ritirata"
 },
 "Q2-SPI-a11026ca": {
 "k": "w3b-vn2-qb",
@@ -13826,8 +13826,8 @@
 },
 "Q2-SPI-a5134ccd": {
 "k": "w3a-ta1-titoli",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SPI-a523efd2": {
 "k": "sv2-spot",
@@ -13881,8 +13881,8 @@
 },
 "Q2-SPI-a757e2f9": {
 "k": "w3b-mb-milo",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di c8-mb-milo-invito (Milo vuole che Michael accetti i poteri)",
+"stato": "ritirata"
 },
 "Q2-SPI-a78c7e35": {
 "k": "c8-kr-ipnosi",
@@ -14141,8 +14141,8 @@
 },
 "Q2-SPI-bd02945b": {
 "k": "w3b-vn2-stestes",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SPI-bd9cda44": {
 "k": "c7-s2-tritio",
@@ -15421,8 +15421,8 @@
 },
 "Q2-XMN-29f1c77c": {
 "k": "c6-nm-visioni",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di d-nm-dani-power: le visioni dei traumi sono materializzazioni dei poteri di Dani (Plot: Illyana e Reyes lo deducono)",
+"stato": "ritirata"
 },
 "Q2-XMN-2a84d820": {
 "k": "w3d-dpw-rimorso",
@@ -16456,7 +16456,7 @@
 },
 "Q2-XMN-76fd65a1": {
 "k": "w3d-dpw-vuoto",
-"motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
+"motivo": "duplicato concettuale di dpw-void dopo la correzione del 05/12",
 "stato": "ritirata"
 },
 "Q2-XMN-77623c80": {
@@ -17446,8 +17446,8 @@
 },
 "Q2-XMN-bc581171": {
 "k": "w3c-fc-erik-visione",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-XMN-bcc7defe": {
 "k": "apo-horsemen",
@@ -17676,8 +17676,8 @@
 },
 "Q2-XMN-cdc24726": {
 "k": "c6-wo-victor",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: La fonte non dice che Victor si ribelli; dice solo che Stryker gli nega l'adamantio. Duplicato concettuale di w3e-wo-stryker-pretesto",
+"stato": "ritirata"
 },
 "Q2-XMN-ce598959": {
 "k": "w3d-dp1-agent-smith",
@@ -18076,8 +18076,8 @@
 },
 "Q2-XMN-f2274d3b": {
 "k": "w3d-dph-madre",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di d-dph-car (corretta: Jean perde la madre nell'incidente del 1975)",
+"stato": "ritirata"
 },
 "Q2-XMN-f3a38831": {
 "k": "w3d-dpw-vanessa-rottura",
@@ -18116,8 +18116,8 @@
 },
 "Q2-XMN-f5ff6e91": {
 "k": "w3c-dofp-piramidi",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di c5-dofp-egitto (En Sabah Nur solleva le rocce con la telecinesi per le piramidi)",
+"stato": "ritirata"
 },
 "Q2-XMN-f602a464": {
 "k": "q2g-famig-raven-mystica-27bf7",
@@ -18141,8 +18141,8 @@
 },
 "Q2-XMN-f89566ae": {
 "k": "w3c-xm2-capo-campo",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-XMN-f8fa3216": {
 "k": "w3e-wo-dukes-corpo",

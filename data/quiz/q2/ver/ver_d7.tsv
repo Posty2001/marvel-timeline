@@ -40,3 +40,181 @@ c1-im1-wreckage¦confermata¦Plot: i Dieci Anelli raccolgono i pezzi del prototi
 c1-im1-village¦confermata¦Plot: Stark con la nuova armatura vola in Afghanistan, respinge i terroristi e salva gli abitanti del villaggio di Yinsen¦¦
 c1-im1-raza-offer¦confermata¦Plot: Raza offre a Stark la libertà in cambio della costruzione di un missile Jericho, ma i due non gli credono¦¦
 c1-im1-demo¦confermata¦Plot: Stark è in Afghanistan con Rhodes per dimostrare il missile Jericho, poi il convoglio è assalito dai Dieci Anelli¦¦
+s3-if-incidente-aereo¦confermata¦Ep.1: Danny è creduto morto da quindici anni dopo che la famiglia è stata vittima di uno schianto aereo sull'Himalaya¦¦
+s3-if-harold-guarigione¦confermata¦Ep.4: il cancro di Harold è stato curato in segreto dalla Mano, che in cambio ha preteso fedeltà e che il segreto fosse noto solo a Ward¦¦
+s3-if-diagnosi-edmonds¦confermata¦Ep.2: lo psichiatra Edmonds non crede al racconto su K'un-Lun e diagnostica a Danny un disturbo da stress post-traumatico¦¦
+s3-if-hogarth-contratto¦confermata¦Ep.3: l'avvocata Jeri Hogarth promette di far riconoscere l'identità in cambio di un contratto permanente con la Rand Enterprises; usa le impronte¦¦
+s3-if-yang-molo¦confermata¦Ep.4: Hai-Qing Yang, capo dei Triadi, ce l'ha con Joy per aver preso il molo, ma si ritira quando Danny cita la Mano¦¦
+s3-if-bernivig-ostaggio¦confermata¦Ep.5-6: il chimico Bernivig è costretto a creare l'eroina perché la Mano tiene in ostaggio la figlia Sabina¦¦
+s3-if-scythe-risparmiato¦confermata¦Ep.6: Danny sconfigge Scythe e rifiuta di ucciderlo come ordinato da Lei Kung, dopo i Veznikov e la Sposa dei Nove Ragni¦¦
+s3-if-gao-wendell¦confermata¦Ep.6: Gao libera Sabina, rivela di essere stata a K'un-Lun e di aver conosciuto Wendell, e sopraffà Danny telecineticamente¦¦
+s3-if-ward-uccide-harold¦confermata¦Ep.7: Ward uccide il padre Harold e ne getta il corpo nel fiume; l'ep.9 mostra Harold risvegliato dalla Mano¦¦
+s3-if-schianto-aereo¦confermata¦Ep.13: nell'accademia abbandonata Gao rivela che Harold ha orchestrato lo schianto che uccise i genitori di Danny¦¦
+s3-if-zhou-cheng¦confermata¦Ep.8: ad Anzhou Danny affronta l'ubriaco Zhou Cheng, addestrato contro lo studente di Lei Kung, e lo ferma solo l'intervento di Claire e Colleen¦¦
+s3-if-bakuto-mentore¦confermata¦Ep.9-10: Bakuto è il sensei di Colleen e Danny scopre da Gao prigioniera che guida una fazione della Mano¦¦
+s3-if-pugno-bloccato¦confermata¦Ep.10: Bakuto pugnala Danny con un oggetto ignoto e lui non riesce più a evocare il Pugno di Ferro per aprire il cancello; Colleen lo apre¦¦
+s3-if-davos-rabbia¦confermata¦Ep.12: Davos rivela gelosia per la scelta di Danny e rabbia perché ha abbandonato il sacro dovere di proteggere K'un-Lun¦¦
+s3-if-porta-kunlun¦correggere¦Ep.13: al cancello trovano K'un-Lun chiusa alla Terra e circondata da agenti della Mano morti (risposta ok); il motivo del viaggio non è precisato nella fonte¦¦EX¦Danny convince Colleen ad accompagnarlo a K'un-Lun, ma il passaggio è chiuso e circondato da agenti della Mano morti.
+s3-if-ward-eroina¦correggere¦Ep.5-6: Ward prova l'eroina per l'ansia di essere osservato da Harold e Joy lo convince a gettarla (risposta ok); la ricaduta nella droga non è sostenuta¦¦EX¦Joy lo convince a buttare via la droga che usava.
+s3-if-rituale-elementi¦confermata¦Ep.17: nel rituale servono la ciotola, la pelle tatuata di un vecchio Iron Fist e il sangue di Danny; Joy e Davos ricattano Mika Prada per la ciotola¦¦
+s3-if-sorelle-crane¦confermata¦Ep.19: il rituale è stato eseguito da tre tatuatrici dette Crane Sisters e Misty Knight le convince a invertirlo¦¦
+s3-if-walker-mary¦confermata¦Ep.17: Joy scopre che Walker ha un disturbo dissociativo dell'identità e Mary è una personalità alternativa¦¦
+s3-if-yang-ictus¦confermata¦Ep.15: Davos, quando gli Hatchets non garantiscono più le sue spedizioni ai moli, provoca un ictus a Yang¦¦
+s3-if-bb-morto¦confermata¦Ep.18-22: BB, convinto da Danny a chiamare Colleen, muore affrontando la propria gang reclutata da Davos¦¦
+s3-if-wing-nuovo-iron-fist¦confermata¦Ep.23: Colleen estrae il resto del potere da Davos, che viene arrestato, e si prepara a proteggere Chinatown come nuovo Iron Fist¦¦
+s3-if-orson-randall¦correggere¦Ep.23: Danny lascia New York per trovare Orson Randall, da cui Davos aveva preso il corpo di un Iron Fist; la domanda «Chi cerca Danny» è ambigua (soggetto/oggetto)¦¦Q¦Quale uomo Danny Rand parte a cercare lasciando New York alla fine della seconda stagione?
+s3-if-bethany-incinta¦confermata¦Ep.20: la sponsor NA di Ward, Bethany, rivela di essere incinta di lui e nell'ep.23 sceglie di crescere il bambino da sola¦¦
+c9-hu-03-david¦confermata¦Plot: dopo il divieto di Ross sulla sperimentazione umana David sperimenta su sé stesso e la mutazione passa a Bruce¦¦
+c9-hu-03-ross¦confermata¦Plot: il colonnello Thaddeus «Thunderbolt» Ross, suo supervisore, vieta a David gli esperimenti umani¦¦
+c9-hu-03-reattore¦confermata¦Plot: dopo la chiusura delle ricerche David manomette il reattore gamma di Desert Base per vendetta e poi tenta di uccidere Bruce¦¦
+c9-hu-03-edith¦confermata¦Plot: David tenta di uccidere Bruce ma uccide per errore Edith che si mette in mezzo; il trauma cancella i ricordi di Bruce¦¦
+c9-hu-03-krenzler¦confermata¦Plot: Bruce è adottato dalla signora Krenzler, ne assume il cognome e cresce credendo morti i genitori naturali¦¦
+c9-hu-03-nanomed¦confermata¦Plot: Atheon è interessata alla ricerca sui nanomed per creare soldati rigeneranti per il complesso militare-industriale¦¦
+c9-hu-03-talbot¦confermata¦Plot: Glenn Talbot rappresenta la società di ricerca privata Atheon¦¦
+c9-hu-03-custode¦confermata¦Plot: David ricompare come custode nell'edificio del laboratorio per infiltrarsi nella vita di Bruce, poi rivela il rapporto di parentela¦¦
+c9-hu-03-gammasfera¦confermata¦Plot: Bruce salva il collega Harper da una gammasfera difettosa e sopravvive perché la radiazione si fonde col suo DNA alterato¦¦
+c9-hu-03-rabbia¦confermata¦Plot: la crescente rabbia per le tensioni attiva il suo DNA irradiato; diventa Hulk e distrugge il laboratorio¦¦
+c9-hu-03-cani¦confermata¦Plot: David rivela di aver mutato i suoi tre cani e di averli sguinzagliati su Betty; Hulk la salva nella baita nel bosco¦¦
+c9-hu-03-david-poteri¦confermata¦Plot: dopo nanomed e gammasfera David può fondersi con ciò che tocca e assorbirne le proprietà¦¦
+c9-hu-03-talbot-fine¦confermata¦Plot: Talbot si uccide involontariamente sparando un proiettile esplosivo che rimbalza su Hulk; Ross riprende il comando¦¦
+c9-hu-03-sanfrancisco¦confermata¦Plot: Hulk fugge dalla base, combatte l'esercito nel deserto e salta fino a San Francisco per trovare Betty¦¦
+c9-hu-03-betty¦confermata¦Plot: Betty convince Ross a portarla da Hulk e così Bruce torna normale¦¦
+c9-hu-03-cavo¦confermata¦Plot: David morde un cavo ad alta tensione che Ross alimenta, assorbe l'energia e diventa un'entità elettrica¦¦
+c9-hu-03-bolla¦confermata¦Plot: Bruce lascia che David assorba il suo potere, trasformandolo in una gigantesca bolla verde, poi una Gamma Charge Bomb lo distrugge¦¦
+c9-hu-03-amazzonia¦confermata¦Plot: un anno dopo Bruce, creduto morto, vive in esilio nella foresta amazzonica come medico di un campo¦¦
+c9-hu-03-ultima-scena¦confermata¦Plot: nel finale Bruce avverte invano il comandante dei soldati di non farlo arrabbiare e poi Hulk ruggisce¦¦
+c9-hu-03-ospedale¦confermata¦Plot: Ross arresta David e lo manda in un ospedale psichiatrico; il piccolo Bruce va in affidamento¦¦
+c9-hu-03-betty-cast¦confermata¦Cast: Jennifer Connelly interpreta Betty Ross, figlia separata del generale Ross¦¦
+w3f-hu-hu03-dimensione¦confermata¦Cast: la taglia di Hulk varia con il livello di rabbia, da circa 9 piedi (limite inferiore) a 15 (superiore)¦¦
+w3f-hu-hu03-vasca¦confermata¦Plot: Talbot sfrutta il potere di Hulk e lo fa mettere in una vasca di isolamento a Desert Base¦¦
+w3f-hu-hu03-schiuma¦confermata¦Plot: Talbot intrappola Hulk in una schiuma appiccicosa per prelevarne un campione, ma Hulk si libera e lo atterra¦¦
+w3f-hu-hu03-bomba¦confermata¦Plot: Ross ordina una Gamma Charge Bomb per chiudere la battaglia, che distrugge David; Bruce è dato per morto¦¦
+w3f-hu-hu03-harper¦confermata¦Cast/Plot: Bruce salva dalla gammasfera il collega Harper (interpretato da Kevin Rankin)¦¦
+w3f-hu-hu03-incubo¦confermata¦Plot: Talbot induce un incubo dai ricordi repressi di Bruce e scatena la trasformazione, ma Hulk evade¦¦
+w3f-hu-hu03-grado¦confermata¦Plot/Cast: nel presente Ross è generale (quattro stelle), mentre in passato era colonnello¦¦
+w3f-hu-hu03-cabina¦confermata¦Plot: Hulk trova Betty nella baita nel bosco, la salva dai cani e torna Bruce¦¦
+s2-dd-karen-accusa¦confermata¦S1 ep.1: Karen, segretaria di Union Allied, è accusata dell'omicidio di un collega dopo aver scoperto un riciclaggio di denaro; è la prima cliente dello studio¦¦
+s2-dd-urich-scandalo¦confermata¦S1 ep.1: Matt espone lo scandalo di Union Allied tramite Ben Urich del New York Bulletin; l'editor Ellison lo relega a pezzi minori (ep.3)¦¦
+s2-dd-ranskahov-incarico¦confermata¦S1 ep.1: Wesley ordina ad Anatoly e Vladimir Ranskahov di occuparsi dell'uomo in nero e rapiscono un ragazzo per attirarlo in trappola¦¦
+s2-dd-padre-ucciso¦confermata¦S1 ep.2: il padre di Matt fu ucciso dalla mafia irlandese per aver vinto un incontro che gli avevano ordinato di perdere¦¦
+s2-dd-claire-cassonetto¦confermata¦S1 ep.2: dopo il salvataggio fallito del ragazzo, Matt gravemente ferito è trovato in un cassonetto dall'infermiera Claire Temple, che scopre la sua cecità¦¦
+s2-dd-wesley-healy¦confermata¦S1 ep.3: Wesley assume lo studio per difendere il sicario John Healy; Matt accetta per scoprire il datore di lavoro di Wesley¦¦
+s2-dd-healy-fine¦confermata¦S1 ep.3: dopo aver rivelato a Matt il nome di Wilson Fisk, Healy si toglie la vita¦¦
+s2-dd-anatoly-cena¦correggere¦S1 ep.4: Fisk uccide Anatoly decapitandolo brutalmente; «a mani nude» non è sostenuto dalla fonte¦¦OPZ¦Lo uccide brutalmente, decapitandolo¦Lo caccia con una minaccia davanti a tutti¦Lo fa portare via dalla sicurezza del locale¦Finge di non conoscerlo e prosegue la cena¦Fisk reagisce con violenza all'intrusione e ordina a Wesley di far recapitare il corpo a Vladimir per incolpare Murdock.
+s2-dd-vanessa-lavoro¦correggere¦S1 ep.4: Vanessa Marianna è una curatrice di gallerie d'arte (risposta ok); la spiegazione sul fascino per i quadri non è sostenuta¦¦EX¦Fisk è a cena con lei al ristorante quando Anatoly irrompe e lo fa infuriare.
+s2-dd-stahl-studio¦confermata¦S1 ep.5: Marci Stahl, ex di Foggy, rappresenta Tulley per lo studio Landman and Zack, dove Foggy e Matt avevano fatto tirocinio¦¦
+s2-dd-hoffman-blake¦confermata¦S1 ep.5: Matt capisce che i detective Hoffman e Blake sono corrotti perché li sente uccidere un russo¦¦
+s2-dd-russi-distrutti¦confermata¦S1 ep.5: le forze di Vladimir sono annientate da un attacco suicida degli operai di Madame Gao; lui sopravvive e Matt lo trova¦¦
+s2-dd-cecchino-esu¦confermata¦S1 ep.6: Fisk incastra il vigilante facendo sparare un cecchino ESU sugli agenti, ferendo Blake e uccidendo altri due poliziotti¦¦
+s2-dd-vladimir-info¦confermata¦S1 ep.6: Vladimir dà a Matt informazioni su Leland Owlsley, contabile di Fisk, e si sacrifica perché lui fugga¦¦
+s2-dd-black-sky-bambino¦confermata¦S1 ep.7: Black Sky è in realtà un ragazzino; Stick lo uccide infrangendo la promessa di non uccidere¦¦
+s2-dd-stick-abbandono¦confermata¦S1 ep.7: Stick abbandonò Matt bambino quando questi sviluppò un attaccamento a lui¦¦
+s2-dd-fisk-padre¦confermata¦S1 ep.8: Fisk racconta a Vanessa di aver ucciso da bambino il padre che picchiava la madre¦¦
+s2-dd-fisk-pubblico¦confermata¦S1 ep.8: Vanessa lo convince a parlare in pubblico delle sue intenzioni di salvare la città, vanificando le informazioni di Matt per Urich¦¦
+s2-dd-nobu-specialista¦confermata¦S1 ep.9: Fisk chiede a Nobu uno «specialista» contro il vigilante e lo specialista risulta essere Nobu stesso, che muore bruciato¦¦
+s2-dd-cardenas-morte¦confermata¦S1 ep.9: Elena Cardenas, inquilina che ostacola la cessione dell'isolato a Nobu, è uccisa da un tossicodipendente e Matt capisce che c'è Fisk¦¦
+s2-dd-matt-padre-violento¦confermata¦S1 ep.10: Matt spiega a Foggy di aver affrontato un padre violento senza prove legali, scoperto grazie ai sensi; Foggy lascia lo studio¦¦
+s2-dd-urich-moglie¦confermata¦S1 ep.10: Urich rinuncia all'indagine per la moglie malata (ricovero non prorogato) e per un'offerta da editor meglio pagata¦¦
+s2-dd-armatura-potter¦confermata¦S1 ep.11: Matt trova Melvin Potter, costretto da Fisk a creare abiti protettivi, e gli chiede un'armatura; la indossa nello scontro finale ep.13¦¦
+s2-dd-wesley-telefono¦confermata¦S1 ep.11: la suoneria del telefono distrae Wesley e Karen gli prende la pistola e lo uccide mentre minaccia i suoi amici¦¦
+s2-dd-urich-morte¦confermata¦S1 ep.12: Fisk, informato da un informatore al Bulletin che Urich ha visto sua madre, entra in casa di Urich e lo uccide¦¦
+s2-dd-owlsley-ascensore¦confermata¦S1 ep.13: quando Owlsley tenta di ricattarlo, Fisk lo uccide gettandolo in un vano ascensore aperto; Owlsley nascondeva Hoffman come garanzia¦¦
+s2-dd-fisk-evasione¦confermata¦S1 ep.13: dopo l'arresto federale mercenari e agenti corrotti liberano Fisk; Matt lo affronta con l'armatura di Potter¦¦
+s2-dd-nome-daredevil¦confermata¦S1 ep.13: dopo la sconfitta di Fisk, i media danno al vigilante il nome «Daredevil»¦¦
+s2-dd-grotto¦confermata¦S2 ep.1: l'unico sopravvissuto agli irlandesi uccisi, Elliot «Grotto» Grote, chiede protezione allo studio; Karen lo porta in ospedale e vengono attaccati¦¦
+s2-dd-sparo-testa¦confermata¦S2 ep.2: l'armatura salva Matt dallo sparo alla testa ma testa e sensi restano compromessi¦¦
+s2-dd-dogs-of-hell¦confermata¦S2 ep.1: i motociclisti Dogs of Hell hanno subito una strage come gli irlandesi da parte dello stesso «esercito»; Foggy lo scopre parlando con loro¦¦
+s2-dd-reyes-microfono¦confermata¦S2 ep.2: la procuratrice Reyes accetta la protezione di Grotto solo se indossa un microfono con un boss della droga, ma è una trappola per il Punisher¦¦
+s2-dd-cane-punisher¦confermata¦S2 ep.2: Matt rintraccia il cane scomparso degli irlandesi uccisi fino all'appartamento da cui il Punisher ascoltava l'operazione¦¦
+s2-dd-proiettile-singolo¦confermata¦S2 ep.3: il Punisher lega alla mano di Daredevil una pistola con un solo proiettile, offrendo tre opzioni morali¦¦
+s2-dd-castle-marine¦confermata¦S2 ep.4: Page scopre che il Punisher è Frank Castle, ex Marine degli Stati Uniti¦¦
+s2-dd-castle-famiglia¦confermata¦S2 ep.4: la famiglia di Castle fu uccisa durante una sparatoria tra irlandesi e Dogs of Hell; lui l'unico sopravvissuto e sospetta un insabbiamento¦¦
+s2-dd-sweeney¦confermata¦S2 ep.5: nel flashback Matt rivela a Elektra che il padre fu ucciso da Roscoe Sweeney e rifiuta di ucciderlo¦¦
+s2-dd-roxxon-giappone¦confermata¦S2 ep.5: Elektra chiede aiuto a Matt contro il ramo giapponese della Roxxon Corporation con cui aveva rapporti il padre¦¦
+s2-dd-condizione-karen¦confermata¦S2 ep.6: Matt pone tre condizioni: niente omicidi, rispetto del suo interesse sentimentale per Karen, andarsene dalla città a fine missione¦¦
+s2-dd-castle-nonvolevo¦confermata¦S2 ep.6: davanti a Reyes e al giudice Castle rifiuta il patteggiamento all'ergastolo e si dichiara non colpevole; Reyes accelera il processo¦¦
+s2-dd-castle-ptsd¦confermata¦S2 ep.7: Castle rifiuta la difesa basata su PTSD per non mancare di rispetto ai veterani realmente malati; Foggy punta sul fallimento della giustizia¦¦
+s2-dd-buco-cantiere¦confermata¦S2 ep.7: dal registro Yakuza (spedizioni di terra) Matt ed Elektra trovano nel cantiere un enorme buco¦¦
+s2-dd-elektra-stick¦confermata¦S2 ep.8: Stick rivela che Elektra lavorava per lui già prima di incontrare Matt, in missione per reclutarlo¦¦
+s2-dd-castle-processo¦confermata¦S2 ep.8: sul banco dei testimoni Castle rovina di proposito la propria difesa e Karen e Foggy ne incolpano Matt¦¦
+s2-dd-dutton-ryker¦confermata¦S2 ep.9: Fisk offre a Castle di eliminare Dutton, il «kingpin» di Ryker's Island, per prendere il controllo del carcere¦¦
+d-dph-car¦correggere¦Plot: nel 1975 i poteri di Jean si manifestano in un incidente d'auto che uccide la madre; il padre sopravvive, quindi «orfana» è errato¦¦OPZ¦Perde la madre in un incidente d'auto causato dai suoi poteri¦Viene rapita dall'Hellfire Club in un parco¦Perde la madre in un incendio domestico¦Viene curata in una clinica militare¦I suoi poteri telecinetici si manifestano durante l'incidente; il padre sopravvive.
+d-dph-shuttle¦confermata¦Plot: nel 1992 gli X-Men salvano l'equipaggio dello Space Shuttle Endeavour danneggiato da un'energia simile a un brillamento solare¦¦
+d-dph-memory¦confermata¦Plot: Xavier ha soppresso il ricordo dell'incidente d'auto da bambina; i blocchi cedono con l'aumento dei poteri¦¦
+d-dph-genosha¦confermata¦Plot: dopo la morte di Raven Jean fugge a Genosha, rifugio mutante guidato da Erik Lehnsherr, e gli chiede aiuto per la rabbia¦¦
+d-dph-raven¦confermata¦Plot: Raven cerca di convincere Jean a tornare a casa ma Jean la uccide per errore in un attacco telecinetico¦¦
+d-dph-vuk¦confermata¦Plot/Cast: i D'Bari sono una razza aliena mutaforma guidata da Vuk, che vuole la forza per conquistare la Terra¦¦
+d-dph-force¦confermata¦Plot: la forza cosmica assorbita da Jean aveva spazzato via il pianeta dei D'Bari finché fu attratta da lei¦¦
+d-dph-hank¦confermata¦Plot: Hank incolpa Xavier della morte di Raven, lascia la scuola e si allea con Lehnsherr per uccidere Jean a New York¦¦
+d-dph-kurt¦confermata¦Plot: Kurt Wagner scopre il piano di Lehnsherr e teletrasporta gli X-Men a New York per salvare Jean¦¦
+d-dph-scott¦confermata¦Plot: Scott ferma Jean quando Vuk rivela che i D'Bari vogliono usare la forza per conquistare la Terra¦¦
+d-dph-train¦confermata¦Plot: i mutanti sono confinati su un treno attaccato da Vuk e dai D'Bari, dove si svolge la battaglia¦¦
+d-dph-end¦confermata¦Plot: Jean vola nello spazio con Vuk, scatena tutto il potere uccidendola e si trasforma in un essere di energia a forma di fenice¦¦
+d-dph-school¦confermata¦Plot: la scuola è ribattezzata «Jean Grey School for Gifted Youngsters»; Xavier si ritira e McCoy gli succede¦¦
+c6-dph-jean-padre¦confermata¦Plot: tornata nella città natale Jean trova il padre vivo, sopravvissuto all'incidente e che l'aveva ripudiata¦¦
+c6-dph-vuk-padre¦confermata¦Plot: Jean è trovata da Vuk dopo che questa ha ucciso il padre di Jean¦¦
+c6-dph-lehnsherr¦confermata¦Plot: a Genosha Jean attacca gli elicotteri militari che chiedono la sua resa e Lehnsherr la bandisce¦¦
+c6-dph-offerta¦confermata¦Plot: Vuk offre a Jean di aiutarla a imparare a usare la forza in sicurezza¦¦
+c6-dph-xavier-ricordi¦confermata¦Plot: a New York Xavier convince Jean a leggere i suoi ricordi, facendo riemergere la sua personalità precedente¦¦
+c6-dph-treno¦confermata¦Plot: Vuk e le forze D'Bari attaccano i mutanti confinati sul treno¦¦
+c6-dph-fine¦confermata¦Plot: finale a Parigi: Lehnsherr invita Xavier a una partita a scacchi e si riconciliano mentre appare una fenice¦¦
+c6-dph-decano¦confermata¦Plot: Xavier si ritira da preside e Hank McCoy prende il suo posto¦¦
+w3d-dph-peter-ferito¦confermata¦Plot: nello scontro con gli X-Men nella città natale di Jean, Peter Maximoff resta ferito¦¦
+w3d-dph-congela¦confermata¦Plot: Xavier congela mentalmente tutti per permettere a Raven di convincere Jean a tornare a casa¦¦
+w3d-dph-madre¦ritirare¦Duplicato concettuale di d-dph-car (corretta: Jean perde la madre nell'incidente del 1975)¦¦
+w3d-dph-piano-new-york¦confermata¦Plot: Hank e Lehnsherr pianificano di uccidere Jean a New York; Kurt scopre il piano e porta gli X-Men¦¦
+w3d-dph-governo-new-york¦confermata¦Plot: le truppe governative sottomettono entrambe le fazioni mutanti mentre Vuk fugge¦¦
+w3d-dph-treno-jean¦confermata¦Plot: dopo aver parlato con Xavier nella mente, Jean disintegra i D'Bari rimasti e salva i mutanti dallo schianto del treno¦¦
+w3d-dph-endeavour¦confermata¦Plot: nel 1992 lo Space Shuttle Endeavour è danneggiato da un'energia simile a un brillamento solare che colpisce anche Jean¦¦
+w3d-dph-jean-poteri¦confermata¦Plot: colpita dall'energia i poteri psichici di Jean si amplificano ma diventano più difficili da controllare¦¦
+w3d-dph-ptsd¦confermata¦Plot: i blocchi mentali di Xavier cedono e Jean manifesta sintomi da stress post-traumatico¦¦
+w3d-dph-fenice-cielo¦confermata¦Plot: nel finale a Parigi, mentre Xavier e Lehnsherr si riconciliano, appare nel cielo una fenice fiammeggiante¦¦
+w3d-dph-jean-capacita¦confermata¦Cast: Jean è descritta come potente mutante con poteri telepatici e telecinetici, questi ultimi manifestatisi nel 1975¦¦
+w3d-dph-scott-raggi¦confermata¦Cast: Scott Summers/Cyclops emette raggi ottici concussivi¦¦
+w3d-dph-ororo¦confermata¦Cast: Ororo Munroe/Storm è una mutante kenyana che controlla il tempo atmosferico¦¦
+w3d-dph-peter-padre¦confermata¦Cast: Peter Maximoff è figlio di Erik Lehnsherr, anche se lui non lo sa¦¦
+w3d-dph-hank-raven¦confermata¦Cast: Hank continua a provare sentimenti per Mystique (Raven); la sua morte lo spinge a lasciare la scuola¦¦
+w3d-dph-vuk-nome¦confermata¦Cast: Jessica Chastain è Vuk / Margaret Smith, leader dei D'Bari¦¦
+w3d-dph-lehnsherr-sconfitto¦correggere¦Plot: a New York Lehnsherr affronta Jean e Vuk ed è sconfitto dai poteri amplificati di Jean (risposta ok); la spiegazione («unico dei due schieramenti») non è sostenuta¦¦EX¦Dopo la sconfitta di Lehnsherr, Xavier convince Jean a leggere i suoi ricordi e la sua personalità precedente riemerge.
+d-nm-dani¦confermata¦Plot: Danielle Moonstar, giovane nativa Cheyenne, è nascosta dal padre in un albero e resta unica sopravvissuta alla devastazione della riserva¦¦
+d-nm-tornado¦confermata¦Plot: un tornado devasta l'intera riserva di Dani mentre il padre la nasconde in un albero¦¦
+d-nm-reyes¦confermata¦Plot: Dani si sveglia in un ospedale gestito dalla dottoressa Cecilia Reyes, che manipola barriere di energia al plasma¦¦
+d-nm-sam¦confermata¦Plot: Sam Guthrie genera energia intorno al corpo per volare a velocità da jet e si rende temporaneamente quasi invulnerabile¦¦
+d-nm-roberto¦confermata¦Plot: Roberto da Costa emette e manipola un calore da fornace¦¦
+d-nm-rahne¦confermata¦Plot: Rahne Sinclair si trasforma in lupo o ibrido lupo-umano con sensi potenziati¦¦
+d-nm-illyana¦confermata¦Plot/Cast: Illyana Rasputin ha poteri di stregoneria interdimensionale (Magik, evoca Soulsword e dischi di teletrasporto)¦¦
+d-nm-lockheed¦confermata¦Plot: Dani scopre che Illyana ha un pupazzo a mano a forma di drago viola chiamato Lockheed¦¦
+d-nm-xmen¦confermata¦Plot: i cinque ragazzi credono di essere addestrati per unirsi agli X-Men, perciò accettano la stretta sorveglianza¦¦
+d-nm-barrier¦confermata¦Plot: il primo giorno Dani tenta di fuggire ma è fermata da un campo di forza creato da Reyes intorno a tutto il terreno¦¦
+d-nm-dani-power¦confermata¦Plot: i poteri di Dani materializzano come illusioni tangibili le paure e i segreti più oscuri della mente¦¦
+d-nm-essex¦confermata¦Plot: Reyes consulta i suoi datori di lavoro della Essex Corporation, che le ordinano di raccogliere il DNA di Dani e poi liquidarla¦¦
+d-nm-order¦correggere¦Plot: la Essex ordina a Reyes di raccogliere il DNA di Dani e poi liquidarla (risposta ok); le vere intenzioni le scopre Dani nel test neurale, non è Reyes a rivelarle¦¦EX¦Dani scopre le vere intenzioni di Reyes durante il test neurale.
+d-nm-smiling¦confermata¦Plot: gli Smiling Men sono creature mostruose, manifestazioni fisiche degli aggressori infantili di Illyana¦¦
+d-nm-kill¦confermata¦Plot: i ragazzi capiscono che Reyes li addestrava a diventare assassini e che per fuggire devono ucciderla per togliere energia alla barriera¦¦
+d-nm-bear¦confermata¦Plot: il Demon Bear è una manifestazione delle paure di Dani e vera causa della distruzione della riserva; è liberato quando Reyes tenta di soffocarla¦¦
+d-nm-cast¦confermata¦Cast: Blu Hunt interpreta Dani Moonstar; Anya Taylor-Joy è Illyana, Maisie Williams Rahne, Charlie Heaton Sam¦¦
+c6-nm-dani-arrivo¦confermata¦Plot: Dani sopravvive perché il padre la nasconde in un albero; poi si risveglia in un ospedale quasi vuoto¦¦
+c6-nm-rahne-sacerdote¦confermata¦Plot: Rahne fugge dal suo villaggio cattolico dopo aver ucciso il sacerdote che la chiamava strega¦¦
+c6-nm-roberto¦confermata¦Plot: Roberto con il suo calore da fornace ha bruciato a morte la fidanzata mentre nuotavano¦¦
+c6-nm-sam¦confermata¦Plot: Sam ha fatto crollare per errore una miniera di carbone uccidendo il padre e i colleghi¦¦
+c6-nm-suicidio¦confermata¦Plot: Rahne impedisce a Dani di togliersi la vita; le due diventano amiche e in seguito stanno insieme¦¦
+c6-nm-visioni¦ritirare¦Duplicato concettuale di d-nm-dani-power: le visioni dei traumi sono materializzazioni dei poteri di Dani (Plot: Illyana e Reyes lo deducono)¦¦
+c6-nm-liquidare¦confermata¦Plot: Reyes, scoperto il potere di Dani, la lega e poi cerca di soffocarla in una barriera, liberando il Demon Bear che la divora¦¦
+c6-nm-orso-fine¦confermata¦Plot: sostenuta dallo spirito del padre, Dani affronta il Demon Bear calmandolo e dissolvendolo¦¦
+c6-nm-soulsword¦confermata¦Plot: nel suo luogo speciale Illyana recupera la Soulsword luminosa, un'armatura e un piccolo Lockheed fisico¦¦
+w3d-nm-dischi¦confermata¦Cast: Illyana evoca la Soulsword e usa dischi di teletrasporto per spostarsi¦¦
+w3d-nm-colossus¦confermata¦Cast: Colossus è il fratello di Illyana; non compare nel film pur essendo previsto nelle prime stesure della sceneggiatura¦¦
+w3d-nm-reyes-fine¦confermata¦Plot: scatenato il Demon Bear, Reyes viene divorata¦¦
+w3d-nm-test-neurale¦confermata¦Plot: nel test neurale Dani scopre le vere intenzioni di Reyes e vede il futuro¦¦
+w3d-nm-doccia¦confermata¦Plot: in una visione Rahne viene marchiata sotto la doccia dal sacerdote che aveva ucciso¦¦
+w3d-nm-barriera-restringe¦confermata¦Plot: quando i poteri di Dani impazziscono la barriera esterna si restringe e Roberto, attaccato da uno Smiling Man, tenta invano di romperla¦¦
+w3d-nm-attacco-smiling¦confermata¦Plot: gli Smiling Men attaccano Illyana e Sam¦¦
+w3d-nm-rahne-fuga¦confermata¦Plot: Rahne, sospettosa della prossima procedura, arriva in forma di mezzo lupo e attacca Reyes costringendola alla fuga¦¦
+w3d-nm-avvertimento¦confermata¦Plot: Reyes avverte i ragazzi che Dani è troppo potente e li distruggerà tutti per mancanza di controllo¦¦
+w3d-nm-spirito-padre¦confermata¦Plot: lo spirito del padre di Dani la incoraggia ad affrontare la sua paura; lei sveglia e dissolve l'Orso¦¦
+w3d-nm-rahne-subconscio¦confermata¦Plot: mentre Dani è priva di sensi Rahne cerca di raggiungere il suo subconscio, mentre Illyana va a prendere la Soulsword¦¦
+w3d-nm-sam-invulnerabile¦confermata¦Cast: Sam, Cannonball, si propelle in aria ed è invulnerabile mentre lo fa¦¦
+w3d-nm-rahne-fede¦confermata¦Cast: Rahne fatica a conciliare il suo potere di lupo con le sue convinzioni religiose¦¦
+w3d-nm-finale¦confermata¦Plot: all'alba il gruppo lascia la struttura ormai priva di schermo per cercare la città più vicina¦¦
+w3d-nm-dani-rahne¦confermata¦Plot/Cast: Rahne impedisce a Dani di togliersi la vita e le due diventano amiche e poi una coppia¦¦
+w3d-nm-panico¦confermata¦Plot: il panico di Dani mentre Reyes la lega alla barella fa impazzire i suoi poteri¦¦

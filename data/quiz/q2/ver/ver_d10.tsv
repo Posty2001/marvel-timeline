@@ -14,24 +14,202 @@ s4-an2-usm-amadeus¦staging¦La fonte acquisita (Spider-Man TAS 1994, fumetto Ul
 s4-an2-usm-contest¦staging¦La fonte acquisita (Spider-Man TAS 1994, fumetto Ultimate Spider-Man) non copre la serie animata Ultimate Spider-Man 2012 e i suoi episodi; né sì né no.¦¦
 s4-an2-usm-siege-perilous¦staging¦La fonte acquisita (Spider-Man TAS 1994, fumetto Ultimate Spider-Man) non copre la serie animata Ultimate Spider-Man 2012 e i suoi episodi; né sì né no.¦¦
 s4-an2-usm-anti-venom¦staging¦La fonte acquisita (Spider-Man TAS 1994, fumetto Ultimate Spider-Man) non copre la serie animata Ultimate Spider-Man 2012 e i suoi episodi; né sì né no.¦¦
-c3-cm-vers-starforce¦CM¦confermata¦Plot: all'inizio a Hala Starforce la protagonista è chiamata Vers e soffre di amnesia e incubi ricorrenti su una donna anziana¦¦
-c3-cm-supreme¦CM¦confermata¦Plot: l'Intelligenza Suprema, IA che governa i Kree, la esorta a tenere sotto controllo le proprie emozioni¦¦
-c3-cm-talos-cattura¦CM¦correggere¦Plot: la sonda sulla memoria conduce alla Terra (esito confermato), ma l'alternativa «copiano su un cristallo Kree» è ambigua perché esiste un cristallo con i ricordi estratti¦¦OPZ¦La esplorano e trovano il legame con la Terra¦La cancellano completamente per sempre¦La rendono pubblica sulla Terra¦La vendono all'Intelligenza Suprema¦Per questo l'attacco si sposta sulla Terra.
-c3-cm-los-angeles¦CM¦confermata¦Plot: Vers fugge dagli Skrull e precipita a Los Angeles, dove la notano gli agenti Fury e Coulson¦¦
-c3-cm-coulson¦CM¦confermata¦Plot: durante l'inseguimento Fury uccide uno Skrull che si era mascherato da Phil Coulson¦¦
-c3-cm-keller¦CM¦confermata¦Plot: Talos si traveste da Keller, capo di Fury, e gli ordina di collaborare con Vers tenendola d'occhio¦¦
-c3-cm-pegasus¦CM¦confermata¦Plot: Vers e Fury, usando i ricordi estratti, vanno all'installazione del Progetto Pegasus in una ex base dell'aeronautica USA¦¦
-c3-cm-motore¦CM¦confermata¦Plot: Vers è una pilota umana data per morta nel 1989 durante il collaudo di un motore sperimentale a velocità della luce¦¦
-c3-cm-rambeau¦CM¦confermata¦Plot: Maria Rambeau, ex pilota, e la figlia Monica rivelano che Vers è Carol Danvers, un tempo quasi di famiglia per loro¦¦
-c3-cm-skrull-rifugiati¦CM¦confermata¦Plot: Talos dice che gli Skrull sono rifugiati in cerca di una nuova casa per sfuggire all'ingiusta guerra dei Kree¦¦
-c3-cm-mar-vell¦CM¦confermata¦Plot: Lawson era Mar-Vell, scienziata Kree ribelle che aiutava gli Skrull¦¦
-c3-cm-blackbox¦CM¦confermata¦Plot: la scatola nera fa ricordare a Danvers che Yon-Rogg uccise Mar-Vell, poi lei distrusse il motore e ne assorbì l'energia¦¦
-c3-cm-poteri-origine¦CM¦confermata¦Plot: Danvers distrugge il motore da sola e ne assorbe l'energia, ottenendo i poteri ma perdendo la memoria¦¦
-c3-cm-laboratorio¦CM¦confermata¦Plot: il laboratorio occultato di Lawson orbita attorno alla Terra e ospita Skrull, tra cui la famiglia di Talos¦¦
-c3-cm-tesseract¦CM¦confermata¦Plot: nel laboratorio, oltre agli Skrull, c'è il Tesseract, fonte di energia del motore di Lawson¦¦
-c3-cm-impianto¦CM¦confermata¦Plot: Danvers rimuove l'impianto Kree che sopprimeva i suoi poteri e raggiunge il pieno potenziale¦¦
-c3-cm-ronan¦CM¦confermata¦Plot: dopo che Danvers distrugge un bombardiere Kree, Ronan l'Accusatore e il suo squadrone si ritirano¦¦
-c3-cm-yonrogg-messaggio¦CM¦confermata¦Plot: Danvers sopraffà Yon-Rogg e lo rimanda a Hala con un avvertimento per l'Intelligenza Suprema, poi aiuta gli Skrull¦¦
-c3-cm-avenger¦CM¦confermata¦Plot: Fury chiama l'iniziativa dal nominativo dell'aeronautica di Danvers, «Avenger»¦¦
-c3-cm-mid¦CM¦confermata¦Plot: la scena a metà titoli è ambientata nel 2018, con gli Avengers che monitorano il cercapersone attivato¦¦
-c3-cm-cercapersone¦CM¦confermata¦Plot: partendo Danvers lascia a Fury un cercapersone modificato per contattarla in caso di emergenza¦¦
+c3-cm-vers-starforce¦confermata¦Plot: all'inizio a Hala Starforce la protagonista è chiamata Vers e soffre di amnesia e incubi ricorrenti su una donna anziana¦¦
+c3-cm-supreme¦confermata¦Plot: l'Intelligenza Suprema, IA che governa i Kree, la esorta a tenere sotto controllo le proprie emozioni¦¦
+c3-cm-talos-cattura¦correggere¦Plot: la sonda sulla memoria conduce alla Terra (esito confermato), ma l'alternativa «copiano su un cristallo Kree» è ambigua perché esiste un cristallo con i ricordi estratti¦¦OPZ¦La esplorano e trovano il legame con la Terra¦La cancellano completamente per sempre¦La rendono pubblica sulla Terra¦La vendono all'Intelligenza Suprema¦Per questo l'attacco si sposta sulla Terra.
+c3-cm-los-angeles¦confermata¦Plot: Vers fugge dagli Skrull e precipita a Los Angeles, dove la notano gli agenti Fury e Coulson¦¦
+c3-cm-coulson¦confermata¦Plot: durante l'inseguimento Fury uccide uno Skrull che si era mascherato da Phil Coulson¦¦
+c3-cm-keller¦confermata¦Plot: Talos si traveste da Keller, capo di Fury, e gli ordina di collaborare con Vers tenendola d'occhio¦¦
+c3-cm-pegasus¦confermata¦Plot: Vers e Fury, usando i ricordi estratti, vanno all'installazione del Progetto Pegasus in una ex base dell'aeronautica USA¦¦
+c3-cm-motore¦confermata¦Plot: Vers è una pilota umana data per morta nel 1989 durante il collaudo di un motore sperimentale a velocità della luce¦¦
+c3-cm-rambeau¦confermata¦Plot: Maria Rambeau, ex pilota, e la figlia Monica rivelano che Vers è Carol Danvers, un tempo quasi di famiglia per loro¦¦
+c3-cm-skrull-rifugiati¦confermata¦Plot: Talos dice che gli Skrull sono rifugiati in cerca di una nuova casa per sfuggire all'ingiusta guerra dei Kree¦¦
+c3-cm-mar-vell¦confermata¦Plot: Lawson era Mar-Vell, scienziata Kree ribelle che aiutava gli Skrull¦¦
+c3-cm-blackbox¦confermata¦Plot: la scatola nera fa ricordare a Danvers che Yon-Rogg uccise Mar-Vell, poi lei distrusse il motore e ne assorbì l'energia¦¦
+c3-cm-poteri-origine¦confermata¦Plot: Danvers distrugge il motore da sola e ne assorbe l'energia, ottenendo i poteri ma perdendo la memoria¦¦
+c3-cm-laboratorio¦confermata¦Plot: il laboratorio occultato di Lawson orbita attorno alla Terra e ospita Skrull, tra cui la famiglia di Talos¦¦
+c3-cm-tesseract¦confermata¦Plot: nel laboratorio, oltre agli Skrull, c'è il Tesseract, fonte di energia del motore di Lawson¦¦
+c3-cm-impianto¦confermata¦Plot: Danvers rimuove l'impianto Kree che sopprimeva i suoi poteri e raggiunge il pieno potenziale¦¦
+c3-cm-ronan¦confermata¦Plot: dopo che Danvers distrugge un bombardiere Kree, Ronan l'Accusatore e il suo squadrone si ritirano¦¦
+c3-cm-yonrogg-messaggio¦confermata¦Plot: Danvers sopraffà Yon-Rogg e lo rimanda a Hala con un avvertimento per l'Intelligenza Suprema, poi aiuta gli Skrull¦¦
+c3-cm-avenger¦confermata¦Plot: Fury chiama l'iniziativa dal nominativo dell'aeronautica di Danvers, «Avenger»¦¦
+c3-cm-mid¦confermata¦Plot: la scena a metà titoli è ambientata nel 2018, con gli Avengers che monitorano il cercapersone attivato¦¦
+c3-cm-cercapersone¦confermata¦Plot: partendo Danvers lascia a Fury un cercapersone modificato per contattarla in caso di emergenza¦¦
+c2-gg1-morag¦confermata¦Plot: nel 2014 sul pianeta abbandonato Morag Quill ruba l'Orb e viene attaccato dagli uomini di Ronan guidati da Korath¦¦
+c2-gg1-taglia¦correggere¦Plot: Yondu scopre il furto dell'Orb e pone la taglia (corretta), ma l'alternativa sul tradimento della banda è ambigua, perché il Cast parla di un tradimento di Quill verso Yondu¦¦OPZ¦Perché ha scoperto che gli ha rubato l'Orb¦Perché ha ucciso un membro dell'equipaggio¦Perché ha rapito un membro dell'equipaggio¦Perché ha rifiutato di consegnare la ragazza¦Yondu lo cerca dopo il furto su Morag.
+c2-gg1-xandar¦confermata¦Plot: mentre Quill prova a vendere l'Orb su Xandar, Gamora lo aggredisce e gliela ruba¦¦
+c2-gg1-rocketgroot¦confermata¦Plot: la rissa su Xandar coinvolge Rocket e Groot, descritti come una coppia di cacciatori di taglie¦¦
+c2-gg1-gamora-tradimento¦confermata¦Plot: nel Kyln Gamora confessa di aver tradito Ronan perché non vuole che usi il potere dell'Orb¦¦
+c2-gg1-evasione¦confermata¦Plot: Quill, Rocket, Groot, Drax e Gamora evadono dal Kyln a bordo della nave di Quill, il Milano¦¦
+c2-gg1-drax-evoca¦confermata¦Plot: a Knowhere un Drax ubriaco evoca Ronan mentre gli altri incontrano Tivan¦¦
+c2-gg1-carina¦confermata¦Plot: dopo l'apertura dell'Orb Carina afferra la Gemma, provocando l'esplosione che investe la collezione di Tivan¦¦
+c2-gg1-nebula-nave¦confermata¦Plot: Nebula distrugge la nave di Gamora lasciandola nello spazio, mentre i fedeli di Ronan prendono l'Orb¦¦
+c2-gg1-casco¦confermata¦Plot: Quill segue Gamora nello spazio dandole il proprio casco per sopravvivere; Yondu recupera i due¦¦
+c2-gg1-tregua¦confermata¦Plot: Quill negozia una tregua con Yondu promettendogli l'Orb¦¦
+c2-gg1-martello¦confermata¦Plot: sulla Dark Aster Ronan incastona la Gemma nel suo martello da guerra, che usa poi per distruggere la flotta Nova¦¦
+c2-gg1-darkaster¦confermata¦Plot: la nave ammiraglia di Ronan è la Dark Aster, che attacca Xandar¦¦
+c2-gg1-nebula-alleanza¦confermata¦Plot: Nebula, che odia il padre adottivo Thanos, si allea con Ronan, il quale minaccia di ucciderlo¦¦
+c2-gg1-rocket-nave¦confermata¦Plot: Rocket fa schiantare una nave dei Ravagers attraverso la Dark Aster, che poi precipita su Xandar¦¦
+c2-gg1-korath¦confermata¦Plot: durante la battaglia di Xandar Drax uccide Korath, mentre Gamora sconfigge Nebula che fugge¦¦
+c2-gg1-distrazione¦confermata¦Plot: Quill distrae Ronan, permettendo a Drax e Rocket di distruggere il martello e liberare la Gemma¦¦
+c2-gg1-gemma-condivisa¦correggere¦Plot: Quill afferra la Gemma e con Gamora, Drax e Rocket ne condivide il peso; il dettaglio «per mano» non compare nella fonte¦¦OPZ¦Se ne dividono il peso tra Quill, Gamora, Drax e Rocket¦Usano una tuta schermante dei Nova¦Quill la assorbe da solo grazie al sangue alieno¦Rocket la filtra con un suo congegno¦Con la gemma vaporizzano Ronan.
+c2-gg1-finto¦confermata¦Plot: Quill dà a Yondu un contenitore che dovrebbe contenere la Gemma e consegna quella vera al Nova Corps¦¦
+c2-gg1-kraglin¦confermata¦Plot: mentre i Ravagers lasciano Xandar, Kraglin nota che è andata bene non aver consegnato Quill al padre secondo il contratto¦¦
+c2-gg1-registri¦confermata¦Plot: ai Guardiani, ormai noti con questo nome, vengono cancellati i precedenti penali¦¦
+c2-gg1-metaumano¦confermata¦Plot: Quill scopre di essere solo per metà umano, con il padre appartenente a un'antica specie ignota; poi apre il regalo della madre¦¦
+c2-gg1-talea¦confermata¦Plot: i Guardiani partono sul Milano con un vaso con una talea di Groot, che cresce in una versione bambina¦¦
+c2-gg1-postcredits¦confermata¦Plot: nella scena post-credit Tivan siede nell'archivio distrutto con un cosmonauta canino e un'anatra antropomorfa¦¦
+c2-gg1-ronan-minaccia¦confermata¦Plot: Ronan contatta Thanos minacciando di ucciderlo dopo aver distrutto Xandar¦¦
+c2-gg1-knowhere-natura¦confermata¦Plot: Knowhere è una città-pianeta di ladri e mercanti ricavata dalla testa mozzata di un Celestiale; vi opera il Collezionista¦¦
+c4-gg3-adam¦confermata¦Plot: Adam Warlock, guerriero Sovereign creato da Ayesha, attacca i Guardiani per punirli di averle rubato qualcosa¦¦
+c4-gg3-interruttore¦confermata¦Plot: i med-pack non funzionano perché Orgocorp ha incorporato in Rocket un interruttore di morte, serve il codice di sblocco¦¦
+c4-gg3-orgocorp¦confermata¦Plot: i Guardiani vanno alla sede di Orgocorp per trovare il codice di sblocco che salvi Rocket¦¦
+c4-gg3-umanimali¦confermata¦Plot: l'Alto Evoluzionario sperimenta sugli animali per creare «Umanimali» destinati a una società ideale, la Contro-Terra¦¦
+c4-gg3-lylla¦confermata¦Cast e Plot: Lylla è una lontra del Lotto 89 con il tricheco Teefs e il coniglio Floor, cavie dell'Alto Evoluzionario¦¦
+c4-gg3-rabbia¦confermata¦Plot: l'Alto Evoluzionario è furioso perché una sua creatura, Rocket, sa risolvere un problema che lui non riesce a risolvere¦¦
+c4-gg3-lylla-morte¦confermata¦Plot: durante il tentativo di salvataggio l'Alto Evoluzionario uccide Lylla e deride il dolore di Rocket¦¦
+c4-gg3-gamora¦confermata¦Plot: una versione alternativa di Gamora, unita ai Ravagers, aiuta i Guardiani a infiltrarsi in Orgocorp¦¦
+c4-gg3-theel¦confermata¦Plot: Theel, uno dei consiglieri dell'Alto Evoluzionario, ha rimosso il codice di sblocco dal file di Rocket¦¦
+c4-gg3-nebula-fuori¦confermata¦Plot: a Arête le guardie costringono Nebula ad attendere fuori a causa dei suoi potenziamenti cibernetici¦¦
+c4-gg3-drax¦confermata¦Plot: Drax inganna Mantis facendole inseguire il gruppo di Quill mentre Gamora salva Rocket¦¦
+c4-gg3-bombardamento¦confermata¦Plot: l'Alto Evoluzionario concorda con Quill che Contro-Terra è imperfetta e comincia a bombardare il pianeta uccidendo gli Umanimali¦¦
+c4-gg3-arete¦confermata¦Plot: Arête si rivela essere in realtà un'astronave che parte mentre Nebula, Drax e Mantis salgono a bordo¦¦
+c4-gg3-codice¦confermata¦Plot: Quill e Groot saltano dall'astronave con Theel, lo uccidono e recuperano il codice dal suo cadavere¦¦
+c4-gg3-quasi-morte¦confermata¦Plot: durante il decesso apparente Rocket ritrova Lylla, Teefs e Floor, e Lylla gli dice che non è ancora il suo momento¦¦
+c4-gg3-kraglin¦confermata¦Plot: Kraglin apre il fuoco contro Arête con Knowhere e poi aiuta a salvare i cittadini dal contrattacco¦¦
+c4-gg3-cosmo¦confermata¦Plot: i bambini fuggono verso Knowhere attraverso un tunnel costruito con la telecinesi di Cosmo¦¦
+c4-gg3-abilisk¦confermata¦Plot: Drax, Nebula e Mantis fanno amicizia con tre Abilisk mostruosi per scappare e ricongiungersi agli altri¦¦
+c4-gg3-rocket-risparmia¦confermata¦Plot: Rocket risparmia l'Alto Evoluzionario sconfitto e i Guardiani aiutano gli animali a fuggire a Knowhere¦¦
+c4-gg3-adam-salva¦confermata¦Plot: Quill, quasi in fin di vita verso Knowhere, è salvato da Adam, che Groot aveva soccorso dalla distruzione di Arête¦¦
+c4-gg3-quill-lascia¦confermata¦Plot: Quill lascia i Guardiani, nomina Rocket capitano e ritrova il nonno Jason sulla Terra¦¦
+c4-gg3-mantis¦confermata¦Plot: Mantis parte con gli Abilisk per un viaggio di scoperta di sé, mentre Gamora torna tra i Ravagers¦¦
+c4-gg3-bambini¦confermata¦Plot: Nebula e Drax restano su Knowhere per crescere i bambini salvati¦¦
+c4-gg3-nuovi¦confermata¦Plot: tra i nuovi Guardiani figura Phyla, una dei bambini salvati¦¦
+c4-gg3-controterra¦staging¦Il Plot cita Contro-Terra come società ideale ma non dice che sia un pianeta creato dallo scienziato; inoltre la domanda è ambigua perché Arête è un'astronave¦¦
+s2-jj-nussbaumer¦confermata¦Episodi (S3, «Hellcat»): Trish, mentre cerca con Erik di registrargli una confessione, uccide per errore Nussbaumer in preda alla rabbia¦¦
+s2-jj-sallinger-morte¦confermata¦Episodi (S3, «A Lotta Worms»): Trish uccide Sallinger durante il trasferimento in tribunale e il corpo è trovato in un ascensore¦¦
+s2-jj-confessione¦confermata¦Episodi (S3, «A Lotta Worms»): mentre Sallinger la tortura e cita l'omicidio di Dorothy, Jessica rivela di aver registrato la sua confessione e lo lascia alla polizia¦¦
+s2-jj-chiavi¦confermata¦Episodi (S3, finale): Jessica dà le chiavi dell'Alias Investigations a Malcolm e tenta di partire per il Messico¦¦
+s2-jj-trish-raft¦confermata¦Episodi (S3, finale): dopo l'arresto Trish capisce di essere lei la cattiva e viene portata alla Raft¦¦
+s3-lc-stryker-fratello¦confermata¦S1 ep8-10: Stryker (Diamondback) rivela a Luke di essere suo fratello e lo accusa di averlo abbandonato; a Savannah i ricordi del padre confermano¦¦
+s3-lc-tone-pop¦confermata¦S1 ep2: Tone, braccio destro di Stokes, spara nella barbieria ferendo Chico e uccidendo Pop; poi Stokes lo getta dal tetto¦¦
+s3-lc-scarfe-chico¦confermata¦S1 ep3: Chico offre di testimoniare contro Stokes e svela l'attacco di Cage; Scarfe, pagato da Stokes, lo uccide¦¦
+s3-lc-crispus¦confermata¦S1 ep3: da Chico Luke apprende che in caso di crisi Stokes sposta tutto il denaro al complesso Crispus Attucks e comincia a colpirne gli affari¦¦
+s3-lc-rackham-sabotaggio¦confermata¦S1 ep4: Rackham sabota l'esperimento di Burstein chiesto da Reva per salvare Carl, e l'incidente dà a Lucas i poteri¦¦
+s3-lc-reva-file¦confermata¦S1 ep10: dai file Luke e Claire scoprono che Reva conosceva i combattimenti di Rackham e valutava Cage come soggetto per la procedura¦¦
+s3-lc-giuda-metallo¦confermata¦S1 ep5: Shades mostra il proiettile Giuda, fatto di metallo alieno su un prototipo rubato alla Hammer Industries¦¦
+s3-lc-acido-burstein¦confermata¦S1 ep9: Burstein immerge Cage in acido per ammorbidirgli la pelle e togliere le schegge, causando un arresto cardiaco poi risolto¦¦
+s3-lc-mariah-uccide¦confermata¦S1 ep7: Mariah uccide Stokes dopo la lite e Shades l'aiuta a incastrare Cage¦¦
+s3-lc-mabel-pete¦confermata¦S1 ep7: Mama Mabel costringe il giovane Cornell a uccidere lo zio Pete, che trattava con i suoi rivali e aveva molestato Mariah¦¦
+s3-lc-shades-seagate¦confermata¦S1 ep4: nei flashback a Seagate Lucas incrocia Shades, allora detenuto anche lui; in ep5 Shades lo riconosce come Carl Lucas¦¦
+s3-lc-giuda-polizia¦confermata¦S1 ep9: per salvarsi Mariah mostra a Stryker il filmato della dashcam e lo convince a vendere i proiettili Giuda alla polizia contro Cage¦¦
+s3-lc-tuta-potenziata¦confermata¦S1 ep12-13: Stryker indossa una tuta potenziata che gli dà forza e invulnerabilità pari a Cage finché il sistema non cede¦¦
+s3-lc-arresto-finale¦confermata¦S1 ep13: i federal marshal arrestano Cage per l'evasione da Seagate¦¦
+s3-lc-carl-poliziotto¦confermata¦S1 ep4: Carl Lucas era un poliziotto incastrato per un crimine e incarcerato a Seagate¦¦
+s3-lc-savannah¦confermata¦S1 ep10: Cage e Claire vanno a casa sua a Savannah, in Georgia, dove i ricordi del padre confermano che Stryker dice il vero¦¦
+s3-lc-registro-scarfe¦confermata¦S1 ep7: il registro di Scarfe è giudicato inammissibile e Stokes viene scagionato¦¦
+s3-lc-boone-stryker¦confermata¦S1 ep10-11: Boone, rivale di Mariah, le dice di sapere la verità; durante il sequestro nel club Stryker lo uccide¦¦
+s3-lc-miller-uccisa¦confermata¦S1 ep13: Shades attira Candace Miller allo scoperto con il telefono di Misty e la uccide, così Mariah esce libera¦¦
+s3-lc-colon-sopravvive¦confermata¦S1 ep9: nella riunione organizzata da Mariah Stryker uccide tutti i boss tranne lei e Colon¦¦
+s3-lc-tilda-figlia¦confermata¦S2 ep15 e 21: Tilda Johnson è la figlia di Mariah, data in affido ai cugini Johnson da Mama Mabel¦¦
+s3-lc-comanche-ridenhour¦confermata¦S2 ep20: Comanche uccide Ridenhour, poi Shades spara a Comanche facendo sembrare colpevole Ridenhour¦¦
+s3-lc-piranha¦confermata¦S2 ep20 e 23: Bushmaster cattura Piranha, si fa dare i beni di Mariah e lo uccide; i beni tornano a lei perché estorti con la tortura¦¦
+s3-lc-eroina-regola¦confermata¦S2 ep24: Mariah accetta di vendere eroina a Harlem contro una regola degli Stokes; Shades la affronta e la relazione finisce¦¦
+s3-lc-mariah-veleno¦confermata¦S2 ep26: Tilda dà a Mariah in carcere un veleno ad azione lenta e lei muore durante una visita di Cage¦¦
+s3-lc-testamento¦confermata¦S2 ep26: alla lettura del testamento il locale risulta lasciato a Cage, con irritazione di Tilda e preoccupazione di Misty¦¦
+s3-lc-polvere-fiume¦confermata¦S2 ep19-20: Bushmaster paralizza Cage con una polvere e lo calcia nel fiume; Luke risale quando la paralisi svanisce¦¦
+s3-lc-tilda-ingresso¦confermata¦S2 ep25: Tilda mostra a Bushmaster l'ingresso segreto del club e gli dà altra nightshade per un'ultima spinta¦¦
+s3-lc-anansi¦confermata¦S2 ep22: Paul «Anansi» Mackintosh è lo zio di Bushmaster¦¦
+s3-lc-tyler-tradimento¦confermata¦S2 ep22-23: Nandi Tyler informa Bushmaster del rifugio; Misty e Ridley scoprono il tradimento e la arrestano¦¦
+s3-lc-scarfe-liberati¦confermata¦S2 ep14: fino a 30 criminali arrestati da Misty sono liberi per la corruzione del suo ex partner Scarfe¦¦
+s3-lc-carbone¦confermata¦S2 ep26: Cage minaccia Rosalie Carbone assicurandosi che resti fuori da Harlem¦¦
+s3-lc-nightshade¦confermata¦S2 ep15: Bushmaster chiede a Tilda Johnson ingredienti per potenziare la nightshade, usata per guarire e aumentare la forza¦¦
+s3-lc-braccio-robotico¦correggere¦S2 ep18: Colleen Wing e Danny Rand regalano a Misty il braccio robotico (risposta corretta), ma la spiegazione cita la Mano che la fonte non menziona¦¦EX¦Misty aveva perso l'arto in una battaglia in cui difendeva Colleen, dopo la quale non voleva tornare al lavoro di polizia.
+s3-lc-bushmaster-motivo¦correggere¦S2 ep20 e 24: la fonte dice che il padre morì dopo l'affare fallito con Buggy Stokes e che gli Stokes bruciarono la casa e la madre; non dice che abbiano ucciso entrambi i genitori¦¦OPZ¦Perché gli Stokes hanno bruciato viva sua madre¦Perché Cornell lo tradì durante una rapina¦Perché Mabel lo cacciò dalla Giamaica¦Perché Mariah gli rubò la sua eredità¦Dopo l'affare fallito tra il padre Quincy e Buggy Stokes, Mabel incendiò la casa di sua madre Gwen.
+d-mw-actor¦confermata¦Cast: Dakota Johnson interpreta Cassandra «Cassie» Webb¦¦
+d-mw-prologue¦confermata¦Plot: nel 1973 una squadra di ricerca guidata da Constance Webb si trova nella foresta amazzonica del Perù¦¦
+d-mw-spider¦confermata¦Plot: Constance e il team scoprono nell'Amazzonia una specie di ragno sconosciuta con rare proprietà curative, poi rubata da Ezekiel¦¦
+d-mw-why¦confermata¦Plot: Cassie scopre che la madre cercava il ragno per salvarla dalla miastenia grave, poi guarita dal morso¦¦
+d-mw-betray¦confermata¦Plot: Ezekiel Sims, assunto come protezione, tradisce la squadra, spara a Constance e fugge con il ragno¦¦
+d-mw-job¦confermata¦Plot: trent'anni dopo Cassie lavora come paramedica a New York con Ben Parker e O'Neil¦¦
+d-mw-vision¦confermata¦Plot: dopo essere caduta in acqua con un'esperienza di pre-morte e rianimata da Ben, Cassie inizia ad avere visioni¦¦
+d-mw-girls¦confermata¦Plot: Ezekiel raccoglie informazioni su tre ragazze, Julia Cornwall, Anya Corazón e Mattie Franklin, e Cassie le protegge¦¦
+d-mw-hunt¦confermata¦Plot: le visioni di Ezekiel lo convincono che le tre ragazze siano destinate a ucciderlo¦¦
+d-mw-station¦confermata¦Plot: Cassie interviene per fermare l'agguato di Ezekiel alle ragazze alla Grand Central Terminal¦¦
+d-mw-ben¦confermata¦Plot e Cast: Ben Parker è il collega e partner paramedico di Cassie e la rianima dopo la caduta in acqua¦¦
+d-mw-santiago¦confermata¦Plot: in Perù Santiago sottopone Cassie a un rituale che separa l'anima dal corpo¦¦
+d-mw-factory¦confermata¦Plot: il gruppo attira Ezekiel in una fabbrica di fuochi d'artificio abbandonata e vi piazza trappole¦¦
+d-mw-ezekiel-death¦confermata¦Plot: Cassie attira Ezekiel nell'ultima trappola, che lo schiaccia mortalmente¦¦
+d-mw-end¦confermata¦Plot: dopo l'incidente con il fuoco d'artificio Cassie si risveglia cieca e paraplegica, ma vede il futuro più chiaramente¦¦
+d-mw-merced¦confermata¦Cast: Isabela Merced interpreta Anya Corazón¦¦
+c8-mw-sorte-constance¦confermata¦Plot: Constance, ferita da Ezekiel e morsa da un ragno dalla tribù, muore poco dopo aver dato alla luce Cassandra¦¦
+c8-mw-ezekiel-poteri¦confermata¦Plot: Ezekiel ha una precognizione limitata e abilità fisiche potenziate¦¦
+c8-mw-taxi¦confermata¦Plot: Cassie ruba un taxi e porta le ragazze fuori città, nascondendole in una foresta vicina¦¦
+c8-mw-diner¦confermata¦Plot: le ragazze ignorano Cassie e vanno in un diner dove Ezekiel le trova¦¦
+c8-mw-appunti¦confermata¦Plot: nell'appartamento Cassie trova gli appunti della madre su identità e poteri di Ezekiel¦¦
+c8-mw-santiago-chi¦confermata¦Cast: Santiago è il capo di Las Arañas, tribù segreta della giungla peruviana, che tentò di salvare Constance¦¦
+c8-mw-mary¦confermata¦Plot: la cognata incinta di Ben, Mary, entra in travaglio prima del previsto e lui la porta in ospedale con le ragazze¦¦
+c8-mw-elicottero¦confermata¦Plot: nella fabbrica Ezekiel distrugge l'elicottero di evacuazione medica, poi separa le ragazze¦¦
+c8-mw-fuoco¦confermata¦Plot: un fuoco d'artificio acceso colpisce Cassie in faccia ferendola gravemente; le ragazze la salvano¦¦
+c8-mw-promessa¦confermata¦Plot: Cassie assicura alle ragazze che le farà da mentore nei loro futuri ruoli quando sarà il momento¦¦
+c8-mw-peter¦confermata¦Plot e Cast: mentre Cassie è in ospedale Mary partorisce il figlio Peter Parker¦¦
+c8-mw-trappole¦confermata¦Plot: il gruppo prepara trappole per disorientare Ezekiel nella fabbrica¦¦
+c8-mw-rituale¦confermata¦Plot: nel rituale Cassie vive un piano superiore di coscienza dove tutto è connesso e ogni futuro possibile è visibile¦¦
+c8-mw-queens¦confermata¦Plot: dopo l'incidente con il taxi Cassie porta le ragazze a Queens, a casa di Ben¦¦
+w3b-mw-visions¦confermata¦Plot: dopo il quasi annegamento Cassie ha visioni che prima scambia per déjà vu e poi capisce di vedere il futuro¦¦
+w3b-mw-guide¦confermata¦Plot: dopo la separazione delle ragazze Cassie usa i suoi poteri per guidarle al sicuro e poi attira Ezekiel nella trappola¦¦
+w3b-mw-ambulance¦confermata¦Plot: quando Ezekiel le intercetta di nuovo Cassie salva le ragazze con un'ambulanza, mentre Ben e Mary raggiungono l'ospedale¦¦
+w3b-mw-taunt¦confermata¦Plot: nella fabbrica Ezekiel provoca Cassie ricordandole la morte di Constance¦¦
+w3b-mw-resp¦confermata¦Plot: Santiago dice a Cassie che accettare la propria responsabilità può sbloccare il suo vero potere¦¦
+w3b-mw-anya¦confermata¦Cast: Anya Corazón vive sola dopo la deportazione del padre¦¦
+w3b-mw-mattie¦confermata¦Cast: Mattie Franklin viene da una famiglia ricca ma con genitori assenti¦¦
+w3b-mw-2003¦confermata¦Plot e Production: il prologo è del 1973, trent'anni dopo siamo nel 2003, anno di ambientazione del film¦¦
+w3b-mw-nsa¦confermata¦Cast: Jill Hennessy interpreta un'agente dell'NSA sedotta e uccisa da Ezekiel¦¦
+c8-mw-oneil¦correggere¦Plot: Cassie non riesce a impedire la morte di O'Neil e capisce di vedere il futuro, ma la fonte non dice che avvenga durante una chiamata di emergenza¦¦Q¦Che cosa accade a O'Neil nel corso del film?
+w3b-mw-amaria¦correggere¦Cast: Amaria è un'abile hacker e assistente di ricerca di Ezekiel; la spiegazione aggiunge un ruolo con le ragazze non sostenuto dalla fonte¦¦EX¦Amaria è l'hacker e assistente di ricerca di Ezekiel Sims.
+w3b-mw-constance¦ritirare¦Duplicato concettuale di d-mw-why (stesso motivo per cui la madre cercava il ragno: salvare Cassie dalla miastenia grave)¦¦
+c5-xm2-alkali¦confermata¦Plot: Logan esplora un'installazione militare abbandonata ad Alkali Lake, in Alberta, senza trovare indizi¦¦
+c5-xm2-jean-visioni¦confermata¦Plot: Jean Grey ha premonizioni e fatica a concentrarsi perché i poteri sono sempre più difficili da controllare¦¦
+c5-xm2-rintraccia¦confermata¦Plot: Xavier rintraccia Nightcrawler con Cerebro, poi Jean e Tempesta lo recuperano¦¦
+c5-xm2-stryker-presidente¦confermata¦Plot: Stryker si rivolge al Presidente e ottiene l'approvazione per indagare sulla scuola di Xavier dopo l'attacco¦¦
+c5-xm2-colossus¦confermata¦Plot: durante l'invasione Colossus guida gli studenti rimasti in salvo mentre Logan, Rogue, Iceman e Pyro fuggono¦¦
+c5-xm2-yuriko¦confermata¦Plot: l'assistente di Stryker Yuriko Oyama cattura Ciclope e Xavier¦¦
+c5-xm2-boston¦confermata¦Plot: Logan, Rogue, Iceman e Pyro vanno a trovare la famiglia di Iceman a Boston¦¦
+c5-xm2-fratello¦confermata¦Plot: il fratello di Iceman, scoperto che è un mutante, chiama la polizia¦¦
+c5-xm2-rogue-pyro¦confermata¦Plot: Rogue assorbe i poteri di Pyro e li usa per spegnere il fuoco, poi arriva il jet con Tempesta, Jean e Nightcrawler¦¦
+c5-xm2-caccia¦confermata¦Plot: l'X-Jet è attaccato da caccia e abbattuto durante il ritorno alla villa¦¦
+c5-xm2-nightcrawler-rogue¦confermata¦Plot: Rogue è risucchiata fuori dal jet ma viene salvata da Nightcrawler¦¦
+c5-xm2-jason¦confermata¦Plot: Stryker ha un figlio mutante, Jason, che controlla le menti e serve a costringere Xavier¦¦
+c5-xm2-cerebro-due¦confermata¦Plot: Magneto spiega che Stryker ha costruito un secondo Cerebro per uccidere ogni mutante per via telepatica¦¦
+c5-xm2-casa-bianca¦confermata¦Plot: Stryker aveva usato i poteri di Jason su Nightcrawler per fargli attaccare la Casa Bianca e giustificare l'invasione¦¦
+c5-xm2-evasione¦confermata¦Plot: la mutaforma Mystique aiuta Magneto a evadere e trova gli schemi di Cerebro¦¦
+c5-xm2-schemi¦confermata¦Plot: durante la fuga di Magneto Mystique trova gli schemi di Cerebro¦¦
+c5-xm2-rivela-logan¦confermata¦Plot: Magneto dice a Logan che Stryker gli ha innestato l'adamantio sulle ossa e ha causato la sua amnesia¦¦
+c5-xm2-base-jean¦confermata¦Plot: leggendo la mente di Nightcrawler Jean scopre la base sotterranea di Stryker in una diga a Alkali Lake¦¦
+c5-xm2-mystique-logan¦confermata¦Plot: sotto le sembianze di Logan Mystique si infiltra nella base di Stryker e fa entrare i mutanti¦¦
+c5-xm2-ciclope-diga¦confermata¦Plot: lo scontro tra Jean e un Ciclope controllato libera lui ma danneggia la diga, che si rompe¦¦
+c5-xm2-mystique-comanda¦confermata¦Plot: Mystique impersona Stryker per comandare Jason, così Xavier può reindirizzare Cerebro sugli umani¦¦
+c5-xm2-tempesta¦confermata¦Plot: Nightcrawler teletrasporta Tempesta in Cerebro, dove crea una tempesta di neve per rompere la concentrazione di Jason¦¦
+c5-xm2-elicottero¦confermata¦Plot: Magneto e Mystique fuggono con Pyro sull'elicottero di Stryker¦¦
+c5-xm2-stryker-fine¦confermata¦Plot: Stryker, incatenato da Logan, muore quando la diga cede¦¦
+c5-xm2-diga-acqua¦confermata¦Plot: l'acqua della diga in rottura si avvicina al jet che fatica a decollare¦¦
+c5-xm2-fenice¦confermata¦Plot: alla fine una forma simile a una fenice emerge dal lago Alkali allagato¦¦
+c5-xm2-file¦confermata¦Plot: a Washington gli X-Men consegnano i file di Stryker al Presidente¦¦
+c5-xm2-messaggio¦confermata¦Plot: Xavier avverte il Presidente che umani e mutanti devono unirsi per la pace¦¦
+c5-xm2-nightcrawler-potere¦confermata¦Plot: Nightcrawler è un mutante che si teletrasporta¦¦
+c5-xm2-pyro-potere¦confermata¦Cast: Pyro può controllare il fuoco, anche se non crearlo¦¦
+c5-xm2-logan-sparato¦confermata¦Plot: a Boston un agente che si sente minacciato spara a Logan¦¦
+w3c-xm2-nightcrawler-contrasto¦confermata¦Cast: Nightcrawler è un mutante tedesco gentile e di forte fede cattolica, ma ha l'aspetto di un demone blu¦¦
+w3c-xm2-visore¦confermata¦Cast: Ciclope emette raggi di forza d'urto incontrollabili e porta un visore per tenerli sotto controllo¦¦
+w3c-xm2-siero¦confermata¦Cast: Stryker ha già sperimentato sui mutanti, Wolverine compreso, e usa un siero per controllarli¦¦
+w3c-xm2-yuriko-unghie¦confermata¦Cast: Yuriko ha lunghe unghie di adamantio e un fattore di guarigione simile a quello di Wolverine¦¦
+w3c-xm2-rogue-distanza¦confermata¦Cast: Rogue assorbe memorie e poteri col tocco, non lo controlla e può uccidere, quindi non può stare vicino alle persone¦¦
+w3c-xm2-famiglia-bobby¦confermata¦Cast: la famiglia di Bobby ignora che sia un mutante e crede frequenti un collegio¦¦
+w3c-xm2-jean-diga¦confermata¦Plot: Jean sgattaiola dal jet per trattenere l'acqua e sollevare il velivolo¦¦
+w3c-xm2-jean-addio¦confermata¦Plot: Jean saluta telepaticamente tramite Xavier mentre le fiamme escono dal suo corpo¦¦
+w3c-xm2-stryker-catena¦confermata¦Plot: Logan insegue Stryker sulla piattaforma per elicotteri e lo incatena al carrello¦¦
+w3c-xm2-fonderia¦confermata¦Plot: Logan trova Stryker in un laboratorio di fusione dell'adamantio e ricorda l'origine del proprio scheletro¦¦
+w3c-xm2-jet-salvato¦confermata¦Plot: dopo l'abbattimento Magneto controlla il jet e salva tutti dallo schianto¦¦
+w3c-xm2-colossus-metallo¦confermata¦Cast: Colossus può trasformare il proprio corpo in metallo e ha solo un cameo¦¦
+w3c-xm2-pyro-limite¦correggere¦Cast: Pyro controlla il fuoco ma non può crearlo (risposta corretta); la spiegazione sulla fiamma accesa a Boston non è sostenuta dalla fonte¦¦EX¦Pyro è un mutante che può controllare il fuoco, ma non crearlo.
+w3c-xm2-magneto-visione¦correggere¦Cast: Magneto crede nella superiorità dei mutanti e in una guerra genetica (risposta corretta); la spiegazione causale sulla prigione di plastica non è sostenuta dalla fonte¦¦EX¦Magneto, un tempo alleato di Xavier, ritiene ora i mutanti superiori agli umani.

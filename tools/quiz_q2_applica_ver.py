@@ -9,13 +9,13 @@ S = '¦'
 def rd(p): return [l.rstrip('\n') for l in open(p, encoding='utf-8')] if os.path.exists(p) else []
 def main(scrivi):
     ass = {}
-    for p in glob.glob(D + '/assegnazioni/ass_i*.tsv'):
+    for p in glob.glob(D + '/assegnazioni/ass_[idc]*.tsv'):
         for l in rd(p):
             f = l.split(S)
             if len(f) >= 8: ass[f[0]] = f
     frev = json.load(open(D + '/fonti_rev.json', encoding='utf-8'))
     esiti = collections.defaultdict(list)
-    for p in sorted(glob.glob(D + '/ver/ver_i*.tsv')):
+    for p in sorted(glob.glob(D + '/ver/ver_[idc]*.tsv')):
         for l in rd(p):
             f = l.split(S)
             if len(f) >= 4 and f[1] in ('confermata', 'correggere', 'staging', 'ritirare'): esiti[f[0]].append(f)
@@ -27,6 +27,10 @@ def main(scrivi):
         if not a: manc.append(k); continue
         if e == 'confermata':
             cnt['confermata'] += 1; ev.append(S.join([k, rows[0][2].replace(S, ' ')]))
+            f2 = rows[0][3].strip() if len(rows[0]) > 3 else ''
+            u = f2.split()[0] if f2 else ''
+            if u.startswith('https://') and not any(b in u.lower() for b in ('wikipedia.', 'fandom.', 'marvel.com', 'wikia.', 'wikimedia.', 'behindthevoiceactors', 'spoiler', 'whatsafter', 'imdb.', 'reddit.', 'tvtropes', 'blogspot', 'awn.com', 'theplaylist')):
+                ver.append(S.join([k, 'verificata', f2.replace(S, ' ')])); cnt['verificata_seconda_fonte'] += 1; continue
             pg = frev.get(a[1], [])
             if pg:
                 x = pg[1] if (k.startswith(('ep-', 'w3ep-')) and len(pg) > 1) else pg[0]
