@@ -1,0 +1,212 @@
+S1¦Peter Parker¦personaggio¦ha-potere¦Sensi potenziati¦potere¦Dopo il morso Peter sviluppa sensi più acuti, insieme a forza, agilità e velocità
+S1¦Peter Parker¦personaggio¦ha-potere¦Forza sovrumana¦potere¦Il morso del ragno gli conferisce una forza superiore alla norma
+S1¦Peter Parker¦personaggio¦ha-potere¦Velocità sovrumana¦potere¦Tra le abilità acquisite da Peter c'è una velocità fuori dal comune
+S1¦Peter Parker¦personaggio¦ha-potere¦Agilità sovrumana¦potere¦Peter acquisisce un'agilità superiore a quella umana dopo il morso
+S1¦Peter Parker¦personaggio¦ha-potere¦Senso di ragno¦potere¦Il senso di ragno avverte Peter dell'attacco a sorpresa dell'aliante del Goblin
+S1¦Norman Osborn¦personaggio¦crea¦Sostanza potenziante¦artefatto¦Norman sviluppa una sostanza che potenzia le prestazioni per ottenere un contratto militare
+S1¦Norman Osborn¦personaggio¦appartiene-a¦Oscorp¦organizzazione¦Norman è lo scienziato che ha fondato la Oscorp
+S1¦Norman Osborn¦personaggio¦possiede¦Aliante del Goblin¦artefatto¦Il Goblin si serve di un aliante come arma e mezzo di spostamento
+S1¦Green Goblin¦personaggio¦uccide¦Consiglio di Oscorp¦gruppo¦Durante il festival dell'Unity Day il Goblin assassina i membri del consiglio
+S1¦Green Goblin¦personaggio¦scopre¦Identità di Spider-Man¦evento¦A cena Norman nota la ferita di Peter e deduce che è Spider-Man
+S1¦Green Goblin¦personaggio¦rapisce¦Bambini della funivia¦gruppo¦Insieme a Mary Jane cattura una cabina piena di bambini della funivia
+S1¦Green Goblin¦personaggio¦tradisce¦Spider-Man¦personaggio¦Dopo aver chiesto perdono, il Goblin prepara di nascosto l'aliante per infilzare Peter
+S1¦Green Goblin¦personaggio¦distrugge¦Prodotto del rivale di Oscorp¦artefatto¦Norman sabota il test di un prodotto di un concorrente e uccide dei presenti
+S1¦Ben Parker¦personaggio¦parente-di¦Peter Parker¦personaggio¦Ben è lo zio paterno di Peter
+S1¦Ladro d'auto¦personaggio¦uccide¦Ben Parker¦personaggio¦Lo stesso ladro che Peter ha lasciato fuggire uccide zio Ben
+S1¦Spider-Man¦personaggio¦sconfigge¦Ladro d'auto¦personaggio¦Inseguito da Peter, il ladro cade e muore
+S1¦J. Jonah Jameson¦personaggio¦crea¦Nome Green Goblin¦evento¦Jameson conia il nome Green Goblin per l'assassino mascherato
+S1¦J. Jonah Jameson¦personaggio¦nemico-di¦Spider-Man¦personaggio¦Jameson ritiene Spider-Man una minaccia
+S1¦Harry Osborn¦personaggio¦parente-di¦Norman Osborn¦personaggio¦Harry è il figlio di Norman
+S1¦Ragno geneticamente modificato¦artefatto¦causa¦Poteri di Peter Parker¦evento¦Il morso di un ragno geneticamente modificato dà a Peter abilità da ragno
+S1¦Peter Parker¦personaggio¦scopre¦Aderenza alle pareti¦potere¦Il giorno dopo il morso Peter scopre di potersi attaccare alle superfici
+S1¦Peter Parker¦personaggio¦sconfigge¦Lottatore clandestino¦personaggio¦Peter vince l'incontro di lotta clandestino ma viene truffato sul compenso
+S1¦Oscorp¦organizzazione¦contiene¦Mendel Stromm¦personaggio¦Il dottor Stromm è il capo scienziato di Norman
+S1¦Peter Parker¦personaggio¦appartiene-a¦Daily Bugle¦organizzazione¦Jameson assume Peter come fotografo freelance per le immagini di Spider-Man
+S1¦Green Goblin¦personaggio¦nemico-di¦Zia May¦personaggio¦Il Goblin attacca e ferisce zia May
+S1¦Norman Osborn¦personaggio¦uccide¦Scienziato di Oscorp¦personaggio¦Perso il controllo, Norman uccide uno dei suoi scienziati
+S1¦Harry Osborn¦personaggio¦si-allea-con¦Peter Parker¦personaggio¦Harry è il migliore amico di Peter all'inizio del film
+S1¦Spider-Man¦personaggio¦avviene-a¦Ponte di Queensboro¦luogo¦Lo scontro con il Goblin culmina sul ponte di Queensboro
+S2¦Tentacoli meccanici¦artefatto¦contiene¦Intelligenza artificiale¦potere¦I tentacoli sono controllati da un'intelligenza artificiale
+S2¦Chip inibitore¦artefatto¦controlla¦Tentacoli meccanici¦artefatto¦Il chip limita l'intelligenza artificiale dei tentacoli
+S2¦Macchina a fusione¦artefatto¦distrugge¦Chip inibitore¦artefatto¦Il chip viene distrutto nell'incidente della dimostrazione
+S2¦Tentacoli meccanici¦artefatto¦controlla¦Otto Octavius¦personaggio¦Senza il chip i tentacoli influenzano la mente di Octavius
+S2¦Doctor Octopus¦personaggio¦rapisce¦Zia May¦personaggio¦Durante la rapina prende zia May in ostaggio
+S2¦Harry Osborn¦personaggio¦si-allea-con¦Doctor Octopus¦personaggio¦Harry finanzia Octavius in cambio di Spider-Man
+S2¦Harry Osborn¦personaggio¦possiede¦Oscorp¦organizzazione¦Harry guida l'azienda fondata dal padre
+S2¦Doctor Octopus¦personaggio¦distrugge¦Comandi del treno¦artefatto¦Octavius sabota i comandi del treno prima di ritirarsi
+S2¦Peter Parker¦personaggio¦salva¦Passeggeri del treno¦gruppo¦Peter usa tutta la sua forza per fermare il treno
+S2¦Peter Parker¦personaggio¦si-allea-con¦Harry Osborn¦personaggio¦Peter persuade Harry ad aiutarlo a salvare Mary Jane
+S2¦Harry Osborn¦personaggio¦scopre¦Identità di Spider-Man¦evento¦Harry toglie la maschera a Spider-Man e scopre che è Peter
+S2¦Mary Jane Watson¦personaggio¦parente-di¦John Jameson¦personaggio¦Mary Jane si fidanza con John
+S2¦John Jameson¦personaggio¦parente-di¦J. Jonah Jameson¦personaggio¦John è il figlio di Jameson
+S2¦Doctor Octopus¦personaggio¦distrugge¦Macchina a fusione¦artefatto¦Octavius affonda la macchina nella baia
+S2¦Peter Parker¦personaggio¦ha-potere¦Poteri di ragno¦potere¦I poteri di Peter svaniscono per lo stress e poi tornano
+S2¦Norman Osborn¦personaggio¦causa¦Allucinazione di Harry¦evento¦Harry vede il padre nello specchio che chiede vendetta
+S2¦Otto Octavius¦personaggio¦appartiene-a¦Oscorp¦organizzazione¦Octavius è uno scienziato che lavora per conto di Oscorp
+S2¦Doctor Octopus¦personaggio¦si-allea-con¦Harry Osborn¦personaggio¦Octavius consegna Peter a Harry in cambio del trizio
+S2¦Peter Parker¦personaggio¦ama¦Mary Jane Watson¦personaggio¦Peter ammette di amarla ma dice di non poter stare con lei
+S2¦May Parker¦personaggio¦si-allea-con¦Peter Parker¦personaggio¦Zia May lo perdona dopo la confessione sul ruolo nella morte di Ben
+S2¦Mary Jane Watson¦personaggio¦appartiene-a¦Spettacolo teatrale¦evento¦Mary Jane recita in The Importance of Being Earnest
+S2¦Doctor Octopus¦personaggio¦proviene-da¦Magazzino portuale abbandonato¦luogo¦Octavius si rifugia in un magazzino portuale in rovina
+S2¦Tentacoli meccanici¦artefatto¦appartiene-a¦Otto Octavius¦personaggio¦I tentacoli sono fusi al corpo di Octavius
+S2¦Rosie Octavius¦personaggio¦parente-di¦Otto Octavius¦personaggio¦Rosie è la moglie di Otto
+S2¦Harry Osborn¦personaggio¦nemico-di¦Peter Parker¦personaggio¦Harry se la prende con Peter perché non gli svela l'identità di Spider-Man
+S2¦Peter Parker¦personaggio¦salva¦Bambino in un incendio¦personaggio¦Senza poteri Peter salva un bambino da un edificio in fiamme
+S2¦Peter Parker¦personaggio¦appartiene-a¦Columbia University¦organizzazione¦Peter è studente di fisica alla Columbia
+S2¦Doctor Octopus¦personaggio¦rapisce¦Spider-Man¦personaggio¦Octavius cattura il Peter indebolito dopo lo scontro sul treno
+S3¦Simbionte¦artefatto¦controlla¦Peter Parker¦personaggio¦Il simbionte potenzia Peter e ne accresce l'aggressività
+S3¦Peter Parker¦personaggio¦possiede¦Costume nero¦artefatto¦Peter si ritrova con il costume nero e poteri potenziati
+S3¦Simbionte¦artefatto¦trasforma-in¦Venom¦personaggio¦Brock diventa Venom dopo essere stato posseduto dal simbionte
+S3¦Eddie Brock¦personaggio¦possiede¦Simbionte¦artefatto¦Brock diventa il nuovo ospite del simbionte
+S3¦Eddie Brock¦personaggio¦nemico-di¦Spider-Man¦personaggio¦Brock, rivale di Peter al Bugle, si allea contro di lui
+S3¦Peter Parker¦personaggio¦scopre¦Debolezza del simbionte¦evento¦Peter scopre che i suoni metallici indeboliscono il simbionte
+S3¦Peter Parker¦personaggio¦sconfigge¦Simbionte¦artefatto¦Usa tubi metallici per separare il simbionte da Brock
+S3¦Peter Parker¦personaggio¦distrugge¦Simbionte¦artefatto¦Peter lancia una bomba a zucca contro il simbionte
+S3¦Flint Marko¦personaggio¦ha-potere¦Rigenerazione sabbiosa¦potere¦Dopo l'incidente Marko può ricomporre il corpo a volontà
+S3¦Sandman¦personaggio¦uccide¦Ben Parker¦personaggio¦Marko è il vero assassino dello zio Ben
+S3¦Sandman¦personaggio¦nemico-di¦Spider-Man¦personaggio¦Sandman affronta Spider-Man dopo una rapina a un furgone
+S3¦Sandman¦personaggio¦si-allea-con¦Venom¦personaggio¦Marko e Brock uniscono le forze contro Spider-Man
+S3¦Sandman¦personaggio¦rapisce¦Mary Jane Watson¦personaggio¦Brock e Marko rapiscono Mary Jane
+S3¦Peter Parker¦personaggio¦sconfigge¦Sandman¦personaggio¦Peter lo fa diventare fango con l'acqua di un tubo
+S3¦Peter Parker¦personaggio¦scopre¦Punto debole di Sandman¦evento¦Peter capisce che l'acqua indebolisce Sandman
+S3¦Peter Parker¦personaggio¦salva¦Gwen Stacy¦personaggio¦Peter la salva dalla caduta da un grattacielo
+S3¦George Stacy¦personaggio¦scopre¦Assassino di Ben¦evento¦Il capitano Stacy rivela che il vero assassino è Marko
+S3¦Harry Osborn¦personaggio¦trasforma-in¦New Goblin¦personaggio¦Harry usa la tecnologia del padre per diventare il New Goblin
+S3¦Harry Osborn¦personaggio¦possiede¦Gas potenziante¦artefatto¦Harry usa il gas potenziante del padre
+S3¦Harry Osborn¦personaggio¦possiede¦Aliante del Goblin¦artefatto¦Harry si serve della tecnologia e dell'aliante del Goblin
+S3¦Harry Osborn¦personaggio¦ama¦Mary Jane Watson¦personaggio¦Harry bacia Mary Jane
+S3¦Mary Jane Watson¦personaggio¦appartiene-a¦Jazz club¦luogo¦Mary Jane lavora in un jazz club
+S3¦Bernard Houseman¦personaggio¦scopre¦Innocenza di Spider-Man¦evento¦Il maggiordomo rivela a Harry che Spider-Man non uccise Norman
+S3¦Norman Osborn¦personaggio¦causa¦Allucinazione di Harry¦evento¦Un'allucinazione del padre induce Harry a recuperare la memoria
+S3¦Harry Osborn¦personaggio¦scopre¦Sua amnesia¦evento¦Cade dall'aliante e perde parte della memoria
+S3¦Flint Marko¦personaggio¦ama¦Penny Marko¦personaggio¦Marko agisce per aiutare la figlia malata
+S3¦Eddie Brock¦personaggio¦appartiene-a¦Daily Bugle¦organizzazione¦Brock era fotografo rivale di Peter
+S3¦J. Jonah Jameson¦personaggio¦tradisce¦Eddie Brock¦personaggio¦Jameson licenzia Brock
+S3¦J. Jonah Jameson¦personaggio¦mentore-di¦Peter Parker¦personaggio¦Jameson promuove Peter a fotografo di ruolo
+S3¦Curt Connors¦personaggio¦mentore-di¦Peter Parker¦personaggio¦Connors è professore di fisica di Peter
+S3¦Gwen Stacy¦personaggio¦alleato-di¦Peter Parker¦personaggio¦Gwen è compagna di laboratorio di Peter
+TA1¦Curt Connors¦personaggio¦crea¦Siero rigenerante¦artefatto¦Connors lavora a un siero per far ricrescere gli arti usando DNA di lucertola
+TA1¦Curt Connors¦personaggio¦ha-potere¦Rigenerazione degli arti¦potere¦Dopo il test su di sé il suo braccio amputato ricresce
+TA1¦Siero rigenerante¦artefatto¦trasforma-in¦Lizard¦personaggio¦Il siero trasforma Connors in un mostro rettiliano
+TA1¦Lizard¦personaggio¦possiede¦Agente chimico¦artefatto¦Il Lizard prepara un agente biochimico da liberare
+TA1¦Agente chimico¦artefatto¦trasforma-in¦Abitanti di New York¦gruppo¦Avrebbe trasformato tutti gli abitanti in ibridi rettiliani
+TA1¦Antidoto¦artefatto¦trasforma-in¦Curt Connors¦personaggio¦L'antidoto cura Connors e le sue vittime
+TA1¦Peter Parker¦personaggio¦crea¦Costume di Spider-Man¦artefatto¦Peter crea maschera con lenti gialle e tuta in spandex
+TA1¦Peter Parker¦personaggio¦possiede¦Algoritmo del decadimento¦artefatto¦Peter trova nelle carte del padre il pezzo mancante della ricerca
+TA1¦Ragno geneticamente modificato¦artefatto¦causa¦Poteri di Peter Parker¦evento¦Il morso di un ragno modificato gli dà abilità da ragno
+TA1¦Peter Parker¦personaggio¦scopre¦Valigetta del padre¦artefatto¦Peter trova la valigetta del padre
+TA1¦Ben Parker¦personaggio¦parente-di¦Richard Parker¦personaggio¦Ben è il fratello di Richard
+TA1¦Ladro armato¦personaggio¦uccide¦Ben Parker¦personaggio¦Un ladro uccide Ben mentre cerca Peter
+TA1¦Rajit Ratha¦personaggio¦appartiene-a¦Oscorp¦organizzazione¦Ratha è dirigente Oscorp superiore di Connors
+TA1¦Curt Connors¦personaggio¦appartiene-a¦Oscorp¦organizzazione¦Connors è scienziato Oscorp
+TA1¦Gwen Stacy¦personaggio¦appartiene-a¦Oscorp¦organizzazione¦Gwen è stagista Oscorp
+TA1¦Lizard¦personaggio¦scopre¦Identità di Spider-Man¦evento¦Connors scopre che Peter è Spider-Man
+TA1¦George Stacy¦personaggio¦scopre¦Identità di Spider-Man¦evento¦Stacy scopre la doppia identità di Peter
+TA1¦George Stacy¦personaggio¦salva¦Spider-Man¦personaggio¦Stacy lo lascia andare contro Connors
+TA1¦George Stacy¦personaggio¦parente-di¦Gwen Stacy¦personaggio¦Stacy è il padre di Gwen
+TA1¦Gwen Stacy¦personaggio¦ama¦Peter Parker¦personaggio¦Gwen ricambia i sentimenti di Peter
+TA1¦Peter Parker¦personaggio¦scopre¦Piano del Lizard¦evento¦Peter scopre il piano nelle fogne
+TA1¦Lizard¦personaggio¦proviene-da¦Fogne¦luogo¦Connors ha un laboratorio improvvisato nelle fogne
+TA1¦Peter Parker¦personaggio¦salva¦Abitanti di New York¦gruppo¦Peter disperde l'antidoto
+TA1¦Peter Parker¦personaggio¦appartiene-a¦Midtown Science High School¦organizzazione¦Peter frequenta Midtown Science High School
+TA1¦Flash Thompson¦personaggio¦nemico-di¦Peter Parker¦personaggio¦Flash è un bullo secondo la trama del film
+TA1¦Mary Parker¦personaggio¦parente-di¦Peter Parker¦personaggio¦Mary è la madre di Peter
+TA1¦Richard Parker¦personaggio¦proviene-da¦Oscorp¦organizzazione¦Richard è un ex scienziato Oscorp
+TA2¦Max Dillon¦personaggio¦ha-potere¦Elettrocinesi¦potere¦Max ottiene poteri elettrici
+TA2¦Electro¦personaggio¦causa¦Blackout a Times Square¦evento¦Electro provoca un blackout
+TA2¦Electro¦personaggio¦nemico-di¦Spider-Man¦personaggio¦Electro affronta Spider-Man
+TA2¦Peter Parker¦personaggio¦sconfigge¦Electro¦personaggio¦Peter e Gwen sovraccaricano Electro
+TA2¦Electro¦personaggio¦si-allea-con¦Harry Osborn¦personaggio¦Electro accetta di aiutare Harry
+TA2¦Harry Osborn¦personaggio¦crea¦Armatura del Goblin¦artefatto¦Harry indossa un'armatura armata
+TA2¦Harry Osborn¦personaggio¦possiede¦Aliante meccanizzato¦artefatto¦Harry arriva su un aliante meccanico
+TA2¦Harry Osborn¦personaggio¦trasforma-in¦Green Goblin¦personaggio¦Il veleno trasforma Harry
+TA2¦Harry Osborn¦personaggio¦scopre¦Identità di Spider-Man¦evento¦Harry scopre che Peter è Spider-Man
+TA2¦Harry Osborn¦personaggio¦nemico-di¦Spider-Man¦personaggio¦Harry giura vendetta
+TA2¦Harry Osborn¦personaggio¦possiede¦Oscorp¦organizzazione¦Harry eredita Oscorp
+TA2¦Norman Osborn¦personaggio¦parente-di¦Harry Osborn¦personaggio¦Norman è il padre di Harry
+TA2¦Peter Parker¦personaggio¦nemico-di¦Harry Osborn¦personaggio¦Peter rifiuta di dare il sangue
+TA2¦Donald Menken¦personaggio¦appartiene-a¦Oscorp¦organizzazione¦Menken è vicepresidente di Oscorp
+TA2¦Aleksei Sytsevich¦personaggio¦possiede¦Armatura elettromeccanica¦artefatto¦Sytsevich indossa un'armatura
+TA2¦Harry Osborn¦personaggio¦alleato-di¦Gustav Fiers¦personaggio¦Fiers è l'associato di Harry
+TA2¦Richard Parker¦personaggio¦parente-di¦Peter Parker¦personaggio¦Richard è padre di Peter
+TA2¦Richard Parker¦personaggio¦scopre¦Piano di Norman¦evento¦Richard rifiuta le armi biogenetiche
+TA2¦Assassino del jet¦personaggio¦uccide¦Richard Parker¦personaggio¦L'assassino dirotta il jet
+TA2¦Gwen Stacy¦personaggio¦scopre¦Borsa di Oxford¦evento¦Gwen ottiene la borsa di studio
+TA2¦Max Dillon¦personaggio¦proviene-da¦Ravencroft Institute¦luogo¦Max è rinchiuso a Ravencroft
+TA2¦Harry Osborn¦personaggio¦proviene-da¦Ravencroft Institute¦luogo¦Harry è rinchiuso a Ravencroft
+TA2¦Peter Parker¦personaggio¦appartiene-a¦Daily Bugle¦organizzazione¦Peter vende le foto secondo la trama del film
+TA2¦Peter Parker¦personaggio¦sconfigge¦Aleksei Sytsevich¦personaggio¦Peter cattura Sytsevich
+TA2¦Felicia Hardy¦personaggio¦alleato-di¦Harry Osborn¦personaggio¦Felicia è fedele a Harry
+S1¦Peter Parker¦personaggio¦ha-potere¦Ragnatele dai polsi¦potere¦Peter produce ragnatele organiche che escono dai polsi dopo la mutazione
+S1¦Norman Osborn¦personaggio¦nemico-di¦Consiglio di Oscorp¦gruppo¦Il consiglio vuole estromettere Norman e vendere la società
+S1¦Peter Parker¦personaggio¦nemico-di¦Green Goblin¦personaggio¦Peter rifiuta l'offerta del Goblin e i due si scontrano
+S1¦Green Goblin¦personaggio¦causa¦Ricovero di zia May¦evento¦L'attacco del Goblin porta zia May in ospedale
+S1¦Green Goblin¦personaggio¦possiede¦Funivia di Roosevelt Island¦artefatto¦Il Goblin cattura una cabina della funivia di Roosevelt Island
+S1¦Spider-Man¦personaggio¦sconfigge¦Aliante del Goblin¦artefatto¦Avvertito dal senso di ragno, Peter schiva l'aliante che colpisce Norman
+S1¦Harry Osborn¦personaggio¦scopre¦Corpo di Norman¦evento¦Harry affronta Peter che riporta il corpo del padre a casa Osborn
+S1¦Green Goblin¦personaggio¦distrugge¦Spider-Man¦personaggio¦Dopo aver colpito Peter in un edificio abbandonato, il Goblin lo picchia brutalmente
+S1¦J. Jonah Jameson¦personaggio¦possiede¦Daily Bugle¦organizzazione¦Jameson è l'editore del Daily Bugle e assume Peter
+S1¦Peter Parker¦personaggio¦crea¦Costume di Spider-Man¦artefatto¦Dopo il diploma Peter indossa un costume e adotta l'alias di Spider-Man
+S1¦Mary Jane Watson¦personaggio¦scopre¦Attrazione per Spider-Man¦evento¦In ospedale confida a Peter la sua infatuazione per Spider-Man
+S1¦Norman Osborn¦personaggio¦causa¦Morte di uno scienziato¦evento¦Fuori controllo, Norman uccide uno dei suoi scienziati
+S1¦Harry Osborn¦personaggio¦appartiene-a¦Famiglia Osborn¦gruppo¦Harry è il figlio e l'erede di Norman Osborn
+S1¦Peter Parker¦personaggio¦scopre¦Poteri da ragno¦evento¦Il giorno dopo il morso Peter si accorge delle nuove abilità
+S2¦Otto Octavius¦personaggio¦crea¦Reazione di fusione¦evento¦Nella dimostrazione pubblica la reazione di fusione diventa instabile
+S2¦Doctor Octopus¦personaggio¦possiede¦Laboratorio nel magazzino¦luogo¦Octavius ricostruisce il progetto in un magazzino portuale in rovina
+S2¦Doctor Octopus¦personaggio¦uccide¦Équipe chirurgica¦gruppo¦Sotto l'influenza dei tentacoli uccide i chirurghi dell'ospedale
+S2¦Peter Parker¦personaggio¦scopre¦Perdita dei poteri¦evento¦Peter vede svanire i suoi poteri sotto stress ed esaurimento
+S2¦Peter Parker¦personaggio¦tradisce¦Zia May¦personaggio¦Peter confessa a zia May il proprio ruolo nella morte dello zio
+S2¦Mary Jane Watson¦personaggio¦tradisce¦John Jameson¦personaggio¦Mary Jane abbandona la cerimonia nuziale con John per raggiungere Peter
+S2¦Mary Jane Watson¦personaggio¦scopre¦Identità di Spider-Man¦evento¦Mary Jane viene a sapere che Peter è Spider-Man
+S2¦Peter Parker¦personaggio¦nemico-di¦Tentacoli meccanici¦artefatto¦Nello scontro Peter affronta i tentacoli di Doc Ock
+S2¦Harry Osborn¦personaggio¦scopre¦Attrezzatura del Goblin¦artefatto¦Rotto lo specchio, Harry trova l'equipaggiamento abbandonato del Goblin
+S2¦Harry Osborn¦personaggio¦alleato-di¦Peter Parker¦personaggio¦Harry accetta di aiutare Peter a trovare Octavius
+S2¦Peter Parker¦personaggio¦salva¦Mary Jane Watson¦personaggio¦Peter la salva dopo che Octavius l'aveva rapita
+S2¦Peter Parker¦personaggio¦nemico-di¦Doctor Octopus¦personaggio¦Spider-Man affronta Doc Ock sulla metropolitana
+S2¦May Parker¦personaggio¦scopre¦Ruolo di Peter nella morte di Ben¦evento¦Dopo lo shock iniziale zia May perdona Peter
+S2¦Peter Parker¦personaggio¦proviene-da¦Columbia University¦organizzazione¦Peter studia fisica alla Columbia e fatica a conciliare gli impegni
+S2¦Mary Jane Watson¦personaggio¦appartiene-a¦Cast di The Importance of Being Earnest¦gruppo¦Mary Jane recita nello spettacolo teatrale
+S3¦Peter Parker¦personaggio¦scopre¦Debolezza dei suoni metallici¦evento¦Nella chiesa Peter scopre che i metalli vibranti indeboliscono il simbionte
+S3¦Flint Marko¦personaggio¦scopre¦Potere della sabbia¦evento¦Dopo la caduta nell'acceleratore Marko scopre di poter cambiare forma
+S3¦Flint Marko¦personaggio¦appartiene-a¦Famiglia Marko¦gruppo¦Marko visita la moglie e la figlia prima di fuggire
+S3¦Peter Parker¦personaggio¦scopre¦Verità su Ben¦evento¦Peter apprende che il vero assassino di Ben era Marko
+S3¦George Stacy¦personaggio¦alleato-di¦Peter Parker¦personaggio¦Il capitano Stacy informa Peter e zia May
+S3¦Harry Osborn¦personaggio¦scopre¦Innocenza di Spider-Man¦evento¦Il maggiordomo gli rivela che Peter non ha ucciso Norman
+S3¦Eddie Brock¦personaggio¦crea¦Foto false¦artefatto¦Brock presenta foto false che incolpano Spider-Man
+S3¦Harry Osborn¦personaggio¦causa¦Ferita al volto¦evento¦Una sua bomba a zucca gli sfigura il volto nel combattimento con Peter
+S3¦Harry Osborn¦personaggio¦crea¦Bombe a zucca¦artefatto¦Harry usa bombe a forma di zucca contro Peter
+S3¦Peter Parker¦personaggio¦scopre¦Corruzione del simbionte¦evento¦Al jazz club Peter capisce quanto il simbionte lo corrompa
+S3¦Brock¦personaggio¦alleato-di¦Marko¦personaggio¦Brock e Marko uniscono le forze contro Spider-Man
+S3¦Sandman¦personaggio¦distrugge¦Furgone blindato¦artefatto¦Marko rapina un furgone blindato e combatte Spider-Man
+TA1¦Peter Parker¦personaggio¦scopre¦Algoritmo del decadimento¦evento¦Peter trova nelle carte del padre il pezzo mancante della ricerca di Connors
+TA1¦Peter Parker¦personaggio¦crea¦Formula delle ragnatele¦artefatto¦Peter ricava i lanciaragnatele da una formula sviluppata da Oscorp
+TA1¦Curt Connors¦personaggio¦ha-potere¦Forza da rettile¦potere¦Trasformato in Lizard diventa un mostro rettiliano violento
+TA1¦Rajit Ratha¦personaggio¦nemico-di¦Curt Connors¦personaggio¦Ratha licenzia Connors e decide di provare il siero senza di lui
+TA1¦Curt Connors¦personaggio¦scopre¦Braccio rigenerato¦evento¦Dopo il test su di sé Connors si risveglia con il braccio ricresciuto
+TA1¦Rajit Ratha¦personaggio¦possiede¦Siero rigenerante¦artefatto¦Ratha vuole testare il siero su pazienti di un ospedale per veterani
+TA1¦Lizard¦personaggio¦scopre¦Identità di Peter¦evento¦Connors capisce che Peter è Spider-Man e lo attacca a scuola
+TA1¦Gwen Stacy¦personaggio¦crea¦Antidoto contro l'agente¦artefatto¦Gwen prepara l'antidoto mentre il padre tiene occupato Connors
+TA1¦Peter Parker¦personaggio¦salva¦Vittime del Lizard¦gruppo¦Peter disperde l'antidoto e cura Connors e le sue vittime
+TA1¦George Stacy¦personaggio¦salva¦Peter Parker¦personaggio¦Stacy lascia andare Peter perché fermi Connors
+TA1¦Ben Parker¦personaggio¦mentore-di¦Peter Parker¦personaggio¦Ben è per Peter una figura paterna e lo rimprovera
+TA1¦Peter Parker¦personaggio¦nemico-di¦Criminali della città¦gruppo¦Come Spider-Man Peter cerca i criminali simili all'assassino di Ben
+TA1¦Richard Parker¦personaggio¦possiede¦Valigetta¦artefatto¦La valigetta di Richard spinge Peter verso Oscorp
+TA1¦Connors¦personaggio¦appartiene-a¦Cella della prigione¦luogo¦Nella scena finale Connors parla con un uomo misterioso in cella
+TA1¦Gwen Stacy¦personaggio¦scopre¦Identità di Peter¦evento¦Peter rivela a Gwen di essere Spider-Man e si baciano
+TA2¦Max Dillon¦personaggio¦ha-potere¦Poteri elettrici¦potere¦Dopo l'incidente Max diventa un essere elettrocinetico molto potente
+TA2¦Max Dillon¦personaggio¦proviene-da¦Oscorp¦organizzazione¦Max lavora a Oscorp come ingegnere elettrico
+TA2¦Peter Parker¦personaggio¦distrugge¦Electro¦personaggio¦Peter e Gwen sovraccaricano il corpo di Electro e lo uccidono
+TA2¦Harry Osborn¦personaggio¦possiede¦Armatura armata¦artefatto¦Harry indossa un'armatura con armi e arriva su un aliante meccanizzato
+TA2¦Harry Osborn¦personaggio¦trasforma-in¦Mostro¦personaggio¦Il veleno dei ragni modificati lo muta e ne degrada la sanità mentale
+TA2¦Harry Osborn¦personaggio¦nemico-di¦Donald Menken¦personaggio¦Harry costringe Menken a iniettargli il veleno
+TA2¦Gustav Fiers¦personaggio¦alleato-di¦Harry Osborn¦personaggio¦Fiers esegue gli ordini di Harry a Ravencroft
+TA2¦Harry Osborn¦personaggio¦crea¦Rhino¦personaggio¦Harry fa liberare Sytsevich e gli fa dare armi Oscorp
+TA2¦Richard Parker¦personaggio¦crea¦Video del messaggio¦artefatto¦Richard registra un video per spiegare la sua scomparsa
+TA2¦Peter Parker¦personaggio¦scopre¦Video del padre¦artefatto¦Peter trova il video che spiega la fuga dei genitori
+TA2¦Norman Osborn¦personaggio¦crea¦Armi biogenetiche¦artefatto¦Norman voleva creare armi biogenetiche con Richard
+TA2¦Gwen Stacy¦personaggio¦scopre¦Borsa di studio di Oxford¦evento¦Gwen ottiene la borsa di studio per l'Università di Oxford
+TA2¦Harry Osborn¦personaggio¦scopre¦Identità di Peter¦evento¦Harry arriva alla centrale e scopre che Peter è Spider-Man
+TA2¦Peter Parker¦personaggio¦salva¦Vittime di Electro¦gruppo¦Peter aiuta la polizia ad arrestare Max
+TA1¦Lizard¦personaggio¦nemico-di¦George Stacy¦personaggio¦Il capitano Stacy affronta il Lizard in battaglia per tenerlo occupato
+TA2¦Rhino¦personaggio¦nemico-di¦Spider-Man¦personaggio¦Peter torna in azione come Spider-Man per fermare la rampage di Rhino
+TA2¦Rhino¦personaggio¦proviene-da¦Prigione russa¦luogo¦Sytsevich viene fatto evadere dal carcere dove era rinchiuso

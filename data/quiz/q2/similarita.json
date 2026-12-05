@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "accettate_distinte": 69,
- "domande": 2896,
+ "accettate_distinte": 79,
+ "domande": 3506,
  "A_esatti": [],
  "B_semantici": [],
  "C_concettuali": [],
@@ -9,7 +9,7 @@
   "risposte_ripetute": [
    [
     "magneto",
-    6
+    8
    ],
    [
     "bucky barnes",
@@ -56,21 +56,37 @@
     3
    ],
    [
+    "ghost rider",
+    3
+   ],
+   [
     "eddie brock",
     3
    ],
    [
     "norman osborn",
     3
-   ],
-   [
-    "kingpin",
-    3
    ]
   ],
   "entita_frequenti": [
    [
     "XMN:Logan",
+    104
+   ],
+   [
+    "SPI:Spider",
+    87
+   ],
+   [
+    "ALT:Blade",
+    84
+   ],
+   [
+    "SPI:Peter",
+    83
+   ],
+   [
+    "SPI:Man",
     73
    ],
    [
@@ -78,59 +94,51 @@
     72
    ],
    [
-    "ALT:Blade",
-    63
+    "ALT:Fantastic Four",
+    69
+   ],
+   [
+    "XMN:Wade",
+    68
    ],
    [
     "MCU:Peter",
     53
    ],
    [
-    "SPI:Peter",
-    52
-   ],
-   [
     "MCU:Tony",
     50
    ],
    [
-    "ALT:Fantastic Four",
+    "XMN:Xavier",
     47
    ],
    [
-    "XMN:Wade",
-    43
+    "SPI:Venom",
+    40
+   ],
+   [
+    "XMN:Men",
+    40
+   ],
+   [
+    "ALT:Ghost Rider",
+    36
    ],
    [
     "MCU:Scott",
     36
-   ],
-   [
-    "SPI:Spider",
-    36
-   ],
-   [
-    "XMN:Xavier",
-    36
-   ],
-   [
-    "MCU:Steve",
-    34
-   ],
-   [
-    "MCU:Loki",
-    33
-   ],
-   [
-    "MCU:Strange",
-    33
-   ],
-   [
-    "SPI:Man",
-    30
    ]
   ],
   "opere_sbilanciate": [
+   [
+    "SX",
+    89
+   ],
+   [
+    "BL",
+    87
+   ],
    [
     "AS",
     84
@@ -140,43 +148,29 @@
     81
    ],
    [
-    "BL",
-    66
+    "FF",
+    78
    ],
    [
     "AN2",
     63
    ],
    [
-    "FF",
+    "AX",
     56
    ],
    [
     "JJ",
     56
-   ],
-   [
-    "IM1",
-    52
-   ],
-   [
-    "AN1",
-    49
    ]
   ]
  },
- "E_inverse": [
-  {
-   "a": "Q2-ALT-3d386ad6",
-   "b": "Q2-ALT-6935190a",
-   "opera": "FF"
-  }
- ],
+ "E_inverse": [],
  "sintesi": {
   "A": 0,
   "B_bloccanti": 0,
   "B_dubbi": 0,
   "C": 0,
-  "E": 1
+  "E": 0
  }
 }

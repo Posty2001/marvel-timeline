@@ -67,6 +67,7 @@ def analizza(qs):
             if len(f) >= 3 and not l.startswith('#'): okp.add(frozenset((f[0], f[1])))
     ok = lambda x: frozenset((tag.get(x['a']), tag.get(x['b']))) in okp
     acc = sum(1 for x in B + C if ok(x)); B = [x for x in B if not ok(x)]; C = [x for x in C if not ok(x)]
+    E = [x for x in E if not ok(x)]  # E: coppie esaminate e motivate in similarita_ok.tsv
     return dict(schema=1, accettate_distinte=acc, domande=n, A_esatti=A, B_semantici=B, C_concettuali=C, D_concentrazione=D, E_inverse=E,
                 sintesi=dict(A=len(A), B_bloccanti=sum(1 for x in B if x['livello'] == 'bloccante'), B_dubbi=sum(1 for x in B if x['livello'] == 'dubbio'), C=len(C), E=len(E)))
 if __name__ == '__main__':

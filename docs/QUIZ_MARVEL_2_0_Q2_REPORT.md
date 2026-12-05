@@ -1,27 +1,31 @@
-# Quiz Marvel 2.0 — Q2 «Database Expansion Quiz» · Report cumulativo (04/12, ciclo pipeline parallela)
+# Quiz Marvel 2.0 — Q2 «Database Expansion Quiz» · Report cumulativo (aggiornato 05/12, ciclo W3)
 
 **Stato: Q2 NON COMPLETATA, NON approvata.** Obiettivi invariati: 3.100+ domande editoriali, 5.000+ concetti distinti, 10.000+ fatti verificati, 500+ profili a indizi. Nessun ZIP/Netlify per questo ciclo (solo repository). Q3 non avviata, motore Quiz e `quiz2/core.js` invariati, Ruota intoccata, budget 0 €.
 
-## Conteggi (da `data/quiz/q2/conteggi.json`, rigenerato con `python3 tools/quiz_q2_build.py --scrivi`)
+## Conteggi (aggiornati 05/12, da `data/quiz/q2/conteggi.json`)
 | Voce | Realizzato | Obiettivo |
 |---|---|---|
-| Domande editoriali | 2896 | 3.100 |
-| Concetti complessivi (domande + soggetti/oggetti dei fatti, senza doppi conteggi) | 5307 | 5.000 |
-| Fatti strutturati **documentati** da fonte singola (NON verificati) | 3487 | 10.000 verificati |
-| Profili a indizi | 341 | 500 |
-Stato di verifica delle domande: documentata 2177, indicata 660, verificata 56, catalogo 3. ID emessi 3029 (ritirati 133, tutti con motivo).
+| Domande editoriali | 3506 | 3.100 (minimo, non un tetto) |
+| Profili a indizi | 564 | 500 |
+| Fatti strutturati documentati da fonte singola (NON verificati) | 4953 | 10.000 verificati |
+| Concetti complessivi (domande + soggetti/oggetti dei fatti) | 6729 | 5.000 distinti giocabili |
+Stato di verifica delle domande: documentata 2632, indicata 807, **verificata 64** (56 di prima + 8 con seconda fonte Britannica/Disney, 05/12), catalogo 3. ID emessi 3648, ritirati 142 (tutti con motivo).
 
 ## Distribuzione per gruppo
-| Gruppo | Domande | Quota approvata | Scarto |
+| Gruppo | Domande | Quota di riferimento | Scarto |
 |---|---|---|---|
 | MCU | 1306 | 1200 | +106 |
-| SPI | 368 | 500 | -132 |
-| XMN | 466 | 500 | -34 |
-| SER | 346 | 350 | -4 |
-| ALT | 189 | 300 | -111 |
+| SPI | 546 | 500 | +46 |
+| XMN | 656 | 500 | +156 |
+| SER | 432 | 350 | +82 |
+| ALT | 345 | 300 | +45 |
 | ANI | 203 | 150 | +53 |
 | FUM | 18 | 100 | -82 |
-MCU e Animazione oltrepassano la quota (non si aggiunge altro); Spider-Man (−132), Alternativi non-MCU (−111), X-Men/Deadpool/Wolverine (−34) e Fumetti (−82, quota non aumentata) restano da completare.
+Le quote sono riferimenti, non tetti: nessuna domanda distinta è stata eliminata per rispettarle. MCU e animazione NON sono stati ampliati nel ciclo W3. Restano sotto: Spider-Man, Alternativi, X-Men e serie; fumetti volutamente marginali (non aumentati).
+
+## Mix tematico (W3)
+Trama 61% (era ~70%), personaggi/motivazioni 19%, poteri/artefatti 11%, varianti/universi 6%, citazioni/scene 2%, produzione/cast 1%. Obiettivo non ancora raggiunto (35/25/20/10/5/5): i lotti W3 hanno prodotto 800+ domande quasi tutte su poteri, motivazioni, collegamenti e scene, ma il blocco MCU (1.306) resta orientato alla trama.
+Difficoltà: **non più forzata**. Rimossa la ridistribuzione euristica del 04/12; distribuzione attuale 1:604 2:1601 3:1247 4:54 (assegnata dagli autori, ancora non una misura reale: la calibrazione sarà con le risposte reali in Q3/Q6). Il test la riporta come informativa.
 
 ## Pipeline (cosa è cambiato)
 1. **Acquisizione per opera** via GitHub Actions (job `quiz-src` in `tmdb-sync.yml`, API ufficiale MediaWiki, Crawl-delay 5 s rispettato, branch dati `quiz-raw`, 0 €): 99 opere (testo) + 786 riassunti per episodio da wikitext (`ep_*.json`). Fonti: SOLO Wikipedia (CC BY-SA 4.0); Fandom/marvel.com/siti con robots non chiaro NON usati. Il robots.txt irraggiungibile non è un'autorizzazione.
@@ -43,3 +47,17 @@ Le 161 erano generate dalle relazioni Atlas; la politica anti-ripetizione (una d
 
 ## Prossimi passi (senza approvazioni intermedie)
 Lotti su Spider-Man (−132), Alternativi (−111), X-Men (−34) e Fumetti (fino a 100); correzione del mix tematico (poteri/artefatti/varianti/citazioni) su tutte le opere; più profili (341→500+); seconda fonte indipendente per promuovere fatti a «verificati»; poi consolidamento Q2 e richiesta di approvazione.
+
+## Ciclo W3 (05/12) — cosa è stato fatto
+- Fonti nuove (Wikipedia API, 0 €): Ghost Rider 2007 e Spirit of Vengeance, Punisher (2004, War Zone), Captain America 1990, Howard the Duck, Man-Thing, Sony's Spider-Man Universe, Legion, The Gifted, Runaways, Cloak & Dagger, Inhumans, Helstrom. Per le serie non-MCU i riassunti per episodio non erano disponibili: coperte solo dal testo delle pagine.
+- 7 autori in parallelo (Spider-Man Raimi/Webb; Sony e Spider-Verse; X-Men; Dark Phoenix/Mutanti/Deadpool; Wolverine e Blade; Ghost Rider/FF/Daredevil/Hulk/altri; serie non-MCU) + 2 autori di profili + 3 verificatori.
+- Profili: 564 (obiettivo 500 raggiunto in conteggio; gli indizi sono derivati dalle evidenze dei fatti, alcuni profili di personaggi minori sono generici e Mobius/Sharon Carter/Darcy Lewis contengono conoscenza generale non verificata riga per riga: da rivedere a campione).
+- **Verifica indipendente**: i 3 verificatori hanno classificato le 660 domande «indicata». Il confronto con la fonte era per parole chiave: NON è stato considerato prova sufficiente per promuovere a «documentata», quindi le «indicata» restano tali. Promosse solo 8 a «verificata» (Wikipedia + seconda fonte indipendente con URL reali: Britannica e sito Disney), applicate 3 correzioni (errata) e 1 correzione trovata da un autore (Juggernaut/Russell); 1 domanda ritirata perché non supportata (cavalieri di Apocalisse). 152 domande risultano «non-supportata» dalla fonte acquisita (da rivedere).
+- Qualità: dedup fatti/profili tra file (163 fatti e 3 profili duplicati rimossi), 8 domande duplicate ritirate, 23 coppie dubbie B esaminate una per una (15 giudicate distinte con motivo in `similarita_ok.tsv`, 8 ritirate), 3 falsi positivi E registrati con motivo (il filtro E ora legge `similarita_ok.tsv`); lint residuo: 4 alternative sproporzionate e 12 opzioni-spia (verificate, non bloccanti).
+- Controlli: similarità A/B/C/E = 0; `tests/q2_test.py` 16 ok, 0 fallimenti.
+
+## Limiti dichiarati
+- 0 fatti verificati su 10.000 (tutti fonte singola); 64 domande verificate.
+- Molti film hanno fonti Wikipedia sintetiche: gli autori hanno scritto meno invece di inventare (alcuni film sotto 15 domande nuove).
+- Il conteggio «concetti» è complessivo (domande + soggetti/oggetti dei fatti), non concetti giocabili distinti verificati.
+- Q3: le estrazioni dovranno bilanciare gli argomenti indipendentemente dalla quantità disponibile (regola registrata, nulla implementato).

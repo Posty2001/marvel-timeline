@@ -1,0 +1,295 @@
+XM1¦Magneto¦personaggio¦crea¦macchina di Magneto¦artefatto¦Costruisce una macchina alimentata dai suoi poteri che genera un campo di radiazioni.
+XM1¦Macchina di Magneto¦artefatto¦trasforma-in¦mutanti¦gruppo¦Il campo di radiazioni induce mutazioni negli esseri umani normali.
+XM1¦Magneto¦personaggio¦rapisce¦Robert Kelly¦personaggio¦La Confraternita porta il senatore Kelly nel rifugio sull'isola per usarlo come cavia.
+XM1¦Magneto¦personaggio¦nemico-di¦Charles Xavier¦personaggio¦Magneto, ex amico di Xavier, ritiene che umani e mutanti non possano convivere.
+XM1¦Cerebro¦artefatto¦appartiene-a¦Charles Xavier¦personaggio¦Il supercomputer amplifica la telepatia di Xavier e localizza i mutanti.
+XM1¦Mystique¦personaggio¦ha-potere¦metamorfosi¦potere¦Mystique imita l'aspetto di altre persone, come Bobby Drake.
+XM1¦Mystique¦personaggio¦si-allea-con¦Magneto¦personaggio¦Fa parte della Confraternita e rapisce Kelly insieme a Toad.
+XM1¦Logan¦personaggio¦possiede¦scheletro di adamantio¦artefatto¦Il suo scheletro è rivestito di adamantio e non ricorda come sia successo.
+XM1¦Rogue¦personaggio¦ha-potere¦assorbimento di poteri e vita¦potere¦Assorbe ricordi, forza vitale e poteri di chi tocca.
+XM1¦Rogue¦personaggio¦scopre¦potere distruttivo¦potere¦A Meridian manda in coma il fidanzato con un bacio.
+XM1¦Ciclope¦personaggio¦salva¦Logan¦personaggio¦Con Tempesta salva Logan e Rogue dall'agguato di Sabretooth.
+XM1¦Ciclope¦personaggio¦sconfigge¦Magneto¦personaggio¦Blocca Magneto mentre Logan distrugge la macchina.
+XM1¦Tempesta¦personaggio¦ha-potere¦controllo del clima¦potere¦Manipola il clima e crea tempeste di fulmini.
+XM1¦Jean Grey¦personaggio¦ha-potere¦telecinesi¦potere¦Ha poteri telepatici e telecinetici.
+XM1¦Bobby Drake¦personaggio¦ha-potere¦controllo del ghiaccio¦potere¦Genera ghiaccio e freddo.
+XM1¦Robert Kelly¦personaggio¦causa¦Mutant Registration Act¦evento¦Cerca di far approvare una legge che obbliga i mutanti a rivelarsi.
+XM1¦Robert Kelly¦personaggio¦trasforma-in¦mutante instabile¦potere¦La macchina gli dà una mutazione che il corpo poi rigetta.
+XM1¦Robert Kelly¦personaggio¦nemico-di¦mutanti¦gruppo¦È un senatore ostile ai mutanti e promuove la registrazione.
+XM1¦Charles Xavier¦personaggio¦crea¦scuola di Xavier¦organizzazione¦Fonda una scuola per mutanti nello stato di New York dove accoglie Logan e Rogue.
+XM1¦Charles Xavier¦personaggio¦controlla¦Sabretooth¦personaggio¦Lo controlla mentalmente finché Magneto minaccia i poliziotti.
+XM1¦Magneto¦personaggio¦proviene-da¦Auschwitz¦luogo¦Nel 1944 viene separato dai genitori ad Auschwitz.
+XM1¦Magneto¦personaggio¦appartiene-a¦prigione di policarbonato¦luogo¦Alla fine è rinchiuso in un complesso di policarbonato.
+XM1¦Statua della Libertà¦luogo¦contiene¦Macchina di Magneto¦artefatto¦La macchina viene piazzata su Liberty Island.
+XM1¦Macchina di Magneto¦artefatto¦avviene-a¦Ellis Island¦luogo¦Il bersaglio è il summit dei leader mondiali sulla vicina Ellis Island.
+XM1¦Logan¦personaggio¦proviene-da¦installazione militare in Canada¦luogo¦Xavier lo porta in un'installazione abbandonata legata al suo passato.
+XM1¦Jean Grey¦personaggio¦alleato-di¦Charles Xavier¦personaggio¦Si unisce agli X-Men guidati da Xavier.
+XM2¦Stryker¦personaggio¦crea¦secondo Cerebro¦artefatto¦Costruisce un secondo Cerebro per uccidere i mutanti per via telepatica.
+XM2¦Stryker¦personaggio¦controlla¦Jason¦personaggio¦Usa suo figlio Jason, che controlla le menti, per costringere Xavier.
+XM2¦Stryker¦personaggio¦controlla¦Nightcrawler¦personaggio¦Usa il potere di Jason su Nightcrawler per l'attacco alla Casa Bianca.
+XM2¦Stryker¦personaggio¦nemico-di¦mutanti¦gruppo¦Pianifica un genocidio dei mutanti con l'aiuto di Xavier e Cerebro.
+XM2¦Stryker¦personaggio¦crea¦scheletro di Logan¦artefatto¦Ha rivestito d'adamantio le ossa di Logan causandogli amnesia.
+XM2¦Stryker¦personaggio¦possiede¦siero di controllo¦artefatto¦Usa un siero per controllare i mutanti su cui ha sperimentato.
+XM2¦Stryker¦personaggio¦rapisce¦Charles Xavier¦personaggio¦Il suo assistente cattura Xavier e Ciclope dopo l'attacco alla scuola.
+XM2¦Stryker¦personaggio¦causa¦attacco alla scuola di Xavier¦evento¦Ottiene dal Presidente il permesso di indagare sulla scuola.
+XM2¦Yuriko Oyama¦personaggio¦ha-potere¦unghie di adamantio¦potere¦Ha lunghe unghie di adamantio e guarigione simile a Logan.
+XM2¦Yuriko Oyama¦personaggio¦alleato-di¦Stryker¦personaggio¦È l'assistente che cattura Ciclope e Xavier.
+XM2¦Logan¦personaggio¦uccide¦Yuriko Oyama¦personaggio¦La uccide nella base sotto la diga.
+XM2¦Logan¦personaggio¦scopre¦origine dello scheletro¦evento¦Nella fonderia di adamantio ricorda dove ha avuto lo scheletro.
+XM2¦Magneto¦personaggio¦si-allea-con¦X-Men¦gruppo¦Si allea con loro contro Stryker.
+XM2¦Magneto¦personaggio¦scopre¦schemi di Cerebro¦artefatto¦Mystique trova gli schemi mentre lo libera.
+XM2¦Mystique¦personaggio¦trasforma-in¦Stryker¦personaggio¦Imita Stryker per comandare Jason.
+XM2¦Jason¦personaggio¦parente-di¦Stryker¦personaggio¦È il figlio di Stryker.
+XM2¦Jean Grey¦personaggio¦scopre¦base di Stryker¦luogo¦Leggendo la mente di Nightcrawler trova la base nella diga.
+XM2¦Jean Grey¦personaggio¦sconfigge¦Ciclope¦personaggio¦Combatte il Ciclope controllato mentalmente e lo libera.
+XM2¦Ciclope¦personaggio¦possiede¦visore¦artefatto¦Il visore tiene sotto controllo i raggi dagli occhi.
+XM2¦Tempesta¦personaggio¦sconfigge¦Jason¦personaggio¦Con una tempesta di neve rompe la sua concentrazione e libera Xavier.
+XM2¦Colossus¦personaggio¦salva¦studenti¦gruppo¦Guida gli studenti in salvo durante l'attacco.
+XM2¦Colossus¦personaggio¦ha-potere¦corpo metallico¦potere¦Può trasformare il corpo in metallo.
+XM2¦Bobby Drake¦personaggio¦parente-di¦famiglia Drake¦gruppo¦La famiglia ignora che sia un mutante, poi lo scopre a Boston.
+XM2¦Cerebro¦artefatto¦contiene¦schemi di Cerebro¦artefatto¦Il secondo Cerebro è costruito da Stryker nella base della diga.
+XM2¦Charles Xavier¦personaggio¦appartiene-a¦X-Men¦gruppo¦Guida la squadra con Logan, Tempesta e altri.
+XM2¦Alkali Lake¦luogo¦contiene¦base di Stryker¦luogo¦La base sotterranea è in una diga del lago Alkali.
+XM2¦Fenice¦potere¦avviene-a¦Alkali Lake¦luogo¦Una forma simile a una fenice si leva dal lago alla fine.
+XM2¦Magneto¦personaggio¦ha-ruolo¦mutante superiore¦potere¦Crede che i mutanti siano superiori e che una guerra sia vicina.
+XM3¦Worthington Labs¦organizzazione¦crea¦cura per il gene X¦artefatto¦Annuncia l'inoculazione che sopprime il gene X.
+XM3¦Cura¦artefatto¦trasforma-in¦umani¦gruppo¦Sopprime i poteri mutanti rendendo chi la riceve privo di abilità.
+XM3¦Cura¦artefatto¦contiene¦genoma di Jimmy¦personaggio¦È creata dal genoma di un giovane mutante di nome Jimmy.
+XM3¦Magneto¦personaggio¦nemico-di¦Worthington Labs¦organizzazione¦Teme che la cura venga usata per sterminare i mutanti.
+XM3¦Magneto¦personaggio¦rapisce¦Jean Grey¦personaggio¦Lascia la casa d'infanzia di Jean insieme alla Fenice.
+XM3¦Magneto¦personaggio¦appartiene-a¦Alcatraz¦luogo¦Attacca Alcatraz per eliminare Jimmy.
+XM3¦Jean Grey¦personaggio¦uccide¦Ciclope¦personaggio¦Lo uccide mentre lo bacia al lago Alkali.
+XM3¦Jean Grey¦personaggio¦trasforma-in¦Fenice¦potere¦Si libera la personalità oscura che Xavier aveva represso.
+XM3¦Jean Grey¦personaggio¦ha-potere¦classe 5¦potere¦È una mutante di classe 5 con poteri potenzialmente illimitati.
+XM3¦Callisto¦personaggio¦ha-potere¦percezione dei mutanti¦potere¦Percepisce i mutanti e i loro poteri.
+XM3¦Callisto¦personaggio¦appartiene-a¦Omega¦gruppo¦Guida gli Omega.
+XM3¦Juggernaut¦personaggio¦ha-potere¦slancio inarrestabile¦potere¦Una volta in movimento è quasi inarrestabile.
+XM3¦Kitty Pryde¦personaggio¦ha-potere¦attraversare la materia¦potere¦Attraversa gli oggetti solidi.
+XM3¦Pyro¦personaggio¦possiede¦accendini ai polsi¦artefatto¦Genera il fuoco tramite accendini montati sui polsi.
+XM3¦Multiple Man¦personaggio¦tradisce¦FBI¦organizzazione¦Le sue copie ingannano le squadre dell'FBI.
+XM3¦Multiple Man¦personaggio¦appartiene-a¦Confraternita dei Mutanti¦gruppo¦Viene liberato da Magneto con altri mutanti.
+XM3¦Kid Omega¦personaggio¦uccide¦Kavita Rao¦personaggio¦La scienziata dei Worthington Labs muore per mano sua.
+XM3¦Warren Worthington II¦personaggio¦parente-di¦Warren Worthington III¦personaggio¦Scopre che suo figlio è un mutante.
+XM3¦Warren Worthington III¦personaggio¦ha-potere¦ali piumate¦potere¦Ha ali con cui può volare.
+XM3¦Rogue¦personaggio¦scopre¦cura¦artefatto¦La prende per poter toccare di nuovo qualcuno.
+XM3¦Rogue¦personaggio¦ama¦Bobby Drake¦personaggio¦Dopo la cura si riavvicina a Bobby.
+XM3¦Psylocke¦personaggio¦ha-potere¦teletrasporto tramite ombre¦potere¦Si teletrasporta attraverso le zone d'ombra.
+XM3¦Tempesta¦personaggio¦ha-ruolo¦preside della scuola¦organizzazione¦Dirige la scuola alla fine del film.
+XM3¦Alcatraz¦luogo¦avviene-a¦battaglia finale¦evento¦Qui si svolge lo scontro finale tra X-Men e Confraternita.
+XM3¦Alkali Lake¦luogo¦contiene¦corpo di Jean Grey¦personaggio¦Logan e Tempesta trovano rocce sospese e gli occhiali di Scott.
+XM3¦Magneto¦personaggio¦ha-potere¦controllo dei metalli¦potere¦Manipola il metallo, come mostra il pezzo di scacchi finale.
+XM3¦Charles Xavier¦personaggio¦appartiene-a¦scuola di Xavier¦organizzazione¦Alla fine sembra ancora vivo in un paziente in coma.
+FC¦Magneto¦personaggio¦uccide¦Sebastian Shaw¦personaggio¦Spinge lentamente la moneta nel cranio di Shaw.
+FC¦Magneto¦personaggio¦ha-potere¦controllo elettromagnetico¦potere¦Manipola i campi elettromagnetici.
+FC¦Magneto¦personaggio¦distrugge¦sottomarino di Shaw¦artefatto¦Lo solleva e lo posa sulla terraferma.
+FC¦Magneto¦personaggio¦salva¦Emma Frost¦personaggio¦La libera dalla prigione nell'ultima scena.
+FC¦Magneto¦personaggio¦tradisce¦Charles Xavier¦personaggio¦Si separa da Xavier dopo il ferimento e parte con Raven e altri.
+FC¦Charles Xavier¦personaggio¦salva¦Magneto¦personaggio¦Lo salva dall'annegamento dopo l'attacco a Shaw.
+FC¦Charles Xavier¦personaggio¦crea¦scuola per mutanti¦organizzazione¦Apre la scuola nella villa di Westchester.
+FC¦Charles Xavier¦personaggio¦tradisce¦Moira MacTaggert¦personaggio¦Le cancella la memoria per tenere segreta la sua posizione.
+FC¦Moira MacTaggert¦personaggio¦ha-ruolo¦agente della CIA¦organizzazione¦Lavora per la CIA.
+FC¦Moira MacTaggert¦personaggio¦causa¦ferita di Xavier¦evento¦Un proiettile da lei sparato, deviato da Erik, colpisce Xavier.
+FC¦Raven¦personaggio¦ha-potere¦metamorfosi¦potere¦Si presenta a Charles con l'aspetto di sua madre.
+FC¦Raven¦personaggio¦ama¦Hank McCoy¦personaggio¦È il suo interesse sentimentale.
+FC¦Raven¦personaggio¦parente-di¦Charles Xavier¦personaggio¦Charles la invita a vivere con lui come sorella.
+FC¦Hank McCoy¦personaggio¦crea¦cura per la mutazione¦artefatto¦Realizza un siero dal DNA di Raven.
+FC¦Hank McCoy¦personaggio¦trasforma-in¦Beast¦personaggio¦Provando la cura gli spunta pelo blu e aspetto leonino.
+FC¦Azazel¦personaggio¦appartiene-a¦Club Infernale¦organizzazione¦Fa parte del gruppo di Shaw.
+FC¦Riptide¦personaggio¦ha-potere¦cicloni¦potere¦Genera cicloni con le mani.
+FC¦Emma Frost¦personaggio¦ha-potere¦corpo di diamante¦potere¦Trasforma il corpo in diamante.
+FC¦Banshee¦personaggio¦ha-potere¦urla ultrasoniche¦potere¦Emette grida sonore usate anche per volare.
+FC¦Darwin¦personaggio¦ha-potere¦evoluzione reattiva¦potere¦Il suo corpo si adatta ai pericoli.
+FC¦Darwin¦personaggio¦appartiene-a¦Division X¦organizzazione¦Viene ucciso da Shaw dopo l'attacco.
+FC¦Havok¦personaggio¦ha-potere¦assorbimento di energia¦potere¦Assorbe energia e la rilascia in esplosioni.
+FC¦Angel Salvadore¦personaggio¦ha-potere¦saliva acida¦potere¦Ha ali da libellula e saliva acida.
+FC¦Division X¦organizzazione¦avviene-a¦attacco di Shaw¦evento¦Shaw, Azazel e Riptide uccidono tutti tranne i mutanti.
+FC¦Colonnello Hendry¦personaggio¦appartiene-a¦Club Infernale¦organizzazione¦Incontra Schmidt a Las Vegas.
+FC¦Colonnello Hendry¦personaggio¦causa¦missili in Turchia¦evento¦Propone di piazzare missili in Turchia.
+FC¦Direttore McCone¦personaggio¦scopre¦esistenza dei mutanti¦evento¦Viene convinto che i mutanti esistono.
+DOFP¦Sentinelle¦artefatto¦contiene¦DNA di Mystique¦artefatto¦Possono adattarsi a ogni potere grazie al suo DNA.
+DOFP¦Bolivar Trask¦personaggio¦nemico-di¦mutanti¦gruppo¦Sperimenta sui mutanti.
+DOFP¦Bolivar Trask¦personaggio¦tradisce¦governo degli Stati Uniti¦organizzazione¦Viene arrestato per vendita di segreti.
+DOFP¦Mystique¦personaggio¦ha-potere¦metamorfosi¦potere¦Si traveste per infiltrarsi.
+DOFP¦Mystique¦personaggio¦scopre¦esperimenti di Trask¦evento¦Scopre gli esperimenti sui mutanti.
+DOFP¦Magneto¦personaggio¦uccide¦Logan¦personaggio¦Lo trafigge con una sbarra e lo getta nel Potomac.
+DOFP¦Magneto¦personaggio¦possiede¦casco anti-telepatia¦artefatto¦Recupera l'elmo per schermarsi da Xavier.
+DOFP¦Magneto¦personaggio¦scopre¦mutazione di Kennedy¦evento¦Rivela che Kennedy era un mutante e voleva salvarlo.
+DOFP¦Logan¦personaggio¦ha-potere¦artigli d'osso¦potere¦Nel 1973 ha artigli d'osso senza adamantio.
+DOFP¦Kitty Pryde¦personaggio¦salva¦Bishop¦personaggio¦Rimanda Bishop nel passato per avvertire il gruppo.
+DOFP¦Charles Xavier¦personaggio¦possiede¦siero¦artefatto¦Il siero gli permette di camminare ma toglie la telepatia.
+DOFP¦Bishop¦personaggio¦ha-potere¦assorbimento di energia¦potere¦Assorbe energia e la rilancia in raffiche cinetiche.
+DOFP¦Blink¦personaggio¦ha-potere¦portali¦potere¦Crea portali per teletrasportarsi.
+DOFP¦Sunspot¦personaggio¦ha-potere¦energia solare¦potere¦Proietta energia solare e fiamme.
+DOFP¦Warpath¦personaggio¦possiede¦coltello bowie¦artefatto¦È un esperto tracciatore con un coltello.
+DOFP¦Hank McCoy¦personaggio¦nemico-di¦Magneto¦personaggio¦Affronta Magneto a Parigi.
+DOFP¦Richard Nixon¦personaggio¦causa¦programma Sentinelle¦evento¦Autorizza il programma dopo l'esposizione dei mutanti.
+DOFP¦Parigi¦luogo¦avviene-a¦accordi di pace¦evento¦Mystique pianifica qui l'omicidio di Trask.
+DOFP¦En Sabah Nur¦personaggio¦ha-ruolo¦capo dei Quattro Cavalieri¦gruppo¦È acclamato dalla folla con i Cavalieri.
+DOFP¦Pentagono¦luogo¦contiene¦Magneto¦personaggio¦Magneto è imprigionato per l'omicidio di Kennedy.
+DOFP¦Stryker¦personaggio¦nemico-di¦mutanti¦gruppo¦È un maggiore che odia i mutanti.
+DOFP¦Sentinelle¦artefatto¦distrugge¦X-Men¦gruppo¦Nel 2023 attaccano il tempio e uccidono molti mutanti.
+APO¦En Sabah Nur¦personaggio¦ha-potere¦telepatia¦potere¦Dispone di telecinesi, telepatia e altri poteri.
+APO¦En Sabah Nur¦personaggio¦trasforma-in¦Tempesta¦personaggio¦Ne potenzia i poteri per convincerla a seguirlo.
+APO¦En Sabah Nur¦personaggio¦trasforma-in¦Psylocke¦personaggio¦Potenzia i suoi poteri.
+APO¦En Sabah Nur¦personaggio¦trasforma-in¦Angel¦personaggio¦Dà ad Angel ali metalliche.
+APO¦En Sabah Nur¦personaggio¦controlla¦Cerebro¦artefatto¦Lo usa per far lanciare gli arsenali nucleari nello spazio.
+APO¦En Sabah Nur¦personaggio¦si-allea-con¦Magneto¦personaggio¦Lo convince ad Auschwitz.
+APO¦En Sabah Nur¦personaggio¦causa¦distruzione globale¦evento¦Con Erik altera il campo magnetico terrestre.
+APO¦Magneto¦personaggio¦tradisce¦En Sabah Nur¦personaggio¦Si ribella con Ororo.
+APO¦Magneto¦personaggio¦uccide¦poliziotti¦gruppo¦Li uccide dopo la morte di moglie e figlia.
+APO¦Magneto¦personaggio¦parente-di¦Peter Maximoff¦personaggio¦Peter è suo figlio biologico.
+APO¦Nina¦personaggio¦ha-potere¦comunicare con gli animali¦potere¦Dimostra il suo potere di fronte alla polizia.
+APO¦Tempesta¦personaggio¦tradisce¦En Sabah Nur¦personaggio¦Si ribella insieme a Erik.
+APO¦Psylocke¦personaggio¦ha-potere¦lama psichica¦potere¦Proietta energia viola in forma di lama.
+APO¦Angel¦personaggio¦ha-potere¦ali metalliche¦potere¦Lancia piume come lame.
+APO¦Caliban¦personaggio¦ha-potere¦percezione dei mutanti¦potere¦Sente e rintraccia i mutanti.
+APO¦Jubilee¦personaggio¦ha-potere¦plasmoidi psionici¦potere¦Crea sfere di energia.
+APO¦Nightcrawler¦personaggio¦salva¦X-Men¦gruppo¦Teletrasporta i compagni dall'aereo.
+APO¦Quicksilver¦personaggio¦salva¦studenti¦gruppo¦Evacua tutti dalla scuola tranne Alex.
+APO¦Quicksilver¦personaggio¦ha-potere¦super velocità¦potere¦Si muove e pensa a velocità ipersonica.
+APO¦Raven¦personaggio¦salva¦Nightcrawler¦personaggio¦Lo salva da un combattimento clandestino.
+APO¦Havok¦personaggio¦ha-potere¦assorbimento di energia¦potere¦Provoca l'esplosione che distrugge la scuola.
+APO¦Ciclope¦personaggio¦ha-potere¦raggi dagli occhi¦potere¦Spara raggi che deve controllare con visore.
+APO¦Ciclope¦personaggio¦parente-di¦Havok¦personaggio¦È il fratello minore di Alex.
+APO¦Stryker¦personaggio¦rapisce¦Hank McCoy¦personaggio¦Le sue forze catturano McCoy, Raven, Peter e Moira.
+APO¦Stryker¦personaggio¦possiede¦Weapon X¦personaggio¦Il suo esperimento viene liberato.
+APO¦Charles Xavier¦personaggio¦salva¦Moira MacTaggert¦personaggio¦Le restituisce la memoria.
+APO¦Apocalisse¦personaggio¦nemico-di¦umanità¦gruppo¦Pensa che l'umanità abbia perso la strada.
+APO¦Cairo¦luogo¦avviene-a¦battaglia finale¦evento¦La battaglia finale è al Cairo.
+XM2¦Mystique¦personaggio¦tradisce¦Stryker¦personaggio¦Si finge Stryker per comandare Jason contro il suo vero padre.
+XM2¦Stryker¦personaggio¦nemico-di¦Logan¦personaggio¦Logan lo incatena a un elicottero prima del crollo della diga.
+XM2¦Jason¦personaggio¦controlla¦Charles Xavier¦personaggio¦Il suo potere mentale tiene Xavier sotto controllo per il secondo Cerebro.
+XM2¦Stryker¦personaggio¦possiede¦Cerebro¦artefatto¦Vuole usare il secondo Cerebro per uccidere i mutanti.
+XM2¦Logan¦personaggio¦ha-ruolo¦membro degli X-Men¦gruppo¦Nel finale è tra i membri degli X-Men insieme a Xavier e Tempesta.
+XM2¦Mystique¦personaggio¦ha-potere¦metamorfosi¦potere¦Si infiltra nella base assumendo l'aspetto di Logan.
+FC¦Raven¦personaggio¦si-allea-con¦Magneto¦personaggio¦Alla fine lascia Xavier per unirsi a Erik.
+FC¦Shaw¦personaggio¦possiede¦sottomarino di Shaw¦artefatto¦Lo usa per seguire la flotta sovietica.
+APO¦Raven¦personaggio¦ha-potere¦metamorfosi¦potere¦È una mutante mutaforma venerata come eroina.
+APO¦Raven¦personaggio¦alleato-di¦Hank McCoy¦personaggio¦Addestra le nuove reclute insieme a McCoy.
+APO¦Jean Grey¦personaggio¦ha-potere¦telecinesi¦potere¦Ha poteri telepatici e telecinetici che teme.
+APO¦Hank McCoy¦personaggio¦possiede¦Sentinelle¦artefatto¦Usa Sentinelle confiscate per addestrare i giovani.
+APO¦En Sabah Nur¦personaggio¦possiede¦fattore rigenerante¦potere¦Lo ottiene trasferendo la coscienza in un altro corpo.
+APO¦Alex Summers¦personaggio¦parente-di¦Ciclope¦personaggio¦Porta il fratello Scott da Xavier.
+XM2¦Yuriko Oyama¦personaggio¦nemico-di¦Logan¦personaggio¦Logan la uccide nella base.
+XM2¦Magneto¦personaggio¦nemico-di¦Stryker¦personaggio¦Si allea con gli X-Men per fermare il suo piano.
+XM1¦Magneto¦personaggio¦ha-potere¦campi magnetici¦potere¦Il suo potere è generare campi magnetici e manipolare il metallo.
+XM1¦Magneto¦personaggio¦appartiene-a¦Polonia occupata¦luogo¦La scena iniziale del 1944 si svolge nella Polonia occupata dai nazisti.
+XM1¦Magneto¦personaggio¦causa¦piegatura dei cancelli¦evento¦Il giovane Erik fa piegare i cancelli del campo verso di sé.
+XM1¦Magneto¦personaggio¦possiede¦Confraternita dei Mutanti¦gruppo¦Risponde a lui il gruppo di mutanti della Confraternita.
+XM1¦Xavier¦personaggio¦possiede¦Cerebro¦artefatto¦Usa Cerebro per localizzare Rogue alla stazione.
+XM1¦Xavier¦personaggio¦salva¦Rogue¦personaggio¦Chiede a Logan di restare e organizza il recupero di Rogue.
+XM1¦Xavier¦personaggio¦scopre¦macchina di Magneto¦artefatto¦Legge la mente di Kelly e comprende il funzionamento della macchina.
+XM1¦Mystique¦personaggio¦rapisce¦senatore Kelly¦personaggio¦Lo porta con Toad al rifugio dell'isola.
+XM1¦Rogue¦personaggio¦ama¦Bobby Drake¦personaggio¦Si invaghisce di lui alla scuola di Xavier.
+XM1¦Rogue¦personaggio¦scopre¦Logan¦personaggio¦Lo incontra in Alberta dopo la fuga.
+XM1¦Rogue¦personaggio¦trasforma-in¦fonte di energia¦artefatto¦Magneto vuole usarla per alimentare la macchina a costo della vita.
+XM1¦Logan¦personaggio¦proviene-da¦Alberta¦luogo¦Rogue lo incontra in Alberta.
+XM1¦Logan¦personaggio¦sconfigge¦Sabretooth¦personaggio¦Viene attaccato da lui lungo la strada ma gli X-Men intervengono.
+XM1¦Logan¦personaggio¦ha-ruolo¦membro degli X-Men¦gruppo¦Resta alla scuola su richiesta di Xavier.
+XM1¦Sabretooth¦personaggio¦ha-potere¦sensi animaleschi¦potere¦Ha sensi acuti, zanne, artigli e guarigione.
+XM1¦Cerebro¦artefatto¦appartiene-a¦scuola di Xavier¦organizzazione¦Si trova alla scuola di Xavier e Mystique lo sabota.
+XM1¦Ciclope¦personaggio¦ha-potere¦raggio dagli occhi¦potere¦Emette un raggio di energia dagli occhi.
+XM1¦Ciclope¦personaggio¦ha-ruolo¦insegnante della scuola¦organizzazione¦Insegna alla scuola di Xavier.
+XM1¦Robert Kelly¦personaggio¦scopre¦mutazione¦potere¦Sviluppa una mutazione che gli permette di fuggire dall'isola.
+XM1¦Macchina di Magneto¦artefatto¦distrugge¦Robert Kelly¦personaggio¦Il suo corpo rigetta la mutazione e si dissolve.
+XM2¦Nightcrawler¦personaggio¦appartiene-a¦X-Men¦gruppo¦Diventa membro degli X-Men.
+XM2¦Stryker¦personaggio¦nemico-di¦Xavier¦personaggio¦Invade la scuola e fa catturare lui e Ciclope.
+XM2¦Stryker¦personaggio¦appartiene-a¦Alkali Lake¦luogo¦Ha una base sotterranea in una diga.
+XM2¦Yuriko Oyama¦personaggio¦rapisce¦Ciclope¦personaggio¦Lo cattura insieme a Xavier.
+XM2¦Cerebro¦artefatto¦distrugge¦mutanti¦gruppo¦Il secondo Cerebro doveva uccidere tutti i mutanti telepaticamente.
+XM2¦Magneto¦personaggio¦scopre¦prigione di plastica¦luogo¦Evade dalla prigione grazie a Mystique.
+XM2¦Magneto¦personaggio¦ha-potere¦controllo dei metalli¦potere¦Controlla il jet in avaria e salva tutti.
+XM2¦Logan¦personaggio¦sconfigge¦Stryker¦personaggio¦Lo incatena al carrello dell'elicottero.
+XM2¦Pyro¦personaggio¦appartiene-a¦Boston¦luogo¦Si scontra con gli agenti a Boston.
+XM2¦X-Jet¦artefatto¦distrugge¦caccia¦artefatto¦Viene attaccato dai caccia dell'aeronautica militare.
+XM2¦Alkali Lake¦luogo¦contiene¦diga¦luogo¦Nella diga è nascosta la base di Stryker.
+XM2¦Jean Grey¦personaggio¦ama¦Ciclope¦personaggio¦È la fidanzata di Scott.
+XM2¦Jean Grey¦personaggio¦distrugge¦diga di Alkali¦luogo¦Il suo scontro con Ciclope danneggia la diga.
+XM2¦Xavier¦personaggio¦salva¦Nightcrawler¦personaggio¦Lo rintraccia con Cerebro e lo fa recuperare.
+XM2¦Xavier¦personaggio¦ha-ruolo¦pacifista¦gruppo¦Crede che umani e mutanti possano vivere in armonia.
+XM2¦Tempesta¦personaggio¦ha-potere¦controllo del clima¦potere¦Controlla il clima con la mente.
+XM2¦Tempesta¦personaggio¦alleato-di¦Nightcrawler¦personaggio¦Fa amicizia con lui.
+XM2¦Stryker¦personaggio¦possiede¦file¦artefatto¦I suoi file vengono consegnati dagli X-Men al Presidente.
+XM3¦Worthington Labs¦organizzazione¦crea¦inoculazione¦artefatto¦Offre la cura a qualsiasi mutante che la voglia.
+XM3¦Magneto¦personaggio¦sconfigge¦Logan¦personaggio¦Viene distratto da Logan prima di ricevere la cura.
+XM3¦Magneto¦personaggio¦nemico-di¦Hank McCoy¦personaggio¦McCoy lo neutralizza con la cura.
+XM3¦Mystique¦personaggio¦ha-potere¦metamorfosi¦potere¦Cambia aspetto a volontà.
+XM3¦Cura¦artefatto¦appartiene-a¦Worthington Labs¦organizzazione¦È sviluppata dall'azienda dei Worthington.
+XM3¦Cura¦artefatto¦salva¦Rogue¦personaggio¦Rogue la prende per poter toccare qualcuno.
+XM3¦Jean Grey¦personaggio¦proviene-da¦casa d'infanzia¦luogo¦Xavier e Magneto la incontrano da bambina nella casa dei genitori.
+XM3¦Jean Grey¦personaggio¦ha-ruolo¦Fenice¦potere¦La Fenice è la personalità oscura che Xavier aveva repressa.
+XM3¦Tempesta¦personaggio¦ha-ruolo¦guida degli X-Men¦gruppo¦Guida gli X-Men senza Ciclope.
+XM3¦Rogue¦personaggio¦ha-potere¦assorbimento¦potere¦Non può toccare nessuno senza fargli male.
+XM3¦Kitty Pryde¦personaggio¦appartiene-a¦X-Men¦gruppo¦Combatte con loro ad Alcatraz.
+XM3¦Pyro¦personaggio¦appartiene-a¦Confraternita dei Mutanti¦gruppo¦Si unisce alla Confraternita di Magneto.
+XM3¦Pyro¦personaggio¦ha-potere¦controllo del fuoco¦potere¦Manipola il fuoco generato dagli accendini.
+XM3¦Juggernaut¦personaggio¦appartiene-a¦Confraternita dei Mutanti¦gruppo¦Viene liberato dal carcere mobile.
+XM3¦Juggernaut¦personaggio¦ha-ruolo¦criminale¦gruppo¦Cain Marko è un mutante criminale.
+XM3¦Warren Worthington III¦personaggio¦appartiene-a¦X-Men¦gruppo¦Tenta di tagliarsi le ali quando scopre di essere mutante.
+XM3¦Callisto¦personaggio¦appartiene-a¦Confraternita dei Mutanti¦gruppo¦Aiuta Magneto con la Confraternita.
+XM3¦Hank McCoy¦personaggio¦ha-ruolo¦Segretario per gli Affari Mutanti¦organizzazione¦Fa parte del governo.
+XM3¦Alkali Lake¦luogo¦contiene¦Ciclope¦personaggio¦Cyclops si reca qui da solo.
+FC¦Erik Lehnsherr¦personaggio¦proviene-da¦Auschwitz¦luogo¦Schmidt lo mette alla prova nel campo.
+FC¦Erik Lehnsherr¦personaggio¦possiede¦moneta con simbolo nazista¦artefatto¦La moneta uccide Shaw.
+FC¦Erik Lehnsherr¦personaggio¦appartiene-a¦Confraternita dei Mutanti¦gruppo¦Parte con Raven, Angel, Azazel e Riptide.
+FC¦Charles Xavier¦personaggio¦appartiene-a¦Division X¦organizzazione¦Va alla struttura segreta della CIA.
+FC¦Charles Xavier¦personaggio¦parente-di¦Raven¦personaggio¦La accoglie come sorella.
+FC¦Raven¦personaggio¦appartiene-a¦Confraternita dei Mutanti¦gruppo¦Segue Erik alla fine.
+FC¦Shaw¦personaggio¦proviene-da¦Auschwitz¦luogo¦Era Klaus Schmidt, ufficiale nazista.
+FC¦Shaw¦personaggio¦trasforma-in¦Angel Salvadore¦personaggio¦La invita a unirsi a lui.
+FC¦Club Infernale¦organizzazione¦causa¦terza guerra mondiale¦evento¦Vuole scatenarla per far ascendere i mutanti.
+FC¦Club Infernale¦organizzazione¦contiene¦Emma Frost¦personaggio¦Include Frost, Riptide e Azazel.
+FC¦Hank McCoy¦personaggio¦ha-potere¦piedi prensili¦potere¦Ha abilità simili a quelle delle grandi scimmie.
+FC¦Moira MacTaggert¦personaggio¦scopre¦Hellfire Club¦organizzazione¦Segue Hendry nel Club Infernale.
+FC¦Alex Summers¦personaggio¦nemico-di¦Sebastian Shaw¦personaggio¦Reagisce alla morte di Armando.
+FC¦Sean Cassidy¦personaggio¦appartiene-a¦Division X¦organizzazione¦Viene reclutato con Cerebro.
+FC¦Xavier¦personaggio¦distrugge¦nave missilistica sovietica¦artefatto¦Induce un marinaio a farla affondare.
+FC¦Riptide¦personaggio¦appartiene-a¦Club Infernale¦organizzazione¦È un mutante del gruppo di Shaw.
+DOFP¦Kitty Pryde¦personaggio¦appartiene-a¦X-Men¦gruppo¦È una sopravvissuta del futuro.
+DOFP¦Kitty Pryde¦personaggio¦crea¦ritorno nel tempo¦evento¦Invia la coscienza nel passato.
+DOFP¦Logan¦personaggio¦proviene-da¦2023¦universo¦Viene inviato dal futuro nel 1973.
+DOFP¦Logan¦personaggio¦scopre¦scuola chiusa¦evento¦La scuola è chiusa per la guerra del Vietnam.
+DOFP¦Logan¦personaggio¦nemico-di¦Magneto¦personaggio¦Viene trafitto e gettato nel Potomac.
+DOFP¦Logan¦personaggio¦alleato-di¦Hank McCoy¦personaggio¦McCoy lo informa della situazione.
+DOFP¦Xavier¦personaggio¦possiede¦siero per camminare¦artefatto¦Perde la telepatia mentre lo usa.
+DOFP¦Xavier¦personaggio¦salva¦Mystique¦personaggio¦Le impedisce di uccidere Trask.
+DOFP¦Xavier¦personaggio¦appartiene-a¦X-Men¦gruppo¦Fonda la scuola e guida gli X-Men.
+DOFP¦Hank McCoy¦personaggio¦alleato-di¦Xavier¦personaggio¦Aiuta Logan a fermare Mystique.
+DOFP¦Hank McCoy¦personaggio¦ha-ruolo¦insegnante¦organizzazione¦Informa Logan della chiusura.
+DOFP¦Magneto¦personaggio¦appartiene-a¦Pentagono¦luogo¦È imprigionato lì per l'omicidio di Kennedy.
+DOFP¦Magneto¦personaggio¦appartiene-a¦Washington¦luogo¦Attacca la Casa Bianca.
+DOFP¦Magneto¦personaggio¦ha-potere¦magnetismo¦potere¦Solleva lo stadio RFK.
+DOFP¦Mystique¦personaggio¦proviene-da¦Parigi¦luogo¦Pianifica l'attentato agli accordi di pace.
+DOFP¦Bolivar Trask¦personaggio¦appartiene-a¦Trask Industries¦organizzazione¦È a capo della Trask Industries.
+DOFP¦Sentinelle¦artefatto¦nemico-di¦Kitty Pryde¦personaggio¦Danno la caccia ai sopravvissuti.
+DOFP¦Sentinelle¦artefatto¦appartiene-a¦Mosca¦luogo¦Attaccano i mutanti a Mosca.
+DOFP¦Sentinelle¦artefatto¦nemico-di¦umani con potenziale mutante¦gruppo¦Colpiscono chi potrebbe avere figli mutanti.
+DOFP¦Bishop¦personaggio¦appartiene-a¦futuro¦universo¦La sua coscienza viene mandata indietro di qualche giorno.
+DOFP¦Warpath¦personaggio¦appartiene-a¦X-Men¦gruppo¦È tra i sopravvissuti del futuro.
+DOFP¦Blink¦personaggio¦appartiene-a¦X-Men¦gruppo¦È tra i sopravvissuti del futuro.
+DOFP¦Sunspot¦personaggio¦appartiene-a¦X-Men¦gruppo¦È tra i sopravvissuti del futuro.
+APO¦En Sabah Nur¦personaggio¦proviene-da¦Egitto¦luogo¦Governa l'antico Egitto nel 3600 a.C.
+APO¦En Sabah Nur¦personaggio¦scopre¦Ororo¦personaggio¦La incontra al Cairo.
+APO¦En Sabah Nur¦personaggio¦rapisce¦Xavier¦personaggio¦Lo prende per il suo piano.
+APO¦En Sabah Nur¦personaggio¦nemico-di¦X-Men¦gruppo¦Vuole rifare il mondo.
+APO¦Quattro Cavalieri¦gruppo¦contiene¦Psylocke¦personaggio¦Include Psylocke.
+APO¦Quattro Cavalieri¦gruppo¦contiene¦Angel¦personaggio¦Include Angel.
+APO¦Quattro Cavalieri¦gruppo¦contiene¦Magneto¦personaggio¦Include Erik.
+APO¦Magneto¦personaggio¦proviene-da¦Polonia¦luogo¦Vive in Polonia con la famiglia.
+APO¦Magneto¦personaggio¦distrugge¦Auschwitz¦luogo¦Distrugge il campo.
+APO¦Magneto¦personaggio¦nemico-di¦Milicja Obywatelska¦organizzazione¦La polizia gli uccide famiglia.
+APO¦Peter Maximoff¦personaggio¦scopre¦Magneto¦personaggio¦Scopre di essere suo figlio.
+APO¦Peter Maximoff¦personaggio¦appartiene-a¦X-Men¦gruppo¦Entra tra le reclute.
+APO¦Raven¦personaggio¦alleato-di¦Caliban¦personaggio¦Gli chiede di portare Kurt.
+APO¦Stryker¦personaggio¦ha-ruolo¦colonnello¦organizzazione¦Guida le forze militari.
+APO¦Weapon X¦personaggio¦salva¦prigionieri¦gruppo¦Aiuta a liberarli.
+APO¦Jean Grey¦personaggio¦alleato-di¦Scott Summers¦personaggio¦Lo incontra alla scuola.
+APO¦Scott Summers¦personaggio¦proviene-da¦scuola di Xavier¦organizzazione¦Viene portato da Alex.
+APO¦Alex Summers¦personaggio¦distrugge¦scuola di Xavier¦luogo¦Causa l'esplosione.
+APO¦Xavier¦personaggio¦alleato-di¦Moira¦personaggio¦Si riconcilia con lei.
+APO¦Hank McCoy¦personaggio¦appartiene-a¦scuola di Xavier¦organizzazione¦Insegna alla scuola.
+APO¦Hank McCoy¦personaggio¦crea¦invenzioni¦artefatto¦Costruisce invenzioni per studenti.
+APO¦Essex Corporation¦organizzazione¦scopre¦sangue di Weapon X¦artefatto¦Le fiale vanno in una valigetta.
+APO¦Jubilee¦personaggio¦appartiene-a¦scuola di Xavier¦organizzazione¦È studentessa.
+APO¦Ororo Munroe¦personaggio¦ha-potere¦controllo del clima¦potere¦Controlla il tempo atmosferico.
+APO¦Ororo Munroe¦personaggio¦appartiene-a¦Cairo¦luogo¦Viene scoperta lì.

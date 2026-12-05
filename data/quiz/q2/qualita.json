@@ -1,13 +1,22 @@
 {
+ "alternative_sproporzionate": [
+  "w3f-ff-ff15-johnny-volo",
+  "s5-an3-aa-loki-cabal",
+  "s3-if-bb-morto",
+  "w3d-dpw-cassandra-fine"
+ ],
  "opzione_spia": [
   "s4-an2-octobot",
   "s1-as-darkhold",
   "s2-dd-anatoly-cena",
   "s2-dd-fisk-pubblico",
-  "c6-dp2-paracadute"
- ],
- "alternative_sproporzionate": [
-  "s5-an3-aa-loki-cabal",
-  "s3-if-bb-morto"
+  "w3g-sx-legion-syd-scambio",
+  "w3g-sx-inh-voce",
+  "w3g-sx-inh-medusa",
+  "c6-dp2-paracadute",
+  "w3c-apo-primo-mutante",
+  "w3d-dph-congela",
+  "w3d-nm-avvertimento",
+  "w3d-dp2-obiettivo-comune"
  ]
 }
