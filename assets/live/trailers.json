@@ -1,6 +1,18 @@
 {
- "generated_at": "2026-12-04T06:00:52+00:00",
+ "generated_at": "2026-12-05T14:27:53+00:00",
  "items": [
+  {
+   "category": "videogioco",
+   "categoryBasis": "descrizione",
+   "channel": "Marvel Entertainment",
+   "key": "yt:V_21yTQBqSY",
+   "kind": "trailer",
+   "official": true,
+   "published": "2026-12-04",
+   "relatesTo": null,
+   "title": "Marvel’s Wolverine | Game Update (Dec 2026) Trailer",
+   "url": "https://www.youtube.com/watch?v=V_21yTQBqSY"
+  },
   {
    "category": null,
    "categoryBasis": "nessuna",
