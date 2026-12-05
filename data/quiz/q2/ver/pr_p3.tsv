@@ -1,0 +1,188 @@
+p1.tsv:3¦ok¦¦
+p1.tsv:6¦ok¦¦
+p1.tsv:9¦correggere¦indizio 2 = alias Star-Lord (rivelatore)¦p1.tsv:9¦MCU¦3¦Peter Quill¦Rocket¦Drax¦Nebula¦Ha ascoltato una cassetta della madre¦Viene rapito da bambino da una banda di predoni spaziali¦È mezzo umano e mezzo Celestiale¦Guida i Guardiani della Galassia¦È noto come Star-Lord
+p1.tsv:12¦correggere¦indizio basato su cast (Molina); indizio 1 identifica da solo; ordine non progressivo¦p1.tsv:12¦MCU¦4¦Doctor Octopus¦Green Goblin¦Sandman¦Electro¦È uno scienziato¦Ha perso la moglie in un esperimento¦Compare in No Way Home¦Ha quattro braccia robotiche¦Si sacrifica affondando il suo reattore nel fiume
+p1.tsv:15¦ok¦¦
+p1.tsv:18¦correggere¦'amica di nome Anne' impreciso (ex fidanzata)¦p1.tsv:18¦SPI¦3¦Eddie Brock¦Peter Parker¦Cletus Kasady¦Harry Osborn¦È un giornalista¦Ospita un simbionte¦È rivale di Peter¦Ha un'ex fidanzata di nome Anne¦Si trasforma in Venom
+p1.tsv:21¦correggere¦indizi 1-2 identificano da soli; ordine¦p1.tsv:21¦XMN¦2¦Magneto¦Professor X¦Apocalisse¦Mystique¦È stato amico di Charles Xavier¦Ha un elmo contro la telepatia¦Sopravvisse ad Auschwitz¦Controlla i campi magnetici¦Lehnsherr è il suo nome
+p1.tsv:24¦correggere¦indizio basato su cast (Gregg); indizi 3 e 5 ridondanti¦p1.tsv:24¦SER¦2¦Phil Coulson¦Nick Fury¦Maria Hill¦Grant Ward¦È un agente dello S.H.I.E.L.D.¦Viene colpito da Loki a New York¦È tornato dopo una morte apparente¦Ha una squadra con Fitz e Simmons¦Possiede un'auto volante chiamata Lola
+p1.tsv:27¦correggere¦indizio basato su cast (D'Onofrio)¦p1.tsv:27¦SER¦3¦Wilson Fisk¦Kilgrave¦Cottonmouth¦Bullseye¦È un boss del crimine¦Ha un grande rancore verso Matt¦Ha una moglie di nome Vanessa¦Da bambino uccide il padre violento¦Appare in Hawkeye
+p1.tsv:30¦correggere¦indizio 1 identifica da solo; ordine¦p1.tsv:30¦ALT¦3¦Reed Richards¦Sue Storm¦Ben Grimm¦Victor Von Doom¦È un genio scientifico¦Ha una moglie invisibile¦Ha un amico fatto di roccia¦È il leader dei Fantastici Quattro¦Ha un corpo elastico
+pd_c1.tsv:2¦ok¦¦
+pd_c1.tsv:5¦ok¦¦
+pd_c1.tsv:8¦ok¦¦
+pd_c1.tsv:11¦ok¦¦
+pd_c1.tsv:14¦ok¦¦
+pd_c1.tsv:17¦ok¦¦
+pd_c1.tsv:20¦ok¦¦
+pd_c1.tsv:23¦ok¦¦
+pd_c1.tsv:26¦ok¦¦
+pd_c1.tsv:29¦ok¦¦
+pd_c1.tsv:32¦correggere¦indizi 1 e 5 ridondanti (collezionismo)¦pd_c1.tsv:32¦MCU¦3¦Taneleer Tivan¦Odino¦Fandral¦Volstagg¦Ama raccogliere oggetti rarissimi¦Riceve un oggetto da due guerrieri¦Desidera ottenere altre cinque Gemme¦Mette l'Aether in custodia¦Ha un'assistente di nome Carina
+pd_c2.tsv:3¦ok¦¦
+pd_c2.tsv:6¦ok¦¦
+pd_c2.tsv:9¦ok¦¦
+pd_c2.tsv:12¦ok¦¦
+pd_c2.tsv:15¦correggere¦indizio 5 vago/non documentato¦pd_c2.tsv:15¦MCU¦2¦Wong¦Kaecilius¦Mordo¦Jonathan Pangborn¦Custodisce una biblioteca di antichi testi¦Mette in guardia dai rischi del tempo¦Subisce un attacco a Hong Kong¦Si salva grazie a un'inversione del tempo¦Combatte contro l'Abominio in un torneo clandestino a Macao
+pd_c2.tsv:18¦ok¦¦
+pd_c2.tsv:21¦ritirare¦indistinguibile da Jackson Brice (Shocker II): indizi 3-5 validi per entrambi¦indistinguibile da Jackson Brice (Shocker II): indizi 3-5 validi per entrambi
+pd_c3.tsv:1¦ok¦¦
+pd_c3.tsv:4¦correggere¦indizio 1 identifica da solo¦pd_c3.tsv:4¦MCU¦2¦Skurge¦Heimdall¦Korath¦Fandral¦È un asgardiano che serve una regina conquistatrice¦All'inizio abbraccia una causa sbagliata¦Hela lo nomina suo carnefice¦Muore per salvare i cittadini in fuga
+pd_c3.tsv:7¦ok¦¦
+pd_c3.tsv:10¦correggere¦indizi 3 e 4 ridondanti (stesso evento)¦pd_c3.tsv:10¦MCU¦2¦Gamora¦Mantis¦Nebula¦Drax il Distruttore¦È stata addestrata fin da bambina come assassina¦Viene rapita da un tiranno su Knowhere¦Rivela dove si trova una gemma per salvare la sorella¦Viene sacrificata dal padre per ottenere la gemma
+pd_c3.tsv:13¦correggere¦indizio 1 identifica da solo¦pd_c3.tsv:13¦MCU¦3¦Janet van Dyne¦Hope van Dyne¦Ava Starr¦Maria Hill¦Le sue energie quantiche possono curare qualcuno¦Comunica con un uomo attraverso un legame quantistico¦Torna da una missione dopo anni¦È rimasta bloccata a livello sub-atomico dal 1987
+pd_c3.tsv:16¦ok¦¦
+pd_c3.tsv:19¦ok¦¦
+pd_c3.tsv:22¦ok¦¦
+pd_c4.tsv:3¦ok¦¦
+pd_c4.tsv:6¦ok¦¦
+pd_c4.tsv:9¦ok¦¦
+pd_c4.tsv:12¦ok¦¦
+pd_c4.tsv:15¦correggere¦indizio 1 identifica da solo; ordine¦pd_c4.tsv:15¦MCU¦2¦Charles Xavier¦Reed Richards¦Blackagar Boltagon¦Karl Mordo¦Fa parte di un gruppo di sei membri¦Viene ucciso da una strega scarlatta¦Ha appoggiato la scelta di giustiziare uno stregone¦Guida un gruppo di eroi di Terra-838
+pd_c4.tsv:18¦ok¦¦
+pd_c4.tsv:21¦ok¦¦
+pd_c4.tsv:24¦ok¦¦
+pd_c4.tsv:27¦ok¦¦
+pd_c4.tsv:30¦correggere¦indizio 1 identifica da solo; 'muore sotto i bombardamenti' non coerente con i fatti¦pd_c4.tsv:30¦MCU¦2¦Ayesha¦Adam Warlock¦Ronan l'Accusatore¦Gran Maestro¦Ha creato un guerriero potente¦Vuole vendicarsi di un furto¦Manda droni contro una nave in fuga¦Guida i Sovereign
+pd_c4.tsv:33¦correggere¦indizio 3 oscuro/non documentato¦pd_c4.tsv:33¦MCU¦1¦Kamala Khan¦Monica Rambeau¦Carol Danvers¦Kate Bishop¦È una giovane fan di una Vendicatrice¦Vive a Jersey City¦Ha una Banda Quantica¦Cerca altri giovani eroi
+pd_c4.tsv:36¦ritirare¦indizi oscuri/non documentati (soprannome di gruppo, nome della squadra) e non progressivi¦indizi oscuri/non documentati (soprannome di gruppo, nome della squadra) e non progressivi
+pd_c5.tsv:2¦correggere¦indizi 4 e 5 ridondanti¦pd_c5.tsv:2¦XMN¦2¦Cyclops¦Bobby Drake¦Alex Summers¦Warren Worthington¦Guida gli X-Men sul campo¦Porta sempre qualcosa davanti agli occhi¦Il suo sguardo emette un raggio distruttivo¦Muore baciando Jean Grey
+pd_c5.tsv:5¦correggere¦indizi 2 e 4 ridondanti¦pd_c5.tsv:5¦XMN¦2¦Toad¦Sabretooth¦Pyro¦Multiple Man¦Appartiene alla Confraternita¦Rapisce un senatore con una compagna¦Ha un'agilità animalesca¦Viene colpito da un fulmine di Tempesta
+pd_c5.tsv:8¦correggere¦indizi 4 e 5 ridondanti (aspetto); 5 dubbio¦pd_c5.tsv:8¦XMN¦2¦Beast¦Cyclops¦Angel¦Colossus¦È uno scienziato brillante e mutante¦Costruisce un nuovo Cerebro per aiutare Charles¦Diventa ambasciatore all'ONU¦Inietta una cura a Magneto¦Ha un aspetto blu e peloso
+pd_c5.tsv:11¦ok¦¦
+pd_c5.tsv:14¦ok¦¦
+pd_c5.tsv:17¦ok¦¦
+pd_c5.tsv:20¦correggere¦indizio 3 (schianto aereo) non verificato¦pd_c5.tsv:20¦XMN¦3¦Angel¦Psylocke¦Azazel¦Caliban¦Combatte in gabbie clandestine¦Viene reclutato e potenziato¦Fa parte dei Cavalieri dell'Apocalisse
+pd_c5.tsv:23¦ok¦¦
+pd_c6.tsv:1¦correggere¦indizio 1 formulato sul nemico, non sul personaggio¦pd_c6.tsv:1¦XMN¦2¦Ajax¦Sabretooth¦Stryker¦Cassandra Nova¦Non prova dolore a causa di una mutazione¦Guida un programma che promette cure ai malati.¦Il suo vero nome, Francis, lo fa infuriare.¦Rapisce una donna per attirare il suo nemico in una nave abbandonata.¦Alla fine confessa che la cura non esiste.
+pd_c6.tsv:4¦ok¦¦
+pd_c6.tsv:7¦ok¦¦
+pd_c6.tsv:10¦ok¦¦
+pd_c6.tsv:13¦ok¦¦
+pd_c6.tsv:16¦ok¦¦
+pd_c6.tsv:19¦ok¦¦
+pd_c6.tsv:22¦ok¦¦
+pd_c7.tsv:2¦ok¦¦
+pd_c7.tsv:5¦ok¦¦
+pd_c7.tsv:8¦ok¦¦
+pd_c7.tsv:11¦ok¦¦
+pd_c7.tsv:14¦correggere¦indizi 3 e 4 ridondanti¦pd_c7.tsv:14¦SPI¦3¦Aleksei Sytsevich¦Max Dillon¦Curt Connors¦Gustav Fiers¦È un criminale russo catturato all'inizio dall'eroe¦Un ex rinchiuso viene fatto evadere da un collaboratore¦Indossa un'armatura elettromeccanica¦Il suo nome in codice richiama un grosso animale con il corno
+pd_c7.tsv:17¦ok¦¦
+pd_c8.tsv:2¦ok¦¦
+pd_c8.tsv:5¦ok¦¦
+pd_c8.tsv:8¦ok¦¦
+pd_c8.tsv:11¦ok¦¦
+pd_c8.tsv:14¦ok¦¦
+pd_c8.tsv:17¦ok¦¦
+pd_c9.tsv:2¦ok¦¦
+pd_c9.tsv:5¦ok¦¦
+pd_c9.tsv:8¦ok¦¦
+pd_c9.tsv:11¦ok¦¦
+pd_c9.tsv:14¦ok¦¦
+pd_s1.tsv:3¦ok¦¦
+pd_s1.tsv:6¦ok¦¦
+pd_s1.tsv:9¦ok¦¦
+pd_s1.tsv:12¦ok¦¦
+pd_s2.tsv:3¦ok¦¦
+pd_s2.tsv:6¦ok¦¦
+pd_s2.tsv:9¦ok¦¦
+pd_s2.tsv:12¦ok¦¦
+pd_s2.tsv:15¦ok¦¦
+pd_s2.tsv:18¦ok¦¦
+pd_s2.tsv:21¦ok¦¦
+pd_s3.tsv:2¦ok¦¦
+pd_s3.tsv:5¦ok¦¦
+pd_s3.tsv:8¦ok¦¦
+pd_s3.tsv:11¦ok¦¦
+pd_s3.tsv:14¦ok¦¦
+pd_s3.tsv:17¦ok¦¦
+pd_s3.tsv:20¦ok¦¦
+pd_s3.tsv:23¦ok¦¦
+pd_s3.tsv:26¦ok¦¦
+pd_s3.tsv:29¦correggere¦indizio 4 ripete indizio del profilo Peggy Carter¦pd_s3.tsv:29¦SER¦2¦Daniel Sousa¦Jack Thompson¦Roger Dooley¦Edwin Jarvis¦È un veterano di guerra con una gamba ferita¦Subisce pregiudizi nonostante il ruolo da agente¦Lavora per un'agenzia nata dopo la Seconda guerra mondiale
+pd_s4.tsv:3¦ok¦¦
+pd_s4.tsv:6¦ok¦¦
+pd_s4.tsv:9¦ok¦¦
+pd_s4.tsv:12¦ok¦¦
+pd_s4.tsv:15¦ok¦¦
+pd_s4.tsv:18¦ok¦¦
+pd_s5.tsv:1¦ok¦¦
+pd_s5.tsv:4¦ok¦¦
+pd_s5.tsv:7¦ritirare¦solo 2 indizi distinti (1 e 3 ridondanti), ambiguo con Mojo¦solo 2 indizi distinti (1 e 3 ridondanti), ambiguo con Mojo
+pd_s5.tsv:10¦ok¦¦
+pd_s5.tsv:13¦ok¦¦
+pd_w3a.tsv:1¦correggere¦indizi 4 e 5 ridondanti¦pd_w3a.tsv:1¦SPI¦2¦Ben Parker¦Richard Parker¦Mendel Stromm¦Bernard Houseman¦È uno zio e figura paterna per un giovane¦Muore prima della fine della prima storia di un eroe¦Il suo omicidio è legato a un ladro che sfugge a Peter¦Dice a Peter che da un grande potere derivano grandi responsabilità
+pd_w3a.tsv:4¦correggere¦indizi 3/5 e 2/5 ridondanti¦pd_w3a.tsv:4¦SPI¦3¦John Jameson¦Harry Osborn¦Robbie Robertson¦Ted Hoffman¦Ha un padre molto in vista nel mondo dell'informazione¦Svolge una professione legata allo spazio¦Non è a conoscenza dei sentimenti di lei per un altro¦È l'astronauta fidanzato di Mary Jane nel secondo film di Raimi
+pd_w3a.tsv:7¦correggere¦indizi ridondanti (1/2, 4/5)¦pd_w3a.tsv:7¦SPI¦3¦Bernard Houseman¦Mendel Stromm¦Robbie Robertson¦Ted Hoffman¦Lavora per una famiglia benestante¦Conosce un segreto sulla morte di un uomo¦Dice a Harry che Spider-Man non ha ucciso Norman
+pd_w3a.tsv:10¦correggere¦indizi 2 e 3 ridondanti¦pd_w3a.tsv:10¦SPI¦3¦Penny Marko¦Emma Marko¦Gwen Stacy¦Mary Jane Watson¦È una bambina con un problema di salute¦Dietro un evaso c'è il desiderio di aiutarla¦Il padre diventa un uomo di sabbia¦È la figlia malata di Flint Marko
+pd_w3a.tsv:13¦correggere¦indizio 2 ridondante con 1 e 5¦pd_w3a.tsv:13¦SPI¦3¦Rosie Octavius¦Mary Jane Watson¦Zia May¦Mary Parker¦È una donna sposata con uno scienziato¦Partecipa a una dimostrazione pubblica¦Muore durante l'incidente della macchina¦È la moglie e assistente di Otto Octavius
+pd_w3b.tsv:2¦ok¦¦
+pd_w3b.tsv:5¦ok¦¦
+pd_w3b.tsv:8¦ok¦¦
+pd_w3b.tsv:11¦ok¦¦
+pd_w3b.tsv:14¦correggere¦indizio basato su cast (Cage)¦pd_w3b.tsv:14¦SPI¦3¦Spider-Man Noir¦Peter Porker¦Peni Parker¦Peter B. Parker¦Viene da un universo degli anni Trenta¦Il suo mondo è privo di colori¦Il suo stile ricorda i film con Humphrey Bogart¦Ha un tono da detective
+pd_w3b.tsv:17¦ok¦¦
+pd_w3c.tsv:3¦correggere¦indizi 1,3,5 ridondanti (grido); 1 rivelatore¦pd_w3c.tsv:3¦XMN¦2¦Banshee¦Alex Summers¦Armando Muñoz¦Hank McCoy¦Viene reclutato da Xavier con Cerebro¦Usa il proprio grido per sollevarsi in aria¦Il cognome è Cassidy
+pd_w3c.tsv:6¦ok¦¦
+pd_w3c.tsv:9¦ok¦¦
+pd_w3c.tsv:12¦correggere¦indizio 5 incoerente con indizio 2 (controllo da parte del padre)¦pd_w3c.tsv:12¦XMN¦3¦Jason Stryker¦William Stryker¦Cassandra Nova¦Callisto¦Può controllare le menti¦Viene usato da un padre come arma¦Costringe Xavier a servire un secondo Cerebro¦Fa attaccare la Casa Bianca a Nightcrawler
+pd_w3c.tsv:15¦correggere¦indizi 4 e 5 ridondanti¦pd_w3c.tsv:15¦XMN¦3¦Kavita Rao¦Warren Worthington II¦Callisto¦Moira MacTaggert¦È una scienziata di un'azienda farmaceutica¦Lavora a una cura che sopprime il gene X¦La sua ricerca diventa un'arma politica¦Viene uccisa da Kid Omega
+pd_w3d.tsv:3¦ok¦¦
+pd_w3d.tsv:6¦ok¦¦
+pd_w3d.tsv:9¦ok¦¦
+pd_w3d.tsv:12¦ok¦¦
+pd_w3d.tsv:15¦ok¦¦
+pd_w3e.tsv:3¦ok¦¦
+pd_w3e.tsv:6¦ok¦¦
+pd_w3e.tsv:9¦ok¦¦
+pd_w3e.tsv:12¦ok¦¦
+pd_w3e.tsv:15¦ok¦¦
+pd_w3e.tsv:18¦ok¦¦
+pd_w3f.tsv:2¦ok¦¦
+pd_w3f.tsv:5¦ok¦¦
+pd_w3f.tsv:8¦correggere¦indizio 5 appartiene a Elektra (ripete profilo Elektra)¦pd_w3f.tsv:8¦ALT¦2¦Abby Miller¦Mark Miller¦Elektra Natchios¦Typhoid¦Tenta di rubare un oggetto appartenuto a una madre¦Ha capacità nel combattimento che sorprendono la sua protettrice¦È considerata un tesoro da un clan¦Viene rapita dai nemici dopo una fuga
+pd_w3f.tsv:11¦correggere¦indizio 2 rivelatore (alias) in posizione 2¦pd_w3f.tsv:11¦ALT¦2¦Jigsaw¦Loony Bin Jim¦Howard Saint¦Cesare¦Finisce in una macchina industriale che lo sfigura¦Libera un fratello pericoloso¦Ottiene l'immunità dall'FBI dopo uno scambio¦Si fa chiamare con un nome che richiama il suo viso cucito¦Muore trafitto da un'asta in un hotel abbandonato
+pd_w3f.tsv:14¦ok¦¦
+pd_w3f.tsv:17¦ok¦¦
+pd_w3f.tsv:20¦ok¦¦
+pd_w3g.tsv:1¦ok¦¦
+pd_w3g.tsv:4¦ok¦¦
+pd_w3g.tsv:7¦ok¦¦
+pd_w3g.tsv:10¦correggere¦indizio 4 basato su dettagli di produzione¦pd_w3g.tsv:10¦SER¦2¦Gertrude Yorkes¦Nico Minoru¦Chase Stein¦Alex Wilder¦Si definisce un'attivista in stile riot grrrl¦I suoi genitori sono bioingegneri¦Un legame telepatico la unisce a un animale¦L'animale è un dinosauro geneticamente modificato
+pd_w3g.tsv:13¦ok¦¦
+pd_w3g.tsv:16¦correggere¦indizi 3 e 4 ridondanti¦pd_w3g.tsv:16¦SER¦1¦Medusa¦Crystal¦Triton¦Louise¦È la regina di una città lunare¦Aiuta il marito a creare un sistema di comunicazione¦Può muovere e controllare i capelli come un'estensione del corpo
+pd_w3g.tsv:19¦correggere¦indizi 1 e 2 ridondanti¦pd_w3g.tsv:19¦SER¦2¦Daimon Helstrom¦Chris Yen¦Henry¦Keith Spivey¦Svolge un lavoro accademico¦Spera di salvare i suoi cari dai demoni¦Ha una sorella con cui dà la caccia ai peggiori¦È figlio di un serial killer
+pd_w3p1.tsv:2¦ok¦¦
+pd_w3p1.tsv:5¦ok¦¦
+pd_w3p1.tsv:8¦correggere¦indizio 1 identifica da solo; ordine¦pd_w3p1.tsv:8¦MCU¦2¦Phastos¦Kingo¦Gilgamesh¦Makkari¦Vive con la sua famiglia in una casa di periferia¦Viene sollevato da un gigante cosmico per giudicare l'umanità¦Propone di unire le menti di tutti per fermare la nascita¦Ha donato tecnologia agli umani e ne rimpiange le conseguenze¦È l'inventore del gruppo
+pd_w3p1.tsv:11¦ok¦¦
+pd_w3p1.tsv:14¦ok¦¦
+pd_w3p1.tsv:17¦ok¦¦
+pd_w3p1.tsv:20¦correggere¦indizio 4 non documentato (scena dopo i titoli)¦pd_w3p1.tsv:20¦SER¦3¦Mobius¦Hunter B-15¦Ravonna Renslayer¦Miss Minutes¦Lavora per un'agenzia che sorveglia il tempo¦Interroga un dio dell'inganno¦Mostra interesse per una moto d'acqua¦Convince Loki a collaborare per catturare una variante¦Dubita dell'ordine di cui fa parte
+pd_w3p1.tsv:23¦correggere¦indizio 1 identifica da solo; ordine¦pd_w3p1.tsv:23¦MCU¦2¦Tesseract¦Scettro di Loki¦Orb¦Etere¦Contiene una Gemma dell'Infinito¦Alimenta armi di un'organizzazione¦Apre portali verso altri luoghi¦Viene recuperato dal fondo del mare¦È un cubo luminoso
+pd_w3p1.tsv:26¦correggere¦indizio 5 ripete indizio del profilo Helicarrier¦pd_w3p1.tsv:26¦MCU¦2¦Hydra¦S.H.I.E.L.D.¦Ten Rings¦A.I.M.¦È un'organizzazione nata durante una guerra¦Usa l'energia di un cubo per le sue armi¦Gli scienziati sono al servizio di un teschio rosso¦Si infiltra nei ranghi di un'agenzia di spionaggio¦Il suo motto dice che tagliando una testa ne spuntano due
+pd_w3p1.tsv:29¦ok¦¦
+pd_w3p1.tsv:32¦ok¦¦
+pd_w3p1.tsv:35¦ok¦¦
+pd_w3p1.tsv:38¦ok¦¦
+pd_w3p1.tsv:41¦correggere¦indizio 1 identifica da solo; ordine¦pd_w3p1.tsv:41¦MCU¦2¦Guanto dell'Infinito¦Mjolnir¦Stormbreaker¦Occhio di Agamotto¦Appare in una scena a metà dei titoli¦Viene costruito da tre eroi di cui un procione¦Ha alloggiamenti per sei gemme¦È un guanto metallico¦Con uno schiocco cambia la vita di metà dell'universo
+pd_w3p1.tsv:44¦correggere¦indizi 2 e 5 ridondanti (proprietario)¦pd_w3p1.tsv:44¦MCU¦2¦Dark Aster¦Milano¦Benatar¦Domo¦È una nave da guerra¦Precipita su un pianeta durante uno scontro¦Viene distrutta alla fine¦Appartiene a un accusatore con un martello
+pd_w3p2.tsv:2¦ok¦¦
+pd_w3p2.tsv:5¦ok¦¦
+pd_w3p2.tsv:8¦ok¦¦
+pd_w3p2.tsv:11¦correggere¦indizio 2 non documentato nelle fonti¦pd_w3p2.tsv:11¦ANI¦2¦Rhino¦Tombstone¦Scorpion¦Shocker¦È una forza bruta, più muscoli che cervello.¦Un boss lo sfrutta come braccio armato.¦Viene mandato a rubare il Promethium X.¦Il suo vero nome è Alex O'Hirn.
+pd_w3p2.tsv:14¦correggere¦indizi 3,4,5 ridondanti¦pd_w3p2.tsv:14¦ANI¦3¦Shocker¦Scorpion¦Rhino¦Vulture¦Indossa un'armatura che emette onde vibranti.¦Prende ordini da un figlio ossessionato dal padre.¦Viene mandato a eliminare prove importanti.¦Distrugge le prove di un giornalista sul sito dell'incidente.
+pd_w3p2.tsv:17¦correggere¦indizi 4 e 5 ridondanti¦pd_w3p2.tsv:17¦ANI¦3¦Attuma¦Namor¦Mole Man¦Ringmaster¦Proviene da un regno sottomarino.¦È un guerriero dalle mire conquistatrici.¦Guida un esercito di atlantidei.¦Vuole far affondare Manhattan.
+pd_w3p2.tsv:20¦correggere¦indizi 3 e 5 ridondanti¦pd_w3p2.tsv:20¦ANI¦3¦Ringmaster¦Mangog¦Wrecker¦Maximus¦È un impresario di un circo malvagio.¦Domina i pensieri altrui.¦Il suo spettacolo ha come pubblico i Vendicatori.¦Controlla la mente di tutti i Vendicatori tranne Falcon.
+pd_w3p2.tsv:23¦ok¦¦
+pd_w3p2.tsv:26¦correggere¦indizi 3 e 5, 4 e 5 ridondanti¦pd_w3p2.tsv:26¦ANI¦3¦Mainframe¦Il Leader¦Il Maestro¦Super-Adaptoid¦Vive in un mondo di pixel.¦È un'intelligenza artificiale nata per divertire.¦Sfida gli Agenti a una gara di roller derby¦È stato creato da Iron Man
+pd_w3p2.tsv:29¦ok¦¦
+pd_w3p2.tsv:32¦ok¦¦
+pd_w3p2.tsv:35¦correggere¦indizi 4 e 5 ridondanti¦pd_w3p2.tsv:35¦ALT¦3¦Nikolas Natchios¦Jack Murdock¦Wilson Fisk¦Franklin Storm¦È un uomo d'affari rispettato, ma lavora per il crimine.¦Ha una figlia che sarà un'assassina letale.¦Fa il luogotenente di Fisk.¦Viene ucciso da Bullseye con il bastone di Daredevil.
+pd_w3p2.tsv:38¦ok¦¦
+pd_w3p2.tsv:41¦correggere¦indizi 4 e 5 ridondanti (ex marito)¦pd_w3p2.tsv:41¦SER¦3¦Bobbi Morse¦Daisy Johnson¦Melinda May¦Kara Palamas¦Si muove tra due organizzazioni nemiche.¦Fa l'infiltrata nella Hydra.¦Collabora con Coulson nelle missioni sul campo.¦Lance Hunter è il suo ex.
+pd_w3p2.tsv:44¦correggere¦indizi 1 e 4 ridondanti¦pd_w3p2.tsv:44¦SER¦3¦Lorelei¦Raina¦Jiaying¦Gideon Malick¦Seduce e domina menti maschili.¦Proviene da un regno antico.¦È fuggita dopo l'attacco degli Elfi Oscuri.¦Viene sconfitta da Sif, che le mette un collare che le impedisce di parlare.
+pd_w3p2.tsv:47¦ritirare¦duplicato dello stesso personaggio del profilo Vanessa Fisk (stessa opera)¦duplicato dello stesso personaggio del profilo Vanessa Fisk (stessa opera)
+pd_w3p2.tsv:50¦ok¦¦
+pd_w3p2.tsv:53¦ok¦¦
+pd_w3p2.tsv:56¦ok¦¦

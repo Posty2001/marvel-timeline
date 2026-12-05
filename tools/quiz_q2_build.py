@@ -128,7 +128,7 @@ def load_frev():
     p = os.path.join(D, 'fonti_rev.json')
     if os.path.exists(p): FREV.update(json.load(open(p, encoding='utf-8')))
 def load_ver():
-    for nm in ('verifiche.tsv', 'verifiche_gen.tsv', 'verifiche_w3.tsv'):
+    for nm in ('verifiche.tsv', 'verifiche_gen.tsv', 'verifiche_w3.tsv', 'verifiche_w3q.tsv'):
         p = os.path.join(D, nm)
         if os.path.exists(p):
             for n, f in lines(p): VER[f[0]] = (f[1], f[2] if len(f) > 2 else '')

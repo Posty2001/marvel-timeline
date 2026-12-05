@@ -731,8 +731,8 @@
 },
 "Q2-ALT-6f342ab9": {
 "k": "w2-gr-blaze",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato di gr-contract; inoltre «salvezza del padre» è fuorviante (il padre muore poco dopo)",
+"stato": "ritirata"
 },
 "Q2-ALT-6f66eac0": {
 "k": "c9-ddf-03-rosa",
@@ -746,8 +746,8 @@
 },
 "Q2-ALT-6ffd3f96": {
 "k": "bl-daywalker",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Ambigua (nella fonte il daywalker e' un mezzo vampiro, non un 'vampiro immune alla luce') e duplicato concettuale di w2-bl-daywalker.",
+"stato": "ritirata"
 },
 "Q2-ALT-701e607b": {
 "k": "c9-gr-hulu",
@@ -1566,8 +1566,8 @@
 },
 "Q2-ALT-e9947053": {
 "k": "bl-deacon",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ALT-e99cc6ee": {
 "k": "w3f-gr-gr07-rifiuto",
@@ -1611,8 +1611,8 @@
 },
 "Q2-ALT-ef04e476": {
 "k": "ax-venom",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ALT-ef33f012": {
 "k": "w3f-gr-gr12-luce",
@@ -1926,8 +1926,8 @@
 },
 "Q2-ANI-320de04a": {
 "k": "an2-friendly",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-351ab243": {
 "k": "s5-an3-aa-timegem",
@@ -2196,8 +2196,8 @@
 },
 "Q2-ANI-6b32c716": {
 "k": "w2-an5-spiderverse",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-ANI-6dbe4caa": {
 "k": "s4-an1-adler-mystique",
@@ -2791,8 +2791,8 @@
 },
 "Q2-FUM-653edae2": {
 "k": "cf2-secret-wars",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-FUM-667a65cf": {
 "k": "cf5-gauntlet",
@@ -3061,8 +3061,8 @@
 },
 "Q2-MCU-08c9e430": {
 "k": "w2-eg-snap-tony",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-0919958f": {
 "k": "ds-accident",
@@ -3191,8 +3191,8 @@
 },
 "Q2-MCU-0d518559": {
 "k": "lk2-throne",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-0db6116a": {
 "k": "c4-sc-morris",
@@ -3331,8 +3331,8 @@
 },
 "Q2-MCU-12955671": {
 "k": "mcx-infinity",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-12dad922": {
 "k": "d-ffs-plan",
@@ -3341,8 +3341,8 @@
 },
 "Q2-MCU-130c5123": {
 "k": "hc-suit",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-130d88b9": {
 "k": "c4-gg3-nebula-fuori",
@@ -3516,8 +3516,8 @@
 },
 "Q2-MCU-1970a345": {
 "k": "ih-hulk-weakness",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-19a5669f": {
 "k": "q2g-rival-hank-pym-00f54",
@@ -3526,8 +3526,8 @@
 },
 "Q2-MCU-1a544668": {
 "k": "ca1-quote-all-day",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-1a716eab": {
 "k": "im3-killian",
@@ -3581,8 +3581,8 @@
 },
 "Q2-MCU-1ba55f25": {
 "k": "ca2-quote-left",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-1bc2d259": {
 "k": "am1-falcon",
@@ -3606,8 +3606,8 @@
 },
 "Q2-MCU-1c404041": {
 "k": "av1-quote-assemble",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-1c9561ec": {
 "k": "c4-tb-abbraccio",
@@ -3676,8 +3676,8 @@
 },
 "Q2-MCU-1ebbf25a": {
 "k": "w2-cw-zemo",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di cw-zemo (vendetta di Zemo contro gli Avengers)",
+"stato": "ritirata"
 },
 "Q2-MCU-1ebf9446": {
 "k": "gg1-rocket",
@@ -3751,8 +3751,8 @@
 },
 "Q2-MCU-20334981": {
 "k": "hc-ferry",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato di w2-hc-ferry; inoltre l'alternativa Washington Monument e' ambigua (Peter salva compagni in un ascensore)",
+"stato": "ritirata"
 },
 "Q2-MCU-208280de": {
 "k": "ih-final-fight",
@@ -3896,8 +3896,8 @@
 },
 "Q2-MCU-246d00de": {
 "k": "mom-xavier",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-24787d36": {
 "k": "q2g-allea-wong-79644",
@@ -3986,8 +3986,8 @@
 },
 "Q2-MCU-27fce34a": {
 "k": "w2-th-bifrost-destroy",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di finale-bridge (Thor distrugge il Bifröst)",
+"stato": "ritirata"
 },
 "Q2-MCU-28038fda": {
 "k": "av1-first-stolen",
@@ -4031,8 +4031,8 @@
 },
 "Q2-MCU-28df88b6": {
 "k": "tb-members",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Ambigua e non sostenuta: «ex mercenario» non descrive nessun membro nella fonte e più personaggi sono nella squadra",
+"stato": "ritirata"
 },
 "Q2-MCU-290ed893": {
 "k": "c4-sc-midcredits",
@@ -4141,8 +4141,8 @@
 },
 "Q2-MCU-2dc4f37a": {
 "k": "im1-mark3-color",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-2e7c1491": {
 "k": "c2-ca2-algoritmo",
@@ -4156,8 +4156,8 @@
 },
 "Q2-MCU-2e98037a": {
 "k": "im2-quote-donut",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-2ed36fdd": {
 "k": "ih-university",
@@ -4181,8 +4181,8 @@
 },
 "Q2-MCU-2f942d9a": {
 "k": "w2-av1-hulk-loki",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di av1-hulk-loki; i dettagli (scagliato più volte, salone) non sono nella fonte",
+"stato": "ritirata"
 },
 "Q2-MCU-2f9f70a3": {
 "k": "c4-sc-autobus",
@@ -4286,8 +4286,8 @@
 },
 "Q2-MCU-3357b09f": {
 "k": "w2-ca2-insight",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di ca2-insight (scopo/nome di Project Insight)",
+"stato": "ritirata"
 },
 "Q2-MCU-3378aae3": {
 "k": "av2-pietro",
@@ -4391,8 +4391,8 @@
 },
 "Q2-MCU-37fe0a8e": {
 "k": "mcx-nexus",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-3808b2c9": {
 "k": "c4-tb-conferenza",
@@ -4426,8 +4426,8 @@
 },
 "Q2-MCU-3911e779": {
 "k": "w2-im3-killian-motive",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Non sostenuta e ambigua: la fonte dice che Killian vuole una cura per una disabilità (anche della figlia), che è una distrattore",
+"stato": "ritirata"
 },
 "Q2-MCU-393b617f": {
 "k": "im1-yinsen-role",
@@ -4486,8 +4486,8 @@
 },
 "Q2-MCU-3b82b01d": {
 "k": "w2-ih-abomination",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di ih-abomination e ih-final-fight",
+"stato": "ritirata"
 },
 "Q2-MCU-3b896a3e": {
 "k": "c3-cm-rambeau",
@@ -4841,8 +4841,8 @@
 },
 "Q2-MCU-481b562c": {
 "k": "gg2-bluesky",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-48578cf3": {
 "k": "et-director",
@@ -5211,8 +5211,8 @@
 },
 "Q2-MCU-57147a0b": {
 "k": "th-quote-hammer",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-57439691": {
 "k": "c4-bw-ross",
@@ -5271,8 +5271,8 @@
 },
 "Q2-MCU-590b2366": {
 "k": "av1-cap-leader",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-591f8ade": {
 "k": "c1-ca1-recover",
@@ -5406,8 +5406,8 @@
 },
 "Q2-MCU-5d8e1bd7": {
 "k": "lk2-loom",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-5dba14b1": {
 "k": "gg2-baby",
@@ -5431,8 +5431,8 @@
 },
 "Q2-MCU-5eb1514d": {
 "k": "w2-im2-monaco",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di monaco/vanko-weapon (attacco a Monaco)",
+"stato": "ritirata"
 },
 "Q2-MCU-5ef0066a": {
 "k": "c2-av2-thanos-scena",
@@ -5446,8 +5446,8 @@
 },
 "Q2-MCU-5f9d3ec7": {
 "k": "ds-eye",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-5fef1297": {
 "k": "d-ffs-final",
@@ -5961,8 +5961,8 @@
 },
 "Q2-MCU-72f88abf": {
 "k": "w2-th2-frigga",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato di frigga; la fonte non dice che sia Kurse a ucciderla",
+"stato": "ritirata"
 },
 "Q2-MCU-73287747": {
 "k": "c1-th-portal-search",
@@ -6036,8 +6036,8 @@
 },
 "Q2-MCU-76388c2b": {
 "k": "w2-ca2-fury-car",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-765d7c19": {
 "k": "d-yf1-writer",
@@ -6056,8 +6056,8 @@
 },
 "Q2-MCU-777525be": {
 "k": "bnw-leader",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-777b112c": {
 "k": "w2-cw-airport",
@@ -6076,8 +6076,8 @@
 },
 "Q2-MCU-7879343d": {
 "k": "w2-am1-finale",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Plot: il palazzo della Pym Technologies implode e lo scontro continua con Cross che prende in ostaggio Cassie; la risposta indicata non è sostenuta dalla fonte",
+"stato": "ritirata"
 },
 "Q2-MCU-7883fe62": {
 "k": "ffh-europe",
@@ -6156,8 +6156,8 @@
 },
 "Q2-MCU-7a311a0e": {
 "k": "mcx-power-stone",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di gg1-orb (Gemma del Potere nell'Orb).",
+"stato": "ritirata"
 },
 "Q2-MCU-7a74a991": {
 "k": "c1-av1-thor-frees",
@@ -6251,8 +6251,8 @@
 },
 "Q2-MCU-7d092c3a": {
 "k": "w2-gg2-ego-planet",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di gg2-ego (Ego Celestiale/pianeta)",
+"stato": "ritirata"
 },
 "Q2-MCU-7d10f904": {
 "k": "c2-hc-decathlon",
@@ -6366,8 +6366,8 @@
 },
 "Q2-MCU-82a60869": {
 "k": "w2-ffh-identity",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di ffh-post e «alla fine» ambiguo (mid- e post-credits)",
+"stato": "ritirata"
 },
 "Q2-MCU-82e77463": {
 "k": "c4-mom-figli",
@@ -6536,8 +6536,8 @@
 },
 "Q2-MCU-882022b6": {
 "k": "im1-icing",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-883a1edd": {
 "k": "im1-director",
@@ -6571,8 +6571,8 @@
 },
 "Q2-MCU-8a2f6d42": {
 "k": "w2-th2-aether",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato di aether; «forza oscura» non è nella fonte e la risposta è impropria",
+"stato": "ritirata"
 },
 "Q2-MCU-8a5d8af2": {
 "k": "c4-sc-risparmia",
@@ -6621,8 +6621,8 @@
 },
 "Q2-MCU-8b61793d": {
 "k": "w2-ffh-mysterio",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato di ffh-twist; inoltre «illusioni create dai droni» è impreciso (proiettori)",
+"stato": "ritirata"
 },
 "Q2-MCU-8b876fe5": {
 "k": "ca1-wake",
@@ -6636,8 +6636,8 @@
 },
 "Q2-MCU-8b8cdcc4": {
 "k": "im1-quote-yinsen",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-8b905b52": {
 "k": "im1-stark-profession",
@@ -6941,8 +6941,8 @@
 },
 "Q2-MCU-982bbada": {
 "k": "w2-rag-asgard",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di rag-surtur (Surtur distrugge Asgard).",
+"stato": "ritirata"
 },
 "Q2-MCU-9873422c": {
 "k": "c2-gg2-bomba",
@@ -7011,8 +7011,8 @@
 },
 "Q2-MCU-9bb5c583": {
 "k": "w2-im1-flight-ice",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Ambigua e non sostenuta: nella fonte Stane cade nel reattore, non per il ghiaccio; duplica im1-icing",
+"stato": "ritirata"
 },
 "Q2-MCU-9bf8682e": {
 "k": "c3-nwh-osborn",
@@ -7436,8 +7436,8 @@
 },
 "Q2-MCU-ab075a39": {
 "k": "bp-vibranium",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-ab41119c": {
 "k": "w2-av1-shawarma",
@@ -7506,8 +7506,8 @@
 },
 "Q2-MCU-ad49ab87": {
 "k": "shl-dd",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-ad4b7b35": {
 "k": "im1-pepper-finale",
@@ -7591,8 +7591,8 @@
 },
 "Q2-MCU-b162aa29": {
 "k": "w2-av1-nyc",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di av1-city (stessa città della battaglia)",
+"stato": "ritirata"
 },
 "Q2-MCU-b1d9feaf": {
 "k": "c2-cw-raft",
@@ -7666,8 +7666,8 @@
 },
 "Q2-MCU-b541111d": {
 "k": "w2-im1-cave",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di im1-mark1-build",
+"stato": "ritirata"
 },
 "Q2-MCU-b55774c2": {
 "k": "bp-country",
@@ -7816,8 +7816,8 @@
 },
 "Q2-MCU-bab56ee4": {
 "k": "w2-hc-vulture",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di hc-vulture",
+"stato": "ritirata"
 },
 "Q2-MCU-bad275d0": {
 "k": "c3-ffh-beck-storia",
@@ -7836,8 +7836,8 @@
 },
 "Q2-MCU-bb024974": {
 "k": "th2-aether-stone",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-bb0fc14c": {
 "k": "c4-et-ikaris-rifiuto",
@@ -8201,8 +8201,8 @@
 },
 "Q2-MCU-c7de503d": {
 "k": "av1-widow-interrog",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-c81c5c6c": {
 "k": "c4-sc-xialing-capo",
@@ -8451,8 +8451,8 @@
 },
 "Q2-MCU-d0b6a5a5": {
 "k": "av2-natasha-bruce",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-d0ca7291": {
 "k": "c3-bp-ramonda",
@@ -8496,8 +8496,8 @@
 },
 "Q2-MCU-d24305e9": {
 "k": "w2-iw-gauntlet",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di iw-thanos (sei Gemme); inoltre Thanos usa già il Guanto su Titano senza tutte le Gemme",
+"stato": "ritirata"
 },
 "Q2-MCU-d2744062": {
 "k": "c1-av1-coulson-visit",
@@ -8606,8 +8606,8 @@
 },
 "Q2-MCU-d5e773fc": {
 "k": "im2-expo-founder",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-d65141d8": {
 "k": "ca1-howard",
@@ -8726,8 +8726,8 @@
 },
 "Q2-MCU-d9223ccd": {
 "k": "wi1-carter",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-d94323ff": {
 "k": "th2-collector",
@@ -8766,8 +8766,8 @@
 },
 "Q2-MCU-db27c9ae": {
 "k": "w2-gg1-orb",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di gg1-orb (contenuto dell'Orb) e di mcx-power-stone.",
+"stato": "ritirata"
 },
 "Q2-MCU-db3b5c22": {
 "k": "hc-liz",
@@ -8836,8 +8836,8 @@
 },
 "Q2-MCU-dc9a6256": {
 "k": "w2-th-mexico",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di earth-state (dove cade Thor: New Mexico)",
+"stato": "ritirata"
 },
 "Q2-MCU-dca704ca": {
 "k": "w3-ec-fisk",
@@ -8856,8 +8856,8 @@
 },
 "Q2-MCU-dd350307": {
 "k": "w2-th2-malekith",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di villain (Malekith, capo degli Elfi Oscuri)",
+"stato": "ritirata"
 },
 "Q2-MCU-dda0fa2c": {
 "k": "c3-cm-poteri-origine",
@@ -8901,8 +8901,8 @@
 },
 "Q2-MCU-df1885a3": {
 "k": "w2-am1-san-francisco",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-df2afc44": {
 "k": "gg2-meredith",
@@ -8916,8 +8916,8 @@
 },
 "Q2-MCU-dfaa8b51": {
 "k": "w2-bp-killmonger-motive",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-dfb36f15": {
 "k": "c4-wf-lutto",
@@ -9066,8 +9066,8 @@
 },
 "Q2-MCU-e515f651": {
 "k": "w2-ca1-brooklyn",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-e5bdc859": {
 "k": "d-bnw-items",
@@ -9101,13 +9101,13 @@
 },
 "Q2-MCU-e6b9e58d": {
 "k": "w3-ba1-poindexter",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di w3-ba1-foggy (stesso fatto: Bullseye uccide Foggy)",
+"stato": "ritirata"
 },
 "Q2-MCU-e6e61ff8": {
 "k": "im1-coulson-intro",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-e71304a9": {
 "k": "c3-bp-ross",
@@ -9311,8 +9311,8 @@
 },
 "Q2-MCU-ec7adfc5": {
 "k": "w2-im3-mandarin",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato di im3-mandarin-real",
+"stato": "ritirata"
 },
 "Q2-MCU-eca52758": {
 "k": "q2g-appar-laufey-050",
@@ -9366,8 +9366,8 @@
 },
 "Q2-MCU-eea78729": {
 "k": "w2-av1-cap-shield",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-eebbb374": {
 "k": "gg2-mantis",
@@ -9386,8 +9386,8 @@
 },
 "Q2-MCU-ef4710ec": {
 "k": "w2-ih-serum",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Ambigua: il sangue di Banner è realmente un'altra causa della trasformazione e duplica ih-abomination",
+"stato": "ritirata"
 },
 "Q2-MCU-ef534b86": {
 "k": "c3-iw-heimdall",
@@ -9426,8 +9426,8 @@
 },
 "Q2-MCU-f04b9f9d": {
 "k": "av2-hulkbuster",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-f0caa13e": {
 "k": "c4-tb-vuoto",
@@ -9456,8 +9456,8 @@
 },
 "Q2-MCU-f1e62e98": {
 "k": "w2-im1-jericho",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-f25c69c0": {
 "k": "c3-bp-bucky",
@@ -9616,8 +9616,8 @@
 },
 "Q2-MCU-f900a1df": {
 "k": "wv-darkhold",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-f90164f7": {
 "k": "c2-av2-hulkbuster-effetti",
@@ -9761,8 +9761,8 @@
 },
 "Q2-MCU-ff932c29": {
 "k": "am1-particle",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-MCU-ff9e70dd": {
 "k": "ca2-fury-fake",
@@ -9776,8 +9776,8 @@
 },
 "Q2-MCU-ffdfe7e4": {
 "k": "av1-scepter-stone",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-00227845": {
 "k": "w2-jj-ending",
@@ -10406,8 +10406,8 @@
 },
 "Q2-SER-4734060f": {
 "k": "w3g-sx-cd-pugnali",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-4830bac1": {
 "k": "s2-jj-virus-kilgrave",
@@ -10526,8 +10526,8 @@
 },
 "Q2-SER-53fdc2a9": {
 "k": "w2-jj-kilgrave-motive",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-540b77e3": {
 "k": "w2-as-coulson-tahiti",
@@ -10576,8 +10576,8 @@
 },
 "Q2-SER-57d7fb71": {
 "k": "w2-sx-hawkeye",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-57df64de": {
 "k": "s3-lc-arresto-finale",
@@ -11116,8 +11116,8 @@
 },
 "Q2-SER-9b244b4f": {
 "k": "w2-dd-senses",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato di senses; la fonte non elenca quali sensi siano potenziati",
+"stato": "ritirata"
 },
 "Q2-SER-9b3aa2de": {
 "k": "w3g-sx-gifted-cronologia",
@@ -11286,8 +11286,8 @@
 },
 "Q2-SER-aedb73d5": {
 "k": "w2-as-hydra-reveal",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di as-ward (Ward = agente Hydra)",
+"stato": "ritirata"
 },
 "Q2-SER-af23d2c5": {
 "k": "w2-sx-loki-tva",
@@ -11591,8 +11591,8 @@
 },
 "Q2-SER-cad57be8": {
 "k": "jj-kilgrave",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-cc39be5c": {
 "k": "s3-pu-cerberus",
@@ -11711,8 +11711,8 @@
 },
 "Q2-SER-d8a0d031": {
 "k": "sx-wandavision",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-d9d0a670": {
 "k": "s2-dd-grotto",
@@ -11956,8 +11956,8 @@
 },
 "Q2-SER-f3e7c13c": {
 "k": "w2-as-bus",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SER-f468f272": {
 "k": "s3-pu-russo-doppio-gioco",
@@ -12881,8 +12881,8 @@
 },
 "Q2-SPI-4d26156c": {
 "k": "w2-s1-city",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SPI-4d5d5cf3": {
 "k": "d-mw-spider",
@@ -13286,8 +13286,8 @@
 },
 "Q2-SPI-71f0ee00": {
 "k": "w3f-spx-sp-civilwar",
-"motivo": "",
-"stato": "attiva"
+"motivo": "verifica indipendente: Duplicato concettuale di w3-spx-cw (debutto MCU in Civil War)",
+"stato": "ritirata"
 },
 "Q2-SPI-72789a5e": {
 "k": "w3b-sv2-miguel",
@@ -14271,8 +14271,8 @@
 },
 "Q2-SPI-c809da59": {
 "k": "w2-ta2-electro",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-SPI-c858a0c6": {
 "k": "mw-cassandra",
@@ -16456,8 +16456,8 @@
 },
 "Q2-XMN-76fd65a1": {
 "k": "w3d-dpw-vuoto",
-"motivo": "",
-"stato": "attiva"
+"motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
+"stato": "ritirata"
 },
 "Q2-XMN-77623c80": {
 "k": "c5-lg-levetiracetam",
@@ -17996,8 +17996,8 @@
 },
 "Q2-XMN-ec162768": {
 "k": "xm1-wolverine",
-"motivo": "",
-"stato": "attiva"
+"motivo": "spostata in staging: non supportata dalla fonte acquisita",
+"stato": "ritirata"
 },
 "Q2-XMN-ec1de123": {
 "k": "fc-end",

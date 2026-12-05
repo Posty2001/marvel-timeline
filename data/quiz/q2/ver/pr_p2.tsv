@@ -1,0 +1,188 @@
+p1.tsv:2¦correggere¦indizio 2 identifica da solo Thor; ordine non progressivo¦p1.tsv:2¦MCU¦1¦Thor¦Loki¦Odino¦Heimdall¦Viene da Asgard¦Ha un fratello adottivo ingannatore¦Controlla il fulmine¦Ha un padre che governa un regno dorato¦Brandisce un martello che solo i degni sollevano
+p1.tsv:5¦correggere¦«dio dell'inganno» = alias del nome come primo indizio; «ha rapito lo Scettro» impreciso (lo impugna, non lo ruba)¦p1.tsv:5¦MCU¦2¦Loki¦Thor¦Thanos¦Ultron¦È cresciuto ad Asgard¦Ha un fratello adottivo¦Impugna uno Scettro¦Ha tentato di conquistare la Terra a New York¦È un dio dell'inganno
+p1.tsv:8¦ok¦¦
+p1.tsv:11¦correggere¦indizio 5 basato sul cast; indizio 3 ambiguo con Natasha; errore di accordo¦p1.tsv:11¦MCU¦4¦Yelena Belova¦Natasha Romanoff¦Kate Bishop¦Valentina¦È cresciuta con un finto padre¦È stata addestrata alla Stanza Rossa¦Ha una sorella adottiva¦Usa armi bianche¦Nella serie «Hawkeye» riceve l'ordine di uccidere Clint Barton
+p1.tsv:14¦correggere¦indizio 3 (zio Aaron) troppo rivelatore a metà; indizio 5 tautologico (titolo del film)¦p1.tsv:14¦SPI¦1¦Miles Morales¦Peter Parker¦Gwen Stacy¦Peter B. Parker¦Vive a Brooklyn¦Il suo costume è nero e rosso¦Il padre è un poliziotto¦Ha uno zio di nome Aaron¦Diventa Spider-Man dopo la morte del Peter Parker del suo universo
+p1.tsv:17¦correggere¦alias «Spider-Gwen» = nome; «muore in una caduta» non vale per la Gwen del Spider-Verse (ambiguo con altre Gwen); «amica di Peter» generico¦p1.tsv:17¦SPI¦3¦Gwen Stacy¦Mary Jane¦Felicia Hardy¦Liz Allan¦È la figlia di un capitano di polizia¦Suona la batteria in una band¦Nel suo universo ha perso un amico di nome Peter Parker¦Viene morsa da un ragno radioattivo¦Indossa un costume bianco con cappuccio
+p1.tsv:20¦correggere¦indizio basato sul cast¦p1.tsv:20¦XMN¦1¦Professor X¦Magneto¦Cable¦Beast¦È un telepate potentissimo¦Usa una sedia a rotelle¦Fonda una scuola per mutanti¦Ha usato Cerebro
+p1.tsv:23¦correggere¦indizio basato sul cast; indizio decisivo (madre di Nightcrawler) non in coda¦p1.tsv:23¦XMN¦2¦Mystique¦Jean Grey¦Rogue¦Storm¦Cambia forma¦Ha la pelle blu¦È amica e nemica di Magneto¦Nei fumetti è la madre di Nightcrawler
+p1.tsv:26¦correggere¦indizio 1 identifica da solo; indizio basato sul cast¦p1.tsv:26¦SER¦3¦Kilgrave¦Kingpin¦Cottonmouth¦Elektra¦È un villain della prima stagione¦Usa un colore viola¦Ossessionato da Jessica Jones¦Controlla le persone con la voce
+p1.tsv:29¦correggere¦indizio cast (Nicolas Cage) e nome civile (Johnny Blaze) = nome¦p1.tsv:29¦ALT¦2¦Ghost Rider¦Blade¦Daredevil¦Punisher¦Lavora come stuntman in moto¦Ha un patto con Mefisto¦Il suo sguardo costringe a rivivere i propri peccati¦Ha il teschio infuocato
+pd_c1.tsv:1¦ok¦¦
+pd_c1.tsv:4¦ok¦¦
+pd_c1.tsv:7¦correggere¦indizio 3 e 5 ripetono lo stesso contenuto (caccia al fuggitivo); decisivo non in coda¦pd_c1.tsv:7¦MCU¦1¦Thaddeus Ross¦Nick Fury¦Chester Phillips¦Phil Coulson¦È un generale dell'esercito americano¦Vuole ricreare un programma da supersoldato¦Invia una squadra speciale a catturare il fuggitivo¦È il padre di una biologa cellulare
+pd_c1.tsv:10¦correggere¦indizi 1 e 2 ripetono lo stesso contenuto (rivale/società concorrente)¦pd_c1.tsv:10¦MCU¦2¦Justin Hammer¦Ivan Vanko¦Obadiah Stane¦Aldrich Killian¦Gestisce una società di armi concorrente¦Fa uscire dal carcere un fisico russo¦Presenta dei droni a un'esposizione¦Viene arrestato per aver aiutato un criminale
+pd_c1.tsv:13¦ok¦¦
+pd_c1.tsv:16¦correggere¦indizio decisivo (amico d'infanzia di Steve) in 2ª posizione¦pd_c1.tsv:16¦MCU¦1¦Bucky Barnes¦Dum Dum Dugan¦Gabe Jones¦Chester Phillips¦È un sergente dell'esercito americano¦Combatte con un gruppo di commandos¦Viene fatto prigioniero in una fortezza nemica¦Cade da un treno in corsa¦È l'amico d'infanzia di un ragazzo di Brooklyn
+pd_c1.tsv:19¦ok¦¦
+pd_c1.tsv:22¦correggere¦indizio 1 (arco) identifica da solo¦pd_c1.tsv:22¦MCU¦2¦Clint Barton¦Natasha Romanoff¦Steve Rogers¦Phil Coulson¦Viene reclutato a forza da un dio dell'inganno¦Ruba un metallo raro a Stoccarda¦Si schiera contro i suoi stessi compagni¦Viene liberato da una collega con un colpo¦È un agente esperto di tiro con l'arco
+pd_c1.tsv:25¦ok¦¦
+pd_c1.tsv:28¦ok¦¦
+pd_c1.tsv:31¦correggere¦errata «Kurse» è lo stesso personaggio (Algrim/Kurse)¦pd_c1.tsv:31¦MCU¦3¦Algrim¦Malekith¦Skurge¦Laufey¦È il luogotenente di un re antico¦Si trasforma in una creatura mostruosa¦Combatte contro un principe divino¦Cade per mano di un ingannatore¦Era parte del gruppo fuggito dal suo mondo
+pd_c2.tsv:2¦ok¦¦
+pd_c2.tsv:5¦ok¦¦
+pd_c2.tsv:8¦correggere¦indizio 2 (velocità sovrumana) troppo rivelatore in 2ª posizione¦pd_c2.tsv:8¦MCU¦3¦Pietro Maximoff¦Clint Barton¦Wolfgang von Strucker¦Ulysses Klaue¦È stato oggetto di esperimenti con uno scettro¦Ritiene Tony Stark responsabile della morte dei genitori¦Cambia schieramento dopo la scoperta del piano di Ultron¦Muore proteggendo Occhio di Falco¦Possiede una velocità sovrumana
+pd_c2.tsv:11¦correggere¦indizio 1 non documentato (Cross era allievo di Pym, non cofondatore; fonte: ex protégé che estromette Pym)¦pd_c2.tsv:11¦MCU¦3¦Darren Cross¦Hank Pym¦Scott Lang¦Mac Gargan¦Era l'allievo di uno scienziato che aveva fondato l'azienda¦Estromette il suo maestro dalla compagnia¦Perfeziona una tuta rimpicciolente¦Vuole vendere la tecnologia a un'organizzazione nemica¦Prende in ostaggio la figlia dell'avversario
+pd_c2.tsv:14¦ok¦¦
+pd_c2.tsv:17¦ok¦¦
+pd_c2.tsv:20¦ok¦¦
+pd_c2.tsv:23¦ok¦¦
+pd_c3.tsv:3¦ok¦¦
+pd_c3.tsv:6¦correggere¦indizi 1 e 2 ripetono lo stesso contenuto (guerriere d'élite / Dora Milaje)¦pd_c3.tsv:6¦MCU¦2¦Okoye¦Nakia¦Ramonda¦Shuri¦Guida un corpo di guerriere d'élite¦Combatte con una lancia¦È sposata con un amico del re¦Affronta il marito quando passa con il nemico
+pd_c3.tsv:9¦ok¦¦
+pd_c3.tsv:12¦ok¦¦
+pd_c3.tsv:15¦ok¦¦
+pd_c3.tsv:18¦correggere¦errata «Keller» è un'identità di Talos (si finge Keller)¦pd_c3.tsv:18¦MCU¦3¦Talos¦Keller¦Minn-Erva¦Soren¦Comanda un gruppo di metamorfi¦Si finge un superiore di un agente governativo¦Si presenta disarmato per parlare di una persecuzione¦Cerca una nuova patria per il suo popolo
+pd_c3.tsv:21¦correggere¦indizio 4 non discriminante (tutti i nemici vengono curati); indizio 1 decisivo in apertura¦pd_c3.tsv:21¦MCU¦3¦Norman Osborn¦Otto Octavius¦Curt Connors¦Max Dillon¦Viene richiamato da un altro universo prima della morte¦Viene curato e recupera la sanità mentale¦Convince altri nemici a tradire il protagonista¦Ha una personalità aggressiva con una maschera
+pd_c4.tsv:2¦ok¦¦
+pd_c4.tsv:5¦ok¦¦
+pd_c4.tsv:8¦correggere¦indizio 1 equivale al nome (Divoratore di Anime = si nutre di anime) in apertura¦pd_c4.tsv:8¦MCU¦3¦Divoratore di Anime¦Grande Protettore¦Morris¦Wenwu¦Vive dietro un cancello sigillato¦Imita una donna per ingannare un guerriero¦Viene ucciso dal figlio e dai suoi alleati¦Si nutre delle anime
+pd_c4.tsv:11¦correggere¦indizio 4 duplica l'ultimo indizio di Makkari (stessa opera)¦pd_c4.tsv:11¦MCU¦2¦Druig¦Ikaris¦Phastos¦Kingo¦Vive nella foresta amazzonica¦Ha il potere di controllare le menti¦Non riesce ad addormentare un Celestiale¦Rifiuta la regola di non intervenire nelle guerre degli umani
+pd_c4.tsv:14¦ok¦¦
+pd_c4.tsv:17¦ok¦¦
+pd_c4.tsv:20¦ok¦¦
+pd_c4.tsv:23¦ok¦¦
+pd_c4.tsv:26¦ok¦¦
+pd_c4.tsv:29¦correggere¦indizio 3 invertito: Adam Warlock è pugnalato da Nebula (fonte GG3)¦pd_c4.tsv:29¦MCU¦2¦Adam Warlock¦Kraglin¦Cosmo¦Blurp¦È stato creato da una sovrana¦Attacca i protagonisti¦Viene pugnalato da Nebula¦Salva Peter alla fine
+pd_c4.tsv:32¦ok¦¦
+pd_c4.tsv:35¦ok¦¦
+pd_c5.tsv:1¦ok¦¦
+pd_c5.tsv:4¦ok¦¦
+pd_c5.tsv:7¦ok¦¦
+pd_c5.tsv:10¦correggere¦indizi 1/3 e 2/4 ridondanti; nessun indizio discriminante rispetto a Mystique/Juggernaut (membri della Confraternita)¦pd_c5.tsv:10¦XMN¦3¦Callisto¦Mystique¦Yuriko Oyama¦Juggernaut¦Si unisce alla Confraternita contro la cura¦Percepisce la presenza degli altri mutanti¦Aiuta nell'assalto a un carcere mobile¦Si muove con velocità sovrumana
+pd_c5.tsv:13¦correggere¦indizi 2-4 valgono anche per Riptide e Angel; indizio decisivo (teletrasporto) in apertura¦pd_c5.tsv:13¦XMN¦2¦Azazel¦Nightcrawler¦Riptide¦Angel¦Fa parte della cerchia di un ufficiale nazista¦Attacca una struttura della CIA¦Lascia con Erik dopo la scissione¦Si teletrasporta
+pd_c5.tsv:16¦correggere¦indizio 3 impreciso: Trask è assassinato da Mystique nella linea originale (fonte DOFP), non «nel futuro»¦pd_c5.tsv:16¦XMN¦2¦Bolivar Trask¦William Stryker¦Zander Rice¦Donald Pierce¦Concepisce un programma di robot cacciatori¦È un progettista di armi¦Nella linea temporale originale viene assassinato da una mutaforma¦Convince un presidente americano¦Viene arrestato per vendita di segreti
+pd_c5.tsv:19¦correggere¦ultimo indizio (scontro in aereo) non documentato nelle fonti¦pd_c5.tsv:19¦XMN¦3¦Psylocke¦Angel¦Caliban¦Mystique¦Lavora per un trafficante di Berlino Est¦Viene reclutata da un antico mutante¦Riceve potenziamenti ai suoi poteri¦Lascia il campo dopo uno scontro in aereo
+pd_c5.tsv:22¦ok¦¦
+pd_c5.tsv:25¦ok¦¦
+pd_c6.tsv:3¦ok¦¦
+pd_c6.tsv:6¦ok¦¦
+pd_c6.tsv:9¦correggere¦indizio 1 troppo decisivo in apertura¦pd_c6.tsv:9¦XMN¦3¦Pyro¦Gambit¦Mr. Paradox¦Cassandra Nova¦Serve una sovrana ma ha un altro padrone.¦La tradisce per conto di un agente.¦Rivela un dispositivo e viene ucciso da lei.¦Controlla il fuoco.
+pd_c6.tsv:12¦ok¦¦
+pd_c6.tsv:15¦ok¦¦
+pd_c6.tsv:18¦ok¦¦
+pd_c6.tsv:21¦ok¦¦
+pd_c7.tsv:1¦ok¦¦
+pd_c7.tsv:4¦ok¦¦
+pd_c7.tsv:7¦ok¦¦
+pd_c7.tsv:10¦ok¦¦
+pd_c7.tsv:13¦ok¦¦
+pd_c7.tsv:16¦ok¦¦
+pd_c8.tsv:1¦ok¦¦
+pd_c8.tsv:4¦ok¦¦
+pd_c8.tsv:7¦ok¦¦
+pd_c8.tsv:10¦ok¦¦
+pd_c8.tsv:13¦ok¦¦
+pd_c8.tsv:16¦ok¦¦
+pd_c9.tsv:1¦correggere¦indizio finale (muore per mano propria) non documentato nelle fonti; alias vago¦pd_c9.tsv:1¦ALT¦2¦Jared Nomak¦Eli Damaskinos¦Dieter Reinhardt¦Asad¦Porta una piaga che trasforma chiunque morda¦Nutre un odio profondo per la razza vampira¦Resiste a quasi tutte le debolezze dei vampiri, tranne una¦È il primo di una stirpe di creature mutanti¦Uccide il vampiro che lo ha creato
+pd_c9.tsv:4¦ok¦¦
+pd_c9.tsv:7¦correggere¦indizio basato su data/versione (2015)¦pd_c9.tsv:7¦ALT¦3¦Franklin Storm¦Dr. Allen¦Victor von Doom¦Reed Richards¦Dirige una fondazione che accoglie giovani prodigi¦È padre di due scienziati¦Recluta un giovane inventore di un teletrasporto¦Muore nella base dopo il ritorno di un vecchio protetto
+pd_c9.tsv:10¦correggere¦indizio «lascia un fiore» non documentato (fonte DDF: sprinkler sì)¦pd_c9.tsv:10¦ALT¦2¦Wilson Fisk¦Eddie Fallon¦Nikolas Natchios¦Ben Urich¦Si finge un uomo d'affari rispettabile¦Controlla il crimine di una città¦Assume un killer con una mira micidiale¦Viene battuto da un avversario che usa un sistema d'irrigazione
+pd_c9.tsv:13¦ok¦¦
+pd_s1.tsv:2¦ok¦¦
+pd_s1.tsv:5¦ok¦¦
+pd_s1.tsv:8¦ok¦¦
+pd_s1.tsv:11¦ok¦¦
+pd_s2.tsv:2¦ok¦¦
+pd_s2.tsv:5¦ok¦¦
+pd_s2.tsv:8¦ok¦¦
+pd_s2.tsv:11¦ok¦¦
+pd_s2.tsv:14¦ok¦¦
+pd_s2.tsv:17¦ok¦¦
+pd_s2.tsv:20¦ok¦¦
+pd_s3.tsv:1¦ok¦¦
+pd_s3.tsv:4¦ok¦¦
+pd_s3.tsv:7¦ok¦¦
+pd_s3.tsv:10¦ok¦¦
+pd_s3.tsv:13¦ok¦¦
+pd_s3.tsv:16¦ok¦¦
+pd_s3.tsv:19¦ok¦¦
+pd_s3.tsv:22¦ok¦¦
+pd_s3.tsv:25¦ok¦¦
+pd_s3.tsv:28¦ok¦solo 3 indizi (minimo atteso 4)¦
+pd_s4.tsv:2¦ok¦¦
+pd_s4.tsv:5¦ok¦¦
+pd_s4.tsv:8¦ok¦¦
+pd_s4.tsv:11¦ok¦¦
+pd_s4.tsv:14¦ok¦¦
+pd_s4.tsv:17¦ok¦¦
+pd_s4.tsv:20¦correggere¦errata «Kid Arachnid» è un alias dello stesso personaggio (Flash Thompson)¦pd_s4.tsv:20¦ANI¦3¦Agent Venom¦Harry Osborn¦Amadeus Cho¦Eddie Brock¦Un bullo del liceo che riscatta la propria condotta¦Si presenta all'inizio con un'identità rossa e un nome che non gli appartiene¦Si lega a un simbionte e si allena con un'agenzia segreta¦Un nemico con le corna lo odia per essere diventato un eroe¦Un cattivo tenta di strappargli il simbionte per darlo a un cacciatore
+pd_s5.tsv:3¦ok¦¦
+pd_s5.tsv:6¦ok¦¦
+pd_s5.tsv:9¦ok¦¦
+pd_s5.tsv:12¦correggere¦indizio decisivo in apertura; indizio finale non discriminante: ordine da rivedere¦pd_s5.tsv:12¦ANI¦3¦Il Maestro¦Abomination¦Red Hulk¦Il Leader¦Potrebbe non essere l'eroe che sembra¦È una versione di Hulk¦Compare mentre si ferma un meteorite gamma¦Viene dal futuro
+pd_s5.tsv:15¦ok¦solo 3 indizi (minimo atteso 4)¦
+pd_w3a.tsv:3¦correggere¦errata «Richard Parker» soddisfa tutti gli indizi (stesso destino)¦pd_w3a.tsv:3¦SPI¦3¦Mary Parker¦Richard Parker¦Ben Parker¦Gwen Stacy¦Scappa con il marito dopo un furto nello studio¦Lascia un bambino piccolo con dei parenti¦Viaggia su un jet privato¦Il velivolo è dirottato da un assassino¦Muore con il marito nello schianto del jet
+pd_w3a.tsv:6¦correggere¦indizi 3-5 ripetono lo stesso contenuto (compagno di scuola/bullo)¦pd_w3a.tsv:6¦SPI¦2¦Flash Thompson¦Harry Osborn¦Eddie Brock¦Ted Hoffman¦Compare negli anni di scuola del protagonista¦Non ha poteri ed è solo un compagno prepotente¦È il bullo del liceo di Peter
+pd_w3a.tsv:9¦ok¦¦
+pd_w3a.tsv:12¦ok¦¦
+pd_w3b.tsv:1¦ok¦¦
+pd_w3b.tsv:4¦correggere¦indizio 5 confuso/non univoco (Anne e Venom)¦pd_w3b.tsv:4¦SPI¦3¦Mrs. Chen¦Dora Skirth¦Anne Weying¦Camille Pazzo¦Gestisce un negozio di alimentari¦Ospita brevemente un simbionte contro la sua volontà¦Riappare in più film dello stesso universo cinematografico¦Rivede Eddie a Las Vegas
+pd_w3b.tsv:7¦ok¦¦
+pd_w3b.tsv:10¦ok¦¦
+pd_w3b.tsv:13¦correggere¦indizio 5 è il nome in codice (alias = nome)¦pd_w3b.tsv:13¦SPI¦3¦Peni Parker¦Gwen Stacy¦Peter Porker¦Spider-Man Noir¦Viene da un mondo ispirato all'anime¦Ha un legame telepatico con un ragno radioattivo¦Guida una tuta biomeccanica ereditata¦È la più giovane del gruppo di ragni
+pd_w3b.tsv:16¦ok¦¦
+pd_w3c.tsv:2¦correggere¦indizi 1 e 4 ripetono lo stesso contenuto (adattamento/evoluzione reattiva)¦pd_w3c.tsv:2¦XMN¦3¦Darwin¦Alex Summers¦Sean Cassidy¦Angel Salvadore¦Viene reclutato da Xavier nel 1962¦Reagisce all'attacco a Division X¦Il suo potere è chiamato evoluzione reattiva¦Shaw lo uccide dopo la reazione di Alex
+pd_w3c.tsv:5¦correggere¦indizi 3 e 4 ripetono lo stesso contenuto (cambia schieramento)¦pd_w3c.tsv:5¦XMN¦3¦Angel Salvadore¦Emma Frost¦Raven¦Armando Muñoz¦Ha ali sottili sulla schiena che sembrano tatuate¦La sua saliva può essere dannosa¦Viene reclutata da Xavier ma poi cambia schieramento¦Alla fine parte con Erik
+pd_w3c.tsv:8¦correggere¦indizi 2 e 3 ripetono lo stesso contenuto (portali)¦pd_w3c.tsv:8¦XMN¦3¦Blink¦Warpath¦Sunspot¦Bishop¦Combatte nel futuro devastato¦Usa dei varchi per spostarsi¦Nei portali fa passare gli alleati¦Viene attaccata a Mosca
+pd_w3c.tsv:11¦ok¦¦
+pd_w3c.tsv:14¦ok¦¦
+pd_w3d.tsv:2¦ok¦¦
+pd_w3d.tsv:5¦correggere¦indizio 2 («mutata artificialmente») e 4 (inietta siero: è Ajax) non documentati/erranti¦pd_w3d.tsv:5¦XMN¦2¦Angel Dust¦Negasonic Teenage Warhead¦Colossus¦Weasel¦Fa parte del programma che crea il protagonista¦Usa l'adrenalina come carburante per la forza¦Viene portata in salvo da Colossus mentre la Helicarrier crolla
+pd_w3d.tsv:8¦ok¦¦
+pd_w3d.tsv:11¦correggere¦indizi 1-2 identificano da soli Dogpool; indizio 1 vale anche per Nicepool¦pd_w3d.tsv:11¦XMN¦2¦Dogpool¦Nicepool¦Peter Wisdom¦Blind Al¦Indica a due viaggiatori dove trovare la resistenza¦È presente alla festa finale tra gli amici di Wade¦È una variante del protagonista¦Ha l'aspetto di un animale
+pd_w3d.tsv:14¦ok¦¦
+pd_w3e.tsv:2¦ok¦¦
+pd_w3e.tsv:5¦ok¦¦
+pd_w3e.tsv:8¦ok¦¦
+pd_w3e.tsv:11¦ok¦¦
+pd_w3e.tsv:14¦ok¦¦
+pd_w3e.tsv:17¦ok¦¦
+pd_w3f.tsv:1¦ok¦¦
+pd_w3f.tsv:4¦ok¦¦
+pd_w3f.tsv:7¦ok¦¦
+pd_w3f.tsv:10¦ok¦¦
+pd_w3f.tsv:13¦ok¦¦
+pd_w3f.tsv:16¦correggere¦indizio decisivo (pianeta di animali) in apertura¦pd_w3f.tsv:16¦ALT¦1¦Howard the Duck¦Phil Blumburtt¦Beverly Switzler¦Walter Jenning¦Diventa manager di una band¦Distrugge un macchinario che era la sua unica via di ritorno¦Spara a una creatura con un'arma sperimentale¦Usa un'arte marziale tutta sua¦Viene da un pianeta simile alla Terra popolato da animali
+pd_w3f.tsv:19¦ok¦¦
+pd_w3f.tsv:22¦ritirare¦Personaggio/serie non documentati nelle fonti acquisite (nessun riscontro per Ben Reilly come Spider-Noir)¦Personaggio/serie non documentati nelle fonti acquisite (nessun riscontro per Ben Reilly come Spider-Noir)
+pd_w3g.tsv:3¦ok¦¦
+pd_w3g.tsv:6¦ok¦¦
+pd_w3g.tsv:9¦ok¦¦
+pd_w3g.tsv:12¦ok¦¦
+pd_w3g.tsv:15¦correggere¦indizi 2 e 3 ripetono lo stesso contenuto (non parla/segni)¦pd_w3g.tsv:15¦SER¦2¦Black Bolt¦Karnak¦Gorgon¦Maximus¦È a capo di una famiglia reale¦Non pronuncia mai una parola¦Il suo sussurro può avere effetti distruttivi¦Governa una città sulla Luna insieme alla moglie
+pd_w3g.tsv:18¦ritirare¦Indizi 3-4 identici; indizio 2 (fratello assassino sott'acqua) non coerente con Karnak: profilo da riscrivere¦Indizi 3-4 identici; indizio 2 (fratello assassino sott'acqua) non coerente con Karnak: profilo da riscrivere
+pd_w3p1.tsv:1¦ok¦¦
+pd_w3p1.tsv:4¦ok¦¦
+pd_w3p1.tsv:7¦ok¦¦
+pd_w3p1.tsv:10¦correggere¦indizio 1 (sorda) identifica da solo in apertura¦pd_w3p1.tsv:10¦MCU¦3¦Makkari¦Thena¦Sprite¦Gilgamesh¦Si muove a una velocità incredibile¦Individua il luogo dove sta per avvenire l'Emergenza¦Si trova su un vulcano nell'Oceano Indiano¦Parte sulla Domo con due compagni per cercare gli altri¦È sorda ma comunica senza difficoltà
+pd_w3p1.tsv:13¦ok¦¦
+pd_w3p1.tsv:16¦ok¦¦
+pd_w3p1.tsv:19¦ok¦¦
+pd_w3p1.tsv:22¦ok¦¦
+pd_w3p1.tsv:25¦ok¦¦
+pd_w3p1.tsv:28¦ok¦¦
+pd_w3p1.tsv:31¦correggere¦indizio 5 (celebre combattimento) vale per Sakaar, errata; non documentato per Knowhere¦pd_w3p1.tsv:31¦MCU¦2¦Knowhere¦Xandar¦Sakaar¦Hala¦È un avamposto spaziale¦Ricavato dalla testa di un gigante cosmico¦Un collezionista vi vive¦Vi si trovano mercati e miniere
+pd_w3p1.tsv:34¦ok¦¦
+pd_w3p1.tsv:37¦ok¦¦
+pd_w3p1.tsv:40¦ok¦¦
+pd_w3p1.tsv:43¦ok¦¦
+pd_w3p2.tsv:1¦ok¦¦
+pd_w3p2.tsv:4¦ok¦¦
+pd_w3p2.tsv:7¦ok¦¦
+pd_w3p2.tsv:10¦ok¦¦
+pd_w3p2.tsv:13¦ok¦¦
+pd_w3p2.tsv:16¦ok¦¦
+pd_w3p2.tsv:19¦ok¦¦
+pd_w3p2.tsv:22¦correggere¦indizi 3-5 ripetono lo stesso contenuto (Skaar allievo)¦pd_w3p2.tsv:22¦ANI¦3¦Doc Samson¦Skaar¦Red Hulk¦A-Bomb¦Ha un legame col gamma ma è uno psicologo.¦Spesso offre consigli a chi non sa controllare la rabbia.¦Dà una lezione di civiltà a un giovane selvaggio.¦È il mentore di Skaar.
+pd_w3p2.tsv:25¦ok¦¦
+pd_w3p2.tsv:28¦ok¦¦
+pd_w3p2.tsv:31¦ok¦¦
+pd_w3p2.tsv:34¦ok¦¦
+pd_w3p2.tsv:37¦correggere¦«fu il primo Deathlok» errato (primo Deathlok = Mike Peterson)¦pd_w3p2.tsv:37¦SER¦3¦John Garrett¦Daniel Whitehall¦Grant Ward¦Gideon Malick¦Dietro un volto amichevole nasconde un tradimento.¦Ha addestrato un agente fin da giovane.¦È un infiltrato ai vertici dello S.H.I.E.L.D.¦È il vero Chiaroveggente, capo di Centipede.¦Muore per mano di Mike Peterson
+pd_w3p2.tsv:40¦ok¦¦
+pd_w3p2.tsv:43¦ok¦¦
+pd_w3p2.tsv:46¦ok¦¦
+pd_w3p2.tsv:49¦correggere¦errata «Diamondback» è lo stesso personaggio (Willis Stryker)¦pd_w3p2.tsv:49¦SER¦3¦Willis Stryker¦Cornell Stokes¦Bushmaster¦Shades¦Ha un legame stretto con il protagonista fin dall'infanzia.¦Gli rivela una parentela.¦Si allea con Mariah Dillard.¦Spara a Luke Cage con un proiettile Giuda.¦È il fratello di Luke Cage che lo tradisce.
+pd_w3p2.tsv:52¦ok¦¦
+pd_w3p2.tsv:55¦ok¦¦

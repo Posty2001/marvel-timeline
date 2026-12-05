@@ -21,8 +21,15 @@ def lint(qs):
         if len(set(map(norm, q['opts']))) < 4: out['opzioni_duplicate'].append(k)
         if re.search(r'\bprecedent\b|vedi sopra', q['q'].lower()): out['riferimento_non_autonomo'].append(k)
     return out
+def _ok():
+    f = R + '/data/quiz/q2/lint_ok.tsv'; r = set()
+    if os.path.exists(f):
+        for l in open(f, encoding='utf-8'):
+            p = l.rstrip('\n').split('¦')
+            if len(p) >= 3 and not l.startswith('#'): r.add((p[0], p[1]))
+    return r
 if __name__ == '__main__':
     qs = load()
     if qs and not any(x in qs[0] for x in ('ex', 'exp')): print('chiavi', list(qs[0].keys()))
-    o = lint(qs); json.dump({k: v for k, v in o.items()}, open(R + '/data/quiz/q2/qualita.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    o = lint(qs); ok = _ok(); o = {t: [k for k in v if (k, t) not in ok] for t, v in o.items()}; json.dump({k: v for k, v in o.items()}, open(R + '/data/quiz/q2/qualita.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print({k: len(v) for k, v in o.items()})

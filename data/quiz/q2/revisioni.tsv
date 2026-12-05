@@ -830,3 +830,426 @@ w3d-dp2-domino¦RITIRA¦duplicato di dp2-domino
 w3f-ff-ff07-flusso¦RITIRA¦quasi duplicato di c9-ff-07-johnny-flusso
 w3f-hu-hu03-dna¦RITIRA¦quasi duplicato di c9-hu-03-cani
 w3d-dpw-gemella¦RITIRA¦inversa di dpw-cassandra
+# Lint di forma 05/12: correzioni delle alternative sproporzionate / opzioni-spia sulla risposta corretta
+w3f-ff-ff15-johnny-volo¦OPZ¦Volare in aria¦Rendersi invisibile¦Diventare elastico¦Creare campi di forza
+s5-an3-aa-loki-cabal¦OPZ¦Loki, dio dell'inganno¦Teschio Rosso¦Kang il Conquistatore¦Dottor Destino
+s3-if-bb-morto¦OPZ¦BB, il giovane¦Frank Choi¦Mika Prada¦Bethany
+w3d-dpw-cassandra-fine¦OPZ¦Viene uccisa¦Viene arrestata dalla TVA¦Torna nel Vuoto¦Perde i poteri
+c6-dp2-paracadute¦OPZ¦Muoiono quasi tutti, salvo Wade e Domino¦Atterrano illesi e liberano Russell¦Vengono abbattuti da Juggernaut¦Si ritirano all'arrivo di Colossus
+w3d-dph-congela¦OPZ¦Congela mentalmente i presenti¦Disattiva i poteri di Jean¦Teletrasporta Jean fuori dalla città¦Costruisce un muro di forza
+w3d-nm-avvertimento¦OPZ¦Che è troppo potente e li distruggerà¦Che sta fingendo i suoi poteri¦Che è già stata addestrata dagli X-Men¦Che potrà essere guarita presto
+c6-dp2-paracadute¦OPZ¦Sopravvivono solo Wade e Domino¦Atterrano illesi e liberano Russell¦Vengono abbattuti da Juggernaut¦Si ritirano all'arrivo di Colossus
+s3-if-bb-morto¦OPZ¦BB, ragazzo della banda¦Frank Choi¦Mika Prada¦Bethany
+# Verifica indipendente 05/12 (ondata 1): correzioni/ritiri/staging
+an2-friendly¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+bl-deacon¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+bl-daywalker¦RITIRA¦verifica indipendente: Ambigua (nella fonte il daywalker e' un mezzo vampiro, non un 'vampiro immune alla luce') e duplicato concettuale di w2-bl-daywalker.
+w2-bl-daywalker¦Q¦Quale termine definisce Blade, il mezzo vampiro cacciatore di vampiri?
+w2-bl-daywalker¦EX¦Blade e' un mezzo vampiro «daywalker» (Dhampir) che da' la caccia ai vampiri.
+bp-killmonger¦OPZ¦Il cugino di T'Challa che vuole il trono¦Il fratello di T'Challa esiliato dal padre¦Il ministro che tradisce Wakanda¦Il capo della sicurezza della Tribu' di Confine¦Erik e' figlio di N'Jobu, fratello di T'Chaka.
+bp-vibranium¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-bp-killmonger-motive¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-bp-ritual¦Q¦Che cosa si usa per la sfida del trono?
+w2-bp-ritual¦OPZ¦Un combattimento rituale¦Un voto del consiglio degli anziani¦Una prova di sopravvivenza nel deserto¦Un torneo tra le tribu'¦Chi sfida il re deve batterlo in combattimento rituale.
+cm-goose¦EX¦Goose, il gatto di Lawson, e' in realta' un alieno Flerken che ingoia il Tesseract.
+dofp-1973¦EX¦Logan viene mandato nel 1973, anno in cui Mystique uccise Trask nella linea temporale originale.
+w3-ec-deaf¦Q¦Quale caratteristica ha Maya Lopez in «Echo»?
+w3-ec-deaf¦OPZ¦E' sorda e comunica con la lingua dei segni¦E' cieca e usa il radar¦E' muta e usa la telepatia¦Ha il potere del volo¦Maya e' interpretata da Alaqua Cox, attrice sorda.
+et-celestial¦EX¦L'Emergenza e' la nascita del Celestiale Tiamut, che distruggerebbe la Terra.
+et-ajak¦Q¦Che fine fa Ajak, la leader degli Eternal?
+et-ajak¦EX¦Ajak viene uccisa dai Deviant, a cui Ikaris l'aveva condotta.
+gg1-star-lord¦EX¦Peter Quill e' Star-Lord, il leader dei Guardiani della Galassia.
+gg1-groot-line¦EX¦Groot pronuncia la battuta «I am Groot», con la voce di Vin Diesel.
+gg1-gamora¦EX¦Gamora e' stata addestrata da Thanos come sua assassina personale.
+gg1-groot-end¦OPZ¦Si sacrifica per proteggere il gruppo dallo schianto¦Colpisce Ronan con un tronco gigante¦Fugge con la gemma sulla nave¦Distrae i nemici e sopravvive illeso¦Mentre la Dark Aster precipita su Xandar, Groot si sacrifica per proteggere i compagni.
+gg1-dance¦Q¦Come viene sconfitto Ronan?
+gg1-dance¦OPZ¦Quill impugna la Gemma con Gamora, Drax e Rocket e lo vaporizza¦Con un duello a pugni sull'astronave¦Con una bomba nascosta nella nave¦Con un trucco legale davanti ai Nova¦Dopo aver distratto Ronan, Quill afferra la Gemma liberata e, aiutato dai compagni, lo vaporizza.
+gg1-music¦OPZ¦Una cassetta¦Un CD¦Un disco in vinile¦Una chiavetta¦La madre gli lascia una cassetta con i suoi brani preferiti, che Peter ascolta con il Walkman.
+gg1-collector¦EX¦Taneleer Tivan custodisce a Knowhere reperti e specie rare dell'universo.
+w2-gg1-knowhere¦EX¦Knowhere e' una citta'-pianeta di ladri e mercanti ricavata dalla testa di un Celestiale.
+w2-gg1-orb¦RITIRA¦verifica indipendente: Duplicato concettuale di gg1-orb (contenuto dell'Orb) e di mcx-power-stone.
+w2-gg1-ronan¦EX¦Ronan, nemico mortale degli Xandariani, vuole annientarli con la Gemma.
+if-fist¦OPZ¦Un potere mistico che Danny Rand puo' evocare¦Un'arma di vibranio custodita dalla Mano¦Un robot creato da Stark¦Un'armatura dei monaci di K'un-Lun¦Danny Rand puo' evocare il potere mistico dell'Iron Fist.
+w2-if-kun-lun¦EX¦Davos, suo ex migliore amico, viene anch'egli da K'un-Lun.
+kr-kraven¦OPZ¦Un cacciatore con abilita' fisiche potenziate¦Un soldato¦Un medico¦Uno scienziato¦Dopo l'attacco del leone, un siero di Calypso gli da' abilita' animalesche.
+mcx-gauntlet¦OPZ¦Un guanto che contiene le Gemme¦Un'armatura che concentra l'energia¦Il martello di Thor¦Un gioiello di Asgard¦Nel film il Guanto custodisce e rende utilizzabili le Gemme.
+mcx-space-stone¦Q¦In quale oggetto era custodita la Gemma dello Spazio prima che Thanos la estraesse in «Infinity War»?
+mcx-space-stone¦OPZ¦Nel Tesseract¦Nello scettro di Loki¦Nel martello¦Nel reattore¦Thanos estrae la Gemma dello Spazio dal Tesseract.
+mcx-power-stone¦RITIRA¦verifica indipendente: Duplicato concettuale di gg1-orb (Gemma del Potere nell'Orb).
+mcx-tva¦Q¦Come si chiama la linea temporale che la TVA vuole preservare nella serie «Loki»?
+mcx-shield¦EX¦Nick Fury e' il direttore dello S.H.I.E.L.D.
+mcx-nexus¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+mcx-infinity¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+rag-director¦EX¦Il film e' diretto da Taika Waititi, subentrato ad Alan Taylor.
+rag-valk¦OPZ¦Una guerriera asgardiana ex valchiria che lavora come mercante di schiavi¦Un robot costruito dal Gran Maestro¦La sorella minore di Hela¦Una gladiatrice dell'Arena di Sakaar¦Valchiria, detta Scrapper 142, faceva parte di una leggendaria schiera di guerriere uccise da Hela.
+rag-thor-eye¦Q¦Che cosa perde Thor nello scontro con Hela?
+rag-thor-eye¦OPZ¦Un occhio¦Un braccio¦Una gamba¦L'udito¦Thor perde l'occhio destro mentre combatte Hela.
+rag-surtur¦EX¦Loki pone la corona nella Fiamma Eterna: Surtur rinasce e distrugge Asgard, uccidendo Hela.
+rag-post¦Q¦Che cosa si vede nella scena a meta' dei titoli di coda di «Thor: Ragnarok»?
+rag-post¦OPZ¦Una grande astronave che intercetta Thor e il suo popolo¦Il Gran Maestro che viene incoronato¦Hulk che torna sulla Terra¦Valchiria che parte¦Thor e i suoi, in rotta verso la Terra, sono intercettati da una grande astronave.
+w2-rag-hulk-thor¦EX¦Thor viene venduto come gladiatore al Gran Maestro e affronta Hulk nel Contest of Champions.
+w2-rag-asgard¦RITIRA¦verifica indipendente: Duplicato concettuale di rag-surtur (Surtur distrugge Asgard).
+sc-actor¦EX¦Il film e' il primo dei Marvel Studios con un regista asiatico e un cast a maggioranza asiatica.
+sc-father¦OPZ¦Xu Wenwu, capo dei Dieci Anelli¦Morris, lo hundun¦Wong, lo Stregone¦Trevor Slattery, l'attore¦Wenwu e' il leader dell'organizzazione dei Dieci Anelli.
+sc-rings¦Q¦Che cosa sono i Dieci Anelli di Wenwu?
+sc-rings¦OPZ¦Anelli mistici che concedono poteri divini¦Gioielli ereditati senza poteri¦Un antico videogioco¦Armature di scaglie di drago¦Gli anelli concedono poteri divini, compresa l'immortalita'.
+si-fury¦EX¦Fury collabora con Talos per scoprire il complotto degli Skrull ribelli guidati da Gravik.
+sx-wandavision¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-sx-hawkeye¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w3g-sx-gifted-sentinelle¦EX¦Le Sentinelle, robot cacciatori di mutanti apparsi nei film, hanno una nuova versione nella serie.
+w3g-sx-runaways-fistigons¦OPZ¦Guanti armati chiamati Fistigons¦Bracciali sonici chiamati Soundrings¦Stivali a propulsione chiamati Jetboots¦Mantelli ottici chiamati Cloakers¦Chase mostra un talento ingegneristico pari a quello del padre.
+w3g-sx-runaways-nota-alex¦EX¦Nel finale Alex trova un biglietto del suo sé futuro: nascondere «Mancha» e uccidere Nico.
+wo-weapon-xi¦EX¦Wade Wilson viene trasformato in Weapon XI, un «mutant killer» con i poteri di piu' mutanti.
+aaa-agatha¦Q¦Quale strega già vista in «WandaVision» è la protagonista della miniserie «Agatha All Along»?
+an5-spiderverse¦Q¦Quale film d'animazione uscito nel dicembre 2018 ha vinto l'Oscar come miglior film d'animazione?
+an5-spiderverse¦EX¦Uscito a dicembre 2018, Into the Spider-Verse è stato il primo film non Disney a vincere l'Oscar come miglior film d'animazione in sette anni.
+w2-an5-spiderverse¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+as-ward¦EX¦Ward è un agente dell'Hydra infiltrato nello S.H.I.E.L.D. come specialista di operazioni speciali: un traditore fin dall'ideazione del personaggio.
+as-skye¦OPZ¦Un'Inumana agente dello S.H.I.E.L.D. che manipola le vibrazioni¦Una scienziata¦Una pilota¦Un'agente Hydra¦Daisy è un'Inumana: genera vibrazioni e terremoti.
+as-inhumans¦OPZ¦Una razza di superumani i cui poteri sono sbloccati dai cristalli Terrigen¦Mutanti nati con il gene X¦Soldati potenziati dal siero del supersoldato¦Discendenti degli dei di Asgard¦Nella serie i cristalli Terrigen sbloccano le abilità degli Inumani.
+as-fitz¦Q¦Quali agenti dello S.H.I.E.L.D., un ingegnere e una biochimica, sono quasi inseparabili nella serie?
+w2-as-hydra-reveal¦RITIRA¦verifica indipendente: Duplicato concettuale di as-ward (Ward = agente Hydra)
+w2-as-bus¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+av2-ultron-origin¦OPZ¦Dalla gemma dello scettro di Loki¦Dal Tesseract¦Dall'Aether¦Dal reattore Arc di Stark¦Stark e Banner scoprono un'IA nella gemma dello scettro e la usano per completare il programma Ultron.
+av2-sokovia¦EX¦Il piano di Ultron è far precipitare la città sollevata per provocare un'estinzione globale.
+av2-pietro¦OPZ¦Muore proteggendo Clint dai colpi di arma da fuoco¦Resta ferito e si unisce agli Avengers¦Si allea con Ultron fino alla fine¦Fugge a Wakanda con Wanda¦Pietro fa da scudo a Clint Barton durante la battaglia.
+av2-hulkbuster¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+av2-natasha-bruce¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+av2-thanos¦EX¦Nella scena a metà titoli Thanos indossa un guanto metallico e annuncia che recupererà da solo le Gemme dell'Infinito.
+av2-cho¦OPZ¦Una genetista di Seul con una tecnologia di tessuti sintetici¦Una scienziata dell'Hydra che lavora per Strucker¦L'ex fidanzata di Bruce Banner¦Una dirigente della Stark Industries¦Ultron la soggioga e usa la sua tecnologia per il corpo che diventerà Visione.
+w3-ba1-mayor¦EX¦Wilson Fisk, ex boss del crimine, viene eletto sindaco di New York.
+w3-ba1-poindexter¦RITIRA¦verifica indipendente: Duplicato concettuale di w3-ba1-foggy (stesso fatto: Bullseye uccide Foggy)
+bw-yelena¦OPZ¦Una «sorella» della finta famiglia, addestrata anche lei come Vedova¦La madre¦Una rivale¦Un'agente dello S.H.I.E.L.D.¦Natasha e Yelena fingono di essere figlie nella finta famiglia in Ohio e poi sono addestrate come Vedove.
+bw-red-guardian¦OPZ¦Il Guardiano Rosso, supersoldato russo¦Un agente del KGB infiltrato nello S.H.I.E.L.D.¦Il padre biologico di Clint Barton¦Un dirigente della Stanza Rossa¦David Harbour lo interpreta come figura paterna di Natasha e Yelena.
+bw-dreykov¦Q¦Con quale mezzo viene tenuta sotto controllo la mente delle Vedove Nere della Stanza Rossa?
+bw-dreykov¦OPZ¦Con un agente chimico di controllo mentale¦Con un impianto nel cervello di ogni Vedova¦Con il ricatto sulle loro famiglie¦Con un segnale radio dalla Stanza Rossa¦La Stanza Rossa usa un agente chimico di controllo mentale sulle Vedove.
+bw-taskmaster-twist¦EX¦Antonia fu gravemente ferita nell'attentato di Budapest e Dreykov la salvò con una tecnologia nel cranio, rendendola il Taskmaster.
+w2-dp1-motive¦OPZ¦Una cura per le sue deturpazioni¦Soldi¦Una nuova identità¦Vendetta contro Vanessa¦Wade dà la caccia ad Ajax per ottenere la cura della sua condizione.
+dp1-wade¦EX¦Wade Wilson è un ex militare delle forze speciali canadesi diventato mercenario freelance.
+ff-doom¦Q¦Chi è il principale antagonista del film «Fantastic Four» del 2005?
+ff-surfer¦Q¦Quale entità cosmica minaccia la Terra in «I Fantastici 4 e Silver Surfer»?
+ff-surfer¦OPZ¦Galactus¦Il Dottor Destino con un esercito¦Mole Man con i Moloidi¦Gli Skrull travestiti¦Il Surfer serve Galactus, gigante cosmico che si nutre di pianeti con vita.
+he-kate¦OPZ¦La partner di Clint che porta anch'essa il nome di Hawkeye¦La figlia di Clint¦Una spia¦Una nemica¦Kate fa squadra con Clint Barton.
+he-echo¦OPZ¦Echo, comandante sorda della Tracksuit Mafia¦Un'agente S.H.I.E.L.D.¦Un'amica di Kate¦Una poliziotta¦Maya è la comandante sorda della Tracksuit Mafia.
+he-kingpin¦Q¦Quale noto boss criminale di New York, già visto in «Daredevil», compare in «Hawkeye»?
+he-kingpin¦EX¦Wilson Fisk è un boss del crimine di New York con cui Eleanor Bishop ha legami; Vincent D'Onofrio riprende il ruolo da «Daredevil».
+iw-stormbreaker¦EX¦Thor, Rocket e Groot vanno a Nidavellir per far creare a Eitri l'ascia Stormbreaker.
+iw-snap¦EX¦Si disintegra metà della vita nell'universo, tra cui Spider-Man, Black Panther, Nick Fury e Maria Hill.
+w2-iw-gauntlet¦RITIRA¦verifica indipendente: Duplicato concettuale di iw-thanos (sei Gemme); inoltre Thanos usa già il Guanto su Titano senza tutte le Gemme
+w2-iw-thor-axe¦OPZ¦Ferisce gravemente Thanos con Stormbreaker¦Distrugge le Gemme con il martello¦Chiama Hulk per aiutarlo¦Libera Loki dalle catene¦Thor ferisce gravemente Thanos con Stormbreaker, ma Thanos attiva comunque il Guanto completato.
+lk2-loom¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+lk2-throne¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+nwh-spell¦OPZ¦Un incantesimo che faccia dimenticare a tutti che è Spider-Man¦Un'armatura contro i Sinistri Sei¦Un trasloco in un altro universo¦Un esercito di maghi da schierare¦Peter vuole che tutti dimentichino che è Spider-Man.
+nwh-may¦EX¦Il Goblin ferisce mortalmente May; prima di morire dice a Peter che da un grande potere derivano grandi responsabilità.
+nwh-end¦OPZ¦Tutti dimenticano chi è Peter Parker¦Tutti lo ricordano ancora¦La memoria resta invariata¦Solo MJ e Ned lo ricordano¦Strange cancella Peter dalla memoria di tutti e lui riparte da solo.
+pu-castle¦EX¦Frank Castle, ex marine, vendica la morte della sua famiglia.
+pu-micro¦EX¦Billy Russo era il migliore amico di Castle ai tempi della Force Recon e dopo la prima stagione diventa Jigsaw, sfigurato.
+w2-pu-frank-motive¦EX¦Castle diventa il Punisher dopo la morte della sua famiglia e la vendetta sui responsabili.
+w3-spx-first¦Q¦Chi interpreta Peter Parker nel film «Spider-Man» del 2002, diretto da Sam Raimi?
+w3f-spx-sp-lastdance¦OPZ¦Dalla scena di «Spider-Man: No Way Home» in cui Eddie e Venom tornano nel loro universo¦Dal finale di «Venom: Let There Be Carnage» in sala¦Dalla prima scena di «Morbius», nel laboratorio¦Dalla scena a metà titoli di «Madame Web»¦Eddie e Venom tornano dall'MCU nel loro universo.
+w3f-spx-sp-noir¦OPZ¦Un universo alternativo¦La New York dell'MCU attuale¦Il futuro lontano del 2099¦L'universo di Miles Morales¦Il protagonista si chiama Ben Reilly, non Peter Parker.
+w3f-spx-sp-civilwar¦RITIRA¦verifica indipendente: Duplicato concettuale di w3-spx-cw (debutto MCU in Civil War)
+w3g-sx-runaways-amy-minoru¦Q¦Quale personaggio è la sorella maggiore defunta di Nico in «Runaways»?
+w3g-sx-runaways-mancha¦EX¦Nei fumetti Victor Mancha è il figlio di Ultron e si unisce ai Runaways; nel finale Alex trova un messaggio che gli dice di nasconderlo.
+w3g-sx-cd-pugnali¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w3g-sx-cd-samedi¦OPZ¦Un matrimonio loa tra Evita e il Barone Samedi¦Un patto firmato da Tandy¦Un sacrificio di Papa Legba¦Il crollo della Darkforce¦Il Barone Samedi trattiene l'anima di Tyrone nella sala giochi della Darkforce.
+w3g-sx-inh-declan¦EX¦Evan Declan, interpretato da Henry Ian Cusick, è un genetista che ha testato gli Inumani sulla Terra.
+wv2-japan¦EX¦Logan va in Giappone con Yukio su richiesta di Yashida, che vuole ripagare il suo debito di vita.
+wv2-silver¦Q¦Che cos'è il Silver Samurai in «Wolverine - L'immortale»?
+wv2-silver¦OPZ¦Un'armatura elettromeccanica con katane di adamantio¦Un X-Men¦Un clone di Logan¦Un alleato mutante di Logan¦Il villain finale è un'armatura mossa da Yashida.
+w2-an1-intro¦EX¦La serie ha 76 episodi, tutti diretti da Larry Houston.
+ax-venom¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w3f-ax-pu04-saint-fine¦OPZ¦Un'auto a cui e' legato, mandata nel parcheggio pieno di esplosivi¦Un'iniezione letale somministrata da Castle¦Una caduta dal tetto del locale¦Un incendio appiccato dal figlio John¦Castle lo ferisce in un duello, poi lo lega a un'auto che finisce nel parcheggio minato.
+w3f-ax-wz-bulat¦Q¦Che cosa fa passare Cristu Bulat attraverso il porto di Jigsaw in «Punisher: War Zone»?
+w3f-ax-wz-soap¦Q¦Che cosa fa cambiare idea a Soap quando cerca di convincere Castle a smettere con la sua attivita' in «Punisher: War Zone»?
+w3f-ax-hd-diner¦OPZ¦Distrugge il tavolo e gli oggetti¦Solleva i camionisti in aria¦Fa levitare i camerieri¦Controlla la mente di Howard¦Mostra i suoi poteri mentali distruggendo tavolo, posate e condimenti.
+ca2-zola¦EX¦Zola e' la coscienza preservata in un supercomputer, in un bunker segreto dello S.H.I.E.L.D. nel New Jersey.
+ca2-fury-fake¦EX¦Il Soldato d'Inverno lo ferisce; Fury viene dichiarato morto durante l'operazione ma aveva finto la propria morte.
+ca2-bucky-lib¦Q¦Che cosa fa il Soldato d'Inverno dopo che Steve cade nel fiume Potomac?
+ca2-bucky-lib¦EX¦Barnes non lo riconosce ma esita e poi salva Rogers incosciente dal fiume prima di sparire.
+ca2-post¦Q¦Quali personaggi compaiono nella scena a meta' dei titoli di coda di «The Winter Soldier»?
+ca2-post¦EX¦Strucker esamina lo scettro e due gemelli con superpoteri: velocita' e telecinesi (Pietro e Wanda Maximoff).
+ca2-directors¦EX¦I Russo furono scelti da Feige anche per il finale di stagione 2 di Community diretto da Joe.
+ca2-quote-left¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-ca2-fury-car¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-ca2-insight¦RITIRA¦verifica indipendente: Duplicato concettuale di ca2-insight (scopo/nome di Project Insight)
+cf2-secret-wars¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-cf2-secret-invasion¦EX¦Gli Skrull, guidati da Veranke, si fingono eroi e infiltrano le difese della Terra.
+gg2-yondu-death¦EX¦Yondu si sacrifica per salvare Quill lasciandosi morire nel vuoto dello spazio.
+gg2-baby¦EX¦Baby Groot e' un piccolo albero antropomorfo cresciuto da un germoglio; solo in una scena finale cresce fino a diventare adolescente.
+gg2-adam¦OPZ¦La creazione di Adam, un nuovo essere artificiale¦Un cannone che minaccia Xandar¦Thanos che prepara un'invasione¦Ego che torna sul suo pianeta¦Ayesha crea Adam, un essere artificiale con cui vuole distruggere i Guardiani.
+gg2-bluesky¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-gg2-ego-planet¦RITIRA¦verifica indipendente: Duplicato concettuale di gg2-ego (Ego Celestiale/pianeta)
+hc-vulture-actor¦EX¦Keaton chiuse l'accordo per il ruolo di Adrian Toomes a fine maggio 2016.
+hc-chitauri¦EX¦Toomes usa i resti della tecnologia Chitauri recuperati dopo la battaglia di New York del 2012.
+hc-ferry¦RITIRA¦verifica indipendente: Duplicato di w2-hc-ferry; inoltre l'alternativa Washington Monument e' ambigua (Peter salva compagni in un ascensore)
+hc-suit¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+hc-post¦Q¦Che cosa mostra l'ultima scena dopo i titoli di coda di «Spider-Man: Homecoming»?
+hc-post¦EX¦E' un altro video istruttivo di Capitan America sul valore della pazienza, rivolto a chi ha atteso i titoli.
+w2-hc-vulture¦RITIRA¦verifica indipendente: Duplicato concettuale di hc-vulture
+mr-dar¦OPZ¦La nuova leader dei Kree¦Una Skrull¦Una Chitauri¦Una Celestiale¦Dar-Benn cerca di restituire aria e acqua a Hala aprendo varchi su altri pianeti.
+mom-wanda¦EX¦Con il Darkhold e il titolo di Scarlet Witch, Wanda vuole prendere i poteri di America per ricongiungersi ai figli.
+mom-illuminati¦Q¦Quale gruppo di eroi alternativi viene massacrato da Wanda sulla Terra-838?
+mom-xavier¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+s1-mj¦OPZ¦La ragazza di cui e' innamorato¦La sua professoressa di biologia¦La sorella adottiva¦Una collega del Daily Bugle¦Mary Jane e' interpretata da Kirsten Dunst.
+s1-wrestling¦Q¦Che cosa fa Peter con i suoi nuovi poteri per tentare di comprare un'auto?
+s1-wrestling¦EX¦Si iscrive a un incontro di wrestling clandestino per comprare un'auto e impressionare MJ, ma viene truffato.
+s1-jameson¦EX¦Simmons interpreta J. Jonah Jameson, direttore del Daily Bugle che assume Peter come fotografo.
+s1-webs¦EX¦Peter sviluppa ragnatele organiche che escono dai polsi.
+w2-s1-city¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-s1-goblin-fight¦OPZ¦In un edificio abbandonato¦Sul ponte di Brooklyn¦Nel laboratorio Oscorp¦In un cimitero¦Norman getta Peter in un edificio abbandonato e lo picchia; Peter schiva l'aliante che trafigge Norman.
+ta2-harry¦Q¦Chi interpreta Harry Osborn in «The Amazing Spider-Man 2»?
+ta2-director¦EX¦Marc Webb ha diretto il primo film e e' tornato per il sequel.
+w2-ta2-electro¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-ta2-harry¦Q¦Che cosa diventa Harry Osborn dopo aver ricevuto il veleno dei ragni geneticamente modificati?
+w2-ta2-harry¦EX¦Il veleno lo muta e ne degrada la sanita'; indossa un'armatura e usa un aliante come Green Goblin.
+wv-wanda¦OPZ¦Una realta' alternativa in cui Visione e' vivo¦Un esercito di cloni a Westview¦Una porta verso Asgard¦Un'arma per distruggere la S.W.O.R.D.¦Il dolore la porta a creare l'Hex, una bolla sitcom.
+wv-agatha¦Q¦Chi si nasconde in realta' dietro la vicina «Agnes» in «WandaVision»?
+wv-darkhold¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-xm2-adamantium¦Q¦Come ottiene Logan lo scheletro di adamantio in «X2»?
+xm2-jean¦EX¦Jean sacrifica la vita per sollevare il jet; alla fine una forma simile alla Fenice emerge dal lago.
+yf1-peter¦OPZ¦Una versione animata di 15 anni doppiata da Hudson Thames¦Tom Holland¦Andrew Garfield¦Tobey Maguire¦La serie e' ambientata in una linea temporale alternativa dell'MCU.
+th-earth-state¦EX¦Thor atterra in New Mexico, dove lo trovano Jane Foster, Darcy Lewis ed Erik Selvig.
+th-jane¦EX¦Jane Foster è un'astrofisica: i suoi dati sul wormhole che ha portato Thor sulla Terra interessano lo S.H.I.E.L.D.
+th-destroyer¦OPZ¦Un automa apparentemente indistruttibile¦Un mostro dei Giganti di Ghiaccio¦Un drone dello S.H.I.E.L.D.¦Un cyborg dei Chitauri¦Loki lo manda sulla Terra per inseguire e uccidere Thor.
+th-loki-fall¦OPZ¦Si lascia cadere nell'abisso dopo che Odino lo respinge¦Viene imprigionato nelle segrete di Asgard¦Muore in battaglia contro Thor¦Torna sovrano di Jotunheim¦Quando Odino rifiuta di approvarlo, Loki si lascia cadere nell'abisso lasciato dal ponte distrutto.
+th-hawkeye-cameo¦Q¦Quale personaggio, interpretato da Jeremy Renner, ha un cameo non accreditato in «Thor»?
+th-hawkeye-cameo¦EX¦Jeremy Renner compare in un cameo non accreditato come Clint Barton/Hawkeye; Samuel L. Jackson è Nick Fury.
+th-casket¦Q¦Quale reliquia i Giganti di Ghiaccio tentano di riprendersi ad Asgard all'inizio del film?
+th-quote-hammer¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-th-mexico¦RITIRA¦verifica indipendente: Duplicato concettuale di earth-state (dove cade Thor: New Mexico)
+w2-th-frost¦EX¦Thor si reca a Jotunheim contro l'ordine di Odino per affrontare Laufey.
+w2-th-bifrost-destroy¦RITIRA¦verifica indipendente: Duplicato concettuale di finale-bridge (Thor distrugge il Bifröst)
+w2-th-loki-motive¦Q¦Che cosa progetta Loki di fare a Jotunheim nel finale di «Thor»?
+w2-th-loki-motive¦OPZ¦Distruggerla con il ponte Bifröst¦Rubare il martello di Thor per governare¦Uccidere Frigga per ottenere il trono¦Liberare Laufey per allearsi con lui
+w2-th-loki-motive¦EX¦Loki rivela di voler distruggere Jotunheim con il Bifröst; poi chiede invano l'approvazione di Odino.
+th2-aether¦EX¦Malekith vuole usare l'Aether, una delle Gemme dell'Infinito, per precipitare l'universo nell'oscurità.
+th2-aether-stone¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+th2-loki-help¦Q¦Perché Thor recluta Loki per raggiungere Svartalfheim?
+th2-loki-help¦OPZ¦Perché conosce un portale segreto per Svartalfheim¦Perché possiede il martello Mjolnir¦Perché è il nuovo re di Svartalfheim¦Perché custodisce il Tesseract
+th2-loki-help¦EX¦Loki conosce un portale segreto verso Svartalfheim, dove i due vogliono affrontare Malekith per vendicare Frigga.
+th2-loki-fake¦OPZ¦Si finge Odino¦Muore¦Diventa ribelle¦Torna in prigione¦Dopo aver finto di morire, Loki viene rivelato vivo e impersona Odino.
+th2-collector¦Q¦Chi riceve l'Aether nella scena a metà dei titoli di coda di «Thor: The Dark World»?
+th2-collector¦EX¦Volstagg e Sif affidano l'Aether al Collezionista, per non tenere due Gemme dell'Infinito vicine ad Asgard.
+th2-eccleston¦EX¦Christopher Eccleston interpreta Malekith, sovrano degli Elfi Oscuri di Svartalfheim.
+w2-th2-malekith¦RITIRA¦verifica indipendente: Duplicato concettuale di villain (Malekith, capo degli Elfi Oscuri)
+w2-th2-aether¦RITIRA¦verifica indipendente: Duplicato di aether; «forza oscura» non è nella fonte e la risposta è impropria
+w2-th2-frigga¦RITIRA¦verifica indipendente: Duplicato di frigga; la fonte non dice che sia Kurse a ucciderla
+im2-hammer¦EX¦Justin Hammer è un produttore di armi rivale di Stark e fa evadere Vanko di prigione.
+im2-blackwidow¦EX¦Natasha Romanoff si fa chiamare «Natalie Rushman» e diventa assistente di Tony.
+im2-warmachine¦Q¦Che cosa fa Rhodey con l'armatura prototipo di Tony durante la festa di compleanno?
+im2-warmachine¦OPZ¦La indossa per fermarlo e poi la confisca per l'Aeronautica¦Tony la regala a Pepper come armatura¦Hammer la ruba durante la festa¦Viene distrutta da Vanko con un attacco
+im2-warmachine¦EX¦Rhodey indossa il prototipo per fermare un Tony ubriaco; lo scontro finisce in stallo e Rhodey lo confisca per l'Aeronautica.
+im2-coulson-hammer¦OPZ¦In New Mexico, dove scopre un grande martello¦Sul tetto del quartier generale dello S.H.I.E.L.D.¦A New York, accanto alla Stark Tower¦In Antartide, accanto a un'astronave¦Nella scena post-credits Coulson trova un grosso martello in New Mexico.
+im2-expo-founder¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+im2-quote-donut¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-im2-monaco¦RITIRA¦verifica indipendente: Duplicato concettuale di monaco/vanko-weapon (attacco a Monaco)
+w2-im2-vanko¦Q¦Perché Ivan Vanko vuole vendicarsi della famiglia Stark?
+w2-im2-vanko¦OPZ¦Per vendicare il padre Anton, fatto deportare da Howard Stark¦Perché Tony ha ucciso suo fratello¦Perché vuole vendicare il governo russo¦Perché vuole il reattore Arc¦Anton Vanko inventò il reattore con Howard, che lo fece deportare quando tentò di venderlo.
+bnw-leader¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+cf3-dofp¦OPZ¦Una storia con un futuro distopico dominato dalle Sentinelle¦Un crossover tra X-Men e Fantastici Quattro nel passato¦Una saga in cui Jean Grey diventa Fenice Nera¦Il primo scontro tra Xavier e Magneto da giovani¦La storia, di Claremont, Byrne e Austin, è apparsa in Uncanny X-Men #141-142.
+dd-senses¦Q¦Come percepisce il mondo Matt Murdock pur essendo cieco?
+dd-senses¦OPZ¦Con sensi amplificati¦Con la telepatia¦Con un bastone¦Con un chip¦Da bambino Matt è stato reso cieco da un incidente che ha amplificato i suoi sensi.
+dd-hand¦Q¦Quale antica organizzazione affronta Matt nella seconda stagione?
+dd-hand¦EX¦Stick combatte la Mano e Matt si offre di aiutare Elektra a sconfiggerla.
+dd-elektra¦OPZ¦Un'ex fidanzata di Matt, pericolosa e legata al suo passato¦La sorella di Karen¦Una poliziotta¦Un'avvocata¦Elektra Natchios è interpretata da Élodie Yung.
+w2-dd-hells-kitchen¦EX¦Matt combatte il crimine di notte nel quartiere di Hell's Kitchen a New York.
+w2-dd-fisk-motive¦OPZ¦Controllare il futuro di Hell's Kitchen con la sua rete criminale¦Distruggere il Daily Bugle¦Conquistare l'esercito americano¦Vendicare la morte di Elektra¦Fisk guida una cospirazione criminale con interessi sul futuro del quartiere.
+w2-dd-hallway¦EX¦Le scene di combattimento nel corridoio, girate come riprese continue, sono un marchio della serie (es. l'episodio «Cut Man»).
+w2-dd-senses¦RITIRA¦verifica indipendente: Duplicato di senses; la fonte non elenca quali sensi siano potenziati
+dp2-xforce¦EX¦Wade forma la X-Force, ma quasi tutti muoiono durante il lancio con il paracadute.
+ds-accident¦EX¦Strange, neurochirurgo, si ferisce gravemente le mani in un incidente d'auto mentre va a una conferenza.
+ds-ancient¦OPZ¦Una maga longeva che addestra Strange a Kamar-Taj¦Un guaritore tibetano che ospita Kaecilius¦Un agente dello S.H.I.E.L.D. a Kamar-Taj¦Un villain che tenta di conquistare Dormammu¦Interpretata da Tilda Swinton, ha istruito ogni studente di Kamar-Taj, Kaecilius incluso.
+ds-eye¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+ds-dormammu¦EX¦Strange crea un loop temporale infinito; Dormammu, dopo averlo ucciso più volte, accetta il suo patto e lascia la Terra.
+ds-cloak¦Q¦Quale oggetto aiuta Strange a respingere gli zeloti nel Sanctum di New York?
+ds-cloak¦OPZ¦Il Mantello della Levitazione¦L'Occhio di Agamotto¦Un bastone di Wong¦Una spada di Mordo¦Nel Sanctum di New York Strange tiene a bada gli zeloti con l'aiuto del Mantello della Levitazione.
+ds-post¦Q¦Chi compare nella scena a metà dei titoli di coda di «Doctor Strange»?
+ds-post¦EX¦Thor ha portato Loki sulla Terra per cercare Odino e Strange decide di aiutarlo.
+eg-thor¦Q¦Che aspetto ha Thor quando Banner e Rocket lo ritrovano a New Asgard?
+eg-thor¦EX¦Cinque anni dopo lo schiocco Thor vive a New Asgard, in Norvegia, sovrappeso e abbattuto.
+w2-eg-snap-tony¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+fws-bradley¦OPZ¦Un veterano supersoldato imprigionato e sottoposto a esperimenti per 30 anni¦Un agente della CIA tradito dal governo¦Un generale che affianca Walker¦Un medico che testò il siero su Steve¦Isaiah Bradley fu imprigionato e usato per esperimenti per 30 anni.
+hu-banner¦EX¦Il film del 2003 fu seguito da un reboot, «L'incredibile Hulk» (2008), secondo film dell'MCU.
+w2-hu-gamma¦OPZ¦Dopo un incidente con il gammasphere, che attiva il suo DNA alterato¦Con un siero del supersoldato¦Con un morso¦Con un incidente con il Tesseract¦La radiazione gamma si fonde con il suo DNA mutato ereditato dal padre.
+w2-lg-canada¦OPZ¦Eden, un presunto rifugio vicino al confine tra Stati Uniti e Canada¦Un campo profughi in Messico¦Una base militare in Texas¦Una città di frontiera in Alaska¦Eden è il presunto rifugio verso cui Logan scorta Laura.
+w2-lg-x24¦OPZ¦Un clone di Logan¦Un cacciatore di mutanti umano¦Un robot di Transigen¦Un agente dei Reavers¦Transigen crea X-24, versione giovane e feroce di Logan.
+lg-laura¦OPZ¦Una giovane mutante creata dal DNA di Logan¦Una scienziata di Transigen alleata di Logan¦Una nemica che lavora per Pierce¦La figlia di Charles Xavier¦Dafne Keen interpreta Laura/X-23.
+lg-xavier¦OPZ¦Demenza¦Una malattia da radiazione¦Un virus¦Il cancro¦La demenza provoca attacchi telepatici distruttivi.
+mb-milo¦OPZ¦Il fratello adottivo di Michael, malato come lui, che diventa suo nemico¦Un poliziotto che dà la caccia a Michael¦Un medico che aiuta Michael nel laboratorio¦Un agente dell'FBI sulle sue tracce¦Milo prende la cura di Michael e diventa un vampiro spietato.
+nm-team¦Q¦Dove sono trattenuti i giovani mutanti in «The New Mutants»?
+nm-team¦EX¦I cinque ragazzi sono tenuti in un ospedale quasi vuoto gestito dalla dottoressa Cecilia Reyes.
+xm3-xavier¦EX¦La Fenice, la personalità oscura liberata in Jean, distrugge la casa e disintegra Xavier.
+amw-ghost¦EX¦Ghost è Ava Starr, instabile e in costante dolore a causa di un esperimento che ha coinvolto i suoi genitori.
+amw-janet¦EX¦Vogliono recuperare Janet, rimasta intrappolata nel Regno Quantico dal 1987.
+amw-post¦Q¦Che cosa succede nella scena a metà dei titoli di coda?
+amw-post¦OPZ¦Hank, Hope e Janet si dissolvono in polvere mentre Scott è nel Regno Quantico¦Scott si ricongiunge con Cassie nel Regno Quantico¦Ghost si sacrifica per salvare Hope¦Cross torna con un nuovo Yellowjacket¦Scott è nel Regno Quantico a raccogliere energia quantistica quando gli altri tre si dissolvono in polvere.
+apo-jean¦Q¦Che cosa distrugge Apocalisse nello scontro finale?
+apo-jean¦OPZ¦Il pieno potere di Jean Grey, che lo incenera¦Un raggio di Cerebro amplificato da Charles¦Il campo magnetico di Magneto¦Una tempesta evocata da Storm¦Xavier chiede a Jean di liberare tutta la sua forza e lei incenera En Sabah Nur.
+cf4-gwen¦Q¦In quale storia a fumetti muore Gwen Stacy?
+cf4-gwen¦OPZ¦The Night Gwen Stacy Died¦La Saga del Clone¦Spider-Verse¦Maximum Carnage¦La morte di Gwen avviene nella storia «The Night Gwen Stacy Died», pubblicata su The Amazing Spider-Man.
+cw-bp-intro¦Q¦Quale principe del Wakanda appare in «Civil War» come Pantera Nera?
+cw-bp-intro¦EX¦T'Challa vuole vendicare la morte del padre T'Chaka e insegue Bucky Barnes.
+cw-spidey¦Q¦Quale giovane eroe entra nella squadra di Tony Stark in «Civil War»?
+cw-spidey¦EX¦Peter Parker, interpretato da Tom Holland, si schiera con Tony Stark.
+cw-rhodey¦OPZ¦Viene abbattuto da Visione e resta parzialmente paralizzato¦Muore¦Si ritira¦Resta illeso¦Rhodes è colpito per errore da Visione durante lo scontro all'aeroporto e cade.
+cw-post¦EX¦Bucky, che ha ottenuto asilo in Wakanda, sceglie di tornare in sonno criogenico finché non si troverà una cura al suo condizionamento.
+w2-cw-zemo¦RITIRA¦verifica indipendente: Duplicato concettuale di cw-zemo (vendetta di Zemo contro gli Avengers)
+w2-dpw-final¦EX¦Cassandra Nova voleva usare il Time Ripper per distruggere tutte le linee temporali, lasciando solo il Vuoto.
+dpw-tva¦EX¦Wade è detenuto dalla TVA e portato da Mr. Paradox, che gli offre un futuro sulla Sacra Linea Temporale.
+dpw-void¦Q¦Che cos'è il Vuoto in «Deadpool & Wolverine»?
+dpw-void¦OPZ¦Una landa desolata alla fine del tempo¦Una base della TVA su Marte¦Un pianeta dei Kree¦Una prigione dello S.H.I.E.L.D.¦Il Vuoto è una landa desolata alla fine del tempo, governata da Cassandra Nova.
+dpw-wolverine¦EX¦Hugh Jackman interpreta una variante di Logan proveniente da un universo che ha deluso.
+ffh-twist¦EX¦Beck, ex dipendente Stark, simula con proiettori avanzati i suoi poteri e gli Elementali.
+ffh-edith¦EX¦Fury dà a Peter gli occhiali di Stark, che permettono di comandare E.D.I.T.H., con accesso ai database della Stark Industries e a un arsenale orbitale.
+ffh-europe¦EX¦La classe viaggia in Europa: Venezia, Praga e Londra; Peter va da solo anche a Berlino.
+ffh-post¦Q¦Chi rivela al mondo l'identità di Spider-Man nella scena a metà dei titoli di coda?
+ffh-post¦EX¦J. Jonah Jameson trasmette su TheDailyBugle.net un filmato manipolato in cui Beck accusa Spider-Man e ne rivela l'identità.
+w2-ffh-mysterio¦RITIRA¦verifica indipendente: Duplicato di ffh-twist; inoltre «illusioni create dai droni» è impreciso (proiettori)
+w2-ffh-identity¦RITIRA¦verifica indipendente: Duplicato concettuale di ffh-post e «alla fine» ambiguo (mid- e post-credits)
+gr-contract¦EX¦Nel 1986 Mefisto offre a Johnny di curare il cancro del padre in cambio della sua anima; più tardi lo rende Ghost Rider.
+w2-gr-blaze¦RITIRA¦verifica indipendente: Duplicato di gr-contract; inoltre «salvezza del padre» è fuorviante (il padre muore poco dopo)
+ih-banner-actor¦EX¦Edward Norton interpreta Bruce Banner ne «L'incredibile Hulk».
+ih-ross-identity¦EX¦Ross è il generale dell'esercito americano, padre di Betty, che vuole catturare Banner per sfruttare il potere di Hulk.
+ih-blonsky¦Q¦Per quale motivo Emil Blonsky accetta di farsi iniettare un siero?
+ih-blonsky¦OPZ¦Desidera il potere dell'Hulk¦Vuole curarsi da una malattia¦È costretto dal generale Ross¦Vuole vendicare la moglie¦Blonsky, bramoso del potere di Hulk, accetta di essere iniettato con sieri sempre più potenti.
+ih-abomination¦EX¦Dopo altre dosi di siero e l'iniezione del sangue di Banner, Blonsky muta nell'Abominio.
+ih-blonsky-actor¦EX¦Tim Roth interpreta Emil Blonsky, il soldato che diventa l'Abominio.
+ih-final-fight¦EX¦Hulk quasi strangola l'Abominio con una catena ma gli risparmia la vita dopo le suppliche di Betty.
+ih-hulk-weakness¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+ih-super-soldier¦OPZ¦Il progetto Super-Soldier¦Il progetto Tahiti¦Il progetto Pegasus¦Il progetto Manhattan¦Ross cerca di ricreare il programma «super soldier» della seconda guerra mondiale.
+w2-ih-abomination¦RITIRA¦verifica indipendente: Duplicato concettuale di ih-abomination e ih-final-fight
+w2-ih-banner-run¦EX¦Banner è fuggitivo da Ross e a Rio cerca una cura con l'aiuto di «Mr. Blue».
+w2-ih-serum¦RITIRA¦verifica indipendente: Ambigua: il sangue di Banner è realmente un'altra causa della trasformazione e duplica ih-abomination
+im1-chest-device¦EX¦L'elettromagnete impiantato da Yinsen impedisce alle schegge di raggiungere il cuore; è alimentato dal reattore arc che Tony costruisce.
+im1-mark1-build¦EX¦Tony e Yinsen costruiscono in segreto il prototipo di armatura nella grotta; il Mark I è pensato per sembrare fatto con pezzi di recupero.
+im1-pepper-role¦EX¦Pepper Potts è l'assistente personale di Tony Stark e un interesse sentimentale in crescita.
+im1-rhodey-role¦EX¦Rhodey è il migliore amico di Tony e fa da collegamento con l'aeronautica militare americana.
+im1-villain-identity¦EX¦Stane, vecchio socio del padre di Tony, trama alle sue spalle e costruisce una gigantesca armatura.
+im1-stane-betrayal¦Q¦Che cosa fa Obadiah Stane a Tony in casa sua, dopo il ritorno dall'Afghanistan?
+im1-stane-betrayal¦EX¦Stane stordisce Tony e gli porta via il reattore dal petto; Tony riesce a rimettere il suo vecchio reattore.
+im1-how-saved¦EX¦Tony riesce a sostituire il reattore con quello originale, che Pepper aveva conservato in una teca di vetro.
+im1-ironmonger-armor¦Q¦Quale soprannome usa Stane per sé e per Tony, e viene poi associato alla sua armatura gigante?
+im1-ironmonger-armor¦EX¦Stane ricostruisce con ingegneria inversa una enorme armatura dai resti del prototipo di Stark; «Iron Monger» è il soprannome usato nel film solo per Tony e per lui.
+im1-postcredit¦EX¦Nick Fury dice a Tony che fa parte di un «universo più grande» e vuole parlare della «Avenger Initiative».
+im1-stane-actor¦EX¦Jeff Bridges interpreta Obadiah Stane, socio di Tony che lo tradisce.
+im1-coulson-intro¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+im1-icing¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+im1-mark3-color¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+im1-weapons-halt¦EX¦Tony annuncia che la Stark Industries smetterà di produrre armi; Stane lo avverte che l'azienda andrà in bancarotta.
+im1-jarvis¦EX¦Paul Bettany dà la voce a J.A.R.V.I.S., l'intelligenza artificiale personale di Tony.
+im1-quote-yinsen¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-im1-flight-ice¦RITIRA¦verifica indipendente: Ambigua e non sostenuta: nella fonte Stane cade nel reattore, non per il ghiaccio; duplica im1-icing
+w2-im1-stane-motive¦EX¦Stane ingaggia i Dieci Anelli per uccidere Tony e prendere il controllo dell'azienda, poi gli ruba il reattore.
+w2-im1-reactor¦OPZ¦Un generatore di energia che alimenta l'elettromagnete nel suo petto¦Un'arma sonica sviluppata dallo S.H.I.E.L.D.¦Un microchip che controlla l'armatura¦Una batteria rubata a una base Hydra¦Tony e Yinsen costruiscono il piccolo generatore arc per alimentare l'elettromagnete che protegge il cuore di Tony.
+w2-im1-cave¦RITIRA¦verifica indipendente: Duplicato concettuale di im1-mark1-build
+w2-im1-jericho¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+im3-director¦EX¦Shane Black ha diretto «Iron Man 3» su sceneggiatura scritta con Drew Pearce.
+im3-mandarin-real¦EX¦Il Mandarino è l'attore inglese Trevor Slattery, usato da Killian come copertura.
+im3-extremis¦OPZ¦Un trattamento sperimentale che rigenera i corpi¦Un'armatura sperimentale dell'A.I.M.¦Un'arma sonica del Mandarino¦Un nuovo tipo di reattore Arc¦L'Extremis è un trattamento rigenerativo sperimentale ideato da Maya Hansen, con effetti instabili.
+im3-panic¦EX¦Tony soffre di stress post-traumatico, attacchi di panico e insonnia dopo l'invasione aliena di New York.
+im3-harley¦EX¦Harley Keener è un ragazzino del Tennessee che aiuta Tony nelle sue indagini.
+im3-happy¦EX¦Happy resta gravemente ferito in un attentato attribuito al Mandarino e finisce in coma.
+im3-armors¦Q¦Che cosa ordina Tony a J.A.R.V.I.S. di fare alle armature Iron Man alla fine del film?
+im3-armors¦OPZ¦Di distruggerle tutte¦Di distruggere solo la più recente¦Di distruggere solo quelle costruite per Rhodey¦Di non distruggerne nessuna¦Per gesto di devozione verso Pepper, Tony ordina di distruggere tutte le armature.
+im3-pepper¦Q¦Che cosa accade a Pepper Potts durante lo scontro finale?
+im3-pepper¦OPZ¦Sopravvive alla caduta grazie all'Extremis e uccide Killian¦Muore nell'esplosione della nave¦Lascia Tony e torna in azienda¦Diventa il nuovo Mandarino¦Pepper, sottoposta all'Extremis, sopravvive alla caduta e uccide Killian per salvare Tony.
+im3-rhodes¦EX¦L'armatura di Rhodey, ex War Machine, è stata ribattezzata Iron Patriot.
+im3-kingsley¦EX¦Ben Kingsley interpreta Trevor Slattery, l'attore che si finge il Mandarino.
+w2-im3-killian-motive¦RITIRA¦verifica indipendente: Non sostenuta e ambigua: la fonte dice che Killian vuole una cura per una disabilità (anche della figlia), che è una distrattore
+w2-im3-mandarin¦RITIRA¦verifica indipendente: Duplicato di im3-mandarin-real
+jj-kilgrave¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-jj-kilgrave-motive¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+lk1-tva¦OPZ¦Un'organizzazione burocratica fuori dal tempo che monitora la linea temporale¦Una divisione dello S.H.I.E.L.D. per i viaggi nel tempo¦Un gruppo terrorista che salta tra le linee temporali¦Un laboratorio che studia il Multiverso¦La TVA è un'organizzazione burocratica fuori dal tempo e dallo spazio che monitora la linea temporale.
+lk1-mobius¦EX¦Mobius è un agente della TVA specializzato nelle indagini su pericolosi criminali del tempo.
+lk1-sylvie¦EX¦Sylvie è una variante di Loki che attacca la Sacra Linea Temporale e ha poteri di incantesimo.
+lk1-remains¦OPZ¦Lo scienziato che ha creato la TVA per impedire un nuovo multiverso¦Un nemico di Loki che governa Asgard¦Il capo della TVA ai tempi di Ravonna¦Il padre di Sylvie¦Interpretato da Jonathan Majors, è una variante di Kang il Conquistatore.
+lk1-end¦EX¦Sylvie uccide He Who Remains e si scatena un multiverso di linee temporali alternative che la TVA non può potare.
+msm-bangle¦Q¦Quale oggetto attiva i poteri di Kamala?
+msm-bangle¦OPZ¦Un bracciale dorato inviato dalla nonna¦Un anello¦Un martello¦Un mantello¦Il bracciale dorato di nonna Sana attiva i poteri di energia cosmica di Kamala.
+s3-symbiote¦EX¦Un simbionte extraterrestre esce da un meteorite caduto e si attacca al motorino di Peter, poi si integra nel suo costume.
+s3-harry¦EX¦Harry usa il gas potenziante e la tecnologia da Goblin del padre per affrontare Peter.
+s3-ben¦EX¦Il capitano Stacy rivela che Marko è il vero assassino di zio Ben; poi Marko spiega che fu un incidente.
+s3-weakness¦OPZ¦Il suono di metallo che risuona¦Il freddo¦L'acqua¦La luce¦Il suono del metallo, come le campane della chiesa, indebolisce il simbionte.
+s3-gwen¦OPZ¦Una compagna di laboratorio di Peter¦La madre di Peter¦Una giornalista del Daily Bugle¦Una nemica¦Gwen Stacy è la figlia del capitano George Stacy e compagna di fisica di Peter.
+w2-s3-venom-fight¦EX¦Peter affronta Venom e Sandman con l'aiuto di Harry; Brock muore con il simbionte e Marko viene perdonato.
+tb-members¦RITIRA¦verifica indipendente: Ambigua e non sostenuta: «ex mercenario» non descrive nessun membro nella fonte e più personaggi sono nella squadra
+tb-bob¦EX¦Bob è un volontario dei test del Progetto Sentry; il suo alter ego distruttivo è il Void.
+vn3-knull¦OPZ¦Il creatore dei simbionti, imprigionato da loro¦Un robot dei simbionti¦Un militare della Imperium¦Uno scienziato dell'Area 51¦Knull vuole recuperare il Codex per liberarsi dalla prigionia.
+wf-tchalla¦EX¦T'Challa, re del Wakanda, muore per una malattia terminale; il film nasce dopo la morte di Chadwick Boseman.
+wf-namor¦OPZ¦Il re di Talokan¦Un agente della CIA¦Un esploratore della spedizione americana¦Un generale delle Dora Milaje¦Namor guida un popolo sottomarino di superumani dalla pelle blu.
+am1-particle¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+am1-ants¦EX¦Pym e Hope addestrano Scott a controllare le formiche, che lo aiutano a infiltrarsi nella Pym Technologies.
+am1-heist¦EX¦Luis è l'ex compagno di cella di Scott e fa parte della sua banda di ladri.
+am1-falcon¦EX¦Scott ruba un dispositivo al quartier generale degli Avengers e affronta brevemente Sam Wilson, il Falcon.
+am1-post¦Q¦Che cosa succede nella scena a metà dei titoli di coda di «Ant-Man»?
+am1-post¦EX¦Nella scena a metà titoli Pym mostra a Hope un prototipo della nuova tuta Wasp e glielo offre.
+am1-cross-end¦OPZ¦Cross rimpicciolisce senza controllo ed è apparentemente ucciso¦Cross fugge¦Scott muore¦Hank interviene¦Scott si riduce a dimensioni subatomiche e sabota la tuta Yellowjacket, che rimpicciolisce senza controllo.
+w2-am1-san-francisco¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-am1-finale¦RITIRA¦verifica indipendente: Plot: il palazzo della Pym Technologies implode e lo scontro continua con Cross che prende in ostaggio Cassie; la risposta indicata non è sostenuta dalla fonte
+av1-scepter-stone¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+av1-coulson¦OPZ¦Viene ferito mortalmente da Loki¦Muore in un incidente¦Si ritira¦Lascia lo S.H.I.E.L.D.¦Coulson è ferito mortalmente da Loki e la sua morte spinge gli Avengers a fare squadra.
+av1-nuke¦OPZ¦Lo porta attraverso il portale verso la flotta Chitauri¦Lo disinnesca a mani nude in volo¦Lo fa esplodere sopra l'Hudson¦Lo restituisce al Consiglio di Sicurezza Mondiale¦Tony intercetta il missile diretto su Manhattan e lo porta attraverso il portale contro la flotta Chitauri.
+av1-hulk-loki¦Q¦Come finisce lo scontro tra Hulk e Loki durante la battaglia di New York?
+av1-hulk-loki¦OPZ¦Hulk lo mette fuori combattimento¦Loki evoca un clone¦Loki scappa¦Thor li ferma¦Durante la battaglia di New York Hulk mette Loki fuori combattimento.
+av1-hulk-actor¦EX¦Mark Ruffalo interpreta Bruce Banner/Hulk e in questo film sostituisce Edward Norton.
+av1-cap-leader¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+av1-widow-interrog¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+av1-helicarrier¦Q¦In quale base volante dello S.H.I.E.L.D. viene imprigionato Loki?
+av1-stark-tower¦Q¦Sopra quale edificio di New York Loki apre il portale per i Chitauri?
+av1-stark-tower¦OPZ¦Stark Tower¦Torre Baxter¦Empire State Building¦Sanctum¦Loki usa il Tesseract e un generatore costruito da Selvig per aprire il portale sopra Stark Tower.
+av1-post-1¦EX¦Nella scena durante i titoli di coda l'Altro riferisce al suo maestro il fallimento dell'attacco; Whedon ha spiegato che si tratta di Thanos.
+av1-post-2¦EX¦Dopo la battaglia gli Avengers mangiano shawarma, una scena girata dopo la prima mondiale del film.
+av1-quote-assemble¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+av1-barton-free¦EX¦Natasha mette fuori combattimento Clint, liberandolo dal controllo di Loki.
+av1-maria-hill¦EX¦Cobie Smulders interpreta Maria Hill, la collaboratrice di Nick Fury nello S.H.I.E.L.D.
+w2-av1-nyc¦RITIRA¦verifica indipendente: Duplicato concettuale di av1-city (stessa città della battaglia)
+w2-av1-hulk-loki¦RITIRA¦verifica indipendente: Duplicato concettuale di av1-hulk-loki; i dettagli (scagliato più volte, salone) non sono nella fonte
+w2-av1-cap-shield¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+ca1-steve-actor¦EX¦Chris Evans interpreta Steve Rogers / Captain America, scelto per umiltà e vulnerabilità oltre che forza.
+ca1-erskine¦EX¦Erskine è lo scienziato che creò il siero e fa arruolare Steve dopo averlo sentito dire che vuole combattere per il suo paese.
+ca1-reject¦EX¦Steve viene scartato per la piccola statura e la salute cagionevole, ma si riarruola durante lo Stark Expo.
+ca1-bucky¦OPZ¦Il migliore amico di Steve e sergente dell'esercito¦Un agente S.H.I.E.L.D.¦Un collega scienziato¦Il fratello di Peggy¦Bucky è soldato e migliore amico di Steve.
+ca1-shield-metal¦EX¦Howard Stark realizza lo scudo in vibranio, un metallo raro e quasi indistruttibile.
+ca1-schmidt-actor¦EX¦Hugo Weaving interpreta Johann Schmidt, il capo dell'Hydra, con una maschera in lattice.
+ca1-zola¦OPZ¦Lo scienziato che realizza le invenzioni dell'Hydra con il Tesseract¦Un assassino inviato da Schmidt¦Un comandante inglese¦Il padre di Peggy¦Zola è lo scienziato di Schmidt e usa l'energia del Tesseract per le armi dell'Hydra.
+ca1-tesseract¦OPZ¦Il Tesseract¦Il Guanto¦Il Mantello¦Il Libro dei Vishanti¦Schmidt ruba il Tesseract e ne sfrutta l'energia per le armi dell'Hydra.
+ca1-wake¦OPZ¦In una stanza d'ospedale ricostruita in stile anni Quaranta¦In un laboratorio dell'Hydra¦Su una nave nell'Artico¦A casa di Peggy Carter¦Steve si sveglia in una stanza in stile anni Quaranta, scopre l'inganno e fugge fino a Times Square.
+ca1-bucky-fall¦OPZ¦Cade da un treno dell'Hydra durante un assalto¦Muore in un'esplosione¦È ucciso da Schmidt¦Muore in battaglia¦Durante l'assalto al treno che trasporta Zola, Bucky cade nel vuoto e sembra morto.
+ca1-tour¦OPZ¦Fa da mascotte di Captain America per promuovere i buoni di guerra¦Lavora come tecnico alla Stark Industries¦Fa il pilota collaudatore per l'esercito¦Insegna nelle scuole militari¦Dopo la morte di Erskine, Steve gira il paese come mascotte per promuovere i buoni di guerra.
+ca1-rescue¦OPZ¦Nella fortezza di Schmidt dietro le linee nemiche¦In una prigione di Berlino¦In un campo militare a Londra¦In una base americana in Italia¦Steve va dietro le linee nemiche, entra nella fortezza di Schmidt e libera i prigionieri.
+ca1-quote-all-day¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+w2-ca1-brooklyn¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+s2-arms¦EX¦I quattro tentacoli meccanici sono controllati da un'intelligenza artificiale e l'imbracatura si fonde al corpo di Octavius.
+s2-fusion¦Q¦Che cosa si destabilizza durante l'esperimento pubblico di Octavius?
+s2-fusion¦OPZ¦Una macchina a fusione¦Una bomba¦Un laboratorio chimico¦Una macchina del tempo¦La reazione di fusione si destabilizza e uccide Rosie, la moglie di Octavius.
+s2-harry¦EX¦Harry dà a Octavius il trizio in cambio della consegna di Spider-Man, che ritiene responsabile della morte di suo padre.
+s2-train¦Q¦Che cosa deve fermare Spider-Man nello scontro con Doc Ock a metà di «Spider-Man 2»?
+s2-train¦OPZ¦Un treno della metropolitana¦Un aereo di linea¦Una nave nel porto¦Un autobus¦Spider-Man combatte Octavius sopra un treno della metropolitana e lo ferma a costo di sfinirsi.
+s2-connors¦Q¦Quale personaggio, professore di fisica di Peter e collega di Octavius, compare in «Spider-Man 2» interpretato da Dylan Baker?
+s2-connors¦OPZ¦Curt Connors¦Max Dillon¦Flash Thompson¦Norman Osborn¦Dylan Baker interpreta il dottor Curt Connors, professore di Peter e collega di Octavius.
+ta1-parents¦OPZ¦Fuggono verso un luogo sconosciuto e lasciano Peter agli zii¦Muoiono in un incendio¦Sono in prigione per tradimento¦Divorziano e Peter resta con la madre¦Dopo un'effrazione nell'ufficio di casa di Richard, i genitori fuggono e affidano Peter a zia May e zio Ben.
+w2-xm1-school¦OPZ¦Nello stato di New York¦Nel Massachusetts¦In Illinois¦In Canada¦Logan e Rogue vengono portati alla scuola per mutanti di Xavier nello stato di New York.
+xm1-pro-x¦EX¦Patrick Stewart interpreta Charles Xavier, fondatore degli X-Men e telepate.
+xm1-wolverine¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+xm1-machine¦EX¦Magneto vuole usare la macchina su Liberty Island per mutare i leader mondiali riuniti a Ellis Island.
+xm1-mystique¦Q¦Chi interpreta Mystique in «X-Men» (2000)?
+xm1-mystique¦OPZ¦Rebecca Romijn-Stamos¦Famke Janssen¦Anna Paquin¦Halle Berry¦Mystique è una mutaforma della Confraternita.
+w2-lc-origin¦OPZ¦Un esperimento sabotato gli dona forza sovrumana e pelle infrangibile¦Un morso di un ragno modificato¦Un siero del supersoldato¦Un'esposizione ai raggi gamma¦Un esperimento sabotato gli dà forza sovrumana e pelle infrangibile.
+sv1-oscar¦EX¦Il film vince l'Oscar come miglior film d'animazione alla 91ª edizione degli Academy Awards.
+w2-sv1-city¦Q¦In quale parte di New York è cresciuto Miles Morales?
+w2-sv1-city¦EX¦Miles Morales è un adolescente di New York cresciuto a Brooklyn.
+sv2-spot¦EX¦Lo Spot è un ex scienziato Alchemax il cui corpo è coperto da portali interdimensionali con cui viaggia tra gli universi.
+sv2-end¦OPZ¦Con un cliffhanger: Miles è intrappolato su Terra-42 e Gwen guida gli altri Spider-People a salvarlo¦Con la sconfitta di Spot e la pace¦Con la morte di Miles per mano di Miguel¦Con Miles che sposa Gwen¦La storia continua in «Beyond the Spider-Verse».
+w3-wbn-ted¦EX¦Ted è Man-Thing, una creatura di palude amica di Jack, usata come preda nella caccia e poi liberata da lui ed Elsa.
+w3-wbn-bw¦EX¦Lo speciale è girato in bianco e nero, ispirato agli horror degli anni Trenta e Quaranta.
+cf5-annihilation¦Q¦Quale evento a fumetti vede l'Annihilation Wave di Annihilus entrare nell'universo dalla Zona Negativa?
+ddf-actor¦EX¦Ben Affleck interpreta l'avvocato Matt Murdock, cieco dall'infanzia, che di notte è il vigilante Daredevil.
+dph-end¦EX¦Colpita da un'energia cosmica, Jean vede i suoi poteri amplificarsi e fuori controllo, fino a trasformarsi in un essere di energia a forma di fenice.
+qm-cassie¦Q¦Chi costruisce il dispositivo che stabilisce il contatto con il Regno Quantico?
+qm-cassie¦OPZ¦Cassie, la figlia di Scott¦Hope, la compagna di Scott¦Hank, il mentore di Scott¦Janet, la moglie di Hank¦Cassie rivela di aver lavorato a un dispositivo per contattare il Regno Quantico; Janet lo spegne ma il messaggio arriva.
+qm-mdoc¦OPZ¦Darren Cross, ex protetto di Pym, mutato nel Regno Quantico¦Un robot costruito da Cross e Pym¦Un'IA creata da Hank Pym¦Un alieno al servizio di Janet¦M.O.D.O.K. è Darren Cross, sopravvissuto e trasformato nel Regno Quantico.
+shl-jen¦EX¦Jennifer Walters è un'avvocata specializzata in cause di superumani, cugina di Bruce Banner, e diventa la supereroina verde She-Hulk.
+shl-dd¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+wi1-carter¦RITIRA¦spostata in staging: non supportata dalla fonte acquisita
+wi1-tchalla¦EX¦T'Challa è la versione Star-Lord di What If...?, tanto che era in sviluppo una serie dedicata a Star-Lord T'Challa.
