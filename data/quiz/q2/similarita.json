@@ -1,25 +1,9 @@
 {
  "schema": 1,
- "accettate_distinte": 73,
+ "accettate_distinte": 79,
  "domande": 3373,
  "A_esatti": [],
  "B_semantici": [
-  {
-   "a": "Q2-ALT-f5406d36",
-   "b": "Q2-ALT-cd1e8406",
-   "s": 0.71,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-FUM-e4227b74",
-   "b": "Q2-FUM-4c99af92",
-   "s": 0.72,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
   {
    "a": "Q2-MCU-64283b0d",
    "b": "Q2-MCU-436f38a9",
@@ -45,33 +29,9 @@
    "livello": "dubbio"
   },
   {
-   "a": "Q2-MCU-d014b230",
-   "b": "Q2-MCU-ed37752b",
-   "s": 0.7,
-   "ans": false,
-   "stessa_opera": false,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-MCU-691c5762",
-   "b": "Q2-XMN-25196dff",
-   "s": 0.83,
-   "ans": false,
-   "stessa_opera": false,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-SPI-6c4feb0e",
-   "b": "Q2-SPI-d6cf1b4f",
-   "s": 0.76,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
    "a": "Q2-XMN-f53315d8",
    "b": "Q2-XMN-9e894120",
-   "s": 0.7,
+   "s": 0.71,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -144,15 +104,15 @@
   "entita_frequenti": [
    [
     "XMN:Logan",
-    103
+    104
    ],
    [
     "SPI:Spider",
-    88
+    93
    ],
    [
     "SPI:Peter",
-    86
+    87
    ],
    [
     "ALT:Blade",
@@ -160,14 +120,14 @@
    ],
    [
     "SPI:Man",
-    74
-   ],
-   [
-    "ALT:Fantastic Four",
-    70
+    79
    ],
    [
     "MCU:Thor",
+    76
+   ],
+   [
+    "ALT:Fantastic Four",
     70
    ],
    [
@@ -183,24 +143,24 @@
     47
    ],
    [
-    "MCU:Tony",
-    41
+    "XMN:Men",
+    42
    ],
    [
     "SPI:Venom",
-    40
+    41
    ],
    [
-    "XMN:Men",
-    40
+    "MCU:Tony",
+    39
    ],
    [
-    "MCU:Scott",
-    34
+    "MCU:Iron Man",
+    35
    ],
    [
     "ALT:Ghost Rider",
-    33
+    34
    ]
   ],
   "opere_sbilanciate": [
@@ -238,18 +198,12 @@
    ]
   ]
  },
- "E_inverse": [
-  {
-   "a": "Q2-MCU-aa315cc4",
-   "b": "Q2-MCU-10f485a9",
-   "opera": "MoM"
-  }
- ],
+ "E_inverse": [],
  "sintesi": {
   "A": 0,
   "B_bloccanti": 0,
-  "B_dubbi": 9,
+  "B_dubbi": 4,
   "C": 0,
-  "E": 1
+  "E": 0
  }
 }
