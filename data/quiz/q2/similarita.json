@@ -1,9 +1,26 @@
 {
  "schema": 1,
- "accettate_distinte": 80,
+ "accettate_distinte": 77,
  "domande": 3371,
  "A_esatti": [],
- "B_semantici": [],
+ "B_semantici": [
+  {
+   "a": "Q2-MCU-38827993",
+   "b": "Q2-MCU-be8e431a",
+   "s": 0.74,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-dbcbfc0c",
+   "b": "Q2-MCU-8ee0f6e2",
+   "s": 0.73,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  }
+ ],
  "C_concettuali": [],
  "D_concentrazione": {
   "risposte_ripetute": [
@@ -111,7 +128,7 @@
    ],
    [
     "XMN:Men",
-    42
+    43
    ],
    [
     "SPI:Venom",
@@ -169,7 +186,7 @@
  "sintesi": {
   "A": 0,
   "B_bloccanti": 0,
-  "B_dubbi": 0,
+  "B_dubbi": 2,
   "C": 0,
   "E": 0
  }

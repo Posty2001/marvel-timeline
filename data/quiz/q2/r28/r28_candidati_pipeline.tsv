@@ -1,0 +1,1193 @@
+# indice	opera	soggetto	relazione	oggetto	classe	stato_fonte	copertura_concetto	chiave_vicina	chiave_vicina_stato	score	pagina	revid	passo (candidato, NON verifica)
+5	IM1	Obadiah Stane	ha-ruolo	Direttore di Stark Industries	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-im1-stane-motive	attiva	0.6	Iron Man (2008 film)	1389452024	Obadiah Stane, his father's old partner and the company's manager, advises Stark that this will bankrupt Stark Industries and ruin his father's legacy.
+7	IM1	Tony Stark	crea	Armatura Mark III	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	q2g-tradi-tony-stark-iron-man-312e8	attiva	0.6	Iron Man (2008 film)	1389452024	He explained that the War Machine armor "was going to be called the Mark IV armor and would have had weaponized swap-out parts that would be worn over the original Mark III armor", and that it "would have been worn by Tony Stark in the final battle sequence".
+8	IM1	Christine Everhart	scopre	Armi ai Dieci Anelli	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im1-captors	attiva	0.75			
+9	IM1	Obadiah Stane	crea	Armatura di Iron Monger	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	im1-ironmonger-armor	attiva	0.647	Iron Man (2008 film)	1389452024	Stan Winston Studios built a 3.0-metre (10 ft), 360-kilogram (800 lb) animatronic version of Iron Monger (Obadiah Stane), a name which Stane calls Tony Stark and himself earlier in the film as a reference, but is never actually used for the suit itself in the 
+10	IM1	Pepper Potts	scopre	Tradimento di Stane	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-famig-tony-stark-iron-man-c6580	attiva	0.6			
+12	IM1	Pepper Potts	distrugge	Grande reattore Arc	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-famig-tony-stark-iron-man-c6580	attiva	0.6			
+13	IM1	Nick Fury	scopre	Avengers Initiative	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	im1-postcredit	attiva	0.6	Iron Man (2008 film)	1389452024	director Nick Fury visits Stark at his home, telling him that he has become part of a "bigger universe", and that he wants to discuss the "Avenger Initiative".
+16	IH	Thaddeus Ross	ha-ruolo	Generale dell'esercito	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-appar-thaddeus-ross-mcu-049	attiva	0.6			
+17	IH	Samuel Sterns	ha-ruolo	Biologo cellulare	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	ih-sterns-ending	attiva	0.6			
+18	IH	Thaddeus Ross	scopre	Posizione di Banner	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-appar-thaddeus-ross-mcu-049	attiva	0.6			
+19	IH	Emil Blonsky	ha-potere	Super soldato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ih-blonsky-actor	attiva	0.6			
+21	IH	Samuel Sterns	crea	Scorta di sangue sintetizzato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ih-sterns-ending	attiva	0.6			
+22	IH	Thaddeus Ross	crea	Programma super soldato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ih-super-soldier	attiva	0.625			
+23	IH	Bruce Banner	possiede	Tecniche di yoga	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-ih-banner-run	attiva	0.6			
+25	IM2	Ivan Vanko	crea	Reattore Arc di Vanko	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-im2-vanko	attiva	0.6	Iron Man 2	1389452140	Russian scientist Ivan Vanko (Rourke) creates his own version and plots revenge against the Stark family.
+26	IM2	Tony Stark	scopre	Avvelenamento da palladio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im2-palladium	attiva	0.6			
+27	IM2	Ivan Vanko	crea	Droni armati	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-im2-vanko	attiva	0.6			
+28	IM2	James Rhodes	possiede	Prototipo di armatura	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im2-monaco	attiva	0.488			
+29	IM2	Nick Fury	scopre	Natasha Romanoff identità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im2-fury	attiva	0.6			
+33	IM2	Ivan Vanko	controlla	Armatura di Rhodes	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-im2-vanko	attiva	0.6			
+35	IM2	Phil Coulson	scopre	Martello in New Mexico	sovrapposizione-lessicale	passo-parziale-da-leggere	concetto-nuovo-potenziale	im2-coulson-hammer	attiva	0.6	Iron Man 2	1389452140	agent Phil Coulson discovers a large hammer in New Mexico.
+36	IM2	Pepper Potts	ha-ruolo	CEO	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	im2-pepper-ceo	attiva	0.6			
+39	IH	Bruce Banner	ha-potere	Resistenza alle trasformazioni	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-ih-banner-run	attiva	0.6			
+41	IM2	Natasha Romanoff	sconfigge	Hammer Industries software	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-famig-natasha-romanoff-vedova--85c2d	attiva	0.6			
+42	IM2	Tony Stark	ha-potere	Armatura Mark VI	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im2-palladium	attiva	0.6			
+45	TH	S.H.I.E.L.D.	possiede	Dati di Jane	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-th-loki-whisper	attiva	0.6			
+46	TH	Thor	rapisce	Mjolnir tentativo	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	th-hawkeye-cameo	attiva	0.483	Thor (film)	1389452178	After reigniting a dormant war, Thor is banished from Asgard to Earth, stripped of his powers and his hammer Mjölnir.
+47	TH	Loki	scopre	Origine di Laufey	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	q2g-famig-loki-abaa4	attiva	0.522	Thor (film)	1389452178	Against Odin's order, Thor travels to Jotunheim to confront Laufey, accompanied by Loki, childhood friend Sif and the Warriors Three: Volstagg, Fandral, and Hogun.
+49	TH	Loki	ha-ruolo	Reggente di Asgard	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	th-odin	attiva	0.667	Thor (film)	1389452178	As his brother Loki (Hiddleston) plots to take the Asgardian throne, Thor must prove himself worthy.
+50	TH	Heimdall	ha-ruolo	Guardiano del Bifrost	sovrapposizione-lessicale	passo-parziale-da-leggere	concetto-nuovo-potenziale	th-heimdall	attiva	0.6	Thor (film)	1389452178	Sif and the Warriors Three, unhappy with Loki's rule, attempt to return Thor from exile, convincing Heimdall, gatekeeper of the Bifröst—the means of traveling between worlds—to allow them passage to Earth.
+51	TH	Loki	crea	Distruttore invio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-th-loki-motive	attiva	0.44			
+53	TH	Thor	ha-potere	Degno di Mjolnir	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	th-laufey	attiva	0.429	Thor (film)	1389452178	After reigniting a dormant war, Thor is banished from Asgard to Earth, stripped of his powers and his hammer Mjölnir.
+54	TH	Loki	distrugge	Jotunheim piano	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c1-th-heimdall	attiva	0.412	Thor (film)	1389452178	Against Odin's order, Thor travels to Jotunheim to confront Laufey, accompanied by Loki, childhood friend Sif and the Warriors Three: Volstagg, Fandral, and Hogun.
+55	TH	Loki	ha-ruolo	Caduto nell'abisso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	th-loki-fall	attiva	0.411			
+56	TH	Jane Foster	scopre	Portale per Asgard	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	th-odin	attiva	0.619			
+57	TH	Nick Fury	scopre	Cubo misterioso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-th-darcy	attiva	0.381			
+58	CA1	Steve Rogers	ha-ruolo	Giovane gracile	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-partn-steve-rogers-capitan-ame-4caef	attiva	0.6			
+59	CA1	Johann Schmidt	ha-ruolo	Capo dell'Hydra	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	ca1-bucky-fall	attiva	0.667			
+60	CA1	Johann Schmidt	ha-potere	Super forza deformante	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-ca1-schmidt	attiva	0.6			
+61	CA1	Senatore Brandt	ha-ruolo	Promotore dei bond	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ca1-tour	attiva	0.444			
+62	CA1	Howard Stark	crea	Scudo di vibranio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ca1-shield-metal	attiva	0.64			
+63	CA1	Steve Rogers	sconfigge	Treno di Zola	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-ca1-train	attiva	0.606			
+64	CA1	Johann Schmidt	ha-potere	Armi di distruzione di massa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-ca1-schmidt	attiva	0.6			
+65	CA1	Steve Rogers	sconfigge	Bombardiere di Schmidt	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ca1-zola	attiva	0.609			
+66	CA1	Howard Stark	scopre	Tesseract recuperato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ca1-howard	attiva	0.6			
+67	CA1	Nick Fury	scopre	Missione mondiale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ca1-fury-end	attiva	0.6			
+68	CA1	Howling Commandos	sconfigge	Operazioni Hydra	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ca1-commandos	attiva	0.6			
+69	CA1	Chester Phillips	ha-ruolo	Colonnello SSR	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ca1-tommy	attiva	0.6			
+70	AV1	Nick Fury	crea	Avengers Initiative	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-av1-initiative	attiva	0.6			
+71	AV1	Bruce Banner	ha-ruolo	Rintracciatore del Tesseract	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c1-av1-kolkata	attiva	0.6	The Avengers (2012 film)	1389452234	Bruce Banner so he can trace the Tesseract through its gamma radiation emissions.
+74	AV1	Loki	crea	Portale su Stark Tower	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	av1-stark-tower	attiva	0.667	The Avengers (2012 film)	1389452234	recruit Tony Stark, Steve Rogers, Bruce Banner, Thor, Natasha Romanoff, and Clint Barton to form a team capable of stopping Thor's brother Loki from subjugating Earth.
+75	AV1	Erik Selvig	crea	Generatore del portale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	av1-loki-defeat	attiva	0.491			
+76	AV1	Tony Stark	distrugge	Nave madre Chitauri	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-av1-engine	attiva	0.6			
+78	AV1	Erik Selvig	scopre	Punto debole del generatore	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	av1-tesseract-use	attiva	0.508			
+79	AV1	Loki	ha-ruolo	Prigioniero	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	av1-stark-tower	attiva	0.364			
+80	AV1	Steve Rogers	ha-ruolo	Capo della squadra	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-av1-engine	attiva	0.6			
+81	AV1	Clint Barton	ha-ruolo	Arciere	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	av1-hawkeye	attiva	0.6			
+82	AV1	Loki	distrugge	Helicarrier ala	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	av1-helicarrier	attiva	0.531	The Avengers (2012 film)	1389452234	Stark and Rogers intervene, and Loki is imprisoned in S.H.I.E.L.D.'s flying base, the Helicarrier.
+83	AV1	Tesseract	contiene	Gemma dell'Infinito	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-av1-weapons	attiva	0.6			
+84	AV1	Tesseract	causa	Portale per la Terra	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	av1-tesseract-use	attiva	0.615			
+86	IM3	Tony Stark	ha-ruolo	Insonne con attacchi di panico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im3-panic	attiva	0.6			
+89	IM3	Happy Hogan	ha-ruolo	Ferito e in coma	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	im3-happy	attiva	0.6	Iron Man 3	1389454481	Stark's security chief Happy Hogan is badly injured in one such attack and is put into a coma, prompting Stark to issue a televised threat to the Mandarin, revealing his home address in the process.
+90	IM3	Tony Stark	scopre	Attentati Extremis	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	im3-panic	attiva	0.6	Iron Man 3	1389454481	At a New Year's Eve party in 1999, Tony Stark meets scientist Maya Hansen, the inventor of Extremis, an experimental regenerative treatment that allows recovery from crippling injuries.
+91	IM3	A.I.M.	causa	Attentati falsi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-im3-airforce	attiva	0.364			
+92	IM3	Trevor Slattery	ha-ruolo	Finto Mandarino	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im3-mandarin-real	attiva	0.6			
+93	IM3	Aldrich Killian	ha-ruolo	Mente del piano	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im3-killian	attiva	0.6			
+95	IM3	Tony Stark	distrugge	Reattore Arc	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im3-panic	attiva	0.6			
+96	IM3	Happy Hogan	salva	Coma di Happy	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	im3-happy	attiva	0.6	Iron Man 3	1389454481	Stark's security chief Happy Hogan is badly injured in one such attack and is put into a coma, prompting Stark to issue a televised threat to the Mandarin, revealing his home address in the process.
+97	IM3	Matthew Ellis	ha-ruolo	Presidente USA	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-im3-airforce	attiva	0.558			
+98	IM3	Trevor Slattery	ha-ruolo	Arrestato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	im3-mandarin-real	attiva	0.6			
+100	TH2	Malekith	ha-ruolo	Sovrano degli Elfi Oscuri	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	th2-villain	attiva	0.6			
+102	TH2	Convergenza	causa	Portali tra mondi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-th2-portals	attiva	0.642			
+103	TH2	Jane Foster	scopre	Portale a Londra	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	th2-jane-host	attiva	0.6			
+104	TH2	Malekith	distrugge	Universo piano	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	th2-villain	attiva	0.6			
+105	TH2	Greenwich	contiene	Centro Convergenza	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	th2-london	attiva	0.6			
+106	TH2	Jane Foster	distrugge	Malekith teletrasporto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	th2-jane-host	attiva	0.6			
+108	TH2	Odino	ha-ruolo	Offre il trono	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c1-th2-bor	attiva	0.516			
+110	TH2	Aether	ha-potere	Gemma dell'Infinito	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	th2-jane-host	attiva	0.6			
+113	CA2	Georges Batroc	rapisce	Ostaggi della nave S.H.I.E.L.D.	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-ca2-batroc	attiva	0.6			
+120	CA2	Wolfgang von Strucker	possiede	Scettro	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c2-ca2-strucker	attiva	0.6			
+121	CA2	Alexander Pierce	causa	Fuga di Steve Rogers	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ca2-pierce	attiva	0.6			
+122	CA2	Sam Wilson	ha-ruolo	Consulente per reduci	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-ca2-samlavoro	attiva	0.778			
+123	CA2	Arnim Zola	possiede	Supercomputer del bunker	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	ca2-zola	attiva	0.6	Captain America: The Winter Soldier	1389454519	bunker in New Jersey, where they activate a supercomputer containing the preserved consciousness of Arnim Zola.
+124	CA2	Brock Rumlow	ha-ruolo	Capo di S.T.R.I.K.E.	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ca2-rumlow	attiva	0.6			
+125	GG1	Peter Quill	scopre	Orb	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	gg1-yondu	attiva	0.6			
+129	GG1	Peter Quill	possiede	Awesome Mix	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	gg1-yondu	attiva	0.6			
+130	GG1	Peter Quill	scopre	Origine semiumana	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	gg1-yondu	attiva	0.6			
+132	GG1	Il Collezionista	possiede	Collezione cosmica	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	gg1-collector	attiva	0.604			
+135	AV2	Wanda Maximoff	ha-potere	Telekinesi	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	q2g-rival-wanda-maximoff-956eb	attiva	0.6	Avengers: Age of Ultron	1389454610	They are attacked by two of Strucker's test subjects, twins who have been given superhuman abilities: Pietro (superspeed) and Wanda Maximoff (telepathy and telekinesis).
+136	AV2	Pietro Maximoff	ha-potere	Supervelocità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	av2-pietro	attiva	0.6			
+138	AV2	Tony Stark	possiede	Hulkbuster	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-av2-maximoff-motivo	attiva	0.6			
+140	AV2	Ultron	possiede	Macchina di vibranio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-av2-ultron-motive	attiva	0.6			
+143	AV2	Helen Cho	crea	Tessuto sintetico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	av2-cho	attiva	0.6			
+144	AV2	Occhio di Falco	ha-ruolo	Ritirato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-av2-barton-ritiro	attiva	0.706			
+145	AV2	Ultron	possiede	Esercito di droni	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-av2-ultron-motive	attiva	0.6			
+146	AV2	Tony Stark	scopre	Intelligenza dello scettro	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	av2-ultron-origin	attiva	0.644			
+147	AV2	Thor	ha-ruolo	Ritorna ad Asgard	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c2-av2-thor-asgard	attiva	0.692	Avengers: Age of Ultron	1389454610	After the Avengers establish a new base, Thor returns to Asgard to learn more about his vision.
+148	AV2	Ultron	causa	Distruzione di Sokovia	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-av2-ultron-motive	attiva	0.6	Avengers: Age of Ultron	1389454610	Escaping with the scepter, Ultron uses the resources in Strucker's Sokovia base to upgrade his rudimentary body and build an army of robot drones.
+149	AM1	Hank Pym	crea	Particella Pym	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-tradi-hank-pym-6b7b0	attiva	0.6			
+151	AM1	Scott Lang	scopre	Tuta di Ant-Man	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	q2g-mento-scott-lang-ant-man-c782b	attiva	0.6	Ant-Man (film)	1389454636	Ant-Man is a 2015 American superhero film based on the Scott Lang and Hank Pym incarnations of the Marvel Comics character Ant-Man.
+153	AM1	Hope van Dyne	possiede	Prototipo Wasp	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c2-am1-espulso	attiva	0.6	Ant-Man (film)	1389454636	One of the important things when joining the film for Reed was emphasizing both Hope and Janet van Dyne more, given the Wasp being "a crucial part" of the Ant-Man comics.
+154	AM1	Pym	scopre	Intenzioni di Cross	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-tradi-hank-pym-6b7b0	attiva	0.516			
+155	AM1	Cross	causa	Morte di Cross	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	q2g-tradi-hank-pym-6b7b0	attiva	0.615	Ant-Man (film)	1389454636	In the present day, Pym's estranged daughter, Hope van Dyne, and former protégé, Darren Cross, have forced him out of his company, Pym Technologies.
+159	CW	Visione	causa	Ferita di James Rhodes	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	cw-rhodey	attiva	0.6			
+160	CW	Tony Stark	scopre	Innocenza di Barnes	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-mento-peter-parker-mcu-de5c7	attiva	0.6			
+161	CW	Tony Stark	distrugge	Braccio di Barnes	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	cw-vienna	attiva	0.621			
+162	CW	Steve Rogers	distrugge	Armatura di Stark	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-cw-airport	attiva	0.45	Captain America: Civil War	1389456323	In Captain America: Civil War, disagreement over international oversight of the Avengers fractures the team into two opposing factions—one led by Steve Rogers and the other by Tony Stark (Downey).
+164	CW	Helmut Zemo	causa	Divisione degli Avengers	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	cw-zemo	attiva	0.6			
+165	CW	Steve Rogers	possiede	Scudo di Rogers	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c2-cw-natasha-aiuta	attiva	0.489	Captain America: Civil War	1389456323	The film was directed by Anthony and Joe Russo from a screenplay by the writing team of Christopher Markus and Stephen McFeely, and stars Chris Evans as Steve Rogers / Captain America alongside an ensemble cast including Robert Downey Jr., Scarlett Johansson, 
+166	CW	Natasha Romanoff	appare-in	Esilio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-cw-tchaka	attiva	0.667			
+168	DS	Kaecilius	possiede	Pagine del libro	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ds-kaecilius	attiva	0.6			
+170	DS	Occhio di Agamotto	contiene	Gemma del Tempo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-ds-occhio	attiva	0.632			
+173	DS	Santuari	contiene	Scudo terrestre	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-ds-santuari	attiva	0.6			
+176	DS	Strange	possiede	Mani danneggiate	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-ds-kamar	attiva	0.6	Doctor Strange (2016 film)	1389456344	Strange is also aided by a Cloak of Levitation for flight, and the Eye of Agamotto, a relic containing an Infinity Stone that can manipulate time.
+180	DS	Strange	scopre	Libro proibito	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-ds-kamar	attiva	0.6			
+181	DS	Kaecilius	possiede	Desiderio di vita eterna	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	ds-kaecilius	attiva	0.6			
+183	GG2	Ego	possiede	Semi	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	gg2-sovereign	attiva	0.4			
+186	GG2	Rocket	crea	Bomba	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-gg2-razzo-furto	attiva	0.6			
+188	GG2	Ego	causa	Estinzione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	gg2-meredith	attiva	0.412			
+189	GG2	Peter Quill	possiede	Dimensione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	gg2-ego	attiva	0.6			
+191	HC	Toomes	possiede	Tecnologia Chitauri	sovrapposizione-lessicale	passo-parziale-da-leggere	concetto-nuovo-potenziale	hc-vulture	attiva	0.6	Spider-Man: Homecoming	1389456377	Enraged at being driven out of business, Toomes persuades his employees to keep the Chitauri technology they have already scavenged and use it to create and sell advanced weapons, including a flying Vulture suit Toomes uses to steal Chitauri power cells.
+193	HC	Ned Leeds	scopre	Identità di Spider-Man	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	hc-ned	attiva	0.6	Spider-Man: Homecoming	1389456377	He is given the last name "Leeds" in the sequel Spider-Man: Far From Home (2019), which was confirmed in No Way Home.
+195	HC	Staten Island Ferry	avviene-a	Salvataggio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-hc-salva-toomes	attiva	0.529			
+196	HC	Tony Stark	distrugge	Tuta di Spider-Man	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-hc-toomes-piano	attiva	0.431			
+197	HC	Toomes	scopre	Identità di Peter	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	hc-vulture	attiva	0.6	Spider-Man: Homecoming	1389456377	Peter comes across Toomes's associates Jackson Brice / Shocker and Herman Schultz selling weapons to local criminal Aaron Davis.
+198	HC	Toomes	possiede	Aereo DODC	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	hc-vulture	attiva	0.6	Spider-Man: Homecoming	1389456377	Following the Battle of New York in 2012, Adrian Toomes and his salvage company are contracted to clean up the city, but their operation is taken over by the Department of Damage Control (DODC), a partnership between Tony Stark and the U.S.
+199	HC	Peter Parker	possiede	Tuta fatta in casa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-hc-vecchia-tuta	attiva	0.737			
+200	HC	Peter Parker	distrugge	Piano di Toomes	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-hc-salva-toomes	attiva	0.632			
+201	HC	Peter Parker	possiede	Tracker	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c2-hc-liz-via	attiva	0.476			
+202	HC	Aaron Davis	possiede	Armi	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c2-hc-davis	attiva	0.6			
+205	RAG	Heimdall	possiede	Spada del Bifrost	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c3-rag-heimdall-spada	attiva	0.64	Thor: Ragnarok	1389456455	Hela plans to use the Bifröst to expand Asgard's empire, but Heimdall takes the sword that controls the Bifröst.
+212	BP	Ross	distrugge	Velivoli di armi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-bp-miniera	attiva	0.488			
+214	BP	T'Challa	scopre	Verità del Wakanda	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c3-bp-wkabi	attiva	0.6	Black Panther (film)	1389456478	In the film, T'Challa is crowned king of the African nation Wakanda following his father's death, but he is soon challenged for the throne by Killmonger (Jordan), who plans to abandon Wakanda's isolationist policies and use the country's resources to begin a g
+215	BP	Ulysses Klaue	scopre	Civiltà avanzata	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-bp-klaue-morte	attiva	0.6			
+216	IW	Thanos	possiede	Gemma del Potere	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c3-iw-tesseract	attiva	0.649			
+223	IW	Stephen Strange	scopre	Futuri possibili	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-iw-vormir	attiva	0.345			
+226	AMW	Hank Pym	crea	Tunnel quantico	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	amw-janet	attiva	0.667	Ant-Man and the Wasp	1389456683	Two years after Scott Lang was placed under house arrest due to his involvement with the Avengers, in violation of the Sokovia Accords, Hank Pym and his daughter Hope van Dyne briefly manage to open a tunnel to the Quantum Realm.
+227	AMW	Hope van Dyne	ha-potere	Costume da Wasp	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c3-amw-mid-credits	attiva	0.4	Ant-Man and the Wasp	1389456683	He also looked forward to introducing Hope van Dyne as the Wasp in this film, and insisted on treating Lang and her as equals.
+230	AMW	Sonny Burch	scopre	Posizione dei protagonisti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-amw-burch-finale	attiva	0.6			
+231	AMW	Janet van Dyne	ha-potere	Energia quantica	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	amw-janet	attiva	0.6			
+232	AMW	Hank Pym	scopre	Messaggio di Janet	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c3-amw-cura-janet	attiva	0.5	Ant-Man and the Wasp	1389456683	In the film, the titular pair work with Hank Pym (Douglas) to retrieve Janet van Dyne (Pfeiffer) from the Quantum Realm.
+233	CM	Carol Danvers	scopre	Passato umano	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	cm-carol	attiva	0.6			
+234	CM	Carol Danvers	distrugge	Motore a velocità luce	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-cm-motore	attiva	0.733			
+236	CM	Goose	distrugge	Occhio di Fury	sovrapposizione-lessicale	passo-parziale-da-leggere	concetto-nuovo-potenziale	c3-cm-avenger	attiva	0.372	Captain Marvel (film)	1389456716	When he realizes that Keller is Talos, Fury helps Vers escape in a prototype jet with Lawson's stowaway cat, Goose.
+237	CM	Talos	scopre	Registrazione della scatola nera	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-cm-pegasus	attiva	0.507			
+238	CM	Carol Danvers	scopre	Morte di Mar-Vell	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-cm-blackbox	attiva	0.622			
+241	CM	Carol Danvers	sconfigge	Bombardiere Kree	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	cm-carol	attiva	0.6			
+243	CM	Project Pegasus	contiene	Prove su Carol	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-cm-avenger	attiva	0.419			
+246	EG	Tony Stark	crea	Macchina del tempo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-eg-2012-time	attiva	0.667			
+247	EG	Bruce Banner	ha-potere	Intelligenza di Hulk	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c3-eg-hulk-professore	attiva	0.6	Avengers: Endgame	1389456746	Mark Ruffalo as Bruce Banner / Hulk:An Avenger and genius scientist who, because of exposure to gamma radiation, transforms into a monster when enraged or agitated.
+256	EG	Carol Danvers	distrugge	Nave di Thanos	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c3-eg-carol-salva	attiva	0.6	Avengers: Endgame	1389456746	In 2018, 23 days after Thanos erased half of all life in the universe, Carol Danvers rescues Tony Stark and Nebula from deep space.
+257	EG	Steve Rogers	trasforma-in	Anziano	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-eg-valchiria-re	attiva	0.375			
+258	FFH	Nick Fury	possiede	Occhiali di Stark	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-ffh-occhiali	attiva	0.791			
+260	FFH	E.D.I.T.H.	controlla	Arsenale orbitale	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	ffh-edith	attiva	0.6			
+262	FFH	Quentin Beck	scopre	Controllo di E.D.I.T.H.	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ffh-fury	attiva	0.489			
+263	FFH	Quentin Beck	ha-potere	Illusioni olografiche	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ffh-twist	attiva	0.52			
+264	FFH	Quentin Beck	possiede	Droni orbitali	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ffh-edith	attiva	0.465			
+272	NWH	Peter Parker	controlla	Tentacoli	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-nwh-ned-portali	attiva	0.37			
+273	NWH	Curt Connors	proviene-da	Altro universo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-nwh-tre-peter	attiva	0.49			
+274	NWH	Incantesimo corrotto	causa	Richiamo di persone	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-nwh-spiegazione-incantesimo	attiva	0.6			
+276	NWH	Norman Osborn	scopre	Morte imminente	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-nwh-osborn	attiva	0.6			
+279	NWH	Goblin	distrugge	Barriere tra universi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	nwh-may	attiva	0.6			
+280	NWH	Stephen Strange	distrugge	Memoria di Peter	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	nwh-villains	attiva	0.474			
+281	NWH	Peter Parker	salva	Multiverso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-nwh-spiegazione-incantesimo	attiva	0.327			
+282	NWH	Eddie Brock	possiede	Simbionte Venom	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c3-nwh-venom	attiva	0.6	Spider-Man: No Way Home	1389459464	Strange reluctantly casts the spell, and everyone returns to their respective universes—including Eddie Brock, who unknowingly leaves behind a piece of the Venom symbiote.
+284	FFH	Quentin Beck	possiede	Proiettori avanzati	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-ffh-beck-morte	attiva	0.379			
+285	FFH	Quentin Beck	causa	Attacco degli Elementali	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-ffh-elementali-fusi	attiva	0.724			
+286	FFH	Peter Parker	sconfigge	Droni di Beck	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ffh-twist	attiva	0.476			
+288	FFH	Elementali	appartiene-a	Illusioni di Beck	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ffh-twist	attiva	0.696			
+289	FFH	J. Jonah Jameson	causa	Identità di Spider-Man rivelata	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	ffh-post	attiva	0.6	Spider-Man: Far From Home	1389527826	Jonah Jameson of TheDailyBugle.net broadcasts doctored footage of the London incident in which Beck frames Spider-Man for the drone attack and his death before exposing Spider-Man's secret identity to the world, much to Peter's shock.
+290	AMW	Hank Pym	possiede	Laboratorio rimpicciolito	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c3-amw-lab	attiva	0.517			
+293	BW	Antidoto	ha-potere	Annulla il controllo mentale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-bw-fiale	attiva	0.64			
+294	BW	Taskmaster	ha-potere	Imitazione dei movimenti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-bw-motori	attiva	0.6			
+295	BW	Natasha Romanoff	scopre	Dreykov è vivo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	bw-yelena	attiva	0.6			
+296	BW	Natasha Romanoff	distrugge	Blocco dei feromoni	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	bw-yelena	attiva	0.6			
+298	BW	Natasha Romanoff	scopre	Posizioni delle Vedove	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-bw-localizzazioni	attiva	0.698			
+300	BW	Antidoto	causa	Liberazione delle Vedove	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-bw-taskmaster-liberata	attiva	0.6			
+302	SC	Dieci Anelli	ha-potere	Immortalità	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	sc-rings	attiva	0.6			
+303	SC	Xu Wenwu	scopre	Mappa di Ta Lo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	sc-tala	attiva	0.667			
+304	SC	Scaglie di drago	ha-potere	Efficacia contro i soul eater	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-sc-scaglie	attiva	0.6			
+305	SC	Xu Wenwu	crea	Eredità degli anelli	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	sc-father	attiva	0.6			
+307	SC	Bruce Banner	appare-in	Shang-Chi e la leggenda dei Dieci Anelli	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	sc-father	attiva	0.6	Shang-Chi and the Legend of the Ten Rings	1389459415	In a mid-credits scene, Wong introduces Shang-Chi and Katy to Bruce Banner and Carol Danvers and the group discusses the origins of the rings.
+309	ET	Celestiali	crea	Semi dei Celestiali	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-et-arishem	attiva	0.6			
+310	ET	Schiocco	causa	Crescita della popolazione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-et-blip	attiva	0.6			
+311	ET	Druig	controlla	Menti umane	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	et-ajak	attiva	0.435			
+313	ET	Arishem	scopre	Giudizio dell'umanità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-et-verita	attiva	0.6			
+316	MoM	America Chavez	ha-potere	Viaggiare tra gli universi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	mom-america	attiva	0.636			
+321	MoM	Libro dei Vishanti	contiene	Antitesi del Darkhold	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c4-mom-darkhold	attiva	0.688			
+325	LT	Necrospada	ha-potere	Uccidere gli dèi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-lt-necrospada-distrutta	attiva	0.6			
+326	LT	Necrospada	ha-potere	Manipolare le ombre	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-lt-necrospada	attiva	0.68			
+328	LT	Mjolnir	ha-potere	Trasformare Jane in Mighty Thor	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c4-lt-jane-malattia	attiva	0.6	Thor: Love and Thunder	1389488872	Natalie Portman as Jane Foster / Mighty Thor:An astrophysicist and Thor's ex-girlfriend who is undergoing cancer treatment and who gains powers to become the Mighty Thor by wielding a reconstructed Mjolnir, the hammer previously wielded by Thor.
+330	LT	Fulmine di Zeus	ha-potere	Dare potere ai bambini	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-lt-valchiria	attiva	0.6			
+331	LT	Stormbreaker	ha-potere	Evocare il Bifrost	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c4-lt-stormbreaker	attiva	0.6	Thor: Love and Thunder	1389488872	Foster sees ancient drawings that depict Thor's battle-axe Stormbreaker as a way to summon the Bifrost to enter Eternity, and deduces the trap laid out by Gorr.
+333	LT	Jane Foster	scopre	Trappola di Gorr	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	lt-jane	attiva	0.6	Thor: Love and Thunder	1389488872	In the film, Thor tries to find inner peace, but must return to action and recruit Valkyrie (Thompson), Korg (Waititi), and Jane Foster (Portman)—who is now the Mighty Thor—to stop Gorr the God Butcher (Bale) from eliminating all gods.
+334	LT	Jane Foster	causa	Malattia terminale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	lt-jane	attiva	0.6			
+336	WF	Erba a forma di cuore	ha-potere	Potere della Pantera Nera	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	wf-shuri	attiva	0.649			
+338	WF	Shuri	crea	Erba sintetica	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-wf-aereo	attiva	0.462			
+341	WF	Spedizione americana	scopre	Vibranio sottomarino	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-wf-rilevatore	attiva	0.6			
+343	WF	Okoye	possiede	Armatura Angelo di Mezzanotte	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c4-wf-rilevatore	attiva	0.444			
+345	QM	Cassie Lang	crea	Dispositivo di contatto quantico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-qm-dispositivo	attiva	0.759			
+346	QM	Dispositivo di contatto quantico	causa	Portale per il Regno Quantico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-qm-dispositivo	attiva	0.658			
+347	QM	Hope van Dyne	possiede	Nave di Krylar	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-qm-jentorra	attiva	0.357			
+354	MR	Banda Quantica	ha-potere	Aprire punti di salto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-mr-kamala-banda	attiva	0.6			
+355	MR	Dar-Benn	causa	Anomalia nella rete dei salti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	mr-dar	attiva	0.6			
+357	MR	Dar-Benn	distrugge	Atmosfera di Tarnax	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	mr-dar	attiva	0.6	The Marvels	1389323173	When talks break down, Dar-Benn rips open another jump point which siphons the atmosphere from Tarnax to restore breathable air to Hala.
+358	MR	Dar-Benn	distrugge	Acqua di Aladna	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-mr-scambio	attiva	0.645			
+359	MR	Dar-Benn	rapisce	Banda di Kamala	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c4-mr-scambio	attiva	0.774	The Marvels	1389323173	Dar-Benn steals Kamala's Band and attempts to use both Bands, but this destroys Dar-Benn, ends the Marvels' entanglement, and leaves behind a rupture between realities.
+360	MR	Banda Quantica	causa	Frattura tra realtà	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-mr-kamala-banda	attiva	0.6			
+362	MR	Dar-Benn	ha-potere	Rottura dei punti di salto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	mr-dar	attiva	0.6			
+365	TB	Vuoto	ha-potere	Oscurità sovrannaturale	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c4-tb-mel	attiva	0.364			
+367	TB	Bob Reynolds	scopre	Visioni dei ricordi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c4-tb-new-york	attiva	0.679			
+368	XM1	Magneto	ha-potere	controllo del magnetismo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm1-magneto	attiva	0.6			
+371	XM1	Magneto	crea	macchina per mutare gli esseri umani	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm1-magneto	attiva	0.6			
+372	XM1	Robert Kelly	trasforma-in	mutante	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm1-registrazione	attiva	0.6			
+373	XM1	Rogue	ha-potere	assorbimento di forza vitale e poteri	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm1-rogue-assorbe	attiva	0.576			
+374	XM1	Logan	ha-potere	fattore rigenerante	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c5-xm1-accoltellata	attiva	0.615			
+375	XM1	Bobby Drake	ha-potere	criocinesi	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c5-xm1-ghiaccio	attiva	0.6			
+376	XM1	Charles Xavier	causa	rilascio di Sabretooth	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm1-ghiaccio	attiva	0.449			
+377	XM1	Magneto	causa	trasferimento dei poteri a Rogue	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm1-magneto	attiva	0.6			
+382	XM2	Jason	ha-potere	controllo mentale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm2-casa-bianca	attiva	0.553			
+383	XM2	William Stryker	causa	attacco alla Casa Bianca	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm2-stryker	attiva	0.6			
+384	XM2	Logan	scopre	origine del suo scheletro di adamantio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm2-yuriko-unghie	attiva	0.531			
+385	XM2	Magneto	scopre	ruolo di Stryker nel passato di Logan	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3c-xm2-magneto-visione	attiva	0.6	X2 (film)	1387058441	Magneto also tells Logan that Stryker grafted adamantium onto his bones and caused his amnesia.
+388	XM2	Jean Grey	ha-potere	telepatia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm2-jean	attiva	0.6			
+390	XM3	Logan	scopre	Jean Grey incosciente	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c5-xm3-ciclope-uccisore	attiva	0.6	X-Men: The Last Stand	1386987571	Logan is disgusted to learn of this psychic tampering with Jean's mind, but once she awakens, he discovers that she killed Cyclops and is not the woman he once knew.
+392	XM3	Moira MacTaggert	scopre	paziente che parla con la voce di Xavier	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm3-post-credits	attiva	0.766			
+393	FC	Sebastian Shaw	ha-potere	assorbimento di energia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	fc-sebastian	attiva	0.6			
+395	FC	Sebastian Shaw	possiede	casco anti-telepatia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-fc-elmo	attiva	0.654			
+396	FC	Erik Lehnsherr	ha-potere	controllo del magnetismo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-fc-raven-madre	attiva	0.561			
+399	FC	Raven	ha-potere	mutaforma	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-fc-oxford	attiva	0.4			
+401	FC	Hank McCoy	trasforma-in	forma blu e pelosa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-fc-hank-scimmie	attiva	0.6			
+403	FC	Riptide	ha-potere	creazione di cicloni	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-fc-riptide	attiva	0.647			
+404	FC	Charles Xavier	causa	ferita alla colonna vertebrale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-famig-charles-xavier-fox-verse-bcb77	attiva	0.6			
+406	DOFP	Mystique	ha-potere	mutaforma	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-dofp-mystique-motivo	attiva	0.6			
+407	DOFP	Kitty Pryde	ha-potere	invio della coscienza nel tempo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-dofp-kitty	attiva	0.615			
+408	DOFP	Bishop	appare-in	X-Men: Giorni di un futuro passato	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3c-dofp-bishop-energia	attiva	0.6	X-Men: Days of Future Past	1389281437	In Moscow, they attack X-Men survivors Kitty Pryde, Colossus, Blink, Warpath, Bishop, Iceman, and Sunspot.
+411	DOFP	Quicksilver	ha-potere	super-velocità	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3c-dofp-quicksilver	attiva	0.6			
+412	DOFP	Magneto	possiede	elmo	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3c-dofp-rfk	attiva	0.6			
+413	DOFP	Hank McCoy	causa	esposizione dei mutanti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-dofp-mccoy-informa	attiva	0.6			
+414	DOFP	En Sabah Nur	ha-potere	telecinesi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-dofp-egitto	attiva	0.6			
+415	APO	En Sabah Nur	ha-potere	trasferimento di coscienza	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-apo-trasferimento	attiva	0.618			
+416	APO	Ororo Munroe	ha-potere	controllo del meteo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-apo-angel	attiva	0.41			
+417	APO	Angel	ha-potere	volo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-apo-ribellione	attiva	0.444			
+419	APO	Erik Lehnsherr	ha-potere	controllo del magnetismo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-apo-angel	attiva	0.455			
+420	APO	Kurt Wagner	ha-potere	teletrasporto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-apo-kurt	attiva	0.6			
+422	APO	Alex Summers	causa	esplosione della scuola	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-apo-angel	attiva	0.465			
+426	LG	Logan	ha-potere	fattore rigenerante	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-lg-rice	attiva	0.45			
+427	LG	Charles Xavier	ha-potere	telepatia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	lg-xavier	attiva	0.6			
+428	LG	Laura	ha-potere	artigli di adamantio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-lg-proiettile	attiva	0.739			
+430	LG	Transigen	causa	assenza di nascite mutanti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-lg-esecuzione-bambini	attiva	0.6			
+431	LG	Rictor	ha-potere	sismocinesi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-lg-rictor-camion	attiva	0.6			
+432	XM3	Jean Grey	ha-potere	telecinesi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm3-classe5	attiva	0.6			
+433	XM3	Fenice	ha-potere	potere distruttivo di livello divino	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm3-xavier	attiva	0.6			
+434	XM3	Multiple Man	ha-potere	moltiplicazione di sé	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm3-prigione-mobile	attiva	0.6			
+435	DP1	Ajax	ha-potere	Immunità al dolore	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp1-ajax-potere	attiva	0.517			
+436	DP1	Angel Dust	ha-potere	Forza da adrenalina	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dp1-tortura	attiva	0.6			
+437	DP1	Siero mutageno	ha-potere	Risveglio di geni mutanti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp1-siero	attiva	0.6			
+438	DP1	Colossus	ha-potere	Corpo d'acciaio organico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp1-colossus-potere	attiva	0.791			
+440	DP1	Ajax	scopre	Assenza di una cura	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dp1-stan-lee	attiva	0.531			
+442	DP1	Wade Wilson	scopre	Cable nel sequel	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-partn-wade-wilson-deadpool-8e35f	attiva	0.6			
+444	DP2	Russell Collins	ha-potere	Pirocinesi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp2-russell	attiva	0.6			
+445	DP2	Collari soppressori	ha-potere	Soppressione dei poteri	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp2-collari	attiva	0.653			
+447	DP2	Russell Collins	causa	Morte della famiglia di Cable	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp2-cable-ragione	attiva	0.667			
+448	DP2	Domino	ha-potere	Manipolazione della fortuna	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	dp2-domino	attiva	0.6			
+449	DP2	Dispositivo di Cable	ha-potere	Viaggio nel tempo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dp2-variante	attiva	0.6			
+450	DP2	Negasonic Teenage Warhead	crea	Dispositivo riparato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp2-staff	attiva	0.367			
+485	DPH	Jean Grey	scopre	Memoria dell'incidente	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dph-jean-capacita	attiva	0.6			
+488	S1	Peter Parker	ha-potere	Ragnatela organica	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s1-peter-motive	attiva	0.6			
+490	S1	Peter Parker	causa	Morte di Ben Parker	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-s1-peter-motive	attiva	0.6	Spider-Man (2002 film)	1389358227	The plot follows the timid teenager Peter Parker (Maguire), who gains superhuman abilities after being bitten by a genetically engineered spider.
+493	S1	Green Goblin	possiede	Aliante del Goblin	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-s1-goblin-fight	attiva	0.6	Spider-Man (2002 film)	1389358227	He adopts the masked persona "Spider-Man" and begins to fight crime in New York City, facing the malevolent Green Goblin (Dafoe) in the process.
+497	S2	Rosie Octavius	appare-in	Dimostrazione pubblica	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-s2-tentacoli	attiva	0.489			
+500	S2	Peter Parker	scopre	Ruolo nella morte di Ben	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-harry	attiva	0.643			
+502	S2	Harry Osborn	scopre	Attrezzatura del Green Goblin	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-harry	attiva	0.6			
+504	S3	Simbionte	trasforma-in	Costume nero	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3a-s3-zucca	attiva	0.6			
+505	S3	Harry Osborn	possiede	Tecnologia del Goblin	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	s3-harry	attiva	0.6	Spider-Man 3	1388898435	James Franco as Harry Osborn / New Goblin:Peter's former best friend who believes Peter killed his father, Norman Osborn.
+506	S3	Harry Osborn	causa	Amnesia di Harry	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	s3-harry	attiva	0.6	Spider-Man 3	1388898435	Set a year after the events of Spider-Man 2, the film follows Peter as he prepares for his future with his girlfriend Mary Jane Watson, while facing the Sandman, Venom, and his vengeful friend Harry Osborn.
+507	S3	Sandman	ha-potere	Ricomposizione della sabbia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s3-venom-fight	attiva	0.6			
+508	S3	Sandman	ha-potere	Debolezza all'acqua	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s3-venom-fight	attiva	0.6			
+509	S3	Harry Osborn	scopre	Verità su Norman	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	s3-harry	attiva	0.6	Spider-Man 3	1388898435	Harry Osborn, knowing Peter is Spider-Man, seeks to avenge the death of his father Norman.
+510	S3	Simbionte	ha-potere	Debolezza ai suoni metallici	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-s3-tubi	attiva	0.64			
+512	S1	Norman Osborn	ha-potere	Forza sovrumana	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3a-s1-stromm	attiva	0.6			
+513	S2	Doctor Octopus	ha-potere	Tentacoli senzienti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-villain	attiva	0.6			
+514	S3	Simbionte	causa	Aggressività di Peter	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-s3-connors	attiva	0.64			
+515	S3	Harry Osborn	appare-in	Volto sfigurato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-harry	attiva	0.6			
+516	TA1	Peter Parker	ha-potere	Aderenza alle superfici	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ta1-actor	attiva	0.6			
+517	TA1	Peter Parker	scopre	Valigetta di Richard	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c7-ta1-valigetta	attiva	0.619	The Amazing Spider-Man (film)	1388484499	After discovering that his home office has been burglarized, scientist Richard Parker and his wife Mary flee to an unknown destination, leaving their young son Peter in the care of his Aunt May and Uncle Ben.
+518	TA1	Curt Connors	possiede	Ricerca sulla rigenerazione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-ta1-richard	attiva	0.6			
+521	TA1	Peter Parker	scopre	Identità del capitano	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ta1-actor	attiva	0.6			
+522	TA1	Lizard	possiede	Agente biochimico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-ta1-caccia	attiva	0.6			
+524	TA1	Peter Parker	causa	Lite con Ben	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ta1-actor	attiva	0.6			
+525	TA2	Richard Parker	crea	Messaggio video	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c7-ta2-sangue	attiva	0.421	The Amazing Spider-Man 2	1388002565	Richard Parker, a scientist who left Oscorp, records a video message to explain his disappearance.
+526	TA2	Peter Parker	appare-in	Promessa a Stacy	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-ta2-promessa	attiva	0.48			
+528	TA2	Max Dillon	ha-potere	Controllo dell'elettricità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-ta2-centrale	attiva	0.627			
+530	TA2	Donald Menken	causa	Mutazione di Harry	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c7-ta2-rhino	attiva	0.653	The Amazing Spider-Man 2	1388002565	The vice president of Oscorp, Donald Menken, frames Harry for covering up Max's accident and takes control of the company.
+531	TA2	Harry Osborn	possiede	Armatura con aliante	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-ta2-harry	attiva	0.6			
+533	SV1	Collider	contiene	Universi paralleli	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w2-sv1-collider	attiva	0.6			
+534	SV1	Peter Parker	crea	Chiavetta USB	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-sv1-pine	attiva	0.6			
+535	SV1	Peter B. Parker	proviene-da	Altra dimensione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-sv1-may	attiva	0.6			
+536	SV1	Olivia Octavius	scopre	Decadimento di Peter B.	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c7-sv1-octavius	attiva	0.6	Spider-Man: Into the Spider-Verse	1388884360	They are confronted by its proprietor, Olivia Octavius, who discovers that Peter will die from cellular decay if he remains in their dimension.
+538	SV2	Miles Morales	appartiene-a	Terra-1610	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-sv2-mumbattai	attiva	0.762			
+540	SV2	The Spot	ha-potere	Viaggio tra universi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-sv2-spot	attiva	0.679			
+543	SV2	Evento canonico	causa	Collasso di universi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-sv2-george	attiva	0.6			
+544	SV2	Miguel O'Hara	scopre	Origine di Miles	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-sv2-miguel	attiva	0.6			
+545	SV2	Hobie Brown	crea	Dispositivo portale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-sv2-hobie	attiva	0.6			
+546	VN1	Life Foundation	possiede	Sonda spaziale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-vn1-doc	attiva	0.6			
+547	VN1	Sonda spaziale	contiene	Quattro campioni di simbionte	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-vn1-skirth-fine	attiva	0.523			
+549	VN1	Simbionti	causa	Rigetto fatale dell'ospite	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-vn1-inspiration	attiva	0.6			
+550	VN1	Eddie Brock	ha-ruolo	Giornalista investigativo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	vn1-hardy	attiva	0.6			
+552	VN1	Carlton Drake	ha-ruolo	Amministratore della Life Foundation	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	vn1-drake	attiva	0.738			
+553	VN1	Maria	ha-ruolo	Cavia dei test	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3b-vn1-maria	attiva	0.4	Venom (2018 film)	1388486493	She helps Eddie break into the facility to search for evidence, and he finds his friend Maria, held as one of the test subjects.
+554	VN1	Venom	ha-potere	Superforza	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-vn1-eyes	attiva	0.421			
+555	VN1	Venom	ha-potere	Trasformazione mostruosa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-vn1-mercenari	attiva	0.4			
+557	VN1	Carlton Drake	ha-ruolo	Ospite di Riot	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3b-vn1-drakemotive	attiva	0.6	Venom (2018 film)	1388486493	Riz Ahmed as Carlton Drake / Riot:A genius inventor and leader of the Life Foundation experimenting on the symbiotes.
+561	VN1	Cletus Kasady	causa	Carnage	sovrapposizione-lessicale	passo-lessicale-da-leggere	concetto-nuovo-potenziale	c8-vn1-kasady	attiva	0.6	Venom (2018 film)	1388486493	Eddie later interviews Cletus Kasady, an incarcerated serial killer who promises "carnage" when he escapes.
+563	VN2	Patrick Mulligan	ha-ruolo	Detective	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	w3b-vn2-rampage	attiva	0.326	Venom: Let There Be Carnage	1376601569	Stephen Graham as Patrick Mulligan: A detective hoping to use Eddie to find the remains of Cletus's murder victims.
+564	VN2	Venom	scopre	Corpi delle vittime	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-vn2-divieto	attiva	0.381			
+565	VN2	Eddie Brock	ha-ruolo	Giornalista	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-vn2-divieto	attiva	0.412			
+566	VN2	Mrs. Chen	ha-ruolo	Ospite temporanea di Venom	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-vn2-divieto	attiva	0.408			
+567	VN2	Frances Barrison	causa	Separazione di Carnage	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-vn2-franceslast	attiva	0.6			
+568	VN2	Patrick Mulligan	ha-ruolo	Infettato da Carnage	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-vn2-mulligan-infetto	attiva	0.556			
+569	VN2	Venom	ha-ruolo	Fuggitivo con Eddie	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c8-vn2-divieto	attiva	0.381	Venom: Let There Be Carnage	1376601569	Tom Hardy stars as Eddie Brock and Venom alongside Michelle Williams, Naomie Harris, Reid Scott, Stephen Graham, and Woody Harrelson.
+572	MB	Michael Morbius	ha-ruolo	Scienziato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	mb-morbius	attiva	0.6			
+574	MB	Michael Morbius	crea	Cura genetica	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	mb-morbius	attiva	0.6			
+576	MB	Michael Morbius	ha-potere	Superforza e velocità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	mb-morbius	attiva	0.6			
+578	MB	Michael Morbius	distrugge	Registrazioni della nave	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	mb-morbius	attiva	0.6			
+581	MB	Michael Morbius	scopre	Colpa di Milo	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	mb-morbius	attiva	0.6	Morbius (film)	1382055852	In the film, Michael Morbius and his surrogate brother Milo (Smith) become living vampires after curing themselves of a rare blood disease.
+582	MB	Milo	ha-ruolo	Vampiro senza rimorsi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-mb-emil-morte	attiva	0.392			
+583	MB	Michael Morbius	crea	Anticorpo antivampirico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-mb-anticorpo	attiva	0.75			
+584	MB	Simon Stroud	scopre	Filmato di Milo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-mb-fbi	attiva	0.6			
+585	MB	Adrian Toomes	proviene-da	Universo MCU	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-mb-toomes	attiva	0.6			
+587	MB	Michael Morbius	ha-ruolo	Vampiro in fuga	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	mb-morbius	attiva	0.6			
+588	MW	Constance Webb	ha-ruolo	Ricercatrice	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-mw-spider	attiva	0.6			
+589	MW	Constance Webb	scopre	Ragno curativo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-mw-spider	attiva	0.6			
+590	MW	Ezekiel Sims	ha-ruolo	Guardia della spedizione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-mw-ezekiel-death	attiva	0.6			
+592	MW	Ezekiel Sims	ha-potere	Abilità fisiche potenziate	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-mw-ezekiel-death	attiva	0.6			
+593	MW	Cassie Webb	ha-potere	Chiaroveggenza	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-mw-job	attiva	0.6			
+594	MW	O'Neil	ha-ruolo	Collega di Cassie	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	d-mw-ben	attiva	0.756	Madame Web (film)	1387417141	Thirty years later, Cassandra, who goes by "Cassie", works as a paramedic in New York City alongside her co-workers Ben Parker and O'Neil.
+595	MW	Cassie Webb	scopre	Appunti di Constance	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3b-mw-taunt	attiva	0.732	Madame Web (film)	1387417141	Kerry Bishé as Constance Webb: Cassie's late mother and a scientist whose work researching spiders brought her to the Amazon in 1973 in hopes of healing Cassie's muscular disorder.
+596	MW	Santiago	ha-ruolo	Capo di Las Arañas	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c8-mw-santiago-chi	attiva	0.643	Madame Web (film)	1387417141	José María Yazpik as Santiago: the chief of Las Arañas, a secret tribe from the Peruvian jungle with spider-based abilities.
+597	MW	Mary Parker	ha-ruolo	Cognata di Ben	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-mw-queens	attiva	0.526			
+599	MW	Mary Parker	causa	Nascita di Peter Parker	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c8-mw-peter	attiva	0.557	Madame Web (film)	1387417141	Jill Hennessy also appears as a National Security Agency agent seduced and killed by Ezekiel, while an uncredited infant portrays Mary's son Peter Parker, whose birth is depicted in the film.
+600	KR	Nikolai Kravinoff	ha-ruolo	Trafficante di droga	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	d-kr-nikolai-death	attiva	0.6			
+601	KR	Calypso Ezili	crea	Siero di Calypso	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	d-kr-calypso	attiva	0.6	Kraven the Hunter (film)	1388416740	Ariana DeBose as Calypso Ezili: A voodoo priestess and lawyer who aids Kraven.
+604	KR	Miles Warren	crea	Esperimento su Aleksei	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c8-kr-sytsevich	attiva	0.654	Kraven the Hunter (film)	1388416740	Meanwhile, Dmitri meets the mastermind behind his kidnapping, Aleksei Sytsevich, who underwent an experiment by Miles Warren that gave him the strength and appearance of a rhinoceros.
+606	KR	Kraven il cacciatore	scopre	Manipolazione di Nikolai	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-kr-actor	attiva	0.6			
+607	KR	Dmitri Kravinoff	ha-potere	Mutaforma	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	d-kr-dmitri	attiva	0.6			
+609	KR	Kraven il cacciatore	possiede	Giubbotto di leone	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-kr-actor	attiva	0.6			
+612	VN3	Eddie Brock	ha-ruolo	Sospettato per omicidio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	vn3-knull	attiva	0.417			
+614	VN3	Xenophage	scopre	Codex	sovrapposizione-lessicale	passo-lessicale-da-leggere	concetto-nuovo-potenziale	w3b-vn3-hospital	attiva	0.6	Venom: The Last Dance	1386727881	Venom explains that Xenophages were sent to Earth by symbiote creator Knull to retrieve a Codex, forged when a symbiote resurrects its host; the Codex will free Knull from the prison the symbiotes trapped him in long ago.
+615	VN3	Knull	ha-ruolo	Prigioniero dei simbionti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-vn3-knull	attiva	0.698			
+616	VN3	Codex	causa	Liberazione di Knull	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	d-vn3-knull	attiva	0.517	Venom: The Last Dance	1386727881	Venom explains that Xenophages were sent to Earth by symbiote creator Knull to retrieve a Codex, forged when a symbiote resurrects its host; the Codex will free Knull from the prison the symbiotes trapped him in long ago.
+617	VN3	Codex	proviene-da	Resurrezione dell'ospite	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-vn3-statue	attiva	0.426			
+618	VN3	Rex Strickland	ha-ruolo	Comandante di Imperium	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	d-vn3-actor	attiva	0.6	Venom: The Last Dance	1386727881	Soldier Rex Strickland oversees Imperium, a government operation at the site of the soon-to-be-decommissioned Area 51 for the capture and study of other symbiotes that have fallen to Earth.
+619	VN3	Patrick Mulligan	ha-ruolo	Ospite di un simbionte	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-vn3-teddy	attiva	0.68			
+620	VN3	Teddy Paine	ha-ruolo	Scienziata di Imperium	sovrapposizione-lessicale	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3b-vn3-teddy	attiva	0.6	Venom: The Last Dance	1386727881	Theodora "Teddy" Paine: A scientist for Imperium, haunted by the death of her brother from a lightning strike that also paralyzed her left arm.
+622	VN3	Knull	scopre	Codex trovato	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c8-vn3-rex	attiva	0.444	Venom: The Last Dance	1386727881	Venom explains that Xenophages were sent to Earth by symbiote creator Knull to retrieve a Codex, forged when a symbiote resurrects its host; the Codex will free Knull from the prison the symbiotes trapped him in long ago.
+623	VN3	Knull	causa	Arrivo di nuovi Xenophage	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-vn3-strickland	attiva	0.464			
+624	VN3	Eddie Brock	ha-ruolo	Segreto sugli eventi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	vn3-knull	attiva	0.444			
+627	BL	Asad	ha-ruolo	Servitore di Damaskinos	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c9-bl-ii-karel	attiva	0.667	Blade II	1386661138	To combat the Reapers, vampire overlord Eli Damaskinos sends his trusted servant Asad and his daughter, Nyssa, to strike a truce with Blade.
+628	BL	Reaper	ha-potere	Morso infettivo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-bl-ii-motivo-alleanza	attiva	0.6			
+629	BL	Reaper	ha-potere	Immunità alle debolezze vampiriche	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-bl-ii-motivo-alleanza	attiva	0.6			
+630	BL	Nyssa Damaskinos	scopre	Cuore protetto da osso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-bl-ii-cuore-osso	attiva	0.688			
+632	BL	Nyssa Damaskinos	avviene-a	Alba	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-bl-ii-nyssa-nascita	attiva	0.6			
+633	BL	Blade	ha-ruolo	Alleato dei vampiri	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3e-bl-ii-familiari	attiva	0.667	Blade II	1386661138	After interrogating vampire Rush on Whistler's whereabouts, Blade rescues Whistler and cures him of his vampirism.
+634	BL	Drake	ha-ruolo	Primo vampiro	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3e-bl-ii-nyssa-nascita	attiva	0.519			
+635	BL	Drake	ha-potere	Immunità al sole	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-bl-ii-sangue-blade	attiva	0.525			
+639	BL	Danica Talos	ha-ruolo	Leader dei vampiri	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3e-bl-ii-familiari	attiva	0.638	Blade: Trinity	1388576276	Vampire leader Danica Talos has framed Blade for numerous murders, and alongside a team of rogue vampire hunters, he must fight Dracula.
+641	FF	Reed Richards	ha-potere	Elasticità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff05-colpa	attiva	0.6			
+643	FF	Johnny Storm	ha-potere	Fuoco	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff15-johnny-volo	attiva	0.6			
+645	FF	Victor von Doom	ha-ruolo	CEO di Von Doom Industries	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	w3f-ff-ff05-azionisti	attiva	0.767	Fantastic Four (2005 film)	1387130077	Victor von Doom, CEO of Von Doom Industries, to allow him access to his space station to test the effects of exposure to clouds of cosmic energy on biological samples.
+646	FF	Susan Storm	ha-ruolo	Ricercatrice genetica	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff07-umanita	attiva	0.6			
+649	FF	Johnny Storm	ha-potere	Scambio dei poteri	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-ff-07-johnny-flusso	attiva	0.638			
+652	FF	Victor von Doom	ha-potere	Ricerca di Galactus	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ff-doom	attiva	0.6			
+656	FF	Doom	ha-potere	Telecinesi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-ff-15-victor-ritorno	attiva	0.486			
+657	FF	Dr. Allen	ha-ruolo	Responsabile di Area 57	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-ff-15-ben-cattura	attiva	0.468			
+658	FF	Reed Richards	crea	Cura	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff05-colpa	attiva	0.6			
+659	FF	Johnny Storm	ha-ruolo	Torcia Umana	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff15-johnny-volo	attiva	0.6			
+660	DDF	Matt Murdock	ha-ruolo	Avvocato	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3f-ddf-el-cameo	attiva	0.6			
+661	DDF	Matt Murdock	ha-potere	Udito sonar	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3f-ddf-el-cameo	attiva	0.6	Daredevil (film)	1388421198	Ben Affleck as Matt Murdock / Daredevil: An attorney-at-law who was blinded as a youth in an accident with bio-waste that drastically heightened his remaining senses and gave him a "sonar-sense", which allowed him to perceive his surroundings, and makes a sile
+662	DDF	Wilson Fisk	ha-ruolo	Datore di Bullseye	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-ddf-03-kingpin	attiva	0.6			
+668	DDF	Roshi	ha-ruolo	Capo della Mano	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c9-ddf-el-bacio-morte	attiva	0.537			
+670	DDF	Stick	scopre	Test di compassione	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c9-ddf-el-test	attiva	0.538	Elektra (2005 film)	1388018205	Elektra correctly guesses that Stick set up the hit on Mark and Abby to test Elektra's propensity for compassion.
+671	DDF	Elektra Natchios	ha-ruolo	Assassina a contratto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-ddf-03-elektra	attiva	0.6			
+672	HU	David Banner	ha-ruolo	Genetista	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-hu-03-ross	attiva	0.6			
+673	HU	David Banner	ha-potere	Assorbimento	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-hu-03-ross	attiva	0.6			
+675	HU	Nanomed	contiene	Rigenerazione soldati	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-hu-03-nanomed	attiva	0.6			
+677	GR	Robbie Reyes	appare-in	Marvel's Ghost Rider	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3f-gr-gr12-nascondiglio	attiva	0.473	Ghost Rider (2007 film)	1387897119	The Robbie Reyes version of the Ghost Rider later appeared in the TV series Agents of S.H.I.E.L.D., set in the Marvel Cinematic Universe.
+679	AS	Phil Coulson	possiede	Bus	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-tradi-phil-coulson-a4020	attiva	0.6			
+680	AS	Phil Coulson	scopre	Diagramma della città Kree	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-tradi-phil-coulson-a4020	attiva	0.6			
+681	AS	Melinda May	ha-potere	Empatia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-koenig-spara	attiva	0.4			
+682	AS	Daisy Johnson	ha-potere	Vibrazioni	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	as-skye	attiva	0.6			
+683	AS	Gordon	ha-potere	Teletrasporto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-gordon-raina	attiva	0.6			
+685	AS	Carl Creel	ha-potere	Assorbimento	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-creel	attiva	0.6			
+686	AS	Obelisco	contiene	Cristallo Terrigen	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-triplett-morte	attiva	0.6			
+687	AS	Lorelei	controlla	Mente degli uomini	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-sibyl	attiva	0.444			
+689	AS	Marcus Daniels	ha-potere	Forza Oscura	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-maveth-ward	attiva	0.378			
+690	AS	Donnie Gill	ha-potere	Criocinesi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-triplett-morte	attiva	0.385			
+691	AS	Centipede	crea	Siero Extremis	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-peterson-centipede	attiva	0.6			
+693	AS	Elena Rodriguez	ha-potere	Super velocità	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	s1-as-monolite	attiva	0.449	Agents of S.H.I.E.L.D.	1389160279	Natalia Cordova-Buckley as Elena "Yo-Yo" Rodriguez:A Colombian Inhuman who can move at super speed for a beat of her heart, before returning to the point she started from.
+696	AS	Watchdogs	possiede	Nitramene	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	s1-as-providence	attiva	0.421	Agents of S.H.I.E.L.D. season 3	1387834961	Additionally, the episode "Many Heads, One Tale" sees the season tie its Hydra and Inhuman storylines together, retconning the history of Hydra in the MCU, while the episode "Watchdogs" connects the series to several other MCU television shows: by featuring th
+697	AS	Tucker Shockley	ha-potere	Esplosione molecolare	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-lincoln-morte	attiva	0.432			
+699	AS	Leo Leo Fitz	crea	Macchina del tempo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-yoyo-veggente	attiva	0.474			
+701	AS	Izel	ha-potere	Possessione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-providence	attiva	0.476			
+702	AS	Kora	ha-potere	Energia incontrollata	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-berserker	attiva	0.621			
+703	AS	Charles Hinton	ha-potere	Visione della morte	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-maveth-ward	attiva	0.5			
+704	AS	Lucio	ha-potere	Pietrificazione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	as-fitz	attiva	0.414			
+705	AS	General Androvich	ha-potere	Ombra di Forza Oscura	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-0-8-4-codice	attiva	0.481			
+706	AS	Artefatto Kree	causa	Mietitori Kree	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-dottore	attiva	0.5			
+707	AS	Alisha Whitley	ha-potere	Duplicazione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	as-fitz	attiva	0.385			
+708	AS	Flint	ha-potere	Geocinesi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-triplett-morte	attiva	0.4			
+709	AS	Ben	ha-potere	Telepatia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-triplett-morte	attiva	0.4			
+710	AS	Voss	possiede	Scheggia del monolite	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-chronicom-fitz	attiva	0.441			
+712	AS	Izel	scopre	Monoliti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-randolph	attiva	0.348			
+713	AS	Wilfred Malick	ha-ruolo	Progetto Insight	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s1-as-peterson-centipede	attiva	0.541			
+715	DD	Matt Murdock	scopre	Maggie e Lantom hanno nascosto la verità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-dd-hells-kitchen	attiva	0.6			
+716	DD	Karen Page	scopre	Matt Murdock è Daredevil	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	s2-dd-karen-accusa	attiva	0.6	Daredevil season 1	1382859926	The main cast for the season includes Charlie Cox as Matt Murdock / Daredevil, Deborah Ann Woll as Karen Page, Elden Henson as Franklin "Foggy" Nelson, Toby Leonard Moore as James Wesley, Vondie Curtis-Hall as Ben Urich, Bob Gunton as Leland Owlsley, Ayelet Zu
+717	DD	Union Allied	causa	Riciclaggio di denaro	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	s2-dd-urich-scandalo	attiva	0.6			
+718	DD	Wilson Fisk	scopre	Fisk ha ucciso suo padre da bambino	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-dd-fisk-motive	attiva	0.6	Daredevil (TV series)	1387644702	Beginning in 2021, Cox and D'Onofrio reprised their roles as Murdock and Wilson Fisk / Kingpin in MCU projects produced by Marvel Studios, including a revival series for Disney+ titled Daredevil: Born Again (2025–present) in which Woll, Henson, Zurer, Bernthal
+719	DD	Melvin Potter	crea	Armatura di Matt	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	s2-dd-costume-copia	attiva	0.6	Daredevil season 2	1382859934	Also returning from season one are Royce Johnson as Brett Mahoney, Susan Varon as Josie, Geoffrey Cantor as Mitchell Ellison, Scott Glenn as Stick, Peter Shinkoda as Nobu Yoshioka, Rob Morgan as Turk Barrett, Matt Gerald as Melvin Potter, Peter McRobbie as Fat
+721	DD	Dutton	causa	Affare finito male	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-dd-dutton-ryker	attiva	0.6			
+722	DD	Samantha Reyes	causa	Strage della famiglia Castle	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-dd-urich-moglie	attiva	0.582			
+725	DD	Wilson Fisk	causa	Morte di Julie Barnes	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-dd-fisk-motive	attiva	0.6			
+726	DD	Vanessa Marianna	causa	Morte di Ray Nadeem	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-dd-vanessa-lavoro	attiva	0.6			
+727	DD	Karen Page	scopre	Ray Schoonover è il Blacksmith	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-dd-karen-accusa	attiva	0.6			
+728	DD	Foggy Nelson	scopre	Matt è vivo	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-dd-hells-kitchen	attiva	0.6	Daredevil season 1	1382859926	The main cast for the season includes Charlie Cox as Matt Murdock / Daredevil, Deborah Ann Woll as Karen Page, Elden Henson as Franklin "Foggy" Nelson, Toby Leonard Moore as James Wesley, Vondie Curtis-Hall as Ben Urich, Bob Gunton as Leland Owlsley, Ayelet Zu
+729	DD	Karen Page	crea	Video di Ray Nadeem	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-dd-karen-accusa	attiva	0.6			
+730	DD	Esther Falb	possiede	Dipinto di Vanessa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-dd-claire-cassonetto	attiva	0.474			
+731	DD	Matt Murdock	scopre	Fisk comanda l'FBI dall'interno	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-dd-hells-kitchen	attiva	0.6	Daredevil (TV series)	1387644702	The first season sees lawyer-by-day Matt Murdock use his heightened senses from being blinded as a young boy to fight crime at night on the streets of New York City's Hell's Kitchen neighborhood as Daredevil while uncovering a conspiracy of the criminal underw
+733	JJ	Jessica Jones	scopre	Immunità a Kilgrave	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	q2g-partn-luke-cage-07f7d	attiva	0.6	Jessica Jones (TV series)	1389468982	Jessica Jones is a superpowered woman who had a brief superhero career until an incident in which the villainous Kilgrave caused her to kill someone.
+736	JJ	Erik Gelden	ha-potere	Empatia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-jj-erik-empatia	attiva	0.6			
+737	JJ	Jeri Hogarth	causa	Suicidio di Peter	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-jj-hogarth-sla	attiva	0.6			
+738	JJ	Will Simpson	possiede	Pillole IGH	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-jj-simpson-sospetto	attiva	0.6			
+739	JJ	Miklos Kozlov	causa	Incidente di Kozlov	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-jj-genitori-hope	attiva	0.549			
+740	JJ	Shane Ryback	ha-potere	Guarigione col tocco	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-jj-ryback-potere	attiva	0.692			
+741	JJ	Andrew Brandt	possiede	Statua	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-jj-patsy	attiva	0.364			
+742	JJ	Albert Thompson	scopre	Virus di Kilgrave	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	jj-villain	attiva	0.64			
+745	LC	Albert Rackham	distrugge	Esperimento di Burstein	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-lc-origin	attiva	0.607			
+746	LC	Luke Cage	distrugge	Denaro di Crispus Attucks	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-lc-crispus	attiva	0.667			
+748	LC	Bushmaster	ha-potere	Nightshade	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	s3-lc-miller-uccisa	attiva	0.625			
+751	IF	Harold Meachum	causa	Schianto dell'aereo dei Rand	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-if-ward-uccide-harold	attiva	0.6			
+753	IF	Bakuto	causa	Blocco del Pugno di Ferro	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	if-danny	attiva	0.627			
+754	IF	K'un-Lun	appartiene-a	Mondo mistico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-if-kun-lun	attiva	0.6			
+755	IF	La Mano	causa	Chiusura di K'un-Lun	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-if-ward-eroina	attiva	0.6			
+756	IF	Davos	crea	Rituale del Pugno di Ferro	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-if-pugno-bloccato	attiva	0.618			
+757	IF	Davos	causa	Ictus di Hai-Qing Yang	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-if-yang-molo	attiva	0.743			
+758	IF	Orson Randall	possiede	Pistole del Pugno di Ferro	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-if-pugno-bloccato	attiva	0.618			
+759	PU	David Lieberman	scopre	Video di Kandahar	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-pu-eroina-cadaveri	attiva	0.34			
+760	PU	Gunner Henderson	scopre	Contrabbando di eroina	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-pu-henderson-baita	attiva	0.6			
+763	PU	Frank Castle	distrugge	Volto di Billy Russo	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	s3-pu-russo-libera-frank	attiva	0.71	The Punisher season 1	1365375075	The main cast for the season includes Jon Bernthal as Frank Castle / Punisher, Ebon Moss-Bachrach as David Lieberman / Micro, Ben Barnes as Billy Russo, Amber Rose Revah as Dinah Madani, Daniel Webber as Lewis Wilson, Paul Schulze as William Rawlins, Jason R.
+764	PU	David Schultz	appare-in	Fotografie scandalose	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-pu-foto-senatore	attiva	0.6			
+765	PU	Frank Castle	causa	Suicidio di Anderson Schultz	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-pu-schultz-chiesa	attiva	0.604			
+768	AC	Jessica Jones	scopre	Esplosivi di John Raymond	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-ac-raymond-suicida	attiva	0.6			
+769	AC	Stick	scopre	Origine della Mano	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-ac-consiglio-nove	attiva	0.513			
+770	AC	Danny Rand	ha-potere	Pugno di Ferro	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-ac-porta-mistica	attiva	0.6			
+771	AC	Elektra Natchios	crea	Blackout di New York	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-ac-origini-programmi	attiva	0.51			
+772	AC	Madame Gao	scopre	Origine delle ossa di drago	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-ac-ossa-drago	attiva	0.783			
+773	AC	Bakuto	distrugge	Braccio di Misty Knight	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-ac-braccio-knight	attiva	0.6			
+774	AN1	X-Men	distrugge	database dei mutanti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an1-sauron	attiva	0.448			
+775	AN1	Bishop	proviene-da	futuro dominato dai Sentinelle	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an1-mastermold	attiva	0.615			
+777	AN1	Rogue	distrugge	regolatore temporale di Bishop	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an1-dbari	attiva	0.468			
+778	AN1	Cable	proviene-da	anno 3999	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an1-earth13393	attiva	0.4			
+779	AN1	Apocalypse	crea	peste ingegnerizzata	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an1-cable-infects	attiva	0.6			
+780	AN1	Wolverine	ha-potere	fattore rigenerante	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	s4-an1-werewolf	attiva	0.6			
+781	AN1	Beast	crea	vaccino contro la peste	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	s4-an1-cortez-pod	attiva	0.5			
+782	AN1	Rogue	ha-potere	assorbimento di poteri e ricordi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an1-cable-infects	attiva	0.45			
+783	AN1	Mister Sinister	possiede	tecnologia di Magneto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an1-sinister-plan	attiva	0.6			
+787	AN2	Mysterio	causa	rapine attribuite a Spider-Man	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an2-vulture-six	attiva	0.6			
+788	AN2	Kraven	possiede	Siero di Calypso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-an2-sinister	attiva	0.417			
+789	AN2	Chameleon	causa	tentato assassinio di due diplomatici	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an2-miriam	attiva	0.407			
+790	AN2	Connors	scopre	mutazione di Spider-Man	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an2-usm-venom-origin	attiva	0.551			
+792	AN2	Jonathon Ohn	crea	acceleratore di dilatazione temporale	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	s4-an2-spot	attiva	0.6			
+794	AN2	Beyonder	causa	esperimento sul bene e sul male	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s4-an2-beyonder	attiva	0.6			
+796	AN2	Iron Man	crea	armatura Iron Spider	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	s4-an2-venom-war-machine	attiva	0.452	Spider-Man: The Animated Series	1388967595	Spider-Man is occasionally aided in his fight against crime by other superheroes, including the X-Men, the Punisher, Blade, Doctor Strange, Daredevil, Iron Man, Captain America, and the Fantastic Four.
+797	AN2	Dracula	possiede	Ankh di Tekamentep	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-an2-azaria	attiva	0.414			
+798	AN2	Green Goblin di Miles Morales	proviene-da	mondo di Miles Morales	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-an2-peers	attiva	0.421			
+800	AN3	Thor	possiede	Arma asgardiana di Ulik	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-an3-s2	attiva	0.526			
+801	AN3	Super-Adaptoid	ha-potere	Imitazione dei poteri degli eroi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an3-aa-adaptoid	attiva	0.6			
+802	AN3	Hyperion	proviene-da	Terra alternativa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an3-aa-wrecker	attiva	0.6			
+805	AN3	Dottor Destino	causa	Cancellazione dei Vendicatori	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an3-aa-doom-un	attiva	0.6			
+808	AN3	Squadron Supreme	possiede	Gemma della Realtà	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an3-aa-mindswap	attiva	0.737			
+809	AN3	Vedova Nera	scopre	Visione di Iron Man dominatore	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an3-aa-vision-widow	attiva	0.689			
+810	AN3	Truman Marsh	causa	Caccia agli Inumani	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an3-aa-aaron	attiva	0.5			
+811	AN3	Howard Stark	avviene-a	1949	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-an3-whatif	attiva	0.0			
+812	AN3	Wanda Maximoff	causa	Raccolta delle Gemme dell'Infinito	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an3-aa-wi-wanda	attiva	0.6			
+813	AN4	Rick Jones	crea	Reality show degli Agenti	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	w3-an4-smash	attiva	0.6	Hulk and the Agents of S.M.A.S.H.	1387221948	The story is told from the perspective of an online reality show created by Rick Jones to foster public acceptance of the Hulk as a hero and not a monster.
+817	AN4	Doctor Octopus	causa	Possessione da simbionti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an4-sm-symbiote	attiva	0.6			
+818	AN4	Leader	crea	Intelligenza del Jump Jet	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an4-sm-kree	attiva	0.638			
+819	AN4	Sauron	possiede	Poteri dell'Impossible Man	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an4-sm-sauron	attiva	0.6			
+821	AN4	Leader	causa	Viaggio su Sakaar	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s5-an4-sm-shrink	attiva	0.6			
+826	S1	Peter Parker	ha-potere	Sensi potenziati	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s1-peter-motive	attiva	0.6			
+827	S1	Peter Parker	ha-potere	Velocità sovrumana	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s1-peter-motive	attiva	0.6			
+828	S1	Peter Parker	ha-potere	Agilità sovrumana	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s1-peter-motive	attiva	0.6			
+829	S1	Norman Osborn	crea	Sostanza potenziante	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-s1-stromm	attiva	0.6			
+830	S1	Green Goblin	scopre	Identità di Spider-Man	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-s1-goblin-fight	attiva	0.6	Spider-Man (2002 film)	1389358227	He adopts the masked persona "Spider-Man" and begins to fight crime in New York City, facing the malevolent Green Goblin (Dafoe) in the process.
+833	S1	Ragno geneticamente modificato	causa	Poteri di Peter Parker	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-s1-abilita	attiva	0.488			
+835	S2	Doctor Octopus	distrugge	Comandi del treno	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-villain	attiva	0.6			
+837	S2	Peter Parker	ha-potere	Poteri di ragno	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-s2-passeggeri	attiva	0.486			
+838	S2	Norman Osborn	causa	Allucinazione di Harry	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3a-s2-covo	attiva	0.439	Spider-Man 2	1389428389	Jonah Jameson criticizes Spider-Man in the paper, and Peter's best friend, Harry Osborn, blames Spider-Man for his father Norman Osborn's death, and resents Peter for not revealing Spider-Man's identity.
+839	S2	Mary Jane Watson	appartiene-a	Spettacolo teatrale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-s2-may	attiva	0.378			
+840	S3	Peter Parker	scopre	Debolezza del simbionte	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-s3-venomfine	attiva	0.438			
+841	S3	Flint Marko	ha-potere	Rigenerazione sabbiosa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-sandman	attiva	0.6			
+842	S3	Peter Parker	scopre	Punto debole di Sandman	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s3-venom-fight	attiva	0.632			
+843	S3	George Stacy	scopre	Assassino di Ben	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-ben	attiva	0.653			
+845	S3	Harry Osborn	possiede	Aliante del Goblin	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	s3-harry	attiva	0.6	Spider-Man 3	1388898435	James Franco as Harry Osborn / New Goblin:Peter's former best friend who believes Peter killed his father, Norman Osborn.
+846	S3	Bernard Houseman	scopre	Innocenza di Spider-Man	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-s3-venom-fight	attiva	0.474	Spider-Man 3	1388898435	Michael Papajohn returns as the carjacker from Spider-Man, while John Paxton portrays Bernard Houseman, the Osborn family's butler.
+847	S3	Norman Osborn	causa	Allucinazione di Harry	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3a-s3-memoria	attiva	0.75	Spider-Man 3	1388898435	Harry Osborn, knowing Peter is Spider-Man, seeks to avenge the death of his father Norman.
+848	S3	Harry Osborn	scopre	Sua amnesia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-harry	attiva	0.6			
+849	TA1	Curt Connors	crea	Siero rigenerante	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-ta1-richard	attiva	0.6			
+852	TA1	Peter Parker	crea	Costume di Spider-Man	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3a-ta1-caccia	attiva	0.612	The Amazing Spider-Man (film)	1388484499	The plot of the film follows the teenager Peter Parker (Garfield) who gains spider-like abilities and fights crime as Spider-Man, while also attempting to live an ordinary life.
+854	TA1	Ragno geneticamente modificato	causa	Poteri di Peter Parker	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-ta1-ragno	attiva	0.6			
+858	TA2	Max Dillon	ha-potere	Elettrocinesi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-ta2-ingegnere	attiva	0.6			
+859	TA2	Electro	causa	Blackout a Times Square	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c7-ta2-times	attiva	0.757	The Amazing Spider-Man 2	1388002565	The effects for the scene in which Spider-Man battles Electro in Times Square took a year to complete.
+860	TA2	Harry Osborn	crea	Armatura del Goblin	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-ta2-harry	attiva	0.611	The Amazing Spider-Man 2	1388002565	Dane DeHaan as Harry Osborn / Green Goblin: Peter's childhood friend and the son of Norman Osborn.
+862	TA2	Harry Osborn	scopre	Identità di Spider-Man	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-ta2-sangue	attiva	0.711			
+864	TA2	Richard Parker	scopre	Piano di Norman	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-ta2-sangue	attiva	0.579			
+866	S1	Peter Parker	ha-potere	Ragnatele dai polsi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-s1-tela	attiva	0.632			
+867	S1	Green Goblin	causa	Ricovero di zia May	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s1-goblin-fight	attiva	0.6			
+868	S1	Green Goblin	possiede	Funivia di Roosevelt Island	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w2-s1-goblin-fight	attiva	0.6			
+870	S1	Peter Parker	crea	Costume di Spider-Man	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-s1-peter-motive	attiva	0.6	Spider-Man (2002 film)	1389358227	Tobey Maguire as Peter Parker / Spider-Man: A high school student who is bitten by a genetically engineered spider.
+871	S1	Mary Jane Watson	scopre	Attrazione per Spider-Man	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c7-s1-mjconf	attiva	0.61	Spider-Man (2002 film)	1389358227	As Spider-Man, Peter fends off Norman and rescues Mary Jane.
+872	S1	Norman Osborn	causa	Morte di uno scienziato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-s1-stromm	attiva	0.723			
+873	S1	Peter Parker	scopre	Poteri da ragno	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s1-peter-motive	attiva	0.6			
+874	S2	Otto Octavius	crea	Reazione di fusione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-s2-quattro	attiva	0.6			
+875	S2	Harry Osborn	scopre	Attrezzatura del Goblin	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s2-harry	attiva	0.6			
+876	S2	May Parker	scopre	Ruolo di Peter nella morte di Ben	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	s2-harry	attiva	0.554	Spider-Man 2	1389428389	Tobey Maguire stars as Peter Parker / Spider-Man, alongside Kirsten Dunst, James Franco, Alfred Molina, Rosemary Harris, and Donna Murphy.
+877	S3	Peter Parker	scopre	Debolezza dei suoni metallici	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-s3-tubi	attiva	0.706			
+878	S3	Flint Marko	scopre	Potere della sabbia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-sandman	attiva	0.6			
+879	S3	Peter Parker	scopre	Verità su Ben	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-ben	attiva	0.391			
+881	S3	Harry Osborn	causa	Ferita al volto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	s3-harry	attiva	0.6			
+884	S3	Sandman	distrugge	Furgone blindato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-s3-venom-fight	attiva	0.6			
+885	TA1	Peter Parker	crea	Formula delle ragnatele	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ta1-actor	attiva	0.6			
+886	TA1	Curt Connors	ha-potere	Forza da rettile	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-ta1-richard	attiva	0.6			
+887	TA1	Curt Connors	scopre	Braccio rigenerato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-ta1-richard	attiva	0.6			
+888	TA1	Lizard	scopre	Identità di Peter	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-ta1-caccia	attiva	0.6			
+891	TA2	Max Dillon	ha-potere	Poteri elettrici	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3a-ta2-ingegnere	attiva	0.629			
+892	TA2	Harry Osborn	possiede	Armatura armata	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-ta2-harry	attiva	0.6			
+893	TA2	Richard Parker	crea	Video del messaggio	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c7-ta2-gwenmorte	attiva	0.455	The Amazing Spider-Man 2	1388002565	Richard Parker, a scientist who left Oscorp, records a video message to explain his disappearance.
+894	TA2	Peter Parker	scopre	Video del padre	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-ta2-harry	attiva	0.524			
+897	TA2	Harry Osborn	scopre	Identità di Peter	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-ta2-harry	attiva	0.6	The Amazing Spider-Man 2	1388002565	In the film, Peter tries to protect his girlfriend, Gwen Stacy, as he investigates his parents' death while also encountering the supervillain Electro and his childhood friend Harry Osborn.
+898	VN1	Carlton Drake	crea	Test su umani	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-vn1-drakemotive	attiva	0.6			
+899	VN1	Venom	ha-potere	Attributi sovrumani	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-vn1-drakemotive	attiva	0.393			
+900	VN1	Venom	ha-potere	Cambio di forma	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	vn1-drake	attiva	0.455	Venom (2018 film)	1388486493	Despite generally negative reviews from critics, Hardy's performance and his character's relationship with Venom were praised, and the film became the seventh-highest-grossing film of 2018, earning $856.1 million worldwide and setting several box office record
+901	VN1	Venom	scopre	Piano della cometa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-vn1-launchpad	attiva	0.483			
+910	VN1	Venom	ha-potere	Rigenerazione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-vn1-skirth-fine	attiva	0.367			
+911	VN1	Venom	ha-potere	Voracità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	vn1-eddie	attiva	0.545			
+914	MB	Michael Morbius	crea	Esperimento genetico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	mb-morbius	attiva	0.6			
+925	MW	Las Arañas	ha-potere	Abilità da ragno	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c8-mw-santiago-chi	attiva	0.6			
+932	KR	Calypso Ezili	crea	Siero animalesco	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-kr-calypso	attiva	0.6			
+936	KR	Dmitri Kravinoff	ha-potere	Imitazione delle voci	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-kr-dmitri	attiva	0.6			
+938	SV1	Miles Morales	ha-potere	Abilità da ragno	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-sv1-city	attiva	0.6			
+939	SV1	Kingpin	possiede	Collisore	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-sv1-tomb	attiva	0.6			
+940	SV1	Collisore	causa	Apertura multiverso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-sv1-murdock	attiva	0.452			
+943	SV1	Peni Parker	proviene-da	Universo anime	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3b-sv1-peni	attiva	0.6	Spider-Man: Into the Spider-Verse	1388884360	Kimiko Glenn as Peni Parker / SP//dr: A young Japanese-American girl from an alternative and anime-based universe who copilots her late father's biomechanical suit with a radioactive spider that she shares a telepathic link with.
+944	SV1	Spider-Man Noir	proviene-da	Universo monocromatico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-sv1-noir	attiva	0.6			
+945	SV1	Peter Porker	proviene-da	Universo cartoon	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3b-sv1-gwenreach	attiva	0.462	Spider-Man: Into the Spider-Verse	1388884360	John Mulaney as Peter Porker / Spider-Ham: A talking animal-based Spider-Man from a cartoon-based anthropomorphic universe, who was once a spider, bitten by a radioactive pig.
+946	SV1	Miles Morales	crea	Tuta Spider-Man	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w2-sv1-city	attiva	0.6	Spider-Man: Into the Spider-Verse	1388884360	New York City teenager Miles Morales struggles to live up to the expectations of his father, police officer Jefferson Davis, who sees Spider-Man, the superhero persona of Peter Parker, as a menace.
+947	SV1	Miguel O'Hara	proviene-da	Marvel 2099	lettura-fonte	passo-lessicale-da-leggere	concetto-nuovo-potenziale	w3b-sv1-earth67	attiva	0.6	Spider-Man: Into the Spider-Verse	1388884360	Cameos during the film's post-credits include Oscar Isaac as Miguel O'Hara, a Spider-Man from the Marvel 2099 imprint, Greta Lee as O'Hara's AI assistant Lyla (respectively credited as "Interesting Person #1" and "Interesting Person #2") and Jorma Taccone as t
+948	SV2	Lo Spot	ha-potere	Portali interdimensionali	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3b-sv2-spotwhy	attiva	0.6			
+950	SV2	Hobie Brown	proviene-da	Terra-138	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c7-sv2-ragno	attiva	0.706			
+954	SV2	Evento canonico	causa	Collasso universo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-sv2-george	attiva	0.6			
+956	SV2	Vulture	proviene-da	Universo rinascimentale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c7-sv2-vulture	attiva	0.6			
+957	VN2	Patrick Mulligan	ha-potere	Udito danneggiato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-vn2-mist	attiva	0.359			
+960	VN2	Venom	ha-potere	Possessione di ospiti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3b-vn2-ear	attiva	0.444			
+961	XM1	Mystique	ha-potere	metamorfosi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm1-mystique	attiva	0.6			
+962	XM1	Logan	possiede	scheletro di adamantio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm1-adamantio	attiva	0.581			
+963	XM1	Rogue	ha-potere	assorbimento di poteri e vita	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm1-rogue	attiva	0.676			
+964	XM1	Rogue	scopre	potere distruttivo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm1-confraternita	attiva	0.512			
+965	XM1	Tempesta	ha-potere	controllo del clima	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm1-tempesta-fulmini	attiva	0.6			
+967	XM1	Bobby Drake	ha-potere	controllo del ghiaccio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm1-ghiaccio	attiva	0.694			
+969	XM1	Robert Kelly	trasforma-in	mutante instabile	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm1-registrazione	attiva	0.6			
+970	XM2	Stryker	crea	scheletro di Logan	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c5-xm2-mystique-logan	attiva	0.727	X2 (film)	1387058441	During the attack, Logan confronts Stryker, who addresses him as "Wolverine" and appears to be aware of his past.
+971	XM2	Stryker	possiede	siero di controllo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm2-stryker	attiva	0.6			
+972	XM2	Stryker	causa	attacco alla scuola di Xavier	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm2-jean-addio	attiva	0.644			
+974	XM2	Logan	scopre	origine dello scheletro	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm2-stryker-catena	attiva	0.476			
+976	XM2	Colossus	ha-potere	corpo metallico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm2-colossus-metallo	attiva	0.667			
+977	XM2	Magneto	ha-ruolo	mutante superiore	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm2-magneto-visione	attiva	0.6			
+978	XM3	Worthington Labs	crea	cura per il gene X	sovrapposizione-lessicale	passo-parziale-da-leggere	concetto-nuovo-potenziale	c5-xm3-worthington	attiva	0.6	X-Men: The Last Stand	1386987571	In the present, Worthington Labs announces an inoculation to suppress the X-gene that gives mutants their abilities and offers the "cure" to any mutant who wants it.
+980	XM3	Callisto	ha-potere	percezione dei mutanti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm3-callisto	attiva	0.6			
+981	XM3	Juggernaut	ha-potere	slancio inarrestabile	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm3-juggernaut	attiva	0.6			
+983	XM3	Warren Worthington III	ha-potere	ali piumate	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm3-xavier-disintegrato	attiva	0.417			
+984	XM3	Rogue	scopre	cura	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c5-xm3-alcatraz	attiva	0.4			
+986	XM3	Magneto	ha-potere	controllo dei metalli	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm3-scacchi	attiva	0.6			
+987	FC	Magneto	ha-potere	controllo elettromagnetico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	fc-actors	attiva	0.6			
+988	FC	Moira MacTaggert	causa	ferita di Xavier	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c5-fc-moira	attiva	0.6	X-Men: First Class	1387556724	Rose Byrne as Moira MacTaggert:A CIA agent who befriends Xavier and Lehnsherr.
+989	FC	Raven	ha-potere	metamorfosi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-fc-azazel	attiva	0.444			
+990	FC	Hank McCoy	crea	cura per la mutazione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-fc-scuola	attiva	0.605			
+993	FC	Division X	avviene-a	attacco di Shaw	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c5-fc-division-x	attiva	0.6	X-Men: First Class	1387556724	Azazel, Riptide, and Shaw attack Division X, killing everyone but the mutants, whom Shaw invites to join him.
+995	FC	Direttore McCone	scopre	esistenza dei mutanti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-fc-mccone	attiva	0.6			
+997	DOFP	Mystique	ha-potere	metamorfosi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-dofp-mystique-motivo	attiva	0.6			
+998	DOFP	Mystique	scopre	esperimenti di Trask	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3c-dofp-mystique-motivo	attiva	0.64	X-Men: Days of Future Past	1389281437	Xavier explains that the Sentinel program was originally conceived by Bolivar Trask, a weapons designer whom Mystique assassinated in 1973.
+999	DOFP	Magneto	possiede	casco anti-telepatia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-dofp-risparmiato	attiva	0.667			
+1000	DOFP	Magneto	scopre	mutazione di Kennedy	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3c-dofp-rfk	attiva	0.6	X-Men: Days of Future Past	1389281437	They recruit Quicksilver, a mutant who can run at superhuman speeds, and break Magneto out of the Pentagon, learning that he was in fact attempting to save Kennedy, who was also a mutant.
+1001	DOFP	Logan	ha-potere	artigli d'osso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-dofp-blink	attiva	0.383			
+1002	DOFP	Charles Xavier	possiede	siero	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-dofp-risparmiato	attiva	0.6			
+1003	DOFP	Bishop	ha-potere	assorbimento di energia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-dofp-bishop-energia	attiva	0.6			
+1005	DOFP	Sunspot	ha-potere	energia solare	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-dofp-sunspot	attiva	0.75			
+1009	APO	En Sabah Nur	ha-potere	telepatia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-apo-primo-mutante	attiva	0.6			
+1010	APO	En Sabah Nur	causa	distruzione globale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-apo-primo-mutante	attiva	0.6			
+1012	APO	Psylocke	ha-potere	lama psichica	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-apo-psylocke	attiva	0.6			
+1014	APO	Caliban	ha-potere	percezione dei mutanti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-apo-caliban	attiva	0.6			
+1015	APO	Jubilee	ha-potere	plasmoidi psionici	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-apo-jubilee	attiva	0.6			
+1016	APO	Quicksilver	ha-potere	super velocità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-apo-angel	attiva	0.529			
+1017	APO	Havok	ha-potere	assorbimento di energia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-apo-jubilee	attiva	0.583			
+1019	XM2	Mystique	ha-potere	metamorfosi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm2-schemi	attiva	0.6			
+1020	APO	Raven	ha-potere	metamorfosi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-apo-angel	attiva	0.387			
+1021	APO	Jean Grey	ha-potere	telecinesi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	apo-jean	attiva	0.6			
+1024	XM1	Magneto	ha-potere	campi magnetici	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm1-macchina-energia	attiva	0.65			
+1025	XM1	Magneto	causa	piegatura dei cancelli	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	xm1-magneto	attiva	0.6			
+1028	XM1	Ciclope	ha-potere	raggio dagli occhi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm1-soccorso	attiva	0.6			
+1030	XM2	Magneto	ha-potere	controllo dei metalli	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm2-colossus-metallo	attiva	0.622			
+1032	XM2	Tempesta	ha-potere	controllo del clima	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm2-pyro-potere	attiva	0.649			
+1033	XM2	Stryker	possiede	file	sovrapposizione-lessicale	passo-lessicale-da-leggere	concetto-nuovo-potenziale	xm2-stryker	attiva	0.6	X2 (film)	1387058441	In Washington D.C., the X-Men - now featuring Xavier, Logan, Storm, Cyclops, Rogue, Iceman, and Nightcrawler as members - give Stryker's files to the President as Xavier warns that humans and mutants must unite for peace.
+1035	XM3	Mystique	ha-potere	metamorfosi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm3-prigione-mobile	attiva	0.6			
+1036	XM3	Rogue	ha-potere	assorbimento	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-xm3-worthington	attiva	0.429			
+1037	XM3	Pyro	ha-potere	controllo del fuoco	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-xm3-stepford	attiva	0.35			
+1038	FC	Erik Lehnsherr	possiede	moneta con simbolo nazista	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-fc-hellfire-scopo	attiva	0.421			
+1039	FC	Club Infernale	causa	terza guerra mondiale	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3c-fc-las-vegas	attiva	0.6			
+1041	DOFP	Kitty Pryde	crea	ritorno nel tempo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-dofp-kitty	attiva	0.6			
+1042	DOFP	Logan	proviene-da	2023	sovrapposizione-lessicale	passo-lessicale-da-leggere	concetto-nuovo-potenziale	dofp-1973	attiva	0.25	X-Men: Days of Future Past	1389281437	Logan reawakens in 2023 at the X-Mansion to find that Xavier's school is thriving and the X-Men are all alive, including Rogue, Jean Grey, and Scott Summers.
+1043	DOFP	Logan	scopre	scuola chiusa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-dofp-quicksilver	attiva	0.385			
+1044	DOFP	Xavier	possiede	siero per camminare	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-dofp-xavier-aiuto	attiva	0.6			
+1045	DOFP	Magneto	ha-potere	magnetismo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-dofp-rfk	attiva	0.6			
+1047	APO	Hank McCoy	crea	invenzioni	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3c-apo-jubilee	attiva	0.4			
+1048	APO	Ororo Munroe	ha-potere	controllo del clima	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-apo-angel	attiva	0.462			
+1051	DPH	Jean Grey	causa	Incidente d'auto del 1975	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3d-dph-jean-capacita	attiva	0.6			
+1052	DPH	Charles Xavier	crea	Blocchi mentali di Jean	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dph-piano-new-york	attiva	0.5			
+1055	DPH	Raven Darkhölme	ha-ruolo	Sorella adottiva di Xavier	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dph-hank-raven	attiva	0.6			
+1056	DPH	Charles Xavier	ha-potere	Controllo mentale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dph-ororo	attiva	0.511			
+1063	DPH	Peter Maximoff	ha-potere	Super velocità	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3d-dph-peter-padre	attiva	0.6	Dark Phoenix (film)	1386840395	Evan Peters as Peter Maximoff / Quicksilver:Erik's mutant son who can move at superhuman speed.
+1064	DPH	Hank McCoy	ha-ruolo	Preside della scuola	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dph-piano-new-york	attiva	0.6			
+1065	NM	Dani Moonstar	ha-potere	Materializzazione di paure	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-nm-cast	attiva	0.6			
+1066	NM	Cecilia Reyes	ha-potere	Barriere di plasma-energia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-nm-reyes	attiva	0.6			
+1067	NM	Sam Guthrie	ha-potere	Volo a velocità da jet	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-nm-sam-invulnerabile	attiva	0.6			
+1068	NM	Sam Guthrie	ha-potere	Quasi invulnerabilità	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-nm-sam-invulnerabile	attiva	0.75			
+1069	NM	Sam Guthrie	causa	Crollo della miniera	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-nm-sam	attiva	0.698			
+1070	NM	Rahne Sinclair	trasforma-in	Lupo	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3d-nm-rahne-fede	attiva	0.6			
+1072	NM	Dani Moonstar	causa	Visioni dei traumi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-nm-cast	attiva	0.6			
+1073	NM	Orso Demone	causa	Distruzione della riserva	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-nm-spirito-padre	attiva	0.6			
+1074	NM	Cecilia Reyes	ha-ruolo	Mentore dei ragazzi	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-nm-reyes	attiva	0.6			
+1075	NM	Rahne Sinclair	ha-potere	Sensi potenziati	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	w3d-nm-rahne-fede	attiva	0.6			
+1077	NM	Dani Moonstar	ha-potere	Visioni del futuro	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	d-nm-cast	attiva	0.6			
+1079	DP1	Wade Wilson	scopre	Cancro terminale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	q2g-partn-wade-wilson-deadpool-8e35f	attiva	0.6			
+1080	DP1	Siero mutageno	trasforma-in	Geni mutanti latenti	sovrapposizione-lessicale	passo-non-trovato	concetto-nuovo-potenziale	c6-dp1-siero	attiva	0.6			
+1081	DP1	Ajax	ha-potere	Insensibilità al dolore	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp1-negasonic	attiva	0.423			
+1084	DP1	Negasonic Teenage Warhead	distrugge	Supporti dell'Helicarrier	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp1-helicarrier	attiva	0.588			
+1086	DP1	Wade Wilson	scopre	Nessuna cura	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp1-cura	attiva	0.632			
+1088	DP1	Angel Dust	ha-ruolo	Mutata artificiale	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dp1-ajax-angel	attiva	0.756			
+1090	DP2	Vanessa Carlysle	ha-ruolo	Vittima	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp2-sei-settimane	attiva	0.462			
+1092	DP2	Collari soppressori	ha-potere	Sopprime i poteri	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dp2-collari	attiva	0.791			
+1093	DP2	Cable	ha-potere	Corpo cibernetico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dp2-cable-tipo	attiva	0.491			
+1096	DP2	Juggernaut	ha-potere	Forza smisurata	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dp2-obiettivo-comune	attiva	0.6			
+1098	DPW	Time Ripper	causa	Deterioramento di Terra-10005	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dpw-ripper-paradox	attiva	0.615			
+1100	DPW	Wade Wilson	scopre	Paradox agisce di nascosto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dpw-vuoto-invio	attiva	0.689			
+1101	DPW	Cassandra Nova	ha-ruolo	Sovrana del Vuoto	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dpw-accordo	attiva	0.686			
+1104	DPW	Logan	ha-potere	Scheletro di adamantio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3d-dpw-adamantio	attiva	0.581			
+1106	DPW	Pyro	ha-potere	Piromanzia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-dpw-pyro	attiva	0.429			
+1108	WO	James Howlett	ha-potere	Artigli d'osso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-wo-guarigione-comune	attiva	0.6			
+1110	WO	Agent Zero	ha-potere	Mira sovrumana	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-wo-zero-mira	attiva	0.636			
+1111	WO	Wade Wilson	ha-potere	Maestria con la katana	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3e-wo-wade-katana	attiva	0.653	X-Men Origins: Wolverine	1388487469	Major William Stryker offers them membership in Team X, a group of mutants including marksman Agent Zero, katana-wielding mercenary Wade Wilson, teleporter John Wraith, super-strong and invulnerable Fred Dukes, and technopath Chris Bradley.
+1114	WO	William Stryker	crea	Scheletro di adamantio	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-wo-adamantio	attiva	0.656			
+1115	WO	Remy LeBeau	ha-potere	Energia cinetica esplosiva	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-wo-gambit-potere	attiva	0.6			
+1117	WO	William Stryker	causa	Perdita di memoria di Logan	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-wo-teamx	attiva	0.6			
+1118	WO	Logan	possiede	Piastrine di riconoscimento	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-wo-guarigione-comune	attiva	0.51			
+1119	WV2	Yukio	ha-potere	Precognizione della morte	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-wv2-green-potere	attiva	0.5			
+1120	WV2	Ichiro Yashida	causa	Finta morte di Yashida	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	wv2-silver	attiva	0.64			
+1122	WV2	Dottoressa Green	possiede	Macchina di estrazione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-wv2-green-potere	attiva	0.6			
+1124	WV2	Arma anti-mutanti	causa	Fine della razza mutante	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c6-wv2-green	attiva	0.44			
+1126	LG	Adamantio	causa	Avvelenamento di Logan	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-lg-proiettile-scopo	attiva	0.6			
+1128	LG	Caliban	ha-potere	Rintracciare mutanti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-lg-caliban-potere	attiva	0.679			
+1129	LG	Laura	ha-potere	Artigli simili a quelli di Logan	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-lg-limousine	attiva	0.523			
+1130	LG	Colture modificate	causa	Fine delle nascite mutanti	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c5-lg-colture	attiva	0.6			
+1132	LG	Rictor	possiede	Siero potenziante	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-lg-rictor-camion	attiva	0.6			
+1134	LG	Laura	trasforma-in	Croce in X	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w2-lg-x24	attiva	0.444			
+1135	BL	Blade	ha-potere	Resistenza al sole	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-bl-ii-verlaine	attiva	0.481			
+1136	BL	Jared Nomak	causa	Pandemia dei Reaper	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3e-bl-ii-nomak-odio	attiva	0.6	Blade II	1386661138	The original carrier of the Reaper strain and cause of the pandemic is Jared Nomak, who bears hatred toward the vampire race.
+1137	BL	Jared Nomak	ha-potere	Contagio con il morso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-bl-ii-nomak-odio	attiva	0.6			
+1138	BL	Reaper	ha-potere	Immunità alle debolezze dei vampiri	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-bl-ii-familiari	attiva	0.625			
+1139	BL	Blade	possiede	Ordigno esplosivo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-bl-ii-scud-fine	attiva	0.453			
+1140	BL	Nyssa Damaskinos	scopre	Cuore dei Reaper protetto da osso	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c9-bl-ii-cuore-osso	attiva	0.64	Blade II	1386661138	To combat the Reapers, vampire overlord Eli Damaskinos sends his trusted servant Asad and his daughter, Nyssa, to strike a truce with Blade.
+1141	BL	Jared Nomak	causa	Infezione di Nyssa	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-bl-ii-nomak-odio	attiva	0.6			
+1142	BL	Vampiri	causa	Risveglio di Drake	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-bl-tr-sangue-drake	attiva	0.667			
+1143	BL	Daystar	ha-potere	Uccide i vampiri a livello genetico	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3e-bl-tr-daystar-livello	attiva	0.679			
+1145	BL	Blade	causa	Rilascio di Daystar	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3e-bl-tr-autopsia	attiva	0.522	Blade: Trinity	1388576276	As Drake prepares to kill Blade, Abigail fires the Daystar arrow, but Drake catches the arrow before it drops.
+1146	WO	James Howlett	scopre	Paternità di Thomas Logan	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3e-wo-guarigione-comune	attiva	0.6	X-Men Origins: Wolverine	1388487469	In 1845, James Howlett, a boy living in the Northwest Territories, witnesses his father's murder by groundskeeper Thomas Logan.
+1147	WO	Logan	distrugge	Elicottero di Agent Zero	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3e-wo-weapon-xi-poteri	attiva	0.469	X-Men Origins: Wolverine	1388487469	Producer Lauren Shuler Donner says on the DVD commentary that Agent Zero has no scent which makes him difficult for Logan to sense.
+1148	WV2	Logan	scopre	Complotto di Mori	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c6-wv2-mori	attiva	0.45	The Wolverine (film)	1388485498	After interrogating one of the kidnappers, Logan and Yukio confront Mariko's fiancé, corrupt Minister of Justice Noburo Mori.
+1149	WV2	Jean Grey	appare-in	Allucinazioni di Logan	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3e-wv2-jean-visioni	attiva	0.6	The Wolverine (film)	1388485498	In the present day, Logan has left the X-Men and lives as a hermit in the Yukon, tormented by hallucinations of Jean Grey, whom he was forced to kill to save the world.
+1152	GR	Mephistopheles	possiede	Anima di Johnny Blaze	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3f-gr-gr07-rifiuto	attiva	0.6	Ghost Rider (2007 film)	1387897119	In 1986, Mephistopheles reaches out to 17-year-old Johnny Blaze, offering to cure his father's cancer in exchange for Johnny's soul.
+1157	GR	Danny	ha-potere	Rider alla luce del sole	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3f-gr-gr12-luce	attiva	0.656	Ghost Rider: Spirit of Vengeance	1386984948	Johnny Blaze is the Ghost Rider cursed to hunt demons, and he is approached by a secret religious sect to help protect a young boy named Danny, who is believed to be a target of the devil's minions.
+1158	GR	Zarathos	ha-ruolo	Spirito di Giustizia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-gr-gr12-zarathos	attiva	0.6			
+1159	GR	Ray Carrigan	ha-potere	Decomposizione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-gr-gr12-moreau	attiva	0.6			
+1160	FF	Johnny Storm	ha-potere	Controllo del fuoco	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff15-johnny-volo	attiva	0.6			
+1161	FF	Victor von Doom	ha-ruolo	Amministratore delegato	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	ff-doom	attiva	0.6			
+1163	FF	Reed Richards	possiede	Macchina di Reed	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3f-ff-ff05-colpa	attiva	0.6	Fantastic Four (2005 film)	1387130077	Reed Richards, along with his friend, Ben Grimm, convinces Dr.
+1164	FF	Debbie	causa	Rottura con Ben	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-ff-05-debbie	attiva	0.6			
+1167	FF	Tavola del Surfer	ha-potere	Faro per Galactus	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff07-fuga-doom	attiva	0.6			
+1169	FF	Silver Surfer	causa	Flusso molecolare di Johnny	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff07-venezia	attiva	0.6			
+1171	FF	Quantum Gate	causa	Mutazione dei Quattro	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff15-gate-poteri	attiva	0.6			
+1172	FF	Reed Richards	possiede	Tuta di controllo	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-ff-ff05-colpa	attiva	0.6			
+1173	DDF	Matt Murdock	ha-potere	Senso radar	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-ddf-el-cameo	attiva	0.6			
+1174	DDF	Eddie Fallon	causa	Morte di Jack Murdock	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	w3f-ddf-el-cameo	attiva	0.444	Daredevil (film)	1388421198	This is shortly after he witnesses his father, washed-up boxer Jack "The Devil" Murdock, extorting money for local mob boss Eddie Fallon.
+1176	DDF	Ben Urich	scopre	Identità di Daredevil	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c9-ddf-03-nikolas	attiva	0.625	Daredevil (film)	1388421198	Ben Urich, a New York Post reporter who chronicles Daredevil's exploits, attracts attention for a series of articles on "The Kingpin", a shadowy underworld figure who allegedly controls all of the city's organized crime.
+1180	DDF	Stick	crea	Incarico di Elektra	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c9-ddf-03-collana	attiva	0.7	Elektra (2005 film)	1388018205	After being killed, Elektra Natchios is revived by blind martial arts master Stick.
+1182	HU	David Banner	crea	Esperimenti su se stesso	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-hu-03-david	attiva	0.667			
+1184	HU	Glenn Talbot	ha-ruolo	Rappresentante di Atheon	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c9-hu-03-talbot-fine	attiva	0.6	Hulk (film)	1387579989	Representing the private research company Atheon, the shady Glenn Talbot becomes interested in the scientists' nanomeds research to create regenerating soldiers for the military-industrial complex.
+1186	HU	Nanomed	ha-potere	Rigenerazione	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-hu-hu03-grado	attiva	0.667			
+1188	HU	Hulk	ha-potere	Crescita con la rabbia	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	w3f-hu-hu03-dimensione	attiva	0.623			
+1190	HU	Glenn Talbot	causa	Incubo di Bruce	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-hu-03-talbot-fine	attiva	0.6			
+1191	HU	Glenn Talbot	causa	Morte di Glenn Talbot	lettura-fonte	passo-parziale-da-leggere	concetto-nuovo-potenziale	c9-hu-03-talbot-fine	attiva	0.6	Hulk (film)	1387579989	Representing the private research company Atheon, the shady Glenn Talbot becomes interested in the scientists' nanomeds research to create regenerating soldiers for the military-industrial complex.
+1192	HU	David Banner	ha-potere	Assorbimento di proprietà	lettura-fonte	passo-non-trovato	concetto-nuovo-potenziale	c9-hu-03-ross	attiva	0.6			
+1	IM1	Tony Stark	appare-in	Iron Man	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	q2g-tradi-tony-stark-iron-man-312e8	attiva	0.85			
+2	IM1	Tony Stark	crea	Reattore Arc	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w2-im1-reactor	attiva	0.85			
+3	IM1	Tony Stark	crea	Armatura Mark I	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	im1-mark1-build	attiva	0.85			
+4	IM1	Tony Stark	distrugge	Armi dei Dieci Anelli	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im1-burn	attiva	0.85			
+6	IM1	Pepper Potts	possiede	Primo reattore Arc	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im1-showcase	attiva	0.85			
+11	IM1	Obadiah Stane	possiede	Reattore Arc di Tony	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im1-showcase	attiva	0.85			
+14	IM1	Tony Stark	controlla	J.A.R.V.I.S.	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	im1-jarvis	attiva	0.85			
+15	IH	Bruce Banner	appare-in	L'incredibile Hulk	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	q2g-appar-thaddeus-ross-mcu-049	attiva	0.865			
+20	IH	Samuel Sterns	scopre	Antidoto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-ih-antidote	attiva	0.85			
+24	IM2	Ivan Vanko	appare-in	Iron Man 2	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	im2-vanko-name	attiva	0.85			
+30	IM2	Tony Stark	scopre	Nuovo elemento	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	im2-new-element	attiva	0.85			
+31	IM2	Justin Hammer	crea	Droni di Hammer	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im2-wm-leader	attiva	0.85			
+32	IM2	James Rhodes	ha-ruolo	War Machine	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im2-wm-leader	attiva	0.85			
+34	IM2	Nick Fury	ha-ruolo	Consulente	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im2-consultant	attiva	0.85			
+37	IM1	Ten Rings	possiede	Jericho	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im1-raza-offer	attiva	0.85			
+38	IH	Bruce Banner	ha-potere	Trasformazione in Hulk	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-ih-yoga	attiva	0.85			
+40	IM2	Tony Stark	possiede	Reattore Arc	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im2-vanko-rus	attiva	0.85			
+43	TH	Odino	ha-ruolo	Re di Asgard	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	th-odin	attiva	0.85			
+44	TH	Laufey	ha-ruolo	Capo dei Giganti di Ghiaccio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	th-laufey	attiva	0.889			
+48	TH	Odino	ha-potere	Sonno di Odino	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-th-odinsleep	attiva	0.85			
+52	TH	Thor	sconfigge	Distruttore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	th-destroyer	attiva	0.85			
+72	AV1	Clint Barton	rapisce	Iridio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-av1-iridium	attiva	0.85			
+73	AV1	S.H.I.E.L.D.	crea	Armi dal Tesseract	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	av1-first-stolen	attiva	0.8			
+77	AV1	Natasha Romanoff	distrugge	Portale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	av1-tesseract-use	attiva	0.85			
+85	IM3	Maya Hansen	crea	Extremis	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	im3-extremis	attiva	0.85			
+87	IM3	Tony Stark	crea	Decine di armature	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im3-suits	attiva	0.85			
+88	IM3	Mandarino	rapisce	Attentati	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im3-bombings	attiva	0.85			
+94	IM3	J.A.R.V.I.S.	controlla	Armature di Tony	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-im3-jarvis-suits	attiva	0.85			
+99	TH2	Bor	rapisce	Aether	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	th2-aether	attiva	0.857			
+101	TH2	Malekith	ha-ruolo	Animazione sospesa	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-th2-sleep	attiva	0.85			
+107	TH2	Malekith	ha-ruolo	Schiacciato dalla nave	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c1-th2-ship	attiva	0.8			
+109	TH2	Taneleer Tivan	ha-ruolo	Collezionista	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	th2-collector	attiva	0.897			
+111	CA2	Sam Wilson	possiede	Zaino alare Falcon	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ca2-ala	attiva	0.923			
+112	CA2	Natasha Romanoff	scopre	Dati della nave	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ca2-chiavetta	attiva	0.85			
+114	CA2	Nick Fury	scopre	Progetto Insight	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	ca2-insight	attiva	0.839			
+115	CA2	Nick Fury	possiede	Chiavetta con i dati	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ca2-chiavetta	attiva	0.85			
+116	CA2	Arnim Zola	crea	Algoritmo di analisi dati	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ca2-algoritmo	attiva	0.85			
+117	CA2	Nick Fury	possiede	Chip di controllo degli Helicarrier	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ca2-fury-piano	attiva	0.85			
+118	CA2	Natasha Romanoff	scopre	Archivio dello S.H.I.E.L.D.	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ca2-database	attiva	0.85			
+119	CA2	Natasha Romanoff	appare-in	Sottocommissione del Senato	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ca2-senato	attiva	0.931			
+126	GG1	Orb	contiene	Gemma del Potere	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	gg1-orb	attiva	0.914			
+127	GG1	Ronan l'Accusatore	possiede	Martello da guerra	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-gg1-martello	attiva	0.85			
+128	GG1	Nebula	distrugge	Nave di Gamora	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-gg1-nebula-nave	attiva	0.85			
+131	GG1	Nova Corps	causa	Cancellazione dei precedenti penali	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-gg1-registri	attiva	0.959			
+133	GG1	Gamora	ha-ruolo	Assassina	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	gg1-gamora	attiva	0.85			
+134	GG1	Groot	ha-ruolo	Cacciatore di taglie	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-gg1-rocketgroot	attiva	0.95			
+137	AV2	Ulysses Klaue	possiede	Vibranio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-av2-sokovia-macchina	attiva	0.85			
+139	AV2	Wanda Maximoff	scopre	Piano di estinzione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-av2-wanda-mente	attiva	0.85			
+141	AV2	Thor	scopre	Gemme dell'Infinito	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-av2-nome	attiva	0.85			
+142	AV2	Visione	proviene-da	Gemma della Mente	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	av2-vision-origin	attiva	0.85			
+150	AM1	Darren Cross	crea	Yellowjacket	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-am1-cerimonia	attiva	0.85			
+152	AM1	Hank Pym	possiede	Regolatore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-am1-regolatore	attiva	0.85			
+156	CW	Thaddeus Ross	ha-ruolo	Segretario di Stato	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-cw-ross	attiva	0.85			
+157	CW	ONU	crea	Accordi di Sokovia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	cw-accords	attiva	0.85			
+158	CW	Helmut Zemo	possiede	Libro delle parole d'attivazione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-cw-zemo-libro	attiva	0.841			
+163	CW	Peter Parker	possiede	Lancia-ragnatele	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-cw-postcredits	attiva	0.85			
+167	CW	Vienna	avviene-a	Conferenza ONU	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-cw-vienna	attiva	0.85			
+169	DS	Wong	ha-ruolo	Bibliotecario	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ds-attacco	attiva	0.85			
+171	DS	Strange	possiede	Mantello della Levitazione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	ds-cloak	attiva	0.945			
+172	DS	Strange	scopre	Dimensione dello Specchio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ds-ancient-fine	attiva	0.85			
+174	DS	Antico	scopre	Dimensione Oscura	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ds-ancient-segreto	attiva	0.85			
+175	DS	Strange	possiede	Dimensione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ds-ancient-segreto	attiva	0.85			
+177	DS	Strange	possiede	Mantello	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	ds-cloak	attiva	0.85			
+178	DS	Strange	causa	Ciclo temporale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ds-patto	attiva	0.85			
+179	DS	Mordo	possiede	Carriera di mago	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-ds-mordo-addio	attiva	0.85			
+182	GG2	Ayesha	possiede	Batterie Anulax	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-gg2-batterie	attiva	0.85			
+184	GG2	Peter Quill	possiede	Poteri celestiali	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-gg2-poteri-perdita	attiva	0.85			
+185	GG2	Groot	distrugge	Cervello di Ego	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-gg2-bomba	attiva	0.85			
+187	GG2	Ego	possiede	Celestiale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	gg2-ego	attiva	0.85			
+190	GG2	Yondu	ha-ruolo	Ravager	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-gg2-yondu-esilio	attiva	0.85			
+192	HC	Toomes	crea	Tuta dell'Avvoltoio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-hc-salva-toomes	attiva	0.85			
+194	HC	Peter Parker	scopre	Granata Chitauri	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-hc-nucleo	attiva	0.85			
+203	HC	Toomes	causa	Rottura del traghetto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-hc-gargan-traghetto	attiva	0.85			
+204	HC	Peter Parker	scopre	Toomes padre di Liz	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c2-hc-liz	attiva	0.809			
+206	RAG	Thor	ha-potere	Fulmini	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-rag-thor-fulmini	attiva	0.875			
+207	RAG	Hulk	distrugge	Quinjet	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-rag-natasha-registrazione	attiva	0.85			
+208	RAG	Loki	causa	Ragnarok	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	rag-post	attiva	0.85			
+209	BP	Vibranio	appartiene-a	Meteorite	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-bp-meteorite	attiva	0.85			
+210	BP	Erba a forma di cuore	ha-potere	Pantera Nera	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	bp-herb	attiva	0.85			
+211	BP	Wakanda	contiene	Vibranio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-bp-miniera	attiva	0.85			
+213	BP	Erik Killmonger	ha-potere	Tuta nanotecnologica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-bp-nanotech	attiva	0.85			
+217	IW	Thanos	possiede	Gemma dello Spazio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-iw-tesseract	attiva	0.923			
+218	IW	Stephen Strange	possiede	Gemma del Tempo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	iw-strange	attiva	0.85			
+219	IW	Thor	crea	Stormbreaker	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w2-iw-thor-axe	attiva	0.85			
+220	IW	Collezionista	possiede	Gemma della Realtà	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-iw-realta-tivan	attiva	0.85			
+221	IW	Gamora	tradisce	Gemma dell'Anima	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-iw-vormir	attiva	0.85			
+222	IW	Visione	contiene	Gemma della Mente	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	iw-vision	attiva	0.85			
+224	IW	Bruce Banner	ha-potere	Hulkbuster	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-iw-wakanda-hulkbuster	attiva	0.85			
+225	IW	Thanos	causa	Schiocco	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	iw-snap	attiva	0.85			
+228	AMW	Ava Starr	ha-potere	Instabilità quantica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-amw-ava-sofferenza	attiva	0.85			
+229	AMW	Ava Starr	rapisce	Laboratorio di Pym	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-amw-lab	attiva	0.85			
+235	CM	Carol Danvers	ha-potere	Energia del motore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-cm-poteri-origine	attiva	0.85			
+239	CM	Tesseract	appartiene-a	Motore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-cm-tesseract	attiva	0.85			
+240	CM	Carol Danvers	distrugge	Impianto Kree	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-cm-impianto	attiva	0.85			
+242	CM	Nick Fury	possiede	Cercapersone	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-cm-cercapersone	attiva	0.85			
+244	EG	Thanos	distrugge	Gemme dell'Infinito	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-pietre-distrutte	attiva	0.85			
+245	EG	Regno Quantico	contiene	Viaggio nel tempo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-quantico	attiva	0.85			
+248	EG	Bruce Banner	scopre	Realtà alternative	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-realta-alternative	attiva	0.85			
+249	EG	Bruce Banner	possiede	Gemma del Tempo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-2012-time	attiva	0.909			
+250	EG	Steve Rogers	scopre	Gemma della Mente	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-mente-hydra	attiva	0.85			
+251	EG	Loki	possiede	Gemma dello Spazio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-1970	attiva	0.85			
+252	EG	Steve Rogers	possiede	Particelle Pym	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-pym-particelle	attiva	0.85			
+253	EG	Rocket	scopre	Gemma della Realtà	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-realta-jane	attiva	0.85			
+254	EG	Nebula	scopre	Gemma del Potere	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-morag	attiva	0.85			
+255	EG	Bruce Banner	distrugge	Schiocco di Thanos	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-eg-banner-guanto	attiva	0.85			
+259	FFH	Occhiali di Stark	contiene	E.D.I.T.H.	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	ffh-edith	attiva	0.85			
+261	FFH	Quentin Beck	proviene-da	Realtà alternativa	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-ffh-beck-storia	attiva	0.85			
+265	FFH	MJ	scopre	Proiettore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-ffh-proiettore	attiva	0.85			
+266	FFH	Quentin Beck	crea	Fusione degli Elementali	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-ffh-elementali-fusi	attiva	0.85			
+267	FFH	Quentin Beck	crea	Filmato manipolato	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-ffh-jameson	attiva	0.85			
+268	FFH	J. Jonah Jameson	scopre	Identità di Spider-Man	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	ffh-post	attiva	0.85			
+269	NWH	Stephen Strange	ha-potere	Incantesimo di oblio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	nwh-spell	attiva	0.85			
+270	NWH	Peter Parker	causa	Incantesimo corrotto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-nwh-spiegazione-incantesimo	attiva	0.85			
+271	NWH	Otto Octavius	possiede	Nanotecnologia Iron Spider	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-nwh-nanotech	attiva	0.867			
+275	NWH	Norman Osborn	distrugge	Maschera del Goblin	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-nwh-osborn	attiva	0.85			
+277	NWH	Peter Parker	rapisce	Incantesimo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	nwh-spell	attiva	0.85			
+278	NWH	Ned Leeds	scopre	Portali	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-nwh-tre-peter	attiva	0.85			
+283	NWH	Peter Parker	crea	Nuovo costume	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-nwh-nuovo-costume	attiva	0.85			
+287	FFH	MJ	scopre	Inganno di Beck	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-ffh-proiettore	attiva	0.85			
+291	BP	Erik Killmonger	possiede	Erba a forma di cuore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c3-bp-erba-bruciata	attiva	0.85			
+292	BW	Yelena Belova	crea	Antidoto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-bw-taskmaster-liberata	attiva	0.85			
+297	BW	Melina Vostokoff	crea	Controllo mentale chimico	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-bw-fiale	attiva	0.85			
+299	BW	Valentina Allegra de Fontaine	appare-in	Black Widow	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	bw-yelena	attiva	0.85			
+301	SC	Xu Wenwu	possiede	Dieci Anelli	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	sc-rings	attiva	0.85			
+306	SC	Dieci Anelli	causa	Segnale verso qualcosa	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-sc-midcredits	attiva	0.85			
+308	ET	Arishem	scopre	Emergenza di Tiamut	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-et-vulcano	attiva	0.85			
+312	ET	Phastos	crea	Uni-Mente	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-et-unimente	attiva	0.85			
+314	ET	Eros	appare-in	Eternals	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	et-director	attiva	0.85			
+315	ET	Dane Whitman	possiede	Lama d'Ebano	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-et-lama	attiva	0.889			
+317	MoM	Wanda Maximoff	possiede	Darkhold	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mom-wundagore	attiva	0.85			
+318	MoM	Darkhold	ha-potere	Dreamwalk	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mom-sara	attiva	0.85			
+319	MoM	Monte Wundagore	contiene	Fonte del potere del Darkhold	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mom-wundagore	attiva	0.951			
+320	MoM	Strange di Terra-838	causa	Incursione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mom-universo-distrutto	attiva	0.85			
+322	MoM	Wanda Maximoff	distrugge	Libro dei Vishanti	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mom-vishanti	attiva	0.923			
+323	MoM	Stephen Strange	scopre	Terzo occhio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mom-terzo-occhio	attiva	0.889			
+324	MoM	Stephen Strange	proviene-da	Terra-616	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mom-wong	attiva	0.85			
+327	LT	Gorr	possiede	Necrospada	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-lt-necrospada-distrutta	attiva	0.85			
+329	LT	Valchiria	possiede	Fulmine di Zeus	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-lt-valchiria	attiva	0.85			
+332	LT	Eternità	contiene	Desiderio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-lt-eternita	attiva	0.857			
+335	LT	Gorr	causa	Ritorno in vita di Love	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-lt-desiderio	attiva	0.939			
+337	WF	Killmonger	distrugge	Erba a forma di cuore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-wf-erba-nuova	attiva	0.85			
+339	WF	Talokan	contiene	Vibranio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-wf-talokan	attiva	0.85			
+340	WF	Riri Williams	crea	Rilevatore di vibranio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-wf-rilevatore	attiva	0.936			
+342	WF	Shuri	scopre	Erba dei Talokanil	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-wf-erba-nuova	attiva	0.85			
+344	WF	Riri Williams	crea	Esoscheletro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-wf-riri-armatura	attiva	0.85			
+348	QM	Janet van Dyne	distrugge	Nucleo di potere	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-qm-visione	attiva	0.85			
+349	QM	Scott Lang	scopre	Tempesta di probabilità	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-qm-tempesta	attiva	0.85			
+350	GG3	Orgocorp	crea	Interruttore di morte	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-gg3-interruttore	attiva	0.85			
+351	GG3	Theel	possiede	Codice di sblocco	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-gg3-theel	attiva	0.85			
+352	MR	Intelligenza Suprema	causa	Guerra civile su Hala	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mr-supremo	attiva	0.85			
+353	MR	Dar-Benn	possiede	Banda Quantica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mr-kamala-banda	attiva	0.85			
+356	MR	Monica Rambeau	scopre	Entanglement quantistico	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mr-entanglement	attiva	0.96			
+361	MR	Monica Rambeau	avviene-a	Universo parallelo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-mr-midcredits	attiva	0.857			
+363	TB	O.X.E. Group	crea	Progetto Sentry	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-tb-bob-origine	attiva	0.85			
+364	TB	Bob Reynolds	ha-potere	Poteri del Sentry	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	tb-bob	attiva	0.85			
+366	TB	Astronave extradimensionale	appare-in	Thunderbolts*	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c4-tb-nome	attiva	0.85			
+369	XM1	Charles Xavier	ha-potere	telepatia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	xm1-cerebro	attiva	0.85			
+370	XM1	Charles Xavier	possiede	Cerebro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	xm1-cerebro	attiva	0.85			
+378	XM1	Jean Grey	scopre	piano di Liberty Island	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm1-jean-cerebro	attiva	0.85			
+379	XM1	Logan	distrugge	macchina di Magneto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-xm1-macchina-effetto	attiva	0.85			
+380	XM2	Nightcrawler	ha-potere	teletrasporto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm2-nightcrawler-potere	attiva	0.897			
+381	XM2	William Stryker	crea	secondo Cerebro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm2-cerebro-due	attiva	0.85			
+386	XM2	Mystique	scopre	schemi di Cerebro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm2-schemi	attiva	0.895			
+387	XM2	Pyro	ha-potere	controllo del fuoco	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm2-pyro-potere	attiva	0.865			
+389	XM3	Worthington Labs	crea	la cura	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-xm3-cura-volontaria	attiva	0.85			
+391	XM3	Logan	ha-potere	fattore rigenerante	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm3-fenice-logan	attiva	0.85			
+394	FC	Sebastian Shaw	causa	crisi dei missili di Cuba	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	fc-cuba	attiva	0.943			
+397	FC	Erik Lehnsherr	distrugge	sottomarino di Shaw	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-fc-sottomarino	attiva	0.85			
+398	FC	Charles Xavier	ha-potere	telepatia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-fc-elmo	attiva	0.85			
+400	FC	Division X	contiene	Cerebro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-fc-reclute	attiva	0.85			
+402	FC	Azazel	ha-potere	teletrasporto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-fc-azazel	attiva	0.897			
+405	DOFP	Bolivar Trask	crea	Sentinelle	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-dofp-trask-visione	attiva	0.85			
+409	DOFP	Logan	ha-potere	fattore rigenerante	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-dofp-perche-logan	attiva	0.85			
+410	DOFP	Charles Xavier	ha-potere	telepatia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-dofp-risparmiato	attiva	0.85			
+418	APO	Nina	ha-potere	comunicazione con gli animali	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-apo-nina	attiva	0.906			
+421	APO	Scott Summers	ha-potere	raggi d'urto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-apo-scott	attiva	0.85			
+423	APO	En Sabah Nur	possiede	Cerebro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-apo-nucleare	attiva	0.85			
+424	APO	Essex Corporation	possiede	sangue di Weapon X	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-apo-essex	attiva	0.85			
+425	APO	Cairo	contiene	battaglia finale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-apo-cairo	attiva	0.85			
+429	LG	Logan	possiede	proiettile di adamantio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-lg-proiettile	attiva	0.939			
+439	DP1	Negasonic Teenage Warhead	ha-potere	Esplosioni atomiche	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dp1-negasonic	attiva	0.85			
+441	DP1	Wade Wilson	scopre	Nome Francis	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dp1-francis	attiva	0.85			
+443	DP2	Wade Wilson	possiede	Gettone dello Skee-Ball	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dp2-gettone	attiva	0.939			
+446	DP2	Cable	proviene-da	Futuro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dp2-cable-tipo	attiva	0.85			
+451	DPW	Wade Wilson	scopre	Terra-616	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3d-dpw-sacra	attiva	0.85			
+452	DPW	Mr. Paradox	crea	Time Ripper	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3d-dpw-ripper-paradox	attiva	0.85			
+453	DPW	Terra-10005	causa	Deterioramento	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3d-dpw-ripper-paradox	attiva	0.6			
+454	DPW	Wade Wilson	possiede	TemPad	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-dpw-tempad	attiva	0.85			
+455	DPW	Logan	ha-potere	Artigli di adamantio	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3d-dpw-adamantio	attiva	0.621			
+456	DPW	Elmo di Juggernaut	ha-potere	Blocco dei poteri	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-dpw-elmo	attiva	0.6			
+457	DPW	Pyro	ha-potere	Pirocinesi	bozza-staging	non-valutato	concetto-nuovo-potenziale	c6-dpw-pyro	attiva	0.429			
+458	DPW	Cassandra Nova	possiede	Sling Ring	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-dpw-anello	attiva	0.85			
+459	WO	Victor Creed	ha-potere	Guarigione e artigli	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	wo-sabretooth	attiva	0.6			
+460	WO	James Howlett	ha-potere	Artigli di ossa	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wo-artigli	attiva	0.85			
+461	WO	John Wraith	ha-potere	Teletrasporto	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wo-membri	attiva	0.6			
+462	WO	Fred Dukes	ha-potere	Superforza e invulnerabilità	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3e-wo-dukes-corpo	attiva	0.645			
+463	WO	Chris Bradley	ha-potere	Tecnopatia	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wo-bradley	attiva	0.667			
+464	WO	Adamantio	ha-potere	Indistruttibilità	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wo-adam	attiva	0.651			
+465	WO	Weapon XI	ha-potere	Poteri multipli	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	wo-weapon-xi	attiva	0.6			
+466	WO	Kayla Silverfox	ha-potere	Persuasione	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wo-kayla	attiva	0.6			
+467	WO	Stryker	ha-ruolo	Adamantio nega a Victor	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	wo-weapon-xi	attiva	0.6			
+468	WV2	Yukio	ha-potere	Previsione della morte	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wv2-yukio	attiva	0.538			
+469	WV2	Ichirō Yashida	scopre	Offerta di guarigione	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wv2-offerta	attiva	0.694			
+470	WV2	Dottoressa Green	ha-potere	Poteri mutanti	evidenza-insufficiente	non-valutato	concetto-nuovo-potenziale	w3e-wv2-green-potere	attiva	0.6			
+471	WV2	Parassita robotico	ha-potere	Soppressione della guarigione	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wv2-offerta	attiva	0.596			
+472	WV2	Logan	distrugge	Parassita robotico	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wv2-parassita	attiva	0.55			
+473	WV2	Silver Samurai	ha-potere	Katane di adamantio	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	wv2-silver	attiva	0.6			
+474	WV2	Silver Samurai	distrugge	Artigli di adamantio	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wv2-artigli	attiva	0.85			
+475	WV2	Logan	scopre	Addio a Jean	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wv2-veleno	attiva	0.429			
+476	WV2	Charles Xavier	scopre	Ritorno di Charles	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wv2-mid	attiva	0.688			
+477	WV2	Ichirō Yashida	scopre	Finta morte	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wv2-yashida	attiva	0.6			
+478	WV2	Logan	ha-potere	Fattore di guarigione	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c6-wv2-offerta	attiva	0.857			
+479	NM	Dani Moonstar	ha-potere	Manifestazione delle paure	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	d-nm-bear	attiva	0.85			
+480	NM	Cecilia Reyes	ha-potere	Barriere di plasma	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	d-nm-reyes	attiva	0.6			
+481	NM	Rahne Sinclair	ha-potere	Trasformazione in lupo	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3d-nm-rahne-fede	attiva	0.6			
+482	NM	Sam Guthrie	ha-potere	Volo a velocità di jet	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3d-nm-sam-invulnerabile	attiva	0.6			
+483	NM	Roberto da Costa	ha-potere	Calore da fornace	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	d-nm-roberto	attiva	0.85			
+484	NM	Illyana Rasputin	possiede	Soulsword	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3d-nm-dischi	attiva	0.85			
+486	DPH	Jean Grey	ha-potere	Forza cosmica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dph-jean-capacita	attiva	0.85			
+487	S1	Peter Parker	ha-potere	Aderenza alle pareti	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s1-abilita	attiva	0.872			
+489	S1	Peter Parker	appare-in	Incontro di lotta clandestina	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s1-auto	attiva	0.85			
+491	S1	Green Goblin	appare-in	Unity Day	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-s1-consiglio	attiva	0.85			
+492	S1	Spider-Man	ha-potere	Senso di ragno	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w2-s1-powers	attiva	0.85			
+494	S1	Oscorp	appare-in	Contratto militare	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-s1-contratto	attiva	0.85			
+495	S2	Otto Octavius	possiede	Tentacoli meccanici	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s2-quattro	attiva	0.85			
+496	S2	Otto Octavius	crea	Macchina a fusione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s2-fusione	attiva	0.9			
+498	S2	Incidente della fusione	distrugge	Chip inibitore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-s2-chip	attiva	0.85			
+499	S2	Peter Parker	causa	Perdita dei poteri	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s2-poteri	attiva	0.85			
+501	S2	Doctor Octopus	possiede	Trizio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-s2-tritio	attiva	0.85			
+503	S3	Simbionte	proviene-da	Meteorite	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s3-symbiote	attiva	0.85			
+511	S3	Spider-Man	distrugge	Simbionte	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s3-zucca	attiva	0.85			
+519	TA1	Peter Parker	crea	Lanciaragnatele meccanici	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	ta1-webshooter	attiva	0.85			
+520	TA1	Peter Parker	crea	Maschera con lenti gialle	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-ta1-costume	attiva	0.877			
+523	TA1	Gwen Stacy	crea	Antidoto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta1-antidoto	attiva	0.85			
+527	TA2	Norman Osborn	causa	Malattia ereditaria	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta2-norman	attiva	0.85			
+529	TA2	Harry Osborn	scopre	Sangue di Spider-Man	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta2-sangue	attiva	0.93			
+532	SV1	Kingpin	crea	Collider	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w2-sv1-collider	attiva	0.85			
+537	SV2	Gwen Stacy	appartiene-a	Terra-65	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-sv2-lizard	attiva	0.85			
+539	SV2	The Spot	trasforma-in	Portali	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-sv2-spot	attiva	0.85			
+541	SV2	The Spot	distrugge	Collider	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-sv2-spot	attiva	0.85			
+542	SV2	Spider-Society	appartiene-a	Terra-928	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-sv2-nueva	attiva	0.85			
+548	VN1	Riot	distrugge	Nave della sonda	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn1-miri	attiva	0.85			
+551	VN1	Anne Weying	ha-ruolo	Avvocata della Life Foundation	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	vn1-drake	attiva	0.814			
+556	VN1	Dan Lewis	ha-ruolo	Medico	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn1-dan	attiva	0.85			
+558	VN1	John Jameson	ha-ruolo	Astronauta	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn1-jameson	attiva	0.85			
+559	VN1	Roland Treece	ha-ruolo	Capo della sicurezza di Drake	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn1-treece	attiva	0.951			
+560	VN1	Cletus Kasady	ha-ruolo	Serial killer detenuto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn1-kasady	attiva	0.85			
+562	VN2	Frances Barrison	ha-potere	Urlo sonico	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	vn2-shriek	attiva	0.85			
+570	VN2	Venom	scopre	Altri universi	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn2-conoscenza	attiva	0.85			
+571	VN2	J. Jonah Jameson	scopre	Identità di Spider-Man	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn2-credits	attiva	0.85			
+573	MB	Michael Morbius	ha-potere	Malattia del sangue	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-mb-malattia	attiva	0.85			
+575	MB	Michael Morbius	ha-potere	Ecolocalizzazione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-mb-echo	attiva	0.944			
+577	MB	Michael Morbius	possiede	Sangue artificiale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-mb-sangue	attiva	0.85			
+579	MB	Martine Bancroft	ha-ruolo	Scienziata	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-mb-martine-ruolo	attiva	0.85			
+580	MB	Martine Bancroft	scopre	Pipistrelli di Michael	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-mb-batsown	attiva	0.85			
+586	MB	Mr. Fox	ha-ruolo	Mercenario	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-mb-fox	attiva	0.85			
+591	MW	Ezekiel Sims	ha-potere	Precognizione limitata	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-mw-ezekiel-poteri	attiva	0.85			
+598	MW	Ezekiel Sims	distrugge	Elicottero di evacuazione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-mw-elicottero	attiva	0.836			
+602	KR	Kraven il cacciatore	ha-ruolo	Vigilante	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-kr-vigilante	attiva	0.85			
+603	KR	Aleksei Sytsevich	ha-ruolo	Mercenario russo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-kr-aleksei	attiva	0.85			
+605	KR	Il Foreigner	ha-potere	Ipnosi oculare	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-kr-foreigner	attiva	0.85			
+608	KR	Dmitri Kravinoff	ha-ruolo	Maestro del travestimento	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-kr-chameleon	attiva	0.85			
+610	KR	Calypso Ezili	ha-ruolo	Sacerdotessa voodoo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-kr-calypso	attiva	0.85			
+611	KR	Calypso Ezili	possiede	Carta dei tarocchi	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-kr-tarot	attiva	0.9			
+613	VN3	Venom	crea	Frammento di Venom	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn3-venom-bar	attiva	0.923			
+621	VN3	Sadie Christmas	ha-ruolo	Ricercatrice di Imperium	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-vn3-sadie	attiva	0.85			
+625	BL	Abraham Whistler	proviene-da	Blade II	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3e-bl-ii-sopravvissuti-bomba	attiva	0.85			
+626	BL	Jared Nomak	causa	Piaga dei Reaper	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-bl-ii-nomak-portatore	attiva	0.85			
+631	BL	Karel Kounen	ha-ruolo	Agente di Damaskinos	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-bl-ii-karel	attiva	0.85			
+636	BL	Abraham Whistler	appare-in	Blade: Trinity	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3e-bl-tr-sommerfield	attiva	0.85			
+637	BL	Sommerfield	crea	Daystar	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3e-bl-tr-daystar-livello	attiva	0.85			
+638	BL	Daystar	contiene	Sangue di Drake	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-bl-tr-sangue-drake	attiva	0.909			
+640	BL	Jarko Grimwood	ha-ruolo	Guardia del corpo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-bl-tr-jarko	attiva	0.85			
+642	FF	Susan Storm	ha-potere	Invisibilità	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ff-05-sue-poteri	attiva	0.85			
+644	FF	Tempesta cosmica	causa	Poteri dei Quattro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-ff-ff15-gate-poteri	attiva	0.85			
+647	FF	Silver Surfer	causa	Crateri	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ff-07-meteora	attiva	0.85			
+648	FF	Silver Surfer	possiede	Tavola	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-ff-ff07-fuga-doom	attiva	0.85			
+650	FF	Reed Richards	crea	Generatore di impulsi	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ff-07-generatore	attiva	0.933			
+651	FF	Victor von Doom	possiede	Tavola del Surfer	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-ff-ff07-fuga-doom	attiva	0.85			
+653	FF	Silver Surfer	appare-in	Fantastic Four: Rise of the Silver Surfer	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-ff-ff07-venezia	attiva	0.85			
+654	FF	Reed Richards	crea	Quantum Gate	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ff-15-quantum-gate	attiva	0.889			
+655	FF	Planet Zero	contiene	Sostanza verde	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ff-15-victor-lava	attiva	0.85			
+663	DDF	Bullseye	ha-potere	Mira infallibile	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-ddf-dd03-bullseye-mira	attiva	0.889			
+664	DDF	Bullseye	appare-in	Daredevil	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-ddf-el-cameo	attiva	0.85			
+665	DDF	Kimagure	ha-potere	Resurrezione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ddf-el-kimagure	attiva	0.85			
+666	DDF	McCabe	ha-ruolo	Agente di Elektra	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ddf-el-mccabe	attiva	0.944			
+667	DDF	Abby Miller	ha-ruolo	Tesoro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-ddf-el-tesoro	attiva	0.85			
+669	DDF	Typhoid	ha-potere	Bacio della Morte	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ddf-el-bacio-morte	attiva	0.85			
+674	HU	Bruce Banner	scopre	Gammasfera	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-hu-hu03-harper	attiva	0.85			
+676	HU	David Banner	trasforma-in	Entità elettrica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-hu-03-cavo	attiva	0.85			
+678	AS	Phil Coulson	scopre	Progetto T.A.H.I.T.I.	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w2-as-coulson-tahiti	attiva	0.85			
+684	AS	Daniel Whitehall	possiede	Obelisco	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s1-as-triplett-morte	attiva	0.85			
+688	AS	Ian Quinn	crea	Generatore di gravitonio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s1-as-quinn-gravita	attiva	0.85			
+692	AS	Cybertek	crea	Deathlok	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s1-as-tracks-gamba	attiva	0.85			
+694	AS	Aida	crea	Framework	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s1-as-radcliffe-fine	attiva	0.85			
+695	AS	Eli Morrow	possiede	Darkhold	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s1-as-darkhold	attiva	0.85			
+698	AS	Leo Leo Fitz	crea	Looking Glass	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s1-as-looking-glass	attiva	0.85			
+700	AS	Glenn Talbot	ha-potere	Gravitonio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s1-as-quinn-gravita	attiva	0.85			
+711	AS	Phil Coulson	contiene	Farmaco GH-325	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s1-as-coulson-infezione	attiva	0.85			
+714	DD	Matt Murdock	ha-potere	Sensi amplificati	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	dd-senses	attiva	0.895			
+720	DD	Melvin Potter	crea	Copia del costume di Daredevil	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s2-dd-costume-copia	attiva	0.85			
+723	DD	Elektra Natchios	possiede	Costume di Daredevil	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s2-dd-costume-copia	attiva	0.85			
+724	DD	La Mano	possiede	Antico dispositivo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s2-dd-bambini-farm	attiva	0.85			
+732	JJ	Jessica Jones	ha-potere	Forza sovrumana	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s2-jj-cage-poteri	attiva	0.85			
+734	JJ	Kilgrave	ha-potere	Controllo mentale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s2-jj-no-anestesia	attiva	0.85			
+735	JJ	Luke Cage	ha-potere	Pelle infrangibile	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s2-jj-cage-poteri	attiva	0.85			
+743	JJ	Kilgrave	possiede	Filmato dei genitori	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s2-jj-filmato-genitori	attiva	0.85			
+744	LC	Luke Cage	ha-potere	Pelle impenetrabile	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	lc-power	attiva	0.85			
+747	LC	Diamondback	possiede	Proiettile Giuda	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s3-lc-giuda-metallo	attiva	0.85			
+749	LC	Misty Knight	ha-ruolo	Braccio robotico	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s3-lc-braccio-robotico	attiva	0.85			
+750	IF	Danny Rand	ha-potere	Pugno di Ferro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s3-if-wing-nuovo-iron-fist	attiva	0.85			
+752	IF	Radovan Bernivig	crea	Eroina sintetica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s3-if-ward-eroina	attiva	0.85			
+761	PU	Lewis Wilson	crea	Bomba a pentola a pressione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s3-pu-wilson-bomba	attiva	0.931			
+762	PU	Frank Castle	possiede	Teschio bianco	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s3-pu-teschio-bianco	attiva	0.85			
+766	AC	Zero Matter	appare-in	Agent Carter	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s3-ac-origini-programmi	attiva	0.85			
+767	AC	Elektra Natchios	trasforma-in	Black Sky	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s3-ac-black-sky	attiva	0.85			
+776	AN1	Apocalypse	causa	attentato al senatore Kelly	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s4-an1-dofp-unchanged	attiva	0.85			
+784	AN1	Lilandra Neramani	possiede	Cristallo M'Kraan	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s4-an1-mkraan	attiva	0.919			
+785	AN1	Terra-92131	contiene	X-Men: The Animated Series	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	an1-xmen	attiva	0.85			
+786	AN2	Spencer Smythe	crea	Spider-Slayer	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s4-an2-slayer-deal	attiva	0.85			
+791	AN2	Doctor Octopus	crea	Octobot	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s4-an2-octobot	attiva	0.85			
+793	AN2	Red Skull	crea	Doomsday Device	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s4-an2-electro	attiva	0.85			
+795	AN2	Spider-Carnage	possiede	bomba disintegratrice	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s4-an2-carnage-bomb	attiva	0.85			
+799	AN3	Falcon	appare-in	Avengers Assemble	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-an3-team	attiva	0.85			
+803	AN3	Dottor Destino	possiede	Armatura Destroyer	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an3-aa-destroyer	attiva	0.85			
+804	AN3	Teschio Rosso	crea	Virus gamma	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an3-aa-hulkvengers	attiva	0.85			
+806	AN3	Teschio Rosso	possiede	Gemma del Potere	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an3-aa-powergem	attiva	0.914			
+807	AN3	M.O.D.O.K.	possiede	Gemma della Mente	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an3-aa-mindswap	attiva	0.919			
+814	AN4	Leader	possiede	Armature Hulkbuster	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an4-sm-hulkbusted	attiva	0.85			
+815	AN4	Leader	possiede	Raggio rimpicciolente	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an4-sm-shrink	attiva	0.933			
+816	AN4	Red Hulk	causa	Attacco di Dottor Destino	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an4-sm-latveria	attiva	0.85			
+820	AN4	Loki	causa	Ragnarök	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an4-sm-ragnarok	attiva	0.85			
+822	AN4	Collezionista	possiede	Orbe della Verità	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an4-sm-orb	attiva	0.944			
+823	AN4	Maestro	proviene-da	Futuro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an4-sm-future	attiva	0.85			
+824	AN4	Plutone	possiede	Scudo di Minerva	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an4-sm-hercules	attiva	0.914			
+825	AN4	Annihilus	crea	Portale gamma	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s5-an4-sm-annihilus	attiva	0.85			
+831	S1	Green Goblin	distrugge	Prodotto del rivale di Oscorp	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-s1-sabotaggio	attiva	0.85			
+832	S1	J. Jonah Jameson	crea	Nome Green Goblin	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-s1-nome	attiva	0.85			
+834	S2	Tentacoli meccanici	contiene	Intelligenza artificiale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	s2-arms	attiva	0.85			
+836	S2	Harry Osborn	scopre	Identità di Spider-Man	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s2-rancore	attiva	0.85			
+844	S3	Harry Osborn	possiede	Gas potenziante	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s3-gas	attiva	0.85			
+850	TA1	Curt Connors	ha-potere	Rigenerazione degli arti	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta1-connors	attiva	0.85			
+851	TA1	Lizard	possiede	Agente chimico	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-ta1-torre	attiva	0.85			
+853	TA1	Peter Parker	possiede	Algoritmo del decadimento	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta1-algoritmo	attiva	0.962			
+855	TA1	Peter Parker	scopre	Valigetta del padre	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta1-valigetta	attiva	0.927			
+856	TA1	Lizard	scopre	Identità di Spider-Man	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta1-segreto	attiva	0.85			
+857	TA1	Peter Parker	scopre	Piano del Lizard	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta1-piano	attiva	0.85			
+861	TA2	Harry Osborn	possiede	Aliante meccanizzato	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-ta2-aliante	attiva	0.851			
+863	TA2	Aleksei Sytsevich	possiede	Armatura elettromeccanica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-ta2-armatura	attiva	0.943			
+865	TA2	Gwen Stacy	scopre	Borsa di Oxford	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-ta2-inghilterra	attiva	0.85			
+869	S1	Harry Osborn	scopre	Corpo di Norman	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s1-corpo	attiva	0.85			
+880	S3	Eddie Brock	crea	Foto false	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-s3-brockfoto	attiva	0.85			
+882	S3	Harry Osborn	crea	Bombe a zucca	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3a-s3-zucca	attiva	0.8			
+883	S3	Peter Parker	scopre	Corruzione del simbionte	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-s3-bouncer	attiva	0.85			
+889	TA1	Gwen Stacy	crea	Antidoto contro l'agente	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta1-antidoto	attiva	0.85			
+890	TA1	Richard Parker	possiede	Valigetta	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta1-valigetta	attiva	0.85			
+895	TA2	Norman Osborn	crea	Armi biogenetiche	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta2-messaggio	attiva	0.85			
+896	TA2	Gwen Stacy	scopre	Borsa di studio di Oxford	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-ta2-oxford	attiva	0.85			
+902	VN1	Riot	ha-potere	Armi manifestate	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c8-vn1-mri	attiva	0.462			
+903	VN1	Carlton Drake	crea	Piano di recupero simbionti	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3b-vn1-drakemotive	attiva	0.6			
+904	VN2	Frances Barrison	ha-potere	Urlo sonoro	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3b-vn2-franceslast	attiva	0.6			
+905	VN2	Carnage	ha-potere	Tentacoli	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3b-vn2-mist	attiva	0.85			
+906	VN2	Carnage	ha-potere	Nebbia	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3b-vn2-mist	attiva	0.85			
+907	VN3	Imperium	crea	Studio dei simbionti	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	vn3-knull	attiva	0.711			
+908	VN3	Patrick Mulligan	possiede	Simbionte	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	d-vn3-teddy	attiva	0.85			
+909	VN3	Venom	ha-potere	Fusione con simbionti	evidenza-insufficiente	non-valutato	concetto-nuovo-potenziale	vn3-knull	attiva	0.609			
+912	VN2	Frances Barrison	ha-potere	Sonic scream	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3b-vn2-franceslast	attiva	0.6			
+913	VN3	Knull	appare-in	Scena a metà dei titoli	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c8-vn3-mid	attiva	0.85			
+915	MB	Michael Morbius	ha-potere	Forza sovrumana	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	mb-morbius	attiva	0.6			
+916	MB	Michael Morbius	ha-potere	Velocità	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c8-mb-poteri	attiva	0.85			
+917	MB	Michael Morbius	crea	Anticorpo contro il vampirismo	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c8-mb-anticorpo	attiva	0.952			
+918	MB	Michael Morbius	scopre	Milo e la cura	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	mb-morbius	attiva	0.6			
+919	MB	Michael Morbius	ha-potere	Evocare pipistrelli	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	mb-morbius	attiva	0.6			
+920	MB	Adrian Toomes	appare-in	Universo di Michael	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c8-mb-spiderman	attiva	0.85			
+921	MW	Cassie Webb	ha-potere	Visioni del futuro	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	mw-cassandra	attiva	0.688			
+922	MW	Cassie Webb	scopre	Visioni	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3b-mw-visions	attiva	0.85			
+923	MW	Constance Webb	scopre	Ragno raro	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	d-mw-spider	attiva	0.85			
+924	MW	Ezekiel Sims	ha-potere	Forza potenziata	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c8-mw-ezekiel-poteri	attiva	0.85			
+926	MW	Santiago	crea	Rituale dell'anima	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	w3b-mw-resp	attiva	0.6			
+927	MW	Cassie Webb	scopre	Spider-world	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	d-mw-job	attiva	0.6			
+928	MW	Cassie Webb	scopre	Motivo della madre	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c8-mw-appunti	attiva	0.683			
+929	MW	Ragno raro	ha-potere	Proprietà curative	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	d-mw-spider	attiva	0.85			
+930	MW	Ezekiel Sims	distrugge	Elicottero	sovrapposizione-manuale	non-valutato	concetto-nuovo-potenziale	c8-mw-elicottero	attiva	0.85			
+931	MW	Cassie Webb	scopre	Appunti della madre	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-mw-appunti	attiva	0.905			
+933	KR	Sergei Kravinoff	ha-potere	Capacità animalesche	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-kr-serum	attiva	0.85			
+934	KR	Miles Warren	crea	Esperimento	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-kr-aleksei	attiva	0.85			
+935	KR	Aleksei Sytsevich	ha-potere	Trasformazione in Rhino	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-kr-rhino	attiva	0.85			
+937	KR	Il Foreigner	possiede	Neurotossina	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-kr-neurotossina	attiva	0.85			
+941	SV1	Peter Parker	possiede	Chiavetta	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-sv1-usb	attiva	0.85			
+942	SV1	Peni Parker	ha-potere	Tuta biomeccanica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-sv1-peni	attiva	0.85			
+949	SV2	Jess Drew	proviene-da	Terra-332	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c7-sv2-ragno	attiva	0.824			
+951	SV2	Hobie Brown	possiede	Chitarra	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-sv2-hobie	attiva	0.85			
+952	SV2	Pavitr Prabhakar	possiede	Bracciali	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-sv2-pavitr	attiva	0.85			
+953	SV2	Margo Kess	ha-potere	Avatar virtuale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-sv2-margo	attiva	0.85			
+955	SV2	Miles Morales	scopre	Eventi canonici	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3b-sv2-miguel	attiva	0.85			
+958	VN2	Cletus Kasady	possiede	Parte del simbionte	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn2-morso	attiva	0.85			
+959	VN2	Eddie Brock	scopre	Esecuzione di Cletus	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c8-vn2-iniezione	attiva	0.85			
+966	XM1	Jean Grey	ha-potere	telecinesi	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm1-jean-poteri	attiva	0.85			
+968	XM1	Robert Kelly	causa	Mutant Registration Act	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm1-registrazione	attiva	0.939			
+973	XM2	Yuriko Oyama	ha-potere	unghie di adamantio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-xm2-yuriko-unghie	attiva	0.85			
+975	XM2	Ciclope	possiede	visore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-xm2-visore	attiva	0.85			
+979	XM3	Jean Grey	trasforma-in	Fenice	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	xm3-xavier	attiva	0.85			
+982	XM3	Kitty Pryde	ha-potere	attraversare la materia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-xm3-kitty-fasi	attiva	0.824			
+985	XM3	Alcatraz	avviene-a	battaglia finale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm3-alcatraz	attiva	0.85			
+991	FC	Riptide	ha-potere	cicloni	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-fc-riptide	attiva	0.85			
+992	FC	Banshee	ha-potere	urla ultrasoniche	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-fc-banshee	attiva	0.85			
+994	FC	Colonnello Hendry	causa	missili in Turchia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-fc-missili-turchia	attiva	0.85			
+996	DOFP	Sentinelle	contiene	DNA di Mystique	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-dofp-adattamento	attiva	0.909			
+1004	DOFP	Blink	ha-potere	portali	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-dofp-blink	attiva	0.85			
+1006	DOFP	Warpath	possiede	coltello bowie	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-dofp-warpath	attiva	0.903			
+1007	DOFP	Richard Nixon	causa	programma Sentinelle	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-dofp-nuovo-futuro	attiva	0.85			
+1008	DOFP	Parigi	avviene-a	accordi di pace	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-dofp-parigi	attiva	0.85			
+1011	APO	Nina	ha-potere	comunicare con gli animali	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-apo-nina	attiva	0.96			
+1013	APO	Angel	ha-potere	ali metalliche	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-apo-angel-ali	attiva	0.85			
+1018	APO	Ciclope	ha-potere	raggi dagli occhi	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-apo-scott	attiva	0.829			
+1022	APO	Hank McCoy	possiede	Sentinelle	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-apo-addestramento	attiva	0.85			
+1023	APO	En Sabah Nur	possiede	fattore rigenerante	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-apo-trasferimento	attiva	0.85			
+1026	XM1	Rogue	trasforma-in	fonte di energia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm1-magneto-rogue	attiva	0.85			
+1027	XM1	Sabretooth	ha-potere	sensi animaleschi	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-xm1-sabretooth-tratti	attiva	0.85			
+1029	XM1	Robert Kelly	scopre	mutazione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm1-kelly-fuga	attiva	0.85			
+1031	XM2	X-Jet	distrugge	caccia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-xm2-jet-salvato	attiva	0.85			
+1034	XM3	Worthington Labs	crea	inoculazione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-xm3-worthington	attiva	0.85			
+1040	FC	Xavier	distrugge	nave missilistica sovietica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-fc-nave	attiva	0.85			
+1046	DOFP	Bishop	appartiene-a	futuro	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3c-dofp-warpath	attiva	0.85			
+1049	DPH	Jean Grey	ha-potere	Telecinesi	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dph-jean-capacita	attiva	0.85			
+1050	DPH	Jean Grey	ha-potere	Telepatia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dph-jean-capacita	attiva	0.85			
+1053	DPH	Energia cosmica	causa	Danni allo Space Shuttle Endeavour	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-dph-shuttle	attiva	0.8			
+1054	DPH	Jean Grey	scopre	Il padre è vivo	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dph-jean-padre	attiva	0.839			
+1057	DPH	Jean Grey	distrugge	Elicotteri militari	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dph-lehnsherr	attiva	0.85			
+1058	DPH	Vuk	ha-ruolo	Leader dei D'Bari	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dph-vuk-nome	attiva	0.85			
+1059	DPH	D'Bari	ha-potere	Mutaforma	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-dph-vuk	attiva	0.85			
+1060	DPH	Kurt Wagner	ha-potere	Teletrasporto	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-dph-kurt	attiva	0.85			
+1061	DPH	Scott Summers	ha-potere	Raggi ottici concussivi	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dph-scott-raggi	attiva	0.868			
+1062	DPH	Ororo Munroe	ha-potere	Controllo del tempo atmosferico	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dph-ororo	attiva	0.918			
+1071	NM	Smiling Men	proviene-da	Paure di Illyana	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-nm-smiling	attiva	0.85			
+1076	NM	Dani Moonstar	scopre	Intenzioni di Reyes	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-nm-test-neurale	attiva	0.85			
+1078	NM	Rahne Sinclair	trasforma-in	Ibrido lupo-umano	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	d-nm-rahne	attiva	0.85			
+1082	DP1	Weasel	crea	Nome Deadpool	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dp1-agent-smith	attiva	0.85			
+1083	DP1	Colossus	ha-potere	Corpo di acciaio organico	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dp1-colossus-potere	attiva	0.818			
+1085	DP1	Wade Wilson	scopre	Francis	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	dp1-ajax	attiva	0.85			
+1087	DP1	Weasel	ha-ruolo	Barista	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dp1-weasel	attiva	0.85			
+1089	DP1	Stan Lee	appare-in	Presentatore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dp1-stan-lee	attiva	0.85			
+1091	DP2	Russell Collins	ha-potere	Controllo del fuoco	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dp2-russell	attiva	0.865			
+1094	DP2	Cable	possiede	Dispositivo temporale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dp2-salvati	attiva	0.85			
+1095	DP2	Wade Wilson	scopre	Visione di Vanessa	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dp2-visione	attiva	0.9			
+1097	DPW	Wade Wilson	possiede	Dispositivo di Cable	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dpw-dispositivo-2018	attiva	0.93			
+1099	DPW	Logan variante	ha-ruolo	Il peggior Wolverine	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3d-dpw-peggiore	attiva	0.85			
+1102	DPW	Cassandra Nova	ha-potere	Telecinesi	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dpw-cassandra-poteri	attiva	0.85			
+1103	DPW	Cassandra Nova	ha-potere	Telepatia	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dpw-cassandra-poteri	attiva	0.85			
+1105	DPW	Juggernaut	possiede	Elmo di Juggernaut	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dpw-elmo	attiva	0.85			
+1107	DPW	Cassandra Nova	causa	Distruzione di ogni linea temporale	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c6-dpw-piano	attiva	0.836			
+1109	WO	Victor Creed	ha-potere	Fattore di guarigione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3e-wo-guarigione-comune	attiva	0.933			
+1112	WO	Fred Dukes	ha-potere	Pelle invulnerabile	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3e-wo-dukes-corpo	attiva	0.85			
+1113	WO	Kayla Silverfox	ha-potere	Ipnosi tattile	bozza-staging	non-valutato	concetto-nuovo-potenziale	c6-wo-kayla	attiva	0.6			
+1116	WO	Weapon XI	ha-potere	Poteri di più mutanti	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3e-wo-weapon-xi-poteri	attiva	0.85			
+1121	WV2	Dottoressa Green	ha-potere	Tossine dalla bocca	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3e-wv2-green-potere	attiva	0.85			
+1123	WV2	Shingen Yashida	ha-potere	Abilità di kendo	bozza-staging	non-valutato	concetto-nuovo-potenziale	c6-wv2-villaggio	attiva	0.462			
+1125	LG	Logan	ha-potere	Fattore di guarigione	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3e-lg-adamantio-veleno	attiva	0.85			
+1127	LG	Logan	possiede	Limousine	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3e-lg-limousine	attiva	0.85			
+1131	LG	Logan	possiede	Levetiracetam	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-lg-levetiracetam	attiva	0.897			
+1133	LG	Eden	appare-in	Fumetto degli X-Men	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-lg-oklahoma	attiva	0.85			
+1144	BL	Nightstalkers	possiede	Munizioni sundog	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-bl-tr-sundog	attiva	0.85			
+1150	LG	Charles Xavier	causa	Convulsioni telepatiche	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-lg-crisi	attiva	0.85			
+1151	LG	Alkali-Transigen	crea	Colture modificate	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c5-lg-colture	attiva	0.85			
+1153	GR	Ghost Rider	ha-potere	Penance Stare	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-gr-gr12-nadya	attiva	0.85			
+1154	GR	Carter Slade	possiede	Contratto di San Venganza	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-gr-gr07-vanga	attiva	0.85			
+1155	GR	Carter Slade	ha-ruolo	Caretaker	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-gr-gr07-vanga	attiva	0.85			
+1156	GR	Johnny Blaze	possiede	Fucile a leva	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-gr-gr07-fucile	attiva	0.85			
+1162	FF	Doom	ha-potere	Elettricità	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ff-05-macchina	attiva	0.85			
+1165	FF	Johnny Storm	crea	Nomi in codice	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ff-05-nomi	attiva	0.85			
+1166	FF	Johnny Storm	sconfigge	Missile a ricerca di calore	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ff-05-missile	attiva	0.85			
+1168	FF	Silver Surfer	ha-potere	Energia cosmica	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-ff-ff07-pianeti	attiva	0.85			
+1170	FF	Franklin Storm	ha-ruolo	Direttore Baxter Foundation	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ff-15-franklin	attiva	0.9			
+1175	DDF	Daredevil	possiede	Bastone	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ddf-03-urich	attiva	0.85			
+1177	DDF	Elektra Natchios	possiede	Collana	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ddf-el-collana	attiva	0.85			
+1178	DDF	Stick	crea	Kimagure	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ddf-el-kimagure	attiva	0.85			
+1179	DDF	Mano	ha-ruolo	Sindacato di ninja mercenari	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-ddf-el-mano	attiva	0.949			
+1181	DDF	Matt Murdock	appare-in	Scena eliminata di Elektra	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-ddf-el-cameo	attiva	0.85			
+1183	HU	David Banner	distrugge	Reattore di Desert Base	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-hu-03-reattore	attiva	0.85			
+1185	HU	Glenn Talbot	controlla	Ricerca sui nanomed	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-hu-03-nanomed	attiva	0.85			
+1187	HU	Gammasfera	causa	Trasformazione di Bruce	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	w3f-hu-hu03-incubo	attiva	0.85			
+1189	HU	David Banner	ha-ruolo	Custode del laboratorio	sovrapposizione-priorita	non-valutato	concetto-nuovo-potenziale	c9-hu-03-custode	attiva	0.885			

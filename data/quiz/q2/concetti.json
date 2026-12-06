@@ -3,13 +3,17 @@
  "domande": 3371,
  "concetti_da_domande_distinti": 3326,
  "profili_totali": 542,
+ "profili_catalogo": 557,
+ "profili_nomi_distinti": 542,
+ "profili_nome_duplicato": 15,
  "profili_non_gia_risposte": 346,
  "giocabili_distinti": 3672,
  "per_stato_domande": {
-  "documentata": 2865,
-  "indicata": 391,
+  "documentata": 2867,
+  "indicata": 389,
   "verificata": 67,
   "catalogo": 3
  },
+ "note_profili": "profili_catalogo = record presenti nel catalogo; profili_nomi_distinti = nomi normalizzati unici (un nome presente in più record non è contato due volte nei concetti); i record con nome ripetuto sono elencati in data/quiz/q2/r28/r28_profili_duplicati.tsv",
  "metodo": "(opera, risposta corretta) per le domande + nomi dei profili non già risposte; esclusi generici; NON include i fatti non giocati"
 }

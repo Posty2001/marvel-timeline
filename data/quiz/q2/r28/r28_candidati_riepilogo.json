@@ -1,0 +1,21 @@
+{
+ "totale": 1192,
+ "per_classe": {
+  "lettura-fonte": 655,
+  "sovrapposizione-lessicale": 55,
+  "sovrapposizione-priorita": 421,
+  "sovrapposizione-manuale": 56,
+  "bozza-staging": 3,
+  "evidenza-insufficiente": 2
+ },
+ "lettura_fonte_per_stato": {
+  "passo-parziale-da-leggere": 118,
+  "passo-non-trovato": 527,
+  "passo-lessicale-da-leggere": 10
+ },
+ "sovrapposizioni_totali": 532,
+ "copertura_concetti": {
+  "concetto-nuovo-potenziale": 1192
+ },
+ "nota": "nessuna importazione; i passi sono candidati lessicali da leggere; le 3 bozze R08 restano staging"
+}

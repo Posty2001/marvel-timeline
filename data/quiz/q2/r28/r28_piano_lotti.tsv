@@ -1,0 +1,9 @@
+# lotto	gruppo	ambito	domande_pianificate	fonte	stato
+L0	prerequisiti	opere con <10 domande (colmare prima; INCLUSE nelle quote L1–L6, non aggiuntive)	126	quiz-raw acquisito (film/serie)	pronto
+L1	SER	quote R24 per opera del gruppo	300	quiz-raw acquisito: testo integrale per codice; riassunti episodio se presenti	pronto (dopo L0)
+L2	SPI	quote R24 per opera del gruppo	250	quiz-raw acquisito: testo integrale per codice; riassunti episodio se presenti	pronto (dopo L0)
+L3	XMN	quote R24 per opera del gruppo	250	quiz-raw acquisito: testo integrale per codice; riassunti episodio se presenti	pronto (dopo L0)
+L4	MCU	quote R24 per opera del gruppo	180	quiz-raw acquisito: testo integrale per codice; riassunti episodio se presenti	pronto (dopo L0)
+L5	ALT	quote R24 per opera del gruppo	170	quiz-raw acquisito: testo integrale per codice; riassunti episodio se presenti	pronto (dopo L0)
+L6	ANI	quote R24 per opera del gruppo	100	quiz-raw acquisito: testo integrale per codice; riassunti episodio se presenti	pronto (dopo L0)
+L7	FUM	35 argomenti fumetti (CF1–CF5)	350	NON acquisita: serve approvazione dell'utente per nuove fonti; nessuna fonte inventata	BLOCCATO (approvazione fonti)

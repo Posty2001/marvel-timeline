@@ -1,0 +1,31 @@
+# nome normalizzato	id profilo	gruppo (stesso nome in più record; nessuna unificazione automatica)
+adrian toomes	Q2P-MCU-32b3654f	MCU
+adrian toomes	Q2P-SPI-32b3654f	SPI
+betty ross	Q2P-MCU-ad56fcb0	MCU
+betty ross	Q2P-ALT-ad56fcb0	ALT
+bruce banner	Q2P-MCU-2beefc47	MCU
+bruce banner	Q2P-ALT-2beefc47	ALT
+doctor octopus	Q2P-MCU-54506033	MCU
+doctor octopus	Q2P-SPI-54506033	SPI
+elektra natchios	Q2P-ALT-af645447	ALT
+elektra natchios	Q2P-SER-af645447	SER
+frank castle	Q2P-SER-157a8e2a	SER
+frank castle	Q2P-ALT-157a8e2a	ALT
+jubilee	Q2P-ANI-a93e2b92	ANI
+jubilee	Q2P-XMN-a93e2b92	XMN
+matt murdock	Q2P-SER-7e8e187a	SER
+matt murdock	Q2P-ALT-7e8e187a	ALT
+maximus	Q2P-SER-0c6d0182	SER
+maximus	Q2P-ANI-0c6d0182	ANI
+peggy carter	Q2P-MCU-8e531135	MCU
+peggy carter	Q2P-SER-8e531135	SER
+phil coulson	Q2P-SER-cd79217c	SER
+phil coulson	Q2P-MCU-cd79217c	MCU
+rogue	Q2P-ANI-f232febd	ANI
+rogue	Q2P-XMN-f232febd	XMN
+stick	Q2P-ALT-946466f6	ALT
+stick	Q2P-SER-946466f6	SER
+thaddeus ross	Q2P-MCU-46b929af	MCU
+thaddeus ross	Q2P-ALT-46b929af	ALT
+wilson fisk	Q2P-SER-905f5f31	SER
+wilson fisk	Q2P-ALT-905f5f31	ALT

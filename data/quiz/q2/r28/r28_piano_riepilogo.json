@@ -1,0 +1,10 @@
+{
+ "giocabili_distinti_attuali": 3672,
+ "obiettivo": 5000,
+ "deficit": 1328,
+ "domande_pianificate": 1600,
+ "opere_sotto_10": 20,
+ "regola": "una domanda conta come concetto nuovo SOLO se (opera, risposta) è nuova; ricalcolare con quiz_q2_concetti.py dopo ogni lotto; la resa attesa NON è assunta",
+ "fumetti": "bloccati fino ad approvazione di nuove fonti",
+ "nuove_domande_prodotte": 0
+}

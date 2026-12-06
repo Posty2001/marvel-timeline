@@ -39,7 +39,7 @@
    "trasforma-in": 159,
    "uccide": 304
   },
-  "fonti_url": 2968,
+  "fonti_url": 2970,
   "id_emessi": 3648,
   "id_ritirati": 277,
   "per_diff": {
@@ -212,11 +212,12 @@
   },
   "per_verifica": {
    "catalogo": 3,
-   "documentata": 2895,
-   "indicata": 400,
+   "documentata": 2897,
+   "indicata": 398,
    "verificata": 73
   },
   "profili": 557,
+  "profili_nomi_distinti": 542,
   "scartati": 5,
   "staging": 0,
   "staging_per_gruppo": {}
