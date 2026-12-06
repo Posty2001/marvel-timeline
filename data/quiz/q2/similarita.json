@@ -1,42 +1,9 @@
 {
  "schema": 1,
- "accettate_distinte": 79,
- "domande": 3373,
+ "accettate_distinte": 80,
+ "domande": 3371,
  "A_esatti": [],
- "B_semantici": [
-  {
-   "a": "Q2-MCU-64283b0d",
-   "b": "Q2-MCU-436f38a9",
-   "s": 0.74,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-MCU-9f82c95c",
-   "b": "Q2-MCU-97e90564",
-   "s": 0.83,
-   "ans": false,
-   "stessa_opera": false,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-MCU-97e90564",
-   "b": "Q2-MCU-1592ff31",
-   "s": 0.7,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-XMN-f53315d8",
-   "b": "Q2-XMN-9e894120",
-   "s": 0.71,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  }
- ],
+ "B_semantici": [],
  "C_concettuali": [],
  "D_concentrazione": {
   "risposte_ripetute": [
@@ -202,7 +169,7 @@
  "sintesi": {
   "A": 0,
   "B_bloccanti": 0,
-  "B_dubbi": 4,
+  "B_dubbi": 0,
   "C": 0,
   "E": 0
  }

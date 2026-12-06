@@ -1,0 +1,9 @@
+# oggetto	stato	analisi	esito
+th2-loki-help ~ c1-th2-secret-portal	coppia B 0,74	duplicato semantico (stesso fatto e passo)	th2-loki-help ritirata (indicata); resta c1 (documentata)
+am1-post ~ amw-post	coppia B 0,83	film diversi (Ant-Man vs Ant-Man and the Wasp)	distinte (nessuna azione)
+amw-post ~ c3-amw-polvere	coppia B 0,70	duplicato semantico (stessa scena)	amw-post ritirata (indicata); resta c3 (documentata)
+wv2-silver ~ w3e-wv2-natura-armatura	coppia B 0,71	sfaccettature distinte (chi muove / come è costruita)	distinte, accettata in similarita_ok.tsv
+R12 th2-loki-help RITIRA	sospesa	confermata dall’analisi semantica	applicata (R27)
+R12 amw-post RITIRA	sospesa	confermata dall’analisi semantica	applicata (R27)
+R12 wv2-silver RITIRA	sospesa	NON confermata: non è duplicato semantico	non applicata, resta in catalogo (indicata)
+R12 w3e-bl-ii-familiari EX	sospesa	fonte BL2: Kounen e Scud sono «familiars»; BL Trinity: «human familiar»; la spiegazione attuale è già coerente	nessuna modifica necessaria

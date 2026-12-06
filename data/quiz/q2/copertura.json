@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "dim_src": {
-  "inferita": 1091,
+  "inferita": 1089,
   "esplicita": 2282
  },
  "dimensioni": [
@@ -89,12 +89,12 @@
   "AMW": {
    "titolo": "Ant-Man and the Wasp",
    "gruppo": "MCU",
-   "tot": 24,
+   "tot": 23,
    "dim": {
     "pe": 2,
     "ev": 14,
-    "sc": 2,
     "mo": 3,
+    "sc": 1,
     "ar": 1,
     "po": 1,
     "co": 1
@@ -287,12 +287,12 @@
   "AV2": {
    "titolo": "Avengers: Age of Ultron",
    "gruppo": "MCU",
-   "tot": 40,
+   "tot": 39,
    "dim": {
     "ar": 2,
     "cu": 1,
     "pe": 8,
-    "ev": 17,
+    "ev": 16,
     "lu": 5,
     "co": 3,
     "sc": 1,
@@ -397,7 +397,7 @@
   "BP": {
    "titolo": "Black Panther",
    "gruppo": "MCU",
-   "tot": 36,
+   "tot": 38,
    "dim": {
     "lu": 2,
     "pe": 3,
@@ -408,7 +408,7 @@
     "mo": 2,
     "sc": 2,
     "ar": 1,
-    "re": 2
+    "re": 4
    },
    "vuote": [
     "po",
@@ -419,7 +419,7 @@
   "BW": {
    "titolo": "Black Widow",
    "gruppo": "MCU",
-   "tot": 31,
+   "tot": 32,
    "dim": {
     "pe": 5,
     "tr": 1,
@@ -428,7 +428,7 @@
     "lu": 3,
     "ev": 13,
     "co": 2,
-    "re": 1,
+    "re": 2,
     "ar": 1
    },
    "vuote": [
@@ -617,16 +617,16 @@
   "CW": {
    "titolo": "Captain America: Civil War",
    "gruppo": "MCU",
-   "tot": 41,
+   "tot": 38,
    "dim": {
     "tr": 3,
     "pe": 7,
     "cl": 1,
-    "ev": 17,
+    "ev": 16,
     "ba": 2,
     "lu": 4,
     "co": 2,
-    "re": 5
+    "re": 3
    },
    "vuote": [
     "sc",
@@ -683,7 +683,7 @@
   "DOFP": {
    "titolo": "X-Men: Giorni di un futuro passato",
    "gruppo": "XMN",
-   "tot": 48,
+   "tot": 47,
    "dim": {
     "ba": 1,
     "co": 1,
@@ -694,11 +694,11 @@
     "ev": 16,
     "ar": 6,
     "po": 6,
-    "sc": 1,
-    "re": 1
+    "sc": 1
    },
    "vuote": [
     "tr",
+    "re",
     "cl"
    ]
   },
@@ -924,7 +924,7 @@
   "FFH": {
    "titolo": "Spider-Man: Far From Home",
    "gruppo": "MCU",
-   "tot": 26,
+   "tot": 27,
    "dim": {
     "pe": 2,
     "tr": 1,
@@ -932,10 +932,10 @@
     "lu": 2,
     "sc": 1,
     "mo": 4,
-    "ar": 1
+    "ar": 1,
+    "re": 1
    },
    "vuote": [
-    "re",
     "ba",
     "po",
     "co",
@@ -1078,11 +1078,11 @@
   "HC": {
    "titolo": "Spider-Man: Homecoming",
    "gruppo": "MCU",
-   "tot": 31,
+   "tot": 32,
    "dim": {
     "pe": 6,
     "cu": 1,
-    "ev": 16,
+    "ev": 17,
     "tr": 1,
     "sc": 1,
     "lu": 3,
@@ -1188,7 +1188,7 @@
   "IM1": {
    "titolo": "Iron Man",
    "gruppo": "MCU",
-   "tot": 45,
+   "tot": 44,
    "dim": {
     "ev": 13,
     "lu": 2,
@@ -1200,7 +1200,7 @@
     "sc": 2,
     "cu": 4,
     "mo": 5,
-    "re": 3
+    "re": 2
    },
    "vuote": [
     "po",
@@ -1210,13 +1210,13 @@
   "IM2": {
    "titolo": "Iron Man 2",
    "gruppo": "MCU",
-   "tot": 30,
+   "tot": 29,
    "dim": {
     "ev": 10,
     "cu": 3,
     "pe": 3,
     "mo": 5,
-    "re": 2,
+    "re": 1,
     "ar": 3,
     "ba": 2,
     "lu": 2
@@ -1980,12 +1980,12 @@
   "TH2": {
    "titolo": "Thor: The Dark World",
    "gruppo": "MCU",
-   "tot": 29,
+   "tot": 28,
    "dim": {
     "pe": 4,
     "ar": 1,
     "co": 4,
-    "mo": 5,
+    "mo": 4,
     "sc": 1,
     "cu": 1,
     "ba": 4,
@@ -2134,9 +2134,9 @@
   "WO": {
    "titolo": "X-Men le origini: Wolverine",
    "gruppo": "XMN",
-   "tot": 45,
+   "tot": 46,
    "dim": {
-    "re": 2,
+    "re": 3,
     "tr": 5,
     "co": 11,
     "ba": 3,
@@ -2156,15 +2156,15 @@
   "WV": {
    "titolo": "WandaVision",
    "gruppo": "MCU",
-   "tot": 5,
+   "tot": 6,
    "dim": {
     "lu": 1,
     "cl": 1,
-    "pe": 3
+    "pe": 3,
+    "ev": 1
    },
    "vuote": [
     "tr",
-    "ev",
     "sc",
     "mo",
     "re",

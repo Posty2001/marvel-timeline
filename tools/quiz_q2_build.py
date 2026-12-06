@@ -75,8 +75,8 @@ def parse_questions(works, errs, dirs=('src', 'src_doc', 'src_gen')):
     return qs
 
 REV_RIT = {}
-def apply_revisioni(qs, errs):
-    """Revisione editoriale tracciata (data/quiz/q2/revisioni.tsv): chiave¦RITIRA¦motivo | chiave¦OPZ¦corretta¦e1¦e2¦e3[¦spiegazione] | chiave¦Q¦nuova domanda | chiave¦EX¦nuova spiegazione | chiave¦DIFF¦1-4.
+def apply_revisioni(qs, errs, works=None):
+    """Revisione editoriale tracciata (data/quiz/q2/revisioni.tsv): chiave¦RITIRA¦motivo | chiave¦OPZ¦corretta¦e1¦e2¦e3[¦spiegazione] | chiave¦Q¦nuova domanda | chiave¦EX¦nuova spiegazione | chiave¦DIFF¦1-4 | chiave¦OPERA¦codice¦motivo (riassegna l'opera di classificazione: risposta, ID e stato di verifica invariati).
     I sorgenti non vengono riscritti; la chiave (e quindi l'ID) resta invariata. Le ritirate finiscono nel registro ID (mai cancellate)."""
     p = os.path.join(D, 'revisioni.tsv'); by = {x['k']: x for x in qs}
     if not os.path.exists(p): return qs
@@ -93,6 +93,9 @@ def apply_revisioni(qs, errs):
         elif op == 'Q': x['q'] = f[2].strip()
         elif op == 'EX' and 10 <= len(f[2].strip()) <= 400: x['ex'] = f[2].strip()
         elif op == 'DIFF' and re.fullmatch(r'[1-4]', f[2].strip()): x['d'] = int(f[2])
+        elif op == 'OPERA':
+            if works is not None and f[2].strip() not in works: errs.append(loc + ' opera sconosciuta ' + f[2]); continue
+            x['w'] = f[2].strip()
         else: errs.append(loc + ' operazione ' + op)
         x['rev'] = True
     return [x for x in qs if x['k'] not in REV_RIT]
@@ -135,7 +138,7 @@ def load_ver():
 
 def build(write=False):
     errs = []; works = load_works(); idx = wiki_index(); fm = fonti_map(works, idx); load_ver(); load_frev(); leg = legacy_questions()
-    qs = dedup(apply_revisioni(parse_questions(works, errs), errs), errs, leg)
+    qs = dedup(apply_revisioni(parse_questions(works, errs), errs, works), errs, leg)
     # STAGING (non verificate, basate sulla conoscenza delle opere): mai nel pool ufficiale prima della revisione; deduplicate contro il pool
     serr = []; stg = parse_questions(works, serr, dirs=('staging',)); poolk = {x['k'] for x in qs}; poolt = [(toks(x['q']), norm(x['opts'][0])) for x in qs]
     stg_ok = []

@@ -5521,8 +5521,8 @@
 },
 "Q2-MCU-64283b0d": {
 "k": "th2-loki-help",
-"motivo": "",
-"stato": "attiva"
+"motivo": "R27: duplicato semantico di c1-th2-secret-portal (stesso fatto e stesso passo TH2: Loki conosce il portale segreto verso Svartalfheim; resta la documentata)",
+"stato": "ritirata"
 },
 "Q2-MCU-647af6d0": {
 "k": "tb-bob",
@@ -6926,8 +6926,8 @@
 },
 "Q2-MCU-97e90564": {
 "k": "amw-post",
-"motivo": "",
-"stato": "attiva"
+"motivo": "R27: duplicato semantico di c3-amw-polvere (stessa scena a metà titoli di «Ant-Man and the Wasp»: Hank, Hope e Janet si dissolvono; resta la documentata)",
+"stato": "ritirata"
 },
 "Q2-MCU-97ffbfc2": {
 "k": "c4-bw-antidoto-vedove",

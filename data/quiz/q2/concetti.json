@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "domande": 3373,
- "concetti_da_domande_distinti": 3331,
+ "domande": 3371,
+ "concetti_da_domande_distinti": 3326,
  "profili_totali": 542,
  "profili_non_gia_risposte": 346,
- "giocabili_distinti": 3677,
+ "giocabili_distinti": 3672,
  "per_stato_domande": {
-  "documentata": 2849,
-  "indicata": 411,
-  "verificata": 68,
+  "documentata": 2865,
+  "indicata": 391,
+  "verificata": 67,
   "catalogo": 3
  },
  "metodo": "(opera, risposta corretta) per le domande + nomi dei profili non già risposte; esclusi generici; NON include i fatti non giocati"
