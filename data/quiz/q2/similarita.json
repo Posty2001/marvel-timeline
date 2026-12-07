@@ -1,21 +1,13 @@
 {
  "schema": 1,
- "accettate_distinte": 80,
- "domande": 4069,
+ "accettate_distinte": 79,
+ "domande": 4791,
  "A_esatti": [],
  "B_semantici": [
   {
    "a": "Q2-ALT-ce79d234",
    "b": "Q2-ALT-5d4525e3",
-   "s": 0.78,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-ALT-7b4d414e",
-   "b": "Q2-ALT-bd5fd471",
-   "s": 0.79,
+   "s": 0.77,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -23,72 +15,16 @@
   {
    "a": "Q2-ALT-cf5fd559",
    "b": "Q2-ALT-aaaf01c3",
-   "s": 0.73,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-ALT-546bcc53",
-   "b": "Q2-ALT-13621d0c",
-   "s": 0.83,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-ALT-4ed99898",
-   "b": "Q2-ALT-f5c4fdb4",
-   "s": 0.8,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-ALT-0fdd79c3",
-   "b": "Q2-ALT-35d3e08a",
-   "s": 0.82,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-ALT-bd5fd471",
-   "b": "Q2-ALT-d1b5634a",
-   "s": 0.81,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-ALT-723aa204",
-   "b": "Q2-ALT-69837e78",
    "s": 0.72,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
   },
   {
-   "a": "Q2-ALT-f9802f50",
-   "b": "Q2-ALT-ec461853",
-   "s": 0.91,
+   "a": "Q2-ALT-691f19ed",
+   "b": "Q2-ALT-9211c385",
+   "s": 0.7,
    "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-ALT-24eb6885",
-   "b": "Q2-ALT-1b28cfff",
-   "s": 0.78,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-ALT-3da6d909",
-   "b": "Q2-ALT-8a218fd2",
-   "s": 0.73,
-   "ans": true,
    "stessa_opera": true,
    "livello": "dubbio"
   },
@@ -101,27 +37,19 @@
    "livello": "dubbio"
   },
   {
-   "a": "Q2-ANI-f6256f91",
-   "b": "Q2-ANI-cb0641a2",
-   "s": 0.73,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-ANI-c508c9d7",
-   "b": "Q2-ANI-98eb523b",
-   "s": 0.79,
-   "ans": true,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
    "a": "Q2-ANI-ef4a1880",
    "b": "Q2-ANI-45b20888",
-   "s": 0.76,
+   "s": 0.75,
    "ans": false,
    "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-ANI-fe847179",
+   "b": "Q2-XMN-17fee592",
+   "s": 0.77,
+   "ans": false,
+   "stessa_opera": false,
    "livello": "dubbio"
   },
   {
@@ -135,7 +63,7 @@
   {
    "a": "Q2-FUM-24ca5c04",
    "b": "Q2-FUM-d9fd79a2",
-   "s": 0.75,
+   "s": 0.74,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -143,7 +71,7 @@
   {
    "a": "Q2-FUM-f6c50f76",
    "b": "Q2-FUM-82117bf6",
-   "s": 0.78,
+   "s": 0.77,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -173,6 +101,14 @@
    "livello": "dubbio"
   },
   {
+   "a": "Q2-FUM-3b50b58d",
+   "b": "Q2-SPI-66eef3b5",
+   "s": 0.73,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
    "a": "Q2-MCU-aae11ae6",
    "b": "Q2-MCU-6562d15e",
    "s": 0.72,
@@ -181,9 +117,17 @@
    "livello": "dubbio"
   },
   {
+   "a": "Q2-MCU-3184f14b",
+   "b": "Q2-MCU-105596cb",
+   "s": 0.7,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
    "a": "Q2-MCU-fe6a28dd",
    "b": "Q2-MCU-78a3c50d",
-   "s": 0.73,
+   "s": 0.72,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -191,7 +135,7 @@
   {
    "a": "Q2-MCU-09959715",
    "b": "Q2-MCU-529728db",
-   "s": 0.74,
+   "s": 0.72,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -215,7 +159,7 @@
   {
    "a": "Q2-MCU-dd317983",
    "b": "Q2-MCU-e828c4f3",
-   "s": 0.73,
+   "s": 0.74,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -223,7 +167,7 @@
   {
    "a": "Q2-MCU-dd317983",
    "b": "Q2-MCU-6439867d",
-   "s": 0.73,
+   "s": 0.74,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -231,7 +175,7 @@
   {
    "a": "Q2-MCU-dd317983",
    "b": "Q2-MCU-2f2e0069",
-   "s": 0.84,
+   "s": 0.85,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -247,7 +191,7 @@
   {
    "a": "Q2-MCU-4b3756de",
    "b": "Q2-MCU-7b042f71",
-   "s": 0.74,
+   "s": 0.75,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -271,7 +215,7 @@
   {
    "a": "Q2-MCU-f5eed40a",
    "b": "Q2-MCU-57b3cbb1",
-   "s": 0.74,
+   "s": 0.75,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -319,7 +263,7 @@
   {
    "a": "Q2-MCU-140c0cb1",
    "b": "Q2-MCU-43ce368d",
-   "s": 0.73,
+   "s": 0.74,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -327,7 +271,7 @@
   {
    "a": "Q2-MCU-140c0cb1",
    "b": "Q2-MCU-ed37752b",
-   "s": 0.77,
+   "s": 0.76,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -343,22 +287,6 @@
   {
    "a": "Q2-MCU-085f8f5d",
    "b": "Q2-MCU-9c5c60b2",
-   "s": 0.72,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-MCU-b38aec0f",
-   "b": "Q2-MCU-47f5dd7c",
-   "s": 0.74,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-MCU-b38aec0f",
-   "b": "Q2-MCU-e1a8f644",
    "s": 0.71,
    "ans": false,
    "stessa_opera": true,
@@ -366,8 +294,32 @@
   },
   {
    "a": "Q2-MCU-b38aec0f",
-   "b": "Q2-MCU-926ad276",
+   "b": "Q2-MCU-47f5dd7c",
+   "s": 0.75,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-b38aec0f",
+   "b": "Q2-MCU-e1a8f644",
    "s": 0.73,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-b38aec0f",
+   "b": "Q2-MCU-926ad276",
+   "s": 0.74,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-47f5dd7c",
+   "b": "Q2-MCU-e1a8f644",
+   "s": 0.71,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -376,6 +328,14 @@
    "a": "Q2-MCU-47f5dd7c",
    "b": "Q2-MCU-926ad276",
    "s": 0.72,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-MCU-e1a8f644",
+   "b": "Q2-MCU-926ad276",
+   "s": 0.7,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -423,7 +383,7 @@
   {
    "a": "Q2-MCU-14178090",
    "b": "Q2-MCU-6219124b",
-   "s": 0.86,
+   "s": 0.87,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -439,7 +399,7 @@
   {
    "a": "Q2-MCU-ebc7f54e",
    "b": "Q2-MCU-6219124b",
-   "s": 0.74,
+   "s": 0.75,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -511,7 +471,7 @@
   {
    "a": "Q2-MCU-e828c4f3",
    "b": "Q2-MCU-2f2e0069",
-   "s": 0.76,
+   "s": 0.75,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -519,7 +479,7 @@
   {
    "a": "Q2-MCU-6439867d",
    "b": "Q2-MCU-2f2e0069",
-   "s": 0.76,
+   "s": 0.75,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -535,7 +495,7 @@
   {
    "a": "Q2-MCU-147e7fdc",
    "b": "Q2-MCU-43784948",
-   "s": 0.81,
+   "s": 0.83,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -575,7 +535,7 @@
   {
    "a": "Q2-MCU-c82a93db",
    "b": "Q2-MCU-12b24760",
-   "s": 0.8,
+   "s": 0.79,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -583,7 +543,7 @@
   {
    "a": "Q2-MCU-c82a93db",
    "b": "Q2-MCU-f9398166",
-   "s": 0.76,
+   "s": 0.75,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -591,7 +551,7 @@
   {
    "a": "Q2-MCU-12b24760",
    "b": "Q2-MCU-f9398166",
-   "s": 0.74,
+   "s": 0.73,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -607,7 +567,7 @@
   {
    "a": "Q2-MCU-3b688c89",
    "b": "Q2-MCU-3afa8bb1",
-   "s": 0.74,
+   "s": 0.75,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -621,41 +581,33 @@
    "livello": "dubbio"
   },
   {
-   "a": "Q2-SER-861c3145",
-   "b": "Q2-SER-7eeb3495",
-   "s": 0.85,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-SER-e4aa4b8e",
-   "b": "Q2-SER-67221259",
+   "a": "Q2-SER-56bd5401",
+   "b": "Q2-SER-bb770b23",
    "s": 0.73,
    "ans": false,
-   "stessa_opera": true,
+   "stessa_opera": false,
    "livello": "dubbio"
   },
   {
-   "a": "Q2-SER-5fc88b69",
-   "b": "Q2-SER-bb389c5b",
-   "s": 0.87,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-SER-f1e3b40f",
-   "b": "Q2-SER-80185fc7",
+   "a": "Q2-SER-d6356842",
+   "b": "Q2-SER-11401d10",
    "s": 0.71,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
   },
   {
-   "a": "Q2-SPI-5c529299",
-   "b": "Q2-SPI-ae7797e6",
-   "s": 0.87,
+   "a": "Q2-SER-6cd3d332",
+   "b": "Q2-SER-2c940859",
+   "s": 0.81,
+   "ans": false,
+   "stessa_opera": true,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SER-30eadfde",
+   "b": "Q2-SER-95fb1989",
+   "s": 0.74,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -663,7 +615,7 @@
   {
    "a": "Q2-SPI-13f893e2",
    "b": "Q2-SPI-6c440344",
-   "s": 0.81,
+   "s": 0.8,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -671,47 +623,7 @@
   {
    "a": "Q2-SPI-3223b298",
    "b": "Q2-SPI-f2691f4d",
-   "s": 0.71,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-SPI-b8c04654",
-   "b": "Q2-SPI-a86e8722",
-   "s": 0.7,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-SPI-fb529965",
-   "b": "Q2-SPI-8e7e0c22",
-   "s": 0.81,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-SPI-fb529965",
-   "b": "Q2-SPI-fc37eb12",
-   "s": 0.78,
-   "ans": false,
-   "stessa_opera": false,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-SPI-ea5ed74a",
-   "b": "Q2-SPI-0b6b439e",
-   "s": 0.73,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-SPI-64c9355f",
-   "b": "Q2-SPI-66eef3b5",
-   "s": 0.95,
+   "s": 0.72,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -749,6 +661,38 @@
    "livello": "dubbio"
   },
   {
+   "a": "Q2-SPI-9d489e4f",
+   "b": "Q2-SPI-5ed461d3",
+   "s": 0.7,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-e9a5e986",
+   "b": "Q2-XMN-34e49b90",
+   "s": 0.77,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-80642fd1",
+   "b": "Q2-SPI-5d05070a",
+   "s": 0.75,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
+   "a": "Q2-SPI-2f90304c",
+   "b": "Q2-XMN-34e49b90",
+   "s": 0.78,
+   "ans": false,
+   "stessa_opera": false,
+   "livello": "dubbio"
+  },
+  {
    "a": "Q2-SPI-ff6bad5e",
    "b": "Q2-SPI-e1f33bbb",
    "s": 0.71,
@@ -781,17 +725,9 @@
    "livello": "dubbio"
   },
   {
-   "a": "Q2-XMN-d7d7ea8f",
-   "b": "Q2-XMN-60addab8",
-   "s": 0.83,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
    "a": "Q2-XMN-c6e1391a",
    "b": "Q2-XMN-94b12c69",
-   "s": 0.74,
+   "s": 0.73,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -799,79 +735,47 @@
   {
    "a": "Q2-XMN-2e65437f",
    "b": "Q2-XMN-67cef8c4",
-   "s": 0.71,
+   "s": 0.72,
    "ans": true,
    "stessa_opera": true,
    "livello": "dubbio"
   },
   {
-   "a": "Q2-XMN-42cb001f",
-   "b": "Q2-XMN-8aded778",
-   "s": 0.81,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-XMN-1e47c311",
-   "b": "Q2-XMN-16011147",
-   "s": 0.8,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
    "a": "Q2-XMN-1e47c311",
    "b": "Q2-XMN-71cf9e57",
-   "s": 0.72,
+   "s": 0.74,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
   },
   {
-   "a": "Q2-XMN-0b312291",
-   "b": "Q2-XMN-69216451",
-   "s": 0.88,
+   "a": "Q2-XMN-f553a83b",
+   "b": "Q2-XMN-f41cf72f",
+   "s": 0.71,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
   },
   {
-   "a": "Q2-XMN-e735336a",
-   "b": "Q2-XMN-aced3885",
-   "s": 0.77,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-XMN-16011147",
-   "b": "Q2-XMN-71cf9e57",
-   "s": 0.76,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-XMN-0842c842",
-   "b": "Q2-XMN-43302938",
+   "a": "Q2-XMN-0b412794",
+   "b": "Q2-XMN-b0a2d9b5",
    "s": 1.0,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
   },
   {
-   "a": "Q2-XMN-001d1e13",
-   "b": "Q2-XMN-1a5bdcef",
-   "s": 0.91,
+   "a": "Q2-XMN-ff4253bc",
+   "b": "Q2-XMN-1b669ef4",
+   "s": 0.87,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
   },
   {
-   "a": "Q2-XMN-08e1dc00",
-   "b": "Q2-XMN-856053c3",
-   "s": 0.82,
+   "a": "Q2-XMN-84428c52",
+   "b": "Q2-XMN-58755e44",
+   "s": 0.81,
    "ans": false,
    "stessa_opera": true,
    "livello": "dubbio"
@@ -881,21 +785,21 @@
   {
    "a": "Q2-ANI-afabf269",
    "b": "Q2-MCU-3d037c01",
-   "s": 0.62,
+   "s": 0.63,
    "ans": true,
    "stessa_opera": false
   },
   {
    "a": "Q2-FUM-48fddde6",
    "b": "Q2-FUM-f6c50f76",
-   "s": 0.64,
+   "s": 0.65,
    "ans": true,
    "stessa_opera": false
   },
   {
    "a": "Q2-FUM-5635c886",
    "b": "Q2-MCU-db54c575",
-   "s": 0.61,
+   "s": 0.6,
    "ans": true,
    "stessa_opera": false
   },
@@ -916,7 +820,7 @@
   {
    "a": "Q2-MCU-31d70505",
    "b": "Q2-MCU-e828c4f3",
-   "s": 0.81,
+   "s": 0.8,
    "ans": true,
    "stessa_opera": false
   },
@@ -958,14 +862,14 @@
   {
    "a": "Q2-MCU-62bb83a9",
    "b": "Q2-SER-5811bfa7",
-   "s": 0.67,
+   "s": 0.68,
    "ans": true,
    "stessa_opera": false
   },
   {
    "a": "Q2-MCU-3cd4ea96",
    "b": "Q2-SER-e47156fa",
-   "s": 0.78,
+   "s": 0.77,
    "ans": true,
    "stessa_opera": false
   },
@@ -979,14 +883,14 @@
   {
    "a": "Q2-MCU-921dd5f6",
    "b": "Q2-MCU-61698dc9",
-   "s": 0.8,
+   "s": 0.81,
    "ans": true,
    "stessa_opera": false
   },
   {
    "a": "Q2-MCU-140c0cb1",
    "b": "Q2-MCU-451bd4f3",
-   "s": 0.84,
+   "s": 0.83,
    "ans": true,
    "stessa_opera": false
   },
@@ -1007,21 +911,21 @@
   {
    "a": "Q2-MCU-47f5dd7c",
    "b": "Q2-MCU-6857cafa",
-   "s": 0.68,
+   "s": 0.67,
    "ans": true,
    "stessa_opera": false
   },
   {
    "a": "Q2-MCU-47f5dd7c",
    "b": "Q2-MCU-1997d2bf",
-   "s": 0.63,
+   "s": 0.62,
    "ans": true,
    "stessa_opera": false
   },
   {
    "a": "Q2-MCU-272c895c",
    "b": "Q2-MCU-61698dc9",
-   "s": 0.84,
+   "s": 0.85,
    "ans": true,
    "stessa_opera": false
   },
@@ -1035,7 +939,7 @@
   {
    "a": "Q2-MCU-3508f987",
    "b": "Q2-MCU-7e08f3d7",
-   "s": 0.63,
+   "s": 0.64,
    "ans": true,
    "stessa_opera": false
   },
@@ -1061,9 +965,9 @@
    "stessa_opera": false
   },
   {
-   "a": "Q2-XMN-78e303f5",
-   "b": "Q2-XMN-4c2bc250",
-   "s": 0.87,
+   "a": "Q2-MCU-2df53a68",
+   "b": "Q2-SPI-5ed461d3",
+   "s": 0.7,
    "ans": true,
    "stessa_opera": false
   },
@@ -1086,14 +990,22 @@
   "risposte_ripetute": [
    [
     "magneto",
-    8
+    10
+   ],
+   [
+    "wolverine",
+    7
+   ],
+   [
+    "thor",
+    6
    ],
    [
     "doctor octopus",
     5
    ],
    [
-    "thor",
+    "falcon",
     5
    ],
    [
@@ -1109,11 +1021,7 @@
     4
    ],
    [
-    "wolverine",
-    4
-   ],
-   [
-    "falcon",
+    "norman osborn",
     4
    ],
    [
@@ -1139,32 +1047,28 @@
    [
     "hank mccoy",
     4
-   ],
-   [
-    "colossus",
-    4
    ]
   ],
   "entita_frequenti": [
    [
     "SPI:Spider",
-    125
-   ],
-   [
-    "XMN:Logan",
-    113
+    147
    ],
    [
     "SPI:Man",
-    108
+    123
+   ],
+   [
+    "XMN:Logan",
+    120
    ],
    [
     "SPI:Peter",
-    93
+    107
    ],
    [
     "ALT:Blade",
-    89
+    90
    ],
    [
     "MCU:Thor",
@@ -1172,81 +1076,101 @@
    ],
    [
     "XMN:Wade",
-    74
+    79
    ],
    [
     "ALT:Fantastic Four",
-    73
+    71
    ],
    [
     "XMN:Men",
-    61
-   ],
-   [
-    "MCU:Peter",
-    53
+    66
    ],
    [
     "SPI:Venom",
-    52
+    57
+   ],
+   [
+    "MCU:Peter",
+    56
    ],
    [
     "XMN:Xavier",
-    50
+    52
+   ],
+   [
+    "ANI:Man",
+    49
    ],
    [
     "ALT:Ghost Rider",
-    41
+    43
    ],
    [
-    "MCU:Iron Man",
-    39
-   ],
-   [
-    "MCU:Tony",
-    39
+    "XMN:Deadpool",
+    42
    ]
   ],
   "opere_sbilanciate": [
    [
-    "AS",
-    93
-   ],
-   [
-    "DD",
-    92
-   ],
-   [
-    "BL",
-    90
-   ],
-   [
-    "FF",
-    87
+    "AN2",
+    114
    ],
    [
     "SX",
-    86
+    113
    ],
    [
-    "AX",
-    68
+    "AS",
+    105
    ],
    [
-    "CF1",
-    67
+    "DD",
+    99
    ],
    [
-    "DDF",
-    64
+    "AN1",
+    96
+   ],
+   [
+    "BL",
+    92
+   ],
+   [
+    "CF4",
+    92
+   ],
+   [
+    "FF",
+    90
    ]
   ]
  },
  "E_inverse": [
   {
+   "a": "Q2-ALT-85c5d0c8",
+   "b": "Q2-ALT-c23f1f60",
+   "opera": "GR"
+  },
+  {
    "a": "Q2-MCU-f5eed40a",
    "b": "Q2-MCU-57b3cbb1",
    "opera": "RAG"
+  },
+  {
+   "a": "Q2-MCU-e5eab368",
+   "b": "Q2-MCU-000cf0f5",
+   "opera": "AAA"
+  },
+  {
+   "a": "Q2-SER-d721f48a",
+   "b": "Q2-SER-f07ac7ec",
+   "opera": "AC"
+  },
+  {
+   "a": "Q2-SPI-924809fe",
+   "b": "Q2-SPI-f862bac2",
+   "opera": "SPX"
   },
   {
    "a": "Q2-XMN-dc36e71d",
@@ -1254,22 +1178,7 @@
    "opera": "DPH"
   },
   {
-   "a": "Q2-XMN-b93d0008",
-   "b": "Q2-XMN-aa5b01d8",
-   "opera": "DPH"
-  },
-  {
    "a": "Q2-XMN-1e47c311",
-   "b": "Q2-XMN-16011147",
-   "opera": "APO"
-  },
-  {
-   "a": "Q2-XMN-1e47c311",
-   "b": "Q2-XMN-71cf9e57",
-   "opera": "APO"
-  },
-  {
-   "a": "Q2-XMN-16011147",
    "b": "Q2-XMN-71cf9e57",
    "opera": "APO"
   }
@@ -1277,8 +1186,8 @@
  "sintesi": {
   "A": 0,
   "B_bloccanti": 0,
-  "B_dubbi": 109,
+  "B_dubbi": 97,
   "C": 29,
-  "E": 6
+  "E": 7
  }
 }

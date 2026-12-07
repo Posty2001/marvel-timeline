@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "dim_src": {
-  "esplicita": 2981,
+  "esplicita": 3703,
   "inferita": 1088
  },
  "dimensioni": [
@@ -23,13 +23,13 @@
   "AAA": {
    "titolo": "Agatha All Along",
    "gruppo": "MCU",
-   "tot": 14,
+   "tot": 29,
    "dim": {
     "cl": 1,
     "lu": 1,
     "mo": 1,
     "re": 3,
-    "ev": 3,
+    "ev": 18,
     "pe": 5
    },
    "vuote": [
@@ -45,13 +45,13 @@
   "AC": {
    "titolo": "Agent Carter / The Defenders",
    "gruppo": "SER",
-   "tot": 36,
+   "tot": 46,
    "dim": {
     "lu": 4,
-    "ev": 10,
-    "re": 2,
+    "ev": 14,
     "pe": 8,
     "mo": 4,
+    "re": 8,
     "cl": 1,
     "tr": 1,
     "po": 2,
@@ -111,11 +111,11 @@
   "AN1": {
    "titolo": "X-Men: The Animated Series e X-Men '97",
    "gruppo": "ANI",
-   "tot": 64,
+   "tot": 96,
    "dim": {
     "mo": 11,
-    "ev": 20,
-    "re": 7,
+    "ev": 30,
+    "re": 29,
     "lu": 8,
     "cl": 1,
     "tr": 1,
@@ -133,13 +133,13 @@
   "AN2": {
    "titolo": "Spider-Man animato (serie)",
    "gruppo": "ANI",
-   "tot": 62,
+   "tot": 114,
    "dim": {
-    "ev": 17,
-    "re": 9,
-    "pe": 16,
-    "lu": 3,
-    "mo": 7,
+    "ev": 47,
+    "re": 32,
+    "pe": 15,
+    "lu": 4,
+    "mo": 6,
     "po": 4,
     "co": 1,
     "ar": 4,
@@ -155,10 +155,10 @@
   "AN3": {
    "titolo": "Avengers e serie animate Marvel recenti",
    "gruppo": "ANI",
-   "tot": 64,
+   "tot": 73,
    "dim": {
-    "ev": 35,
-    "re": 4,
+    "ev": 43,
+    "re": 5,
     "pe": 7,
     "mo": 4,
     "lu": 4,
@@ -177,10 +177,10 @@
   "AN4": {
    "titolo": "Guardiani, Hulk, Iron Man e altre serie animate",
    "gruppo": "ANI",
-   "tot": 48,
+   "tot": 57,
    "dim": {
-    "ev": 23,
-    "re": 4,
+    "ev": 30,
+    "re": 6,
     "pe": 12,
     "co": 1,
     "mo": 1,
@@ -199,11 +199,11 @@
   "AN5": {
    "titolo": "Film d'animazione Marvel",
    "gruppo": "ANI",
-   "tot": 18,
+   "tot": 31,
    "dim": {
     "pe": 2,
-    "re": 4,
-    "ev": 6,
+    "re": 8,
+    "ev": 15,
     "mo": 5,
     "cu": 1
    },
@@ -221,15 +221,15 @@
   "APO": {
    "titolo": "X-Men: Apocalisse",
    "gruppo": "XMN",
-   "tot": 47,
+   "tot": 50,
    "dim": {
     "pe": 5,
-    "lu": 3,
-    "re": 4,
-    "ev": 18,
+    "re": 7,
+    "ev": 19,
     "ba": 1,
     "po": 7,
     "mo": 5,
+    "lu": 2,
     "sc": 2,
     "cl": 1,
     "co": 1
@@ -243,18 +243,18 @@
   "AS": {
    "titolo": "Agents of S.H.I.E.L.D.",
    "gruppo": "SER",
-   "tot": 93,
+   "tot": 105,
    "dim": {
     "po": 5,
     "lu": 4,
-    "ev": 36,
+    "ev": 47,
     "mo": 11,
-    "pe": 13,
+    "re": 8,
+    "pe": 12,
     "cl": 2,
     "tr": 1,
     "co": 3,
     "ar": 10,
-    "re": 6,
     "ba": 2
    },
    "vuote": [
@@ -309,12 +309,12 @@
   "AX": {
    "titolo": "Altri adattamenti",
    "gruppo": "ALT",
-   "tot": 68,
+   "tot": 76,
    "dim": {
     "pe": 13,
     "mo": 10,
-    "re": 9,
-    "ev": 12,
+    "re": 10,
+    "ev": 19,
     "co": 9,
     "ar": 3,
     "tr": 6,
@@ -331,9 +331,9 @@
   "BA1": {
    "titolo": "Daredevil: Born Again (stagione 1)",
    "gruppo": "MCU",
-   "tot": 11,
+   "tot": 15,
    "dim": {
-    "re": 1,
+    "re": 5,
     "mo": 2,
     "pe": 7,
     "ev": 1
@@ -353,9 +353,9 @@
   "BL": {
    "titolo": "Blade (trilogia)",
    "gruppo": "ALT",
-   "tot": 90,
+   "tot": 92,
    "dim": {
-    "ev": 37,
+    "ev": 39,
     "pe": 10,
     "re": 3,
     "po": 2,
@@ -485,11 +485,11 @@
   "CF1": {
    "titolo": "Fumetti: creatori ed età d'oro e d'argento",
    "gruppo": "FUM",
-   "tot": 67,
+   "tot": 77,
    "dim": {
-    "re": 8,
+    "re": 9,
     "mo": 7,
-    "ev": 27,
+    "ev": 36,
     "lu": 2,
     "pe": 13,
     "po": 4,
@@ -507,13 +507,13 @@
   "CF2": {
    "titolo": "Fumetti: grandi eventi e saghe",
    "gruppo": "FUM",
-   "tot": 30,
+   "tot": 67,
    "dim": {
     "pe": 3,
     "mo": 9,
-    "re": 4,
-    "ev": 12,
-    "lu": 1,
+    "re": 11,
+    "ev": 38,
+    "lu": 5,
     "tr": 1
    },
    "vuote": [
@@ -529,14 +529,14 @@
   "CF3": {
    "titolo": "Fumetti: X-Men",
    "gruppo": "FUM",
-   "tot": 28,
+   "tot": 61,
    "dim": {
     "mo": 6,
-    "re": 4,
+    "re": 14,
     "pe": 1,
-    "lu": 4,
-    "ev": 9,
-    "po": 2,
+    "lu": 6,
+    "ev": 29,
+    "po": 3,
     "tr": 1,
     "cu": 1
    },
@@ -551,13 +551,13 @@
   "CF4": {
    "titolo": "Fumetti: Spider-Man",
    "gruppo": "FUM",
-   "tot": 29,
+   "tot": 92,
    "dim": {
     "mo": 6,
-    "lu": 3,
+    "lu": 5,
     "pe": 2,
-    "ev": 14,
-    "re": 2,
+    "ev": 54,
+    "re": 23,
     "co": 1,
     "tr": 1
    },
@@ -573,20 +573,20 @@
   "CF5": {
    "titolo": "Fumetti: cosmico e altro",
    "gruppo": "FUM",
-   "tot": 23,
+   "tot": 69,
    "dim": {
     "pe": 2,
-    "re": 1,
+    "re": 10,
     "mo": 5,
-    "lu": 2,
-    "ev": 11,
+    "lu": 3,
+    "ev": 46,
+    "po": 1,
     "ar": 1,
     "tr": 1
    },
    "vuote": [
     "sc",
     "ba",
-    "po",
     "co",
     "cl",
     "cu"
@@ -639,11 +639,11 @@
   "DD": {
    "titolo": "Daredevil (Netflix)",
    "gruppo": "SER",
-   "tot": 92,
+   "tot": 99,
    "dim": {
     "po": 1,
-    "ev": 36,
-    "re": 14,
+    "re": 16,
+    "ev": 41,
     "lu": 8,
     "mo": 9,
     "cl": 2,
@@ -660,19 +660,19 @@
   "DDF": {
    "titolo": "Daredevil (2003) ed Elektra",
    "gruppo": "ALT",
-   "tot": 64,
+   "tot": 72,
    "dim": {
     "mo": 5,
     "po": 5,
-    "re": 6,
-    "ev": 21,
-    "pe": 5,
+    "re": 8,
+    "ev": 27,
+    "lu": 2,
     "cu": 2,
+    "pe": 4,
     "ba": 8,
     "sc": 5,
     "co": 5,
-    "ar": 1,
-    "lu": 1
+    "ar": 1
    },
    "vuote": [
     "tr",
@@ -682,9 +682,9 @@
   "DOFP": {
    "titolo": "X-Men: Giorni di un futuro passato",
    "gruppo": "XMN",
-   "tot": 51,
+   "tot": 56,
    "dim": {
-    "ev": 18,
+    "ev": 23,
     "lu": 6,
     "ba": 1,
     "co": 1,
@@ -704,19 +704,19 @@
   "DP1": {
    "titolo": "Deadpool",
    "gruppo": "XMN",
-   "tot": 56,
+   "tot": 63,
    "dim": {
     "pe": 8,
     "mo": 8,
-    "po": 6,
-    "ev": 8,
+    "re": 5,
+    "po": 7,
+    "ev": 11,
     "lu": 4,
     "co": 5,
     "cu": 3,
     "tr": 7,
     "ba": 1,
-    "sc": 4,
-    "re": 2
+    "sc": 4
    },
    "vuote": [
     "ar",
@@ -726,16 +726,16 @@
   "DP2": {
    "titolo": "Deadpool 2",
    "gruppo": "XMN",
-   "tot": 52,
+   "tot": 58,
    "dim": {
     "pe": 9,
     "mo": 7,
-    "ev": 5,
-    "re": 4,
+    "ev": 6,
+    "re": 8,
+    "lu": 3,
     "po": 4,
     "tr": 8,
     "ar": 4,
-    "lu": 2,
     "co": 6,
     "ba": 2,
     "sc": 1
@@ -751,8 +751,8 @@
    "tot": 48,
    "dim": {
     "pe": 6,
-    "re": 6,
-    "ev": 10,
+    "re": 5,
+    "ev": 11,
     "tr": 3,
     "mo": 5,
     "lu": 2,
@@ -770,19 +770,19 @@
   "DPW": {
    "titolo": "Deadpool & Wolverine",
    "gruppo": "XMN",
-   "tot": 55,
+   "tot": 58,
    "dim": {
     "pe": 7,
     "mo": 8,
+    "re": 3,
+    "ev": 8,
     "ba": 3,
     "tr": 11,
     "cu": 1,
-    "ev": 7,
     "co": 9,
     "ar": 3,
     "sc": 3,
-    "po": 2,
-    "re": 1
+    "po": 2
    },
    "vuote": [
     "lu",
@@ -814,10 +814,10 @@
   "EC": {
    "titolo": "Echo",
    "gruppo": "MCU",
-   "tot": 14,
+   "tot": 23,
    "dim": {
     "lu": 2,
-    "ev": 1,
+    "ev": 10,
     "mo": 1,
     "re": 2,
     "pe": 7,
@@ -836,11 +836,11 @@
   "EG": {
    "titolo": "Avengers: Endgame",
    "gruppo": "MCU",
-   "tot": 32,
+   "tot": 38,
    "dim": {
     "tr": 2,
     "co": 5,
-    "ev": 14,
+    "ev": 20,
     "mo": 3,
     "po": 2,
     "lu": 2,
@@ -880,10 +880,10 @@
   "FC": {
    "titolo": "X-Men: L'inizio",
    "gruppo": "XMN",
-   "tot": 51,
+   "tot": 59,
    "dim": {
-    "re": 3,
-    "ev": 19,
+    "re": 5,
+    "ev": 25,
     "pe": 8,
     "mo": 5,
     "tr": 1,
@@ -902,14 +902,14 @@
   "FF": {
    "titolo": "I Fantastici Quattro (cinema)",
    "gruppo": "ALT",
-   "tot": 87,
+   "tot": 90,
    "dim": {
     "pe": 9,
-    "ev": 26,
+    "ev": 28,
     "lu": 9,
     "re": 4,
+    "po": 9,
     "cu": 1,
-    "po": 8,
     "sc": 6,
     "ba": 7,
     "co": 7,
@@ -923,11 +923,11 @@
   "FFH": {
    "titolo": "Spider-Man: Far From Home",
    "gruppo": "MCU",
-   "tot": 31,
+   "tot": 32,
    "dim": {
     "pe": 5,
     "tr": 1,
-    "ev": 16,
+    "ev": 17,
     "lu": 2,
     "sc": 1,
     "mo": 4,
@@ -967,17 +967,17 @@
   "FWS": {
    "titolo": "The Falcon and the Winter Soldier",
    "gruppo": "MCU",
-   "tot": 13,
+   "tot": 17,
    "dim": {
     "ar": 1,
     "pe": 8,
     "co": 1,
     "mo": 2,
-    "re": 1
+    "re": 4,
+    "ev": 1
    },
    "vuote": [
     "tr",
-    "ev",
     "sc",
     "ba",
     "po",
@@ -1055,11 +1055,11 @@
   "GR": {
    "titolo": "Ghost Rider (film)",
    "gruppo": "ALT",
-   "tot": 45,
+   "tot": 51,
    "dim": {
     "mo": 5,
-    "ev": 16,
-    "re": 6,
+    "ev": 20,
+    "re": 8,
     "po": 3,
     "cu": 1,
     "co": 2,
@@ -1099,11 +1099,11 @@
   "HE": {
    "titolo": "Hawkeye",
    "gruppo": "MCU",
-   "tot": 14,
+   "tot": 28,
    "dim": {
     "pe": 6,
     "cl": 2,
-    "ev": 3,
+    "ev": 17,
     "mo": 1,
     "re": 1,
     "lu": 1
@@ -1121,17 +1121,17 @@
   "HU": {
    "titolo": "Hulk (2003) e altri film non MCU",
    "gruppo": "ALT",
-   "tot": 34,
+   "tot": 38,
    "dim": {
-    "ev": 9,
-    "re": 1,
+    "ev": 10,
+    "re": 3,
+    "lu": 4,
     "cu": 1,
     "po": 4,
     "pe": 3,
     "co": 1,
     "sc": 3,
     "ba": 5,
-    "lu": 3,
     "cl": 2,
     "tr": 1,
     "mo": 1
@@ -1143,12 +1143,12 @@
   "IF": {
    "titolo": "Iron Fist",
    "gruppo": "SER",
-   "tot": 33,
+   "tot": 45,
    "dim": {
-    "ev": 9,
+    "ev": 15,
     "lu": 4,
-    "re": 2,
-    "pe": 10,
+    "re": 9,
+    "pe": 9,
     "mo": 6,
     "po": 2
    },
@@ -1275,11 +1275,11 @@
   "JJ": {
    "titolo": "Jessica Jones",
    "gruppo": "SER",
-   "tot": 62,
+   "tot": 76,
    "dim": {
-    "re": 12,
+    "re": 23,
     "mo": 3,
-    "ev": 18,
+    "ev": 21,
     "pe": 6,
     "sc": 4,
     "po": 7,
@@ -1297,10 +1297,10 @@
   "KR": {
    "titolo": "Kraven il cacciatore",
    "gruppo": "SPI",
-   "tot": 46,
+   "tot": 48,
    "dim": {
-    "re": 4,
-    "ev": 18,
+    "re": 5,
+    "ev": 19,
     "pe": 5,
     "mo": 3,
     "po": 4,
@@ -1319,14 +1319,14 @@
   "LC": {
    "titolo": "Luke Cage",
    "gruppo": "SER",
-   "tot": 50,
+   "tot": 57,
    "dim": {
     "pe": 8,
     "lu": 6,
-    "re": 7,
-    "po": 4,
-    "ev": 15,
+    "re": 10,
+    "ev": 20,
     "cu": 1,
+    "po": 3,
     "mo": 6,
     "ar": 2,
     "ba": 1
@@ -1341,10 +1341,10 @@
   "LG": {
    "titolo": "Logan - The Wolverine",
    "gruppo": "XMN",
-   "tot": 53,
+   "tot": 55,
    "dim": {
-    "ev": 22,
-    "lu": 7,
+    "ev": 25,
+    "lu": 6,
     "co": 2,
     "pe": 8,
     "tr": 1,
@@ -1363,14 +1363,15 @@
   "LK1": {
    "titolo": "Loki (stagione 1)",
    "gruppo": "MCU",
-   "tot": 14,
+   "tot": 18,
    "dim": {
-    "ev": 2,
+    "ev": 5,
     "cu": 1,
     "pe": 7,
     "co": 1,
     "re": 2,
-    "mo": 1
+    "mo": 1,
+    "lu": 1
    },
    "vuote": [
     "tr",
@@ -1378,7 +1379,6 @@
     "ba",
     "po",
     "ar",
-    "lu",
     "cl"
    ]
   },
@@ -1411,8 +1411,8 @@
    "dim": {
     "mo": 7,
     "re": 4,
-    "po": 6,
-    "ev": 15,
+    "po": 7,
+    "ev": 14,
     "pe": 3,
     "ar": 2,
     "cu": 2,
@@ -1451,9 +1451,9 @@
   "MK": {
    "titolo": "Moon Knight",
    "gruppo": "MCU",
-   "tot": 14,
+   "tot": 29,
    "dim": {
-    "ev": 1,
+    "ev": 16,
     "pe": 8,
     "lu": 2,
     "mo": 2,
@@ -1495,11 +1495,11 @@
   "MSM": {
    "titolo": "Ms. Marvel",
    "gruppo": "MCU",
-   "tot": 14,
+   "tot": 19,
    "dim": {
     "pe": 6,
     "ar": 1,
-    "re": 1,
+    "re": 6,
     "ev": 2,
     "mo": 1,
     "co": 1,
@@ -1517,11 +1517,11 @@
   "MW": {
    "titolo": "Madame Web",
    "gruppo": "SPI",
-   "tot": 45,
+   "tot": 48,
    "dim": {
-    "re": 4,
+    "re": 6,
     "ev": 19,
-    "po": 4,
+    "po": 5,
     "pe": 2,
     "lu": 2,
     "mo": 6,
@@ -1561,18 +1561,18 @@
   "NM": {
    "titolo": "I nuovi mutanti",
    "gruppo": "XMN",
-   "tot": 46,
+   "tot": 48,
    "dim": {
-    "pe": 7,
+    "pe": 6,
     "mo": 7,
-    "lu": 2,
-    "ev": 3,
-    "po": 13,
+    "re": 5,
+    "po": 14,
+    "ev": 4,
+    "lu": 1,
     "ar": 1,
     "ba": 4,
     "cu": 1,
     "tr": 1,
-    "re": 3,
     "co": 2,
     "sc": 2
    },
@@ -1583,10 +1583,10 @@
   "NWH": {
    "titolo": "Spider-Man: No Way Home",
    "gruppo": "MCU",
-   "tot": 34,
+   "tot": 40,
    "dim": {
     "tr": 1,
-    "re": 2,
+    "re": 8,
     "co": 2,
     "pe": 5,
     "ev": 14,
@@ -1605,11 +1605,11 @@
   "PU": {
    "titolo": "The Punisher (Netflix)",
    "gruppo": "SER",
-   "tot": 36,
+   "tot": 47,
    "dim": {
     "pe": 13,
-    "ev": 14,
-    "re": 2,
+    "ev": 16,
+    "re": 11,
     "lu": 2,
     "mo": 2,
     "co": 2,
@@ -1671,18 +1671,18 @@
   "S1": {
    "titolo": "Spider-Man (2002)",
    "gruppo": "SPI",
-   "tot": 50,
+   "tot": 56,
    "dim": {
-    "lu": 3,
-    "ev": 18,
+    "ev": 24,
+    "re": 6,
     "co": 5,
     "pe": 3,
+    "lu": 2,
     "po": 4,
     "tr": 2,
     "cu": 1,
     "mo": 4,
     "ba": 3,
-    "re": 5,
     "sc": 2
    },
    "vuote": [
@@ -1693,11 +1693,11 @@
   "S2": {
    "titolo": "Spider-Man 2",
    "gruppo": "SPI",
-   "tot": 45,
+   "tot": 52,
    "dim": {
-    "re": 5,
+    "re": 6,
+    "ev": 23,
     "pe": 4,
-    "ev": 17,
     "tr": 1,
     "ba": 3,
     "co": 2,
@@ -1715,10 +1715,10 @@
   "S3": {
    "titolo": "Spider-Man 3",
    "gruppo": "SPI",
-   "tot": 48,
+   "tot": 53,
    "dim": {
-    "ev": 24,
-    "re": 3,
+    "ev": 28,
+    "re": 4,
     "pe": 6,
     "lu": 3,
     "tr": 2,
@@ -1759,10 +1759,10 @@
   "SHL": {
    "titolo": "She-Hulk: Attorney at Law",
    "gruppo": "MCU",
-   "tot": 13,
+   "tot": 27,
    "dim": {
     "pe": 7,
-    "ev": 3,
+    "ev": 17,
     "re": 2,
     "mo": 1
    },
@@ -1781,11 +1781,11 @@
   "SI": {
    "titolo": "Secret Invasion",
    "gruppo": "MCU",
-   "tot": 13,
+   "tot": 16,
    "dim": {
     "tr": 1,
     "ev": 4,
-    "re": 1,
+    "re": 4,
     "po": 1,
     "mo": 1,
     "pe": 5
@@ -1803,14 +1803,14 @@
   "SPX": {
    "titolo": "Spider-Man trasversale (cinema live action)",
    "gruppo": "SPI",
-   "tot": 37,
+   "tot": 61,
    "dim": {
     "mo": 6,
-    "ev": 10,
+    "ev": 27,
     "pe": 4,
-    "re": 3,
-    "po": 2,
-    "lu": 2,
+    "re": 7,
+    "po": 4,
+    "lu": 3,
     "cu": 4,
     "co": 2,
     "sc": 2,
@@ -1825,16 +1825,16 @@
   "SV1": {
    "titolo": "Spider-Man: Un nuovo universo",
    "gruppo": "SPI",
-   "tot": 48,
+   "tot": 57,
    "dim": {
-    "re": 6,
-    "ev": 8,
+    "re": 10,
+    "ev": 12,
     "mo": 4,
+    "lu": 4,
     "pe": 9,
     "tr": 1,
     "cu": 1,
     "ba": 8,
-    "lu": 3,
     "ar": 1,
     "po": 1,
     "co": 5,
@@ -1847,14 +1847,14 @@
   "SV2": {
    "titolo": "Spider-Man: Across the Spider-Verse",
    "gruppo": "SPI",
-   "tot": 46,
+   "tot": 52,
    "dim": {
     "pe": 9,
     "mo": 8,
-    "lu": 3,
-    "re": 4,
+    "lu": 6,
+    "re": 5,
+    "ev": 10,
     "tr": 1,
-    "ev": 8,
     "co": 7,
     "po": 4,
     "ba": 1,
@@ -1869,16 +1869,16 @@
   "SX": {
    "titolo": "Altre serie live action Marvel",
    "gruppo": "SER",
-   "tot": 86,
+   "tot": 113,
    "dim": {
+    "re": 23,
+    "ev": 46,
     "cl": 5,
     "co": 4,
     "po": 16,
-    "ev": 36,
     "mo": 4,
     "pe": 9,
     "lu": 4,
-    "re": 6,
     "cu": 2
    },
    "vuote": [
@@ -1891,10 +1891,11 @@
   "TA1": {
    "titolo": "The Amazing Spider-Man",
    "gruppo": "SPI",
-   "tot": 42,
+   "tot": 52,
    "dim": {
-    "re": 6,
-    "ev": 11,
+    "ev": 15,
+    "re": 11,
+    "po": 1,
     "cu": 2,
     "pe": 5,
     "tr": 1,
@@ -1906,18 +1907,17 @@
    },
    "vuote": [
     "sc",
-    "po",
     "cl"
    ]
   },
   "TA2": {
    "titolo": "The Amazing Spider-Man 2",
    "gruppo": "SPI",
-   "tot": 44,
+   "tot": 49,
    "dim": {
     "pe": 8,
-    "re": 3,
-    "ev": 13,
+    "re": 4,
+    "ev": 17,
     "mo": 8,
     "cl": 1,
     "cu": 2,
@@ -2001,14 +2001,14 @@
   "VN1": {
    "titolo": "Venom",
    "gruppo": "SPI",
-   "tot": 45,
+   "tot": 49,
    "dim": {
-    "re": 6,
+    "po": 7,
+    "re": 8,
+    "ev": 17,
     "pe": 3,
     "cu": 2,
-    "ev": 16,
     "sc": 1,
-    "po": 6,
     "mo": 2,
     "co": 3,
     "ar": 1,
@@ -2023,16 +2023,16 @@
   "VN2": {
    "titolo": "Venom: Let There Be Carnage",
    "gruppo": "SPI",
-   "tot": 37,
+   "tot": 41,
    "dim": {
     "pe": 3,
     "lu": 2,
-    "ev": 16,
+    "ev": 18,
     "mo": 4,
-    "re": 4,
+    "re": 5,
+    "po": 2,
     "sc": 1,
     "cu": 2,
-    "po": 1,
     "co": 1,
     "ba": 3
    },
@@ -2067,12 +2067,12 @@
   "WBN": {
    "titolo": "Werewolf by Night",
    "gruppo": "MCU",
-   "tot": 8,
+   "tot": 11,
    "dim": {
     "mo": 2,
+    "ev": 3,
+    "re": 2,
     "pe": 2,
-    "ev": 1,
-    "re": 1,
     "co": 1,
     "cu": 1
    },
@@ -2111,11 +2111,12 @@
   "WI1": {
    "titolo": "What If...? (stagione 1)",
    "gruppo": "MCU",
-   "tot": 14,
+   "tot": 16,
    "dim": {
     "pe": 7,
-    "ev": 3,
-    "re": 4
+    "ev": 4,
+    "re": 4,
+    "lu": 1
    },
    "vuote": [
     "tr",
@@ -2124,7 +2125,6 @@
     "ba",
     "po",
     "ar",
-    "lu",
     "co",
     "cl",
     "cu"
@@ -2133,11 +2133,11 @@
   "WO": {
    "titolo": "X-Men le origini: Wolverine",
    "gruppo": "XMN",
-   "tot": 52,
+   "tot": 58,
    "dim": {
-    "ev": 8,
-    "re": 5,
-    "po": 4,
+    "ev": 11,
+    "re": 7,
+    "po": 5,
     "tr": 5,
     "co": 11,
     "ba": 3,
@@ -2155,18 +2155,18 @@
   "WV": {
    "titolo": "WandaVision",
    "gruppo": "MCU",
-   "tot": 11,
+   "tot": 36,
    "dim": {
     "lu": 1,
     "cl": 1,
     "pe": 8,
-    "ev": 1
+    "ev": 23,
+    "re": 3
    },
    "vuote": [
     "tr",
     "sc",
     "mo",
-    "re",
     "ba",
     "po",
     "ar",
@@ -2177,10 +2177,11 @@
   "WV2": {
    "titolo": "Wolverine - L'immortale",
    "gruppo": "XMN",
-   "tot": 50,
+   "tot": 53,
    "dim": {
-    "ev": 11,
+    "ev": 12,
     "po": 3,
+    "re": 2,
     "lu": 4,
     "tr": 6,
     "mo": 5,
@@ -2192,23 +2193,22 @@
     "cl": 1
    },
    "vuote": [
-    "re",
     "cu"
    ]
   },
   "XM1": {
    "titolo": "X-Men",
    "gruppo": "XMN",
-   "tot": 63,
+   "tot": 73,
    "dim": {
     "pe": 4,
     "mo": 6,
-    "ev": 17,
-    "re": 10,
+    "ev": 24,
+    "re": 12,
+    "po": 10,
     "lu": 10,
     "ba": 1,
     "cu": 2,
-    "po": 9,
     "co": 1,
     "ar": 3
    },
@@ -2221,16 +2221,16 @@
   "XM2": {
    "titolo": "X2",
    "gruppo": "XMN",
-   "tot": 56,
+   "tot": 63,
    "dim": {
     "mo": 4,
-    "ev": 24,
+    "ev": 28,
+    "re": 5,
+    "lu": 4,
     "ba": 1,
     "ar": 4,
     "pe": 6,
     "co": 2,
-    "lu": 3,
-    "re": 3,
     "po": 7,
     "cu": 1,
     "sc": 1
@@ -2243,10 +2243,11 @@
   "XM3": {
    "titolo": "X-Men: Conflitto finale",
    "gruppo": "XMN",
-   "tot": 44,
+   "tot": 50,
    "dim": {
-    "ev": 20,
+    "ev": 23,
     "mo": 8,
+    "re": 3,
     "tr": 1,
     "co": 2,
     "pe": 3,
@@ -2258,18 +2259,17 @@
    },
    "vuote": [
     "sc",
-    "re",
     "ba"
    ]
   },
   "YF1": {
    "titolo": "Your Friendly Neighborhood Spider-Man (stagione 1)",
    "gruppo": "MCU",
-   "tot": 21,
+   "tot": 25,
    "dim": {
-    "ev": 2,
+    "ev": 3,
     "pe": 12,
-    "re": 1,
+    "re": 4,
     "co": 1,
     "cu": 5
    },

@@ -1,0 +1,17 @@
+ok   build senza errori (0)
+ok   shard coerenti con la build (4791)
+ok   un concetto per domanda, nessun duplicato
+ok   4 opzioni distinte, la corretta è opts[0]
+ok   stati di verifica ammessi
+ok   ogni «verificata» ha una fonte URL
+ok   indicata mai spacciata per verificata
+ok   categoria legacy tra le 9 originali
+ok   registro ID append-only coerente con gli shard (5165 emessi, 4791 attivi)
+ok   ogni ID ritirato ha un motivo
+ok   similarità A: nessun duplicato testuale esatto
+ok   tutte le difficoltà 1-3 presenti; distribuzione NON forzata ({1: 591, 2: 1934, 3: 2006, 4: 260}) — informativa, la calibrazione reale è in Q3/Q6
+ok   indizi dei profili non rivelano il nome
+ok   profili con ≥3 indizi (557)
+ok   quiz2/core.js congelato invariato
+ok   motore Quiz non toccato (Q3)
+FINE

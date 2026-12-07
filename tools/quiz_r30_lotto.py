@@ -53,7 +53,7 @@ if '--scrivi' in sys.argv:
         for f, *_ in rows: g.write('¦'.join(f) + '\n')
     for nm, add in (('verifiche_w3q.tsv', lambda f, h, p, w: '%s¦documentata¦%s' % (f[3], h[1])),
                     ('evidenze_w3q.tsv', lambda f, h, p, w: '%s¦R30 passo letto in «%s» (oldid %s): %s' % (f[3], h[0], h[2], p))):
-        pth = os.path.join(D, nm); L = [l for l in open(pth, encoding='utf-8').read().split('\n') if not l.startswith('r30-') and l != '']
+        pth = os.path.join(D, nm); kk = {r[0][3] for r in rows}; L = [l for l in open(pth, encoding='utf-8').read().split('\n') if not l.startswith('r30-') and l != '' and l.split('¦')[0] not in kk]  # idempotente: rimuove le voci delle chiavi riscritte (evita duplicati ad ogni --scrivi)
         L += [add(*r) for r in rows]; open(pth, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     with open(os.path.join(D, 'r30/r30_registro_domande.tsv'), 'w', encoding='utf-8') as g:
         g.write('# chiave\topera\tgruppo\tsottogruppo\tuniverso/continuità\tdifficoltà\tstato\ttipo fonte\tpermalink\tpassaggio probatorio (letterale)\tdomanda\trisposta\talternative\tspiegazione\n')

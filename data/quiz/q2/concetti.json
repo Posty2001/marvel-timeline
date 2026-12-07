@@ -1,15 +1,15 @@
 {
  "schema": 1,
- "domande": 4069,
- "concetti_da_domande_distinti": 4013,
+ "domande": 4791,
+ "concetti_da_domande_distinti": 4725,
  "profili_totali": 542,
  "profili_catalogo": 557,
  "profili_nomi_distinti": 542,
  "profili_nome_duplicato": 15,
- "profili_non_gia_risposte": 326,
- "giocabili_distinti": 4339,
+ "profili_non_gia_risposte": 306,
+ "giocabili_distinti": 5031,
  "per_stato_domande": {
-  "documentata": 3600,
+  "documentata": 4312,
   "indicata": 343,
   "verificata": 67,
   "catalogo": 3
