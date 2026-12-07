@@ -17,3 +17,13 @@
 | M5 | Squilibri per opera/tema: tema «trama» ≈ 69 % (mix approvato 35/25/20/10/5/5), Fumetti 366 e MCU/serie con copertura relativa minore; formato unico `mc4` | aperta | riequilibrio incrementale (personaggi, poteri, varianti, citazioni, produzione) senza riaprire l'espansione generale; i formati non-scelta-multipla si ottengono in Q3 dai dati esistenti, non con nuovo contenuto |
 
 Nota di coerenza dei conteggi (corretta il 07/12): `concetti.json` ora distingue `per_stato_concetti` (per concetto) e `per_stato_domande` (per domanda: 4.365 documentata · 350 indicata · 73 verificata · 3 catalogo); `conteggi.json` riporta `nota_conteggi` (il metro dei 5.000 è `giocabili_distinti`, non `concetti_unici`/`concetti_complessivi`).
+
+## Cinque segnalazioni dell'audit indipendente (registrate 07/12; catalogo NON modificato)
+Da trattare solo come manutenzione incrementale (RITIRA/OPZ/Q con motivo, poi `quiz_q2_congela.py --scrivi "motivo"`), MAI durante Q3. Le criticità generali M1–M5 restano.
+| # | Tag | Domanda (sintesi) | Rilievo da verificare |
+|---|---|---|---|
+| A1 | `r33-fin-an2-manspider` | Mostro in cui si trasforma Spider-Man (1994) | formulazione/ambito della serie; spiegazione generica |
+| A2 | `r33-fin-an1-abscissa-d` | Mondo di videogioco di Abscissa (Jubilee anziana) → «Il mondo di Motendo» | risposta e contesto di continuità da riscontrare sul passo letterale |
+| A3 | `r33-fin-an2-gwen99-d` | Numero di Ultimate Spider-Man in cui Gwen scopre l'identità → #99 | verificare la numerazione sulla fonte; distinguere dalla continuità Ultimate |
+| A4 | `r33-fin-cf4-earth13` | Terra dello Spider-Man Cosmico che non perse l'Enigma Force → Terra-13 | designazione di Terra da riscontrare; spiegazione poco informativa |
+| A5 | `r33-fin-sx-medusa` | Chi porta con sé Black Bolt in fuga con Medusa e Louise → Locus | risposta molto specialistica; contesto della serie da esplicitare |

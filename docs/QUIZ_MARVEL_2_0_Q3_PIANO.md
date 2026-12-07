@@ -45,3 +45,12 @@ Nessun progresso/stella/medaglia/titolo/sigillo/serie/duello perso (prima/dopo s
 
 ## 7. Rischi
 Nuove modalità contate dalle Missioni (D4) · duelli Friends (generatore legacy congelato) · pool con domande «indicata» (350) mostrate con etichetta onesta · formati senza dati sufficienti (non inventare contenuti) · peso dei dati (shard lazy, 4,3 MB totali) e quota localStorage (R29).
+
+## 8. Specifica Q3 ricevuta (07/12) — IN ATTESA del via
+Ricevuta la specifica «Quiz Marvel 2.0 · Q3» (rif. `a2baa8f`): un solo macro-intervento, avviabile **solo dopo l'approvazione esplicita di Q2 (app TEST) e del presente piano**. Decisioni in essa contenute, che sostituiscono le proposte del §5:
+- **D8 spoiler**: tre livelli (già visti / moderato = predefinito / nessuna restrizione), sola lettura; «già visti» esclude le domande senza collegamento certo; controllo dedicato per i fumetti; la protezione non si disattiva mai da sola se il pool è insufficiente.
+- **Capienza dinamica** (nessuna soglia universale di 50): minimo = domande sufficienti a completare la partita senza ripetizioni; il doppio del richiesto = soglia di varietà raccomandata, non blocco; Ascesa verifica per fascia di difficoltà; Sopravvivenza gestisce l'esaurimento; difficoltà 1–4.
+- **Modalità**: Rapida 5/10/20/30, Allenamento 2.0 (ripetizione dilazionata), Ascesa 20, Ruota 2.0 (invariata, solo alimentazione), Sopravvivenza (3 vite), Duelli CPU (4 livelli), Giornaliera (deterministica, 5 domande, senza penalità); id `rapida`/`ascesa` da confermare; Campagna e Prove Supreme preservate.
+- **Formati**: 7 meccaniche (scelta multipla, V/F, ordinamento con criterio esplicito [cronologia narrativa / ordine Timeline / uscita], associazione, risposte multiple, intruso, indizi progressivi) + 5 tipologie tematiche solo dove i dati bastano; formati non supportati disattivati con motivo dichiarato; nessun contenuto inventato.
+- **Vincoli**: non modificare `quiz2/core.js` né `missioni2/core.js`; catalogo Q2 non alterato; D4/whitelist, soglia 80 %, conteggio unico, nessun nuovo XP; Friends e aree congelate protette; una build TEST con Release Packaging; un rapporto, un audit, un collaudo; no Q4–Q7, no deploy.
+- Le cinque segnalazioni d'audit editoriale sono in `docs/QUIZ_Q2_MANUTENZIONE_INCREMENTALE.md` (A1–A5).
