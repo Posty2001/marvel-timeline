@@ -1,40 +1,40 @@
 {
- "domande_attive": 3878,
+ "domande_attive": 4069,
  "per_gruppo_motore": {
-  "ALT": 381,
-  "ANI": 234,
-  "FUM": 134,
+  "ALT": 388,
+  "ANI": 256,
+  "FUM": 177,
   "MCU": 1421,
-  "SER": 423,
-  "SPI": 581,
-  "XMN": 704
+  "SER": 488,
+  "SPI": 615,
+  "XMN": 724
  },
  "per_tipologia": {
-  "film": 2869,
-  "animazione": 234,
-  "fumetto": 134,
-  "serie TV": 611,
-  "trasversale": 30
+  "film": 2914,
+  "animazione": 256,
+  "fumetto": 177,
+  "serie TV": 676,
+  "trasversale": 46
  },
  "per_stato_verifica": {
-  "documentata": 3452,
+  "documentata": 3643,
   "indicata": 350,
   "verificata": 73,
   "catalogo": 3
  },
  "per_difficolta_motore_1_4": {
-  "1": 617,
-  "2": 1752,
-  "3": 1459,
-  "4": 50
+  "1": 630,
+  "2": 1801,
+  "3": 1531,
+  "4": 107
  },
  "per_tema": {
-  "ev": 1069,
-  "mo": 309,
-  "re": 228,
-  "po": 162,
-  "pe": 392,
-  "lu": 190,
+  "ev": 1133,
+  "mo": 351,
+  "re": 268,
+  "po": 168,
+  "pe": 407,
+  "lu": 214,
   "None": 1088,
   "co": 114,
   "ar": 108,
