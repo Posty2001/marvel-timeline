@@ -1,0 +1,129 @@
+# indice	opera	soggetto	relazione	oggetto	stato_fonte	esito	note
+5	IM1	Obadiah Stane	ha-ruolo	Direttore di Stark Industries	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+7	IM1	Tony Stark	crea	Armatura Mark III	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+9	IM1	Obadiah Stane	crea	Armatura di Iron Monger	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+13	IM1	Nick Fury	scopre	Avengers Initiative	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+25	IM2	Ivan Vanko	crea	Reattore Arc di Vanko	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+46	TH	Thor	rapisce	Mjolnir tentativo	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+47	TH	Loki	scopre	Origine di Laufey	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+49	TH	Loki	ha-ruolo	Reggente di Asgard	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+53	TH	Thor	ha-potere	Degno di Mjolnir	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+54	TH	Loki	distrugge	Jotunheim piano	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+71	AV1	Bruce Banner	ha-ruolo	Rintracciatore del Tesseract	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+74	AV1	Loki	crea	Portale su Stark Tower	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+82	AV1	Loki	distrugge	Helicarrier ala	passo-lessicale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+89	IM3	Happy Hogan	ha-ruolo	Ferito e in coma	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+90	IM3	Tony Stark	scopre	Attentati Extremis	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+96	IM3	Happy Hogan	salva	Coma di Happy	passo-lessicale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+123	CA2	Arnim Zola	possiede	Supercomputer del bunker	passo-lessicale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+135	AV2	Wanda Maximoff	ha-potere	Telekinesi	passo-lessicale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+147	AV2	Thor	ha-ruolo	Ritorna ad Asgard	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+148	AV2	Ultron	causa	Distruzione di Sokovia	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+151	AM1	Scott Lang	scopre	Tuta di Ant-Man	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+153	AM1	Hope van Dyne	possiede	Prototipo Wasp	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+155	AM1	Cross	causa	Morte di Cross	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+162	CW	Steve Rogers	distrugge	Armatura di Stark	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+165	CW	Steve Rogers	possiede	Scudo di Rogers	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+176	DS	Strange	possiede	Mani danneggiate	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+193	HC	Ned Leeds	scopre	Identità di Spider-Man	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+197	HC	Toomes	scopre	Identità di Peter	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+198	HC	Toomes	possiede	Aereo DODC	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+205	RAG	Heimdall	possiede	Spada del Bifrost	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+214	BP	T'Challa	scopre	Verità del Wakanda	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+226	AMW	Hank Pym	crea	Tunnel quantico	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+227	AMW	Hope van Dyne	ha-potere	Costume da Wasp	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+232	AMW	Hank Pym	scopre	Messaggio di Janet	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+247	EG	Bruce Banner	ha-potere	Intelligenza di Hulk	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+256	EG	Carol Danvers	distrugge	Nave di Thanos	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+282	NWH	Eddie Brock	possiede	Simbionte Venom	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+289	FFH	J. Jonah Jameson	causa	Identità di Spider-Man rivelata	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+307	SC	Bruce Banner	appare-in	Shang-Chi e la leggenda dei Dieci Anelli	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+328	LT	Mjolnir	ha-potere	Trasformare Jane in Mighty Thor	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+331	LT	Stormbreaker	ha-potere	Evocare il Bifrost	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+333	LT	Jane Foster	scopre	Trappola di Gorr	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+357	MR	Dar-Benn	distrugge	Atmosfera di Tarnax	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+359	MR	Dar-Benn	rapisce	Banda di Kamala	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+385	XM2	Magneto	scopre	ruolo di Stryker nel passato di Logan	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+390	XM3	Logan	scopre	Jean Grey incosciente	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+408	DOFP	Bishop	appare-in	X-Men: Giorni di un futuro passato	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+490	S1	Peter Parker	causa	Morte di Ben Parker	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+493	S1	Green Goblin	possiede	Aliante del Goblin	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+505	S3	Harry Osborn	possiede	Tecnologia del Goblin	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+506	S3	Harry Osborn	causa	Amnesia di Harry	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+509	S3	Harry Osborn	scopre	Verità su Norman	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+517	TA1	Peter Parker	scopre	Valigetta di Richard	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+525	TA2	Richard Parker	crea	Messaggio video	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+530	TA2	Donald Menken	causa	Mutazione di Harry	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+536	SV1	Olivia Octavius	scopre	Decadimento di Peter B.	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+553	VN1	Maria	ha-ruolo	Cavia dei test	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+557	VN1	Carlton Drake	ha-ruolo	Ospite di Riot	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+563	VN2	Patrick Mulligan	ha-ruolo	Detective	passo-lessicale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+569	VN2	Venom	ha-ruolo	Fuggitivo con Eddie	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+581	MB	Michael Morbius	scopre	Colpa di Milo	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+594	MW	O'Neil	ha-ruolo	Collega di Cassie	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+595	MW	Cassie Webb	scopre	Appunti di Constance	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+596	MW	Santiago	ha-ruolo	Capo di Las Arañas	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+599	MW	Mary Parker	causa	Nascita di Peter Parker	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+601	KR	Calypso Ezili	crea	Siero di Calypso	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+604	KR	Miles Warren	crea	Esperimento su Aleksei	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+616	VN3	Codex	causa	Liberazione di Knull	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+618	VN3	Rex Strickland	ha-ruolo	Comandante di Imperium	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+622	VN3	Knull	scopre	Codex trovato	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+627	BL	Asad	ha-ruolo	Servitore di Damaskinos	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+633	BL	Blade	ha-ruolo	Alleato dei vampiri	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+639	BL	Danica Talos	ha-ruolo	Leader dei vampiri	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+645	FF	Victor von Doom	ha-ruolo	CEO di Von Doom Industries	passo-lessicale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+661	DDF	Matt Murdock	ha-potere	Udito sonar	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+670	DDF	Stick	scopre	Test di compassione	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+677	GR	Robbie Reyes	appare-in	Marvel's Ghost Rider	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+693	AS	Elena Rodriguez	ha-potere	Super velocità	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+696	AS	Watchdogs	possiede	Nitramene	passo-lessicale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+716	DD	Karen Page	scopre	Matt Murdock è Daredevil	passo-lessicale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+718	DD	Wilson Fisk	scopre	Fisk ha ucciso suo padre da bambino	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+719	DD	Melvin Potter	crea	Armatura di Matt	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+728	DD	Foggy Nelson	scopre	Matt è vivo	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+731	DD	Matt Murdock	scopre	Fisk comanda l'FBI dall'interno	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+733	JJ	Jessica Jones	scopre	Immunità a Kilgrave	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+763	PU	Frank Castle	distrugge	Volto di Billy Russo	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+796	AN2	Iron Man	crea	armatura Iron Spider	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+813	AN4	Rick Jones	crea	Reality show degli Agenti	passo-lessicale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+830	S1	Green Goblin	scopre	Identità di Spider-Man	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+838	S2	Norman Osborn	causa	Allucinazione di Harry	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+845	S3	Harry Osborn	possiede	Aliante del Goblin	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+846	S3	Bernard Houseman	scopre	Innocenza di Spider-Man	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+847	S3	Norman Osborn	causa	Allucinazione di Harry	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+852	TA1	Peter Parker	crea	Costume di Spider-Man	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+859	TA2	Electro	causa	Blackout a Times Square	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+860	TA2	Harry Osborn	crea	Armatura del Goblin	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+870	S1	Peter Parker	crea	Costume di Spider-Man	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+871	S1	Mary Jane Watson	scopre	Attrazione per Spider-Man	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+876	S2	May Parker	scopre	Ruolo di Peter nella morte di Ben	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+893	TA2	Richard Parker	crea	Video del messaggio	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+897	TA2	Harry Osborn	scopre	Identità di Peter	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+900	VN1	Venom	ha-potere	Cambio di forma	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+943	SV1	Peni Parker	proviene-da	Universo anime	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+945	SV1	Peter Porker	proviene-da	Universo cartoon	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+946	SV1	Miles Morales	crea	Tuta Spider-Man	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+947	SV1	Miguel O'Hara	proviene-da	Marvel 2099	passo-lessicale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+970	XM2	Stryker	crea	scheletro di Logan	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+988	FC	Moira MacTaggert	causa	ferita di Xavier	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+993	FC	Division X	avviene-a	attacco di Shaw	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+998	DOFP	Mystique	scopre	esperimenti di Trask	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1000	DOFP	Magneto	scopre	mutazione di Kennedy	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1063	DPH	Peter Maximoff	ha-potere	Super velocità	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1111	WO	Wade Wilson	ha-potere	Maestria con la katana	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+1136	BL	Jared Nomak	causa	Pandemia dei Reaper	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1140	BL	Nyssa Damaskinos	scopre	Cuore dei Reaper protetto da osso	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+1145	BL	Blade	causa	Rilascio di Daystar	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1146	WO	James Howlett	scopre	Paternità di Thomas Logan	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1147	WO	Logan	distrugge	Elicottero di Agent Zero	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1148	WV2	Logan	scopre	Complotto di Mori	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1149	WV2	Jean Grey	appare-in	Allucinazioni di Logan	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1152	GR	Mephistopheles	possiede	Anima di Johnny Blaze	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1157	GR	Danny	ha-potere	Rider alla luce del sole	passo-parziale-da-leggere	incompleto	nessuna promozione; lettura umana necessaria prima di una domanda
+1163	FF	Reed Richards	possiede	Macchina di Reed	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1174	DDF	Eddie Fallon	causa	Morte di Jack Murdock	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1176	DDF	Ben Urich	scopre	Identità di Daredevil	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1180	DDF	Stick	crea	Incarico di Elektra	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1184	HU	Glenn Talbot	ha-ruolo	Rappresentante di Atheon	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda
+1191	HU	Glenn Talbot	causa	Morte di Glenn Talbot	passo-parziale-da-leggere	entrambi-presenti	nessuna promozione; lettura umana necessaria prima di una domanda

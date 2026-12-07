@@ -1,3 +1,43 @@
 {
- "opzione_spia": []
+ "risposta_piu_lunga": [
+  "r29-gr-prigione",
+  "r29-gr-moreau",
+  "r29-gr-danny",
+  "r29-an5-tadashi",
+  "r29-an3-red-skull",
+  "r29-cf2-civilwar-xmen",
+  "r29-cf4-spiderverse-morlun",
+  "r29-ba1-woll",
+  "r29-lk1-bi",
+  "r29-shl-glkh",
+  "r29-shl-wong",
+  "r29-wi1-steve",
+  "r29-wi1-visione",
+  "r29-msm-bracciale",
+  "r29-msm-bruno",
+  "r29-si-varra",
+  "r29-he-kazi",
+  "r29-he-appunti",
+  "r29-mk-marc",
+  "r29-mk-layla",
+  "r29-mk-randall",
+  "r29-aaa-westview",
+  "r29-aaa-teen",
+  "r29-mb-emil",
+  "r29-mb-martine",
+  "r29-ta2-max",
+  "r29-xm1-manhattan",
+  "r29-xm2-jean-jet",
+  "r29-dp2-cable"
+ ],
+ "opzione_spia": [],
+ "spiegazione_povera": [
+  "r29-cf5-thanos-titan",
+  "r29-aaa-teen"
+ ],
+ "alternative_sproporzionate": [
+  "r29-si-varra",
+  "r29-aaa-teen",
+  "r29-spx-disney-quota"
+ ]
 }

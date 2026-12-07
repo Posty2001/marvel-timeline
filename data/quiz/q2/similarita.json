@@ -1,27 +1,18 @@
 {
  "schema": 1,
- "accettate_distinte": 77,
- "domande": 3371,
+ "accettate_distinte": 82,
+ "domande": 3559,
  "A_esatti": [],
- "B_semantici": [
+ "B_semantici": [],
+ "C_concettuali": [
   {
-   "a": "Q2-MCU-38827993",
-   "b": "Q2-MCU-be8e431a",
-   "s": 0.74,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
-  },
-  {
-   "a": "Q2-MCU-dbcbfc0c",
-   "b": "Q2-MCU-8ee0f6e2",
-   "s": 0.73,
-   "ans": false,
-   "stessa_opera": true,
-   "livello": "dubbio"
+   "a": "Q2-FUM-5635c886",
+   "b": "Q2-MCU-db54c575",
+   "s": 0.61,
+   "ans": true,
+   "stessa_opera": false
   }
  ],
- "C_concettuali": [],
  "D_concentrazione": {
   "risposte_ripetute": [
    [
@@ -92,11 +83,11 @@
    ],
    [
     "SPI:Spider",
-    93
+    100
    ],
    [
     "SPI:Peter",
-    87
+    88
    ],
    [
     "ALT:Blade",
@@ -104,7 +95,7 @@
    ],
    [
     "SPI:Man",
-    79
+    84
    ],
    [
     "MCU:Thor",
@@ -116,35 +107,35 @@
    ],
    [
     "XMN:Wade",
-    68
+    69
    ],
    [
     "MCU:Peter",
     52
    ],
    [
+    "XMN:Men",
+    48
+   ],
+   [
     "XMN:Xavier",
     47
    ],
    [
-    "XMN:Men",
-    43
-   ],
-   [
     "SPI:Venom",
-    41
+    44
    ],
    [
     "MCU:Tony",
     39
    ],
    [
-    "MCU:Iron Man",
-    35
+    "ALT:Ghost Rider",
+    36
    ],
    [
-    "ALT:Ghost Rider",
-    34
+    "MCU:Iron Man",
+    35
    ]
   ],
   "opere_sbilanciate": [
@@ -162,7 +153,7 @@
    ],
    [
     "FF",
-    78
+    81
    ],
    [
     "DD",
@@ -170,15 +161,15 @@
    ],
    [
     "AX",
-    55
+    58
    ],
    [
-    "JJ",
-    54
+    "XM2",
+    56
    ],
    [
     "DDF",
-    53
+    55
    ]
   ]
  },
@@ -186,8 +177,8 @@
  "sintesi": {
   "A": 0,
   "B_bloccanti": 0,
-  "B_dubbi": 2,
-  "C": 0,
+  "B_dubbi": 0,
+  "C": 1,
   "E": 0
  }
 }
