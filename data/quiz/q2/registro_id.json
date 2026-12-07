@@ -19,6 +19,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-04030af0": {
+"k": "r30-ddf-stick",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-0433c4c5": {
 "k": "w3f-ff-ff07-fantasticar",
 "motivo": "",
@@ -279,6 +284,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-220541bc": {
+"k": "r30-reg-ax-punisher-war-zone",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-22efb22e": {
 "k": "c9-ff-07-esercito",
 "motivo": "",
@@ -301,6 +311,11 @@
 },
 "Q2-ALT-2683e966": {
 "k": "ff-surfer",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-26a502ef": {
+"k": "r30-bl-asad",
 "motivo": "",
 "stato": "attiva"
 },
@@ -346,6 +361,11 @@
 },
 "Q2-ALT-2b66aedf": {
 "k": "c9-ddf-el-bersagli",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-2c568fdf": {
+"k": "r30-reg-ddf-elektra-2005-",
 "motivo": "",
 "stato": "attiva"
 },
@@ -619,6 +639,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-5d4525e3": {
+"k": "r30-reg-gr-ghost-rider-spirito-di",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-5da509a2": {
 "k": "c9-hu-03-david",
 "motivo": "",
@@ -794,6 +819,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-71b11e27": {
+"k": "r30-gr-reyes",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-72ca12fc": {
 "k": "w3f-hu-hu03-schiuma",
 "motivo": "",
@@ -851,6 +881,11 @@
 },
 "Q2-ALT-7acf2d22": {
 "k": "c9-bl-tr-fattoria-blade",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-7b4d414e": {
+"k": "r30-gr-mefisto",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1069,6 +1104,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-9ccf4741": {
+"k": "r30-ddf-sonar",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-9d3e3d9d": {
 "k": "c9-ff-07-tavola-faro",
 "motivo": "",
@@ -1131,6 +1171,11 @@
 },
 "Q2-ALT-a4c69f50": {
 "k": "c9-hu-03-betty",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-a5355658": {
+"k": "r30-ff-doom",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1249,6 +1294,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-b74c8bb9": {
+"k": "r30-bl-danica",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-b8382a00": {
 "k": "c9-hu-03-gammasfera",
 "motivo": "",
@@ -1311,6 +1361,11 @@
 },
 "Q2-ALT-bdc0f14a": {
 "k": "c9-ff-05-debbie",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-bf3583f7": {
+"k": "r30-ddf-fallon",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1459,6 +1514,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-cf5fd559": {
+"k": "r30-reg-ax-captain-america-1990-",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-d14f79e5": {
 "k": "c9-ff-07-ghiacciaio",
 "motivo": "",
@@ -1476,6 +1536,11 @@
 },
 "Q2-ALT-d1cd5459": {
 "k": "c9-bl-ii-cura-whistler",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-d1e05c9e": {
+"k": "r30-reg-ax-the-punisher-1989-",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1769,6 +1834,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-f9ab2d6c": {
+"k": "r30-ddf-urich",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-faa5e7ea": {
 "k": "w3f-ax-ca90-attentati",
 "motivo": "",
@@ -1876,6 +1946,11 @@
 },
 "Q2-ANI-0da83007": {
 "k": "s5-an4-sm-iaa-allies",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-0f1026e9": {
+"k": "r30-reg-an5-iron-man-rise-of-techn",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2246,6 +2321,11 @@
 },
 "Q2-ANI-5e3401c2": {
 "k": "s4-an2-venom-war-machine",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-5f91c439": {
+"k": "r30-an4-rickjones",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2944,6 +3024,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-0b94c728": {
+"k": "r30-fumetti-ff48-galactus",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-0c31bc05": {
 "k": "w2-cf2-secret-invasion",
 "motivo": "",
@@ -2999,6 +3084,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-24ca5c04": {
+"k": "r30-fumetti-sw1-shooter",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-29157a22": {
 "k": "r29-cf5-annihilation-giffen",
 "motivo": "",
@@ -3014,6 +3104,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-2ee0f386": {
+"k": "r30-fumetti-af15-data",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-35690223": {
 "k": "r29-cf3-dp-mkraan",
 "motivo": "",
@@ -3021,6 +3116,21 @@
 },
 "Q2-FUM-3a6f878c": {
 "k": "cf3-dofp",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-3b0222d0": {
+"k": "r30-fumetti-asm129-andru",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-4127520e": {
+"k": "r30-fumetti-hulk181-wein",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-42495a5b": {
+"k": "r30-fumetti-xmen1-kirby",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3034,8 +3144,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-44be3380": {
+"k": "r30-fumetti-ff52-pantera",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-48fddde6": {
 "k": "r29-cf2-ig-starlin",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-4b1bd454": {
+"k": "r30-fumetti-dd1-titolo",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3064,8 +3184,23 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-5bb498f4": {
+"k": "r30-fumetti-asm300-mcfarlane",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-5dfab936": {
 "k": "r29-cf2-civilwar-ironman",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-5f1eb6b9": {
+"k": "r30-fumetti-cw1-mcniven",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-607e671d": {
+"k": "r30-fumetti-tos39-titolo",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3094,8 +3229,23 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-6c2b85f3": {
+"k": "r30-fumetti-gsxm1-wein",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-6c5a8dc8": {
+"k": "r30-fumetti-hom1-coipel",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-6ce334eb": {
 "k": "r29-cf1-timely-empire",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-782076a0": {
+"k": "r30-fumetti-gsxm1-cockrum",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3114,8 +3264,33 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-7e15c579": {
+"k": "r30-fumetti-si1-yu",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-82117bf6": {
+"k": "r30-fumetti-ig1-perez",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-850e456f": {
 "k": "w3-cf1-timely",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-88f0b2e4": {
+"k": "r30-fumetti-nm1-mcleod",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-8cbb2548": {
+"k": "r30-fumetti-im55-starlin",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-93f3ceb0": {
+"k": "r30-fumetti-av4-titolo",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3144,6 +3319,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-a048c7a9": {
+"k": "r30-fumetti-tos39-heck",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-a04e7e2b": {
 "k": "r29-cf1-lee-code",
 "motivo": "",
@@ -3164,6 +3344,21 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-a7b6df73": {
+"k": "r30-fumetti-hulk181-trimpe",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-a9bb03a4": {
+"k": "r30-fumetti-uxm266-gambit",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-aaba954b": {
+"k": "r30-fumetti-asm1-data",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-acc824fa": {
 "k": "w2-cf1-fantastic-four",
 "motivo": "",
@@ -3174,8 +3369,23 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-b1dadbdb": {
+"k": "r30-fumetti-asm300-michelinie",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-b4a65183": {
+"k": "r30-fumetti-nxm137-morrison",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-b5d6f9d9": {
 "k": "r29-cf1-disney",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-b889315c": {
+"k": "r30-fumetti-asm129-punisher",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3199,8 +3409,23 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-cb08186d": {
+"k": "r30-fumetti-cm1-colan",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-d089261f": {
 "k": "r29-cf1-kirby-curtiss",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-d255ceb5": {
+"k": "r30-fumetti-jim83-titolo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-d51ee0dd": {
+"k": "r30-fumetti-asm121-kane",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3211,6 +3436,31 @@
 },
 "Q2-FUM-d82a0595": {
 "k": "r29-cf2-civilwar-xmen",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-d9fd79a2": {
+"k": "r30-fumetti-sw1-zeck",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-db4ed6ad": {
+"k": "r30-fumetti-hulk1-data",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-dda7b18a": {
+"k": "r30-fumetti-xmen141-titolo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-e00723c1": {
+"k": "r30-fumetti-af15-ditko",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-e0f58a9e": {
+"k": "r30-fumetti-nxm137-quitely",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3236,6 +3486,11 @@
 },
 "Q2-FUM-f5d0b8de": {
 "k": "r29-cf3-dofp-kate",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-f6c50f76": {
+"k": "r30-fumetti-ig1-starlin",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3274,6 +3529,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-00edbde0": {
+"k": "r30-cast-mr-carol-danvers",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-011cdcaf": {
+"k": "r30-cast-yf1-lonnie-lincoln",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-01744198": {
 "k": "c4-gg3-adam",
 "motivo": "",
@@ -3286,6 +3551,11 @@
 },
 "Q2-MCU-01bcfe4e": {
 "k": "im2-new-element",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-023d6031": {
+"k": "r30-reg-bw-black-widow",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3394,6 +3664,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-062a81ec": {
+"k": "r30-cast-mk-selim",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-063a2a72": {
 "k": "c2-av2-thor-asgard",
 "motivo": "",
@@ -3424,6 +3699,11 @@
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-MCU-078f1af6": {
+"k": "r30-cast-aaa-agatha-harkness",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-07a47bed": {
 "k": "c4-bw-paracadute",
 "motivo": "",
@@ -3451,6 +3731,11 @@
 },
 "Q2-MCU-0838170b": {
 "k": "c4-et-giudizio",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-085f8f5d": {
+"k": "r30-cast-ffs-ben-grimm",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3569,6 +3854,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-0c066894": {
+"k": "r30-cast-shl-augustus-pugliese",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-0c1fb15f": {
 "k": "c1-im1-stane-reactor",
 "motivo": "",
@@ -3644,6 +3934,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-0ead1dc2": {
+"k": "r30-cast-mom-karl-mordo",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-0ec4f0a1": {
 "k": "c2-av2-poteri-gemelli",
 "motivo": "",
@@ -3653,6 +3948,11 @@
 "k": "q2g-allea-scott-lang-ant-man-489c9",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-MCU-0faa0e72": {
+"k": "r30-cast-mr-young-monica-rambeau",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-MCU-0fad5766": {
 "k": "c1-th2-illusion",
@@ -3704,6 +4004,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-105596cb": {
+"k": "r30-ca2-zola",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-10d49394": {
 "k": "w2-iw-thor-axe",
 "motivo": "",
@@ -3749,6 +4054,11 @@
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
 "stato": "ritirata"
 },
+"Q2-MCU-12b24760": {
+"k": "r30-cast-wf-okoye",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-12dad922": {
 "k": "d-ffs-plan",
 "motivo": "",
@@ -3779,8 +4089,23 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-140c0cb1": {
+"k": "r30-cast-ec-maya-lopez",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-14178090": {
+"k": "r30-cast-lt-thor",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-14302298": {
 "k": "c4-tb-visioni",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-147e7fdc": {
+"k": "r30-cast-shl-jennifer-walters",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3841,6 +4166,11 @@
 },
 "Q2-MCU-16b1f919": {
 "k": "c4-bw-liberi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-16c78886": {
+"k": "r30-cast-ba1-foggy-nelson-seasons-1-2",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3939,6 +4269,11 @@
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
 "stato": "ritirata"
 },
+"Q2-MCU-1997d2bf": {
+"k": "r30-cast-wi1-bucky-barnes-seasons-1-2",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-19a5669f": {
 "k": "q2g-rival-hank-pym-00f54",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
@@ -4029,6 +4364,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-1c391dad": {
+"k": "r30-cast-sc-teen-shang-chi",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-1c3b2501": {
 "k": "r29-mk-randall",
 "motivo": "",
@@ -4051,6 +4391,11 @@
 },
 "Q2-MCU-1cb6d9fc": {
 "k": "c3-iw-thor-stormbreaker",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-1ce756a5": {
+"k": "r30-mr-tarnax",
 "motivo": "",
 "stato": "attiva"
 },
@@ -4101,6 +4446,11 @@
 },
 "Q2-MCU-1eaff87d": {
 "k": "c3-rag-sakaar",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-1eb8b023": {
+"k": "r30-cast-msm-muneeba-khan",
 "motivo": "",
 "stato": "attiva"
 },
@@ -4394,6 +4744,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-272c895c": {
+"k": "r30-cast-he-yelena-belova",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-275756a1": {
 "k": "cw-teams",
 "motivo": "",
@@ -4559,6 +4914,11 @@
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
 "stato": "ritirata"
 },
+"Q2-MCU-2cc6847d": {
+"k": "r30-cast-et-ikaris",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-2cee49cf": {
 "k": "c3-amw-ex-soci",
 "motivo": "",
@@ -4609,6 +4969,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-2f2e0069": {
+"k": "r30-reg-qm-ant-man-and-the-wasp-q",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-2f4cd454": {
 "k": "q2g-allea-groot-originale-416f6",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
@@ -4656,6 +5021,11 @@
 },
 "Q2-MCU-3067b531": {
 "k": "r29-fws-spellman",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-307e9bed": {
+"k": "r30-im1-stane",
 "motivo": "",
 "stato": "attiva"
 },
@@ -4719,6 +5089,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-32f17095": {
+"k": "r30-im3-hansen",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-33002bfd": {
 "k": "c1-th2-collector-wants",
 "motivo": "",
@@ -4774,6 +5149,11 @@
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-MCU-3508f987": {
+"k": "r30-cast-mom-stephen-strange",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-35211550": {
 "k": "c1-th-coronation",
 "motivo": "",
@@ -4789,6 +5169,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-35cf9de7": {
+"k": "r30-cast-bw-natasha-romanoff",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-35d5dc25": {
 "k": "r29-shl-murdock",
 "motivo": "",
@@ -4796,6 +5181,11 @@
 },
 "Q2-MCU-35df14f3": {
 "k": "ih-super-soldier",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-36317ce7": {
+"k": "r30-amw-tunnel",
 "motivo": "",
 "stato": "attiva"
 },
@@ -4899,6 +5289,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-39a426a5": {
+"k": "r30-reg-mr-the-marvels",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-39e2d3b7": {
 "k": "c3-amw-inseguimento",
 "motivo": "",
@@ -4939,10 +5334,20 @@
 "motivo": "Duplicato esatto di «he-echo» (stessa domanda «Chi è Maya Lopez?»)",
 "stato": "ritirata"
 },
+"Q2-MCU-3afa8bb1": {
+"k": "r30-cast-yf1-harry-osborn-seasons-1-2",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-3b2f1695": {
 "k": "q2g-famig-gamora-bbbe9",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-MCU-3b688c89": {
+"k": "r30-cast-yf1-nico-minoru-seasons-1-2",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-MCU-3b82b01d": {
 "k": "w2-ih-abomination",
@@ -4974,6 +5379,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-3c5e01b4": {
+"k": "r30-cast-wv-vision",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-3c82d11b": {
 "k": "c3-iw-wakanda-hulkbuster",
 "motivo": "",
@@ -4989,6 +5399,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-3cd4ea96": {
+"k": "r30-cast-ba1-wilson-fisk",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-3d037c01": {
+"k": "r30-cast-wi1-uatu",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-3d3a54bb": {
 "k": "c4-gg3-mantis",
 "motivo": "",
@@ -4996,6 +5416,11 @@
 },
 "Q2-MCU-3d49146f": {
 "k": "th-director",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-3d499f98": {
+"k": "r30-reg-nwh-spider-man-no-way-home",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5021,6 +5446,11 @@
 },
 "Q2-MCU-3de69bbd": {
 "k": "c3-bp-tramonto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-3e0ee0ec": {
+"k": "r30-cast-wi1-abraham-erskine-seasons-1-2",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5081,6 +5511,11 @@
 },
 "Q2-MCU-401de637": {
 "k": "d-bnw-sam",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-40ae6662": {
+"k": "r30-cast-ec-bonnie",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5179,8 +5614,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-43784948": {
+"k": "r30-cast-shl-morris-walters",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-43b8daf6": {
 "k": "c1-th2-greenwich",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-43ce368d": {
+"k": "r30-cast-ec-henry-lopez",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5214,6 +5659,11 @@
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
 },
+"Q2-MCU-44765a1b": {
+"k": "r30-cast-et-sersi",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-4490370b": {
 "k": "c2-gg1-kraglin",
 "motivo": "",
@@ -5226,6 +5676,16 @@
 },
 "Q2-MCU-44d5b57e": {
 "k": "c2-gg2-berhert",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-45184c2c": {
+"k": "r30-cast-si-nick-fury",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-451bd4f3": {
+"k": "r30-cast-he-maya-lopez",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5289,6 +5749,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-473625f7": {
+"k": "r30-cast-shl-mary-macpherran",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-473c7761": {
 "k": "c2-gg1-finto",
 "motivo": "",
@@ -5299,8 +5764,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-47785574": {
+"k": "r30-cast-fws-karli-morgenthau",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-47a59ee4": {
 "k": "r29-wi1-visione",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-47f5dd7c": {
+"k": "r30-cast-fws-bucky-barnes",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5314,6 +5789,11 @@
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
 "stato": "ritirata"
 },
+"Q2-MCU-484c1f2c": {
+"k": "r30-cast-et-thena",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-48578cf3": {
 "k": "et-director",
 "motivo": "",
@@ -5326,6 +5806,11 @@
 },
 "Q2-MCU-48bbc7e9": {
 "k": "q2g-famig-nebula-66918",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-48bfa1d2": {
+"k": "r30-reg-lt-thor-love-and-thunder",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5559,6 +6044,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-50c85b15": {
+"k": "r30-cast-ffh-peter-parker",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-50fb6f73": {
 "k": "c1-im3-tanker",
 "motivo": "",
@@ -5604,6 +6094,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-529728db": {
+"k": "r30-cast-he-kate-bishop",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-53398368": {
 "k": "w2-av2-mjolnir",
 "motivo": "",
@@ -5611,6 +6106,11 @@
 },
 "Q2-MCU-5366661e": {
 "k": "r29-msm-karachi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-53b11c48": {
+"k": "r30-im1-fury-iniziativa",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5639,8 +6139,23 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-541d8133": {
+"k": "r30-cast-ffh-nick-fury-post-credits-scene",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-54342508": {
 "k": "r29-si-soren",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-5467487b": {
+"k": "r30-cast-si-pagon",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-549b256a": {
+"k": "r30-cast-lk1-hunter-b-15-seasons-1-2",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5794,6 +6309,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-59bcb643": {
+"k": "r30-cast-mk-layla-el-faouly",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-5a10edc6": {
 "k": "w2-ca2-soldier",
 "motivo": "Stesso fatto di «ca2-winter» (identità del Soldato d'Inverno)",
@@ -5944,6 +6464,11 @@
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
 "stato": "ritirata"
 },
+"Q2-MCU-5fe77159": {
+"k": "r30-cast-ffh-quentin-beck",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-5fef1297": {
 "k": "d-ffs-final",
 "motivo": "",
@@ -5961,6 +6486,11 @@
 },
 "Q2-MCU-605fb89e": {
 "k": "c3-rag-ragnarok-chi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-61698dc9": {
+"k": "r30-cast-tb-yelena-belova",
 "motivo": "",
 "stato": "attiva"
 },
@@ -5984,6 +6514,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-6219124b": {
+"k": "r30-cast-lt-kid-thor",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-622996f8": {
 "k": "c3-ffh-mj-sa",
 "motivo": "",
@@ -5996,6 +6531,11 @@
 },
 "Q2-MCU-629aa476": {
 "k": "c4-wf-erba-nuova",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-62bb83a9": {
+"k": "r30-cast-ba1-matt-murdock",
 "motivo": "",
 "stato": "attiva"
 },
@@ -6024,6 +6564,11 @@
 "motivo": "R27: duplicato semantico di c1-th2-secret-portal (stesso fatto e stesso passo TH2: Loki conosce il portale segreto verso Svartalfheim; resta la documentata)",
 "stato": "ritirata"
 },
+"Q2-MCU-6439867d": {
+"k": "r30-cast-qm-hank-pym",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-647af6d0": {
 "k": "tb-bob",
 "motivo": "",
@@ -6036,6 +6581,11 @@
 },
 "Q2-MCU-64cb75c5": {
 "k": "c4-lt-citta-dei-dei",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-64e3f375": {
+"k": "r30-im3-happy",
 "motivo": "",
 "stato": "attiva"
 },
@@ -6061,6 +6611,11 @@
 },
 "Q2-MCU-655b6c9a": {
 "k": "c3-nwh-statua",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-6562d15e": {
+"k": "r30-cast-wi1-peggy-carter",
 "motivo": "",
 "stato": "attiva"
 },
@@ -6164,6 +6719,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-6857cafa": {
+"k": "r30-cast-tb-bucky-barnes",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-6877b6ed": {
 "k": "w2-cw-siberia",
 "motivo": "Stesso fatto di «cw-siberia» (Tony scopre in Siberia chi ha ucciso i suoi genitori)",
@@ -6176,6 +6736,11 @@
 },
 "Q2-MCU-68feb35d": {
 "k": "w2-ca1-schmidt",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-691a3533": {
+"k": "r30-mr-band",
 "motivo": "",
 "stato": "attiva"
 },
@@ -6269,8 +6834,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-6b72e4ae": {
+"k": "r30-cast-ba1-heather-glenn",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-6bf322fb": {
 "k": "bw-dreykov",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-6bf711e7": {
+"k": "r30-cast-sc-young-shang-chi",
 "motivo": "",
 "stato": "attiva"
 },
@@ -6366,6 +6941,11 @@
 },
 "Q2-MCU-6f88682f": {
 "k": "c2-gg2-yondu-incarico",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-6f8aba2a": {
+"k": "r30-cast-mk-marc-spector",
 "motivo": "",
 "stato": "attiva"
 },
@@ -6599,6 +7179,11 @@
 "motivo": "verifica indipendente: Plot: il palazzo della Pym Technologies implode e lo scontro continua con Cross che prende in ostaggio Cassie; la risposta indicata non è sostenuta dalla fonte",
 "stato": "ritirata"
 },
+"Q2-MCU-78810236": {
+"k": "r30-cast-bnw-sam-wilson",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-7883fe62": {
 "k": "ffh-europe",
 "motivo": "",
@@ -6614,6 +7199,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-78a3c50d": {
+"k": "r30-cast-wv-monica-rambeau",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-78f41a85": {
 "k": "c4-mom-sara",
 "motivo": "",
@@ -6623,6 +7213,11 @@
 "k": "q2g-famig-hela-89212",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-MCU-79193e0e": {
+"k": "r30-cast-ec-matt-murdock",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-MCU-7921e04c": {
 "k": "c4-bw-morte-dreykov",
@@ -6666,6 +7261,11 @@
 },
 "Q2-MCU-79c47fb6": {
 "k": "d-bnw-ross",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-79fd599d": {
+"k": "r30-cast-qm-hope-van-dyne",
 "motivo": "",
 "stato": "attiva"
 },
@@ -6714,6 +7314,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-7b042f71": {
+"k": "r30-reg-bnw-captain-america-brave-",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-7b1b8539": {
 "k": "c4-bw-evasione",
 "motivo": "",
@@ -6731,6 +7336,11 @@
 },
 "Q2-MCU-7bb62e20": {
 "k": "c3-bp-busan",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-7bc15a05": {
+"k": "r30-cast-he-clint-barton",
 "motivo": "",
 "stato": "attiva"
 },
@@ -6804,6 +7414,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-7e08f3d7": {
+"k": "r30-cast-nwh-stephen-strange",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-7e379cc9": {
+"k": "r30-lt-jane",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-7e44c51e": {
 "k": "c4-et-vulcano",
 "motivo": "",
@@ -6859,6 +7479,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-80ac9c49": {
+"k": "r30-cast-msm-kamala-khan",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-80e84344": {
 "k": "rag-hela",
 "motivo": "",
@@ -6911,6 +7536,11 @@
 },
 "Q2-MCU-82fa0880": {
 "k": "c2-ds-ancient-fine",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-82fc1086": {
+"k": "r30-reg-tb-thunderbolts-",
 "motivo": "",
 "stato": "attiva"
 },
@@ -7174,6 +7804,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-8b8a242c": {
+"k": "r30-cast-shl-nikki-ramos",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-8b8cdcc4": {
 "k": "im1-quote-yinsen",
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
@@ -7279,6 +7914,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-8fa031bf": {
+"k": "r30-nwh-venom",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-8fb5b4fa": {
 "k": "c1-av1-engine",
 "motivo": "",
@@ -7296,6 +7936,11 @@
 },
 "Q2-MCU-9072b0e1": {
 "k": "c2-hc-toomes-piano",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-90a45f1f": {
+"k": "r30-cast-gg3-baby-rocket",
 "motivo": "",
 "stato": "attiva"
 },
@@ -7329,6 +7974,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-921dd5f6": {
+"k": "r30-cast-bw-yelena-belova",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-924cb944": {
 "k": "im1-yinsen-actor",
 "motivo": "",
@@ -7336,6 +7986,11 @@
 },
 "Q2-MCU-9253ffaf": {
 "k": "ih-betty",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-926ad276": {
+"k": "r30-cast-fws-john-walker",
 "motivo": "",
 "stato": "attiva"
 },
@@ -7399,6 +8054,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-94248997": {
+"k": "r30-cast-mom-wanda-maximoff",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-94839a3d": {
 "k": "q2g-allea-hope-van-dyne-90604",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
@@ -7431,6 +8091,11 @@
 },
 "Q2-MCU-957aa39d": {
 "k": "c2-cw-bucarest",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-95b379e5": {
+"k": "r30-cast-msm-nakia-bahadir",
 "motivo": "",
 "stato": "attiva"
 },
@@ -7569,6 +8234,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-9c5c60b2": {
+"k": "r30-reg-ffs-the-fantastic-four-fir",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-9c71a43b": {
 "k": "c3-cm-blackbox",
 "motivo": "",
@@ -7704,8 +8374,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-a0e71772": {
+"k": "r30-cast-si-talos",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-a0f93f53": {
 "k": "c2-gg1-nebula-alleanza",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-a120eac6": {
+"k": "r30-cast-tb-young-yelena-belova",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8014,6 +8694,11 @@
 "motivo": "Stesso fatto di «av1-post-2» (shawarma dopo la battaglia)",
 "stato": "ritirata"
 },
+"Q2-MCU-ab6b047e": {
+"k": "r30-cast-gg3-mantis",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-ab9dc240": {
 "k": "c4-et-1521",
 "motivo": "",
@@ -8031,6 +8716,11 @@
 },
 "Q2-MCU-ac1c9726": {
 "k": "q2g-rival-nebula-c08ba",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-ac2c33a6": {
+"k": "r30-cast-lk1-sylvie-laufeydottir-seasons-",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8149,6 +8839,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-b07406fe": {
+"k": "r30-cast-mk-bobbi-kennedy",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-b099a1a1": {
 "k": "c4-wf-talokan",
 "motivo": "",
@@ -8229,6 +8924,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-b38aec0f": {
+"k": "r30-cast-fws-sam-wilson",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-b3968c65": {
 "k": "c4-wf-mbaku",
 "motivo": "",
@@ -8304,6 +9004,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-b61550c9": {
+"k": "r30-cast-wv-wanda-maximoff",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-b66952d5": {
+"k": "r30-cast-si-varra",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-b67a0144": {
 "k": "d-ffs-elder",
 "motivo": "",
@@ -8346,6 +9056,11 @@
 },
 "Q2-MCU-b85751a0": {
 "k": "av1-helicarrier",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-b8ae4ec2": {
+"k": "r30-cast-mr-monica-rambeau",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8544,6 +9259,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-be3306bf": {
+"k": "r30-cast-ba1-karen-page-seasons-1-3",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-be526070": {
 "k": "d-bnw-echo",
 "motivo": "",
@@ -8561,6 +9281,11 @@
 },
 "Q2-MCU-bebb4316": {
 "k": "c2-cw-stark-prove",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-bf0bdee9": {
+"k": "r30-cast-lk1-loki-seasons-1-2",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8639,6 +9364,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-c18814c8": {
+"k": "r30-cast-aaa-alice-wu-gulliver",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-c1c062a9": {
 "k": "q2g-rival-ivan-vanko-whiplash-05487",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
@@ -8686,6 +9416,11 @@
 },
 "Q2-MCU-c337aa56": {
 "k": "c4-lt-love",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-c3581b8f": {
+"k": "r30-cast-msm-yusuf-khan",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8754,6 +9489,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-c5a9a9ec": {
+"k": "r30-cast-wv-jimmy-woo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-c5c782df": {
+"k": "r30-cast-bw-young-natasha-romanoff",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-c60986bc": {
 "k": "c4-mom-prologo",
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
@@ -8794,6 +9539,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-c6a02e46": {
+"k": "r30-cast-he-jack-duquesne",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-c6ab3fca": {
 "k": "w2-rag-hulk-thor",
 "motivo": "",
@@ -8806,6 +9556,11 @@
 },
 "Q2-MCU-c774de7b": {
 "k": "im3-armors",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-c79b17a2": {
+"k": "r30-cast-lk1-casey-seasons-1-2",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8826,6 +9581,11 @@
 },
 "Q2-MCU-c81c5c6c": {
 "k": "c4-sc-xialing-capo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-c82a93db": {
+"k": "r30-cast-wf-nakia",
 "motivo": "",
 "stato": "attiva"
 },
@@ -8989,6 +9749,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-cd506eea": {
+"k": "r30-cast-wf-shuri",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-cd61e16b": {
 "k": "r29-fws-civil-war",
 "motivo": "",
@@ -9074,6 +9839,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-d0aa2257": {
+"k": "r30-reg-mom-doctor-strange-nel-mul",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-d0af80b5": {
 "k": "c1-im2-government",
 "motivo": "",
@@ -9094,6 +9864,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-d118cd21": {
+"k": "r30-cast-aaa-jennifer-kale",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-d11c7b6d": {
 "k": "bw-post",
 "motivo": "",
@@ -9106,6 +9881,11 @@
 },
 "Q2-MCU-d14e174e": {
 "k": "c4-lt-necrospada-distrutta",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-d14f1b8d": {
+"k": "r30-cast-mk-billy-fitzgerald",
 "motivo": "",
 "stato": "attiva"
 },
@@ -9151,6 +9931,11 @@
 },
 "Q2-MCU-d2eb8bad": {
 "k": "c1-im3-pepper-extremis",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-d2fbb98d": {
+"k": "r30-cast-bnw-joaquin-torres",
 "motivo": "",
 "stato": "attiva"
 },
@@ -9354,8 +10139,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-d8f6b50d": {
+"k": "r30-cast-yf1-may-parker-season-1",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-d8f87c64": {
 "k": "c1-th-lift-fail",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-d8fa4d08": {
+"k": "r30-cast-wv-ralph-bohner",
 "motivo": "",
 "stato": "attiva"
 },
@@ -9441,6 +10236,11 @@
 },
 "Q2-MCU-dbba901e": {
 "k": "c1-ca1-zola-info",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-dbc0baf8": {
+"k": "r30-cast-ec-chula-battiest",
 "motivo": "",
 "stato": "attiva"
 },
@@ -9624,6 +10424,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-e1a8f644": {
+"k": "r30-cast-fws-sharon-carter",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-e2304dfd": {
 "k": "c2-gg1-rocket-nave",
 "motivo": "",
@@ -9636,6 +10441,11 @@
 },
 "Q2-MCU-e27bb9a5": {
 "k": "c1-ih-mrblue",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-e27d1a25": {
+"k": "r30-cast-nwh-peter-parker",
 "motivo": "",
 "stato": "attiva"
 },
@@ -9704,6 +10514,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-e452ccac": {
+"k": "r30-lt-stormbreaker",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-e48df144": {
 "k": "c4-et-devianti-origine",
 "motivo": "",
@@ -9733,6 +10548,11 @@
 "k": "w2-ca1-brooklyn",
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
 "stato": "ritirata"
+},
+"Q2-MCU-e576fe78": {
+"k": "r30-cast-gg3-high-evolutionary",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-MCU-e5bdc859": {
 "k": "d-bnw-items",
@@ -9781,6 +10601,11 @@
 },
 "Q2-MCU-e71304a9": {
 "k": "c3-bp-ross",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-e7270519": {
+"k": "r30-cast-si-gravik",
 "motivo": "",
 "stato": "attiva"
 },
@@ -9839,6 +10664,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-e828c4f3": {
+"k": "r30-cast-qm-scott-lang",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-e87b647a": {
 "k": "c2-gg2-kraglin-freccia",
 "motivo": "",
@@ -9876,6 +10706,11 @@
 },
 "Q2-MCU-e964c169": {
 "k": "c2-gg2-meredith",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-e96de2c6": {
+"k": "r30-cast-aaa-ralph-bohner",
 "motivo": "",
 "stato": "attiva"
 },
@@ -9944,6 +10779,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-eb366e45": {
+"k": "r30-cast-lk1-ravonna-renslayer-seasons-1-",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-eb384c82": {
 "k": "th2-london",
 "motivo": "",
@@ -9956,6 +10796,11 @@
 },
 "Q2-MCU-ebb03616": {
 "k": "c2-ca2-bunker",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-ebc7f54e": {
+"k": "r30-cast-lt-baby-thor",
 "motivo": "",
 "stato": "attiva"
 },
@@ -9999,6 +10844,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-ed56635c": {
+"k": "r30-cast-msm-bruno-carrelli",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-ed712c4c": {
 "k": "amw-janet",
 "motivo": "",
@@ -10011,6 +10861,11 @@
 },
 "Q2-MCU-ed81eff7": {
 "k": "c2-am1-postcredits",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-ed95cde3": {
+"k": "r30-av1-tesseract",
 "motivo": "",
 "stato": "attiva"
 },
@@ -10174,6 +11029,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-f35922a3": {
+"k": "r30-cast-wi1-howard-stark-season-1",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-f3949366": {
 "k": "im2-palladium",
 "motivo": "",
@@ -10229,6 +11089,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-f5eed40a": {
+"k": "r30-rag-heimdall",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-f6426d2f": {
 "k": "c2-gg1-metaumano",
 "motivo": "",
@@ -10279,8 +11144,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-f7d53650": {
+"k": "r30-cast-bnw-thaddeus-ross",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-f803399b": {
 "k": "im1-hogan",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-f812631a": {
+"k": "r30-cast-aaa-william-kaplan",
 "motivo": "",
 "stato": "attiva"
 },
@@ -10316,6 +11191,11 @@
 },
 "Q2-MCU-f90cb774": {
 "k": "av1-post-2",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-f9398166": {
+"k": "r30-reg-wf-black-panther-wakanda-",
 "motivo": "",
 "stato": "attiva"
 },
@@ -10391,6 +11271,11 @@
 },
 "Q2-MCU-fd0ba7a9": {
 "k": "r29-he-natale",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-fd21259d": {
+"k": "r30-cast-nwh-michelle-jones-watson",
 "motivo": "",
 "stato": "attiva"
 },
@@ -10608,6 +11493,11 @@
 "k": "q2g-rival-wilson-fisk-mcu-ex-netfl-02b9d",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-SER-0ad538ae": {
+"k": "r30-as-yoyo",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SER-0ae82962": {
 "k": "w3g-sx-hel-esther",
@@ -11526,6 +12416,11 @@
 },
 "Q2-SER-752ad728": {
 "k": "w3g-sx-gifted-underground-railroad",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SER-757891f9": {
+"k": "r30-jj-kilgrave",
 "motivo": "",
 "stato": "attiva"
 },
@@ -12814,6 +13709,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-03c26b69": {
+"k": "r30-reg-spx-the-amazing-spider-man",
+"motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
+"stato": "ritirata"
+},
 "Q2-SPI-04eb728d": {
 "k": "d-mw-factory",
 "motivo": "",
@@ -12826,6 +13726,11 @@
 },
 "Q2-SPI-05a6fbf4": {
 "k": "w2-s1-goblin-fight",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-063c6958": {
+"k": "r30-sv1-miguel",
 "motivo": "",
 "stato": "attiva"
 },
@@ -13006,6 +13911,11 @@
 },
 "Q2-SPI-1306f48a": {
 "k": "c7-sv1-miguel",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-13f893e2": {
+"k": "r30-mw-cassie-lavoro",
 "motivo": "",
 "stato": "attiva"
 },
@@ -13364,6 +14274,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-30543d0d": {
+"k": "r30-sv1-porker",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-30b80064": {
 "k": "s2-oscar",
 "motivo": "",
@@ -13381,6 +14296,11 @@
 },
 "Q2-SPI-3214e2fc": {
 "k": "r29-spx-columbia",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-3223b298": {
+"k": "r30-vn3-strickland",
 "motivo": "",
 "stato": "attiva"
 },
@@ -13451,6 +14371,11 @@
 },
 "Q2-SPI-3a827925": {
 "k": "w3a-ta2-foto",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-3b0d74e0": {
+"k": "r30-ta2-menken",
 "motivo": "",
 "stato": "attiva"
 },
@@ -13694,6 +14619,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-516333ce": {
+"k": "r30-sv1-octavius",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-51df1906": {
 "k": "d-mw-end",
 "motivo": "",
@@ -13834,6 +14764,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-5b90842e": {
+"k": "r30-kr-aleksei",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-5c529299": {
+"k": "r30-mb-vampiri",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-5cc473fa": {
 "k": "c8-vn3-martin",
 "motivo": "",
@@ -13851,6 +14791,11 @@
 },
 "Q2-SPI-5d0b2beb": {
 "k": "c7-s1-harry",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-5e85b97f": {
+"k": "r30-sv1-peni",
 "motivo": "",
 "stato": "attiva"
 },
@@ -14084,6 +15029,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-736b3273": {
+"k": "r30-ta2-video",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-73bc850b": {
 "k": "w3f-spx-sp-ltc",
 "motivo": "",
@@ -14218,6 +15168,16 @@
 "k": "w3b-vn3-cates",
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
 "stato": "ritirata"
+},
+"Q2-SPI-84042f4c": {
+"k": "r30-kr-calypso",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-84609f54": {
+"k": "r30-vn2-mulligan",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-SPI-848d937e": {
 "k": "w3b-vn3-purpose",
@@ -14889,6 +15849,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-b8c04654": {
+"k": "r30-vn1-drake",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-b8d895cf": {
 "k": "w3b-sv2-earth65",
 "motivo": "",
@@ -15314,6 +16279,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-db269080": {
+"k": "r30-mw-constance",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-db51b2ed": {
 "k": "w3b-vn1-maria",
 "motivo": "",
@@ -15519,6 +16489,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-f16e3980": {
+"k": "r30-vn3-codex",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-f25ca673": {
 "k": "w3a-ta2-iniezione",
 "motivo": "",
@@ -15541,6 +16516,11 @@
 },
 "Q2-SPI-f3e1c860": {
 "k": "c8-mw-promessa",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-f4245bbc": {
+"k": "r30-mw-santiago",
 "motivo": "",
 "stato": "attiva"
 },
@@ -15846,6 +16826,11 @@
 },
 "Q2-XMN-0b5af371": {
 "k": "c6-wv2-yukon",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-0bb86f29": {
+"k": "r30-reg-xm1-logan",
 "motivo": "",
 "stato": "attiva"
 },
@@ -16344,6 +17329,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-2e65437f": {
+"k": "r30-reg-xm1-x-men-giorni-di-un-fut",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-2ec36158": {
 "k": "w3d-nm-panico",
 "motivo": "",
@@ -16574,6 +17564,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-40c678b0": {
+"k": "r30-cast-dpw-dancepool",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-411b6d4a": {
 "k": "c5-xm1-jean-poteri",
 "motivo": "",
@@ -16769,6 +17764,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-4c2bc250": {
+"k": "r30-reg-xm1-dark-phoenix",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-4c4f2876": {
 "k": "w3d-dph-jean-capacita",
 "motivo": "",
@@ -16911,6 +17911,11 @@
 },
 "Q2-XMN-53b55d40": {
 "k": "c6-wv2-harada",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-53d9e161": {
+"k": "r30-dofp-kennedy",
 "motivo": "",
 "stato": "attiva"
 },
@@ -17164,6 +18169,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-67cef8c4": {
+"k": "r30-reg-xm1-x-men-apocalisse",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-68137798": {
 "k": "c6-dp1-weasel",
 "motivo": "",
@@ -17281,6 +18291,11 @@
 },
 "Q2-XMN-70dc33eb": {
 "k": "c5-xm2-mystique-comanda",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-70f6e332": {
+"k": "r30-dph-peter",
 "motivo": "",
 "stato": "attiva"
 },
@@ -17496,6 +18511,11 @@
 },
 "Q2-XMN-7fa2da90": {
 "k": "c6-dp1-nome",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-7fab22b9": {
+"k": "r30-fc-moira",
 "motivo": "",
 "stato": "attiva"
 },
@@ -18139,6 +19159,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-abf2ba0d": {
+"k": "r30-wv2-mori",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-ac3e70ef": {
 "k": "dph-end",
 "motivo": "",
@@ -18146,6 +19171,11 @@
 },
 "Q2-XMN-ac4dcd83": {
 "k": "c6-dp1-colossus-potere",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-aca2517b": {
+"k": "r30-reg-xm1-x-men-first-class",
 "motivo": "",
 "stato": "attiva"
 },
@@ -18534,8 +19564,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-c630a373": {
+"k": "r30-wv2-jean",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-c6630fb8": {
 "k": "c5-apo-trasferimento",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-c6e1391a": {
+"k": "r30-cast-dpw-cassandra-nova",
 "motivo": "",
 "stato": "attiva"
 },
@@ -18571,6 +19611,16 @@
 },
 "Q2-XMN-c8706453": {
 "k": "c5-fc-moneta",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-c941390d": {
+"k": "r30-reg-xm1-x-men-le-origini-wolve",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-c9fb40a2": {
+"k": "r30-reg-xm1-deadpool",
 "motivo": "",
 "stato": "attiva"
 },
@@ -18639,6 +19689,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-ce6ab353": {
+"k": "r30-dofp-trask",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-cea8b2d2": {
 "k": "c5-apo-campo-magnetico",
 "motivo": "",
@@ -18686,6 +19741,11 @@
 },
 "Q2-XMN-d25f10dc": {
 "k": "c5-fc-shaw-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-d29909a6": {
+"k": "r30-reg-xm1-the-new-mutants",
 "motivo": "",
 "stato": "attiva"
 },
@@ -18761,6 +19821,11 @@
 },
 "Q2-XMN-d786826a": {
 "k": "dpw-wolverine",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-d7d7ea8f": {
+"k": "r30-wo-howlett",
 "motivo": "",
 "stato": "attiva"
 },
