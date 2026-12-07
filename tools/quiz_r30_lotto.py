@@ -29,7 +29,7 @@ for f in glob.glob(os.path.join(R, 'quiz2/data/q2/*.json')):
     d = json.load(open(f, encoding='utf-8'))
     if isinstance(d, dict):
         for x in d.get('q', []):
-            if not x['tag'].startswith('r30-'): existing.add((x['q2']['w'], fold(x['opts'][0])))
+            if not x['tag'].startswith(('r30-', 'r31-')): existing.add((x['q2']['w'], fold(x['opts'][0])))
 rows = []; bad = []; dup = []; keys = set()
 for fn in sorted(glob.glob(os.path.join(D, 'r30/lotto*.txt'))):
     for n, l in enumerate(open(fn, encoding='utf-8'), 1):

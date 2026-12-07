@@ -19,7 +19,7 @@ Dimensioni: Trama, Eventi, Scene, Personaggi, Motivazioni, Relazioni, Battaglie,
 | Avengers: Age of Ultron (AV2) | MCU | 39 | 0 | 16 | 1 | 8 | 1 | 1 | 0 | 1 | 2 | 5 | 3 | 0 | 1 | 3 |
 | Altri adattamenti (AX) | ALT | 61 | 6 | 11 | 0 | 13 | 8 | 5 | 2 | 2 | 3 | 1 | 9 | 0 | 1 | 2 |
 | Daredevil: Born Again (stagione 1) (BA1) | MCU | 11 | 0 | 1 | 0 | 7 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 |
-| Blade (trilogia) (BL) | ALT | 87 | 3 | 36 | 1 | 9 | 5 | 2 | 7 | 2 | 7 | 4 | 10 | 1 | 0 | 1 |
+| Blade (trilogia) (BL) | ALT | 90 | 3 | 37 | 1 | 10 | 5 | 3 | 7 | 2 | 7 | 4 | 10 | 1 | 0 | 1 |
 | Captain America: Brave New World (BNW) | MCU | 23 | 0 | 5 | 0 | 8 | 3 | 4 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 8 |
 | Black Panther (BP) | MCU | 38 | 2 | 18 | 2 | 3 | 2 | 4 | 1 | 0 | 1 | 2 | 3 | 0 | 0 | 3 |
 | Black Widow (BW) | MCU | 35 | 1 | 13 | 3 | 7 | 0 | 3 | 0 | 2 | 1 | 3 | 2 | 0 | 0 | 4 |
@@ -33,7 +33,7 @@ Dimensioni: Trama, Eventi, Scene, Personaggi, Motivazioni, Relazioni, Battaglie,
 | Captain Marvel (CM) | MCU | 27 | 2 | 7 | 2 | 2 | 3 | 1 | 1 | 2 | 1 | 3 | 2 | 0 | 1 | 1 |
 | Captain America: Civil War (CW) | MCU | 38 | 3 | 16 | 0 | 7 | 0 | 3 | 2 | 0 | 0 | 4 | 2 | 1 | 0 | 5 |
 | Daredevil (Netflix) (DD) | SER | 77 | 2 | 31 | 7 | 7 | 8 | 7 | 1 | 0 | 3 | 7 | 1 | 2 | 1 | 1 |
-| Daredevil (2003) ed Elektra (DDF) | ALT | 60 | 0 | 20 | 5 | 4 | 5 | 6 | 8 | 3 | 1 | 1 | 5 | 0 | 2 | 2 |
+| Daredevil (2003) ed Elektra (DDF) | ALT | 64 | 0 | 21 | 5 | 5 | 5 | 6 | 8 | 5 | 1 | 1 | 5 | 0 | 2 | 2 |
 | X-Men: Giorni di un futuro passato (DOFP) | XMN | 49 | 0 | 18 | 1 | 2 | 8 | 0 | 1 | 6 | 6 | 4 | 1 | 0 | 2 | 3 |
 | Deadpool (DP1) | XMN | 55 | 7 | 8 | 4 | 7 | 8 | 2 | 1 | 6 | 0 | 4 | 5 | 0 | 3 | 2 |
 | Deadpool 2 (DP2) | XMN | 47 | 8 | 3 | 1 | 9 | 7 | 1 | 2 | 4 | 4 | 2 | 6 | 0 | 0 | 2 |
@@ -44,17 +44,17 @@ Dimensioni: Trama, Eventi, Scene, Personaggi, Motivazioni, Relazioni, Battaglie,
 | Avengers: Endgame (EG) | MCU | 32 | 2 | 14 | 0 | 0 | 3 | 2 | 0 | 2 | 2 | 2 | 5 | 0 | 0 | 5 |
 | Eternals (ET) | MCU | 34 | 4 | 10 | 2 | 3 | 4 | 1 | 0 | 3 | 0 | 3 | 3 | 0 | 1 | 3 |
 | X-Men: L'inizio (FC) | XMN | 49 | 1 | 18 | 0 | 7 | 5 | 3 | 0 | 9 | 2 | 3 | 0 | 0 | 1 | 4 |
-| I Fantastici Quattro (cinema) (FF) | ALT | 82 | 2 | 23 | 6 | 9 | 3 | 3 | 7 | 8 | 4 | 8 | 7 | 1 | 1 | 0 |
+| I Fantastici Quattro (cinema) (FF) | ALT | 87 | 2 | 26 | 6 | 9 | 3 | 4 | 7 | 8 | 4 | 9 | 7 | 1 | 1 | 0 |
 | Spider-Man: Far From Home (FFH) | MCU | 30 | 1 | 15 | 1 | 5 | 4 | 1 | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 5 |
 | I Fantastici Quattro: Gli inizi (FFS) | MCU | 24 | 0 | 11 | 0 | 4 | 2 | 1 | 1 | 0 | 1 | 1 | 2 | 0 | 1 | 4 |
 | The Falcon and the Winter Soldier (FWS) | MCU | 13 | 0 | 0 | 0 | 8 | 2 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 8 |
 | Guardiani della Galassia (GG1) | MCU | 46 | 2 | 21 | 1 | 8 | 2 | 4 | 0 | 0 | 1 | 4 | 3 | 0 | 0 | 4 |
 | Guardiani della Galassia Vol. 2 (GG2) | MCU | 34 | 1 | 17 | 1 | 7 | 0 | 3 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 7 |
 | Guardiani della Galassia Vol. 3 (GG3) | MCU | 31 | 1 | 8 | 5 | 4 | 6 | 2 | 0 | 1 | 1 | 1 | 1 | 0 | 1 | 2 |
-| Ghost Rider (film) (GR) | ALT | 41 | 1 | 14 | 1 | 5 | 5 | 4 | 3 | 3 | 1 | 1 | 2 | 0 | 1 | 1 |
+| Ghost Rider (film) (GR) | ALT | 45 | 1 | 16 | 1 | 5 | 5 | 6 | 3 | 3 | 1 | 1 | 2 | 0 | 1 | 1 |
 | Spider-Man: Homecoming (HC) | MCU | 32 | 1 | 17 | 1 | 6 | 0 | 1 | 0 | 0 | 0 | 3 | 2 | 0 | 1 | 5 |
 | Hawkeye (HE) | MCU | 14 | 0 | 3 | 0 | 6 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 7 |
-| Hulk (2003) e altri film non MCU (HU) | ALT | 32 | 1 | 8 | 3 | 3 | 1 | 0 | 5 | 4 | 0 | 3 | 1 | 2 | 1 | 2 |
+| Hulk (2003) e altri film non MCU (HU) | ALT | 34 | 1 | 9 | 3 | 3 | 1 | 1 | 5 | 4 | 0 | 3 | 1 | 2 | 1 | 1 |
 | Iron Fist (IF) | SER | 27 | 0 | 6 | 0 | 9 | 6 | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 7 |
 | L'incredibile Hulk (IH) | MCU | 37 | 1 | 8 | 3 | 6 | 5 | 1 | 3 | 4 | 0 | 3 | 0 | 0 | 3 | 3 |
 | Iron Man (IM1) | MCU | 46 | 1 | 14 | 2 | 4 | 5 | 3 | 2 | 0 | 5 | 2 | 4 | 0 | 4 | 2 |
@@ -85,12 +85,12 @@ Dimensioni: Trama, Eventi, Scene, Personaggi, Motivazioni, Relazioni, Battaglie,
 | Shang-Chi e la leggenda dei Dieci Anelli (SC) | MCU | 33 | 1 | 9 | 2 | 3 | 4 | 6 | 0 | 0 | 3 | 2 | 2 | 0 | 1 | 3 |
 | She-Hulk: Attorney at Law (SHL) | MCU | 13 | 0 | 3 | 0 | 7 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 |
 | Secret Invasion (SI) | MCU | 13 | 1 | 4 | 0 | 5 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 7 |
-| Spider-Man trasversale (cinema live action) (SPX) | SPI | 22 | 0 | 6 | 2 | 2 | 3 | 1 | 0 | 0 | 0 | 0 | 2 | 2 | 4 | 5 |
+| Spider-Man trasversale (cinema live action) (SPX) | SPI | 21 | 0 | 6 | 2 | 2 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 4 | 6 |
 | Spider-Man: Un nuovo universo (SV1) | SPI | 45 | 1 | 8 | 0 | 9 | 2 | 5 | 8 | 1 | 1 | 3 | 5 | 1 | 1 | 1 |
 | Spider-Man: Across the Spider-Verse (SV2) | SPI | 44 | 1 | 8 | 0 | 9 | 8 | 2 | 1 | 4 | 1 | 3 | 7 | 0 | 0 | 3 |
 | Altre serie live action Marvel (SX) | SER | 86 | 0 | 36 | 0 | 9 | 4 | 6 | 0 | 16 | 0 | 4 | 4 | 5 | 2 | 4 |
 | The Amazing Spider-Man (TA1) | SPI | 40 | 1 | 10 | 0 | 5 | 7 | 5 | 2 | 0 | 1 | 4 | 3 | 0 | 2 | 3 |
-| The Amazing Spider-Man 2 (TA2) | SPI | 41 | 1 | 12 | 0 | 8 | 7 | 3 | 1 | 0 | 0 | 4 | 3 | 1 | 1 | 3 |
+| The Amazing Spider-Man 2 (TA2) | SPI | 42 | 1 | 12 | 0 | 8 | 7 | 3 | 1 | 0 | 0 | 4 | 3 | 1 | 2 | 3 |
 | Thunderbolts* (TB) | MCU | 30 | 0 | 7 | 1 | 7 | 6 | 2 | 0 | 3 | 0 | 2 | 2 | 0 | 0 | 5 |
 | Thor (TH) | MCU | 43 | 1 | 15 | 2 | 5 | 5 | 4 | 2 | 1 | 0 | 0 | 4 | 0 | 4 | 3 |
 | Thor: The Dark World (TH2) | MCU | 28 | 0 | 7 | 1 | 4 | 4 | 0 | 4 | 0 | 1 | 2 | 4 | 0 | 1 | 4 |

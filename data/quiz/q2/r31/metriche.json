@@ -1,0 +1,50 @@
+{
+ "domande_attive": 3878,
+ "per_gruppo_motore": {
+  "ALT": 381,
+  "ANI": 234,
+  "FUM": 134,
+  "MCU": 1421,
+  "SER": 423,
+  "SPI": 581,
+  "XMN": 704
+ },
+ "per_tipologia": {
+  "film": 2869,
+  "animazione": 234,
+  "fumetto": 134,
+  "serie TV": 611,
+  "trasversale": 30
+ },
+ "per_stato_verifica": {
+  "documentata": 3452,
+  "indicata": 350,
+  "verificata": 73,
+  "catalogo": 3
+ },
+ "per_difficolta_motore_1_4": {
+  "1": 617,
+  "2": 1752,
+  "3": 1459,
+  "4": 50
+ },
+ "per_tema": {
+  "ev": 1069,
+  "mo": 309,
+  "re": 228,
+  "po": 162,
+  "pe": 392,
+  "lu": 190,
+  "None": 1088,
+  "co": 114,
+  "ar": 108,
+  "ba": 95,
+  "sc": 77,
+  "cl": 14,
+  "cu": 26,
+  "tr": 6
+ },
+ "r30_r31_cast_regia": 129,
+ "r31_nuove": 107,
+ "r30_nuove": 212
+}

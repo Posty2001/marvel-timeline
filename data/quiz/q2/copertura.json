@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "dim_src": {
-  "esplicita": 2684,
-  "inferita": 1087
+  "esplicita": 2701,
+  "inferita": 1088
  },
  "dimensioni": [
   "tr",
@@ -353,16 +353,16 @@
   "BL": {
    "titolo": "Blade (trilogia)",
    "gruppo": "ALT",
-   "tot": 87,
+   "tot": 90,
    "dim": {
-    "ev": 36,
-    "pe": 9,
+    "ev": 37,
+    "pe": 10,
+    "re": 3,
     "po": 2,
     "lu": 4,
     "co": 10,
     "ar": 7,
     "ba": 7,
-    "re": 2,
     "tr": 3,
     "mo": 5,
     "sc": 1,
@@ -661,14 +661,14 @@
   "DDF": {
    "titolo": "Daredevil (2003) ed Elektra",
    "gruppo": "ALT",
-   "tot": 60,
+   "tot": 64,
    "dim": {
     "mo": 5,
-    "po": 3,
+    "po": 5,
     "re": 6,
-    "ev": 20,
+    "ev": 21,
+    "pe": 5,
     "cu": 2,
-    "pe": 4,
     "ba": 8,
     "sc": 5,
     "co": 5,
@@ -903,12 +903,12 @@
   "FF": {
    "titolo": "I Fantastici Quattro (cinema)",
    "gruppo": "ALT",
-   "tot": 82,
+   "tot": 87,
    "dim": {
     "pe": 9,
-    "ev": 23,
-    "lu": 8,
-    "re": 3,
+    "ev": 26,
+    "lu": 9,
+    "re": 4,
     "cu": 1,
     "po": 8,
     "sc": 6,
@@ -1056,11 +1056,11 @@
   "GR": {
    "titolo": "Ghost Rider (film)",
    "gruppo": "ALT",
-   "tot": 41,
+   "tot": 45,
    "dim": {
     "mo": 5,
-    "ev": 14,
-    "re": 4,
+    "ev": 16,
+    "re": 6,
     "po": 3,
     "cu": 1,
     "co": 2,
@@ -1122,9 +1122,10 @@
   "HU": {
    "titolo": "Hulk (2003) e altri film non MCU",
    "gruppo": "ALT",
-   "tot": 32,
+   "tot": 34,
    "dim": {
-    "ev": 8,
+    "ev": 9,
+    "re": 1,
     "cu": 1,
     "po": 4,
     "pe": 3,
@@ -1137,7 +1138,6 @@
     "mo": 1
    },
    "vuote": [
-    "re",
     "ar"
    ]
   },
@@ -1804,12 +1804,11 @@
   "SPX": {
    "titolo": "Spider-Man trasversale (cinema live action)",
    "gruppo": "SPI",
-   "tot": 22,
+   "tot": 21,
    "dim": {
     "mo": 3,
     "ev": 6,
     "pe": 2,
-    "re": 1,
     "cu": 4,
     "co": 2,
     "sc": 2,
@@ -1817,6 +1816,7 @@
    },
    "vuote": [
     "tr",
+    "re",
     "ba",
     "po",
     "ar",
@@ -1914,14 +1914,14 @@
   "TA2": {
    "titolo": "The Amazing Spider-Man 2",
    "gruppo": "SPI",
-   "tot": 41,
+   "tot": 42,
    "dim": {
     "pe": 8,
     "re": 3,
     "ev": 12,
     "mo": 7,
     "cl": 1,
-    "cu": 1,
+    "cu": 2,
     "lu": 4,
     "co": 3,
     "ba": 1,

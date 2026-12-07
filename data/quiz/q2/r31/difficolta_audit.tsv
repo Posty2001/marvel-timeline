@@ -1,0 +1,100 @@
+# distribuzione difficoltà (scala motore 1-4)
+1	615	16.3%
+2	1728	45.8%
+3	1379	36.6%
+4	49	1.3%
+# segnalazioni (euristiche; nessuna modifica automatica)	chiave	diff	motivo
+flag	r30-ddf-fallon	3	risposta breve di tipo anagrafico per livello ≥3
+flag	c9-bl-ii-reaper	1	risposta lunga (>45 car.) per livello 1
+flag	c9-ff-05-esperimento	1	risposta lunga (>45 car.) per livello 1
+flag	w3e-bl-ii-dhampir	1	risposta lunga (>45 car.) per livello 1
+flag	w3f-ax-wz-nome	1	risposta lunga (>45 car.) per livello 1
+flag	r30-dofp-trask	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-wv2-mori	3	risposta breve di tipo anagrafico per livello ≥3
+flag	d-nm-sam	1	risposta lunga (>45 car.) per livello 1
+flag	d-dph-car	1	risposta lunga (>45 car.) per livello 1
+flag	w3e-wv2-mariko-ceo	1	risposta lunga (>45 car.) per livello 1
+flag	w3e-lg-x24-natura	1	risposta lunga (>45 car.) per livello 1
+flag	w3e-lg-ultimo-consiglio	1	risposta lunga (>45 car.) per livello 1
+flag	r30-mw-constance	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-kr-aleksei	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-sv1-miguel	3	risposta breve di tipo anagrafico per livello ≥3
+flag	w2-s1-peter-motive	1	risposta lunga (>45 car.) per livello 1
+flag	d-kr-nikolai	1	risposta lunga (>45 car.) per livello 1
+flag	d-kr-serum	1	risposta lunga (>45 car.) per livello 1
+flag	d-kr-dmitri	1	risposta lunga (>45 car.) per livello 1
+flag	d-vn3-suspect	1	risposta lunga (>45 car.) per livello 1
+flag	c8-vn1-cometa	1	risposta lunga (>45 car.) per livello 1
+flag	c8-vn1-licenziati	1	risposta lunga (>45 car.) per livello 1
+flag	im1-chest-device	1	risposta lunga (>45 car.) per livello 1
+flag	ih-ross-identity	1	risposta lunga (>45 car.) per livello 1
+flag	ca1-erskine	1	risposta lunga (>45 car.) per livello 1
+flag	ca2-pierce	1	risposta lunga (>45 car.) per livello 1
+flag	cw-zemo	1	risposta lunga (>45 car.) per livello 1
+flag	ds-ancient	1	risposta lunga (>45 car.) per livello 1
+flag	rag-valk	1	risposta lunga (>45 car.) per livello 1
+flag	iw-thanos	1	risposta lunga (>45 car.) per livello 1
+flag	amw-ghost	1	risposta lunga (>45 car.) per livello 1
+flag	wv-wanda	1	risposta lunga (>45 car.) per livello 1
+flag	lk1-tva	1	risposta lunga (>45 car.) per livello 1
+flag	r29-he-kate	1	risposta lunga (>45 car.) per livello 1
+flag	r29-aaa-westview	1	risposta lunga (>45 car.) per livello 1
+flag	r30-im3-hansen	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-rag-heimdall	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-aaa-alice-wu-gulliver	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-aaa-ralph-bohner	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-ba1-foggy-nelson-seasons-1-2	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-ec-matt-murdock	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-ec-bonnie	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-fws-john-walker	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-fws-karli-morgenthau	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-he-jack-duquesne	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-he-maya-lopez	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-lk1-hunter-b-15-seasons-1-2	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-mk-bobbi-kennedy	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-mk-billy-fitzgerald	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-msm-yusuf-khan	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-shl-augustus-pugliese	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-si-pagon	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-wi1-abraham-erskine-seasons-1-2	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-wv-ralph-bohner	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-wv-jimmy-woo	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-yf1-lonnie-lincoln	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-cast-yf1-harry-osborn-seasons-1-2	3	risposta breve di tipo anagrafico per livello ≥3
+flag	w2-im1-stane-motive	1	risposta lunga (>45 car.) per livello 1
+flag	w2-im1-reactor	1	risposta lunga (>45 car.) per livello 1
+flag	w2-ca1-schmidt	1	risposta lunga (>45 car.) per livello 1
+flag	d-bnw-sam	1	risposta lunga (>45 car.) per livello 1
+flag	d-ffs-origin	1	risposta lunga (>45 car.) per livello 1
+flag	c1-ih-job	1	risposta lunga (>45 car.) per livello 1
+flag	c1-ca1-arctic	1	risposta lunga (>45 car.) per livello 1
+flag	c3-rag-loki-odino	1	risposta lunga (>45 car.) per livello 1
+flag	c4-wf-erba	1	risposta lunga (>45 car.) per livello 1
+flag	r30-an4-rickjones	3	risposta breve di tipo anagrafico per livello ≥3
+flag	d-an2-setting	1	risposta lunga (>45 car.) per livello 1
+flag	s5-an3-aa-liberty	1	risposta lunga (>45 car.) per livello 1
+flag	r30-fumetti-af15-data	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-tos39-heck	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-ff52-pantera	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-hulk181-wein	4	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-hulk181-trimpe	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-hulk1-data	4	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-cw1-mcniven	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-si1-yu	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-gsxm1-cockrum	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-gsxm1-wein	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-nxm137-quitely	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-nm1-mcleod	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-asm1-data	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-asm121-kane	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-asm129-punisher	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-asm129-andru	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-sw1-shooter	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-sw1-zeck	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-ig1-starlin	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-ig1-perez	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-ff48-galactus	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-cm1-colan	3	risposta breve di tipo anagrafico per livello ≥3
+flag	r30-fumetti-im55-starlin	4	risposta breve di tipo anagrafico per livello ≥3
+flag	s2-dd-matt-saint-agnes	1	risposta lunga (>45 car.) per livello 1
+flag	s3-lc-tuta-potenziata	1	risposta lunga (>45 car.) per livello 1

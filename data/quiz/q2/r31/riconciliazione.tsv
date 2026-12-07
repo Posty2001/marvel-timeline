@@ -1,0 +1,7 @@
+ciclo	commit	emessi_cumulati	attive	ritirate	emessi_nel_ciclo	ritirate_nel_ciclo
+R27	13c3563	3648	3371	277	-	-
+R28	0e3b952	3648	3371	277	0	0
+R29	041bc28	3841	3559	282	193	5
+R30	4fc7b05	4054	3771	283	213	1
+R31 (working tree)	-	4161	3878	283	107	0
+# stati di verifica sulle domande attive (somma = attive): catalogo 3, documentata 3452, indicata 350, verificata 73 = 3878

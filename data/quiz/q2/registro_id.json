@@ -1,4 +1,9 @@
 {
+"Q2-ALT-012ab7be": {
+"k": "r31-alt-el05-kimagure",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-0149092e": {
 "k": "w3f-ax-wz-nome",
 "motivo": "",
@@ -11,6 +16,11 @@
 },
 "Q2-ALT-0365cbe9": {
 "k": "w3e-bl-tr-consegna",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-03b7d1f4": {
+"k": "r31-alt-hulk03-david",
 "motivo": "",
 "stato": "attiva"
 },
@@ -116,6 +126,11 @@
 },
 "Q2-ALT-0f788fe9": {
 "k": "ff-doom",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-0fdd79c3": {
+"k": "r31-alt-bl3-whistler",
 "motivo": "",
 "stato": "attiva"
 },
@@ -299,6 +314,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-24eb6885": {
+"k": "r31-alt-dd03-cecita",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-258902c5": {
 "k": "c9-bl-tr-asher",
 "motivo": "",
@@ -459,6 +479,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-3ca9357e": {
+"k": "r31-alt-dd03-poteri",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-3caf8dc4": {
 "k": "c9-ff-07-doom-libero",
 "motivo": "",
@@ -466,6 +491,11 @@
 },
 "Q2-ALT-3d386ad6": {
 "k": "c9-ff-05-nomi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-3da6d909": {
+"k": "r31-alt-dd03-jack",
 "motivo": "",
 "stato": "attiva"
 },
@@ -579,6 +609,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-4ed99898": {
+"k": "r31-alt-ff05-susan",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-4f2eb20e": {
 "k": "w3f-ff-ff15-portale",
 "motivo": "",
@@ -601,6 +636,11 @@
 },
 "Q2-ALT-5430e88f": {
 "k": "w3e-bl-ii-lighthammer-arma",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-546bcc53": {
+"k": "r31-alt-ff05-nuvole",
 "motivo": "",
 "stato": "attiva"
 },
@@ -714,6 +754,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-6772c3e4": {
+"k": "r31-alt-gr2-rituale",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-68789ed4": {
 "k": "c9-bl-ii-sangue-nyssa",
 "motivo": "",
@@ -731,6 +776,11 @@
 },
 "Q2-ALT-6935190a": {
 "k": "q2g-appar-johnny-storm-human-torch-b6b86",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-695ebf9e": {
+"k": "r31-alt-gr1-contratto",
 "motivo": "",
 "stato": "attiva"
 },
@@ -824,6 +874,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-723aa204": {
+"k": "r31-alt-gr2-moreau",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-72ca12fc": {
 "k": "w3f-hu-hu03-schiuma",
 "motivo": "",
@@ -836,6 +891,11 @@
 },
 "Q2-ALT-74b46bb9": {
 "k": "c9-bl-ii-scud",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-74d41f99": {
+"k": "r31-alt-ff2-latveria",
 "motivo": "",
 "stato": "attiva"
 },
@@ -911,6 +971,11 @@
 },
 "Q2-ALT-812e51af": {
 "k": "w3f-ax-hd-jenning",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-8145ad91": {
+"k": "r31-alt-ff2-tamigi",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1359,6 +1424,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-bd5fd471": {
+"k": "r31-alt-gr1-mefisto",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-bdc0f14a": {
 "k": "c9-ff-05-debbie",
 "motivo": "",
@@ -1689,6 +1759,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-e83b9712": {
+"k": "r31-alt-ff15-zero",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-e84b021b": {
 "k": "w3e-bl-ii-motivo-alleanza",
 "motivo": "",
@@ -1746,6 +1821,11 @@
 },
 "Q2-ALT-ef33f012": {
 "k": "w3f-gr-gr12-luce",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-efe09a07": {
+"k": "r31-alt-bl3-nightstalkers",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1809,6 +1889,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ALT-f7825a9a": {
+"k": "r31-alt-bl2-whistler",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ALT-f7dd5671": {
 "k": "c9-gr-aos",
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
@@ -1831,6 +1916,11 @@
 },
 "Q2-ALT-f9351ea7": {
 "k": "r29-gr-prigione",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ALT-f9802f50": {
+"k": "r31-alt-hulk03-reattore",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1881,6 +1971,11 @@
 },
 "Q2-ANI-003585c6": {
 "k": "s5-an4-sm-latveria",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-00540eb1": {
+"k": "r31-an-spidey17-scuola",
 "motivo": "",
 "stato": "attiva"
 },
@@ -1946,6 +2041,11 @@
 },
 "Q2-ANI-0da83007": {
 "k": "s5-an4-sm-iaa-allies",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-0e6b679f": {
+"k": "r31-an-wxm-inizio",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2016,6 +2116,11 @@
 },
 "Q2-ANI-1c330ea1": {
 "k": "d-an2-setting",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-1c61b3cd": {
+"k": "r31-an-na-rifugio",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2094,6 +2199,11 @@
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
 "stato": "ritirata"
 },
+"Q2-ANI-3413dc51": {
+"k": "r31-an-spectacular-tombstone",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-351ab243": {
 "k": "s5-an3-aa-timegem",
 "motivo": "",
@@ -2111,6 +2221,11 @@
 },
 "Q2-ANI-35bb0669": {
 "k": "s5-an3-aa-powergem",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-36670bff": {
+"k": "r31-an-iam-scuola",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2179,6 +2294,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-3f6613ab": {
+"k": "r31-an-ua-isola",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-3f751e42": {
 "k": "s4-an2-brock-rival",
 "motivo": "",
@@ -2221,6 +2341,11 @@
 },
 "Q2-ANI-4469cd64": {
 "k": "s4-an1-inuit",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-450237b8": {
+"k": "r31-an-wxm-emma",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2324,6 +2449,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-5ee28c04": {
+"k": "r31-an-usm-venom",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-5f91c439": {
 "k": "r30-an4-rickjones",
 "motivo": "",
@@ -2356,6 +2486,11 @@
 },
 "Q2-ANI-643a71be": {
 "k": "s5-an3-aa-galactus",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-64606403": {
+"k": "r31-an-evo-brotherhood",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2454,6 +2589,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-804a75c9": {
+"k": "r31-an-na-figli",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-870a8f5e": {
 "k": "s4-an2-smythe-cryo",
 "motivo": "",
@@ -2479,6 +2619,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-8b31ea62": {
+"k": "r31-an-gotg-seme",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-8c070100": {
 "k": "s5-an4-sm-mainframe",
 "motivo": "",
@@ -2496,6 +2641,11 @@
 },
 "Q2-ANI-90910ac5": {
 "k": "s4-an1-proteus-father",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-91330dfa": {
+"k": "r31-an-assemble-skull",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2521,6 +2671,16 @@
 },
 "Q2-ANI-977a0b25": {
 "k": "s4-an1-apoc-body",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-98670703": {
+"k": "r31-an-gotg-cryptocube",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-99227127": {
+"k": "r31-an-x97-xavier",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2624,6 +2784,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-ab5d9c6c": {
+"k": "r31-an-spidey17-morte-ben",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-abcd2525": {
 "k": "d-an2-hobgoblin",
 "motivo": "",
@@ -2639,6 +2804,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-af7f0d58": {
+"k": "r31-an-ua-kleiser",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-afabf269": {
 "k": "d-an3-watcher",
 "motivo": "",
@@ -2646,6 +2816,11 @@
 },
 "Q2-ANI-afac84c9": {
 "k": "s5-an4-sm-hulkbusted",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-afed3b66": {
+"k": "r31-an-usm-shield",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2659,6 +2834,16 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-b41e93f7": {
+"k": "r31-an-spectacular-stagioni",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-b431087d": {
+"k": "r31-an-disk-dsmash",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-b5eb0050": {
 "k": "s5-an4-sm-sakaar",
 "motivo": "",
@@ -2666,6 +2851,11 @@
 },
 "Q2-ANI-ba0f819c": {
 "k": "r29-an1-saban",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-ba18396f": {
+"k": "r31-an-tv-howard",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2701,6 +2891,11 @@
 },
 "Q2-ANI-c325c449": {
 "k": "s5-an4-sm-ego",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-c508c9d7": {
+"k": "r31-an-friends-nbc",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2749,6 +2944,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-d144e0cf": {
+"k": "r31-an-usm-goblin",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-d2bf9622": {
 "k": "r29-an2-living-laser",
 "motivo": "",
@@ -2781,6 +2981,11 @@
 },
 "Q2-ANI-db1da951": {
 "k": "d-an3-s2",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-ANI-db553474": {
+"k": "r31-an-spectacular-scuola",
 "motivo": "",
 "stato": "attiva"
 },
@@ -2904,6 +3109,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-ef4a1880": {
+"k": "r31-an-disk-disk",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-ef504d32": {
 "k": "s4-an2-goblin-id",
 "motivo": "",
@@ -2964,6 +3174,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-f6256f91": {
+"k": "r31-an-friends-firestar",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-f96657e0": {
 "k": "s4-an1-gyrich",
 "motivo": "",
@@ -2989,6 +3204,11 @@
 "motivo": "spostata in staging: non supportata dalla fonte acquisita",
 "stato": "ritirata"
 },
+"Q2-ANI-feb7e09b": {
+"k": "r31-an-wxm-mrd",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-ANI-ff2453a8": {
 "k": "an5-ultimate",
 "motivo": "",
@@ -3004,13 +3224,28 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-ANI-ffd7db8d": {
+"k": "r31-an-gotg-team",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-011441eb": {
 "k": "r29-cf4-gwen-conway",
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-02225fb2": {
+"k": "r31-fum-av-spidey",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-026bd91b": {
 "k": "r29-cf4-gwen-goblin",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-02c47c17": {
+"k": "r31-fum-im-lieber",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3059,6 +3294,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-17a1b623": {
+"k": "r31-fum-av-bp52",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-1bfd76fb": {
 "k": "r29-cf4-parker-queens",
 "motivo": "",
@@ -3066,6 +3306,11 @@
 },
 "Q2-FUM-1e363e66": {
 "k": "r29-cf2-civilwar-millar",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-2013d04b": {
+"k": "r31-fum-ff-doom",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3078,6 +3323,11 @@
 "k": "w3-cf1-spider",
 "motivo": "non più prodotta dalla pipeline (politica anti-ripetizione)",
 "stato": "ritirata"
+},
+"Q2-FUM-24587293": {
+"k": "r31-fum-strange-prima",
+"motivo": "",
+"stato": "attiva"
 },
 "Q2-FUM-2486784f": {
 "k": "r29-cf3-xmen-1",
@@ -3109,13 +3359,38 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-2f55d7e0": {
+"k": "r31-fum-murdock-studi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-32189720": {
+"k": "r31-fum-ff-jla",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-35690223": {
 "k": "r29-cf3-dp-mkraan",
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-36c52faf": {
+"k": "r31-fum-murdock-nascita",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-38ae64c1": {
+"k": "r31-fum-bp-coaltiger",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-3a6f878c": {
 "k": "cf3-dofp",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-3af0bc59": {
+"k": "r31-fum-rogers-nascita",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3164,6 +3439,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-4fd229d1": {
+"k": "r31-fum-av-sostituti",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-4fda9d3c": {
 "k": "cf4-clone",
 "motivo": "",
@@ -3171,6 +3451,16 @@
 },
 "Q2-FUM-511daa4f": {
 "k": "r29-cf1-kirby-nome",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-517bb943": {
+"k": "r31-fum-thor-nascita",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-55cc9ed4": {
+"k": "r31-fum-av-cap16",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3184,6 +3474,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-5b4a023a": {
+"k": "r31-fum-rogers-siero",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-5bb498f4": {
 "k": "r30-fumetti-asm300-mcfarlane",
 "motivo": "",
@@ -3191,6 +3486,11 @@
 },
 "Q2-FUM-5dfab936": {
 "k": "r29-cf2-civilwar-ironman",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-5e9caa73": {
+"k": "r31-fum-av-debutto",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3206,6 +3506,21 @@
 },
 "Q2-FUM-612f1cec": {
 "k": "r29-cf3-dofp-anno",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-62ea15d0": {
+"k": "r31-fum-strange-maestro",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-63744608": {
+"k": "r31-fum-strange-nascita",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-6478d8d8": {
+"k": "r31-fum-bp-shuri",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3229,6 +3544,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-686cead9": {
+"k": "r31-fum-im-mandarino",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-6c2b85f3": {
 "k": "r30-fumetti-gsxm1-wein",
 "motivo": "",
@@ -3241,6 +3561,21 @@
 },
 "Q2-FUM-6ce334eb": {
 "k": "r29-cf1-timely-empire",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-70e6da06": {
+"k": "r31-fum-im-2004",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-760c0a2d": {
+"k": "r31-fum-av-nome",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-774f155a": {
+"k": "r31-fum-av-fondatori",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3279,8 +3614,23 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-86519a8e": {
+"k": "r31-fum-strange-creatori",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-88f0b2e4": {
 "k": "r30-fumetti-nm1-mcleod",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-8bd7824e": {
+"k": "r31-fum-ff-emblema",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-8c847cf6": {
+"k": "r31-fum-tchalla-debolezza",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3291,6 +3641,11 @@
 },
 "Q2-FUM-93f3ceb0": {
 "k": "r30-fumetti-av4-titolo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-95cf8a72": {
+"k": "r31-fum-bp-debutto",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3336,6 +3691,11 @@
 },
 "Q2-FUM-a550fd74": {
 "k": "cf3-dark-phoenix",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-a57cb7a9": {
+"k": "r31-fum-ff-creatori",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3419,13 +3779,28 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-d23be1c5": {
+"k": "r31-fum-bp-dora",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-d255ceb5": {
 "k": "r30-fumetti-jim83-titolo",
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-d3ad509b": {
+"k": "r31-fum-stark-mit",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-d51ee0dd": {
 "k": "r30-fumetti-asm121-kane",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-d52f6a46": {
+"k": "r31-fum-tchalla-erba",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3436,6 +3811,11 @@
 },
 "Q2-FUM-d82a0595": {
 "k": "r29-cf2-civilwar-xmen",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-d9290969": {
+"k": "r31-fum-im-mighty",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3464,8 +3844,23 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-FUM-e10af2bb": {
+"k": "r31-fum-bp-padre",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-e4227b74": {
 "k": "cf4-gwen",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-e4c256e3": {
+"k": "r31-fum-ff-metodo",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-e75b7539": {
+"k": "r31-fum-ff1-data",
 "motivo": "",
 "stato": "attiva"
 },
@@ -3484,6 +3879,11 @@
 "motivo": "R29: duplicato semantico di w3-cf1-cap (stesso fatto, rilevato dalla similarità B); resta la domanda precedente",
 "stato": "ritirata"
 },
+"Q2-FUM-f1288175": {
+"k": "r31-fum-tchalla-dottorato",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-FUM-f5d0b8de": {
 "k": "r29-cf3-dofp-kate",
 "motivo": "",
@@ -3491,6 +3891,11 @@
 },
 "Q2-FUM-f6c50f76": {
 "k": "r30-fumetti-ig1-starlin",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-FUM-fb7e8188": {
+"k": "r31-fum-bp-vibranio",
 "motivo": "",
 "stato": "attiva"
 },
@@ -9094,6 +9499,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-MCU-b982c0f2": {
+"k": "r31-sp-ffh-fury",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-MCU-b99734ef": {
 "k": "cw-bp-intro",
 "motivo": "",
@@ -10806,6 +11216,11 @@
 },
 "Q2-MCU-ec2046e9": {
 "k": "c1-im3-airforce",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-MCU-ec307034": {
+"k": "r31-sp-hc-vulture",
 "motivo": "",
 "stato": "attiva"
 },
@@ -14364,6 +14779,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-394677ff": {
+"k": "r31-sp-s3-simbionte",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-3a6d64a2": {
 "k": "w3b-mb-funding",
 "motivo": "",
@@ -14874,6 +15294,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-64c9355f": {
+"k": "r31-sp-ta1-scuola",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-65c0bf4e": {
 "k": "c8-vn2-orfanotrofio",
 "motivo": "",
@@ -14899,8 +15324,18 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-681b3325": {
+"k": "r31-sp-kr-calypso",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-685c2cc8": {
 "k": "c7-s2-chip",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-68806038": {
+"k": "r31-sp-s3-harry",
 "motivo": "",
 "stato": "attiva"
 },
@@ -15556,6 +15991,11 @@
 },
 "Q2-SPI-a3629759": {
 "k": "sv1-oscar",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-a414170b": {
+"k": "r31-sp-s2-harry",
 "motivo": "",
 "stato": "attiva"
 },
@@ -16419,6 +16859,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-ea5ed74a": {
+"k": "r31-sp-sv1-jefferson",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-ea8aabe1": {
 "k": "s1-mj",
 "motivo": "",
@@ -16614,6 +17059,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-SPI-fb529965": {
+"k": "r31-sp-s1-lab",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-SPI-fbb7407d": {
 "k": "c8-vn1-miri",
 "motivo": "",
@@ -16661,6 +17111,11 @@
 },
 "Q2-SPI-fe4512da": {
 "k": "w2-ta1-bridge",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-SPI-fec39c54": {
+"k": "r31-sp-s1-norman",
 "motivo": "",
 "stato": "attiva"
 },
@@ -16821,6 +17276,11 @@
 },
 "Q2-XMN-0aa1d925": {
 "k": "w3d-dpw-nicepool-morte",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-0b312291": {
+"k": "r31-xm-nm-dani",
 "motivo": "",
 "stato": "attiva"
 },
@@ -17074,6 +17534,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-1e47c311": {
+"k": "r31-xm-apo-nome",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-1e48b1a3": {
 "k": "c6-dp1-tregua",
 "motivo": "",
@@ -17186,6 +17651,11 @@
 },
 "Q2-XMN-248ded10": {
 "k": "w3d-dpw-tomba",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-24f9cbfb": {
+"k": "r31-xm-nm-compagni",
 "motivo": "",
 "stato": "attiva"
 },
@@ -17606,6 +18076,11 @@
 },
 "Q2-XMN-42c714b9": {
 "k": "c5-xm1-registrazione",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-42cb001f": {
+"k": "r31-xm-dofp-tempio",
 "motivo": "",
 "stato": "attiva"
 },
@@ -18039,6 +18514,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-5adfdc0b": {
+"k": "r31-xm-fc-auschwitz",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-5afd76a1": {
 "k": "c5-fc-elmo",
 "motivo": "",
@@ -18046,6 +18526,11 @@
 },
 "Q2-XMN-5bb7cdcb": {
 "k": "w3e-lg-munson-fattoria",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-5bb9e5b9": {
+"k": "r31-xm-logan-xavier",
 "motivo": "",
 "stato": "attiva"
 },
@@ -18071,6 +18556,11 @@
 },
 "Q2-XMN-5ec07d1c": {
 "k": "dp2-cable",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-5ee6f9b2": {
+"k": "r31-xm-dofp-sentinelle",
 "motivo": "",
 "stato": "attiva"
 },
@@ -18106,6 +18596,11 @@
 },
 "Q2-XMN-60f5547c": {
 "k": "r29-dpw-levy",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-6100ac57": {
+"k": "r31-xm-wv2-yukio",
 "motivo": "",
 "stato": "attiva"
 },
@@ -18689,6 +19184,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-8cf8ce4d": {
+"k": "r31-xm-wv2-yashida",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-8d3fb4fa": {
 "k": "w3e-wo-zero-mira",
 "motivo": "",
@@ -18936,6 +19436,11 @@
 },
 "Q2-XMN-9cd49c5a": {
 "k": "r29-xm3-archi",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-9d81d860": {
+"k": "r31-xm-dp1-vanessa",
 "motivo": "",
 "stato": "attiva"
 },
@@ -19529,6 +20034,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-c415806d": {
+"k": "r31-xm-fc-raven",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-c467fa20": {
 "k": "w3c-apo-caliban",
 "motivo": "",
@@ -19704,6 +20214,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-cf281c96": {
+"k": "r31-xm-dp2-vanessa",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-cf8ee0ec": {
 "k": "c5-xm3-kitty",
 "motivo": "",
@@ -19746,6 +20261,11 @@
 },
 "Q2-XMN-d29909a6": {
 "k": "r30-reg-xm1-the-new-mutants",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-d2d75406": {
+"k": "r31-xm-logan-adamantio",
 "motivo": "",
 "stato": "attiva"
 },
@@ -19861,6 +20381,11 @@
 },
 "Q2-XMN-db7a467c": {
 "k": "wo-sabretooth",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-dc36e71d": {
+"k": "r31-xm-dph-shuttle",
 "motivo": "",
 "stato": "attiva"
 },
@@ -19989,6 +20514,11 @@
 "motivo": "",
 "stato": "attiva"
 },
+"Q2-XMN-e735336a": {
+"k": "r31-xm-dph-jean",
+"motivo": "",
+"stato": "attiva"
+},
 "Q2-XMN-e7f4c2dc": {
 "k": "w2-xm2-school",
 "motivo": "",
@@ -20111,6 +20641,11 @@
 },
 "Q2-XMN-f3a38831": {
 "k": "w3d-dpw-vanessa-rottura",
+"motivo": "",
+"stato": "attiva"
+},
+"Q2-XMN-f3e91a58": {
+"k": "r31-xm-wo-victor",
 "motivo": "",
 "stato": "attiva"
 },
