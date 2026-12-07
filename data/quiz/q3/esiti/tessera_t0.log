@@ -1,0 +1,64 @@
+PASS A1 catalogo vivo ⊇ snapshot (tutti gli ID, nomi, rarità, condizioni)
+PASS A2 avatar ≥ 8 (D10)
+PASS A2 cornici_arte ≥ 12 (D10)
+PASS A2 temi_arte ≥ 10 (D10)
+PASS A2 effetti_arte ≥ 6 (D10)
+PASS A2 emblemi_nomi ≥ 56 (D10)
+PASS A2 ricompense ≥ 48 (D10)
+PASS A2 font ≥ 4 (D10)
+PASS A2 sfondi ≥ 9 (D10)
+PASS A2 texture ≥ 6 (D10)
+PASS A2 cornici_stile ≥ 7 (D10)
+PASS A2 decorazioni ≥ 6 (D10)
+PASS A2 effetti_stile ≥ 6 (D10)
+PASS A2 icone ≥ 3 (D10)
+PASS A2 layout ≥ 4 (D10)
+PASS A2 preset ≥ 7 (D10)
+PASS A3 6 finiture emblema e 7 categorie conservate
+PASS A4 5 rarità conservate
+PASS A5 preset: stesso contenuto del censimento T0 (Archivio Classico, Cosmic, Mystic, Tech, Dark Multiverse, Royal, Temporal)
+PASS A6 valori predefiniti di ricompense e stile invariati
+PASS A7 chiave di salvataggio ricompense invariata
+PASS A8 chiavi identità invariate (identity-v1, tessera-style-v1, identity-premigration-v1)
+PASS A9 nomi preset (Archivio Classico, Cosmic, Mystic, Tech, Dark Multiverse, Royal, Temporal)
+PASS B1 chiave presente e invariata dopo 2 caricamenti: user-name
+PASS B1 chiave presente e invariata dopo 2 caricamenti: tessera-id
+PASS B1 chiave presente e invariata dopo 2 caricamenti: tessera-look
+PASS B1 rewards: sblocchi e selezioni seminati invariati (si possono solo aggiungere nuovi sblocchi)
+PASS B1 chiave presente e invariata dopo 2 caricamenti: tessera-photo
+PASS B1 chiave presente e invariata dopo 2 caricamenti: watched
+PASS B1 chiave presente e invariata dopo 2 caricamenti: ratings
+PASS B1 chiave presente e invariata dopo 2 caricamenti: notes
+PASS B1 chiave presente e invariata dopo 2 caricamenti: favorites
+PASS B1 identity-v1: valori scelti preservati
+PASS B1 tessera-style-v1: valori scelti preservati
+PASS B2 ricompensa ottenuta (anche a condizione non soddisfatta) mai revocata
+PASS B3 selezioni equipaggiate preservate
+PASS B4 aspetto/foto letti dalla Tessera
+PASS B5 nessuna chiave rimossa dal profilo
+PASS B6 VAR-ID e nome visibili nella Tessera
+INFO chiavi create dall'app oltre al seed (non una regressione): ['marvel-ultimate-timeline-auto-backup', 'marvel-ultimate-timeline-badges-earned', 'marvel-ultimate-timeline-live-state-v1', 'marvel-ultimate-timeline-missioni-v2', 'marvel-ultimate-timeline-missioni-v2-bak', 'marvel-ultimate-timeline-missioni-v2-oggi']
+PASS C1 editor classico: 6 schede (avatar, stile, titolo, cornice, tema, effetto)
+PASS C2 pulsanti Annulla e Salva presenti
+PASS C3 ogni scheda dell’editor espone controlli
+PASS C4 Annulla non modifica alcuna chiave
+PASS C5 Salva scrive nella stessa chiave (tessera-look) con lo stesso formato
+PASS C6 editor chiuso dopo il salvataggio e progresso intatto
+PASS C7 API condivisione/esportazione presenti (share, exportPng, flip)
+PASS C8 esportazione PNG della Tessera produce un'immagine
+PASS D1 XP classico corretto al primo avvio e uguale dopo refresh (profilo vuoto; registro v2 = 0 XP)
+PASS D1 distintivi invariati (profilo vuoto)
+PASS D1 ricompense gia' ottenute mai revocate (profilo vuoto)
+PASS D1 XP classico corretto al primo avvio e uguale dopo refresh (profilo medio; registro v2 = 0 XP)
+PASS D1 distintivi invariati (profilo medio)
+PASS D1 ricompense gia' ottenute mai revocate (profilo medio)
+PASS D1 XP classico corretto al primo avvio e uguale dopo refresh (profilo ricco; registro v2 = 55 XP)
+PASS D1 distintivi invariati (profilo ricco)
+PASS D1 ricompense gia' ottenute mai revocate (profilo ricco)
+PASS D2 profili campione effettivamente distinti (XP crescente)
+PASS D3 soglia livello: 100+(n-1)*30 (sub del livello coerente)
+PASS D4 8 ranghi e 14 distintivi invariati nel codice
+PASS E1 blocco di calcolo XP/livello identico al riferimento e1920d1
+PASS E2 definizione dei ranghi (TESSERA_TIERS) identica al riferimento
+PASS F1 nessun errore di pagina durante i test
+TOTALE: PASS 62 FAIL 0

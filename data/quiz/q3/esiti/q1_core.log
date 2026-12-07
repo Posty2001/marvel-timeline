@@ -1,0 +1,23 @@
+PASS migrazione: v1 NON viene mai modificato (deep-equal prima/dopo, anche dopo più sincronizzazioni)
+PASS migrazione idempotente: la seconda esecuzione non cambia nulla (nessun salvataggio, `mig.at` invariato)
+PASS archivio esteso: la finestra di v1 (30) scorre, l’archivio conserva TUTTO senza duplicati né buchi
+PASS v1 assente, vuoto o corrotto: nessuna eccezione, marcatore `from:none`, nulla scritto in v1
+PASS copia di sicurezza pre-migrazione: scritta una volta sola e mai sovrascritta
+PASS quota piena su v2: sync non lancia, restituisce ok:false e lascia intatto v1
+PASS rollback: i progressi fatti DOPO la migrazione (nel formato legacy) restano tutti in v1; riattivando v2 l’archivio si riallinea
+PASS nessuna divergenza: v2 non contiene copie di stelle, medaglie, titoli, sigilli o statistiche di v1
+PASS chiave v2 assente = primo avvio/azzeramento voluto: la copia `-bak` non la resuscita; chiave illeggibile → recupero dalla `-bak`
+PASS merge: commutativo, associativo e idempotente su 300 casi casuali (sincronizzazione divergente, duplicati)
+PASS merge: nessuna voce scende o sparisce (partite, registro, ricompense) e `mig.at` = il più antico
+PASS protezione in sostituzione (importa/ripristina/sync): un backup VECCHIO o VUOTO non toglie nulla; entrambi vuoti → null
+PASS profilo vecchio senza il campo quizV2: undefined/null non cancella il registro locale (via protect con incoming null)
+PASS duplicati: stessa partita importata più volte = una sola voce; ricompensa registrata una volta (idempotente)
+PASS validate accetta il registro valido e RIFIUTA (non ripara) campi estranei, versioni, voci malformate, eccessi
+PASS validate/sane: nessuna iniezione (chiavi pericolose, stringhe di controllo) né pollution di Object.prototype
+PASS D4: modalità valide = sfida, categoria, misto, allenamento, ruota, duello, cpu, campagna (+ rapida, ascesa riservate); escluse sopravvivenza, ripasso, giornaliera, boss, <10
+PASS D4: le tre copie dell’elenco (core v2, motore del Quiz, segnali Missioni) coincidono
+PASS D4: per i dati ESISTENTI il risultato è identico a prima (tutte le modalità attuali tranne giornaliera/boss) — segnali.js validaQuiz
+PASS motore Quiz: missionEligible identico al comportamento precedente per le modalità attuali; nessun cambiamento ai dati di gioco
+PASS duelli Friends: `legacy().genQuiz` produce esattamente le stesse domande per 40 semi (hash golden); banca/cataloghi legacy invariati
+
+21 PASS, 0 FAIL

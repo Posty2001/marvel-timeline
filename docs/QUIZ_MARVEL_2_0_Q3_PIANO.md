@@ -1,6 +1,6 @@
 # Quiz Marvel 2.0 · Q3 «Modalità e formati» — Piano di implementazione cumulativo
 
-**Stato: SOLO PIANO (07/12/2026). Q3 NON avviata: nessun codice finché non approvi Q2 nell'app TEST e questo piano.** Un unico ciclo di implementazione con pacchetti di lavoro interni (non revisioni intermedie): una sola consegna TEST, un solo collaudo. Vincoli: solo `test/tva-archives`, produzione congelata, 0 € (max 1 €/mese), Arcade, Arena 2.0 e Squadre Marvel esclusi, nessun nuovo XP (R03), tutte le decisioni precedenti valide.
+**Stato (07/12/2026, aggiornato): Q2 e piano APPROVATI dall'utente (ID `rapida`/`ascesa` e decisioni §8 confermati); Q3 IMPLEMENTATA in TEST (build `20261207-2359-q3`), in attesa di collaudo e approvazione. Rapporto: `docs/QUIZ_MARVEL_2_0_Q3_RAPPORTO.md`.** Un unico ciclo di implementazione con pacchetti di lavoro interni (non revisioni intermedie): una sola consegna TEST, un solo collaudo. Vincoli: solo `test/tva-archives`, produzione congelata, 0 € (max 1 €/mese), Arcade, Arena 2.0 e Squadre Marvel esclusi, nessun nuovo XP (R03), tutte le decisioni precedenti valide.
 
 ## 1. Requisiti recuperati (fonte: `docs/QUIZ_MARVEL_2_0_Q0_PROGETTO.md`, CLAUDE.md, roadmap)
 | Rif. | Requisito per Q3 | Fonte | Stato |

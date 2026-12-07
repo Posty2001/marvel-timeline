@@ -1,0 +1,15 @@
+PASS 1a la partita del motore è conclusa
+PASS 1b v2 contiene la partita con il gid permanente e gli stessi valori di v1 (n, ok, pts, ts, modo)
+PASS 1c dopo la sincronizzazione differita: nessun duplicato né perdite (30 storiche archiviate al caricamento + 1 con gid) e la voce legacy della stessa partita non c'è
+PASS 1d v1 contiene la partita (statistiche del gioco invariate nel formato legacy) e lo stato di salvataggio è ok
+PASS 2a quota esaurita: stato ok=false/dirty e errore «quota» (nessuna falsa conferma)
+PASS 2b avviso a schermo visibile con la causa e l'invito a esportare un backup
+PASS 2c il gioco non è toccato: la partita è comunque in v1; v2 su disco non contiene ancora la partita
+PASS 2d spazio tornato: la partita in attesa E la nuova arrivano in v2 (nulla perso) e lo stato torna ok
+PASS 2e nessun errore di pagina nel Quiz
+PASS 3a corruzione: avviso «ripartito da zero» e originale conservato a parte
+PASS 3b la chiave principale è di nuovo JSON valido con la migrazione dallo storico v1
+PASS 4 dopo «Resetta tutto» non resta né -bak, né -pre, né il file corrotto, né dati v2
+PASS 5a l'export contiene agg, mem, gid e registro
+PASS 5b import su dispositivo nuovo: stato Q1.1 ripristinato per intero
+TOTALE 14 superati, 0 falliti

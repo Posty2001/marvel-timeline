@@ -1,0 +1,30 @@
+PASS 1 Home: tre nuove modalità accanto alle esistenti
+PASS 2a Rapida: lunghezze 5/10/20/30
+PASS 2b spoiler predefinito = «Spoiler moderati»
+PASS 2c controllo dedicato ai fumetti (automatico/sì/no)
+PASS 2d formati disponibili e non disponibili con motivo
+PASS 2e capienza dinamica mostrata (nessun «50»)
+PASS 2f cambiando lunghezza la capienza si aggiorna (minimo 30, consigliati 60)
+PASS 2g la partita parte con modalità, lunghezza e formato scelti
+PASS 2h domanda vero/falso mostrata
+PASS 3a Ascesa: lunghezza fissa 20 (nessun selettore) e descrizione
+PASS 3b Ascesa parte con 20 domande
+PASS 4a Sopravvivenza: contatore di vite (♥♥♥) al posto di n/N
+PASS 4b dopo un errore restano due vite
+PASS 5 nessun errore di pagina
+PASS 6a già visti + 1 titolo: avvio disattivato con motivo
+PASS 6b il filtro resta «già visti» (non si disattiva da solo)
+PASS 6c con 5 domande l'avvio è possibile (11 concetti collegati)
+PASS 6d l'utente può cambiare livello: la scelta persiste in chiave dedicata
+PASS 6e la preferenza sopravvive al ricaricamento
+PASS 7 Sopravvivenza con pool esaurito: nota esplicita, mai domande fuori filtro
+PASS 8 nessun overflow orizzontale in Impostazioni a 320px
+PASS 8 nessun overflow orizzontale in Impostazioni a 820px
+PASS 9a Ruota del Multiverso: schermata e ruota invariate (8 spicchi)
+PASS 9b Ruota: la categoria sorteggiata decide la domanda del nuovo pool
+PASS 9c Duello CPU: 4 livelli e partita avviata sul nuovo pool
+PASS 9d Giornaliera: 5 domande, tutte senza spoiler
+PASS 9e Campagna e Prove Supreme invariate (API presenti e primo livello avviabile)
+PASS 9f nessun errore di pagina sulle modalità preservate
+
+28 ok, 0 falliti

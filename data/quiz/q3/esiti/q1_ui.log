@@ -1,0 +1,17 @@
+PASS 1a v2 creato con le 30 partite archiviate e marcatore from=v1
+PASS 1b v1 byte-identico (mai riscritto) e copia pre-migrazione uguale a v1
+PASS 1c ricaricando: v2 e v1 invariati (idempotente)
+PASS 2a export contiene quiz (v1, senza partita in corso al reimport) e quizV2 con 30 partite
+PASS 3 dispositivo nuovo: v2 ripristinato (30 partite) e v1 ripristinato (stelle e sblocchi)
+PASS 4a divergenza: 60 partite locali e registro locale non scendono; il registro del file si aggiunge
+PASS 4b v1: statistiche non scendono (games 90 ≥ 30)
+PASS 4c copia di sicurezza automatica pre-import contiene il registro v2 locale
+PASS 5 file senza quizV2: registro v2 locale invariato (40 partite, pc:x)
+PASS 6 import rifiutato (campo estraneo): nessun dato locale modificato
+PASS 6 import rifiutato (partita con ok>n): nessun dato locale modificato
+PASS 6 import rifiutato (chiave registro maiuscola): nessun dato locale modificato
+PASS 7a prima del reset esistono v2 e copia pre
+PASS 7b dopo «Resetta tutto» non resta alcuna copia di v2 (né -bak né copia pre-migrazione)
+PASS 8a pagina Quiz: dopo un salvataggio v2 contiene lo storico
+PASS 8b nessun errore di pagina nel Quiz
+TOTALE 16 superati, 0 falliti

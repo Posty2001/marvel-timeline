@@ -1,0 +1,6 @@
+PASS 1 shard del catalogo Q2 precaricati dal Service Worker (8/8)
+PASS 2 moduli Q3 in cache
+PASS 3 Quiz offline: catalogo esteso caricato (4.791 domande Q2)
+PASS 4 nessun errore di pagina offline
+
+4 ok, 0 falliti

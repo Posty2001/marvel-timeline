@@ -1,0 +1,33 @@
+PASS A1: 20.000 partite su ~20 mesi: NESSUNA smette di essere registrata e le statistiche restano esatte dopo ogni compattazione
+PASS A2: la compattazione conserva la vista effettiva (stats identico prima/dopo), è idempotente e non scarta nulla — 200 stati casuali con mesi già compattati
+PASS A3: oltre `detailHard` senza nulla di piegabile NON si scarta niente e si segnala `overflow` (7.000 partite tutte nel mese corrente)
+PASS A4: confini di mese (UTC): 23:59:59.999 / 00:00:00.000, febbraio bisestile, rollover dicembre→gennaio
+PASS A5: recordGame (persistenza reale) con soglie ridotte: 600 partite, mai rifiutata, mai persa, storico compattato nel salvataggio
+PASS A6: la fusione NON somma due volte: un dispositivo compattato + una sua copia non compattata = stesse statistiche (nessun doppio conteggio)
+PASS A7: due dispositivi con partite DIVERSE dello stesso mese compattato: vista = la più completa (limite inferiore dichiarato), mai in calo, mai doppia
+PASS A8: leggi di fusione al limite (commutativa, associativa, idempotente) con hist+agg+led+mem, stati vuoti, enormi e in conflitto — 400 casi
+PASS A9: la compattazione è compatibile con la fusione: merge(compact(a), b) e compact(merge(a, b)) hanno la stessa vista effettiva quando i mesi non si sovrappongono
+PASS B1: nessun tetto — 60.000 ricompense registrate, nessuna rifiutata; la fusione NON elimina chiavi (nemmeno quelle lessicograficamente ultime)
+PASS B2: `raise` solo verso l’alto e idempotente (livelli concetto, punti per fonte); `grant` una volta sola; tipi misti con merge deterministico
+PASS B3: stato di apprendimento `mem` = ultima scrittura (ts maggiore, spareggio deterministico); può scendere (errore) senza toccare il registro; leggi di fusione
+PASS B4: award() atomico e idempotente: registra, alza livelli, aggiorna mem; rieseguire = nessun effetto; il registro sopravvive a save/load
+PASS C1: recordGame è idempotente per `gid` (stessa partita registrata 5 volte = 1); gid non valido o dati non validi rifiutati con motivo
+PASS C2: compatibilità: voci storiche `ts:modo` convivono con le `gid`; la stessa partita presente nelle due forme resta UNA sola (vince la `gid`), in ogni ordine e dopo la fusione
+PASS C3: collisioni — formato reale del `gid` del motore: 400.000 identificativi a 1 partita/ms su due «dispositivi» = 0 collisioni; ogni gid è accettato dallo schema
+PASS C4: collisione sintetica dello stesso gid con valori diversi: si sceglie in modo deterministico (commutativo) e si conta UNA partita
+PASS C5: sincronizzazione tra tre dispositivi (A recente con gid, B con voci storiche, C compattato): convergono allo stesso stato in qualunque ordine, senza duplicati
+PASS C6: il motore registra DAVVERO con il gid: quiz/index.html chiama recordGame con gid/ts/mode/n/ok/pts di `finish` e di `finishTrial` (stessi valori della voce v1)
+PASS C7: prima partita PRIMA di ogni sync: recordGame migra anche lo storico v1 (copia pre scritta), la partita non si duplica e v1 non cambia
+PASS D1: quota piena: nessuna falsa conferma (ok:false, saved:false), stato conservato in memoria, riprova riuscita dopo aver liberato spazio — nulla di perso
+PASS D2: quota: prima si libera la copia ridondante `-bak`, poi si riprova (il dato principale viene salvato senza perdere nulla)
+PASS D3: scrittura NON confermata alla rilettura (archivio che ignora le scritture): ok:false, mai «salvato»
+PASS D4: archivio non disponibile o non leggibile: niente eccezioni, ok:false, e NESSUNA sovrascrittura di dati esistenti
+PASS D5: corruzione — JSON troncato con copia `-bak` valida: recupero dalla copia, originale illeggibile CONSERVATO a parte, evento di stato emesso
+PASS D5b: solo `sync` su chiave corrotta (nessuna nuova partita): recupero dalla copia E riscrittura della chiave principale (non resta illeggibile); `azzerato` idem
+PASS D5c: soglia di avviso preventivo (`warn`) oltre 1,5 MiB: non rifiuta nulla, lo dichiara in status()
+PASS D6: corruzione totale (principale e copia illeggibili): ripartenza pulita ma originale conservato e dichiarato `azzerato` (mai perdita silenziosa)
+PASS D7: voci invalide dentro un JSON valido: scartate E contate, originale conservato, stato `voci-scartate`; le voci valide restano
+PASS D8: sync senza modifiche NON riscrive (nessun salvataggio inutile) e non fallisce senza v1; evento di stato solo alle transizioni
+PASS D9: validate accetta un backup Q1 (senza agg/mem) e uno Q1.1; rifiuta agg/mem malformati e mesi impossibili; il limite d’ingresso è in byte, non sul registro
+
+31 PASS, 0 FAIL

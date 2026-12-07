@@ -1,0 +1,63 @@
+PASS 1 gli shard del catalogo Q2 corrispondono al manifest di congelamento (4.791 domande non alterate)
+PASS 2a livello predefinito = moderato
+PASS 2b moderato: esclude solo le domande con spoiler forti (classe 2), con o senza collegamento
+PASS 2c libero: tutto ammesso
+PASS 2d visti: solo con collegamento certo e titolo visto (anche spoiler forti sul titolo visto)
+PASS 2e visti: la domanda SENZA collegamento certo è esclusa
+PASS 2f fumetti: auto segue il livello (esclusi in «visti»), «sì»/«no» forzano
+PASS 2g lettura in sola lettura di watched (+anim), solo i valori true
+PASS 2h preferenze: salvataggio additivo in chiave dedicata, corrotte → predefinite
+PASS 3a catalogo Q2 integrato: 4.791 domande, 0 non valide
+PASS 3b formati derivati: tf 4.791, ord 320, match 160, odd 200, who 557
+PASS 3c nessun id duplicato nel pool
+PASS 3d i concetti non si contano due volte: le TF condividono il tag della sorgente
+PASS 3e formati non supportati disattivati CON motivo (multi, cronologia narrativa)
+PASS 3f sette meccaniche: scelta multipla, V/F, ordinamento, associazione, intruso, indizi attivi
+PASS 3g tipologie tematiche con conteggio e soglia
+PASS 3h ordinamento: criterio ESPLICITO nel testo e chiave coerente (Timeline per N°, uscita per data)
+PASS 3i ordinamento Timeline = ordine dei N° nel catalogo; uscita = ordine delle date
+PASS 3j nessun titolo non ancora uscito nei formati derivati dal catalogo
+PASS 3k il motore legacy non perde nulla (pool = prima + aggiunte)
+PASS 4a nessuna soglia universale di 50: il minimo è n
+PASS 4b la capienza dipende dai filtri (cat + formato)
+PASS 4c poche domande: ok se bastano a completare, ma avviso di varietà (< 2×n), nessun blocco
+PASS 4d insufficiente: non ok, messaggio con i numeri
+PASS 4e Ascesa verifica per fascia di difficoltà (manca il livello 4)
+PASS 4f Sopravvivenza: servono ≥4 per cominciare, consigliate 30
+PASS 5a Ascesa = 20 domande fisse
+PASS 5b Ascesa: 5 domande per livello 1–4 in ordine crescente
+PASS 5c Sopravvivenza: 3 vite, partita senza lunghezza fissa
+PASS 5d Sopravvivenza termina alla terza vita persa (3 risposte), non vale come vittoria
+PASS 5e Sopravvivenza: le risposte esatte non tolgono vite
+PASS 5f Rapida 5
+PASS 5f Rapida 10
+PASS 5f Rapida 20
+PASS 5f Rapida 30
+PASS 5g D4: rapida/ascesa valgono per la Missione (≥10), sopravvivenza/giornaliera NO
+PASS 5h Rapida 10 con 9/10 → vittoria e +1 alla Missione (una sola volta)
+PASS 5i Sopravvivenza non conta per la Missione
+PASS 5j Rapida da 5 domande non conta per la Missione
+PASS 6a Giornaliera: 5 domande, stesso giorno → stesse domande anche con preferenze spoiler diverse
+PASS 6b Giornaliera: solo domande senza spoiler (insieme neutro)
+PASS 6c Giornaliera: giorno diverso → domande diverse
+PASS 6d Giornaliera senza penalità e fuori dalla Missione
+PASS 7a moderato: nessuna domanda con spoiler forti in 30 estratte
+PASS 7b già visti: solo domande collegate a titoli visti (N° 106) e nessun fumetto
+PASS 7c già visti con un solo titolo: la capienza lo dichiara insufficiente (nessuna riapertura automatica del filtro)
+PASS 7d pool esaurito durante la partita: nessuna domanda fuori filtro (la partita si ferma, non scavalca la protezione)
+PASS 7e filtro Formato: solo vero/falso
+PASS 7f filtro Tipologia: solo «poteri, armi, artefatti»
+PASS 7g mix naturale: il vero/falso derivato è minoranza (< 30 % su 360 estratte)
+PASS 8a prima risposta esatta: scatola 1, scadenza domani
+PASS 8b errore: ritorno alla scatola 1
+PASS 8c scatola massima 6 (32 giorni)
+PASS 8d pesi: scadute > nuove > non scadute
+PASS 8e Allenamento: la risposta scrive la voce di ripetizione e la maestria (mem, nessun XP/led)
+PASS 8f fuori da Allenamento solo la maestria (nessuna voce di ripetizione)
+PASS 8g chiavi mem valide per il nucleo dati (formato `prefisso:id`)
+PASS 8h domande sbagliate scadute tornano con più probabilità (peso)
+PASS 9a Ruota: le 8 categorie e gli eventi restano quelli di sempre
+PASS 9b Ruota: la domanda estratta è della categoria deliberata dalla ruota
+PASS 10 whitelist D4 già presente (rapida, ascesa)
+
+61 ok, 0 falliti
