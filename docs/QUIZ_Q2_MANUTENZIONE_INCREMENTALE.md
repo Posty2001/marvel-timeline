@@ -27,3 +27,11 @@ Da trattare solo come manutenzione incrementale (RITIRA/OPZ/Q con motivo, poi `q
 | A3 | `r33-fin-an2-gwen99-d` | Numero di Ultimate Spider-Man in cui Gwen scopre l'identità → #99 | verificare la numerazione sulla fonte; distinguere dalla continuità Ultimate |
 | A4 | `r33-fin-cf4-earth13` | Terra dello Spider-Man Cosmico che non perse l'Enigma Force → Terra-13 | designazione di Terra da riscontrare; spiegazione poco informativa |
 | A5 | `r33-fin-sx-medusa` | Chi porta con sé Black Bolt in fuga con Medusa e Louise → Locus | risposta molto specialistica; contesto della serie da esplicitare |
+
+## Rinviati dal Q3 FINAL FIX (08/12) — manutenzione incrementale, non Q3
+| # | Tema | Stato |
+|---|---|---|
+| R1 | Vero/falso derivato: miglioramenti editoriali (formulazione dei distrattori, riequilibrio vero/falso) | rinviato; oggi attenuato con `TF_DAMP` |
+| R2 | Formati senza dati sufficienti: risposte multiple corrette e cronologia narrativa (disattivati con motivo) | rinviati finché non esistono dati documentati |
+| R3 | Collegamento domanda → singolo episodio (`ep` nel catalogo) per sfruttare TVA Episodes a livello di episodio | rinviato: richiede un campo editoriale nuovo; oggi regola prudente |
+| R4 | Visualizzazione della maestria | prevista in Q6 |

@@ -51,14 +51,15 @@
   /* ---------- installazione sul motore del Quiz ---------- */
   function install(E, deps) {
     var sp = deps.spoiler, F = deps.formats, Q2 = deps.quiz2, catalog = deps.catalog, today = deps.today, now = deps.now || function () { return Date.now(); };
-    var prefs = sp.load(deps.storage), watched = {}, wAt = 0, state = { ready: false, loading: false, error: null, counts: null }, waiters = [];
-    function refreshWatched(force) { var t = now(); if (force || t - wAt > 3000) { watched = sp.readWatched(deps.storage); wAt = t; } return watched; }
+    var prefs = sp.load(deps.storage), watched = {}, eps = {}, epIndex = deps.epIndex || null, wAt = 0, state = { ready: false, loading: false, error: null, counts: null }, waiters = [];
+    function refreshWatched(force) { var t = now(); if (force || t - wAt > 3000) { watched = sp.readWatched(deps.storage); eps = sp.readEpisodes ? sp.readEpisodes(deps.storage, epIndex) : {}; wAt = t; } return watched; }
     E.CFG.q3filter = function (q, ctx) {
       refreshWatched(false);
-      if (!sp.allow(q, prefs, watched)) return false;
+      if (!sp.allow(q, prefs, watched, eps)) return false;
       if (ctx && ctx.tipo && F.tipoOf(q).indexOf(ctx.tipo) < 0) return false;
       return true;
     };
+    E.CFG.q3legacy = function (it) { return sp.allowLegacy(it, prefs); };   /* Prove Supreme / boss: stessa protezione D8, senza toccare le meccaniche */
     function memAll() { try { var s = Q2 && Q2.load ? Q2.load() : null; return s && s.mem ? s.mem : {}; } catch (e) { return {}; } }
     var memCache = null, memAt = 0;
     function mem() { var t = now(); if (!memCache || t - memAt > 4000) { memCache = memAll(); memAt = t; } return memCache; }
@@ -78,6 +79,7 @@
     function ping() { waiters.splice(0).forEach(function (f) { try { f(state); } catch (e) { } }); }
     function load() {
       if (state.ready || state.loading) return Promise.resolve(state); state.loading = true;
+      if (!epIndex && deps.epIndexUrl) deps.fetchJson(deps.epIndexUrl).then(function (ix) { epIndex = ix; refreshWatched(true); }).catch(function () { });   /* catalogo episodi: sola lettura, non bloccante; senza → prudenza (serie mai «completa» da episodi) */
       var names = ['MCU', 'SPI', 'XMN', 'SER', 'ALT', 'ANI', 'FUM'], base = deps.base;
       return Promise.all(names.map(function (n) { return deps.fetchJson(base + n + '.json'); }).concat([deps.fetchJson(base + 'profili.json')])).then(function (r) {
         var bank = [], c = { q2: 0, tf: 0, ord: 0, match: 0, odd: 0, who: 0 };
@@ -94,8 +96,9 @@
       state: state, load: load, whenReady: function (f) { if (state.ready || state.error) f(state); else { waiters.push(f); load(); } },
       prefs: function () { return prefs; }, setPrefs: function (p) { prefs = sp.sane(Object.assign({}, prefs, p)); sp.save(prefs, deps.storage); refreshWatched(true); return prefs; },
       watched: function () { return refreshWatched(true); },
-      capacity: function (req) { refreshWatched(true); return capacity(E.pool(), req, function (q) { return sp.allow(q, prefs, watched); }, F.tipoOf); },
-      status: function () { return F.status(E.pool()); },
+      setEpIndex: function (ix) { epIndex = ix; refreshWatched(true); },
+      capacity: function (req) { refreshWatched(true); return capacity(E.pool(), req, function (q) { return sp.allow(q, prefs, watched, eps); }, F.tipoOf); },
+      status: function () { refreshWatched(true); return F.status(E.pool(), function (t) { return capacity(E.pool(), { mode: 'rapida', n: 5, tipo: t }, function (q) { return sp.allow(q, prefs, watched, eps); }, F.tipoOf); }); },
       dueCount: function () { var tags = {}; E.pool().forEach(function (q) { tags[keyOf('sr', q.tag || q.id)] = 1; }); return srsDueCount(memAll(), tags, now()); },
       mastery: function () { var m = memAll(), o = {}; Object.keys(m).forEach(function (k) { if (k.indexOf('ma:') === 0) o[k.slice(3)] = { ok: m[k][0], n: m[k][1] }; }); return o; }
     };

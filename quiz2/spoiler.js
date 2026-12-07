@@ -36,21 +36,49 @@
     });
     return out;
   }
+  /* TVA Episodes (sola lettura): per ogni serie con episodi tracciati → {seen, total, complete}. Fonte: chiave `marvel-ultimate-timeline-episodes-v1` ({idTitolo:{SxxEyy:{w:1,…}}}); `total` dal catalogo `assets/episodes/index.json` (voci[id].episodi, esclusi gli speciali). Senza catalogo il totale è ignoto → mai «completa». */
+  var EP_RE = /^S\d{2}E\d{2,3}$/;
+  function readEpisodes(s, epIndex) {
+    s = store(s); var out = {}; if (!s) return out; var voci = epIndex && isObj(epIndex.voci) ? epIndex.voci : (isObj(epIndex) ? epIndex : {});
+    try {
+      var o = JSON.parse(s.getItem('marvel-ultimate-timeline-episodes-v1') || '{}');
+      if (isObj(o)) Object.keys(o).forEach(function (id) {
+        var r = o[id]; if (!isObj(r)) return; var seen = 0;
+        Object.keys(r).forEach(function (k) { var e = r[k]; if (EP_RE.test(k) && isObj(e) && (e.w === 1 || e.w === true)) seen++; });
+        var v = voci[id], total = v && typeof v.episodi === 'number' && v.episodi > 0 ? v.episodi : 0;
+        out[id] = { seen: seen, total: total, complete: total > 0 && seen >= total };
+      });
+    } catch (e) { }
+    return out;
+  }
+  /* Nessuna domanda del catalogo ha un collegamento certo a un SINGOLO episodio (solo ai titoli). Un riferimento a episodi/stagioni nel testo NON è un collegamento: serve solo a riconoscere le domande che potrebbero rivelare episodi non visti. */
+  var EP_TXT = /\b(episodi[oa]?|stagion[ei]|puntat[ae]|finale di stagione|premiere|S\d{1,2}\s?E\d{1,2})\b/i;
+  function mentionsEpisode(q) { return !!q && EP_TXT.test(String(q.q || '') + ' ' + String(q.ex || '')); }
   function isComic(q) { return q && (q.cat === 'fumetti' || (q.q2 && q.q2.pf && q.q2.pf.length === 1 && q.q2.pf[0] === 'solo-fumetti')); }
   /* true se la domanda è ammessa dal filtro. `watched` = mappa id→1. */
-  function allow(q, prefs, watched) {
+  function allow(q, prefs, watched, eps) {
     var p = sane(prefs), lk = q && Array.isArray(q.lk) ? q.lk : null;
     if (isComic(q)) { if (p.comics === 'no') return false; if (p.comics === 'auto' && p.spoil === 'visti') return false; }
     if (p.spoil === 'libero') return true;
     if (p.spoil === 'moderato') return (q.spoil | 0) <= 1;
     if (!lk || !lk.length) return false;                                   /* visti: serve il collegamento certo */
-    for (var i = 0; i < lk.length; i++) if (!watched || !watched[lk[i]]) return false;
+    for (var i = 0; i < lk.length; i++) {
+      var id = lk[i], e = eps && eps[id];
+      if (!((watched && watched[id]) || (e && e.complete))) return false;     /* titolo visto, oppure tutti gli episodi del catalogo visti */
+      /* prudenza (D8): se l'utente traccia gli episodi di quella serie e non li ha visti tutti, una domanda che parla di episodi/stagioni senza collegamento certo a un episodio non è ammessa */
+      if (e && e.seen > 0 && !e.complete && mentionsEpisode(q)) return false;
+    }
     return true;
+  }
+  /* Elementi del motore legacy senza collegamento ai titoli (fatti `FACTS`, profili `PROFS`: Prove Supreme, atti dei boss). Stessa gerarchia D8, comportamento prudente: libero = tutto; moderato = classe ≤ 1; visti = solo classe 0 (nessuno spoiler), perché senza collegamento certo non si può sapere se i titoli sono stati visti. */
+  function allowLegacy(it, prefs) {
+    var p = sane(prefs), c = it && it.spoil | 0;
+    if (p.spoil === 'libero') return true; if (p.spoil === 'moderato') return c <= 1; return c === 0;
   }
   /* Spiegazione onesta di una esclusione (per l'interfaccia). */
   function why(prefs) {
     var p = sane(prefs); return LABEL[p.spoil] + (p.comics === 'no' ? ' · fumetti esclusi' : p.comics === 'si' ? ' · fumetti inclusi' : '');
   }
-  var api = { KEY: KEY, LEVELS: LEVELS, COMICS: COMICS, LABEL: LABEL, DESC: DESC, defaults: defaults, sane: sane, load: load, save: save, readWatched: readWatched, allow: allow, isComic: isComic, why: why };
+  var api = { KEY: KEY, LEVELS: LEVELS, COMICS: COMICS, LABEL: LABEL, DESC: DESC, defaults: defaults, sane: sane, load: load, save: save, readWatched: readWatched, readEpisodes: readEpisodes, mentionsEpisode: mentionsEpisode, allow: allow, allowLegacy: allowLegacy, isComic: isComic, why: why };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.tvaQuizSpoiler = api;
 })(typeof window !== 'undefined' ? window : this);

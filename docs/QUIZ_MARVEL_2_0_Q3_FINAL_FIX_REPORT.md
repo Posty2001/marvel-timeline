@@ -1,0 +1,11 @@
+# Quiz Marvel 2.0 — Q3 FINAL FIX (build `20261208-0100-q3f`)
+Checkpoint di partenza `f124d4a`. Catalogo Q2, Ruota, `quiz2/core.js`, `missioni2/core.js`, Arcade: NON toccati (`q2_freeze_test.py` ok).
+
+| # | Rilievo | Correzione | Prova |
+|---|---|---|---|
+| 1 | TVA Episodes | Lettura SOLA LETTURA di `marvel-ultimate-timeline-episodes-v1` + catalogo `assets/episodes/index.json` (`readEpisodes`). Nessuna domanda del catalogo ha un collegamento certo a un singolo episodio (solo ai titoli): quindi serie con tutti gli episodi visti = titolo visto; titolo spuntato ma episodi tracciati solo in parte → escluse in «già visti» le domande che parlano di episodi/stagioni (112 nel catalogo); senza dati episodi vale solo il titolo; senza catalogo mai «completa». | core 11a–11h |
+| 2 | Spoiler uniforme | Prove Supreme/atti dei boss (fatti `FACTS`, profili `PROFS`, Ultimatum) usavano il solo tetto legacy: ora la stessa gerarchia D8 (`allowLegacy`: libero=tutto, moderato=classe ≤1, visti=classe 0, perché privi di collegamento ai titoli; domande Ultimatum = filtro D8 completo). Campagna già passava da `candidates()` (verificato). Meccaniche invariate. | core 11p–11s, UI 9e |
+| 3 | `MIN_TIPO = 30` | Rimossa. Disponibilità di ogni tipologia = capienza effettiva con i filtri correnti (partita più corta completabile), con concetti disponibili e motivo dichiarati; universo (22 domande) è giocabile se i concetti bastano. | core 3g, 11i–11j |
+| 4 | Giornaliera | Verificato il difetto: le segnalazioni locali (`ST.flagged`) cambiavano la selezione. Ora insieme comune (progressi, preferenze, segnalazioni ignorati), attesa del pool Q3 prima di avviare; le domande segnalate come errate sono sostituite in modo deterministico (seme data+posizione) e DICHIARATE (`dailySubst`, nota nel risultato), mai riproposte in silenzio. Limite: due dispositivi con segnalazioni diverse differiscono solo nella posizione sostituita. | core 11k–11o |
+
+Test: `node tests/q3_core_test.js` 80/80; `q3_ui_test.py` 28/28; `q3_offline_test.py` 4/4; `q2_freeze_test.py`, `q1_core_test.js` 21, `q11_core_test.js` 31 ok. Rinvii: `docs/QUIZ_Q2_MANUTENZIONE_INCREMENTALE.md` (R1–R4). Verifiche Apple reali: da fare dall'utente. Q3 NON dichiarata «completata»; Q4 NON avviare; nessun deploy.

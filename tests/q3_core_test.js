@@ -53,7 +53,7 @@ function fresh(opts) {
   const stt = A.M.status(); const byId = {}; stt.formats.forEach(f => byId[f.id] = f);
   chk('3e formati non supportati disattivati CON motivo (multi, cronologia narrativa)', !byId.multi.available && /non si inventano/.test(byId.multi.reason) && !byId.narr.available && byId.narr.reason.length > 10);
   chk('3f sette meccaniche: scelta multipla, V/F, ordinamento, associazione, intruso, indizi attivi', ['mc', 'tf', 'ord', 'match', 'odd', 'who'].every(k => byId[k].available));
-  chk('3g tipologie tematiche con conteggio e soglia', stt.tipi.length === 5 && stt.tipi.every(t => t.available === (t.count >= F.MIN_TIPO)) && stt.tipi.some(t => t.available));
+  chk('3g tipologie tematiche: nessuna soglia fissa (MIN_TIPO rimossa), disponibilità = almeno una domanda classificata', stt.tipi.length === 5 && F.MIN_TIPO === undefined && stt.tipi.every(t => t.available === (t.count > 0)) && stt.tipi.some(t => t.available));
   const ords = A.E.pool().filter(q => q.t === 'ord' && q.q3);
   chk('3h ordinamento: criterio ESPLICITO nel testo e chiave coerente (Timeline per N°, uscita per data)', ords.every(q => (q.crit === 'uscita' ? /DATA DI USCITA/.test(q.q) : /ORDINE DELLA TIMELINE/.test(q.q)) && A.E.validInstance(q)) && ords.some(q => q.crit === 'uscita') && ords.some(q => q.crit === 'timeline'));
   const T = {}; cat.titles.forEach(t => T[t.n] = t);
@@ -131,6 +131,51 @@ function fresh(opts) {
   const W = fresh(); await W.M.load(); const wg = W.E.newGame({ mode: 'ruota', n: 10 }); const sp = W.E.spin(wg); const cs = W.E.wheelCats(wg);
   chk('9a Ruota: le 8 categorie e gli eventi restano quelli di sempre', cs.length === 8 && ['doppio', 'aiuto', null].includes(sp.ev));
   const qw = W.E.nextQuestion(wg); chk('9b Ruota: la domanda estratta è della categoria deliberata dalla ruota', qw && qw.cat === sp.cat);
+
+  // ---- 11. Q3 FINAL FIX ----
+  const epIx = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/episodes/index.json'), 'utf8'));
+  const epStore = (seen, id) => { const o = {}; o[id || '057'] = {}; for (let i = 1; i <= seen; i++) o[id || '057']['S01E' + (i < 10 ? '0' : '') + i] = { w: 1 }; return JSON.stringify(o); };
+  // 11a-d TVA Episodes (sola lettura, D8)
+  const st0 = mkStorage(); st0.setItem('marvel-ultimate-timeline-episodes-v1', epStore(22));
+  const rd = SP.readEpisodes(st0, epIx); chk('11a lettura episodi: 22/22 visti = serie completa (catalogo)', rd['057'] && rd['057'].seen === 22 && rd['057'].total === 22 && rd['057'].complete);
+  chk('11b senza catalogo il totale è ignoto: mai «completa»', SP.readEpisodes(st0, null)['057'].complete === false);
+  const q57 = []; for (const f of ['MCU', 'SPI', 'XMN', 'SER', 'ALT', 'ANI', 'FUM']) JSON.parse(fs.readFileSync(path.join(ROOT, 'quiz2/data/q2/' + f + '.json'), 'utf8')).q.forEach(b => { if (b.q2 && String(b.q2.N) === '057') q57.push(Object.assign({}, b, { lk: ['057'] })); });
+  const qEp = q57.find(q => SP.mentionsEpisode(q)), qNo = q57.find(q => !SP.mentionsEpisode(q)); const pv = { spoil: 'visti', comics: 'auto' };
+  chk('11c serie intera vista solo via episodi (titolo non spuntato): ammessa', SP.allow(qEp, pv, {}, rd) && SP.allow(qNo, pv, {}, rd));
+  const rp = SP.readEpisodes((() => { const s2 = mkStorage(); s2.setItem('marvel-ultimate-timeline-episodes-v1', epStore(5)); return s2; })(), epIx);
+  chk('11d titolo spuntato ma episodi tracciati solo in parte: le domande che parlano di episodi/stagioni (nessun collegamento certo) sono escluse, le altre restano', !SP.allow(qEp, pv, { '057': 1 }, rp) && SP.allow(qNo, pv, { '057': 1 }, rp));
+  chk('11e episodi parziali senza titolo spuntato: tutto escluso (prudenza)', !SP.allow(qNo, pv, {}, rp));
+  chk('11f nessun dato episodi per la serie: vale solo il titolo (comportamento invariato)', SP.allow(qEp, pv, { '057': 1 }, {}) && !SP.allow(qEp, pv, {}, {}));
+  chk('11g moderato/libero non cambiano con gli episodi', SP.allow(Object.assign({}, qEp, { spoil: 1 }), { spoil: 'moderato' }, {}, rp) && SP.allow(Object.assign({}, qEp, { spoil: 2 }), { spoil: 'libero' }, {}, rp));
+  const EP1 = fresh({ watched: { '057': true } }); EP1.store.setItem('marvel-ultimate-timeline-episodes-v1', epStore(5)); EP1.M.setEpIndex(epIx); await EP1.M.load(); EP1.M.setPrefs({ spoil: 'visti', comics: 'auto' });
+  const gE = EP1.E.newGame({ mode: 'rapida', n: 10 }); const qE = []; for (let i = 0; i < 10; i++) { const q = EP1.E.nextQuestion(gE); if (!q) break; qE.push(q); EP1.E.answer(gE, { skipped: true }); EP1.E.advance(gE); }
+  chk('11h integrazione motore: con episodi parziali nessuna domanda su episodi/stagioni della serie', qE.length > 0 && qE.every(q => !(q.lk && q.lk.indexOf('057') >= 0 && SP.mentionsEpisode(q))));
+  // 11i tipologie: disponibilità dalla capienza effettiva
+  const T1 = fresh(); await T1.M.load(); T1.M.setPrefs({ spoil: 'libero', comics: 'si' }); const stT = T1.M.status(); const uni = stT.tipi.find(t => t.id === 'universo');
+  chk('11i tipologie: nessuna soglia fissa — universo (poche domande) è disponibile se la partita più corta si completa, con i concetti dichiarati', uni.available === (uni.concepts >= 5) && uni.count > 0 && stT.tipi.every(t => typeof t.concepts === 'number'));
+  T1.M.setPrefs({ spoil: 'visti', comics: 'no' }); const stV = T1.M.status();
+  chk('11j tipologie sotto «già visti» senza titoli visti: non disponibili, con motivo (capienza effettiva, non soglia)', stV.tipi.every(t => !t.available && /insufficienti|nessuna/.test(t.reason)));
+  // 11k-m Giornaliera
+  const mkD = async (o, prefs, flags) => { const D = fresh(o); await D.M.load(); if (prefs) D.M.setPrefs(prefs); if (o && o.progress) { const ids = D.E.pool().slice(0, 300).map(q => q.id); const stt = D.E.state(); ids.forEach((id, i) => { stt.seen[id] = { n: 1 + (i % 3), l: DAY - 1000 }; if (i % 5 === 0) stt.wrong[id] = DAY; }); } (flags || []).forEach(id => D.E.flag(id)); return D; };
+  const DA = await mkD({}, { spoil: 'libero' }), B = await mkD({ watched: { '001': true, '106': true }, progress: true }, { spoil: 'visti', comics: 'no' }), Cc = await mkD({ progress: true }, { spoil: 'moderato', comics: 'si' });
+  const dA = DA.E.startDaily(TODAY), dB = B.E.startDaily(TODAY), dC = Cc.E.startDaily(TODAY);
+  const ida = g => g.qs.map(q => q.id).join();
+  chk('11k Giornaliera identica con progressi, preferenze e viste diversi (3 dispositivi)', dA.qs.length === 5 && ida(dA) === ida(dB) && ida(dB) === ida(dC), ida(dA) + ' | ' + ida(dB));
+  const flagId = dA.qs[2].id, Fd = await mkD({ progress: true }, { spoil: 'libero' }, [flagId]), dF = Fd.E.startDaily(TODAY);
+  chk('11l domanda segnalata come errata: mai riproposta, sostituzione deterministica e dichiarata', dF.qs.length === 5 && !dF.qs.some(q => q.id === flagId) && dF.dailySubst && dF.dailySubst.length === 1 && dF.dailySubst[0].slot === 2 && dF.dailySubst[0].from === flagId && dF.dailySubst[0].to === dF.qs[2].id);
+  chk('11m le altre 4 domande restano quelle comuni; la sostituzione è la stessa su ogni ripetizione', [0, 1, 3, 4].every(i => dF.qs[i].id === dA.qs[i].id));
+  const Fd2 = await mkD({}, { spoil: 'visti' }, [flagId]), dF2 = Fd2.E.startDaily(TODAY);
+  chk('11n stessa segnalazione su un altro dispositivo → stessa sostituzione (determinismo)', ida(dF) === ida(dF2));
+  chk('11o senza segnalazioni nessuna nota di sostituzione', !dA.dailySubst && !dB.dailySubst);
+  // 11p-r Prove Supreme / boss: stessa protezione D8, meccaniche invariate
+  const P = fresh(); await P.M.load(); P.M.setPrefs({ spoil: 'visti', comics: 'auto' });
+  const prof = P.E.profiles ? P.E.profiles() : []; chk('11p profili (Prove Supreme) hanno classe di spoiler e sotto «già visti» ammettono solo la classe 0', prof.length > 0 && prof.filter(p => SP.allowLegacy(p, P.M.prefs())).every(p => (p.spoil | 0) === 0));
+  chk('11q allowLegacy: libero=tutto, moderato=classe ≤1, visti=classe 0', SP.allowLegacy({ spoil: 2 }, { spoil: 'libero' }) && SP.allowLegacy({ spoil: 1 }, { spoil: 'moderato' }) && !SP.allowLegacy({ spoil: 2 }, { spoil: 'moderato' }) && SP.allowLegacy({ spoil: 0 }, { spoil: 'visti' }) && !SP.allowLegacy({ spoil: 1 }, { spoil: 'visti' }));
+  const worlds = camp.worlds || []; let bossOk = 0, bossQsOk = true;
+  for (const lv of ['libero', 'moderato']) { const PB = fresh(); await PB.M.load(); PB.M.setPrefs({ spoil: lv, comics: 'si' }); const w = worlds[0]; const lvl = w.levels[0]; const g = PB.E.startLevel(lvl.id); if (g) { bossOk++; for (let i = 0; i < Math.min(8, g.qs ? g.qs.length : 0); i++) if (lv === 'moderato' && (g.qs[i].spoil | 0) > 1) bossQsOk = false; } }
+  chk('11r Campagna: i livelli si avviano e sotto «moderato» le domande non superano la classe 1 (stesso filtro D8)', bossOk === 2 && bossQsOk);
+  const PV = fresh({ watched: {} }); await PV.M.load(); PV.M.setPrefs({ spoil: 'visti', comics: 'no' }); const lg = PV.E.startLevel(worlds[0].levels[0].id);
+  chk('11s Campagna sotto «già visti» senza titoli visti: nessuna domanda ammessa → il livello non parte (nessuna domanda senza collegamento certo, nessun errore)', !lg || lg.qs.every(q => q.lk && q.lk.length && q.lk.every(id => false)) === true);
   // ---- 10. D4 / whitelist ----
   const seg = fs.readFileSync(path.join(ROOT, 'missioni2/segnali.js'), 'utf8'); chk('10 whitelist D4 già presente (rapida, ascesa)', /rapida/.test(seg) && /ascesa/.test(seg));
   console.log('\n' + ok + ' ok, ' + bad + ' falliti'); process.exit(bad ? 1 : 0);

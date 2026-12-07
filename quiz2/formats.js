@@ -5,10 +5,9 @@
    • associazione (opera ↔ universo) e intruso (titolo che non appartiene all'universo) ← campo `u` del catalogo Timeline;
    • indizi progressivi ← profili Q2 (557) come tipo `who` del motore;
    • risposte multiple corrette → DISATTIVATO: ogni domanda Q2 ha una sola risposta corretta documentata, non se ne inventano altre.
-   Cinque tipologie tematiche = filtri sulla classificazione editoriale `st`/`q2.dim` del catalogo (dichiarata editoriale), attive solo con ≥ MIN_TIPO domande. */
+   Cinque tipologie tematiche = filtri sulla classificazione editoriale `st`/`q2.dim` del catalogo (dichiarata editoriale), la disponibilità NON ha soglie fisse: dipende dalla capienza effettiva (concetti distinti ammessi dai filtri correnti, vedi engine2.capacity). */
 (function (root) {
   'use strict';
-  var MIN_TIPO = 30;
   function fnv(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('00000000' + h.toString(16)).slice(-8); }
   function seedOf(s) { return parseInt(fnv(String(s)), 16) >>> 0; }
   function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -93,7 +92,7 @@
   ];
   function tipoOf(q) { var o = []; for (var i = 0; i < TIPI.length; i++) if (TIPI[i].test(q)) o.push(TIPI[i].id); return o; }
   /* Registro di disponibilità: ogni formato dice se è attivo e, se no, PERCHÉ. `pool` = istanze del motore. */
-  function status(pool) {
+  function status(pool, capOf) {
     var c = { mc: 0, tf: 0, ord: 0, match: 0, odd: 0, who: 0 }, tp = {}; TIPI.forEach(function (t) { tp[t.id] = 0; });
     pool.forEach(function (q) { if (c[q.t] != null) c[q.t]++; if (q.q2 || q.q3 === undefined) { var ts = tipoOf(q); ts.forEach(function (id) { tp[id]++; }); } });
     function f(id, label, n, why) { return { id: id, label: label, count: n, available: n > 0, reason: n > 0 ? '' : why }; }
@@ -107,9 +106,13 @@
       f('who', 'Indizi progressivi', c.who, 'nessun profilo caricato'),
       { id: 'narr', label: 'Ordinamento per cronologia narrativa', count: 0, available: false, reason: 'manca un dato di cronologia narrativa distinto dall’ordine Timeline: non si inventa' }
     ];
-    var tipi = TIPI.map(function (t) { var n = tp[t.id]; return { id: t.id, label: t.label, count: n, available: n >= MIN_TIPO, reason: n >= MIN_TIPO ? '' : 'dati insufficienti (' + n + ' < ' + MIN_TIPO + ')' }; });
+    /* capOf(tipoId) → capienza effettiva (opzionale): disponibile se si può completare almeno la partita più corta con i filtri correnti. Senza capOf: almeno una domanda classificata. */
+    var tipi = TIPI.map(function (t) {
+      var n = tp[t.id], c = capOf ? capOf(t.id) : null, ok = c ? !!c.ok : n > 0;
+      return { id: t.id, label: t.label, count: n, concepts: c ? c.available : null, available: ok, reason: ok ? '' : (n === 0 ? 'nessuna domanda classificata in questa tipologia' : 'concetti insufficienti con i filtri correnti' + (c ? ' (' + c.available + ' < ' + c.needed + ')' : '')) };
+    });
     return { formats: formats, tipi: tipi };
   }
-  var api = { MIN_TIPO: MIN_TIPO, TIPI: TIPI, deriveTF: deriveTF, buildOrd: buildOrd, buildMatch: buildMatch, buildOdd: buildOdd, deriveWho: deriveWho, tipoOf: tipoOf, status: status, usable: usable, fnv: fnv };
+  var api = { TIPI: TIPI, deriveTF: deriveTF, buildOrd: buildOrd, buildMatch: buildMatch, buildOdd: buildOdd, deriveWho: deriveWho, tipoOf: tipoOf, status: status, usable: usable, fnv: fnv };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.tvaQuizFormats = api;
 })(typeof window !== 'undefined' ? window : this);

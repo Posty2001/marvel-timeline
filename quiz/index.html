@@ -1,6 +1,6 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://image.tmdb.org; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#100e0b"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><meta name="tva-quiz-lab" content="1.0.0"><meta name="tva-build" content="20261207-2359-q3"><title>TVA Quiz LAB</title>
+<meta name="theme-color" content="#100e0b"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><meta name="tva-quiz-lab" content="1.0.0"><meta name="tva-build" content="20261208-0100-q3f"><title>TVA Quiz LAB</title>
 <style>:root{--bg:#100e0b;--bg2:#1a1612;--panel:#221d17;--line:rgba(210,177,132,.24);--ink:#f3ecdf;--soft:#b9ad96;--gold:#d2b184;--tva:#e8742c;--good:#59c98b;--bad:#e5584b;--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px);--top-inset:env(safe-area-inset-top,0px);--next-h:0px;--tabs-h:0px;--vv-bottom:0px;--cc:#d2b184}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
@@ -2057,14 +2057,14 @@ function weightOf(q, ctx) {
   return Math.max(w * w3, 0.01);
 }
 /* Q3: stato condiviso con quiz2/engine2.js (nessuna logica qui: solo punti di aggancio). */
-var Q3 = { neutral: 0 };
+var Q3 = { neutral: 0, noflag: 0 };
 function q3neutral(fn) { Q3.neutral++; try { return fn(); } finally { Q3.neutral--; } }
 function factIdsOf(q) { return q.fact ? String(q.fact).split(',') : []; }
 function candidates(ctx) {
   var used = ctx.used || {}, tags = ctx.tags || {}, cats = ctx.cats, out = [], spo = ST.settings && ST.settings.spoil != null ? ST.settings.spoil : 1, fu = ctx.factsUsed, q3f = Q3.neutral ? null : CFG.q3filter;
   if (Q3.neutral) spo = 0;   /* Q3: sfida giornaliera e duelli condivisi = insieme neutro (solo domande senza spoiler), indipendente dalle preferenze dell'utente */
   for (var i = 0; i < POOL.length; i++) {
-    var q = POOL[i]; if (used[q.id] || ST.flagged[q.id]) continue;
+    var q = POOL[i]; if (used[q.id] || (ST.flagged[q.id] && !Q3.noflag)) continue;   /* Q3: la Giornaliera sceglie dall'insieme comune (noflag); le segnalazioni locali si applicano dopo, con sostituzione dichiarata */
     if (cats) { if (cats.indexOf(q.cat) < 0) continue; } else if (q.cat === 'tva') continue;
     if (ctx.diffs && ctx.diffs.indexOf(q.diff) < 0) continue;
     if (ctx.types && ctx.types.indexOf(q.t) < 0) continue;
@@ -2263,10 +2263,25 @@ var DAILY = [
 function dailyFor(date) { var sd = seedOf('daily|' + date), obj = DAILY[sd % DAILY.length]; return { date: date, seed: sd, objective: obj.id, text: obj.text }; }
 function startDaily(date) {
   date = date || CFG.today(); var d = ST.daily[date]; if (d && d.done) return null;
-  var info = dailyFor(date), saved = ST.game; var r = rng(info.seed), qs = [], used = {}, tags = {}, ctx0 = { used: used, tags: tags, cats: null };
-  var snapshot = {}; var seenBak = ST.seen, wrongBak = ST.wrong; ST.seen = {}; ST.wrong = {};
-  try { Q3.neutral++; for (var k = 0; k < 5; k++) { var q = pickOne({ used: used, tags: tags, cats: null, targetDiff: 1 + Math.min(3, k), prevT: qs.length ? qs[qs.length - 1].t : null }, r); if (!q) break; qs.push(q); used[q.id] = 1; if (q.tag) tags[q.tag] = 1; } } finally { Q3.neutral--; ST.seen = seenBak; ST.wrong = wrongBak; }
-  var g = newGame({ mode: 'giornaliera', n: qs.length, qs: qs, seed: info.seed, dailyDate: date }); return g;
+  var info = dailyFor(date), saved = ST.game; var r = rng(info.seed), qs = [], used = {}, tags = {};
+  /* Q3 FINAL FIX: la selezione NON dipende da progressi (visti/errori), preferenze (spoiler/formati) né segnalazioni locali: stesso seme + stesso catalogo = stesse 5 domande su ogni dispositivo. */
+  var seenBak = ST.seen, wrongBak = ST.wrong; ST.seen = {}; ST.wrong = {};
+  try {
+    Q3.neutral++; Q3.noflag++;
+    for (var k = 0; k < 5; k++) { var q = pickOne({ used: used, tags: tags, cats: null, targetDiff: 1 + Math.min(3, k), prevT: qs.length ? qs[qs.length - 1].t : null }, r); if (!q) break; qs.push(q); used[q.id] = 1; if (q.tag) tags[q.tag] = 1; }
+  } finally { Q3.noflag--; Q3.neutral--; ST.seen = seenBak; ST.wrong = wrongBak; }
+  /* Domande che l'utente ha segnalato come errate: mai riproposte in silenzio. Si sostituiscono con una scelta deterministica (seme di data+posizione, escluse le segnalate) e la sostituzione è DICHIARATA (g.dailySubst). Gli altri dispositivi vedono la domanda originale; la differenza è solo in quella posizione. */
+  var subst = [];
+  try {
+    Q3.neutral++; ST.seen = {}; ST.wrong = {};
+    qs.forEach(function (q0, i) {
+      if (!ST.flagged[q0.id]) return; var rest = {}, tg = {}; qs.forEach(function (x) { rest[x.id] = 1; if (x.tag) tg[x.tag] = 1; });
+      var rr = rng(seedOf('dailysub|' + date + '|' + i)), q2 = pickOne({ used: rest, tags: tg, cats: null, targetDiff: 1 + Math.min(3, i), prevT: null }, rr);
+      if (q2) { subst.push({ slot: i, from: q0.id, to: q2.id }); qs[i] = q2; } else { subst.push({ slot: i, from: q0.id, to: null }); qs[i] = null; }
+    });
+  } finally { Q3.neutral--; ST.seen = seenBak; ST.wrong = wrongBak; }
+  qs = qs.filter(Boolean);
+  var g = newGame({ mode: 'giornaliera', n: qs.length, qs: qs, seed: info.seed, dailyDate: date }); if (subst.length) g.dailySubst = subst; return g;
 }
 function dailyApply(g) {
   var info = dailyFor(g.dailyDate), obj = DAILY.filter(function (x) { return x.id === info.objective; })[0], done = !!obj.test(g), key = 'daily:' + g.dailyDate;
@@ -2330,13 +2345,16 @@ function startLevel(id) {
 var TRIAL_KINDS = ['cronologia', 'memoria', 'collegamenti', 'cerebro', 'ultimatum', 'continuity', 'paradosso', 'identita', 'giudizio'];
 var TRIAL_PASS = 70, TRIAL_ACTS = 3;
 function dayDiff(a, b) { return (Date.parse(b) - Date.parse(a)) / 864e5; }
+/* Q3: protezione spoiler D8 uniforme nei percorsi che non passano da candidates() (Prove Supreme, atti dei boss). Senza D8 attivo resta il tetto legacy. */
+function spoilOkLegacy(it) { return CFG.q3legacy ? !!CFG.q3legacy(it) : (it.spoil | 0) <= spoilMax(); }
+function spoilOkQ(q) { if (!CFG.q3filter) return (q.spoil | 0) <= spoilMax(); return !!CFG.q3filter(q, {}); }
 function spoilMax() { return ST.settings && ST.settings.spoil != null ? ST.settings.spoil : 1; }
 function relTitles(cats) {
   var t = CFG.today(), cnt = {}; CAT.titles.forEach(function (x) { cnt[norm(x.n)] = (cnt[norm(x.n)] || 0) + 1; });
   return CAT.titles.filter(function (x) { return x.d && x.d <= t && x.r !== 'variante' && cnt[norm(x.n)] === 1 && (!cats || cats.indexOf(x.c) >= 0); });
 }
 function uniName(u) { return (CAT.universes && CAT.universes[u]) || u; }
-function okFacts(cats) { var sp = spoilMax(); return FACTS.filter(function (f) { return (!cats || cats.indexOf(f.cat) >= 0) && (f.spoil | 0) <= sp; }); }
+function okFacts(cats) { var sp = spoilMax(); return FACTS.filter(function (f) { return (!cats || cats.indexOf(f.cat) >= 0) && spoilOkLegacy(f); }); }
 function sub0(list, n, r) { return shuffle(r, list).slice(0, n); }
 /* --- costruttori delle sfide: tutti deterministici dato il generatore r --- */
 function bCron(r, size, legend, variant, cats) {
@@ -2383,7 +2401,7 @@ function gLink(ch, resp) {
   return { score: Math.round(100 * sc / ch.rounds.length), notes: notes };
 }
 function bCer(r, count, legend, used) {
-  var ps = shuffle(r, PROFS.filter(function (p) { return (p.spoil | 0) <= spoilMax() && !used[p.id]; })).slice(0, count); if (ps.length < count) return null;
+  var ps = shuffle(r, PROFS.filter(function (p) { return spoilOkLegacy(p) && !used[p.id]; })).slice(0, count); if (ps.length < count) return null;
   ps.forEach(function (p) { used[p.id] = 1; });
   return { kind: 'cerebro', vs: worstOf(ps.map(function (p) { return p.vs; })), legend: !!legend, weights: legend ? [1, 0.75, 0.5, 0.25, 0.1] : [1, 0.85, 0.7, 0.55, 0.4], rounds: ps.map(function (p) { var o = shuffle(r, shuffle(r, p.others).slice(0, 3).concat([p.name])); return { id: p.id, vs: p.vs, clues: p.clues.slice(), opts: o, ans: o.indexOf(p.name), ex: p.ex, name: p.name }; }) };
 }
@@ -2395,8 +2413,8 @@ function gCer(ch, resp) {
 var BLITZ_TYPES = ['mc', 'tf', 'fill', 'false', 'odd'];
 function bBlitz(r, act, legend, untimed, cats, scale) {
   var diffs = act === 0 ? [1, 2, 3] : act === 1 ? [2, 3, 4] : [3, 4]; if (legend) diffs = [3, 4]; var sp = spoilMax();
-  var pool = POOL.filter(function (q) { return BLITZ_TYPES.indexOf(q.t) >= 0 && (!cats || cats.indexOf(q.cat) >= 0) && (q.spoil | 0) <= sp && diffs.indexOf(q.diff) >= 0 && !ST.flagged[q.id]; });
-  if (pool.length < 30) pool = POOL.filter(function (q) { return BLITZ_TYPES.indexOf(q.t) >= 0 && (!cats || cats.indexOf(q.cat) >= 0) && (q.spoil | 0) <= sp && !ST.flagged[q.id]; });
+  var pool = POOL.filter(function (q) { return BLITZ_TYPES.indexOf(q.t) >= 0 && (!cats || cats.indexOf(q.cat) >= 0) && spoilOkQ(q) && diffs.indexOf(q.diff) >= 0 && !ST.flagged[q.id]; });
+  if (pool.length < 30) pool = POOL.filter(function (q) { return BLITZ_TYPES.indexOf(q.t) >= 0 && (!cats || cats.indexOf(q.cat) >= 0) && spoilOkQ(q) && !ST.flagged[q.id]; });
   var seen = {}, n = untimed ? [10, 12, 14][act] : [16, 20, 24][act]; n = Math.round(n * (scale || 1)); var qs = [];
   shuffle(r, pool).forEach(function (q) { if (qs.length < n && !(q.tag && seen[q.tag])) { if (q.tag) seen[q.tag] = 1; qs.push(q); } });
   if (qs.length < Math.min(n, 8)) return null;
@@ -2821,7 +2839,7 @@ function home() {
   var campTitle = cp ? cp.w.name : 'Tutto completato', campSub = cp ? (cp.boss ? 'Prova Suprema pronta: ' + cp.w.boss.name : cp.level ? 'Prossimo: ' + cp.level.name : 'Continua') : '★ ' + tot + '/' + max;
   kids.push(h('div', { class: 'hubgrid' }, [
     tile('btnCamp', 'Campagna', campTitle, campSub, function () { go('camp'); }, h('span', { class: 'bar' }, [h('i', { style: 'width:' + (max ? 100 * tot / max : 0) + '%' })]), cp ? cp.w.cat === 'mix' ? '#d2b184' : color(cp.w.cat) : null),
-    tile('btnDaily', 'Sfida giornaliera', dd && dd.done ? (dd.achieved ? 'Obiettivo raggiunto' : 'Completata') : day.text, dd && dd.done ? 'Torna domani' : '5 domande · sigillo', function () { var gg = E.startDaily(); if (gg) go('play'); }, null, '#e8742c', !!(dd && dd.done)),
+    tile('btnDaily', 'Sfida giornaliera', dd && dd.done ? (dd.achieved ? 'Obiettivo raggiunto' : 'Completata') : day.text, dd && dd.done ? 'Torna domani' : '5 domande · sigillo', function () { var run = function () { var gg = E.startDaily(); if (gg) go('play'); }; if (Q3M && Q3M.state && !Q3M.state.ready && !Q3M.state.error) Q3M.whenReady(run); else run(); }, null, '#e8742c', !!(dd && dd.done)),
     tile('mode-cpu', 'Duello', 'Sfida la CPU', '4 livelli', function () { go('setup', { mode: 'cpu' }); }, null, '#9b6bff'),
     tile('missionTile', 'Missione Quiz Marvel', w + ' / ' + E.CFG.missionMax + ' vittorie', '≥' + E.CFG.missionMin + ' domande · ≥' + Math.round(E.CFG.winPct * 100) + '%', function () { go('rules'); }, h('span', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': E.CFG.missionMax, 'aria-valuenow': w, 'aria-label': 'Progresso missione Quiz Marvel' }, [h('i', { style: 'width:' + (100 * w / E.CFG.missionMax) + '%' })]), '#59c98b')]));
   kids.push(h('div', { class: 'modes' }, [modeBtn('sfida', '⚔', 'Sfida'), modeBtn('misto', '🎲', 'Misto'), h('button', { type: 'button', class: 'mode', id: 'mode-categoria', onclick: function () { go('cats'); } }, [h('span', { 'aria-hidden': 'true' }, ['🗂']), 'Categoria']), modeBtn('allenamento', '🧪', 'Allenamento'), h('button', { type: 'button', class: 'mode', id: 'btnDuel', onclick: function () { go('duel'); } }, [h('span', { 'aria-hidden': 'true' }, ['⚑']), 'Codice'])]));
@@ -3362,6 +3380,7 @@ function result() {
   kids.push(h('div', { class: 'kicker', style: 'text-align:center' }, [(isBoss ? 'Boss' : E.MODES[g.mode]) + ' completata']), h('h1', { class: 'rhead', style: 'text-align:center;color:' + (win ? '#ffd08a' : '#c9d2e3') }, [head]));
   var art = h('div', { class: 'medalbox ' + (win ? 'win' : 'lose'), id: 'medalBox' }, [win && g.medal ? medalSvg(g.medal, 120) : win ? h('div', { class: 'srcl' }, ['Vittoria']) : h('div', { class: 'dsm' }, [defeatSvg()])]);
   var rs = [];
+  if (g.dailySubst && g.dailySubst.length) rs.push(h('div', { class: 'srcl', id: 'dailyNote' }, ['Sfida giornaliera: ' + g.dailySubst.length + (g.dailySubst.length === 1 ? ' domanda segnalata da te come errata è stata sostituita' : ' domande segnalate da te come errate sono state sostituite') + ' (le altre sono identiche per tutti).']));
   if (g.lives != null) rs.push(h('div', { class: 'srcl', id: 'survNote' }, ['Sopravvivenza: ' + r.ok + ' risposte corrette in ' + r.total + (g.exhausted ? ' · domande esaurite: non ce ne sono altre con i filtri attivi.' : '') + ' (non conta per la missione).'])); else if (g.exhausted) rs.push(h('div', { class: 'srcl', id: 'exhNote' }, ['Partita interrotta: con i filtri attivi (protezione spoiler inclusa) non c’erano altre domande disponibili. Il filtro non è stato disattivato.']));
   if (win && g.medal) rs.push(h('div', { id: 'medalName' }, [h('b', { style: 'font:700 1rem Georgia;color:var(--gold)' }, [MN[g.medal]]), h('div', { class: 'srcl' }, [isBoss ? 'Boss: oro = nessun filo perso, argento = 1, bronzo = 2.' : 'Bronzo ≥80% · Argento ≥90% · Oro 100% · Multiverso 100% con domande Esperto o più.'])]));
   rs.push(h('div', { class: 'big', id: 'score' }, [r.ok + ' / ' + r.total]), h('p', { style: 'margin:0;font-size:.9rem', id: 'pts2' }, [g.pts + ' punti · migliore combo ×' + g.bestCombo]));
@@ -3459,7 +3478,7 @@ function boot() {
   var bank = JSON.parse(document.getElementById('quizBankData').textContent), cat = JSON.parse(document.getElementById('quizCatalogData').textContent), camp = JSON.parse(document.getElementById('quizCampaignData').textContent);
   var facts = JSON.parse(document.getElementById('quizFactsData').textContent); window.__CATALOG__ = cat.titles; E.load(bank, cat, { facts: facts }); var cr = E.loadCampaign(camp); if (!cr.ok) { app.textContent = 'Dati campagna non validi: ' + cr.errs.join('; '); return; } E.init();
   /* Q3: catalogo Q2 congelato + formati derivati + filtro spoiler D8 (caricamento in differita; il Quiz resta utilizzabile anche se fallisce) */
-  try { Q3M = window.tvaQuizEngine2.install(E, { catalog: cat, spoiler: window.tvaQuizSpoiler, formats: window.tvaQuizFormats, quiz2: window.tvaQuiz2, today: E.CFG.today(), storage: window.localStorage, base: '../quiz2/data/q2/', fetchJson: function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); } }); window.TVAQuizQ3 = Q3M; Q3M.load().then(function () { if (cur.screen === 'home' || cur.screen === 'setup') render(); }); } catch (eq3) { Q3M = null; }
+  try { Q3M = window.tvaQuizEngine2.install(E, { catalog: cat, spoiler: window.tvaQuizSpoiler, formats: window.tvaQuizFormats, quiz2: window.tvaQuiz2, today: E.CFG.today(), storage: window.localStorage, base: '../quiz2/data/q2/', epIndexUrl: '../assets/episodes/index.json', fetchJson: function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); } }); window.TVAQuizQ3 = Q3M; Q3M.load().then(function () { if (cur.screen === 'home' || cur.screen === 'setup') render(); }); } catch (eq3) { Q3M = null; }
   var qs = location.search.indexOf('rm=1') >= 0; if (qs) { st().settings.reduceMotion = true; }
   document.addEventListener('visibilitychange', function () { if (document.hidden && cur.screen === 'play' && E.resume() && !overlayEl) { try { pauseMenu(E.resume()); } catch (e) { } } });
   LAYOUT.init(); render(); LAYOUT.watch();
