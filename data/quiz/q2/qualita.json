@@ -8,13 +8,17 @@
   "r31-alt-ff05-susan",
   "r31-alt-gr1-mefisto",
   "r31-alt-gr2-rituale",
-  "r31-alt-gr2-moreau",
   "r31-alt-hulk03-reattore",
   "r31-alt-dd03-cecita",
   "r29-an5-tadashi",
   "r29-an3-red-skull",
+  "r31-an-wxm-inizio",
+  "r31-an-spectacular-scuola",
+  "r31-an-disk-disk",
+  "r31-an-iam-scuola",
   "r29-cf2-civilwar-xmen",
   "r29-cf4-spiderverse-morlun",
+  "r31-fum-tchalla-debolezza",
   "r29-ba1-woll",
   "r29-lk1-bi",
   "r29-shl-glkh",
@@ -40,16 +44,13 @@
   "r30-kr-calypso",
   "r30-sv1-octavius",
   "r30-ta2-menken",
+  "r31-sp-s1-lab",
+  "r31-sp-s3-harry",
   "r29-xm1-manhattan",
   "r29-xm2-jean-jet",
   "r29-dp2-cable",
-  "r30-dofp-kennedy"
- ],
- "spiegazione_povera": [
-  "r31-alt-gr2-rituale"
- ],
- "alternative_sproporzionate": [
-  "r31-alt-gr2-moreau"
+  "r30-dofp-kennedy",
+  "r31-xm-dp2-vanessa"
  ],
  "opzione_spia": []
 }

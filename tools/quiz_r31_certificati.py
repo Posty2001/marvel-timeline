@@ -44,7 +44,19 @@ for l in list(open(D + '/r30/r30_registro_domande.tsv', encoding='utf-8')) + lis
     if best:
         sup = 'diretto' if best[0] >= 2 else 'parziale (la frase contiene la risposta ma pochi termini della domanda)'
         righe.append((key, w, ans, url1, p1, best[1], best[2][:300], s1[0] + ' vs ' + best[3], sup, GIUD.get((s1[0], best[3]), 'Non indipendenti in modo dimostrabile: fonti secondarie collaborative.')))
+# R33: i passi non devono iniziare con un carattere di virgolettatura (un lettore TSV con quoting li scambierebbe per campo quotato → falso «mancato riscontro»)
+# e i parametri d'infobox di Marvel Database sono normalizzati dal raccoglitore come «Chiave: valore»: si aggiunge la forma wikitext originale «| Chiave = valore».
+def pulisci(ps):
+    ps = ps.strip()
+    while ps[:1] in '"\'“”': ps = ps[1:].lstrip()
+    return ps
+def wikitext(ps):
+    m = re.match(r'^([A-Za-z]+\d*(?:_\d+)?): (.+)$', ps)
+    return '| %s = %s' % (m.group(1), m.group(2)) if m else ''
 with open(D + '/r31/r31_fatti_candidati.tsv', 'w', encoding='utf-8') as o:
-    o.write('# R31: 100 fatti candidati – ESITO: nessuno certificato «verificata». Colonne: chiave\topera\trisposta\tpermalink_1\tpasso_1\tpermalink_2\tpasso_2\tsiti\tsupporto_2a_fonte\tgiudizio_indipendenza\n')
-    for r in righe: o.write('\t'.join(r) + '\n')
+    o.write('# R31/R33: 100 fatti candidati – ESITO: nessuno certificato «verificata». Colonne: chiave\topera\trisposta\tpermalink_1\tpasso_1\tpermalink_2\tpasso_2\tsiti\tsupporto_2a_fonte\tgiudizio_indipendenza\tpasso_1_wikitext\triscontro_letterale\n')
+    for r in righe:
+        r = list(r); r[4] = pulisci(r[4]); r[6] = pulisci(r[6])
+        ok = all(any(x in t for _, _, u, t in pages(r[1]) if u.split('oldid=')[-1] == u1.split('oldid=')[-1]) for x, u1 in ((r[4], r[3]), (r[6], r[5])))
+        o.write('\t'.join(r + [wikitext(r[4]), 'si' if ok else 'NO']) + '\n')
 print(len(righe), sum(1 for r in righe if r[8] == 'diretto'))
