@@ -1,7 +1,7 @@
 # Quiz Marvel 2.0 · Q2 FINAL — consegna unica (07/12/2026)
 
 **Stato:** IN TEST (solo branch `test/tva-archives`), **in attesa dell'approvazione dell'utente — Q2 NON dichiarata definitivamente completata**. Q3 NON avviata. Nessun deploy, nessuna modifica a motore Quiz, Ruota, `quiz2/core.js`, Arcade, aree congelate. Costo 0 €.
-Punto di partenza: commit `7bdf9cd`. Commit di consegna: vedi git (`Quiz Q2 FINAL`).
+Punto di partenza: commit `7bdf9cd`. Commit di consegna: `8bdc563`.
 
 ## 1. Metodo operativo (nuovo, in roadmap e CLAUDE.md)
 Un unico macro-intervento cumulativo, attività interne organizzate in autonomia, **nessun rapporto intermedio** salvo blocchi insuperabili; una sola consegna finale con tutti gli elementi per l'audit.
