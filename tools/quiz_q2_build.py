@@ -192,7 +192,7 @@ def build(write=False):
                per_tema=collections.Counter(x['tm'] for x in qs), per_diff=collections.Counter(x['d'] for x in qs),
                per_opera=collections.Counter(x['w'] for x in qs), per_verifica=collections.Counter(o['q2']['vf'] for v in shards.values() for o in v),
                staging=len(stg_ok), staging_per_gruppo=collections.Counter(works[x['w']]['g'] for x in stg_ok), profili=len(profs), profili_nomi_distinti=len({norm(p.get('name') or '') for p in profs if p.get('name')}), concetti_unici=len(set(x['k'] for x in qs)), fonti_url=sum(1 for v in shards.values() for o in v if any(s['u'].startswith('http') for s in o['src'])), scartati=len(SCART))
-    cnt['fatti_documentati'] = len(fatti); cnt['fatti_per_gruppo'] = collections.Counter(works[x['w']]['g'] for x in fatti); cnt['fatti_per_relazione'] = collections.Counter(x['r'] for x in fatti); cnt['concetti_complessivi'] = len(conc)
+    cnt['fatti_documentati'] = len(fatti); cnt['fatti_per_gruppo'] = collections.Counter(works[x['w']]['g'] for x in fatti); cnt['fatti_per_relazione'] = collections.Counter(x['r'] for x in fatti); cnt['concetti_complessivi'] = len(conc); cnt['nota_conteggi'] = 'concetti_unici = chiavi q2.cn delle domande (1 per domanda); concetti_complessivi = cumulativo domande+fatti (NON è il metro dei 5.000); il metro ufficiale è giocabili_distinti in concetti.json'
     # registro ID append-only: ogni ID emesso resta per sempre (attiva/ritirata + motivo)
     rp = os.path.join(D, 'registro_id.json'); reg = json.load(open(rp, encoding='utf-8')) if os.path.exists(rp) else {}
     attivi = {o['id']: o['tag'] for v in shards.values() for o in v}

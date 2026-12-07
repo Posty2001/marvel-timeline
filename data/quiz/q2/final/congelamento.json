@@ -1,0 +1,28 @@
+{
+ "shard": {
+  "ALT.json": "ab78f126950ff1cd0829663cd79de8c3b3bf4d29fc864455e8fe02269a458787",
+  "ANI.json": "0495a4c2c282d2ccc5679c4f0b096a7c8ec18e4268dd7abcb6e08c6aa3aca551",
+  "FUM.json": "1d23516002ac5687afed637f035804f6089a72646690c2a390890eb9582f2d68",
+  "MCU.json": "eeecf42ea1f5ad1026cebfcde24be383005fa4a5583a5fd475453bc0404c32c0",
+  "SER.json": "f49be5276fad9a57eba06fbcd683526f06dc179fc7252657c2237da9da8c788f",
+  "SPI.json": "942d57e8ee9e0451ee2558a6901d5a9efd485a725d20eab3c71c6be21ac5c754",
+  "XMN.json": "c99365a27f00a0b4c1f758ca2985c48846e19164a18c7eb44bac11783f65602d",
+  "profili.json": "d665932a5b3051cccfe9eb63d6eef11dc445eca69142398c50fa4569d7fa77d4"
+ },
+ "domande": 4791,
+ "concetti_giocabili": 5031,
+ "profili": 557,
+ "registro_id": "2fa7d94a962e75b0df0efe78d4dd470847e010f1d7f6246aa3842eaba06d421d",
+ "id_emessi": 5165,
+ "ids_attivi_sha": "4fc688ac40c4171fb7d54fa09e2a3ffce5d070bc8c1599acf91e001c74fd6d97",
+ "storia": [
+  {
+   "data": "2026-12-07",
+   "motivo": "Chiusura operativa Q2 (4.791 domande, 5.031 concetti, 557 profili)",
+   "domande": 4791,
+   "concetti_giocabili": 5031,
+   "profili": 557
+  }
+ ],
+ "regola": "catalogo congelato: modifiche solo via manutenzione incrementale; ID immutabili; nessuna riduzione senza RITIRA motivato"
+}

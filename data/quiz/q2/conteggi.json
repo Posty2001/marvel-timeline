@@ -42,6 +42,7 @@
   "fonti_url": 4438,
   "id_emessi": 5165,
   "id_ritirati": 374,
+  "nota_conteggi": "concetti_unici = chiavi q2.cn delle domande (1 per domanda); concetti_complessivi = cumulativo domande+fatti (NON è il metro dei 5.000); il metro ufficiale è giocabili_distinti in concetti.json",
   "per_diff": {
    "1": 591,
    "2": 1934,

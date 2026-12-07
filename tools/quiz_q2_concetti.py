@@ -37,7 +37,7 @@ def main(scrivi):
     nuovi = [n for n in names if not any(n == a for (_, a) in ans_by_opera)]
     tot = len(conc) + len(nuovi)
     out = dict(schema=1, domande=len(qs), concetti_da_domande_distinti=len(conc), profili_totali=len(names), profili_catalogo=len(pl), profili_nomi_distinti=len(names), profili_nome_duplicato=len(pl) - len(names), profili_non_gia_risposte=len(nuovi),
-               giocabili_distinti=tot, per_stato_domande=dict(collections.Counter(conc.values())),
+               giocabili_distinti=tot, per_stato_concetti=dict(collections.Counter(conc.values())), per_stato_domande=dict(collections.Counter(q['q2']['vf'] for q in qs)),
                note_profili='profili_catalogo = record presenti nel catalogo; profili_nomi_distinti = nomi normalizzati unici (un nome presente in più record non è contato due volte nei concetti); i record con nome ripetuto sono elencati in data/quiz/q2/r28/r28_profili_duplicati.tsv', metodo='(opera, risposta corretta) per le domande + nomi dei profili non già risposte; esclusi generici; NON include i fatti non giocati')
     if scrivi:
         os.makedirs(os.path.join(R, 'data/quiz/q2/r28'), exist_ok=True)

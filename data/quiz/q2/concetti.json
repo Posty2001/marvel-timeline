@@ -8,10 +8,16 @@
  "profili_nome_duplicato": 15,
  "profili_non_gia_risposte": 306,
  "giocabili_distinti": 5031,
- "per_stato_domande": {
+ "per_stato_concetti": {
   "documentata": 4312,
   "indicata": 343,
   "verificata": 67,
+  "catalogo": 3
+ },
+ "per_stato_domande": {
+  "documentata": 4365,
+  "indicata": 350,
+  "verificata": 73,
   "catalogo": 3
  },
  "note_profili": "profili_catalogo = record presenti nel catalogo; profili_nomi_distinti = nomi normalizzati unici (un nome presente in più record non è contato due volte nei concetti); i record con nome ripetuto sono elencati in data/quiz/q2/r28/r28_profili_duplicati.tsv",
