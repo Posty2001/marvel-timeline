@@ -127,6 +127,79 @@ def episodi(out):
     man = dict(data=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), serie=len(list(out.glob('ep_*.json'))), episodi=sum(len(p['episodi']) for f in out.glob('ep_*.json') for p in json.load(open(f))['pagine']), errori=ERR)
     (out / 'manifest_ep.json').write_text(json.dumps(man, ensure_ascii=False, indent=1)); print(json.dumps(man, ensure_ascii=False)[:1500])
 
+# ---------------- R30: wiki aggiuntive (MCU Wiki, Marvel Database, Wikipedia fumetti) + sonda fonti primarie ----------------
+PAUSE_SITO = {'wikipedia': 5.0, 'mcuwiki': 3.0, 'marveldb': 3.0}
+def _togli_tpl(t):
+    for _ in range(8):
+        n = re.sub(r'\{\{[^{}]*\}\}', '', t)
+        if n == t: break
+        t = n
+    return t
+def _infobox(wt):
+    out = []; i = wt.find('{{')
+    while i >= 0 and len(out) < 1:
+        d = 0; j = i
+        while j < len(wt):
+            if wt.startswith('{{', j): d += 1; j += 2
+            elif wt.startswith('}}', j):
+                d -= 1; j += 2
+                if d == 0: break
+            else: j += 1
+        blk = wt[i + 2:j - 2]
+        if re.match(r'\s*(Infobox|Character|Marvel Database|Movie|Film|Comic|Event|Team|Organization|Location|Series|Television|Template)', blk, re.I) and blk.count('|') >= 4:
+            for m in re.finditer(r'\n\s*\|\s*([A-Za-z0-9_ ]+?)\s*=\s*(.*?)(?=\n\s*\||\Z)', blk, re.S):
+                v = pm(_togli_tpl(m.group(2)))
+                if v and len(v) < 400: out.append('%s: %s' % (m.group(1).strip(), v))
+            break
+        i = wt.find('{{', j)
+    return out
+def pulisci_wt(wt):
+    info = _infobox(wt)
+    t = re.sub(r'<ref[^>]*?/>|<ref[^>]*?>.*?</ref>|<!--.*?-->|\{\|.*?\|\}', '', wt, flags=re.S)
+    t = _togli_tpl(t)
+    t = re.sub(r'\[\[(?:File|Image|Category|Archivo):[^\]]*\]\]', '', t, flags=re.I)
+    t = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', t)
+    t = re.sub(r"'{2,5}|<[^>]+>|^[*#:;]+\s*", '', t, flags=re.M)
+    t = re.sub(r'\[https?://\S+ ([^\]]*)\]', r'\1', t)
+    t = re.sub(r'[ \t]+', ' ', t); t = re.sub(r'\n{3,}', '\n\n', t)
+    return ('\n'.join(info) + '\n\n' + t).strip()
+def r30_titoli():
+    out = []
+    for l in (R / 'data/quiz/q2/r30_titoli.tsv').read_text(encoding='utf-8').splitlines():
+        f = l.split('¦')
+        if len(f) == 3 and not l.startswith('#'): out.append(tuple(x.strip() for x in f))
+    return out
+def r30(out):
+    out = pathlib.Path(out); rep = dict(data=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), primarie={}, pagine=[], mancanti=[])
+    # sonda fonti primarie/complementari: solo accessibilita' (stato, dimensione); nessun aggiramento
+    for u in ['https://www.marvel.com/robots.txt', 'https://www.marvel.com/movies/iron-man', 'https://www.marvel.com/characters/spider-man-peter-parker',
+              'https://www.sonypictures.com/robots.txt', 'https://www.sonypictures.com/movies/venom', 'https://www.comics.org/robots.txt',
+              'https://www.themoviedb.org/robots.txt', 'https://www.imdb.com/robots.txt']:
+        b, h = get(u, tries=1, raw=True)
+        rep['primarie'][u] = dict(ok=bool(b), byte=len(b or b''), errore=(h or {}).get('errore'))
+        if b and 'robots' not in u:
+            txt = re.sub(r'\s+', ' ', re.sub(r'<(script|style)[^>]*>.*?</\1>|<[^>]+>', ' ', b.decode('utf-8', 'ignore'), flags=re.S))
+            rep['primarie'][u]['testo_visibile'] = len(txt)
+    # wiki
+    per = {}
+    for c, sito, tit in r30_titoli():
+        base = SITI[sito]; api = base + ('/w/api.php' if sito == 'wikipedia' else '/api.php'); time.sleep(max(0, PAUSE_SITO[sito] - PAUSA))
+        d, _ = get(q(api, action='parse', prop='wikitext|revid', redirects='1', page=tit))
+        pa = (d or {}).get('parse'); risolto = tit
+        if not pa:
+            s, _ = get(q(api, action='query', list='search', srsearch=tit, srlimit='1'))
+            hit = ((s or {}).get('query', {}).get('search') or [{}])[0].get('title')
+            if hit:
+                d, _ = get(q(api, action='parse', prop='wikitext|revid', redirects='1', page=hit)); pa = (d or {}).get('parse'); risolto = hit
+        if not pa: rep['mancanti'].append('%s:%s' % (sito, tit)); continue
+        wt = pa.get('wikitext'); wt = wt if isinstance(wt, str) else (wt or {}).get('*', '')
+        titolo = pa['title']; rid = pa.get('revid')
+        url = (base + '/wiki/' + titolo.replace(' ', '_')) + ('' if sito == 'wikipedia' else '') + '?oldid=%s' % rid if sito != 'wikipedia' else 'https://en.wikipedia.org/w/index.php?title=%s&oldid=%s' % (titolo.replace(' ', '_'), rid)
+        per.setdefault(c, []).append(dict(sito=sito, richiesto=tit, risolto=risolto, titolo=titolo, url=url, revid=rid, licenza='CC BY-SA', testo=pulisci_wt(wt)[:60000]))
+        rep['pagine'].append('%s %s %s %d' % (c, sito, titolo, len(per[c][-1]['testo'])))
+    for c, pag in per.items(): (out / ('r30_%s.json' % c)).write_text(json.dumps(dict(codice=c, pagine=pag), ensure_ascii=False))
+    rep['errori'] = ERR; (out / 'manifest_r30.json').write_text(json.dumps(rep, ensure_ascii=False, indent=1)); print(json.dumps(rep, ensure_ascii=False)[:3000])
+
 if __name__ == '__main__':
     m, o = sys.argv[1], sys.argv[2]; pathlib.Path(o).mkdir(parents=True, exist_ok=True)
-    {'probe': probe, 'harvest': harvest, 'episodi': episodi}[m](o)
+    {'probe': probe, 'harvest': harvest, 'episodi': episodi, 'r30': r30}[m](o)
