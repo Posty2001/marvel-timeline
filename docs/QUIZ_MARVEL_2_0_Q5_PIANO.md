@@ -66,8 +66,8 @@ Cancelli: mondo sbloccato, tutti i principali ≥1 stella, stelle legacy del mon
 
 ## 4. Capienza e realizzabilità (misura sul motore reale)
 Strumento: `node tools/quiz_q5_capienza.js` → `docs/quiz5/capienza_prove.tsv`. Stessa strada della partita (`startBoss` → costruzione atto → `trialSubmit` → `trialAdvance`), Q3 installato, 40 semi, varianti 0–2, spoiler `moderato`, `libero`, `visti` senza titoli visti, `visti` con tutti i titoli visti; modalità normale, Leggenda, senza tempo.
-- **323 − 9 = 315 / 324** combinazioni sempre costruibili; **i 27 atti sono realizzabili con i dati disponibili** in `moderato`, `libero` e `visti` con titoli segnati.
-- **Unica eccezione**: Ultimatum (e quindi nessuna parte di Giudizio, che usa Ultimatum scalato 0,4 e non ha fallito) con «già visti» **e nessun titolo visto** → `startBoss` = `null` (pool < 8 domande). Va dichiarato, non aggirato (D-Q5-3).
+- **315 su 324** combinazioni sempre costruibili (324 − 9); **i 27 atti sono realizzabili con i dati disponibili** in `moderato`, `libero` e `visti` con titoli segnati.
+- **Unica eccezione**: Ultimatum (il Giudizio non ha fallito: usa un Ultimatum scalato 0,4) con «già visti» **e nessun titolo visto** → `startBoss` = `null` (pool < 8 domande). Va dichiarato, non aggirato (D-Q5-3).
 - Il numero di contenuti distinti su 40 semi è sempre 40 (i semi cambiano la scelta), **ma non misura la profondità del pool**: la profondità è il vero limite.
 
 | Prova | Profondità reale | Giudizio |
