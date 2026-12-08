@@ -54,7 +54,7 @@ const THRS = { indicative: [0, 100, 250, 500, 850, 1500, 2500, 4000], dimezzate:
     out.P08 = tryMode('P08', 'allenamento', { n: 10, extra: { diff: 4 } }, 8); out.D04 = tryMode('D04', 'cpu', { n: 10, extra: { cpuLevel: 3 } }, 8); out.D05 = tryMode('D05', 'cpu', { n: 10, extra: { cpuLevel: 4 } }, 8);
     out.B01 = tryMode('B01', 'sfida', { n: 20 }, 4); out.B02 = tryMode('B02', 'sfida', { n: 30 }, 4); out.B03 = tryMode('B03', 'rapida', { n: 30 }, 4);
     for (const f of ['mc', 'tf', 'ord', 'who', 'num', 'match', 'odd', 'tl']) { W.setT(W.getT() + 36e5); try { playGame(W, 'sfida', { n: 10, perfect: true, extra: { fmt: f } }, 1, 0, rng); } catch (e) { } }
-    out.E03 = tr().has('E03') ? 1 : 0; out.formati = W.host.state().d.nFmt; out.B04 = 'non ottenibile: max 30 domande per partita';
+    out.E03 = tr().has('E03') ? 1 : 0; out.formati = W.host.state().d.nFmt; out.B04 = tr().has('B04') ? 1 : 'ottenibile (3 partite distinte con combo 30; verificato in tests/q6_core_test.js)';
     res.trofei = { tentativi_per_ottenere: out, nota: '0 = non ottenuto nei tentativi consentiti (da analizzare); valori = numero di partite perfette necessarie' }; console.log('REACH', JSON.stringify(out));
   }
   if (OUT) { fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, JSON.stringify(res, null, 1)); }

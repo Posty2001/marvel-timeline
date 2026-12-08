@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Q6 «Carriera» — test d'interfaccia (Chromium EMULATO, non Safari/iPad reali) su profili SINTETICI: ingresso da Statistiche, schermata Carriera (grado, PC, requisiti Onnisciente,
-origine dei PC con «attività passata», Maestria per 8 categorie, 60 trofei con B04 «non ottenibile», registro errori), nessuno scorrimento orizzontale a 320/390/768, nessun errore di pagina,
+origine dei PC con «attività passata», Maestria per 8 categorie, 60 trofei, tutti ottenibili (B04 «Serie Inarrestabile»), registro errori), nessuno scorrimento orizzontale a 320/390/768, nessun errore di pagina,
 nessuna scrittura da sola visualizzazione, gioco reale di una domanda che accredita PC."""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     chk('3b requisiti Onnisciente: 3 generali + 8 categorie', p.locator('#carOnn .car-req').count() == 11, p.locator('#carOnn .car-req').count())
     chk('3c «da attività passata» mostrata a parte, senza date', 'PC da attività passata' in p.text_content('#carPast') and 'Da dove arrivano i PC' in p.text_content('#carBreak'))
     chk('3d Maestria: 8 categorie con base dichiarata «dal rilascio Q6»', p.locator('#carMaestria .car-cat').count() == 8 and 'dal rilascio Q6' in p.inner_text('#carMaestria'))
-    chk('3e 60 trofei, B04 «Non ottenibile» con motivo', p.locator('#carTrofei .car-tr').count() == 60 and 'Non ottenibile' in p.inner_text('#carTrofei .car-tr[data-id="B04"]') and '30' in p.inner_text('#carTrofei .car-tr[data-id="B04"]'))
+    chk('3e 60 trofei, B04 «Serie Inarrestabile» ottenibile (nessun «Non ottenibile»)', p.locator('#carTrofei .car-tr').count() == 60 and 'Serie Inarrestabile' in p.inner_text('#carTrofei .car-tr[data-id="B04"]') and 'Non ottenibile' not in p.inner_text('#carTrofei .car-tr[data-id="B04"]'))
     chk('3f trofei ricostruiti etichettati «Ricostruito», nessuna data', 'Ricostruito' in p.inner_text('#carTrofei .car-tr[data-id="K01"]'))
     chk('3g registro errori e statistiche personali presenti; «cumulative», non «recenti»', p.locator('#carErrori').count() == 1 and 'non «recenti»' in p.inner_text('#carStats'))
     chk('3h i PC mostrati coincidono col calcolo derivato', int(p.inner_text('#carPC')) == p.evaluate('TVACarr.state().pc.total'))

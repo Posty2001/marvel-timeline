@@ -1,3 +1,5 @@
+> **Aggiornamento 08/12 (Final Fix, build `20261208-1430-q6f`):** le soglie indicative sotto sono SUPERATE: adottate 0/150/375/750/1.275/2.250/3.750/6.000 PC; B04 ora «Serie Inarrestabile» (3 partite distinte con combo 30). Vedi `docs/QUIZ_MARVEL_2_0_Q6_FINAL_FIX_REPORT.md`.
+
 # Quiz Marvel 2.0 — Q6 «Carriera e Ricompense» · Report tecnico
 
 Build TEST `20261208-2130-q6` · branch `test/tva-archives` · in attesa di collaudo Apple e approvazione · **NON completata** · Q7 NON avviare · nessun deploy.

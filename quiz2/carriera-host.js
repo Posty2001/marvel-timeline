@@ -31,7 +31,7 @@
     function refresh() { try { var r = write(retroItems()); return awardNow(true) || r; } catch (e) { return null; } }
     function onEnd(g) {
       var qs = (g.qs || []).map(function (q) { return { t: q && q.t, diff: q && q.diff }; }), ans = (g.answers || []).map(function (a) { return a ? { ok: !!a.ok } : null; });
-      var plan = C.endPlan({ mode: g.mode, qs: qs, answers: ans, lives: g.lives != null ? g.lives : null, cpuWin: !!(g.result && g.result.vsCpu === 'win'), cpuLevel: g.cpu ? g.cpu.level | 0 : 0 }, { led: (Q2.load() || {}).led || {} }, now(),
+      var plan = C.endPlan({ mode: g.mode, gid: g.gid, bestCombo: g.bestCombo | 0, qs: qs, answers: ans, lives: g.lives != null ? g.lives : null, cpuWin: !!(g.result && g.result.vsCpu === 'win'), cpuLevel: g.cpu ? g.cpu.level | 0 : 0 }, { led: (Q2.load() || {}).led || {} }, now(),
         !!(Q2.eligible && Q2.eligible(g.mode, g.n, { review: !!g.review })));
       write(plan); if (tm && typeof clearTimeout === 'function') { clearTimeout(tm); tm = null; } awardNow(false);
     }

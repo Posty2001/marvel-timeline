@@ -5,23 +5,25 @@
      pc:n|<concetto>  nuovo concetto (valore codificato: PC 1–4 + giorno del primo accredito)     pc:e|<concetto>  errore realmente consolidato (+2)
      pm:<concetto>    concetto padroneggiato (valore codificato: giorno della padronanza)          cp:<livello> / pv:<boss>|pass|gold|legend  marcatori Q4/Q5 (+5 / +25 / +15 / +30)
      tr:<id>          trofeo ottenuto {ts, rt?}                                                    tg:<n>  grado raggiunto {ts} (un grado non scende mai)
-     qm:avvio         primo avvio di Q6 {ts}: distingue «prima di Q6» da «dopo»                    qc:<contatore>  contatori monotoni (raise)   qx:<modalità> qf:<formato> qd:<giorno>  insiemi una-tantum
+     qm:avvio         primo avvio di Q6 {ts}: distingue «prima di Q6» da «dopo»                    qp:<nome>|<partita>  partite uniche (insiemi, fusione per unione); qc: = vecchio contatore (solo lettura)   qx:<modalità> qf:<formato> qd:<giorno>  insiemi una-tantum
    Codifica numerica v = p·10⁶ + (999999 − giorno): nella fusione del nucleo i numeri si uniscono col MASSIMO → vince il PC più alto e, a parità, il giorno PIÙ ANTICIPATO; è commutativa,
    idempotente e monotona (il totale non scende mai nella fusione). Stato di apprendimento modificabile (`mem`, ultima scrittura vince): er:<concetto> [errori, giorno ultimo errore, ts],
    qa:<categoria> [corrette, tentate, ts] dal rilascio Q6. */
 (function (root) {
   'use strict';
   var BIG = 999999, MAXQ = 30;   /* MAXQ = domande massime di una partita (newGame limita n a 30): una combo non può superarlo */
-  var TH = [0, 100, 250, 500, 850, 1500, 2500, 4000];
+  var TH = [0, 150, 375, 750, 1275, 2250, 3750, 6000];   /* soglie adottate dall'utente (08/12, +50 % sulle indicative) */
   var NAMES = ['Iniziato del Multiverso', 'Apprendista dell’Archivio', 'Custode della Conoscenza', 'Ricercatore dell’Archivio', 'Maestro del Multiverso', 'Erudito Marvel', 'Enciclopedia Vivente', 'Onnisciente'];
   var WHEEL = ['mcu', 'fumetti', 'spider', 'xmen', 'avengers', 'multiverso', 'nonmcu', 'animazione'];
   var WNAME = { mcu: 'MCU', fumetti: 'Fumetti', spider: 'Spider-Man', xmen: 'X-Men', avengers: 'Avengers e cosmico', multiverso: 'Multiverso', nonmcu: 'Non-MCU', animazione: 'Animazione' };
   var K_AVVIO = 'qm:avvio', LVL_PC = 5, PV_PC = { pass: 25, gold: 15, legend: 30 }, ERR_PC = 2;
-  var ONN = { pc: 4000, mastered: 25, answers: 50, prec: 0.75 };
+  var ONN = { pc: 6000, mastered: 25, answers: 50, prec: 0.75 };
 
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function isObj(x) { return x !== null && typeof x === 'object' && !Array.isArray(x); }
   function clampP(p) { p = Math.round(+p); return p >= 1 && p <= 4 ? p : 2; }
+  /* timestamp sicuro per il registro: intero positivo (mai `| 0`: gli istanti in ms superano i 32 bit) */
+  function ts(n) { n = +n; return isFinite(n) && n > 0 ? Math.floor(n) : 1; }
   function localDay(ms) { var d = new Date(ms); return Math.floor((ms - d.getTimezoneOffset() * 60000) / 864e5); }
   function enc(p, day) { day = Math.max(0, Math.min(BIG, day | 0)); return p * 1e6 + (BIG - day); }
   function dec(v) { if (typeof v !== 'number' || !isFinite(v) || v < 0) return { p: 0, day: 0 }; var p = Math.floor(v / 1e6); return { p: p, day: BIG - (v - p * 1e6) }; }
@@ -95,10 +97,17 @@
       else if (k.indexOf('er:') === 0) { if (m[0] > 0 && !own(led, 'pc:e|' + k.slice(3))) d.errOpen++; }
     }
     /* contatori e insiemi */
-    function ctr(n) { var v = led['qc:' + n]; return typeof v === 'number' ? v : 0; }
+    var avv = own(led, K_AVVIO) && led[K_AVVIO] && typeof led[K_AVVIO].ts === 'number' ? led[K_AVVIO].ts : Infinity;
+    function setIds(name) { var pre = 'qp:' + name + '|', ids = {}, kk; for (kk in led) if (own(led, kk) && kk.indexOf(pre) === 0) ids[kk.slice(pre.length)] = 1; return ids; }
     function setSize(pre) { var n = 0, kk; for (kk in led) if (own(led, kk) && kk.indexOf(pre) === 0) n++; return n; }
-    d.qc = { perf: ctr('perf'), legperf: ctr('legperf'), ascperf: ctr('ascperf'), survperf: ctr('survperf'), rapperf: ctr('rapperf'), cpu3: ctr('cpu3'), cpu4: ctr('cpu4') };
-    var hs = histScan(hist); d.qc.perf = Math.max(d.qc.perf, hs.perf);
+    var hs = histScan(hist, avv);
+    /* contatore = insieme di partite uniche (qp:<nome>|<id partita>) ∪ partite perfette dello storico anteriori a Q6; il vecchio contatore qc: (build 2130) resta come minimo conservativo */
+    function ctr(n) {
+      var ids = setIds(n), c = 0, i; if (n === 'perf') for (i = 0; i < hs.perfIds.length; i++) ids[hs.perfIds[i]] = 1;
+      for (i in ids) if (own(ids, i)) c++;
+      var v = led['qc:' + n]; return Math.max(c, typeof v === 'number' && v > 0 ? Math.floor(v) : 0);
+    }
+    d.qc = { perf: ctr('perf'), legperf: ctr('legperf'), ascperf: ctr('ascperf'), survperf: ctr('survperf'), rapperf: ctr('rapperf'), cpu3: ctr('cpu3'), cpu4: ctr('cpu4'), combo30: ctr('combo30') };
     var modes = {}, days = {}, kk2; for (kk2 in led) { if (!own(led, kk2)) continue; if (kk2.indexOf('qx:') === 0) modes[kk2.slice(3)] = 1; else if (kk2.indexOf('qd:') === 0) days[kk2.slice(3)] = 1; }
     Object.keys(hs.modes).forEach(function (m2) { modes[m2] = 1; }); Object.keys(S.bestByMode || {}).forEach(function (m3) { modes[m3] = 1; }); Object.keys(hs.days).forEach(function (d2) { days[d2] = 1; });
     d.nModes = Object.keys(modes).length; d.nDays = Object.keys(days).length; d.nFmt = setSize('qf:');
@@ -108,13 +117,13 @@
   }
   /* scansione dello storico dettagliato del registro: partite perfette (≥10 domande), modalità, giorni. Gli aggregati mensili (`agg`) non hanno il dettaglio → `partial`. */
   var ELIG = { sfida: 1, categoria: 1, misto: 1, allenamento: 1, ruota: 1, duello: 1, cpu: 1, campagna: 1, rapida: 1, ascesa: 1 };
-  function histScan(hist) {
-    var r = { perf: 0, modes: {}, days: {}, partial: false }, k, v, mode, ts;
+  function histScan(hist, before) {
+    var r = { perf: 0, perfIds: [], modes: {}, days: {}, partial: false }, k, v, mode, ts;
     for (k in hist) { if (!own(hist, k)) continue; v = hist[k]; if (!Array.isArray(v)) continue;
       if (/^\d{10,14}:[a-z]{2,16}$/.test(k)) { ts = +k.split(':')[0]; mode = k.split(':')[1]; } else { ts = v[3]; mode = v[4]; }
       if (!mode) continue; r.modes[mode] = 1;
       if (ELIG[mode] && ts > 0) r.days[localDay(ts)] = 1;
-      if (ELIG[mode] && v[0] >= 10 && v[1] === v[0]) r.perf++;
+      if (ELIG[mode] && v[0] >= 10 && v[1] === v[0]) { r.perf++; if (!(ts >= (before == null ? Infinity : before))) r.perfIds.push('h' + (ts > 0 ? ts + '-' + mode : ckey(k))); }
     }
     return r;
   }
@@ -154,7 +163,8 @@
   add('C10', 'campagna', 'Firmamento Completo', 'Tutte le stelle (3 per livello)', 'R', function (d) { var mx = d.nLevels * 3; return { have: d.stars, need: mx, ok: mx > 0 && d.stars >= mx }; }, { base: 'Campagna 90' });
   WHEEL.forEach(function (c, i) { add('S0' + (i + 1), 'specializzazioni', 'Specialista ' + WNAME[c], '50 concetti accreditati in ' + WNAME[c] + ' e precisione ≥ 80 % su ≥ 100 risposte nella categoria', 'N', function (d) { var x = d.cat[c], a = x.qa[1]; return { have: Math.min(x.credited, 50), need: 50, ok: x.credited >= 50 && a >= 100 && x.qa[0] / a >= 0.8, answers: a }; }, { base: 'dal rilascio Q6' }); });
   add('S09', 'specializzazioni', 'Poliedrico', 'Tutte e 8 le specializzazioni di categoria', 'N', function (d) { return { have: d.specs, need: 8, ok: d.specs >= 8 }; }, { base: 'dal rilascio Q6' });
-  [[15, 'Serie di 15'], [20, 'Serie di 20'], [30, 'Serie di 30'], [50, 'Serie di 50']].forEach(function (x, i) { add('B0' + (i + 1), 'combo', x[1], 'Combo di ' + x[0] + ' risposte esatte consecutive', 'R', atLeast(x[0], function (d) { return d.bestCombo; }), { base: 'tutta la storia', reach: x[0] <= MAXQ ? true : { ok: false, why: 'Una partita ha al massimo ' + MAXQ + ' domande: la combo massima ottenibile è ' + MAXQ + '.' } }); });
+  [[15, 'Serie di 15'], [20, 'Serie di 20'], [30, 'Serie di 30']].forEach(function (x, i) { add('B0' + (i + 1), 'combo', x[1], 'Combo di ' + x[0] + ' risposte esatte consecutive', 'R', atLeast(x[0], function (d) { return d.bestCombo; }), { base: 'tutta la storia', reach: x[0] <= MAXQ ? true : { ok: false, why: 'Una partita ha al massimo ' + MAXQ + ' domande: la combo massima ottenibile è ' + MAXQ + '.' } }); });
+  add('B04', 'combo', 'Serie Inarrestabile', 'Combo di 30 risposte esatte consecutive in tre partite distinte', 'N', atLeast(3, function (d) { return d.qc.combo30; }), { base: 'dal rilascio Q6' });
   add('B05', 'combo', 'Ruota Fortunata', '50 giri della Ruota', 'R', atLeast(50, function (d) { return d.spins; }), { base: 'tutta la storia' });
   add('B06', 'combo', 'Rapida Impeccabile', 'Partita Rapida da 30 senza errori', 'N', atLeast(1, function (d) { return d.qc.rapperf; }), { base: 'dal rilascio Q6' });
   add('V01', 'prove', 'Prima Prova', '1 Prova Suprema superata', 'R', atLeast(1, function (d) { return d.pv.pass; }), { base: 'marcatori Prove' });
@@ -180,7 +190,7 @@
   /* ---------------- pianificatori (puri): decidono COSA scrivere; la scrittura la fa `award` del nucleo ---------------- */
   /* una risposta in partita idonea. a = {tag, cat, diff, ok, now, eligible}; core = {led, mem}. */
   function answerPlan(a, core) {
-    var items = []; if (!a.eligible || !a.tag) return items; var led = core.led || {}, mem = core.mem || {}, day = localDay(a.now), now = Math.max(1, a.now | 0);
+    var items = []; if (!a.eligible || !a.tag) return items; var led = core.led || {}, mem = core.mem || {}, day = localDay(a.now), now = ts(a.now);
     var kN = kn(a.tag), kE = ke(a.tag), kM = km(a.tag), kR = 'er:' + ckey(a.tag), p = clampP(a.diff);
     if (a.ok) {
       if (!own(led, kN)) items.push({ key: kN, val: enc(p, day) });
@@ -195,11 +205,12 @@
   }
   /* fine partita: contatori e insiemi per i trofei. g = {mode, n, qs:[{t,diff}], answers:[{ok}], lives, cpuWin, cpuLevel}; eligible = idoneità della partita. */
   function endPlan(g, core, now, eligible) {
-    var items = [], led = (core && core.led) || {}, day = localDay(now); function bump(name) { var v = typeof led['qc:' + name] === 'number' ? led['qc:' + name] : 0; items.push({ key: 'qc:' + name, raise: v + 1 }); }
+    var items = [], led = (core && core.led) || {}, day = localDay(now); now = ts(now); var gid = g.gid != null && String(g.gid) !== '' ? ckey('g' + g.gid) : ('t' + now + '-' + (g.mode || 'x')); function bump(name) { items.push({ key: 'qp:' + name + '|' + gid, val: { ts: now } }); }
     var ans = (g.answers || []).filter(Boolean), tot = g.qs ? g.qs.length : ans.length, allOk = ans.length > 0 && ans.every(function (x) { return x.ok; });
     if (g.mode) items.push({ key: 'qx:' + g.mode, val: { ts: now } });
     (g.qs || []).forEach(function (q) { if (q && q.t && /^[A-Za-z0-9_.\-]{1,20}$/.test(q.t)) items.push({ key: 'qf:' + q.t, val: { ts: now } }); });
     if (eligible) {
+      if ((g.bestCombo | 0) >= 30) bump('combo30');
       items.push({ key: 'qd:' + day, val: { ts: now } });
       if (ans.length >= 10 && ans.length === tot && allOk) bump('perf');
       if (ans.length >= 10 && ans.length === tot && allOk && (g.qs || []).every(function (q) { return q && q.diff === 4; })) bump('legperf');
@@ -213,22 +224,22 @@
   /* trofei e gradi da assegnare ora. retro = true → riconciliazione (ts 0, rt 1: nessun istante inventato). */
   function awardPlan(d, core, pcTotal, now, retro) {
     var items = [], led = (core && core.led) || {};
-    evalTrophies(d).forEach(function (t) { if (t.done && !own(led, 'tr:' + t.id)) items.push({ key: 'tr:' + t.id, val: retro ? { ts: 0, rt: 1 } : { ts: Math.max(1, now | 0) } }); });
+    evalTrophies(d).forEach(function (t) { if (t.done && !own(led, 'tr:' + t.id)) items.push({ key: 'tr:' + t.id, val: retro ? { ts: 0, rt: 1 } : { ts: ts(now) } }); });
     var on = onnisciente(d, pcTotal), g = gradeOf(pcTotal, on.ok, recordedGrade(core));
-    for (var i = 1; i <= g.n; i++) if (!own(led, 'tg:' + i)) items.push({ key: 'tg:' + i, val: { ts: Math.max(1, now | 0) } });
+    for (var i = 1; i <= g.n; i++) if (!own(led, 'tg:' + i)) items.push({ key: 'tg:' + i, val: { ts: ts(now) } });
     return items;
   }
   /* semi retroattivi dimostrabili dallo storico dettagliato (contatori e insiemi): solo ciò che i dati contengono davvero */
   function seedPlan(core, ST, now) {
-    var items = [], led = (core && core.led) || {}, hs = histScan((core && core.hist) || {});
-    if (!own(led, K_AVVIO)) items.push({ key: K_AVVIO, val: { ts: Math.max(1, now | 0) } });
-    if (hs.perf > (typeof led['qc:perf'] === 'number' ? led['qc:perf'] : 0)) items.push({ key: 'qc:perf', raise: hs.perf });
+    var items = [], led = (core && core.led) || {}, avv = own(led, K_AVVIO) && led[K_AVVIO] && typeof led[K_AVVIO].ts === 'number' ? led[K_AVVIO].ts : ts(now), hs = histScan((core && core.hist) || {}, avv);
+    if (!own(led, K_AVVIO)) items.push({ key: K_AVVIO, val: { ts: ts(now) } });
+    hs.perfIds.forEach(function (id) { if (!own(led, 'qp:perf|' + id)) items.push({ key: 'qp:perf|' + id, val: { ts: 0 } }); });
     Object.keys(hs.modes).forEach(function (m) { if (/^[a-z]{2,16}$/.test(m) && !own(led, 'qx:' + m)) items.push({ key: 'qx:' + m, val: { ts: 0 } }); });
     Object.keys(hs.days).forEach(function (dd) { if (!own(led, 'qd:' + dd)) items.push({ key: 'qd:' + dd, val: { ts: 0 } }); });
     return items;
   }
 
-  var api = { TH: TH, NAMES: NAMES, WHEEL: WHEEL, WNAME: WNAME, ONN: ONN, MAXQ: MAXQ, PV_PC: PV_PC, LVL_PC: LVL_PC, ERR_PC: ERR_PC, K_AVVIO: K_AVVIO, TROPHIES: T, enc: enc, dec: dec, ckey: ckey, srKey: srKey, kn: kn, ke: ke, km: km, localDay: localDay,
+  var api = { TH: TH, NAMES: NAMES, WHEEL: WHEEL, WNAME: WNAME, ONN: ONN, MAXQ: MAXQ, PV_PC: PV_PC, LVL_PC: LVL_PC, ERR_PC: ERR_PC, K_AVVIO: K_AVVIO, TROPHIES: T, enc: enc, dec: dec, ckey: ckey, srKey: srKey, kn: kn, ke: ke, km: km, localDay: localDay, ts: ts,
     derive: derive, gradeOf: gradeOf, recordedGrade: recordedGrade, collect: collect, onnisciente: onnisciente, evalTrophies: evalTrophies, answerPlan: answerPlan, endPlan: endPlan, awardPlan: awardPlan, seedPlan: seedPlan, histScan: histScan };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.tvaCarriera = api;
 })(typeof window !== 'undefined' ? window : this);

@@ -14,7 +14,8 @@
       g.next != null ? h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': g.next - g.at, 'aria-valuenow': Math.min(pc.total - g.at, g.next - g.at), 'aria-label': 'Avanzamento verso ' + g.nextName }, [h('i', { style: 'width:' + pct(pc.total - g.at, g.next - g.at) + '%' })]) : null,
       g.next != null ? h('p', { class: 'srcl' }, [next + ' PC al grado «' + g.nextName + '».']) : h('p', { class: 'srcl' }, ['Grado massimo raggiunto.']),
       g.onnPending ? h('p', { class: 'srcl', id: 'carOnnNote' }, ['Hai i PC per «Onnisciente», ma mancano i requisiti qualitativi qui sotto.']) : null,
-      h('p', { class: 'srcl' }, ['Le soglie dei gradi sono indicative e verranno confermate dopo la simulazione. I PC non sono XP TVA: non cambiano livello, rango o ricompense della Tessera.'])]));
+      (C.gradeOf(pc.total, S.onn.ok, 0).n < g.n ? h('p', { class: 'srcl', id: 'carKeptNote' }, ['Il grado «' + g.name + '» era già stato ottenuto e resta registrato: le soglie attuali (0 · 150 · 375 · 750 · 1.275 · 2.250 · 3.750 · 6.000 PC) non lo tolgono mai.']) : null),
+      h('p', { class: 'srcl' }, ['Soglie dei gradi: 0 · 150 · 375 · 750 · 1.275 · 2.250 · 3.750 · 6.000 PC. I PC non sono XP TVA: non cambiano livello, rango o ricompense della Tessera.'])]));
     var on = S.onn; kids.push(h('div', { class: 'card', id: 'carOnn' }, [h('div', { class: 'kicker' }, ['Requisiti dell’Onnisciente']), h('p', { class: 'srcl' }, ['Le basi delle categorie contano dal rilascio di Carriera (Q6): non si ricostruiscono dal passato.'])].concat(on.items.map(function (it) {
       var lab = it.label + (it.precision != null ? ' — ora ' + it.precision + ' % su ' + it.answers + ' risposte' : '');
       return h('div', { class: 'row car-req' + (it.done ? ' ok' : '') }, [h('span', { 'aria-hidden': 'true' }, [it.done ? '✓ ' : '· ']), h('span', {}, [lab]), h('span', { class: 'sp' }), h('b', {}, [it.have + ' / ' + it.need])]); }))));
