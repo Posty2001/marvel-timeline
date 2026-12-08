@@ -29,7 +29,7 @@ RES = """(function(){var E=TVAQuizLab.E,g=E.resume(),k=0; while(g&&!g.done&&k++<
 VPS = {'iphone320': (320, 568), 'iphone375': (375, 812), 'iphone390': (390, 844), 'iphone430': (430, 932), 'ipad_vert': (820, 1180), 'ipad_orizz': (1180, 820), 'desktop': (1440, 900)}
 MAIN = ['01_hub', '10_campagna', '11_mondo_mcu', '14_statistiche', '15_carriera', '16_collezione']
 def sess(b, vp, reduced=False):
-    c = b.new_context(bypass_csp=True, viewport={'width': vp[0], 'height': vp[1]}, device_scale_factor=1, reduced_motion='reduce' if reduced else 'no-preference')
+    c = b.new_context(bypass_csp=True, viewport={'width': vp[0], 'height': vp[1]}, device_scale_factor=1, reduced_motion='reduce' if reduced else 'no-preference', color_scheme=os.environ.get('QV_SCHEME', 'dark'))
     c.add_init_script("if(!localStorage.getItem('__s')){localStorage.setItem('tvaquiz-lab-v1',%s);localStorage.setItem('__s','1');}" % json.dumps(json.dumps(prof())))
     p = c.new_page(); p.goto(base + '/quiz/index.html'); p.wait_for_function("window.TVAQuizQ3 && window.TVAQuizQ3.state.ready && window.TVACarr", timeout=40000); p.wait_for_timeout(2500); return c, p
 n = 0
