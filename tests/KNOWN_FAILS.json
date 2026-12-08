@@ -114,5 +114,12 @@
    "PRIVACY: le sole chiavi esterne modificate"
   ],
   "why": "3 FAIL IDENTICI sul commit precedente a Q1 (50db677; log byte-identici, md5 c5a896df…) e su Q1.1: il perimetro «chiavi modificabili» del test è anteriore alle Missioni v2 (chiave additiva marvel-ultimate-timeline-missioni-v2-oggi) e all'identità Tessera 3.0. Prova in docs/quiz2/regressioni/. Da riscrivere nella macro-fase Friends 3.0; funzionalità Friends non toccate"
+ },
+ "m2_ui_test": {
+  "checks": [
+   "capitolo I vivo: +30 XP (v2), non retroattivo",
+   "persistenza dopo il ricaricamento: nessun doppio credito 35"
+  ],
+  "why": "2 FAIL (13 e 15) identici sulla baseline q3f (stash di Q4, 08/12): non causati da Q4; probabile dipendenza dalla data odierna, causa radice da indagare in manutenzione (M2 congelata)"
  }
 }

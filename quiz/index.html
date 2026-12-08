@@ -1,6 +1,6 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://image.tmdb.org; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#100e0b"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><meta name="tva-quiz-lab" content="1.0.0"><meta name="tva-build" content="20261208-0100-q3f"><title>TVA Quiz LAB</title>
+<meta name="theme-color" content="#100e0b"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><meta name="tva-quiz-lab" content="1.0.0"><meta name="tva-build" content="20261208-1500-q4"><title>TVA Quiz LAB</title>
 <style>:root{--bg:#100e0b;--bg2:#1a1612;--panel:#221d17;--line:rgba(210,177,132,.24);--ink:#f3ecdf;--soft:#b9ad96;--gold:#d2b184;--tva:#e8742c;--good:#59c98b;--bad:#e5584b;--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px);--top-inset:env(safe-area-inset-top,0px);--next-h:0px;--tabs-h:0px;--vv-bottom:0px;--cc:#d2b184}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
@@ -90,7 +90,7 @@ html{background:var(--bg);overscroll-behavior-y:none}button,a,.opt,.node{touch-a
 .node{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:3px solid #1a1208;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 17px Georgia,serif;padding:0;z-index:2}
 .node .ni{line-height:1}.node .nl{position:absolute;top:100%;margin-top:3px;font:700 10px ui-monospace,monospace;color:var(--gold);white-space:nowrap;text-shadow:0 1px 4px #000}
 .node.done{background:radial-gradient(circle at 40% 30%,#ffe3b8,#d2b184);color:#2b1a08}.node.cur{background:radial-gradient(circle at 40% 30%,#ffd08a,var(--tva));color:#1a1208;box-shadow:0 0 0 6px #e8742c44,0 0 28px var(--tva);animation:pulse2 1.6s infinite}.node.lock{background:#2a241d;color:#8a7d68}
-.node.opt{width:46px;height:46px;border-style:dashed}.node.sel{outline:3px solid #fff;outline-offset:4px}@keyframes pulse2{50%{box-shadow:0 0 0 12px #e8742c11,0 0 40px var(--tva)}}
+.node.opt{width:46px;height:46px;border-style:dashed}.node.oL .nl{left:0}.node.oR .nl{left:auto;right:0}.node.oT .nl{top:auto;bottom:100%;margin:0 0 3px}.node.sel{outline:3px solid #fff;outline-offset:4px}@keyframes pulse2{50%{box-shadow:0 0 0 12px #e8742c11,0 0 40px var(--tva)}}
 .node.boss{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#4a2208,#14100c);border-color:#e8742c}.node.boss.done{border-color:var(--good)}.node.boss.lock{filter:saturate(.4);border-color:#4b4033}.node.boss svg{width:74px;height:auto}
 .sheet{position:sticky;bottom:calc(74px + var(--sab));z-index:5;background:linear-gradient(180deg,#221d17f2,#14100cf8);border-color:var(--gold);box-shadow:0 -10px 30px #000a}.sheet .btn{margin-top:8px}
 .boss{border-color:#ff7a4588;background:linear-gradient(160deg,#2a1810,var(--bg2))}.bemb{flex:none;width:84px;transition:transform .2s}.bemb svg{display:block}.bemb.hit{animation:bhit .45s}.bemb.heal{animation:bheal .6s}@keyframes bhit{20%{transform:translateX(-7px) scale(.94);filter:brightness(2)}60%{transform:translateX(5px)}}@keyframes bheal{50%{filter:hue-rotate(60deg) brightness(1.4)}}
@@ -198,8 +198,8 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
 <script type="application/json" id="quizCatalogData">{"schema":1,"titles":[{"id":"001","n":"Spider-Man","y":"2002","d":"2002-05-03","t":"film","c":"spider","r":"primario","u":"uni-earth-96283-raimi-verse"},{"id":"002","n":"Spider-Man 2","y":"2004","d":"2004-06-30","t":"film","c":"spider","r":"primario","u":"uni-earth-96283-raimi-verse"},{"id":"003","n":"Spider-Man 3","y":"2007","d":"2007-05-04","t":"film","c":"spider","r":"primario","u":"uni-earth-96283-raimi-verse"},{"id":"004","n":"The Amazing Spider-Man","y":"2012","d":"2012-07-03","t":"film","c":"spider","r":"primario","u":"uni-earth-120703-garfield-verse"},{"id":"005","n":"The Amazing Spider-Man 2","y":"2014","d":"2014-05-02","t":"film","c":"spider","r":"primario","u":"uni-earth-120703-garfield-verse"},{"id":"006","n":"Venom","y":"2018","d":"2018-10-05","t":"film","c":"spider","r":"primario","u":"uni-sony-s-spider-man-universe-ssu"},{"id":"007","n":"Venom: Let There Be Carnage","y":"2021","d":"2021-10-01","t":"film","c":"spider","r":"primario","u":"uni-sony-s-spider-man-universe-ssu"},{"id":"008","n":"Morbius","y":"2022","d":"2022-04-01","t":"film","c":"spider","r":"primario","u":"uni-sony-s-spider-man-universe-ssu"},{"id":"009","n":"Madame Web","y":"2024","d":"2024-02-14","t":"film","c":"spider","r":"primario","u":"uni-sony-s-spider-man-universe-ssu"},{"id":"010","n":"Kraven the Hunter","y":"2024","d":"2024-12-13","t":"film","c":"spider","r":"primario","u":"uni-sony-s-spider-man-universe-ssu"},{"id":"011","n":"Venom: The Last Dance","y":"2024","d":"2024-10-25","t":"film","c":"spider","r":"primario","u":"uni-sony-s-spider-man-universe-ssu"},{"id":"012","n":"X-Men: First Class","y":"2011","d":"2011-06-03","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"013","n":"X-Men: Days of Future Past","y":"2014","d":"2014-05-23","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"014","n":"X-Men: Apocalypse","y":"2016","d":"2016-05-27","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"015","n":"X-Men","y":"2000","d":"2000-07-14","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"016","n":"X2","y":"2003","d":"2003-05-02","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"017","n":"X-Men: The Last Stand","y":"2006","d":"2006-05-26","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"018","n":"X-Men Origins: Wolverine","y":"2009","d":"2009-05-01","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"019","n":"The Wolverine","y":"2013","d":"2013-07-26","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"020","n":"Dark Phoenix","y":"2019","d":"2019-06-07","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"021","n":"The New Mutants","y":"2020","d":"2020-08-28","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"022","n":"Deadpool","y":"2016","d":"2016-02-12","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"023","n":"Deadpool 2","y":"2018","d":"2018-05-18","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"024","n":"Logan","y":"2017","d":"2017-03-03","t":"film","c":"xmen","r":"primario","u":"uni-earth-10005-fox-verse"},{"id":"025","n":"Spider-Man: Into the Spider-Verse","y":"2018","d":"2018-12-14","t":"film","c":"spider","r":"primario","u":"uni-spider-verse-sony-animato"},{"id":"026","n":"Spider-Man: Across the Spider-Verse","y":"2023","d":"2023-06-02","t":"film","c":"spider","r":"primario","u":"uni-spider-verse-sony-animato"},{"id":"027","n":"Spider-Man: Beyond the Spider-Verse","y":"2027","d":"2027-06-18","t":"film","c":"spider","r":"primario","u":"uni-spider-verse-sony-animato"},{"id":"028","n":"The Fantastic Four","y":null,"d":null,"t":"film","c":"animazione","r":"primario","u":"uni-fantastic-four-1994"},{"id":"029","n":"Fantastic Four","y":"2005","d":"2005-07-08","t":"film","c":"nonmcu","r":"primario","u":"uni-earth-121698"},{"id":"030","n":"Fantastic Four: Rise of the Silver Surfer","y":"2007","d":"2007-06-15","t":"film","c":"nonmcu","r":"primario","u":"uni-earth-121698"},{"id":"031","n":"Fantastic Four","y":"2015","d":"2015-08-07","t":"film","c":"nonmcu","r":"primario","u":"uni-earth-trn123"},{"id":"032","n":"Blade","y":"1998","d":"1998-08-21","t":"film","c":"nonmcu","r":"primario","u":"uni-blade-verse"},{"id":"033","n":"Blade II","y":"2002","d":"2002-03-22","t":"film","c":"nonmcu","r":"primario","u":"uni-blade-verse"},{"id":"034","n":"Blade: Trinity","y":"2004","d":"2004-12-08","t":"film","c":"nonmcu","r":"primario","u":"uni-blade-verse"},{"id":"035","n":"Daredevil","y":"2003","d":"2003-02-14","t":"film","c":"nonmcu","r":"primario","u":"uni-daredevil-elektra-verse"},{"id":"036","n":"Elektra","y":"2005","d":"2005-01-14","t":"film","c":"nonmcu","r":"primario","u":"uni-daredevil-elektra-verse"},{"id":"037","n":"Ghost Rider","y":"2007","d":"2007-02-16","t":"film","c":"nonmcu","r":"primario","u":"uni-ghost-rider-verse"},{"id":"038","n":"Ghost Rider: Spirit of Vengeance","y":"2012","d":"2012-02-17","t":"film","c":"nonmcu","r":"primario","u":"uni-ghost-rider-verse"},{"id":"039","n":"Spider-Noir","y":"2026","d":"2026-05-25","t":"serie","c":"spider","r":"primario","u":"uni-spider-noir-verse"},{"id":"040","n":"Hulk","y":"2003","d":"2003-06-20","t":"film","c":"nonmcu","r":"primario","u":"uni-hulk-2003-verse"},{"id":"041","n":"Captain America: The First Avenger","y":"2011","d":"2011-07-22","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"042","n":"Marvel One-Shot: Agent Carter","y":"2013","d":"2013-09-24","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"043","n":"Agent Carter S1","y":"2015","d":"2015-01-06","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"044","n":"Agent Carter S2","y":"2016","d":"2016-01-19","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"045","n":"Iron Man","y":"2008","d":"2008-05-02","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"046","n":"Marvel One-Shot: The Consultant","y":"2011","d":"2011-09-13","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"047","n":"Iron Man 2","y":"2010","d":"2010-05-07","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"048","n":"Marvel One-Shot: A Funny Thing Happened on the Way to Thor's Hammer","y":"2011","d":"2011-10-25","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"049","n":"The Incredible Hulk","y":"2008","d":"2008-06-13","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"050","n":"Thor","y":"2011","d":"2011-05-06","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"051","n":"The Avengers","y":"2012","d":"2012-05-04","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"052","n":"Marvel One-Shot: Item 47","y":"2012","d":"2012-09-25","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"053","n":"Iron Man 3","y":"2013","d":"2013-05-03","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"054","n":"Marvel One-Shot: All Hail the King","y":"2014","d":"2014-02-04","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"055","n":"Thor: The Dark World","y":"2013","d":"2013-11-08","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"056","n":"Captain America: The Winter Soldier","y":"2014","d":"2014-04-04","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"057","n":"Agents of S.H.I.E.L.D. S1","y":"2013","d":"2013-09-24","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"058","n":"Guardians of the Galaxy","y":"2014","d":"2014-08-01","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"059","n":"Guardians of the Galaxy Vol. 2","y":"2017","d":"2017-05-05","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"060","n":"Daredevil S1","y":"2015","d":"2015-04-10","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"061","n":"Jessica Jones S1","y":"2015","d":"2015-11-20","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"062","n":"Avengers: Age of Ultron","y":"2015","d":"2015-05-01","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"063","n":"Ant-Man","y":"2015","d":"2015-07-17","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"064","n":"Agents of S.H.I.E.L.D. S2","y":"2014","d":"2014-09-23","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"065","n":"Daredevil S2","y":"2016","d":"2016-03-18","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"066","n":"Agents of S.H.I.E.L.D. S3","y":"2015","d":"2015-09-29","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"067","n":"Captain America: Civil War","y":"2016","d":"2016-05-06","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"068","n":"Luke Cage S1","y":"2016","d":"2016-09-30","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"069","n":"Black Widow","y":"2021","d":"2021-07-09","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"070","n":"Doctor Strange","y":"2016","d":"2016-11-04","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"071","n":"Agents of S.H.I.E.L.D. S4","y":"2016","d":"2016-09-20","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"072","n":"Iron Fist S1","y":"2017","d":"2017-03-17","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"073","n":"The Defenders","y":"2017","d":"2017-08-18","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"074","n":"The Punisher S1","y":"2017","d":"2017-11-17","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"075","n":"Spider-Man: Homecoming","y":"2017","d":"2017-07-07","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"076","n":"Thor: Ragnarok","y":"2017","d":"2017-11-03","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"077","n":"Team Thor / Team Darryl shorts","y":"2016","d":"2016-09-13","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"078","n":"Black Panther","y":"2018","d":"2018-02-16","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"079","n":"Jessica Jones S2","y":"2018","d":"2018-03-08","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"080","n":"Luke Cage S2","y":"2018","d":"2018-06-22","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"081","n":"Iron Fist S2","y":"2018","d":"2018-09-07","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"082","n":"Daredevil S3","y":"2018","d":"2018-10-19","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"083","n":"Agents of S.H.I.E.L.D. S5","y":"2017","d":"2017-12-01","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"084","n":"Avengers: Infinity War","y":"2018","d":"2018-04-27","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"085","n":"Ant-Man and the Wasp","y":"2018","d":"2018-07-06","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"086","n":"The Punisher S2","y":"2019","d":"2019-01-18","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"087","n":"Jessica Jones S3","y":"2019","d":"2019-06-14","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"088","n":"Captain Marvel","y":"2019","d":"2019-03-08","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"089","n":"Avengers: Endgame","y":"2019","d":"2019-04-26","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"090","n":"Spider-Man: Far From Home","y":"2019","d":"2019-07-02","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"091","n":"Agents of S.H.I.E.L.D. S6","y":"2019","d":"2019-05-10","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"092","n":"Agents of S.H.I.E.L.D. S7","y":"2020","d":"2020-05-27","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"093","n":"WandaVision","y":"2021","d":"2021-01-15","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"094","n":"The Falcon and the Winter Soldier","y":"2021","d":"2021-03-19","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"095","n":"Loki S1","y":"2021","d":"2021-06-09","t":"serie","c":"mcu","r":"crossover","u":"uni-earth-199999-mcu"},{"id":"096","n":"What If...? S1","y":"2021","d":"2021-08-11","t":"serie","c":"mcu","r":"crossover","u":"uni-earth-199999-mcu"},{"id":"097","n":"Shang-Chi and the Legend of the Ten Rings","y":"2021","d":"2021-09-03","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"098","n":"Eternals","y":"2021","d":"2021-11-05","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"099","n":"Spider-Man: No Way Home","y":"2021","d":"2021-12-17","t":"film","c":"mcu","r":"crossover","u":"uni-earth-199999-mcu"},{"id":"100","n":"Hawkeye","y":"2021","d":"2021-11-24","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"101","n":"Moon Knight","y":"2022","d":"2022-03-30","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"102","n":"Doctor Strange in the Multiverse of Madness","y":"2022","d":"2022-05-06","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"103","n":"Ms. Marvel","y":"2022","d":"2022-06-08","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"104","n":"Thor: Love and Thunder","y":"2022","d":"2022-07-08","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"105","n":"She-Hulk: Attorney at Law","y":"2022","d":"2022-08-18","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"106","n":"Werewolf by Night","y":"2022","d":"2022-10-07","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"107","n":"Guardians of the Galaxy Holiday Special","y":"2022","d":"2022-11-25","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"108","n":"Black Panther: Wakanda Forever","y":"2022","d":"2022-11-11","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"109","n":"Ant-Man and the Wasp: Quantumania","y":"2023","d":"2023-02-17","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"110","n":"Guardians of the Galaxy Vol. 3","y":"2023","d":"2023-05-05","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"111","n":"Secret Invasion","y":"2023","d":"2023-06-21","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"112","n":"Loki S2","y":"2023","d":"2023-10-06","t":"serie","c":"mcu","r":"crossover","u":"uni-earth-199999-mcu"},{"id":"113","n":"The Marvels","y":"2023","d":"2023-11-10","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"114","n":"What If...? S2","y":"2023","d":"2023-12-22","t":"serie","c":"mcu","r":"crossover","u":"uni-earth-199999-mcu"},{"id":"115","n":"I Am Groot shorts","y":"2022","d":"2022-08-10","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"116","n":"Echo","y":"2024","d":"2024-01-09","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"117","n":"Deadpool & Wolverine","y":"2024","d":"2024-07-26","t":"film","c":"mcu","r":"crossover","u":"uni-earth-199999-mcu"},{"id":"118","n":"Agatha All Along","y":"2024","d":"2024-09-18","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"119","n":"What If...? S3","y":"2024","d":"2024-12-22","t":"serie","c":"mcu","r":"crossover","u":"uni-earth-199999-mcu"},{"id":"120","n":"Your Friendly Neighborhood Spider-Man S1","y":"2025","d":"2025-01-29","t":"serie","c":"spider","r":"primario","u":"uni-your-friendly-neighborhood-spider-man-verse"},{"id":"121","n":"Captain America: Brave New World","y":"2025","d":"2025-02-14","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"122","n":"Daredevil: Born Again S1","y":"2025","d":"2025-03-04","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"123","n":"Thunderbolts*","y":"2025","d":"2025-05-02","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"124","n":"Ironheart","y":"2025","d":"2025-06-24","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"125","n":"Fantastic Four: First Steps","y":"2025","d":"2025-07-25","t":"film","c":"mcu","r":"crossover","u":"uni-earth-199999-mcu"},{"id":"126","n":"Eyes of Wakanda","y":"2025","d":"2025-08-01","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"127","n":"Wonder Man","y":"2026","d":"2026-01-27","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"128","n":"Daredevil: Born Again S2","y":"2026","d":"2026-03-24","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"129","n":"The Punisher: One Last Kill","y":"2026","d":"2026-05-12","t":"speciale","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"130","n":"X-Men '97 S1","y":"2024","d":"2024-03-20","t":"serie","c":"xmen","r":"primario","u":"uni-x-men-97-verse"},{"id":"131","n":"X-Men '97 S2","y":"2026","d":"2026-07-01","t":"serie","c":"xmen","r":"primario","u":"uni-x-men-97-verse"},{"id":"132","n":"Spider-Man: Brand New Day","y":"2026","d":"2026-07-31","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"133","n":"Avengers: Endgame Encore","y":"2026","d":"2026-09-25","t":"film","c":"mcu","r":"variante","u":"uni-earth-199999-mcu"},{"id":"134","n":"Your Friendly Neighborhood Spider-Man S2","y":"2027","d":"2027-01-13","t":"serie","c":"spider","r":"primario","u":"uni-your-friendly-neighborhood-spider-man-verse"},{"id":"135","n":"VisionQuest","y":"2026","d":"2026-10-14","t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"136","n":"Avengers: Doomsday","y":"2026","d":"2026-12-18","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"137","n":"Daredevil: Born Again S3","y":"2027","d":null,"t":"serie","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"},{"id":"138","n":"X-Men '97 S3","y":null,"d":null,"t":"serie","c":"xmen","r":"primario","u":"uni-x-men-97-verse"},{"id":"139","n":"Avengers: Secret Wars","y":"2027","d":"2027-12-17","t":"film","c":"mcu","r":"primario","u":"uni-earth-199999-mcu"}],"universes":{"uni-earth-199999-mcu":"Earth-199999 — MCU","uni-earth-96283-raimi-verse":"Earth-96283 — Raimi-Verse","uni-earth-120703-garfield-verse":"Earth-120703 — Garfield-Verse","uni-sony-s-spider-man-universe-ssu":"Sony's Spider-Man Universe (SSU)","uni-earth-10005-fox-verse":"Earth-10005 — Fox-Verse","uni-fantastic-four-1994":"Fantastic Four (1994)","uni-earth-121698":"Earth-121698","uni-earth-trn123":"Earth-TRN123","uni-blade-verse":"Blade-verse","uni-daredevil-elektra-verse":"Daredevil/Elektra-verse","uni-ghost-rider-verse":"Ghost Rider-verse","uni-spider-noir-verse":"Spider-Noir-verse","uni-hulk-2003-verse":"Hulk (2003)-verse","uni-earth-828":"Earth-828","uni-earth-838":"Earth-838","uni-tva-fuori-dal-tempo":"TVA — fuori dal tempo","uni-rami-di-what-if":"Rami di What If...?","uni-x-men-97-verse":"X-Men '97-verse","uni-your-friendly-neighborhood-spider-man-verse":"Your Friendly Neighborhood Spider-Man-verse","uni-marvel-productions-universe-anni-80":"Marvel Productions Universe (anni '80)","uni-marvel-productions-universe-anni-90":"Marvel Productions Universe (anni '90)","uni-marvel-animation-universe-2006-2017":"Marvel Animation Universe (2006-2017)","uni-continuity-animate-isolate-minori":"Continuity animate isolate minori","uni-spider-verse-sony-animato":"Spider-Verse Sony (animato)","uni-legion-verse":"Legion-verse","uni-the-gifted-verse":"The Gifted-verse","uni-marvel-zombies-verse":"Marvel Zombies-verse"},"actors":{"Norman Osborn/Green Goblin":"Willem Dafoe","Otto Octavius/Doc Ock":"Alfred Molina","Max Dillon/Electro":"Jamie Foxx","Flint Marko/Sandman":"Thomas Haden Church","Curt Connors/Lizard":"Rhys Ifans","Logan/Wolverine":"Hugh Jackman","Wade Wilson/Deadpool":"Ryan Reynolds","Eric Brooks/Blade":"Wesley Snipes","Elektra Natchios":"Jennifer Garner","Johnny Storm/Human Torch":"Chris Evans","Steve Rogers/Capitan America":"Chris Evans","Charles Xavier":"Patrick Stewart","Erik Lehnsherr/Magneto":"Ian McKellen","Raven/Mystica":"Rebecca Romijn","Nightcrawler":"Alan Cumming","Ciclope":"James Marsden","Beast":"Kelsey Grammer","Johnny Blaze/Ghost Rider":"Nicolas Cage","Ben Reilly/The Spider":"Nicolas Cage","Tony Stark/Iron Man":"Robert Downey Jr.","Victor von Doom":"Robert Downey Jr.","Peggy Carter/Captain Carter":"Hayley Atwell","Natasha Romanoff/Vedova Nera":"Scarlett Johansson","Bruce Banner/Hulk":"Mark Ruffalo","T'Challa/Black Panther":"Chadwick Boseman","Wanda Maximoff":"Elizabeth Olsen","Visione":"Paul Bettany","Stephen Strange/Doctor Strange":"Benedict Cumberbatch","Bucky Barnes/Soldato d'Inverno":"Sebastian Stan","Sam Wilson/Capitan America":"Anthony Mackie","Carol Danvers/Captain Marvel":"Brie Larson","Peter Quill/Star-Lord":"Chris Pratt","Gamora":"Zoe Saldana","Nebula":"Karen Gillan","Thanos":"Josh Brolin","Loki":"Tom Hiddleston","Odino":"Anthony Hopkins","Hela":"Cate Blanchett","Shuri":"Letitia Wright","Okoye":"Danai Gurira","Nakia":"Lupita Nyong'o","Ramonda":"Angela Bassett","Kamala Khan/Ms. Marvel":"Iman Vellani","America Chavez":"Xochitl Gomez","Yelena Belova":"Florence Pugh"},"levels":{"Adrian Toomes/Avvoltoio":3,"Agatha Harkness":5,"Ajak":5,"Aldrich Killian":4,"Aleksei Sytsevich/Rhino":3,"Alexei/Guardiano Rosso":3,"Alto Evoluzionario":6,"America Chavez":5,"Apocalypse":6,"Arishem":6,"Beast":2,"Ben Grimm":3,"Ben Reilly/The Spider":2,"Bishop":3,"Bob/Sentry":7,"Bruce Banner/Hulk":6,"Bucky Barnes/Soldato d'Inverno":2,"Cable":4,"Carlton Drake/Riot":4,"Carol Danvers/Captain Marvel":5,"Cassandra Nova":4,"Cecilia Reyes":2,"Charles Xavier":4,"Ciclope":3,"Cletus Kasady/Carnage":3,"Colossus":3,"Corvus Glaive":3,"Cull Obsidian":4,"Curt Connors/Lizard":2,"Danielle Moonstar":1,"Danny Rand/Iron Fist":1,"Dar-Benn":4,"Darren Cross":2,"Dmitri Smerdyakov/Chameleon":1,"Domino":1,"Dracula":5,"Drax":3,"Druig":5,"Ebony Maw":4,"Eddie Brock/Venom":3,"Ego":7,"Emil Blonsky/Abominio":4,"Eric Brooks/Blade":3,"Erik Killmonger":2,"Erik Lehnsherr/Magneto":4,"Ezekiel Sims":2,"Firestar/Angelica Jones":3,"Flint Marko/Sandman":3,"Frances Barrison/Shriek":3,"Franklin Richards":7,"Galactus":7,"Gambit":2,"Gamora":2,"Ghost":2,"Gilgamesh":5,"Gorr":6,"Grant Ward/Hive":4,"Groot":3,"Gwen Stacy/Spider-Woman":2,"Hank Pym":2,"Harry Osborn/Green Goblin":3,"He Who Remains":6,"Hela":6,"Hope van Dyne":2,"Ikaris":5,"Illyana Rasputin/Magik":4,"Ivan Vanko/Whiplash":2,"Jack Russell/Werewolf by Night":3,"James Rhodes/War Machine":3,"Jane Foster/Mighty Thor":6,"Janet van Dyne":2,"Jean Grey/Fenice":7,"Jennifer Walters/She-Hulk":6,"Jessica Jones":2,"Joaquin Torres/Falcon":2,"Johnny Blaze/Ghost Rider":5,"Johnny Storm/Human Torch":2,"Kamala Khan/Ms. Marvel":2,"Kang il Conquistatore":6,"Khonshu":6,"Kilgrave":2,"Kingo":5,"Laura/X-23":3,"Logan/Wolverine":3,"Loki":4,"Luke Cage":3,"Makkari":5,"Malekith":4,"Man-Thing":4,"Mantis":1,"Matt Murdock/Daredevil":1,"Max Dillon/Electro":4,"Maya Lopez/Echo":1,"Mefisto/Roarke":7,"Michael Morbius":3,"Miguel O'Hara/Spider-Man 2099":2,"Miles Morales":2,"Milo/Loxias Crown":4,"Monica Rambeau":5,"Namor":4,"Nebula":2,"Negasonic Teenage Warhead":2,"Nightcrawler":2,"Nomak":3,"Norman Osborn/Green Goblin":3,"Odino":6,"Otto Octavius/Doc Ock":3,"Parker Robbins/The Hood":2,"Peni Parker":2,"Peter B. Parker":2,"Peter Parker":2,"Peter Parker (Holland/Maguire/Garfield)":2,"Peter Quill/Star-Lord":3,"Phastos":4,"Proxima Midnight":3,"Pyro":2,"Quentin Beck/Mysterio":1,"Raven/Mystica":2,"Reed Richards":2,"Riri Williams/Ironheart":2,"Robbie Reyes/Ghost Rider":5,"Robert Downey Jr./Dottor Destino":4,"Rocket":1,"Rogue":3,"Ronan l'Accusatore":4,"Sam Wilson/Capitan America":2,"Scott Lang/Ant-Man":2,"Sebastian Shaw":1,"Sergei Kravinoff/Kraven":2,"Sersi":5,"Shang-Chi":2,"Silver Surfer":7,"Simon Williams/Wonder Man":4,"Skye/Daisy Johnson":3,"Spider-Ham":2,"Spider-Man":2,"Spider-Man Noir":2,"Sprite":4,"Steve Rogers/Capitan America":2,"Steven Grant/Marc Spector/Moon Knight":4,"Sue Storm":3,"T'Challa/Black Panther":2,"Talos":3,"Thanos":7,"The Watcher":7,"Thena":5,"Thor":6,"Tony Stark/Iron Man":3,"Ultron":4,"Valchiria":3,"Victor Creed/Sabretooth":3,"Victor von Doom":4,"Viper":2,"Visione":4,"Wade Wilson/Deadpool":3,"Wanda Maximoff":7,"Wenwu":3,"Wong":4,"Stephen Strange/Doctor Strange":4},"levelNames":{"7":"Cosmico","6":"Divino/Planetario","5":"Sovrumano Estremo","4":"Sovrumano Alto","3":"Sovrumano Medio","2":"Potenziato","1":"Base"},"curio":[{"t":"Il costume mostra muscolatura disegnata sul tessuto, tecnica diventata standard nei costumi successivi.","ti":"Spider-Man","n":1},{"t":"Le braccia meccaniche di Doc Ock furono operate con marionette e animatronica, non solo CGI.","ti":"Spider-Man 2","n":2},{"t":"È il film Spider-Man di Raimi con più villain (tre) e resta il più incassato della trilogia originale.","ti":"Spider-Man 3","n":3},{"t":"La scena fu reinterpretata nelle versioni home video per ambiguità narrative mai risolte del tutto.","ti":"The Amazing Spider-Man","n":4},{"t":"Doveva lanciare un universo 'Sinistri Sei' mai realizzato, cancellato dopo l'incasso deludente.","ti":"The Amazing Spider-Man 2","n":5},{"t":"Tom Hardy ha improvvisato buona parte delle battute di Venom durante le riprese.","ti":"Venom","n":6},{"t":"Fu girata apposta per collegarsi a No Way Home, allora ancora in produzione, con Marvel Studios coinvolta direttamente.","ti":"Venom: Let There Be Carnage","n":7},{"t":"Le scene furono girate dopo l'uscita di No Way Home per collegarvisi esplicitamente, in extremis.","ti":"Morbius","n":8},{"t":"Fu criticato per i riferimenti a Spider-Man mai nominato esplicitamente nel film.","ti":"Madame Web","n":9},{"t":"Segna un cambio di tono deciso verso il vietato ai minori (R) per la SSU.","ti":"Kraven the Hunter","n":10},{"t":"Presentato come capitolo conclusivo della trilogia di Tom Hardy nel ruolo.","ti":"Venom: The Last Dance","n":11},{"t":"Ambientato durante la vera crisi dei missili di Cuba del 1962, intrecciata alla trama.","ti":"X-Men: First Class","n":12},{"t":"Fonde il cast della trilogia originale con quello prequel, unendo due linee temporali diverse.","ti":"X-Men: Days of Future Past","n":13},{"t":"È il film Fox con più easter egg su progetti futuri mai realizzati (X-Force).","ti":"X-Men: Apocalypse","n":14},{"t":"Il film che ha rilanciato il genere supereroistico dopo il declino post-Batman & Robin.","ti":"X-Men","n":15},{"t":"Primo sequel di supereroi accolto meglio del film originale dalla critica.","ti":"X2","n":16},{"t":"Diretto da Brett Ratner dopo l'uscita di Bryan Singer dal progetto.","ti":"X-Men: The Last Stand","n":17},{"t":"Il film fu vittima di una fuga online del montaggio non finito settimane prima dell'uscita.","ti":"X-Men Origins: Wolverine","n":18},{"t":"Gran parte del film è ispirato alla graphic novel Wolverine di Claremont/Miller.","ti":"The Wolverine","n":19},{"t":"Fu ampiamente rigirato dopo test screening negativi, con budget gonfiato dai ritardi.","ti":"Dark Phoenix","n":20},{"t":"Concepito come horror per adolescenti, uscì con quattro anni di ritardo per l'acquisizione Disney.","ti":"The New Mutants","n":21},{"t":"Un test footage CGI trapelò online, spingendo Fox a dare il via libera al progetto.","ti":"Deadpool","n":22},{"t":"Uno dei crossover meta più citati del franchise.","ti":"Deadpool 2","n":23},{"t":"Primo film di supereroi con nomination Oscar per la sceneggiatura non originale.","ti":"Logan","n":24},{"t":"Vinse l'Oscar come Miglior Film d'Animazione, innovando lo stile visivo ibrido.","ti":"Spider-Man: Into the Spider-Verse","n":25},{"t":"Introduce decine di varianti Spider-Man, alcune prese da fumetti/media oscuri.","ti":"Spider-Man: Across the Spider-Verse","n":26},{"t":"Attesa la conclusione della trilogia dopo ritardi legati anche allo sciopero Hollywood 2023.","ti":"Spider-Man: Beyond the Spider-Verse","n":27},{"t":"Prodotto da Roger Corman su commissione solo per mantenere i diritti prima che scadessero.","ti":"The Fantastic Four","n":28},{"t":"Il costume di Human Torch usava fiamme reali oltre alla CGI.","ti":"Fantastic Four","n":29},{"t":"Il Silver Surfer fu reso con motion capture e voce di Laurence Fishburne, non accreditato all'epoca.","ti":"Fantastic Four: Rise of the Silver Surfer","n":30},{"t":"Il regista Josh Trank dichiarò insoddisfazione per il montaggio finale imposto dallo studio. Il Dottor Destino è chiamato Victor von Doom nel dialogo: \"Domashev\" era solo il nome usato in sceneggiatura, visibile per un istante su schermo ma mai pronunciato.","ti":"Fantastic Four","n":31},{"t":"Tra i primi film Marvel a incassare bene, aprendo la strada al genere pre-MCU.","ti":"Blade","n":32},{"t":"Diretto da Guillermo del Toro, con un design creature molto personale (i Reaper).","ti":"Blade II","n":33},{"t":"Debutto cinematografico di Ryan Reynolds nel ruolo di Hannibal King, anni prima di Deadpool.","ti":"Blade: Trinity","n":34},{"t":"La director's cut, più lunga di 30 minuti, è considerata dai fan nettamente superiore.","ti":"Daredevil","n":35},{"t":"Flop commerciale che pose fine ai piani per ulteriori spin-off di quell'universo Fox.","ti":"Elektra","n":36},{"t":"Nicolas Cage era appassionato di fumetti Marvel ancora prima di essere scritturato.","ti":"Ghost Rider","n":37},{"t":"Diretto dal duo Neveldine/Taylor con uno stile visivo più frenetico del primo film.","ti":"Ghost Rider: Spirit of Vengeance","n":38},{"t":"Nicolas Cage aveva già doppiato la versione animata di Spider-Man Noir in Into the Spider-Verse (2018); qui ne interpreta una versione live-action volutamente distinta e non collegata, definita 'stesso personaggio, universo diverso' dagli stessi autori.","ti":"Spider-Noir","n":39},{"t":"Il sequel pianificato fu poi riconvertito nel reboot The Incredible Hulk (2008); Eric Bana non riprese mai il ruolo.","ti":"Hulk","n":40},{"t":"Chris Evans rifiutò il ruolo più volte prima di accettare un contratto multi-film.","ti":"Captain America: The First Avenger","n":41},{"t":"Un cubo blu luminoso trovato da Schmidt in una chiesa norvegese sembra un dettaglio marginale: tornerà centrale molto più avanti nella saga.","ti":"Captain America: The First Avenger","n":41},{"t":"Incluso come extra nel Blu-ray di Iron Man 3, ispirò direttamente la serie TV.","ti":"Marvel One-Shot: Agent Carter","n":42},{"t":"Prima serie MCU con protagonista femminile.","ti":"Agent Carter S1","n":43},{"t":"Introduce Whitney Frost/Madame Masque, futura villain dei fumetti.","ti":"Agent Carter S2","n":44},{"t":"Molti dialoghi di Robert Downey Jr. furono improvvisati sul set.","ti":"Iron Man","n":45},{"t":"I filmati d'archivio su Howard Stark contengono più indizi di quanto sembri sulla sua vita parallela.","ti":"Iron Man","n":45},{"t":"Chiarisce perché Ross non è coinvolto nella formazione degli Avengers.","ti":"Marvel One-Shot: The Consultant","n":46},{"t":"Introduce Black Widow, interpretata per la prima volta da Scarlett Johansson.","ti":"Iron Man 2","n":47},{"t":"Un prototipo intravisto nel laboratorio di Hammer anticipa, con anni di anticipo, una tecnologia che diventerà cruciale.","ti":"Iron Man 2","n":47},{"t":"Racconta eventi dal punto di vista di Coulson durante Thor, mai mostrati nel film.","ti":"Marvel One-Shot: A Funny Thing Happened on the Way to Thor's Hammer","n":48},{"t":"Edward Norton non riprese il ruolo di Banner per divergenze creative con lo studio.","ti":"The Incredible Hulk","n":49},{"t":"Un container con il logo Stark tra i laboratori militari è il primo di una lunga serie di cross-reference 'silenziosi' tra i film.","ti":"The Incredible Hulk","n":49},{"t":"Kenneth Branagh, regista shakespeariano, fu scelto per dare un tono epico ad Asgard.","ti":"Thor","n":50},{"t":"Erik Selvig lavora già a un progetto per SHIELD che tornerà centrale nel film successivo di Thor.","ti":"Thor","n":50},{"t":"Primo vero crossover cinematografico su larga scala della storia del cinema.","ti":"The Avengers","n":51},{"t":"Lo scettro affidato a Loki nasconde più significato di quanto il film lasci intendere in quel momento.","ti":"The Avengers","n":51},{"t":"Uno dei pochi One-Shot con conseguenze dirette sull'universo narrativo.","ti":"Marvel One-Shot: Item 47","n":52},{"t":"Il colpo di scena sul vero Mandarino fu molto controverso tra i fan dei fumetti.","ti":"Iron Man 3","n":53},{"t":"Introduce per la prima volta il concetto esplicito di 'Gemme dell'Infinito' come gruppo.","ti":"Thor: The Dark World","n":55},{"t":"Fortemente ispirato ai thriller politici anni '70 come I tre giorni del Condor.","ti":"Captain America: The Winter Soldier","n":56},{"t":"Un dossier mostrato brevemente su schermo nomina 'Arnim Zola': il suo vero ruolo dietro le quinte si comprende fino in fondo solo qui, ma le sue radici risalgono a decenni prima nel MCU.","ti":"Captain America: The Winter Soldier","n":56},{"t":"Dovette reinventarsi radicalmente dopo il colpo di scena di Winter Soldier.","ti":"Agents of S.H.I.E.L.D. S1","n":57},{"t":"La colonna sonora 'Awesome Mix Vol. 1' fu un successo indipendente dal film.","ti":"Guardians of the Galaxy","n":58},{"t":"Record MCU per il maggior numero di scene post-credit in un singolo film.","ti":"Guardians of the Galaxy Vol. 2","n":59},{"t":"Il combattimento nel corridoio dell'episodio 2 è un piano sequenza apparente diventato iconico.","ti":"Daredevil S1","n":60},{"t":"David Tennant fu scelto per il contrasto tra carisma e crudeltà del personaggio.","ti":"Jessica Jones S1","n":61},{"t":"James Spader ha recitato Ultron in motion capture oltre a fornirne la voce.","ti":"Avengers: Age of Ultron","n":62},{"t":"Un oggetto già visto nel primo Avengers riappare con un ruolo diverso da quello che sembrava avere all'inizio.","ti":"Avengers: Age of Ultron","n":62},{"t":"Edgar Wright lasciò il progetto poco prima delle riprese per divergenze creative.","ti":"Ant-Man","n":63},{"t":"Introduce Terrigenesi e la città Kree, base per l'arco Inumani.","ti":"Agents of S.H.I.E.L.D. S2","n":64},{"t":"Il combattimento nelle scale a fuoco è tra i migliori del genere in TV.","ti":"Daredevil S2","n":65},{"t":"Il finale anticipa direttamente gli Accordi di Sokovia di Civil War, uscito poche settimane dopo.","ti":"Agents of S.H.I.E.L.D. S3","n":66},{"t":"Nonostante il titolo, è di fatto un vero Avengers 2.5 per numero di protagonisti.","ti":"Captain America: Civil War","n":67},{"t":"Un documento su Zemo, mostrato solo per un istante, nasconde dettagli sul suo passato utili molto più avanti.","ti":"Captain America: Civil War","n":67},{"t":"Prima serie con supereroe nero protagonista nel Marvel Netflix, forte impronta hip-hop/soul.","ti":"Luke Cage S1","n":68},{"t":"Fu ritardato oltre un anno per la pandemia, uscendo in sala e streaming insieme.","ti":"Black Widow","n":69},{"t":"Gli effetti 'a la Inception' furono creati piegando digitalmente città reali.","ti":"Doctor Strange","n":70},{"t":"Un libro intravisto nella biblioteca di Kamar-Taj (il Darkhold) diventerà centrale solo anni dopo.","ti":"Doctor Strange","n":70},{"t":"L'arco Ghost Rider fece sperare (invano) in un crossover cinematografico diretto.","ti":"Agents of S.H.I.E.L.D. S4","n":71},{"t":"Fu la serie Marvel Netflix più criticata al lancio, per ritmo e coreografie.","ti":"Iron Fist S1","n":72},{"t":"Riunisce per l'unica volta i quattro protagonisti delle serie Netflix in un'unica storia.","ti":"The Defenders","n":73},{"t":"Lo sviluppo fu segnato da controversie legate a una sparatoria reale negli USA, con rinvio del lancio.","ti":"The Punisher S1","n":74},{"t":"Primo film Spider-Man interamente ambientato nel liceo del protagonista.","ti":"Spider-Man: Homecoming","n":75},{"t":"Taika Waititi diede un tono comico molto diverso dai due Thor precedenti.","ti":"Thor: Ragnarok","n":76},{"t":"Scritti per riempire in modo comico il vuoto narrativo di Thor durante Civil War.","ti":"Team Thor / Team Darryl shorts","n":77},{"t":"Primo film Marvel Studios candidato al Premio Oscar come Miglior Film.","ti":"Black Panther","n":78},{"t":"Un simbolo sullo sfondo del Wakanda anticipa geografie che torneranno rilevanti in film ambientati lì in futuro.","ti":"Black Panther","n":78},{"t":"Tutti gli episodi della stagione furono diretti da sole registe donne.","ti":"Jessica Jones S2","n":79},{"t":"Introduce Bushmaster, con forti radici nella cultura giamaicana, poco esplorata altrove nel MCU.","ti":"Luke Cage S2","n":80},{"t":"Ultima stagione della serie, cancellata poco dopo l'uscita.","ti":"Iron Fist S2","n":81},{"t":"Segna il ritorno di Bullseye (Wilson Bethel), poi assente per anni prima di Born Again.","ti":"Daredevil S3","n":82},{"t":"Girata sapendo che sarebbe potuta essere l'ultima, per incertezza sul rinnovo.","ti":"Agents of S.H.I.E.L.D. S5","n":83},{"t":"Girato in contemporanea con Endgame, un unico blocco di riprese durato quasi un anno.","ti":"Avengers: Infinity War","n":84},{"t":"Il simbolo mostrato nel messaggio d'emergenza di Fury è la prima vera 'presentazione' visiva di un personaggio che comparirà solo nel film successivo.","ti":"Avengers: Infinity War","n":84},{"t":"Spiega perché Scott non appare all'inizio di Endgame.","ti":"Ant-Man and the Wasp","n":85},{"t":"Ultima stagione prodotta prima della cancellazione di tutte le serie Marvel Netflix nel 2019.","ti":"The Punisher S2","n":86},{"t":"Chiude simbolicamente l'intero universo Marvel Netflix, ultima serie del blocco a concludersi.","ti":"Jessica Jones S3","n":87},{"t":"Primo film Marvel Studios con una donna come protagonista assoluta.","ti":"Captain Marvel","n":88},{"t":"Il nome dell'organizzazione governativa per cui lavora Fury nasconde legami con progetti già citati in film precedenti.","ti":"Captain Marvel","n":88},{"t":"Per anni è stato il film con maggior incasso di sempre al box office mondiale.","ti":"Avengers: Endgame","n":89},{"t":"Chiude ufficialmente la Fase 3/Infinity Saga.","ti":"Spider-Man: Far From Home","n":90},{"t":"Girata e trasmessa mentre la serie era già rinnovata per la settima e ultima stagione.","ti":"Agents of S.H.I.E.L.D. S6","n":91},{"t":"Il finale chiude la storia della serie con un epilogo a un anno di distanza, nella propria continuità.","ti":"Agents of S.H.I.E.L.D. S7","n":92},{"t":"Ogni episodio imita lo stile visivo di un decennio diverso della sit-com americana.","ti":"WandaVision","n":93},{"t":"Una delle finte pubblicità nelle sit-com nasconde un riferimento diretto a un'azienda già vista nei film di Iron Man.","ti":"WandaVision","n":93},{"t":"Affronta esplicitamente temi di razza e identità legati all'eredità dello scudo.","ti":"The Falcon and the Winter Soldier","n":94},{"t":"Il finale rivela infinite linee temporali, aprendo ufficialmente la Multiverse Saga.","ti":"Loki S1","n":95},{"t":"Un dettaglio sull'orologio della TVA nasconde una data che torna significativa nella seconda stagione.","ti":"Loki S1","n":95},{"t":"Il finale riunisce eroi di più realtà in un unico team, primo 'Multiverse team-up' del MCU.","ti":"What If...? S1","n":96},{"t":"Primo protagonista asiatico titolare di un film del MCU.","ti":"Shang-Chi and the Legend of the Ten Rings","n":97},{"t":"Diretto da Chloé Zhao, premio Oscar per Nomadland, con approccio visivo naturalistico.","ti":"Eternals","n":98},{"t":"Un dettaglio visivo sul casco di Arishem nasconde una scala dimensionale utile per capire eventi cosmici successivi.","ti":"Eternals","n":98},{"t":"Riunisce per la prima volta i tre attori di Spider-Man della storia del cinema.","ti":"Spider-Man: No Way Home","n":99},{"t":"Riunisce per la prima volta i tre attori di Spider-Man della storia del cinema, ciascuno riportando indietro il proprio villain storico: <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-tobey-maguire','att','Tobey Maguire')\" class=\"mv-inline-link\">&#127917; Tobey Maguire<\/a> (<a href=\"javascript:void(0)\" onclick=\"mvNavigate('uni-earth-96283-raimi-verse','uni','Earth-96283 — Raimi-Verse')\" class=\"mv-inline-link\">&#127760; Earth-96283<\/a>), <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-andrew-garfield','att','Andrew Garfield')\" class=\"mv-inline-link\">&#127917; Andrew Garfield<\/a> (<a href=\"javascript:void(0)\" onclick=\"mvNavigate('uni-earth-120703-garfield-verse','uni','Earth-120703 — Garfield-Verse')\" class=\"mv-inline-link\">&#127760; Earth-120703<\/a>), <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-willem-dafoe','att','Willem Dafoe')\" class=\"mv-inline-link\">&#127917; Willem Dafoe<\/a> nei panni del Green Goblin, <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-alfred-molina','att','Alfred Molina')\" class=\"mv-inline-link\">&#127917; Alfred Molina<\/a> come Doc Ock, più <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-jamie-foxx','att','Jamie Foxx')\" class=\"mv-inline-link\">&#127917; Jamie Foxx<\/a>, <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-thomas-haden-church','att','Thomas Haden Church')\" class=\"mv-inline-link\">&#127917; Thomas Haden Church<\/a> e <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-rhys-ifans','att','Rhys Ifans')\" class=\"mv-inline-link\">&#127917; Rhys Ifans<\/a>.","ti":"Spider-Man: No Way Home","n":99},{"t":"Introduce ufficialmente Kingpin (Vincent D'Onofrio) nel canone MCU dopo gli anni Netflix.","ti":"Hawkeye","n":100},{"t":"Primo show MCU a esplorare esplicitamente la mitologia egizia.","ti":"Moon Knight","n":101},{"t":"Diretto da Sam Raimi, con elementi horror tipici del suo stile.","ti":"Doctor Strange in the Multiverse of Madness","n":102},{"t":"Un libro sulla scrivania di uno stregone alternativo cita un titolo che allude a eventi mai mostrati direttamente sullo schermo. Tra gli Illuminati di <a href=\"javascript:void(0)\" onclick=\"mvNavigate('uni-earth-838','uni','Earth-838')\" class=\"mv-inline-link\">&#127760; Earth-838<\/a> compare <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-patrick-stewart','att','Patrick Stewart')\" class=\"mv-inline-link\">&#127917; Patrick Stewart<\/a>, che riprende il proprio ruolo storico di Professor X del Fox-Verse in una variante alternativa.","ti":"Doctor Strange in the Multiverse of Madness","n":102},{"t":"Prima supereroina musulmana protagonista di una serie live-action Marvel.","ti":"Ms. Marvel","n":103},{"t":"Christian Bale ha ideato personalmente parte del look di Gorr.","ti":"Thor: Love and Thunder","n":104},{"t":"Prima serie MCU a rompere consapevolmente la quarta parete come dispositivo ricorrente.","ti":"She-Hulk: Attorney at Law","n":105},{"t":"Girato interamente in bianco e nero come omaggio ai classici horror Universal.","ti":"Werewolf by Night","n":106},{"t":"Debutto in scena di Cosmo il cane telepatico, oltre a un cameo di Kevin Bacon.","ti":"Guardians of the Galaxy Holiday Special","n":107},{"t":"Girato dopo la scomparsa di Chadwick Boseman, riscrivendo la trama senza ricastare il ruolo.","ti":"Black Panther: Wakanda Forever","n":108},{"t":"Debutto di Jonathan Majors come Kang sul grande schermo dopo Loki.","ti":"Ant-Man and the Wasp: Quantumania","n":109},{"t":"Un simbolo nel Regno Quantico si ricollega a un'organizzazione vista per la prima volta molti anni prima nel MCU.","ti":"Ant-Man and the Wasp: Quantumania","n":109},{"t":"Chiude in modo definitivo l'arco della formazione originale voluta da James Gunn.","ti":"Guardians of the Galaxy Vol. 3","n":110},{"t":"Una delle ultime apparizioni di Samuel L. Jackson come Fury prima di una lunga pausa dal ruolo.","ti":"Secret Invasion","n":111},{"t":"Il finale mostra Loki diventare il 'Dio delle Storie', sacrificandosi per il multiverso.","ti":"Loki S2","n":112},{"t":"Un dettaglio architettonico della TVA nasconde un indizio sulla sua vera natura, comprensibile fino in fondo solo a stagione conclusa.","ti":"Loki S2","n":112},{"t":"Film Marvel Studios con l'incasso più basso della storia dello studio.","ti":"The Marvels","n":113},{"t":"Include un episodio con Kahhori, prima eroina Marvel di origine Mohawk.","ti":"What If...? S2","n":114},{"t":"Ambientati quando Groot era ancora adolescente, tra Vol. 2 e Vol. 3.","ti":"I Am Groot shorts","n":115},{"t":"Primo show Marvel Studios uscito con rating TV-MA.","ti":"Echo","n":116},{"t":"Primo film Marvel Studios con classificazione R ufficiale negli USA.","ti":"Deadpool & Wolverine","n":117},{"t":"Un poster sullo sfondo nel Void nasconde riferimenti a progetti Fox mai realizzati. Nel Void compaiono anche <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-wesley-snipes','att','Wesley Snipes')\" class=\"mv-inline-link\">&#127917; Wesley Snipes<\/a> (Blade) e <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-jennifer-garner','att','Jennifer Garner')\" class=\"mv-inline-link\">&#127917; Jennifer Garner<\/a> (Elektra), entrambi di ritorno da continuit&agrave; Legacy isolate, insieme a <a href=\"javascript:void(0)\" onclick=\"mvNavigate('att-hugh-jackman','att','Hugh Jackman')\" class=\"mv-inline-link\">&#127917; Hugh Jackman<\/a> proveniente dal <a href=\"javascript:void(0)\" onclick=\"mvNavigate('uni-earth-10005-fox-verse','uni','Earth-10005 — Fox-Verse')\" class=\"mv-inline-link\">&#127760; Earth-10005<\/a>.","ti":"Deadpool & Wolverine","n":117},{"t":"Spin-off ideato già durante la produzione di WandaVision.","ti":"Agatha All Along","n":118},{"t":"Ultima stagione della serie; include un episodio con Peggy Carter/Captain Carter riflesso nella linea principale.","ti":"What If...? S3","n":119},{"t":"Serie animata Marvel Studios ambientata in una linea temporale alternativa del multiverso, distinta da quella principale dell'MCU.","ti":"Your Friendly Neighborhood Spider-Man S1","n":120},{"t":"Primo film da protagonista assoluto di Anthony Mackie come Capitan America.","ti":"Captain America: Brave New World","n":121},{"t":"Segna il ritorno di Charlie Cox e Vincent D'Onofrio nei ruoli originali, con la continuity Netflix onorata pur senza una conferma di canone identico al 100%.","ti":"Daredevil: Born Again S1","n":122},{"t":"Il titolo con l'asterisco fu un espediente per nascondere il colpo di scena fino all'uscita.","ti":"Thunderbolts*","n":123},{"t":"Riri Williams era già apparsa in Wakanda Forever prima di ottenere la propria serie.","ti":"Ironheart","n":124},{"t":"Ambientato in un'estetica retro-futuristica anni '60 volutamente distinta dal resto del MCU.","ti":"Fantastic Four: First Steps","n":125},{"t":"Un'insegna pubblicitaria sullo sfondo nasconde un logo che si ricollega a un'azienda già vista in un contesto completamente diverso nel MCU.","ti":"Fantastic Four: First Steps","n":125},{"t":"Prodotta in collaborazione con la Proximity Media di Ryan Coogler, mantiene una forte continuità visiva e tematica con i film Black Panther pur essendo un progetto animato.","ti":"Eyes of Wakanda","n":126},{"t":"Il personaggio ha una storia editoriale legata sia agli Avengers sia al mondo dello spettacolo.","ti":"Wonder Man","n":127},{"t":"Punisher è quasi assente in questa stagione: la sua storyline si sposta nello speciale One Last Kill.","ti":"Daredevil: Born Again S2","n":128},{"t":"Terza Special Presentation Marvel Television dopo Werewolf by Night e il Guardians Holiday Special.","ti":"The Punisher: One Last Kill","n":129},{"t":"Prosegue la numerazione degli episodi della serie anni '90 come se non si fosse mai interrotta.","ti":"X-Men '97 S2","n":131},{"t":"Conosciuto anche come 'Spider-Man 4'; include Jon Bernthal come Punisher nel cast.","ti":"Spider-Man: Brand New Day","n":132},{"t":"Rara riedizione cinematografica pensata come strumento narrativo, non solo commemorativo.","ti":"Avengers: Endgame Encore","n":133},{"t":"Continua la formazione di Peter Parker nella stessa linea temporale alternativa della prima stagione, distinta da quella live-action.","ti":"Your Friendly Neighborhood Spider-Man S2","n":134},{"t":"Segna il ritorno di Paul Bettany come Visione dopo la 'morte' e ricostruzione in WandaVision.","ti":"VisionQuest","n":135},{"t":"Riunisce cast Fox-Verse e MCU nello stesso film in modo ufficiale per la prima volta.","ti":"Avengers: Doomsday","n":136},{"t":"Annunciata ma senza sinossi pubblica al momento di questa guida.","ti":"Daredevil: Born Again S3","n":137},{"t":"Annunciata per il 2027, plausibilmente in concomitanza con Secret Wars.","ti":"X-Men '97 S3","n":138},{"t":"Il nome richiama il celebre evento a fumetti del 1984, capostipite dei grandi crossover Marvel.","ti":"Avengers: Secret Wars","n":139},{"t":"Riporta molte voci originali del cast anni '90, inclusa quella di Wolverine.","ti":"X-Men '97 S1","n":130},{"t":"Include il ritorno di Ben Kingsley nei panni di Trevor Slattery, il finto Mandarino di Iron Man 3.","ti":"Marvel One-Shot: All Hail the King","n":54}]}</script>
 <script type="application/json" id="quizCampaignData">{
  "meta": {
-  "campaignVersion": 1,
-  "note": "Dati espandibili: nuovi mondi/livelli = nuovi blocchi, mai modifica degli ID esistenti."
+  "campaignVersion": 2,
+  "note": "Dati espandibili: nuovi mondi/livelli = nuovi blocchi, mai modifica degli ID esistenti. v2 (Q4): +37 livelli opzionali marcati q4 (non contano per il cancello dei boss)."
  },
  "worlds": [
   {
@@ -325,6 +325,93 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
       "name": "Medaglia «Dietro le quinte»",
       "desc": "Completa il percorso segreto di «Cinema degli Eroi»."
      }
+    },
+    {
+     "id": "mcu-A1",
+     "name": "Armeria",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "mcu"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "artefatti"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "mcu-L2",
+     "q4": true
+    },
+    {
+     "id": "mcu-A2",
+     "name": "Volti e voci",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "mcu"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "fmt": [
+       "who"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "mcu-L3",
+     "q4": true
+    },
+    {
+     "id": "mcu-A3",
+     "name": "Cronologia di saga",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "mcu"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "fmt": [
+       "ord"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "mcu-L4",
+     "q4": true
+    },
+    {
+     "id": "mcu-A4",
+     "name": "Colpo di scena",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "mcu"
+      ],
+      "dmin": 4,
+      "dmax": 4
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "mcu-L5",
+     "q4": true
     }
    ],
    "boss": {
@@ -486,6 +573,93 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
       "name": "Medaglia «Albo introvabile»",
       "desc": "Completa il percorso segreto di «Biblioteca di Carta»."
      }
+    },
+    {
+     "id": "fumetti-A1",
+     "name": "Cronache degli eventi",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "fumetti"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "eventi"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "fumetti-L2",
+     "q4": true
+    },
+    {
+     "id": "fumetti-A2",
+     "name": "Cifre e date",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "fumetti"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "num"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "fumetti-L3",
+     "q4": true
+    },
+    {
+     "id": "fumetti-A3",
+     "name": "Completa la tavola",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "fumetti"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "fmt": [
+       "fill"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "fumetti-L4",
+     "q4": true
+    },
+    {
+     "id": "fumetti-A4",
+     "name": "Edizione leggenda",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "fumetti"
+      ],
+      "dmin": 4,
+      "dmax": 4
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "fumetti-L5",
+     "q4": true
     }
    ],
    "boss": {
@@ -647,6 +821,91 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
       "name": "Medaglia «Filo nascosto»",
       "desc": "Completa il percorso segreto di «Rete dei Ragni»."
      }
+    },
+    {
+     "id": "spider-A1",
+     "name": "Arsenale del ragno",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "spider"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "artefatti"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "spider-L2",
+     "q4": true
+    },
+    {
+     "id": "spider-A2",
+     "name": "Maschere e identità",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "spider"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "fmt": [
+       "who"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "spider-L3",
+     "q4": true
+    },
+    {
+     "id": "spider-A3",
+     "name": "Cronache del quartiere",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "spider"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "eventi"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "spider-L4",
+     "q4": true
+    },
+    {
+     "id": "spider-A4",
+     "name": "Tela leggenda",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "spider"
+      ],
+      "dmin": 4,
+      "dmax": 4
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "spider-L5",
+     "q4": true
     }
    ],
    "boss": {
@@ -808,6 +1067,91 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
       "name": "Medaglia «Sala segreta»",
       "desc": "Completa il percorso segreto di «Scuola dei Mutanti»."
      }
+    },
+    {
+     "id": "xmen-A1",
+     "name": "Cronache mutanti",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "xmen"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "eventi"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "xmen-L2",
+     "q4": true
+    },
+    {
+     "id": "xmen-A2",
+     "name": "Poteri e armi",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "xmen"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "artefatti"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "xmen-L3",
+     "q4": true
+    },
+    {
+     "id": "xmen-A3",
+     "name": "Chi si cela dietro la maschera",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "xmen"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "fmt": [
+       "who"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "xmen-L4",
+     "q4": true
+    },
+    {
+     "id": "xmen-A4",
+     "name": "Cerebro leggenda",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "xmen"
+      ],
+      "dmin": 4,
+      "dmax": 4
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "xmen-L5",
+     "q4": true
     }
    ],
    "boss": {
@@ -969,6 +1313,93 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
       "name": "Medaglia «Hangar riservato»",
       "desc": "Completa il percorso segreto di «Torre dei Riuniti»."
      }
+    },
+    {
+     "id": "avengers-A1",
+     "name": "Completa il comunicato",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "avengers"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "fill"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "avengers-L2",
+     "q4": true
+    },
+    {
+     "id": "avengers-A2",
+     "name": "Cifre della squadra",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "avengers"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "num"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "avengers-L3",
+     "q4": true
+    },
+    {
+     "id": "avengers-A3",
+     "name": "Cronache delle missioni",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "avengers"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "eventi"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "avengers-L4",
+     "q4": true
+    },
+    {
+     "id": "avengers-A4",
+     "name": "Ultimatum leggenda",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "avengers"
+      ],
+      "dmin": 4,
+      "dmax": 4
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "avengers-L5",
+     "q4": true
     }
    ],
    "boss": {
@@ -1130,6 +1561,94 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
       "name": "Medaglia «Mappa proibita»",
       "desc": "Completa il percorso segreto di «Cartografia delle Soglie»."
      }
+    },
+    {
+     "id": "multiverso-A1",
+     "name": "Atlante degli universi",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "multiverso"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "tipo": "universo"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "multiverso-L2",
+     "q4": true
+    },
+    {
+     "id": "multiverso-A2",
+     "name": "Varianti a confronto",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "multiverso"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "tipo": "varianti"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "multiverso-L3",
+     "q4": true
+    },
+    {
+     "id": "multiverso-A3",
+     "name": "Linee da ordinare",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "multiverso"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "ord"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "multiverso-L4",
+     "q4": true
+    },
+    {
+     "id": "multiverso-A4",
+     "name": "Intrusi del varco",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "multiverso"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "odd"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "multiverso-L5",
+     "q4": true
     }
    ],
    "boss": {
@@ -1291,6 +1810,91 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
       "name": "Medaglia «Camerino chiuso»",
       "desc": "Completa il percorso segreto di «Sala Prove Alternativa»."
      }
+    },
+    {
+     "id": "nonmcu-A1",
+     "name": "Armi fuori canone",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "nonmcu"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "artefatti"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "nonmcu-L2",
+     "q4": true
+    },
+    {
+     "id": "nonmcu-A2",
+     "name": "Volti del cult",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "nonmcu"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "fmt": [
+       "who"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "nonmcu-L3",
+     "q4": true
+    },
+    {
+     "id": "nonmcu-A3",
+     "name": "Cronache alternative",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "nonmcu"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "eventi"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "nonmcu-L4",
+     "q4": true
+    },
+    {
+     "id": "nonmcu-A4",
+     "name": "Sipario leggenda",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "nonmcu"
+      ],
+      "dmin": 4,
+      "dmax": 4
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "nonmcu-L5",
+     "q4": true
     }
    ],
    "boss": {
@@ -1452,6 +2056,93 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
       "name": "Medaglia «Pellicola perduta»",
       "desc": "Completa il percorso segreto di «Studio d'Animazione»."
      }
+    },
+    {
+     "id": "animazione-A1",
+     "name": "Voci e volti",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "animazione"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "fmt": [
+       "who"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "animazione-L2",
+     "q4": true
+    },
+    {
+     "id": "animazione-A2",
+     "name": "Cronache animate",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "animazione"
+      ],
+      "dmin": 2,
+      "dmax": 4,
+      "tipo": "eventi"
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "animazione-L3",
+     "q4": true
+    },
+    {
+     "id": "animazione-A3",
+     "name": "Completa il fotogramma",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "animazione"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "fill"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "animazione-L4",
+     "q4": true
+    },
+    {
+     "id": "animazione-A4",
+     "name": "Pellicola leggenda",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "animazione"
+      ],
+      "dmin": 4,
+      "dmax": 4
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "animazione-L5",
+     "q4": true
     }
    ],
    "boss": {
@@ -1623,6 +2314,153 @@ a,button,label,summary,input,select,textarea,[role="button"]{touch-action:manipu
       "3": 10
      },
      "optional": false
+    },
+    {
+     "id": "varco-A1",
+     "name": "Rotta cronologica",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "mcu",
+       "fumetti",
+       "spider",
+       "xmen",
+       "avengers",
+       "multiverso",
+       "nonmcu",
+       "animazione"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "ord"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "varco-L1",
+     "q4": true
+    },
+    {
+     "id": "varco-A2",
+     "name": "Intrusi dell’incursione",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "mcu",
+       "fumetti",
+       "spider",
+       "xmen",
+       "avengers",
+       "multiverso",
+       "nonmcu",
+       "animazione"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "odd"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "varco-L2",
+     "q4": true
+    },
+    {
+     "id": "varco-A3",
+     "name": "Terre associate",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "mcu",
+       "fumetti",
+       "spider",
+       "xmen",
+       "avengers",
+       "multiverso",
+       "nonmcu",
+       "animazione"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "match"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "varco-L3",
+     "q4": true
+    },
+    {
+     "id": "varco-A4",
+     "name": "Identikit del multiverso",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "mcu",
+       "fumetti",
+       "spider",
+       "xmen",
+       "avengers",
+       "multiverso",
+       "nonmcu",
+       "animazione"
+      ],
+      "dmin": 1,
+      "dmax": 4,
+      "fmt": [
+       "who"
+      ]
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "varco-L4",
+     "q4": true
+    },
+    {
+     "id": "varco-A5",
+     "name": "Ultimo confine",
+     "n": 10,
+     "pool": {
+      "cats": [
+       "mcu",
+       "fumetti",
+       "spider",
+       "xmen",
+       "avengers",
+       "multiverso",
+       "nonmcu",
+       "animazione"
+      ],
+      "dmin": 4,
+      "dmax": 4
+     },
+     "stars": {
+      "1": 8,
+      "2": 9,
+      "3": 10
+     },
+     "optional": true,
+     "after": "varco-L5",
+     "q4": true
     }
    ],
    "boss": {
@@ -2010,7 +2848,7 @@ try { if (typeof window !== 'undefined' && window.addEventListener) { var q2Seen
 /* Q1.1 (C): ogni partita conclusa si registra nell'archivio v2 con il suo `gid` PERMANENTE (stessi valori della voce v1: ts, modalità, domande, corrette, punti). Idempotente; se il modulo manca o la
    scrittura fallisce non cambia nulla per il gioco (lo stato di errore è dichiarato da tvaQuiz2.status() e dall'avviso a schermo). Non scrive mai v1. */
 function q2rec(gid, e) { try { if (typeof window !== 'undefined' && window.tvaQuiz2 && e) window.tvaQuiz2.recordGame({ gid: gid, ts: e.ts, mode: e.mode, n: e.n, ok: e.ok, pts: e.pts }); } catch (x) { } }
-function q2note() { try { if (typeof window === 'undefined' || !window.tvaQuiz2 || _q2t) return; _q2t = setTimeout(function () { _q2t = 0; try { window.tvaQuiz2.sync(); } catch (e) { } }, 1200); } catch (e) { } }
+function q2note() { try { if (typeof window === 'undefined' || !window.tvaQuiz2 || _q2t) return; _q2t = setTimeout(function () { _q2t = 0; try { window.tvaQuiz2.sync(); } catch (e) { } try { cpSync(); } catch (e2) { } }, 1200); } catch (e) { } }
 function save() {
   var s = store(); if (!s || !ST) return false;
   try { var prev = s.getItem(STORE_KEY); var json = JSON.stringify(ST); s.setItem(STORE_KEY, json); if (prev) { try { s.setItem(STORE_BAK, prev); } catch (e) { } } q2note(); return true; } catch (e) {
@@ -2292,6 +3130,8 @@ function dailyApply(g) {
 }
 /* ---------- campagna, boss, medaglie, serie ---------- */
 var CAMP = null, REWARDS = [];
+/* Q4: formati e tipologie ammessi nei filtri di livello (gli stessi del motore e di quiz2/formats.js) */
+var FMT_OK = ['mc', 'tf', 'who', 'fill', 'odd', 'false', 'num', 'match', 'tl', 'ord'], TIPO_OK = ['citazioni', 'universo', 'artefatti', 'varianti', 'eventi'];
 function loadCampaign(c) {
   var errs = [], ids = {}, rids = {}, known = {}; CATS.forEach(function (x) { known[x.id] = 1; });
   if (!isObj(c) || !Array.isArray(c.worlds) || !c.worlds.length) return { ok: false, errs: ['struttura non valida'] };
@@ -2302,6 +3142,9 @@ function loadCampaign(c) {
       if (!l || typeof l.id !== 'string' || ids[l.id]) { errs.push(w.id + ': livello duplicato/non valido'); return; } ids[l.id] = 1;
       if (!(l.n >= 3 && l.n <= 30)) errs.push(l.id + ': n'); if (!l.pool || !Array.isArray(l.pool.cats) || l.pool.cats.some(function (k) { return !known[k]; })) errs.push(l.id + ': categorie');
       if (!(l.pool.dmin >= 1 && l.pool.dmax <= 4 && l.pool.dmin <= l.pool.dmax)) errs.push(l.id + ': difficoltà');
+      if (l.pool.fmt !== undefined && (!Array.isArray(l.pool.fmt) || !l.pool.fmt.length || l.pool.fmt.some(function (t) { return FMT_OK.indexOf(t) < 0; }))) errs.push(l.id + ': formato');   /* Q4: filtro di formato */
+      if (l.pool.tipo !== undefined && TIPO_OK.indexOf(l.pool.tipo) < 0) errs.push(l.id + ': tipologia');   /* Q4: filtro di tipologia */
+      if (l.q4 !== undefined && (l.q4 !== true || !l.optional || l.reward)) errs.push(l.id + ': livello Q4 non valido (opzionale, senza ricompensa nominale)');
       if (!l.stars || l.stars['1'] !== Math.ceil(l.n * CFG.winPct - 1e-9) || !(l.stars['2'] >= l.stars['1'] && l.stars['3'] >= l.stars['2'] && l.stars['3'] <= l.n)) errs.push(l.id + ': soglie stelle incoerenti con la regola dell\'80%');
       if (l.reward) { if (rids[l.reward.id]) errs.push('ricompensa duplicata ' + l.reward.id); rids[l.reward.id] = 1; }
     });
@@ -2320,6 +3163,8 @@ function findLevel(id) { if (!CAMP) return null; for (var i = 0; i < CAMP.worlds
 function findWorld(id) { if (!CAMP) return null; for (var i = 0; i < CAMP.worlds.length; i++) if (CAMP.worlds[i].id === id) return CAMP.worlds[i]; return null; }
 function lrec(id) { return ST.campaign.levels[id] || { stars: 0, best: 0, plays: 0, first: null }; }
 function worldStars(w) { return w.levels.reduce(function (a, l) { return a + lrec(l.id).stars; }, 0); }
+/* Q4 (D-Q4-1, opzione C): per sbloccare i MONDI contano tutte le stelle; per il cancello di ogni boss contano solo quelle dei livelli legacy (i 53 originali, senza marcatore q4). */
+function worldStarsLegacy(w) { return w.levels.reduce(function (a, l) { return l.q4 ? a : a + lrec(l.id).stars; }, 0); }
 function totalStars() { return CAMP ? CAMP.worlds.reduce(function (a, w) { return a + worldStars(w); }, 0) : 0; }
 function requiredPassed(w) { return w.levels.every(function (l) { return l.optional || lrec(l.id).stars >= 1; }); }
 function worldUnlocked(w) { return totalStars() >= w.unlock.starsTotal; }
@@ -2328,18 +3173,53 @@ function levelState(w, l) {
   if (un) { if (l.optional) un = lrec(l.after).stars >= 1; else { var req = w.levels.filter(function (x) { return !x.optional; }), ix = req.indexOf(l); un = ix === 0 || lrec(req[ix - 1].id).stars >= 1; } }
   return { unlocked: un, stars: r.stars, best: r.best, plays: r.plays };
 }
-function bossState(w) { var r = ST.campaign.bosses[w.boss.id] || { tries: 0, defeated: false, bestLost: null }; var ws = worldStars(w); return { unlocked: worldUnlocked(w) && requiredPassed(w) && ws >= w.boss.needStars, defeated: r.defeated, tries: r.tries, best: r.best | 0, medal: r.medal || null, legendUnlocked: !!r.defeated, legendDefeated: !!r.legendDefeated, bests: isObj(r.bests) ? r.bests : {}, needStars: w.boss.needStars, stars: ws }; }
+function bossState(w) { var r = ST.campaign.bosses[w.boss.id] || { tries: 0, defeated: false, bestLost: null }; var ws = worldStarsLegacy(w); return { unlocked: worldUnlocked(w) && requiredPassed(w) && ws >= w.boss.needStars, defeated: r.defeated, tries: r.tries, best: r.best | 0, medal: r.medal || null, legendUnlocked: !!r.defeated, legendDefeated: !!r.legendDefeated, bests: isObj(r.bests) ? r.bests : {}, needStars: w.boss.needStars, stars: ws }; }
 function campaignView() {
   if (!CAMP) return [];
   return CAMP.worlds.map(function (w) {
-    var ls = w.levels.map(function (l) { return Object.assign({ id: l.id, name: l.name, optional: !!l.optional, after: l.after || null, n: l.n, pool: l.pool, reward: l.reward || null }, levelState(w, l)); });
+    var ls = w.levels.map(function (l) { return Object.assign({ id: l.id, name: l.name, optional: !!l.optional, q4: !!l.q4, after: l.after || null, n: l.n, pool: l.pool, reward: l.reward || null }, levelState(w, l)); });
     var max = w.levels.length * 3, cleared = requiredPassed(w);
     return { id: w.id, name: w.name, tagline: w.tagline, cat: w.cat, unlocked: worldUnlocked(w), need: w.unlock.starsTotal, stars: worldStars(w), maxStars: max, cleared: cleared, levels: ls, boss: Object.assign({ id: w.boss.id, name: w.boss.name, desc: w.boss.desc, kind: w.boss.kind }, bossState(w)), reward: w.reward, rewardClaimed: !!(w.reward && ST.unlocked[w.reward.id]) };
   });
 }
+/* Q4: capienza REALE di un livello = concetti distinti (tag) che il percorso di gioco può effettivamente pescare: stesse candidates() della partita
+   (categorie, formato, tipologia, segnalazioni locali, filtro spoiler D8 Q3, deduplicazione per concetto). La difficoltà della partita si allarga da sola
+   (candWiden), quindi `available` conta tutte le fasce; `inBand` dichiara quanti stanno nella fascia nominale del livello. Nessuna eccezione automatica alla
+   protezione spoiler (D-Q4-2): sotto il minimo il livello non parte e il motivo è dichiarato. */
+function levelCapacity(id) {
+  var f = findLevel(id); if (!f) return null; var l = f.l, p = l.pool, need = l.n | 0, rec = need * 2;
+  var res = { id: id, needed: need, recommended: rec, available: 0, inBand: 0, ok: false, varied: false, reason: null, message: '' };
+  if ((p.fmt || p.tipo) && CFG.q3ready && !CFG.q3ready()) { res.reason = 'caricamento'; res.message = 'Caricamento del catalogo esteso in corso: tra un istante questo livello sarà disponibile.'; return res; }
+  if (p.tipo && !CFG.q3filter) { res.reason = 'filtri-non-caricati'; res.message = 'La tipologia di questo livello richiede i filtri Quiz, non ancora caricati. Riprova tra un istante.'; return res; }
+  var seen = {}, band = {};
+  candidates({ mode: 'campagna', cats: p.cats, fmt: p.fmt || null, tipo: p.tipo || null, used: {}, tags: {}, diffs: null }).forEach(function (q) {
+    var k = q.tag || q.id; if (!seen[k]) { seen[k] = 1; res.available++; } if (q.diff >= p.dmin && q.diff <= p.dmax && !band[k]) { band[k] = 1; res.inBand++; }
+  });
+  res.ok = res.available >= need; res.varied = res.available >= rec;
+  if (!res.ok) { res.reason = 'capienza'; res.message = 'Con le tue impostazioni (protezione spoiler e controllo fumetti) ci sono ' + res.available + ' concetti disponibili per questo livello, ne servono almeno ' + need + '. Il livello non parte: per giocarlo modifica la protezione spoiler nelle Impostazioni del Quiz.'; }
+  else if (!res.varied) res.message = 'Concetti disponibili: ' + res.available + ' (consigliati ' + rec + '): rigiocando potresti incontrare gli stessi concetti.';
+  else if (res.inBand < need) res.message = 'Nella fascia di difficoltà del livello ci sono ' + res.inBand + ' concetti: per completare le ' + need + ' domande la fascia si allarga.';
+  return res;
+}
+var LAST_CAP = null;
 function startLevel(id) {
   var f = findLevel(id); if (!f || !levelState(f.w, f.l).unlocked) return null;
-  var g = newGame({ mode: 'campagna', n: f.l.n, cats: f.l.pool.cats }); g.lvl = { id: f.l.id, w: f.w.id, dmin: f.l.pool.dmin, dmax: f.l.pool.dmax }; save(); return g;
+  var cap = levelCapacity(id); LAST_CAP = cap; if (!cap || !cap.ok) return null;
+  var p = f.l.pool, g = newGame({ mode: 'campagna', n: f.l.n, cats: p.cats, fmt: p.fmt, tipo: p.tipo }); g.lvl = { id: f.l.id, w: f.w.id, dmin: p.dmin, dmax: p.dmax }; save(); return g;
+}
+/* Q4: registro permanente dei completamenti di Campagna, marcatori `cp:<idLivello>` nel registro v2 (una tantum, idempotente, mai rimossi).
+   Nessun XP, nessuna ricompensa, nessun credito: sono solo dati per l'assegnazione retroattiva dei trofei prevista in Q6 (D-Q4-3). */
+function cpAward(items) {
+  try { if (CFG.q4award) return CFG.q4award(items); if (typeof window !== 'undefined' && window.tvaQuiz2 && window.tvaQuiz2.award) return window.tvaQuiz2.award(items); } catch (e) { }
+  return null;
+}
+function cpRecord(id, ts) { return cpAward([{ key: 'cp:' + id, val: { ts: ts > 0 ? Math.floor(ts) : 0 } }]); }
+/* Registrazione retroattiva: i livelli già superati (stelle ≥ 1) vengono marcati una volta sola; `rt:1` = registrati a posteriori. Non tocca ST. */
+var _cpDone = false;
+function cpSync(force) {
+  if (!CAMP || !ST || (_cpDone && !force)) return null; _cpDone = true; var items = [];
+  Object.keys(ST.campaign.levels).forEach(function (id) { var r = ST.campaign.levels[id]; if (r && r.stars >= 1 && findLevel(id)) items.push({ key: 'cp:' + id, val: { ts: r.first > 0 ? Math.floor(r.first) : 0, rt: 1 } }); });
+  return items.length ? cpAward(items) : null;
 }
 /* ---------- Prove Supreme: sfide cognitive (nessun combattimento) ---------- */
 var TRIAL_KINDS = ['cronologia', 'memoria', 'collegamenti', 'cerebro', 'ultimatum', 'continuity', 'paradosso', 'identita', 'giudizio'];
@@ -2550,6 +3430,7 @@ function levelApply(g) {
   rec.plays++; rec.best = Math.max(rec.best, g.pts); if (st > rec.stars) rec.stars = st; if (st >= 1 && !rec.first) rec.first = CFG.now();
   var out = { levelId: l.id, world: f.w.id, stars: st, prevStars: prev, firstClear: prev === 0 && st >= 1, improved: st > prev, rewards: [], worldCleared: false, bossUnlocked: false, nextLevel: null, nextWorldUnlocked: null };
   if (out.firstClear && !l.optional) ST.stats.levelsCleared++;
+  if (out.firstClear) { try { cpRecord(l.id, rec.first); } catch (eq) { } }   /* Q4: marcatore permanente del primo completamento */
   if (st >= 1) claim(l.reward, out.rewards);
   if (!wasCleared && requiredPassed(f.w)) { out.worldCleared = true; claim(f.w.reward, out.rewards); }
   out.bossUnlocked = bossState(f.w).unlocked && !(ST.campaign.bosses[f.w.boss.id] || {}).defeated;
@@ -2626,7 +3507,7 @@ function configure(o) { Object.keys(o).forEach(function (k) { CFG[k] = o[k]; });
 function summary(g) {
   var by = {}; g.qs.forEach(function (q, i) { var a = g.answers[i]; if (!a) return; var e = by[q.cat] || (by[q.cat] = { a: 0, c: 0 }); e.a++; if (a.ok) e.c++; }); return by;
 }
-return { extendPool: extendPool, Q3: Q3, q3neutral: q3neutral, factExtra: factExtra, topicPlan: topicPlan, fbStats: fbStats, fbReset: fbReset, TPSHARE: TPSHARE, TPKEYS: TPKEYS, trialAdvance: trialAdvance, TRIAL_PASS: TRIAL_PASS, TRIAL_KINDS: TRIAL_KINDS, trialCur: trialCur, trialSubmit: trialSubmit, trialSummary: trialSummary, trialMedal: trialMedal, blitzStart: blitzStart, blitzPause: blitzPause, blitzResume: blitzResume, blitzLeft: blitzLeft, blitzAnswer: blitzAnswer, blitzCh: blitzCh, blitzNext: blitzNext, finishTrial: finishTrial, VERSION: ENGINE_VERSION, CATS: CATS, DIFFS: DIFFS, MODES: MODES, ACH: ACH, DAILY: DAILY, CFG: CFG, fnv: fnv, rng: rng, seedOf: seedOf, norm: norm, load: load, pool: pool, getQ: getQ, poolStats: poolStats, init: init, save: save, state: state, reset: reset, sanitize: sanitize, newGame: newGame, nextQuestion: nextQuestion, answer: answer, advance: advance, finish: finish, lifeline: lifeline, spin: spin, check: check, cpuAnswers: cpuAnswers, validInstance: validInstance, qHash: qHash, startDaily: startDaily, dailyFor: dailyFor, loadCampaign: loadCampaign, rewards: rewards, campaignView: campaignView, startLevel: startLevel, startBoss: startBoss, bossDef: bossDef, findLevel: findLevel, totalStars: totalStars, medalFor: medalFor, streak: streak, addDays: addDays, wheelCats: wheelCats, duelCreate: duelCreate, duelCode: duelCode, duelParse: duelParse, duelImport: duelImport, duelStart: duelStart, legacy: legacy, legacyDuel: legacyDuel, flag: flag, report: report, reportsText: reportsText, loadFacts: loadFacts, facts: facts, factMeta: function () { return FACTMETA; }, profiles: profiles, rels: function () { return RELS; }, VSLAB: VSLAB, MCSHAPED: MCSHAPED, review: review, resume: resume, abandon: abandon, configure: configure, summary: summary, missionEligible: missionEligible, skillOf: skillOf, pickOne: pickOne, catOf: catOf, STORE_KEY: STORE_KEY };
+return { levelCapacity: levelCapacity, lastCap: function () { return LAST_CAP; }, cpSync: cpSync, cpRecord: cpRecord, worldStarsLegacy: worldStarsLegacy, extendPool: extendPool, Q3: Q3, q3neutral: q3neutral, factExtra: factExtra, topicPlan: topicPlan, fbStats: fbStats, fbReset: fbReset, TPSHARE: TPSHARE, TPKEYS: TPKEYS, trialAdvance: trialAdvance, TRIAL_PASS: TRIAL_PASS, TRIAL_KINDS: TRIAL_KINDS, trialCur: trialCur, trialSubmit: trialSubmit, trialSummary: trialSummary, trialMedal: trialMedal, blitzStart: blitzStart, blitzPause: blitzPause, blitzResume: blitzResume, blitzLeft: blitzLeft, blitzAnswer: blitzAnswer, blitzCh: blitzCh, blitzNext: blitzNext, finishTrial: finishTrial, VERSION: ENGINE_VERSION, CATS: CATS, DIFFS: DIFFS, MODES: MODES, ACH: ACH, DAILY: DAILY, CFG: CFG, fnv: fnv, rng: rng, seedOf: seedOf, norm: norm, load: load, pool: pool, getQ: getQ, poolStats: poolStats, init: init, save: save, state: state, reset: reset, sanitize: sanitize, newGame: newGame, nextQuestion: nextQuestion, answer: answer, advance: advance, finish: finish, lifeline: lifeline, spin: spin, check: check, cpuAnswers: cpuAnswers, validInstance: validInstance, qHash: qHash, startDaily: startDaily, dailyFor: dailyFor, loadCampaign: loadCampaign, rewards: rewards, campaignView: campaignView, startLevel: startLevel, startBoss: startBoss, bossDef: bossDef, findLevel: findLevel, totalStars: totalStars, medalFor: medalFor, streak: streak, addDays: addDays, wheelCats: wheelCats, duelCreate: duelCreate, duelCode: duelCode, duelParse: duelParse, duelImport: duelImport, duelStart: duelStart, legacy: legacy, legacyDuel: legacyDuel, flag: flag, report: report, reportsText: reportsText, loadFacts: loadFacts, facts: facts, factMeta: function () { return FACTMETA; }, profiles: profiles, rels: function () { return RELS; }, VSLAB: VSLAB, MCSHAPED: MCSHAPED, review: review, resume: resume, abandon: abandon, configure: configure, summary: summary, missionEligible: missionEligible, skillOf: skillOf, pickOne: pickOne, catOf: catOf, STORE_KEY: STORE_KEY };
 });
 </script><script>(function () {
 'use strict';
@@ -3131,6 +4012,7 @@ function question(g, q) {
 }
 
 /* ---- campagna ---- */
+var FMTLAB = { who: 'indizi', ord: 'ordinamento', odd: 'intruso', match: 'associazione', fill: 'completa', num: 'numerico', mc: 'scelta multipla', tf: 'vero/falso', tl: 'linea del tempo', 'false': 'falsa' }, TIPOLAB = { artefatti: 'personaggi, poteri e artefatti', eventi: 'ricostruzione degli eventi', universo: 'identificazione dell’universo', varianti: 'varianti', citazioni: 'citazioni e scene' };
 function accentOf(w) { return w.cat === 'mix' ? '#d2b184' : color(w.cat); }
 function campTotals(v) { return v.reduce(function (a, w) { a.s += w.stars; a.m += w.maxStars; return a; }, { s: 0, m: 0 }); }
 function campScreen() {
@@ -3146,7 +4028,7 @@ function worldScreen() {
   var v = E.campaignView(), w = v.filter(function (x) { return x.id === cur.w; })[0]; if (!w) { go('camp'); return; }
   var t = campTotals(v), ac = accentOf(w), req = w.levels.filter(function (l) { return !l.optional; }), opt = w.levels.filter(function (l) { return l.optional; }), STEP = 98, H = (req.length + 1) * STEP + 40, W = 360, pos = {};
   req.forEach(function (l, i) { pos[l.id] = { x: i % 2 ? 252 : 108, y: H - 62 - i * STEP }; });
-  opt.forEach(function (l) { var a = pos[l.after]; pos[l.id] = { x: a.x < 180 ? 300 : 60, y: a.y - STEP / 2 }; });
+  var optN = {}; opt.forEach(function (l) { var a = pos[l.after], k = optN[l.after] = (optN[l.after] || 0) + 1; pos[l.id] = { x: a.x < 180 ? 318 : 42, y: a.y + (k === 1 ? -STEP / 2 : STEP / 2) }; });   /* Q4: fino a due percorsi opzionali per livello (il secondo sotto); x spostata verso il bordo (era 300/60) per non toccare i nodi della catena principale */
   var bossPos = { x: 180, y: 58 };
   var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'mapsvg', 'aria-hidden': 'true', preserveAspectRatio: 'xMidYMid meet' });
   function seg(a, b) { var m = (a.y + b.y) / 2; return 'M' + a.x + ' ' + a.y + ' C' + a.x + ' ' + m + ' ' + b.x + ' ' + m + ' ' + b.x + ' ' + b.y; }
@@ -3159,8 +4041,8 @@ function worldScreen() {
   function place(el, p) { el.style.left = (100 * p.x / W) + '%'; el.style.top = (100 * p.y / H) + '%'; }
   function starsTxt(n) { return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n); }
   w.levels.forEach(function (l, i) {
-    var idx = l.optional ? 'S' : String(req.indexOf(l) + 1), cls = 'node' + (l.optional ? ' opt' : '') + (l.stars ? ' done' : l.unlocked ? ' cur' : ' lock');
-    var b = h('button', { type: 'button', class: cls, id: 'lvl-' + l.id, 'data-id': l.id, 'aria-label': (l.optional ? 'Percorso segreto: ' : 'Livello ' + idx + ': ') + l.name + '. ' + (l.stars ? l.stars + ' stelle su 3' : l.unlocked ? 'da giocare' : 'bloccato'), onclick: function () { select(l.id); } }, [h('span', { class: 'ni', 'aria-hidden': 'true' }, [l.stars ? (l.optional ? '★' : '✓') : l.unlocked ? idx : '🔒']), h('span', { class: 'nl', 'aria-hidden': 'true' }, [l.stars ? starsTxt(l.stars) : l.name.length > 14 ? l.name.slice(0, 13) + '…' : l.name])]);
+    var idx = l.optional ? (l.q4 ? '+' : 'S') : String(req.indexOf(l) + 1), cls = 'node' + (l.optional ? ' opt ' + (pos[l.id].x > 180 ? 'oR' : 'oL') + (pos[l.id].y > pos[l.after].y ? ' oT' : '') : '') + (l.stars ? ' done' : l.unlocked ? ' cur' : ' lock');
+    var b = h('button', { type: 'button', class: cls, id: 'lvl-' + l.id, 'data-id': l.id, 'aria-label': (l.optional ? (l.q4 ? 'Percorso opzionale: ' : 'Percorso segreto: ') : 'Livello ' + idx + ': ') + l.name + '. ' + (l.stars ? l.stars + ' stelle su 3' : l.unlocked ? 'da giocare' : 'bloccato'), onclick: function () { select(l.id); } }, [h('span', { class: 'ni', 'aria-hidden': 'true' }, [l.stars ? (l.optional ? '★' : '✓') : l.unlocked ? idx : '🔒']), h('span', { class: 'nl', 'aria-hidden': 'true' }, [l.stars ? starsTxt(l.stars) : (l.optional ? (l.name.length > 10 ? l.name.slice(0, 9) + '…' : l.name) : (l.name.length > 14 ? l.name.slice(0, 13) + '…' : l.name))])]);
     place(b, pos[l.id]); map.appendChild(b); nodes[l.id] = b;
   });
   var bb = h('button', { type: 'button', class: 'node boss' + (w.boss.defeated ? ' done' : w.boss.unlocked ? ' cur' : ' lock'), id: 'node-boss', 'aria-label': 'Prova Suprema: ' + w.boss.name + '. ' + (w.boss.defeated ? 'superata' : w.boss.unlocked ? 'pronta' : 'bloccata'), onclick: function () { select('boss'); } }, [bossSvg(w.cat, 70), h('span', { class: 'nl', 'aria-hidden': 'true' }, [w.boss.defeated ? '✓ superata' : w.boss.unlocked ? 'PROVA' : '🔒 ' + w.boss.name.slice(0, 16)])]);
@@ -3174,18 +4056,19 @@ function worldScreen() {
     Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle('sel', k === id); nodes[k].setAttribute('aria-pressed', k === id ? 'true' : 'false'); }); cur.sel = id; sheet.textContent = '';
     var resume = E.resume(), warn = resume ? h('p', { class: 'srcl err', id: 'replaceWarn' }, ['Hai una partita in corso (' + E.MODES[resume.mode] + '): iniziare questa la sostituirà.']) : null;
     if (id === 'boss') {
-      var bs = w.boss, why = !w.unlocked ? 'Mondo bloccato.' : !w.cleared ? 'Supera tutti i livelli del mondo.' : bs.stars < bs.needStars ? 'Servono ' + bs.needStars + ' ★ in questo mondo (ne hai ' + bs.stars + '). Rigioca i livelli per migliorare le stelle.' : null;
+      var bs = w.boss, why = !w.unlocked ? 'Mondo bloccato.' : !w.cleared ? 'Supera tutti i livelli del mondo.' : bs.stars < bs.needStars ? 'Servono ' + bs.needStars + ' ★ nei livelli base di questo mondo, esclusi i percorsi opzionali nuovi (ne hai ' + bs.stars + '). Rigioca i livelli per migliorare le stelle.' : null;
       sheet.appendChild(h('div', {}, [h('div', { class: 'kicker', style: 'color:#ff9a5a' }, ['Prova Suprema · ' + TKLAB[bs.kind]]), h('h3', {}, [bs.name]), h('p', { class: 'srcl' }, [bs.desc]), h('div', { class: 'srcl' }, ['Tentativi: ' + bs.tries + (bs.best ? ' · record: ' + bs.best + '/100' : '') + (bs.medal ? ' · medaglia: ' + bs.medal : '') + (bs.legendUnlocked ? ' · Leggenda sbloccata' : '')]), why ? h('p', { class: 'srcl err', id: 'sheetWhy' }, [why]) : warn, h('button', { type: 'button', class: 'btn pri', id: 'btnBossInfo', disabled: !!why, onclick: function () { go('bossintro', { w: w.id }); } }, [bs.defeated ? 'Rigioca la Prova' : 'Vedi la Prova'])]));
       return;
     }
-    var l = w.levels.filter(function (x) { return x.id === id; })[0], why2 = l.unlocked ? null : reasonFor(l), pc = l.pool, best = l.stars ? 'Migliore: ' + starsTxt(l.stars) + ' · ' + l.best + ' pt · giocato ' + l.plays + '×' : 'Mai giocato';
-    sheet.appendChild(h('div', {}, [h('div', { class: 'kicker', style: 'color:' + ac }, [(l.optional ? 'Percorso segreto' : 'Livello ' + (req.indexOf(l) + 1)) + ' · ' + w.name]), h('h3', {}, [l.name]), h('p', { class: 'srcl' }, [l.n + ' domande · difficoltà ' + E.DIFFS[pc.dmin] + (pc.dmax > pc.dmin ? ' → ' + E.DIFFS[pc.dmax] : '') + ' · 8/10 = ★, 9/10 = ★★, 10/10 = ★★★']), h('div', { class: 'srcl' }, [best]), l.reward ? h('div', { class: 'srcl' }, ['Ricompensa estetica: ' + l.reward.name]) : null,
-      why2 ? h('p', { class: 'srcl err', id: 'sheetWhy' }, [why2]) : warn, h('button', { type: 'button', class: 'btn pri', id: 'btnEnter', disabled: !!why2, onclick: function () { if (E.startLevel(l.id)) go('play'); } }, [l.stars ? 'Rigioca' : 'Entra'])]));
+    var l = w.levels.filter(function (x) { return x.id === id; })[0], cap = l.unlocked ? E.levelCapacity(l.id) : null, why2 = l.unlocked ? (cap && !cap.ok ? cap.message : null) : reasonFor(l), pc = l.pool, best = l.stars ? 'Migliore: ' + starsTxt(l.stars) + ' · ' + l.best + ' pt · giocato ' + l.plays + '×' : 'Mai giocato';
+    sheet.appendChild(h('div', {}, [h('div', { class: 'kicker', style: 'color:' + ac }, [(l.optional ? (l.q4 ? 'Percorso opzionale' : 'Percorso segreto') : 'Livello ' + (req.indexOf(l) + 1)) + ' · ' + w.name]), h('h3', {}, [l.name]), h('p', { class: 'srcl' }, [l.n + ' domande · difficoltà ' + E.DIFFS[pc.dmin] + (pc.dmax > pc.dmin ? ' → ' + E.DIFFS[pc.dmax] : '') + ' · 8/10 = ★, 9/10 = ★★, 10/10 = ★★★']), h('div', { class: 'srcl' }, [best]), (pc.fmt || pc.tipo) ? h('div', { class: 'srcl', id: 'lvlFilter' }, ['Selezione: ' + (pc.fmt ? 'formato ' + pc.fmt.map(function (t) { return FMTLAB[t] || t; }).join(', ') : 'tipologia ' + (TIPOLAB[pc.tipo] || pc.tipo))]) : null, (cap && cap.ok && cap.message) ? h('div', { class: 'srcl', id: 'lvlCap' }, [cap.message]) : null, l.reward ? h('div', { class: 'srcl' }, ['Ricompensa estetica: ' + l.reward.name]) : null,
+      why2 ? h('p', { class: 'srcl err', id: 'sheetWhy' }, [why2]) : warn, h('button', { type: 'button', class: 'btn pri', id: 'btnEnter', disabled: !!why2, onclick: function () { if (E.startLevel(l.id)) go('play'); else select(l.id); } }, [l.stars ? 'Rigioca' : 'Entra'])]));
   }
   var first = req.filter(function (l) { return l.unlocked && l.stars === 0; })[0] || (w.boss.unlocked && !w.boss.defeated ? null : req[req.length - 1]);
   var start = cur.sel || (first ? first.id : (w.boss.unlocked ? 'boss' : req[0].id));
   shell([h('div', { class: 'row' }, [h('button', { type: 'button', class: 'iconbtn', id: 'btnBack', 'aria-label': 'Torna ai mondi', onclick: function () { go('camp'); } }, ['←']), h('div', { class: 'sp' }, [h('div', { class: 'kicker', style: 'color:' + ac }, ['Mondo']), h('h2', {}, [w.name])]), h('span', { class: 'chip on' }, ['★ ' + w.stars + '/' + w.maxStars])]), h('p', { class: 'srcl' }, [w.tagline + (w.reward ? ' · Completa tutti i livelli per il titolo «' + w.reward.name + '»' + (w.rewardClaimed ? ' (ottenuto)' : '') : '')]), map, sheet], ac, { cls: 'world' });
-  select(start); var el = nodes[start]; if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'center', behavior: 'auto' }); } catch (e) { } }
+  select(start); if (Q3M && !Q3M.state.ready && !Q3M.state.error) Q3M.whenReady(function () { if (cur.screen === 'world' && cur.w === w.id) { var s2 = document.getElementById('sheet'); if (s2 && cur.sel) select(cur.sel); } });
+  var el = nodes[start]; if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'center', behavior: 'auto' }); } catch (e) { } }
 }
 
 /* ---- Prove Supreme: prove cognitive (memoria, logica, cultura), nessun combattimento ---- */
@@ -3369,7 +4252,7 @@ function rewardInfo(id) {
 function correctText(q) { return answerText(q); }
 function defeatSvg() { return svgEl('svg', { viewBox: '0 0 150 150', width: 150, height: 150, role: 'img', 'aria-label': 'Sigillo spezzato', fill: 'none', stroke: '#7d8aa6', 'stroke-width': 3 }, [svgEl('circle', { cx: 75, cy: 75, r: 56, fill: '#1a1d26' }), svgEl('circle', { cx: 75, cy: 75, r: 42, 'stroke-dasharray': '3 6' }), svgEl('path', { d: 'M60 40l22 30-18 14 24 28', stroke: '#c9d2e3' })]); }
 function retry(g) {
-  if (g.mode === 'campagna' && g.lvl) { if (E.startLevel(g.lvl.id)) go('play'); return; } if (g.mode === 'boss') { cur.tr = null; if (E.startBoss(g.boss.w, { legend: g.trial.legend, untimed: g.trial.untimed, variant: null })) go('play'); return; }
+  if (g.mode === 'campagna' && g.lvl) { if (E.startLevel(g.lvl.id)) go('play'); else go('world', { w: g.lvl.w, sel: g.lvl.id }); return; } if (g.mode === 'boss') { cur.tr = null; if (E.startBoss(g.boss.w, { legend: g.trial.legend, untimed: g.trial.untimed, variant: null })) go('play'); return; }
   E.newGame({ mode: g.mode, n: g.n, cats: g.cats, diff: g.diff, cpuLevel: g.cpu ? g.cpu.level : null }); go('play');
 }
 function result() {
@@ -3403,7 +4286,7 @@ function result() {
   var by = E.summary(g); kids.push(h('div', { class: 'card' }, [h('div', { class: 'kicker' }, ['Per categoria'])].concat(Object.keys(by).map(function (c) { return statRow(E.catOf(c).name, by[c].c, by[c].a, color(c)); }))));
   if (wrong.length) kids.push(h('details', { class: 'card', id: 'learn', open: win && wrong.length > 2 ? null : true }, [h('summary', {}, [(win ? 'Da ripassare' : 'Cosa hai imparato') + ' (' + Math.min(5, wrong.length) + ')'])].concat(wrong.slice(0, 5).map(function (q) { return h('div', { class: 'learn' }, [h('div', { class: 'srcl' }, [E.catOf(q.cat).name]), h('div', {}, [q.t === 'who' ? 'Chi è? «' + q.clues[0] + '»' : q.q]), h('div', { style: 'color:var(--good);font-weight:700' }, ['Risposta: ' + correctText(q)]), h('div', { class: 'srcl' }, [q.ex])]); }))));
   var wr = E.review(10), btns = [];
-  if (camp && !isBoss) { if (win && camp.nextLevel) btns.push(h('button', { type: 'button', class: 'btn pri', id: 'btnNextLevel', onclick: function () { if (E.startLevel(camp.nextLevel)) go('play'); } }, ['Prossimo livello'])); if (win && camp.bossUnlocked) btns.push(h('button', { type: 'button', class: 'btn pri', id: 'btnToBoss', onclick: function () { go('bossintro', { w: camp.world }); } }, ['Affronta il boss'])); }
+  if (camp && !isBoss) { if (win && camp.nextLevel) btns.push(h('button', { type: 'button', class: 'btn pri', id: 'btnNextLevel', onclick: function () { if (E.startLevel(camp.nextLevel)) go('play'); else go('world', { w: g.lvl ? g.lvl.w : camp.world, sel: camp.nextLevel }); } }, ['Prossimo livello'])); if (win && camp.bossUnlocked) btns.push(h('button', { type: 'button', class: 'btn pri', id: 'btnToBoss', onclick: function () { go('bossintro', { w: camp.world }); } }, ['Affronta il boss'])); }
   if (g.mode !== 'duello' && g.mode !== 'giornaliera') btns.push(h('button', { type: 'button', class: 'btn' + (win && btns.length ? '' : ' pri'), id: 'btnRetry', onclick: function () { retry(g); } }, [isBoss ? (win ? 'Rigioca il boss' : 'Rivincita') : g.lvl ? (win ? 'Rigioca il livello' : 'Riprova il livello') : 'Rigioca']));
   if (camp) btns.push(h('button', { type: 'button', class: 'btn', id: 'btnMap', onclick: function () { go('world', { w: camp.world }); } }, ['Mappa del mondo']));
   btns.push(h('div', { class: 'row' }, [h('button', { type: 'button', class: 'btn half', id: 'btnReview', disabled: wr.length < 3, onclick: function () { E.newGame({ mode: 'allenamento', n: Math.min(10, wr.length), qs: wr.slice(0, 10) }); go('play'); } }, ['Ripassa errori (' + wr.length + ')']), h('button', { type: 'button', class: 'btn half' + (camp || btns.length ? '' : ' pri'), id: 'btnAgain', onclick: function () { go('home'); } }, ['Torna al menu'])]));

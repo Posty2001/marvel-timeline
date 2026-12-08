@@ -95,7 +95,7 @@ Lettura: i livelli «indizi» (`who`) e quelli su formati derivati **non hanno c
 - Catena: ogni nuovo livello si sblocca con **≥1 stella nel livello indicato in `after`** (tabella), mai prima del mondo; nessun principale dipende da un opzionale (**nessun livello nuovo obbligatorio**, `requiredPassed` invariato).
 - Difficoltà: fasce 2–4 per i tematici, 1–4 per i formati con pochi concetti, **solo 4 (Leggenda)** per l'ultimo opzionale di mondo; i principali restano la scala 1–2 → 3–4.
 - Mondi: soglie cumulative 0/3/6/10/14/18/22/26/45 **invariate** (D-Q4-1).
-- Tempo (ipotesi Q0, 4 min/livello): +180 min → ≈468 min totali (~8 h); durata non misurata su giocatori reali.
+- Tempo (ipotesi Q0, 4 min/livello): 37 livelli nuovi × 4 min = **148 min aggiuntivi** (correzione d'audit 08/12: non 180); è un'ipotesi di calcolo, **non una durata misurata** su giocatori reali.
 
 ### 4.4 Boss
 Invariati: stessi 9 boss, soglia 70, medaglie 70/85/95, Leggenda, record cronometrato/libero. Unica regola toccata (se approvata D-Q4-1): il requisito `needStars` continua a contare **le stelle dei 53 livelli esistenti**, così il cancello di ogni boss è identico a oggi. Niente da anticipare di Q5.
@@ -114,7 +114,7 @@ Preservate: 9 titoli di mondo, 8 medaglie segrete, medaglie boss/Leggenda, ricom
 - Concetti per mondo (distinti): MCU 2.574 · Fumetti 582 · Spider 912 · X-Men 1.074 · Avengers 326 · Multiverso 892 · Non-MCU 701 · Animazione 551. **Avengers e Fumetti sono i mondi più sottili**: per questo ai loro livelli tematici si usano i formati «completa»/«numerico» e la fascia Leggenda (≥42 concetti).
 - 5.031 concetti giocabili distinti complessivi e 557 profili: i profili alimentano i livelli «indizi» (MCU 281, X-Men 107, Spider 80, Animazione 63, Non-MCU 57); il catalogo Q2 non viene toccato né esteso. Nessuna nuova domanda.
 - Formati Q3: usati come **filtro del livello** (indizi, ordinamento, intruso, associazione, completa, numerico); tipologie: artefatti, eventi, universo, varianti. Vero/falso resta attenuato come in Q3. Citazioni (X-Men 18 concetti moderato) **non** usate: sotto il consigliato.
-- Ripetizione: l'anti-ripetizione per concetto e il peso dei già visti di Q3 restano; rigiocare un livello propone concetti diversi finché il pool del livello lo consente (min 29 concetti moderati → circa 3 partite diverse senza ripetere nel caso peggiore).
+- Ripetizione: l'anti-ripetizione per concetto e il peso dei già visti di Q3 restano; rigiocare un livello propone concetti diversi finché il pool del livello lo consente. **Correzione (audit, 08/12):** nei pool più piccoli (min 29 concetti con spoiler moderato) NON si garantisce alcun numero di partite senza ripetizioni: oltre la prima partita i concetti possono tornare; la capienza è dichiarata in scheda (consigliati 20, minimo 10).
 
 ## 6. Compatibilità
 | Area | Esito del progetto |

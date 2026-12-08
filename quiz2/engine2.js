@@ -76,6 +76,7 @@
       var ma = maestriaAfter(m[km], ok, t); items.push({ key: km, mem: ma }); m[km] = ma;
       Q2.award(items, t);
     };
+    E.CFG.q3ready = function () { return !!(state.ready || state.error); };   /* Q4: i livelli con filtri di formato/tipologia attendono il catalogo esteso (o il suo errore dichiarato) */
     function ping() { waiters.splice(0).forEach(function (f) { try { f(state); } catch (e) { } }); }
     function load() {
       if (state.ready || state.loading) return Promise.resolve(state); state.loading = true;
