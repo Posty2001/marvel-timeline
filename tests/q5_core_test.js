@@ -206,7 +206,7 @@ const hashFile = f => crypto.createHash('sha256').update(fs.readFileSync(path.jo
       chk('A7 «' + kind + '»: l\'atto 3 si costruisce con la nuova logica anche senza `centerSeq` nel salvataggio vecchio, e la partita si conclude', !!c2 && c2.act === 2);
     }
     const st = mkStorage(); const a = fresh(ENG_NEW, { store: st, seed: 17 }); seedAll(a.E); const g1 = a.E.startBoss(colw.id, {}); a.E.trialCur(g1); a.E.trialSubmit(g1, {}, 0); a.E.trialAdvance(g1); const seq1 = JSON.stringify(g1.trial.centerSeq); a.E.save();
-    const b = fresh(ENG_NEW, { store: st, seed: 17 }); const g2 = b.E.resume(); chk('A7 partita q5 salvata e ricaricata: `centerSeq` conservata (6 centri dopo 2 atti) e contenuti identici', !!g2 && JSON.stringify(g2.trial.centerSeq) === seq1 && g2.trial.centerSeq.length === 6, seq1);
+    const b = fresh(ENG_NEW, { store: st, seed: 17 }); const g2 = b.E.resume(); chk('A7 partita salvata e ricaricata: `centerSeq` conservata (Q6: i 3 atti sono già costruiti all\'avvio → 9 centri) e contenuti identici', !!g2 && JSON.stringify(g2.trial.centerSeq) === seq1 && g2.trial.centerSeq.length === 9, seq1);
   }
   // ================= Nuclei protetti e catalogo Q2 =================
   { const H = { 'quiz2/core.js': null, 'missioni2/core.js': null }; Object.keys(H).forEach(f => { const base = cp.execSync('git show ' + BASE_COMMIT + ':' + f, { cwd: ROOT, maxBuffer: 1 << 28 }); H[f] = crypto.createHash('sha256').update(base).digest('hex').slice(0, 16) === hashFile(f); });

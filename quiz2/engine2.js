@@ -74,7 +74,12 @@
       var ks = keyOf('sr', q.tag || q.id), km = keyOf('ma', q.cat);
       if (g.mode === 'allenamento' || g.review) { var e = srsAfter(m[ks], ok, t); items.push({ key: ks, mem: e }); m[ks] = e; }
       var ma = maestriaAfter(m[km], ok, t); items.push({ key: km, mem: ma }); m[km] = ma;
+      /* Q6: Punti Carriera (concetto nuovo / padronanza / errore consolidato) e precisione per categoria, nella STESSA scrittura. Mai blocca il gioco; nessun XP TVA. */
+      try { var C = deps.carriera || root.tvaCarriera; if (C && C.answerPlan && Q2.load) { var cs = Q2.load(), core = { led: cs && cs.led || {}, mem: cs && cs.mem || m };
+        var qp = C.answerPlan({ tag: q.tag || q.id, cat: q.cat, diff: q.diff, ok: !!ok, now: t, eligible: !!(Q2.eligible && Q2.eligible(g.mode, g.n, { review: !!g.review })) }, core);
+        qp.forEach(function (x) { items.push(x); if (x.mem) m[x.key] = x.mem; }); } } catch (e6) { }
       Q2.award(items, t);
+      try { if (E.CFG.q6after) E.CFG.q6after(g, q, ok); } catch (e7) { }
     };
     /* Q5: profili Q2 a cinque indizi per Cerebro (Prove Supreme). Validazione STRUTTURALE e deterministica; la coerenza semantica dei distrattori non è verificabile in automatico e i profili
        restano «indicata». Nessun campo `spoil` nel catalogo Q2: il dato mancante NON equivale a «senza spoiler». Con «già visti» i profili Q2 sono ESCLUSI; con «moderato» sono ammessi come

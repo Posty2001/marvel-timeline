@@ -1,0 +1,1008 @@
+{
+ "generato": "motore reale + registro reale; dati sintetici",
+ "quick": false,
+ "scenari": [
+  {
+   "piano": "casual",
+   "precisione": 0.5,
+   "giorni": 60,
+   "partite": 60,
+   "risposte": 600,
+   "pc_finali": 624,
+   "grado": "Ricercatore dell’Archivio",
+   "giorni_per_grado": {
+    "indicative": [
+     5,
+     15,
+     30,
+     50,
+     null,
+     null,
+     null,
+     null
+    ],
+    "dimezzate": [
+     5,
+     10,
+     15,
+     30,
+     45,
+     null,
+     null,
+     null
+    ],
+    "aumentate": [
+     5,
+     15,
+     40,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "trofei": 5,
+   "registro_kb": 23,
+   "chiavi_led": 385,
+   "costo_risposta_ms_medio": 2.69,
+   "costo_risposta_ms_max": 19,
+   "serie": [
+    {
+     "giorno": 5,
+     "pc": 43,
+     "grado": 1,
+     "concetti": 21,
+     "padroneggiati": 0,
+     "errori": 0,
+     "trofei": 1
+    },
+    {
+     "giorno": 10,
+     "pc": 94,
+     "grado": 1,
+     "concetti": 42,
+     "padroneggiati": 0,
+     "errori": 1,
+     "trofei": 3
+    },
+    {
+     "giorno": 15,
+     "pc": 157,
+     "grado": 2,
+     "concetti": 69,
+     "padroneggiati": 0,
+     "errori": 2,
+     "trofei": 3
+    },
+    {
+     "giorno": 20,
+     "pc": 209,
+     "grado": 2,
+     "concetti": 92,
+     "padroneggiati": 0,
+     "errori": 2,
+     "trofei": 3
+    },
+    {
+     "giorno": 25,
+     "pc": 248,
+     "grado": 2,
+     "concetti": 112,
+     "padroneggiati": 0,
+     "errori": 2,
+     "trofei": 4
+    },
+    {
+     "giorno": 30,
+     "pc": 291,
+     "grado": 3,
+     "concetti": 135,
+     "padroneggiati": 0,
+     "errori": 2,
+     "trofei": 4
+    },
+    {
+     "giorno": 35,
+     "pc": 353,
+     "grado": 3,
+     "concetti": 163,
+     "padroneggiati": 0,
+     "errori": 4,
+     "trofei": 4
+    },
+    {
+     "giorno": 40,
+     "pc": 407,
+     "grado": 3,
+     "concetti": 187,
+     "padroneggiati": 3,
+     "errori": 8,
+     "trofei": 4
+    },
+    {
+     "giorno": 45,
+     "pc": 445,
+     "grado": 3,
+     "concetti": 207,
+     "padroneggiati": 4,
+     "errori": 8,
+     "trofei": 4
+    },
+    {
+     "giorno": 50,
+     "pc": 505,
+     "grado": 4,
+     "concetti": 233,
+     "padroneggiati": 5,
+     "errori": 10,
+     "trofei": 4
+    },
+    {
+     "giorno": 55,
+     "pc": 568,
+     "grado": 4,
+     "concetti": 260,
+     "padroneggiati": 5,
+     "errori": 12,
+     "trofei": 5
+    },
+    {
+     "giorno": 60,
+     "pc": 624,
+     "grado": 4,
+     "concetti": 282,
+     "padroneggiati": 6,
+     "errori": 16,
+     "trofei": 5
+    }
+   ]
+  },
+  {
+   "piano": "casual",
+   "precisione": 0.7,
+   "giorni": 60,
+   "partite": 60,
+   "risposte": 600,
+   "pc_finali": 845,
+   "grado": "Ricercatore dell’Archivio",
+   "giorni_per_grado": {
+    "indicative": [
+     5,
+     10,
+     20,
+     35,
+     null,
+     null,
+     null,
+     null
+    ],
+    "dimezzate": [
+     5,
+     5,
+     10,
+     20,
+     30,
+     55,
+     null,
+     null
+    ],
+    "aumentate": [
+     5,
+     15,
+     30,
+     55,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "trofei": 8,
+   "registro_kb": 23,
+   "chiavi_led": 500,
+   "costo_risposta_ms_medio": 2.75,
+   "costo_risposta_ms_max": 12,
+   "serie": [
+    {
+     "giorno": 5,
+     "pc": 80,
+     "grado": 1,
+     "concetti": 37,
+     "padroneggiati": 0,
+     "errori": 0,
+     "trofei": 1
+    },
+    {
+     "giorno": 10,
+     "pc": 146,
+     "grado": 2,
+     "concetti": 67,
+     "padroneggiati": 2,
+     "errori": 0,
+     "trofei": 3
+    },
+    {
+     "giorno": 15,
+     "pc": 209,
+     "grado": 2,
+     "concetti": 97,
+     "padroneggiati": 3,
+     "errori": 0,
+     "trofei": 3
+    },
+    {
+     "giorno": 20,
+     "pc": 278,
+     "grado": 3,
+     "concetti": 128,
+     "padroneggiati": 4,
+     "errori": 1,
+     "trofei": 4
+    },
+    {
+     "giorno": 25,
+     "pc": 360,
+     "grado": 3,
+     "concetti": 162,
+     "padroneggiati": 6,
+     "errori": 2,
+     "trofei": 5
+    },
+    {
+     "giorno": 30,
+     "pc": 436,
+     "grado": 3,
+     "concetti": 194,
+     "padroneggiati": 9,
+     "errori": 4,
+     "trofei": 5
+    },
+    {
+     "giorno": 35,
+     "pc": 516,
+     "grado": 4,
+     "concetti": 229,
+     "padroneggiati": 10,
+     "errori": 5,
+     "trofei": 5
+    },
+    {
+     "giorno": 40,
+     "pc": 580,
+     "grado": 4,
+     "concetti": 262,
+     "padroneggiati": 11,
+     "errori": 5,
+     "trofei": 6
+    },
+    {
+     "giorno": 45,
+     "pc": 649,
+     "grado": 4,
+     "concetti": 291,
+     "padroneggiati": 15,
+     "errori": 7,
+     "trofei": 6
+    },
+    {
+     "giorno": 50,
+     "pc": 709,
+     "grado": 4,
+     "concetti": 317,
+     "padroneggiati": 18,
+     "errori": 10,
+     "trofei": 6
+    },
+    {
+     "giorno": 55,
+     "pc": 782,
+     "grado": 4,
+     "concetti": 349,
+     "padroneggiati": 22,
+     "errori": 12,
+     "trofei": 7
+    },
+    {
+     "giorno": 60,
+     "pc": 845,
+     "grado": 4,
+     "concetti": 372,
+     "padroneggiati": 27,
+     "errori": 16,
+     "trofei": 8
+    }
+   ]
+  },
+  {
+   "piano": "casual",
+   "precisione": 0.85,
+   "giorni": 60,
+   "partite": 60,
+   "risposte": 600,
+   "pc_finali": 1053,
+   "grado": "Maestro del Multiverso",
+   "giorni_per_grado": {
+    "indicative": [
+     5,
+     5,
+     15,
+     30,
+     50,
+     null,
+     null,
+     null
+    ],
+    "dimezzate": [
+     5,
+     5,
+     10,
+     15,
+     25,
+     45,
+     null,
+     null
+    ],
+    "aumentate": [
+     5,
+     10,
+     20,
+     45,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "trofei": 10,
+   "registro_kb": 23,
+   "chiavi_led": 581,
+   "costo_risposta_ms_medio": 2.52,
+   "costo_risposta_ms_max": 9,
+   "serie": [
+    {
+     "giorno": 5,
+     "pc": 107,
+     "grado": 2,
+     "concetti": 45,
+     "padroneggiati": 0,
+     "errori": 0,
+     "trofei": 2
+    },
+    {
+     "giorno": 10,
+     "pc": 196,
+     "grado": 2,
+     "concetti": 85,
+     "padroneggiati": 1,
+     "errori": 0,
+     "trofei": 4
+    },
+    {
+     "giorno": 15,
+     "pc": 300,
+     "grado": 3,
+     "concetti": 129,
+     "padroneggiati": 2,
+     "errori": 0,
+     "trofei": 5
+    },
+    {
+     "giorno": 20,
+     "pc": 385,
+     "grado": 3,
+     "concetti": 168,
+     "padroneggiati": 2,
+     "errori": 1,
+     "trofei": 5
+    },
+    {
+     "giorno": 25,
+     "pc": 476,
+     "grado": 3,
+     "concetti": 208,
+     "padroneggiati": 2,
+     "errori": 3,
+     "trofei": 5
+    },
+    {
+     "giorno": 30,
+     "pc": 544,
+     "grado": 4,
+     "concetti": 239,
+     "padroneggiati": 4,
+     "errori": 4,
+     "trofei": 5
+    },
+    {
+     "giorno": 35,
+     "pc": 630,
+     "grado": 4,
+     "concetti": 276,
+     "padroneggiati": 6,
+     "errori": 5,
+     "trofei": 6
+    },
+    {
+     "giorno": 40,
+     "pc": 725,
+     "grado": 4,
+     "concetti": 318,
+     "padroneggiati": 8,
+     "errori": 5,
+     "trofei": 6
+    },
+    {
+     "giorno": 45,
+     "pc": 808,
+     "grado": 4,
+     "concetti": 354,
+     "padroneggiati": 12,
+     "errori": 6,
+     "trofei": 9
+    },
+    {
+     "giorno": 50,
+     "pc": 894,
+     "grado": 5,
+     "concetti": 392,
+     "padroneggiati": 14,
+     "errori": 8,
+     "trofei": 10
+    },
+    {
+     "giorno": 55,
+     "pc": 968,
+     "grado": 5,
+     "concetti": 425,
+     "padroneggiati": 19,
+     "errori": 9,
+     "trofei": 10
+    },
+    {
+     "giorno": 60,
+     "pc": 1053,
+     "grado": 5,
+     "concetti": 459,
+     "padroneggiati": 22,
+     "errori": 12,
+     "trofei": 10
+    }
+   ]
+  },
+  {
+   "piano": "casual",
+   "precisione": 0.95,
+   "giorni": 60,
+   "partite": 60,
+   "risposte": 600,
+   "pc_finali": 1191,
+   "grado": "Maestro del Multiverso",
+   "giorni_per_grado": {
+    "indicative": [
+     5,
+     5,
+     15,
+     25,
+     45,
+     null,
+     null,
+     null
+    ],
+    "dimezzate": [
+     5,
+     5,
+     10,
+     15,
+     25,
+     40,
+     null,
+     null
+    ],
+    "aumentate": [
+     5,
+     10,
+     20,
+     40,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "trofei": 13,
+   "registro_kb": 22,
+   "chiavi_led": 640,
+   "costo_risposta_ms_medio": 2.6,
+   "costo_risposta_ms_max": 13,
+   "serie": [
+    {
+     "giorno": 5,
+     "pc": 117,
+     "grado": 2,
+     "concetti": 49,
+     "padroneggiati": 0,
+     "errori": 0,
+     "trofei": 2
+    },
+    {
+     "giorno": 10,
+     "pc": 218,
+     "grado": 2,
+     "concetti": 94,
+     "padroneggiati": 0,
+     "errori": 0,
+     "trofei": 5
+    },
+    {
+     "giorno": 15,
+     "pc": 322,
+     "grado": 3,
+     "concetti": 139,
+     "padroneggiati": 0,
+     "errori": 0,
+     "trofei": 6
+    },
+    {
+     "giorno": 20,
+     "pc": 422,
+     "grado": 3,
+     "concetti": 182,
+     "padroneggiati": 0,
+     "errori": 1,
+     "trofei": 6
+    },
+    {
+     "giorno": 25,
+     "pc": 527,
+     "grado": 4,
+     "concetti": 227,
+     "padroneggiati": 1,
+     "errori": 2,
+     "trofei": 6
+    },
+    {
+     "giorno": 30,
+     "pc": 630,
+     "grado": 4,
+     "concetti": 272,
+     "padroneggiati": 3,
+     "errori": 2,
+     "trofei": 7
+    },
+    {
+     "giorno": 35,
+     "pc": 733,
+     "grado": 4,
+     "concetti": 316,
+     "padroneggiati": 5,
+     "errori": 4,
+     "trofei": 8
+    },
+    {
+     "giorno": 40,
+     "pc": 829,
+     "grado": 4,
+     "concetti": 358,
+     "padroneggiati": 8,
+     "errori": 4,
+     "trofei": 9
+    },
+    {
+     "giorno": 45,
+     "pc": 923,
+     "grado": 5,
+     "concetti": 400,
+     "padroneggiati": 11,
+     "errori": 5,
+     "trofei": 10
+    },
+    {
+     "giorno": 50,
+     "pc": 1006,
+     "grado": 5,
+     "concetti": 437,
+     "padroneggiati": 18,
+     "errori": 5,
+     "trofei": 11
+    },
+    {
+     "giorno": 55,
+     "pc": 1103,
+     "grado": 5,
+     "concetti": 477,
+     "padroneggiati": 23,
+     "errori": 7,
+     "trofei": 12
+    },
+    {
+     "giorno": 60,
+     "pc": 1191,
+     "grado": 5,
+     "concetti": 514,
+     "padroneggiati": 29,
+     "errori": 7,
+     "trofei": 13
+    }
+   ]
+  },
+  {
+   "piano": "regolare",
+   "precisione": 0.5,
+   "giorni": 45,
+   "partite": 135,
+   "risposte": 2700,
+   "pc_finali": 2358,
+   "grado": "Erudito Marvel",
+   "giorni_per_grado": {
+    "indicative": [
+     5,
+     5,
+     5,
+     10,
+     20,
+     30,
+     null,
+     null
+    ],
+    "dimezzate": [
+     5,
+     5,
+     5,
+     5,
+     10,
+     15,
+     25,
+     40
+    ],
+    "aumentate": [
+     5,
+     5,
+     10,
+     15,
+     25,
+     45,
+     null,
+     null
+    ]
+   },
+   "trofei": 12,
+   "registro_kb": 85,
+   "chiavi_led": 1601,
+   "costo_risposta_ms_medio": 9.79,
+   "costo_risposta_ms_max": 54,
+   "serie": [
+    {
+     "giorno": 5,
+     "pc": 250,
+     "grado": 3,
+     "concetti": 147,
+     "padroneggiati": 2,
+     "errori": 9,
+     "trofei": 3
+    },
+    {
+     "giorno": 10,
+     "pc": 523,
+     "grado": 4,
+     "concetti": 298,
+     "padroneggiati": 14,
+     "errori": 25,
+     "trofei": 5
+    },
+    {
+     "giorno": 15,
+     "pc": 779,
+     "grado": 4,
+     "concetti": 419,
+     "padroneggiati": 33,
+     "errori": 48,
+     "trofei": 5
+    },
+    {
+     "giorno": 20,
+     "pc": 1044,
+     "grado": 5,
+     "concetti": 533,
+     "padroneggiati": 53,
+     "errori": 82,
+     "trofei": 8
+    },
+    {
+     "giorno": 25,
+     "pc": 1312,
+     "grado": 5,
+     "concetti": 653,
+     "padroneggiati": 85,
+     "errori": 109,
+     "trofei": 10
+    },
+    {
+     "giorno": 30,
+     "pc": 1578,
+     "grado": 6,
+     "concetti": 768,
+     "padroneggiati": 109,
+     "errori": 140,
+     "trofei": 10
+    },
+    {
+     "giorno": 35,
+     "pc": 1865,
+     "grado": 6,
+     "concetti": 882,
+     "padroneggiati": 136,
+     "errori": 180,
+     "trofei": 11
+    },
+    {
+     "giorno": 40,
+     "pc": 2107,
+     "grado": 6,
+     "concetti": 973,
+     "padroneggiati": 172,
+     "errori": 214,
+     "trofei": 11
+    },
+    {
+     "giorno": 45,
+     "pc": 2358,
+     "grado": 6,
+     "concetti": 1065,
+     "padroneggiati": 214,
+     "errori": 245,
+     "trofei": 12
+    }
+   ]
+  },
+  {
+   "piano": "regolare",
+   "precisione": 0.95,
+   "giorni": 45,
+   "partite": 135,
+   "risposte": 2700,
+   "pc_finali": 4674,
+   "grado": "Enciclopedia Vivente",
+   "giorni_per_grado": {
+    "indicative": [
+     5,
+     5,
+     5,
+     5,
+     10,
+     15,
+     25,
+     40
+    ],
+    "dimezzate": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     10,
+     10,
+     20
+    ],
+    "aumentate": [
+     5,
+     5,
+     5,
+     10,
+     10,
+     20,
+     35,
+     null
+    ]
+   },
+   "trofei": 18,
+   "registro_kb": 82,
+   "chiavi_led": 2231,
+   "costo_risposta_ms_medio": 8.69,
+   "costo_risposta_ms_max": 144,
+   "serie": [
+    {
+     "giorno": 5,
+     "pc": 719,
+     "grado": 4,
+     "concetti": 248,
+     "padroneggiati": 10,
+     "errori": 3,
+     "trofei": 9
+    },
+    {
+     "giorno": 10,
+     "pc": 1338,
+     "grado": 5,
+     "concetti": 467,
+     "padroneggiati": 38,
+     "errori": 12,
+     "trofei": 13
+    },
+    {
+     "giorno": 15,
+     "pc": 1911,
+     "grado": 6,
+     "concetti": 666,
+     "padroneggiati": 84,
+     "errori": 27,
+     "trofei": 16
+    },
+    {
+     "giorno": 20,
+     "pc": 2408,
+     "grado": 6,
+     "concetti": 838,
+     "padroneggiati": 144,
+     "errori": 44,
+     "trofei": 17
+    },
+    {
+     "giorno": 25,
+     "pc": 2904,
+     "grado": 7,
+     "concetti": 1016,
+     "padroneggiati": 186,
+     "errori": 51,
+     "trofei": 18
+    },
+    {
+     "giorno": 30,
+     "pc": 3389,
+     "grado": 7,
+     "concetti": 1184,
+     "padroneggiati": 224,
+     "errori": 70,
+     "trofei": 18
+    },
+    {
+     "giorno": 35,
+     "pc": 3821,
+     "grado": 7,
+     "concetti": 1328,
+     "padroneggiati": 289,
+     "errori": 95,
+     "trofei": 18
+    },
+    {
+     "giorno": 40,
+     "pc": 4234,
+     "grado": 7,
+     "concetti": 1465,
+     "padroneggiati": 345,
+     "errori": 122,
+     "trofei": 18
+    },
+    {
+     "giorno": 45,
+     "pc": 4674,
+     "grado": 7,
+     "concetti": 1622,
+     "padroneggiati": 386,
+     "errori": 138,
+     "trofei": 18
+    }
+   ]
+  },
+  {
+   "piano": "intensivo",
+   "precisione": 0.7,
+   "giorni": 30,
+   "partite": 180,
+   "risposte": 4510,
+   "pc_finali": 5831,
+   "grado": "Enciclopedia Vivente",
+   "giorni_per_grado": {
+    "indicative": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     10,
+     15,
+     25
+    ],
+    "dimezzate": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     10,
+     10
+    ],
+    "aumentate": [
+     5,
+     5,
+     5,
+     5,
+     10,
+     15,
+     20,
+     null
+    ]
+   },
+   "trofei": 14,
+   "registro_kb": 137,
+   "chiavi_led": 2941,
+   "costo_risposta_ms_medio": 15.25,
+   "costo_risposta_ms_max": 147,
+   "serie": [
+    {
+     "giorno": 5,
+     "pc": 1047,
+     "grado": 5,
+     "concetti": 456,
+     "padroneggiati": 23,
+     "errori": 15,
+     "trofei": 6
+    },
+    {
+     "giorno": 10,
+     "pc": 2035,
+     "grado": 6,
+     "concetti": 853,
+     "padroneggiati": 90,
+     "errori": 63,
+     "trofei": 10
+    },
+    {
+     "giorno": 15,
+     "pc": 3025,
+     "grado": 7,
+     "concetti": 1219,
+     "padroneggiati": 143,
+     "errori": 120,
+     "trofei": 13
+    },
+    {
+     "giorno": 20,
+     "pc": 3946,
+     "grado": 7,
+     "concetti": 1542,
+     "padroneggiati": 211,
+     "errori": 183,
+     "trofei": 13
+    },
+    {
+     "giorno": 25,
+     "pc": 4878,
+     "grado": 7,
+     "concetti": 1860,
+     "padroneggiati": 285,
+     "errori": 253,
+     "trofei": 13
+    },
+    {
+     "giorno": 30,
+     "pc": 5831,
+     "grado": 7,
+     "concetti": 2173,
+     "padroneggiati": 370,
+     "errori": 332,
+     "trofei": 14
+    }
+   ]
+  }
+ ],
+ "trofei": {
+  "tentativi_per_ottenere": {
+   "P01": 1,
+   "P06": 1,
+   "B06": 1,
+   "P07": 1,
+   "P08": 1,
+   "D04": 1,
+   "D05": 2,
+   "B01": 1,
+   "B02": 1,
+   "B03": 1,
+   "E03": 1,
+   "formati": 10,
+   "B04": "non ottenibile: max 30 domande per partita"
+  },
+  "nota": "0 = non ottenuto nei tentativi consentiti (da analizzare); valori = numero di partite perfette necessarie"
+ }
+}

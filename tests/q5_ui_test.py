@@ -36,13 +36,13 @@ with sync_playwright() as pw:
     c, p, errs = page(b, {'tvaquiz-lab-v1': v1(True), 'tvaquiz-q3-prefs': {'v': 1, 'spoil': 'visti', 'comics': 'auto'}})
     intro(p, 'w05'); msg = p.inner_text('#capMsg') if p.query_selector('#capMsg') else ''
     chk('1a Ultimatum con «già visti» e nessun titolo: messaggio di capienza dichiarato (Impostazioni del Quiz, nessun tentativo consumato)', 'Impostazioni del Quiz' in msg and 'nessun tentativo' in msg, msg)
-    chk('1b pulsante «Inizia la Prova» disattivato (disabled + aria-disabled) e nessuna partita creata', p.get_attribute('#btnBossGo', 'disabled') is not None and p.get_attribute('#btnBossGo', 'aria-disabled') == 'true' and p.evaluate("TVAQuiz.resume()") is None)
+    chk('1b Q6: la stima NON disattiva più il pulsante (la garanzia è `trialPrepare`), la stima è dichiarata come tale e nessuna partita è creata', p.get_attribute('#btnBossGo', 'disabled') is None and 'Stima:' in msg and p.evaluate("TVAQuiz.resume()") is None)
     chk('1c il messaggio è esposto agli screen reader (role=status)', p.get_attribute('#capMsg', 'role') == 'status')
     chk('1d la preferenza resta «già visti» (nessuna deroga automatica)', json.loads(p.evaluate("localStorage.getItem('tvaquiz-q3-prefs')"))['spoil'] == 'visti')
     tries = p.evaluate("TVAQuiz.state().campaign.bosses['boss-avengers'].tries"); raw = p.evaluate("localStorage.getItem('tvaquiz-lab-v1')")
     p.evaluate("TVAQuizLab.go('bossintro',{w:'w05'})"); p.wait_for_selector('#btnBossGo'); p.evaluate("document.getElementById('btnBossGo').click()"); p.wait_for_timeout(200)
     chk('1e clic forzato sul pulsante: nessuna partita, nessun tentativo, salvataggio invariato', p.evaluate("TVAQuiz.resume()") is None and p.evaluate("TVAQuiz.state().campaign.bosses['boss-avengers'].tries") == tries and p.evaluate("localStorage.getItem('tvaquiz-lab-v1')") == raw)
-    intro(p, 'w09'); chk('1f Giudizio (contiene un Ultimatum): stessa dichiarazione e pulsante disattivato', p.get_attribute('#btnBossGo', 'disabled') is not None and 'Impostazioni del Quiz' in p.inner_text('#capMsg'))
+    intro(p, 'w09'); chk('1f Giudizio (contiene un Ultimatum): stessa dichiarazione (stima) e nessuna partita al clic', 'Stima:' in p.inner_text('#capMsg') and 'Impostazioni del Quiz' in p.inner_text('#capMsg'))
     intro(p, 'w01'); chk('1g Cronologia (altra Prova) resta avviabile: nessun messaggio, pulsante attivo', p.query_selector('#capMsg') is None and p.get_attribute('#btnBossGo', 'disabled') is None)
     chk('1h nessun errore di pagina', errs == [], str(errs)); c.close()
     # ---- moderato: tutte le 9 Prove avviabili dall'interfaccia ----

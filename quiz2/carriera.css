@@ -1,0 +1,6 @@
+/* Q6 — La mia Carriera: usa solo i token esistenti del Quiz (--gold, --soft, --line, --good); nessun colore nuovo. */
+.car-hero{text-align:center}.car-grade{font:700 24px Georgia,serif;color:var(--gold);margin:4px 0}.car-pc{color:var(--soft);margin-bottom:8px}.car-pc b{font:700 30px ui-monospace,Menlo,monospace;color:var(--ink)}
+.car-req.ok{color:var(--good)}.car-gh{margin:14px 0 4px;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.car-tr{padding:8px 0;border-top:1px solid var(--line)}.car-tr.on b{color:var(--good)}.car-tr.na{opacity:.7}.car-cat{margin:8px 0}.car-cat .row,.car-tr .row{gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.car-hero *{transition:none!important;animation:none!important}}
+.car-req{display:grid!important;grid-template-columns:18px 1fr auto;gap:8px;align-items:start;padding:7px 0;border-top:1px solid var(--line)}.car-req .sp{display:none}.car-req b{white-space:nowrap;font-variant-numeric:tabular-nums}.car-req span:nth-child(2){min-width:0;overflow-wrap:anywhere}

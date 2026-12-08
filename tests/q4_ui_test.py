@@ -95,7 +95,7 @@ with sync_playwright() as pw:
     led = p5.evaluate("()=>{try{return (JSON.parse(localStorage.getItem('tvaquiz-v2'))||{}).led||{}}catch(e){return {}}}")
     cps = {k: v for k, v in led.items() if k.startswith('cp:')}
     chk('6a registrazione retroattiva all\'avvio: una chiave cp: per ciascuno dei 10 livelli già superati, con rt:1', len(cps) == 10 and all(v.get('rt') == 1 for v in cps.values()), len(cps))
-    chk('6b nessuna chiave diversa da cp: nel registro (nessun XP/ricompensa)', all(k.startswith('cp:') for k in led))
+    chk('6b nessuna chiave diversa da cp: e da quelle di Carriera Q6 (qm/tg/tr/pc/pm/qc/qx/qf/qd) nel registro (nessun XP/ricompensa)', all(k.split(':')[0] in ('cp', 'qm', 'tg', 'tr', 'pc', 'pm', 'qc', 'qx', 'qf', 'qd') for k in led), [k for k in led if k.split(':')[0] not in ('cp', 'qm', 'tg', 'tr', 'pc', 'pm', 'qc', 'qx', 'qf', 'qd')])
     v1_before = p5.evaluate("localStorage.getItem('tvaquiz-lab-v1')")
     p5.evaluate("TVAQuizLab.go('world',{w:'w02'})"); p5.wait_for_selector('#map')
     p5.evaluate("()=>{const g=TVAQuiz.startLevel('fumetti-A2'); if(!g) return; for(let i=0;i<10;i++){const q=TVAQuiz.nextQuestion(g); TVAQuiz.answer(g,{value:q.val,choice:q.ans,order:q.key,map:q.key,slot:q.key}); TVAQuiz.advance(g);} }")
