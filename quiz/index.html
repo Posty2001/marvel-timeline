@@ -1,6 +1,6 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://image.tmdb.org; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#100e0b"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><meta name="tva-quiz-lab" content="1.0.0"><meta name="tva-build" content="20261208-1500-q4"><title>TVA Quiz LAB</title>
+<meta name="theme-color" content="#100e0b"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><meta name="tva-quiz-lab" content="1.0.0"><meta name="tva-build" content="20261208-2000-q5"><title>TVA Quiz LAB</title>
 <style>:root{--bg:#100e0b;--bg2:#1a1612;--panel:#221d17;--line:rgba(210,177,132,.24);--ink:#f3ecdf;--soft:#b9ad96;--gold:#d2b184;--tva:#e8742c;--good:#59c98b;--bad:#e5584b;--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px);--top-inset:env(safe-area-inset-top,0px);--next-h:0px;--tabs-h:0px;--vv-bottom:0px;--cc:#d2b184}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
@@ -2834,11 +2834,12 @@ function init() {
   try { raw = s && s.getItem(STORE_KEY); if (raw) ST = sanitize(JSON.parse(raw)); } catch (e) { ST = null; }
   if (!ST && s) { try { var b = s.getItem(STORE_BAK); if (b) ST = sanitize(JSON.parse(b)); } catch (e2) { ST = null; } }
   if (!ST) ST = freshState();
+  _cpDone = false; _cpRetry = 0;   /* Q5: a ogni (ri)caricamento dello stato i marcatori si riconciliano di nuovo */
   q2note();   /* Q1.1: sincronizzazione iniziale dell'archivio v2 al caricamento (anche se si apre il Quiz prima della shell), PRIMA che la finestra di 30 partite di v1 scorra */
   return ST;
 }
 /* Q1: dopo un salvataggio, archivio dello storico esteso in `tvaquiz-v2` (quiz2/core.js, caricato dalla pagina); differito e accorpato, mai scrive v1, nessun effetto se il modulo manca. */
-var _q2t = 0;
+var _q2t = 0, _cpRetry = 0;
 /* Q1.1 (D): avviso a schermo se l'archivio avanzato non salva o si è recuperato da dati corrotti (testo semplice, ruolo `alert`, chiudibile; nessuna falsa conferma). */
 try { if (typeof window !== 'undefined' && window.addEventListener) { var q2Seen = {}; window.addEventListener('tva:quiz2-status', function (ev) { var d = ev && ev.detail || {}, k = (d.ok ? 'ok' : 'err:' + d.error) + '|' + (d.recovered || ''); if (q2Seen[k]) return; q2Seen[k] = 1;
   var msg = !d.ok ? 'I progressi avanzati non sono stati salvati (' + (d.error === 'quota' ? 'spazio del browser esaurito' : 'archivio non disponibile') + '). Restano in memoria finché la pagina è aperta: esporta un backup e libera spazio.' : d.recovered === 'copia' ? 'Archivio avanzato ripristinato dalla copia di sicurezza; l\u2019originale illeggibile è stato conservato a parte.' : d.recovered === 'azzerato' ? 'Archivio avanzato illeggibile e senza copia valida: ripartito da zero (originale conservato a parte).' : d.recovered === 'voci-scartate' ? 'Alcune voci dell\u2019archivio avanzato non erano valide e sono state scartate (' + d.dropped + ').' : null; if (!msg) return;
@@ -2848,7 +2849,9 @@ try { if (typeof window !== 'undefined' && window.addEventListener) { var q2Seen
 /* Q1.1 (C): ogni partita conclusa si registra nell'archivio v2 con il suo `gid` PERMANENTE (stessi valori della voce v1: ts, modalità, domande, corrette, punti). Idempotente; se il modulo manca o la
    scrittura fallisce non cambia nulla per il gioco (lo stato di errore è dichiarato da tvaQuiz2.status() e dall'avviso a schermo). Non scrive mai v1. */
 function q2rec(gid, e) { try { if (typeof window !== 'undefined' && window.tvaQuiz2 && e) window.tvaQuiz2.recordGame({ gid: gid, ts: e.ts, mode: e.mode, n: e.n, ok: e.ok, pts: e.pts }); } catch (x) { } }
-function q2note() { try { if (typeof window === 'undefined' || !window.tvaQuiz2 || _q2t) return; _q2t = setTimeout(function () { _q2t = 0; try { window.tvaQuiz2.sync(); } catch (e) { } try { cpSync(); } catch (e2) { } }, 1200); } catch (e) { } }
+/* Q5: se il registro v2 viene sostituito da un ripristino/importazione fatti altrove (evento `storage`), i marcatori si riconciliano di nuovo (mai cancellati, mai duplicati). */
+try { if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('storage', function (ev) { if (ev && (ev.key === 'tvaquiz-v2' || ev.key === null)) { _cpDone = false; _cpRetry = 0; q2note(); } }); } catch (eS) { }
+function q2note() { try { if (typeof window === 'undefined' || !window.tvaQuiz2 || _q2t) return; _q2t = setTimeout(function () { _q2t = 0; try { window.tvaQuiz2.sync(); } catch (e) { } try { cpSync(); if (RECON.state !== 'ok' && RECON.state !== 'mai' && _cpRetry < 5) { _cpRetry++; setTimeout(q2note, 2500 * _cpRetry); } else if (RECON.state === 'ok') _cpRetry = 0; } catch (e2) { } }, 1200); } catch (e) { } }
 function save() {
   var s = store(); if (!s || !ST) return false;
   try { var prev = s.getItem(STORE_KEY); var json = JSON.stringify(ST); s.setItem(STORE_KEY, json); if (prev) { try { s.setItem(STORE_BAK, prev); } catch (e) { } } q2note(); return true; } catch (e) {
@@ -3214,13 +3217,59 @@ function cpAward(items) {
   return null;
 }
 function cpRecord(id, ts) { return cpAward([{ key: 'cp:' + id, val: { ts: ts > 0 ? Math.floor(ts) : 0 } }]); }
-/* Registrazione retroattiva: i livelli già superati (stelle ≥ 1) vengono marcati una volta sola; `rt:1` = registrati a posteriori. Non tocca ST. */
-var _cpDone = false;
-function cpSync(force) {
-  if (!CAMP || !ST || (_cpDone && !force)) return null; _cpDone = true; var items = [];
-  Object.keys(ST.campaign.levels).forEach(function (id) { var r = ST.campaign.levels[id]; if (r && r.stars >= 1 && findLevel(id)) items.push({ key: 'cp:' + id, val: { ts: r.first > 0 ? Math.floor(r.first) : 0, rt: 1 } }); });
-  return items.length ? cpAward(items) : null;
+/* Q5: marcatori permanenti delle Prove Supreme `pv:<idBoss>|pass|gold|legend` (RE_LKEY non ammette ':' dopo il prefisso). Valore `{ts, l, u, sc, rt?}`: l = Leggenda (1/0), u = senza tempo (1/0),
+   sc = punteggio; -1 = NON RICOSTRUIBILE dai dati storici (mai inventato); ts 0 = istante ignoto; rt:1 = registrato a posteriori. Nessun XP, PC, ricompensa o segnale Missioni:
+   sono solo dati per Q6. `legendDefeated` (legacy, ≥70) non viene toccato; `legend` richiede un risultato Leggenda ≥ 85. */
+var PV_KINDS = ['pass', 'gold', 'legend'];
+function pvKey(id, kind) { return 'pv:' + id + '|' + kind; }
+function pvRealtime(t, total, now) {
+  var it = [], ts = now > 0 ? Math.floor(now) : 0, f = { ts: ts, l: t.legend ? 1 : 0, u: t.untimed ? 1 : 0, sc: total | 0 };
+  if (total >= TRIAL_PASS && !t.legend) it.push({ key: pvKey(t.id, 'pass'), val: Object.assign({}, f) });
+  if (total >= 95) it.push({ key: pvKey(t.id, 'gold'), val: Object.assign({}, f) });
+  if (t.legend && total >= 85) it.push({ key: pvKey(t.id, 'legend'), val: Object.assign({}, f) });
+  return it;
 }
+function pvRetro() {
+  var out = []; if (!CAMP || !ST) return out;
+  CAMP.worlds.forEach(function (w) {
+    var id = w.boss.id, rec = ST.campaign.bosses[id]; if (!isObj(rec)) return; var b = isObj(rec.bests) ? rec.bests : {};
+    function flags(keys) { return keys.length === 1 ? { l: keys[0].charAt(0) === 'l' ? 1 : 0, u: keys[0].charAt(1) === 'u' ? 1 : 0 } : { l: -1, u: -1 }; }
+    function over(th, only) { return Object.keys(b).filter(function (k) { return /^[nl][tu]$/.test(k) && (b[k] | 0) >= th && (!only || k.charAt(0) === only); }); }
+    if (rec.defeated) { var np = over(TRIAL_PASS, 'n'), fl = np.length === 1 ? flags(np) : { l: 0, u: -1 }; out.push({ key: pvKey(id, 'pass'), val: { ts: rec.first > 0 ? Math.floor(rec.first) : 0, l: 0, u: fl.u, sc: -1, rt: 1 } }); }
+    var gk = over(95); if (gk.length || rec.medal === 'oro' || rec.medal === 'multiverso') { var gf = gk.length ? flags(gk) : { l: rec.medal === 'multiverso' ? 1 : -1, u: -1 }; out.push({ key: pvKey(id, 'gold'), val: { ts: 0, l: gf.l, u: gf.u, sc: -1, rt: 1 } }); }
+    var lk = over(85, 'l'), lr = w.boss.legendReward && ST.unlocked[w.boss.legendReward.id]; if (lk.length || lr) { var lf = lk.length ? flags(lk) : { l: 1, u: -1 }; out.push({ key: pvKey(id, 'legend'), val: { ts: lr > 0 ? Math.floor(lr) : 0, l: 1, u: lf.u, sc: -1, rt: 1 } }); }
+  });
+  return out;
+}
+function cpRetro() {
+  var items = []; if (!CAMP || !ST) return items;
+  Object.keys(ST.campaign.levels).forEach(function (id) { var r = ST.campaign.levels[id]; if (r && r.stars >= 1 && findLevel(id)) items.push({ key: 'cp:' + id, val: { ts: r.first > 0 ? Math.floor(r.first) : 0, rt: 1 } }); });
+  return items;
+}
+/* Riconciliazione unica di `cp:` e `pv:`: scrive solo i marcatori mancanti (un registro una-tantum non sovrascrive e non cancella mai), poi VERIFICA l'esito: la scrittura deve dichiararsi
+   riuscita e ogni chiave attesa deve risultare presente. Se la verifica fallisce lo stato resta «incompleto» e al prossimo avvio/salvataggio/ripristino si riprova. */
+var _cpDone = false, RECON = { state: 'mai', expected: 0, missing: 0, error: null, last: null };
+function cpHasAll(keys) {
+  try {
+    if (CFG.q5verify) return keys.filter(function (k) { return !CFG.q5verify(k); });
+    if (typeof window !== 'undefined' && window.tvaQuiz2 && window.tvaQuiz2.load && window.tvaQuiz2.has) { var st = window.tvaQuiz2.load(); return keys.filter(function (k) { return !window.tvaQuiz2.has(st, k); }); }
+  } catch (e) { return keys.slice(); }
+  return null;   /* verifica indipendente non disponibile */
+}
+function reconcileMarkers(force) {
+  if (!CAMP || !ST) return RECON; if (_cpDone && !force) return RECON;
+  var items = cpRetro().concat(pvRetro()); RECON.expected = items.length; RECON.error = null;
+  if (!items.length) { _cpDone = true; RECON.state = 'ok'; RECON.missing = 0; return RECON; }
+  var res = cpAward(items); RECON.last = res;
+  if (!res) { RECON.state = 'in-attesa'; RECON.missing = items.length; RECON.error = 'registro-non-disponibile'; return RECON; }
+  if (!res.ok || res.saved === false) { RECON.state = 'errore'; RECON.missing = items.length; RECON.error = res.error || 'scrittura-non-riuscita'; return RECON; }
+  var miss = cpHasAll(items.map(function (x) { return x.key; }));
+  if (miss && miss.length) { RECON.state = 'incompleto'; RECON.missing = miss.length; RECON.error = 'chiavi-mancanti'; return RECON; }
+  RECON.state = 'ok'; RECON.missing = 0; _cpDone = true; return RECON;
+}
+function cpSync(force) { if (!CAMP || !ST || (_cpDone && !force)) return null; reconcileMarkers(true); return RECON.last; }
+function pvRecord(t, total) { var it = pvRealtime(t, total, CFG.now()); return it.length ? cpAward(it) : null; }
+function markersStatus() { return { state: RECON.state, expected: RECON.expected, missing: RECON.missing, error: RECON.error }; }
 /* ---------- Prove Supreme: sfide cognitive (nessun combattimento) ---------- */
 var TRIAL_KINDS = ['cronologia', 'memoria', 'collegamenti', 'cerebro', 'ultimatum', 'continuity', 'paradosso', 'identita', 'giudizio'];
 var TRIAL_PASS = 70, TRIAL_ACTS = 3;
@@ -3267,11 +3316,24 @@ function linkCenters(cats, r) {
   Object.keys(by).forEach(function (k) { var l = by[k]; if (l.length >= 3) { var f0 = l[0], other = (FGRP[f0.cat + '|' + f0.rel] || []).filter(function (x) { return norm(x.o) !== norm(f0.o); }); if (other.length >= 3) cs.push({ dom: 'f:' + k, label: f0.o, kindLab: RELS[f0.rel].lab, vs: worstVs(l), members: l.map(function (x) { return x.sub; }), pool: other.map(function (x) { return x.sub; }), noun: 'elementi', facts: l }); } });
   return cs;
 }
-function bLink(r, rounds, cands, cats) {
-  var cs0 = linkCenters(cats, r); if (cs0.length < rounds + 1) cs0 = linkCenters(null, r); var cs = shuffle(r, cs0), out = [], used = {};
-  for (var i = 0; i < cs.length && out.length < rounds; i++) {
-    var c = cs[i]; if (used[c.dom]) continue; var m = sub0(c.members, Math.min(c.members.length, Math.max(2, Math.min(4, cands - 3))), r), nm = Math.max(1, m.length), others = sub0(Array.from(new Set(c.pool)).filter(function (x) { return c.members.indexOf(x) < 0; }), cands - nm, r); if (others.length < cands - nm) continue;
-    used[c.dom] = 1; var all = shuffle(r, m.concat(others)); out.push({ vs: c.vs, center: c.label, kindLab: c.kindLab, noun: c.noun, cands: all, key: all.map(function (x) { return m.indexOf(x) >= 0; }), members: m });
+/* Q5: centri distinti nella Prova. `seq` = centri già usati negli atti precedenti (in ordine). Passo 1: solo centri mai usati; passo 2: ripetizione controllata
+   (mai due volte nello stesso atto, mai due volte di seguito se evitabile); passo 3: ultima risorsa (solo se nessun'altra scelta esiste). Solo dati esistenti, nessun centro inventato. */
+function bLink(r, rounds, cands, cats, seq) {
+  seq = Array.isArray(seq) ? seq : [];
+  var cs0 = linkCenters(cats, r); if (cs0.length < rounds + 1) cs0 = linkCenters(null, r); var cs = shuffle(r, cs0), out = [], inAct = {}, prior = {}, last = seq.length ? seq[seq.length - 1] : null;
+  seq.forEach(function (d) { prior[d] = 1; });
+  function mk(c) {
+    var m = sub0(c.members, Math.min(c.members.length, Math.max(2, Math.min(4, cands - 3))), r), nm = Math.max(1, m.length), others = sub0(Array.from(new Set(c.pool)).filter(function (x) { return c.members.indexOf(x) < 0; }), cands - nm, r); if (others.length < cands - nm) return null;
+    var all = shuffle(r, m.concat(others)); return { dom: c.dom, vs: c.vs, center: c.label, kindLab: c.kindLab, noun: c.noun, cands: all, key: all.map(function (x) { return m.indexOf(x) >= 0; }), members: m };
+  }
+  for (var pass = 0; pass < 3 && out.length < rounds; pass++) {
+    for (var i = 0; i < cs.length && out.length < rounds; i++) {
+      var c = cs[i]; if (inAct[c.dom]) continue;
+      if (pass === 0 && prior[c.dom]) continue;
+      if (pass === 1 && c.dom === last && out.length === 0) continue;
+      var rd = mk(c); if (!rd) { inAct[c.dom] = 1; continue; } inAct[c.dom] = 1; out.push(rd);
+    }
+    if (pass < 2 && out.length < rounds) { /* i centri provati e scartati per capienza restano esclusi; quelli già presi no */ }
   }
   if (out.length < rounds) return null; return { kind: 'collegamenti', vs: worstOf(out.map(function (x) { return x.vs; })), rounds: out };
 }
@@ -3280,10 +3342,16 @@ function gLink(ch, resp) {
   ch.rounds.forEach(function (rd, i) { var s = Array.isArray(sel[i]) ? sel[i] : [], tp = 0, fp = 0, nm = rd.key.filter(Boolean).length; rd.key.forEach(function (k, j) { var on = s.indexOf(j) >= 0; if (on && k) tp++; else if (on && !k) fp++; }); var v = Math.max(0, tp - fp) / nm; sc += v; notes.push({ ok: tp === nm && fp === 0, text: 'Collegati a «' + rd.center + '» (' + rd.kindLab + '): ' + rd.members.join(', ') + '.' }); });
   return { score: Math.round(100 * sc / ch.rounds.length), notes: notes };
 }
-function bCer(r, count, legend, used) {
-  var ps = shuffle(r, PROFS.filter(function (p) { return spoilOkLegacy(p) && !used[p.id]; })).slice(0, count); if (ps.length < count) return null;
-  ps.forEach(function (p) { used[p.id] = 1; });
-  return { kind: 'cerebro', vs: worstOf(ps.map(function (p) { return p.vs; })), legend: !!legend, weights: legend ? [1, 0.75, 0.5, 0.25, 0.1] : [1, 0.85, 0.7, 0.55, 0.4], rounds: ps.map(function (p) { var o = shuffle(r, shuffle(r, p.others).slice(0, 3).concat([p.name])); return { id: p.id, vs: p.vs, clues: p.clues.slice(), opts: o, ans: o.indexOf(p.name), ex: p.ex, name: p.name }; }) };
+/* Q5: pool di Cerebro = profili legacy + profili Q2 a cinque indizi (CFG.q5profiles, già validati strutturalmente e senza «già visti»). La categoria del boss è privilegiata:
+   prima i profili della categoria, poi (solo se non bastano) gli altri. Un nome già usato in un atto precedente non si ripresenta. */
+function bCer(r, count, legend, used, cats) {
+  var all = PROFS.filter(function (p) { return spoilOkLegacy(p); }), ext = []; try { ext = (CFG.q5profiles && CFG.q5profiles()) || []; } catch (e) { ext = []; }
+  var seenN = {}; all.forEach(function (p) { seenN[norm(p.name)] = 1; }); ext.forEach(function (p) { if (p && !seenN[norm(p.name)]) { seenN[norm(p.name)] = 1; all.push(p); } });
+  var pool = all.filter(function (p) { return !used[p.id] && !used['n:' + norm(p.name)]; });
+  var pref = cats && cats.length ? pool.filter(function (p) { return cats.indexOf(p.cat) >= 0; }) : pool, rest = pref === pool ? [] : pool.filter(function (p) { return pref.indexOf(p) < 0; });
+  var ps = [], nm = {}; shuffle(r, pref).concat(shuffle(r, rest)).forEach(function (p) { var k = norm(p.name); if (ps.length < count && !nm[k]) { nm[k] = 1; ps.push(p); } }); if (ps.length < count) return null;
+  ps.forEach(function (p) { used[p.id] = 1; used['n:' + norm(p.name)] = 1; });
+  return { kind: 'cerebro', vs: worstOf(ps.map(function (p) { return p.vs; })), legend: !!legend, weights: legend ? [1, 0.75, 0.5, 0.25, 0.1] : [1, 0.85, 0.7, 0.55, 0.4], rounds: ps.map(function (p) { var o = shuffle(r, shuffle(r, p.others).slice(0, 3).concat([p.name])); return { id: p.id, vs: p.vs, clues: p.clues.slice(), opts: o, ans: o.indexOf(p.name), ex: p.ex, name: p.name, q2: p.q2 ? 1 : 0 }; }) };
 }
 function gCer(ch, resp) {
   var a = resp && Array.isArray(resp.answers) ? resp.answers : [], sum = 0, notes = [];
@@ -3343,14 +3411,14 @@ function gIde(ch, resp) {
   return { score: Math.round(100 * ok / ch.left.length), notes: notes };
 }
 /* --- definizione delle Prove: cosa si costruisce in ogni atto --- */
-function trialPlan(kind, act, legend, variant, untimed, cats, used) {
+function trialPlan(kind, act, legend, variant, untimed, cats, used, seq) {
   var L = !!legend;
   function wrap(r) {
     switch (kind) {
       case 'cronologia': return bCron(r, [5, 7, 9][act] + (L ? 1 : 0), L, variant, cats && cats.length === 1 ? cats : null);
       case 'memoria': return bMem(r, [5, 7, 9][act] + (L ? 1 : 0), cats);
-      case 'collegamenti': return bLink(r, 3, [6, 7, 8][act] + (L ? 1 : 0), cats);
-      case 'cerebro': return bCer(r, L ? [4, 4, 5][act] : [3, 4, 5][act], L, used);
+      case 'collegamenti': return bLink(r, 3, [6, 7, 8][act] + (L ? 1 : 0), cats, seq);
+      case 'cerebro': return bCer(r, L ? [4, 4, 5][act] : [3, 4, 5][act], L, used, cats);
       case 'ultimatum': return bBlitz(r, act, L, untimed, cats);
       case 'continuity': return bCont(r, [2, 3, 3][act] + (L && act ? 1 : 0), [3, 3, 4][act], cats);
       case 'paradosso': return bPar(r, [4, 5, 6][act] + (L ? 1 : 0), L, cats);
@@ -3368,10 +3436,11 @@ function buildAct(g, act) {
   for (var att = 0; att < 12 && !ch; att++) {
     var r = rng(base + att * 7919), cc = att < 6 ? (def.cats && def.cats.length ? def.cats : null) : null;
     if (t.kind === 'giudizio') {
-      var parts = []; GIUDIZIO[act].forEach(function (k, pi) { var sc = k === 'ultimatum' ? 0.5 : 1, built = k === 'ultimatum' ? bBlitz(rng(base + pi * 31 + att), 1, t.legend, t.untimed, GIUDIZIO_CATS[k], 0.4) : trialPlan(k, k === 'cronologia' || k === 'memoria' || k === 'collegamenti' ? 0 : Math.min(act, 1), t.legend, t.variant, t.untimed, GIUDIZIO_CATS[k], used)(rng(base + pi * 31 + att)); if (built) parts.push({ kind: k, ch: built, res: null }); });
+      var parts = []; GIUDIZIO[act].forEach(function (k, pi) { var sc = k === 'ultimatum' ? 0.5 : 1, built = k === 'ultimatum' ? bBlitz(rng(base + pi * 31 + att), 1, t.legend, t.untimed, GIUDIZIO_CATS[k], 0.4) : trialPlan(k, k === 'cronologia' || k === 'memoria' || k === 'collegamenti' ? 0 : Math.min(act, 1), t.legend, t.variant, t.untimed, GIUDIZIO_CATS[k], used, t.centerSeq)(rng(base + pi * 31 + att)); if (built) parts.push({ kind: k, ch: built, res: null }); });
       if (parts.length === GIUDIZIO[act].length) ch = { kind: 'giudizio', parts: parts };
-    } else ch = trialPlan(t.kind, act, t.legend, t.variant, t.untimed, cc, used)(r);
+    } else ch = trialPlan(t.kind, act, t.legend, t.variant, t.untimed, cc, used, t.centerSeq)(r);
   }
+  if (ch) { var cl = ch.kind === 'collegamenti' ? [ch] : ch.kind === 'giudizio' ? ch.parts.filter(function (x) { return x.kind === 'collegamenti'; }).map(function (x) { return x.ch; }) : [], ds = []; cl.forEach(function (c) { c.rounds.forEach(function (rd) { if (rd.dom) ds.push(rd.dom); }); }); if (ds.length) t.centerSeq = (Array.isArray(t.centerSeq) ? t.centerSeq : []).concat(ds); }
   a.ch = ch; return ch;
 }
 function gradeCh(ch, resp) { switch (ch.kind) { case 'cronologia': return gCron(ch, resp); case 'memoria': return gMem(ch, resp); case 'collegamenti': return gLink(ch, resp); case 'cerebro': return gCer(ch, resp); case 'ultimatum': return gBlitz(ch); case 'continuity': return gCont(ch, resp); case 'paradosso': return gPar(ch, resp); case 'identita': return gIde(ch, resp); } return { score: 0, notes: [] }; }
@@ -3407,11 +3476,34 @@ function trialMedal(total, legend) { if (total < TRIAL_PASS) return null; if (to
 function startBoss(wid, opts) {
   opts = opts || {}; var w = findWorld(wid); if (!w || !bossState(w).unlocked) return null; var b = w.boss;
   if (opts.legend && !bossState(w).legendUnlocked) return null;
+  var capq = trialCapacity(wid, opts); if (capq && !capq.ok && capq.reason !== 'caricamento') return null;   /* Q5: capienza dichiarata, mai una Prova che parte e poi si blocca a metà (nessuna deroga alla protezione spoiler) */
   var g = newGame({ mode: 'boss', n: TRIAL_ACTS, cats: b.cats && b.cats.length ? b.cats : [w.cat] }); g.lifelines = { fifty: 0, skip: 0, clue: 0 };
   var variant = opts.variant != null ? Math.max(0, Math.min(2, opts.variant | 0)) : Math.floor(rng(g.seed)() * 3);
   g.trial = { id: b.id, w: w.id, kind: b.kind, legend: !!opts.legend, untimed: !!opts.untimed, variant: variant, seed: g.seed, act: 0, acts: [{ ch: null, res: null }, { ch: null, res: null }, { ch: null, res: null }], scores: [null, null, null], usedProfiles: {}, over: null };
   g.boss = { id: b.id, w: w.id };
   if (!buildAct(g, 0)) { ST.game = null; save(); return null; } save(); return g;
+}
+/* Q5: capienza dichiarata delle Prove Supreme. Controllo PREVENTIVO e senza effetti: costruisce i tre atti su giochi-sonda locali (mai ST.game, mai save(), nessun tentativo,
+   nessun record, nessuna ricompensa) con CAP_SEEDS semi diversi. ok = tutti i semi costruiscono i 3 atti; partial = solo alcuni (si può giocare, disponibilità limitata).
+   Nessuna deroga automatica alla protezione spoiler D8: se manca capienza lo si dichiara e lo si lascia decidere all'utente. */
+var CAP_SEEDS = 8, _capMemo = {};
+function trialCapacity(wid, opts) {
+  opts = opts || {}; var w = findWorld(wid); if (!w) return null; var b = w.boss, info = null; try { info = CFG.q5info ? CFG.q5info() : null; } catch (e) { info = null; }
+  var res = { id: b.id, kind: b.kind, legend: !!opts.legend, untimed: !!opts.untimed, ok: false, partial: false, reason: null, message: '', probes: 0, built: 0 };
+  if (CFG.q3ready && !CFG.q3ready()) { res.reason = 'caricamento'; res.message = 'Caricamento del catalogo esteso in corso: tra un istante la Prova sarà disponibile.'; return res; }
+  var mk = [wid, res.legend ? 1 : 0, res.untimed ? 1 : 0, info ? info.spoil + '|' + info.watched + '|' + info.nprof : '-', POOL.length, FACTS.length, PROFS.length, JSON.stringify(ST.flagged ? Object.keys(ST.flagged).length : 0), spoilMax()].join('~');
+  if (_capMemo[mk]) return Object.assign({}, _capMemo[mk]);
+  for (var s = 0; s < CAP_SEEDS; s++) {
+    var seed = 'cap|' + b.id + '|' + s, g = { seed: seed, trial: { id: b.id, w: w.id, kind: b.kind, legend: res.legend, untimed: res.untimed, variant: s % 3, seed: seed, act: 0, acts: [{ ch: null, res: null }, { ch: null, res: null }, { ch: null, res: null }], scores: [null, null, null], usedProfiles: {}, centerSeq: [], over: null } };
+    var okAll = true; for (var a = 0; a < TRIAL_ACTS; a++) { if (!buildAct(g, a)) { okAll = false; break; } }
+    res.probes++; if (okAll) res.built++;
+  }
+  res.ok = res.built > 0; res.partial = res.built > 0 && res.built < res.probes;
+  if (!res.ok) {
+    if (info && info.spoil === 'visti' && !info.watched) { res.reason = 'nessun-titolo-visto'; res.message = 'Con la protezione spoiler «solo ciò che hai visto» e nessun titolo segnato come visto questa Prova non ha abbastanza contenuti. Segna dei titoli come visti oppure cambia la protezione nelle Impostazioni del Quiz: nessun tentativo è stato consumato.'; }
+    else { res.reason = 'capienza'; res.message = 'Con le tue impostazioni (protezione spoiler e controllo fumetti) questa Prova non ha abbastanza contenuti per i suoi tre Atti. Per giocarla modifica la protezione spoiler nelle Impostazioni del Quiz: nessun tentativo è stato consumato.'; }
+  } else if (res.partial) res.message = 'Contenuti disponibili limitati con le tue impostazioni: la Prova parte, ma alcune varianti potrebbero ripetere argomenti.';
+  _capMemo[mk] = Object.assign({}, res); return res;
 }
 function trialApply(g) {
   var t = g.trial, rec = ST.campaign.bosses[t.id] || (ST.campaign.bosses[t.id] = { tries: 0, defeated: false, bestLost: null, first: null }), sm = trialSummary(g), total = sm.total, won = total >= TRIAL_PASS, medal = trialMedal(total, t.legend), key = (t.legend ? 'l' : 'n') + (t.untimed ? 'u' : 't');
@@ -3420,6 +3512,7 @@ function trialApply(g) {
   if (won && !t.legend) { out.firstClear = !rec.defeated; rec.defeated = true; if (!rec.first) rec.first = CFG.now(); ST.stats.bossWins++; var w = findWorld(t.w); if (w && w.boss.reward) claim(w.boss.reward, out.rewards); out.legendUnlocked = out.firstClear; }
   if (won && t.legend) { rec.legendDefeated = true; if (total >= 85) { var w2 = findWorld(t.w); if (w2 && w2.boss.legendReward) claim(w2.boss.legendReward, out.rewards); } }
   if (medal) { var rank = { bronzo: 1, argento: 2, oro: 3, multiverso: 4 }; if (!rec.medal || rank[medal] > rank[rec.medal]) rec.medal = medal; }
+  try { var pr = pvRecord(t, total); if (pr === null ? pvRealtime(t, total, 0).length > 0 : (!pr.ok || pr.saved === false)) _cpDone = false; } catch (ep) { _cpDone = false; }   /* Q5: marcatore permanente; se non si scrive, la riconciliazione riprova */
   return out;
 }
 
@@ -3507,7 +3600,7 @@ function configure(o) { Object.keys(o).forEach(function (k) { CFG[k] = o[k]; });
 function summary(g) {
   var by = {}; g.qs.forEach(function (q, i) { var a = g.answers[i]; if (!a) return; var e = by[q.cat] || (by[q.cat] = { a: 0, c: 0 }); e.a++; if (a.ok) e.c++; }); return by;
 }
-return { levelCapacity: levelCapacity, lastCap: function () { return LAST_CAP; }, cpSync: cpSync, cpRecord: cpRecord, worldStarsLegacy: worldStarsLegacy, extendPool: extendPool, Q3: Q3, q3neutral: q3neutral, factExtra: factExtra, topicPlan: topicPlan, fbStats: fbStats, fbReset: fbReset, TPSHARE: TPSHARE, TPKEYS: TPKEYS, trialAdvance: trialAdvance, TRIAL_PASS: TRIAL_PASS, TRIAL_KINDS: TRIAL_KINDS, trialCur: trialCur, trialSubmit: trialSubmit, trialSummary: trialSummary, trialMedal: trialMedal, blitzStart: blitzStart, blitzPause: blitzPause, blitzResume: blitzResume, blitzLeft: blitzLeft, blitzAnswer: blitzAnswer, blitzCh: blitzCh, blitzNext: blitzNext, finishTrial: finishTrial, VERSION: ENGINE_VERSION, CATS: CATS, DIFFS: DIFFS, MODES: MODES, ACH: ACH, DAILY: DAILY, CFG: CFG, fnv: fnv, rng: rng, seedOf: seedOf, norm: norm, load: load, pool: pool, getQ: getQ, poolStats: poolStats, init: init, save: save, state: state, reset: reset, sanitize: sanitize, newGame: newGame, nextQuestion: nextQuestion, answer: answer, advance: advance, finish: finish, lifeline: lifeline, spin: spin, check: check, cpuAnswers: cpuAnswers, validInstance: validInstance, qHash: qHash, startDaily: startDaily, dailyFor: dailyFor, loadCampaign: loadCampaign, rewards: rewards, campaignView: campaignView, startLevel: startLevel, startBoss: startBoss, bossDef: bossDef, findLevel: findLevel, totalStars: totalStars, medalFor: medalFor, streak: streak, addDays: addDays, wheelCats: wheelCats, duelCreate: duelCreate, duelCode: duelCode, duelParse: duelParse, duelImport: duelImport, duelStart: duelStart, legacy: legacy, legacyDuel: legacyDuel, flag: flag, report: report, reportsText: reportsText, loadFacts: loadFacts, facts: facts, factMeta: function () { return FACTMETA; }, profiles: profiles, rels: function () { return RELS; }, VSLAB: VSLAB, MCSHAPED: MCSHAPED, review: review, resume: resume, abandon: abandon, configure: configure, summary: summary, missionEligible: missionEligible, skillOf: skillOf, pickOne: pickOne, catOf: catOf, STORE_KEY: STORE_KEY };
+return { trialCapacity: trialCapacity, reconcileMarkers: reconcileMarkers, markersStatus: markersStatus, pvRetro: pvRetro, pvKey: pvKey, linkCentersCount: function (cats) { return linkCenters(cats, rng(1)).length; }, linkViability: function (cats, cands) { var cs0 = linkCenters(cats, rng(1)); if (cs0.length < 4) cs0 = linkCenters(null, rng(1)); var o = {}; cs0.forEach(function (c) { var nm = Math.max(1, Math.min(c.members.length, Math.max(2, Math.min(4, cands - 3)))), oth = Array.from(new Set(c.pool)).filter(function (x) { return c.members.indexOf(x) < 0; }); o[c.dom] = oth.length >= cands - nm; }); return o; }, levelCapacity: levelCapacity, lastCap: function () { return LAST_CAP; }, cpSync: cpSync, cpRecord: cpRecord, worldStarsLegacy: worldStarsLegacy, extendPool: extendPool, Q3: Q3, q3neutral: q3neutral, factExtra: factExtra, topicPlan: topicPlan, fbStats: fbStats, fbReset: fbReset, TPSHARE: TPSHARE, TPKEYS: TPKEYS, trialAdvance: trialAdvance, TRIAL_PASS: TRIAL_PASS, TRIAL_KINDS: TRIAL_KINDS, trialCur: trialCur, trialSubmit: trialSubmit, trialSummary: trialSummary, trialMedal: trialMedal, blitzStart: blitzStart, blitzPause: blitzPause, blitzResume: blitzResume, blitzLeft: blitzLeft, blitzAnswer: blitzAnswer, blitzCh: blitzCh, blitzNext: blitzNext, finishTrial: finishTrial, VERSION: ENGINE_VERSION, CATS: CATS, DIFFS: DIFFS, MODES: MODES, ACH: ACH, DAILY: DAILY, CFG: CFG, fnv: fnv, rng: rng, seedOf: seedOf, norm: norm, load: load, pool: pool, getQ: getQ, poolStats: poolStats, init: init, save: save, state: state, reset: reset, sanitize: sanitize, newGame: newGame, nextQuestion: nextQuestion, answer: answer, advance: advance, finish: finish, lifeline: lifeline, spin: spin, check: check, cpuAnswers: cpuAnswers, validInstance: validInstance, qHash: qHash, startDaily: startDaily, dailyFor: dailyFor, loadCampaign: loadCampaign, rewards: rewards, campaignView: campaignView, startLevel: startLevel, startBoss: startBoss, bossDef: bossDef, findLevel: findLevel, totalStars: totalStars, medalFor: medalFor, streak: streak, addDays: addDays, wheelCats: wheelCats, duelCreate: duelCreate, duelCode: duelCode, duelParse: duelParse, duelImport: duelImport, duelStart: duelStart, legacy: legacy, legacyDuel: legacyDuel, flag: flag, report: report, reportsText: reportsText, loadFacts: loadFacts, facts: facts, factMeta: function () { return FACTMETA; }, profiles: profiles, rels: function () { return RELS; }, VSLAB: VSLAB, MCSHAPED: MCSHAPED, review: review, resume: resume, abandon: abandon, configure: configure, summary: summary, missionEligible: missionEligible, skillOf: skillOf, pickOne: pickOne, catOf: catOf, STORE_KEY: STORE_KEY };
 });
 </script><script>(function () {
 'use strict';
@@ -4210,7 +4303,7 @@ function worstVsLab(arr) { var rank = { bozza: -1, indicata: 0, app: 1, catalogo
 /* ---- presentazione della Prova ---- */
 function bossIntro() {
   var v = E.campaignView(), w = v.filter(function (x) { return x.id === cur.w; })[0]; if (!w) { go('camp'); return; } var b = w.boss, ac = accentOf(w), resume = E.resume(); cur.opts = cur.opts || { legend: false, untimed: false, variant: null };
-  var o = cur.opts, timed = b.kind === 'ultimatum' || b.kind === 'memoria' || b.kind === 'giudizio';
+  var o = cur.opts, cap = E.trialCapacity(w.id, { legend: o.legend, untimed: o.untimed }), timed = b.kind === 'ultimatum' || b.kind === 'memoria' || b.kind === 'giudizio';
   var rules = (TRULES[b.kind] || []).map(function (t) { return h('li', {}, [t]); });
   var chips = [h('div', { class: 'kicker' }, ['Modalità'])];
   var legBtn = h('button', { type: 'button', class: 'chip' + (o.legend ? ' on' : ''), id: 'optLegend', 'aria-pressed': o.legend ? 'true' : 'false', disabled: b.legendUnlocked ? null : true, onclick: function () { o.legend = !o.legend; render(); } }, [b.legendUnlocked ? 'Leggenda' : '🔒 Leggenda (supera la Prova)']);
@@ -4223,7 +4316,8 @@ function bossIntro() {
     h('div', { class: 'card' }, [h('h3', {}, ['Come funziona']), h('ul', { class: 'rules' }, [h('li', {}, ['Tre Atti, ognuno da 0 a 100: il punteggio finale è la media. Si supera da 70 punti.']), h('li', {}, ['Medaglie: bronzo da 70, argento da 85, oro da 95. Nessuna vita, nessun danno: contano conoscenza, memoria e logica.']), h('li', {}, ['Dopo ogni Atto vedi cosa c’era da sapere, con fonte e stato di verifica. Non conta per la missione Quiz Marvel.'])].concat(rules))]),
     h('div', { class: 'card', id: 'trModes' }, chips.concat([row1, h('div', { class: 'kicker' }, ['Variante']), vr, h('p', { class: 'srcl', id: 'trBest' }, ['Tentativi: ' + b.tries + ' · record in questa modalità: ' + (best !== undefined ? best + '/100' : 'nessuno') + (b.medal ? ' · medaglia migliore: ' + b.medal : '')]), o.untimed ? h('p', { class: 'srcl' }, ['Senza tempo: stessi obiettivi, nessun cronometro. Ha una classifica separata, così i risultati restano confrontabili.']) : null])),
     resume ? h('p', { class: 'srcl err', id: 'replaceWarn' }, ['Hai una partita in corso: iniziare la Prova la sostituirà.']) : null,
-    h('button', { type: 'button', class: 'btn pri', id: 'btnBossGo', onclick: function () { var g = E.startBoss(w.id, { legend: o.legend, untimed: o.untimed, variant: o.variant }); cur.tr = null; if (g) go('play'); else live('Impossibile avviare la Prova.'); } }, ['Inizia la Prova'])], '#ffb347', { cls: 'bossintro' });
+    cap && cap.message ? h('p', { class: 'srcl' + (cap.ok ? '' : ' err'), id: 'capMsg', role: 'status' }, [cap.message]) : null,
+    h('button', { type: 'button', class: 'btn pri', id: 'btnBossGo', disabled: cap && !cap.ok && cap.reason !== 'caricamento' ? true : null, 'aria-disabled': cap && !cap.ok ? 'true' : null, onclick: function () { var c2 = E.trialCapacity(w.id, { legend: o.legend, untimed: o.untimed }); if (c2 && !c2.ok) { live(c2.message); render(); return; } var g = E.startBoss(w.id, { legend: o.legend, untimed: o.untimed, variant: o.variant }); cur.tr = null; if (g) go('play'); else live((c2 && c2.message) || 'Impossibile avviare la Prova.'); } }, ['Inizia la Prova'])], '#ffb347', { cls: 'bossintro' });
 }
 /* ---- Il Varco: finale cinematografico originale, senza combattimento ---- */
 var FIN = [

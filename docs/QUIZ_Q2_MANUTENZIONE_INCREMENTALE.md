@@ -35,3 +35,10 @@ Da trattare solo come manutenzione incrementale (RITIRA/OPZ/Q con motivo, poi `q
 | R2 | Formati senza dati sufficienti: risposte multiple corrette e cronologia narrativa (disattivati con motivo) | rinviati finché non esistono dati documentati |
 | R3 | Collegamento domanda → singolo episodio (`ep` nel catalogo) per sfruttare TVA Episodes a livello di episodio | rinviato: richiede un campo editoriale nuovo; oggi regola prudente |
 | R4 | Visualizzazione della maestria | prevista in Q6 |
+
+## Q5 (08/12) — classificazione spoiler dei profili a indizi (da completare in manutenzione, catalogo NON modificato)
+| # | Tema | Stato |
+|---|---|---|
+| S1 | I 557 profili Q2 NON hanno il campo `spoil`. Il dato mancante **non equivale a «senza spoiler»**: la derivazione Q3 `who` assegna `spoil: 0` per convenzione, ma nessuno ha classificato gli indizi. In Q5 sono **esclusi** con «già visti» e ammessi con «moderato» e «libero» (limite dichiarato: in «moderato» un indizio può accennare a sviluppi di trama). | aperto: classificare gli indizi per livello di spoiler (0/1/2) e aggiungere il campo in un lotto di manutenzione |
+| S2 | Distrattori: validazione solo strutturale (4 opzioni distinte, risposta unica, nessun nome o distrattore negli indizi, nomi unici). La coerenza semantica (stessa continuità/universo del personaggio corretto) non è verificabile in automatico: restano «indicata». Dei 344 profili a 5 indizi: 6 scartati (1 con opzioni ambigue, 5 con nome o distrattore citato negli indizi), 10 nomi duplicati deduplicati → **328 ammessi**; 8 coincidono con profili legacy (nel pool resta quello legacy). | aperto: revisione editoriale a campione |
+| S3 | 213 profili con meno di 5 indizi restano fuori da Cerebro (le Prove richiedono 5 indizi progressivi). | informativo |

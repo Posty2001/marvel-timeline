@@ -1,0 +1,23 @@
+Regressioni Q5 — build 20261208-2000-q5 (esecuzione del 08/12/2026, Node/Chromium emulato, profili sintetici)
+
+python3 tests/q2_freeze_test.py exit=0 0P 0F
+node tests/q1_core_test.js exit=0 21P 0F
+node tests/q11_core_test.js exit=0 31P 0F
+node tests/q11_capacity_test.js exit=0 9P 0F
+node tests/q3_core_test.js exit=0 80P 0F
+node tests/q4_core_test.js exit=0 72P 0F
+python3 tests/q3_ui_test.py exit=0 28P 0F
+python3 tests/q3_offline_test.py exit=0 4P 0F
+python3 tests/q4_ui_test.py exit=0 60P 0F
+python3 tests/q1_ui_test.py exit=0 16P 0F
+python3 tests/q11_ui_test.py exit=0 14P 0F
+node tests/m1_engine_test.js exit=0 0P 0F
+node tests/m1_relkey_test.js exit=0 0P 0F
+python3 tests/release_packaging_test.py exit=0 17P 0F
+python3 tests/q2_test.py exit=1 0P 1F
+node tests/q5_core_test.js exit=0 60P 0F
+python3 tests/q5_ui_test.py exit=0 23P 0F
+python3 tests/sw_cold_offline_test.py exit=0 (0 fail) — rieseguito dopo il bump build
+python3 tests/q3_offline_test.py exit=0 (4 ok) — rieseguito dopo il bump build
+
+Note: q2_freeze_test/m1_engine_test/m1_relkey_test usano un formato diverso da PASS/FAIL (exit 0, 'ok'/'N prove superate': 31 prove m1). q2_test.py: 1 FAIL «motore Quiz non toccato (Q3)» = guardia obsoleta preesistente (diff dalla baseline Q1.1, già diversa dal Q3), registrata in tests/KNOWN_FAILS.json; tutte le altre verifiche passano.

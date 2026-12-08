@@ -76,6 +76,28 @@
       var ma = maestriaAfter(m[km], ok, t); items.push({ key: km, mem: ma }); m[km] = ma;
       Q2.award(items, t);
     };
+    /* Q5: profili Q2 a cinque indizi per Cerebro (Prove Supreme). Validazione STRUTTURALE e deterministica; la coerenza semantica dei distrattori non è verificabile in automatico e i profili
+       restano «indicata». Nessun campo `spoil` nel catalogo Q2: il dato mancante NON equivale a «senza spoiler». Con «già visti» i profili Q2 sono ESCLUSI; con «moderato» sono ammessi come
+       già avviene per le domande Q3 `who` derivate (limite documentato in docs/QUIZ_Q2_MANUTENZIONE_INCREMENTALE.md); con «libero» sono ammessi. */
+    var q5list = [], q5diag = { totale: 0, validi: 0, forma: 0, distrattori: 0, indizi: 0, duplicato: 0 }, Q5CAT = { MCU: 'mcu', SER: 'mcu', SPI: 'spider', XMN: 'xmen', ANI: 'animazione', ALT: 'nonmcu', FUM: 'fumetti' };
+    function q5build(list) {
+      var out = [], seen = {}, d = { totale: 0, validi: 0, forma: 0, distrattori: 0, indizi: 0, duplicato: 0 };
+      (list || []).forEach(function (p) {
+        d.totale++;
+        if (!p || typeof p.name !== 'string' || !Array.isArray(p.clues) || p.clues.length !== 5 || !Array.isArray(p.opts) || p.opts.length !== 4) { d.forma++; return; }
+        var n = E.norm(p.name), no = p.opts.map(E.norm);
+        if (!n || new Set(no).size !== 4 || no.filter(function (x) { return x === n; }).length !== 1) { d.distrattori++; return; }
+        var amb = false; no.forEach(function (a, i) { no.forEach(function (b, j) { if (i < j && a && b && (((' ' + b + ' ').indexOf(' ' + a + ' ') >= 0) || ((' ' + a + ' ').indexOf(' ' + b + ' ') >= 0))) amb = true; }); });
+        if (amb) { d.distrattori++; return; }
+        var txt = ' ' + p.clues.map(E.norm).join(' ') + ' ';
+        if (no.some(function (x) { return x && txt.indexOf(' ' + x + ' ') >= 0; })) { d.indizi++; return; }
+        if (seen[n]) { d.duplicato++; return; } seen[n] = 1;
+        out.push({ id: p.id, cat: Q5CAT[p.g] || 'multiverso', name: p.name, clues: p.clues.slice(), others: p.opts.filter(function (o) { return E.norm(o) !== n; }), vs: 'indicata', ex: 'Soluzione: ' + p.name + '. Indizi dal catalogo Q2 (verifica: indicata).', q2: 1 });
+      });
+      d.validi = out.length; return { list: out, diag: d };
+    }
+    E.CFG.q5profiles = function () { return prefs.spoil === 'visti' ? [] : q5list; };
+    E.CFG.q5info = function () { refreshWatched(false); return { spoil: prefs.spoil, watched: Object.keys(watched || {}).length, profiles: !!state.ready, nprof: q5list.length }; };
     E.CFG.q3ready = function () { return !!(state.ready || state.error); };   /* Q4: i livelli con filtri di formato/tipologia attendono il catalogo esteso (o il suo errore dichiarato) */
     function ping() { waiters.splice(0).forEach(function (f) { try { f(state); } catch (e) { } }); }
     function load() {
@@ -90,7 +112,7 @@
         c.ord = E.extendPool(F.buildOrd(catalog, 'timeline', 160, today).concat(F.buildOrd(catalog, 'uscita', 160, today)), 'inst').added;
         c.match = E.extendPool(F.buildMatch(catalog, 160, today), 'inst').added; c.odd = E.extendPool(F.buildOdd(catalog, 200, today), 'inst').added;
         var who = []; ((r[7] && r[7].profili) || []).forEach(function (p) { var w = F.deriveWho(p); if (w) who.push(w); }); c.who = E.extendPool(who, 'inst').added;
-        c.invalid = a.invalid; state.counts = c; state.ready = true; state.loading = false; ping(); return state;
+        var q5 = q5build((r[7] && r[7].profili) || []); q5list = q5.list; q5diag = q5.diag; c.cer = q5diag; c.invalid = a.invalid; state.counts = c; state.ready = true; state.loading = false; ping(); return state;
       }).catch(function (e) { state.loading = false; state.error = String(e && e.message || e); ping(); return state; });
     }
     return {

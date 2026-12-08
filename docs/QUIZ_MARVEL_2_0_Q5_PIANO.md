@@ -66,8 +66,8 @@ Cancelli: mondo sbloccato, tutti i principali ≥1 stella, stelle legacy del mon
 
 ## 4. Capienza e realizzabilità (misura sul motore reale)
 Strumento: `node tools/quiz_q5_capienza.js` → `docs/quiz5/capienza_prove.tsv`. Stessa strada della partita (`startBoss` → costruzione atto → `trialSubmit` → `trialAdvance`), Q3 installato, 40 semi, varianti 0–2, spoiler `moderato`, `libero`, `visti` senza titoli visti, `visti` con tutti i titoli visti; modalità normale, Leggenda, senza tempo.
-- **315 su 324** combinazioni sempre costruibili (324 − 9); **i 27 atti sono realizzabili con i dati disponibili** in `moderato`, `libero` e `visti` con titoli segnati.
-- **Unica eccezione**: Ultimatum (il Giudizio non ha fallito: usa un Ultimatum scalato 0,4) con «già visti» **e nessun titolo visto** → `startBoss` = `null` (pool < 8 domande). Va dichiarato, non aggirato (D-Q5-3).
+- **~~315 su 324~~ CORREZIONE (Q5, 08/12):** la misura iniziale contava un atto come «costruito» anche quando `trialCur` restituiva l'atto precedente (costruzione dell'atto successivo fallita). Dati corretti con il controllo `c.act === a`: **306 su 324** combinazioni (324 − 18); i 27 atti sono realizzabili in `moderato`, `libero` e `visti` con titoli segnati.
+- **Eccezioni (correzione):** con «già visti» **e nessun titolo visto** falliscono l'**Ultimatum** (`startBoss` = `null`) **e il Giudizio**, il cui atto 2 contiene un Ultimatum scalato 0,4: il Giudizio partiva ma restava **bloccato all'atto 1** (`trialAdvance` annulla l'avanzamento). Difetto preesistente scoperto in Q5; ora entrambe sono dichiarate non avviabili PRIMA dell'avvio (D-Q5-3), senza deroga automatica.
 - Il numero di contenuti distinti su 40 semi è sempre 40 (i semi cambiano la scelta), **ma non misura la profondità del pool**: la profondità è il vero limite.
 
 | Prova | Profondità reale | Giudizio |
@@ -138,7 +138,7 @@ Non servono decisioni su: soglie, medaglie, punteggi, nomi, grafica, XP, ricompe
 ## 10. Criteri di accettazione
 - **A1** I 9 boss, i 27 atti, soglia 70, medaglie 70/85/95, ricompense e record esistenti sono **identici** alla build `q4` (hash per ID e per regola) su profili sintetici (vuoto, medio, pieno, corrotto, `v≠1`).
 - **A2** Ogni atto di ogni boss si costruisce (40 semi × normale/Leggenda/senza tempo) con `moderato`, `libero` e «già visti» con titoli segnati; con «già visti» e nessun titolo, l'Ultimatum **non parte** con motivo dichiarato; nessuna deroga automatica.
-- **A3** Cerebro: pool X-Men ≥ 54 (se D-Q5-1), nessun profilo ripetuto nella stessa partita; Collegamenti: nessun centro ripetuto tra atti; punteggi e pesi invariati (test su risposte sintetiche note).
+- **A3** *(riformulato dopo l'audit del 08/12; verificabile)* **Cerebro**: pool della categoria del boss = legacy + profili Q2 validati (numero reale misurato, non una soglia fissa), nessun profilo né nome ripetuto nella stessa partita, categoria del boss privilegiata (gli altri solo se non bastano). **Collegamenti**: il pool tematico ha 6 centri e servono 9 round → la non-ripetizione assoluta è impossibile; criterio: (a) nessun centro ripetuto nello stesso atto, (b) nessuna ripetizione consecutiva, (c) una ripetizione avviene SOLO quando nessun centro tematico utilizzabile per quell'atto è ancora inutilizzato (verificato con `linkViability`), solo dati esistenti. Punteggi e pesi invariati (test su risposte sintetiche note).
 - **A4** Spoiler D8 uniforme in tutte le Prove e nel Giudizio (profili Q2 esclusi in «già visti» se D-Q5-4).
 - **A5** `pv:*` idempotenti: nessun doppio marcatore dopo ricarica/ripristino/sync; retroattività corretta; **0 XP, 0 PC, 0 nuove ricompense, 0 segnali Missioni**.
 - **A6** Ripristini/errori di scrittura simulati: `reconcileMarkers()` ricostruisce `cp:` e `pv:` senza duplicare né cancellare.
@@ -151,3 +151,7 @@ Durata/giocabilità: nessuna stima nuova (le Prove non cambiano); tempi misurati
 
 ## 11. Residui dichiarati
 Profondità debole di Collegamenti (7 centri) anche dopo Q5 (nessun centro inventato); ripetizioni tra partite non eliminabili con i dati attuali; i profili Q2 sono «indicata» (non verificati); Safari/iPad non verificati; «Agente sul Campo» da rivedere nella macro-fase Arcade; trofei e PC → Q6.
+
+
+## 12. Decisioni confermate dall'utente (08/12) e stato di implementazione
+D-Q5-1…D-Q5-5 confermate secondo le raccomandazioni; implementazione in TEST nella build `20261208-2000-q5` (v. `docs/QUIZ_MARVEL_2_0_Q5_REPORT.md`). Pool reale X-Men: 14 legacy + 39 Q2 validati = **53** (il «54» del piano contava 40 Q2 prima della validazione dei distrattori e della deduplica dei nomi).

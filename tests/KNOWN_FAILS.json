@@ -121,5 +121,11 @@
    "persistenza dopo il ricaricamento: nessun doppio credito 35"
   ],
   "why": "2 FAIL (13 e 15) identici sulla baseline q3f (stash di Q4, 08/12): non causati da Q4; probabile dipendenza dalla data odierna, causa radice da indagare in manutenzione (M2 congelata)"
+ },
+ "q2_test": {
+  "checks": [
+   "motore Quiz non toccato (Q3)"
+  ],
+  "why": "guardia OBSOLETA dalla fase Q3: confronta quiz/index.html con la baseline Q1.1 (6398ebf), ma il motore è stato modificato legittimamente da Q3, Q4 e Q5 (già diverso al commit q4 dd8b8c4; `git diff 6398ebf HEAD -- quiz/index.html` ≠ 0). Tutte le altre verifiche del test passano; i nuclei protetti sono coperti da q2_freeze_test.py e q5_core_test.js."
  }
 }

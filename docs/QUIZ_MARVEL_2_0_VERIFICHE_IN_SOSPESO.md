@@ -25,3 +25,16 @@ Eseguiti solo test automatici e controlli su Chromium EMULATO (non Safari/iPad).
 | B7 | Backup → ripristino con progressi sui livelli nuovi (stelle, record, marcatori `cp:`) e rollback alla build precedente | da eseguire |
 | B8 | Percezione di difficoltà e durata dei livelli nuovi (ipotesi 37 × 4 min = 148 min, NON misurata) | da eseguire |
 | B9 | Missioni TVA su dispositivo: «un livello nuovo» / «un mondo mai giocato» con i livelli nuovi, nessun credito da dati ripristinati | da eseguire |
+
+## C. Collaudo reale di Q5 «Prove Supreme» (build `20261208-2000-q5`) — DA ESEGUIRE dall'utente
+Eseguiti solo test automatici e controlli su Chromium EMULATO (non Safari/iPad). Nessuna voce è stata verificata su dispositivo Apple reale.
+| # | Verifica | Esito |
+|---|---|---|
+| C1 | iPhone Safari: schermata di presentazione di una Prova con il messaggio di capienza («già visti» senza titoli: Ultimatum e Giudizio) e pulsante disattivato; nessuna deroga alla preferenza | da eseguire |
+| C2 | iPhone/iPad: Prova degli X-Men (Cerebro) con i nuovi profili a cinque indizi: leggibilità, scelta, esito | da eseguire |
+| C3 | Collegamenti (boss Spider): 3 atti, nessun centro ripetuto nello stesso atto né di seguito | da eseguire |
+| C4 | Partita in corso salvata con la build q4 e ripresa con la q5 (stesso atto, stessi contenuti) | da eseguire |
+| C5 | Backup → ripristino: i marcatori `cp:` e `pv:` si ricostruiscono (stato `ok`), nessun duplicato né cancellazione | da eseguire |
+| C6 | Offline a freddo: Prove giocabili senza rete (profili Q2 già in cache) | da eseguire |
+| C7 | Quota di archiviazione piena: nessuna falsa conferma, riconciliazione `errore` poi riprova | da eseguire |
+| C8 | Percezione di difficoltà/durata delle Prove con i nuovi profili (nessuna stima nuova) | da eseguire |

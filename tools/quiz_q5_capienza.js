@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Q5 (SOLA ANALISI, nessuna modifica al runtime): realizzabilità e capienza REALI di 9 Prove Supreme × 3 atti con il motore attuale
+/* Q5 (misura della capienza; ricorrere a `tools/quiz_q5_capienza.js` dopo ogni modifica ai dati/filtri): realizzabilità e capienza REALI di 9 Prove Supreme × 3 atti con il motore attuale
    (stessa strada della partita: startBoss → buildAct/trialSubmit/trialAdvance), con Q3 installato, per spoiler/Leggenda/cronometro/variante.
    Uso: node tools/quiz_q5_capienza.js → docs/quiz5/capienza_prove.tsv + docs/quiz5/capienza_prove.json */
 'use strict';
@@ -34,7 +34,7 @@ const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 
         E.CFG.random = (() => { let s = 7 + i * 977; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; })();
         const g = E.startBoss(w.id, Object.assign({ variant: i % 3 }, mo)); if (!g) continue;
         for (let a = 0; a < 3; a++) {
-          const c = E.trialCur(g); if (!c) break; built[a]++; fps[a].add(hash(JSON.stringify(c.ch)));
+          const c = E.trialCur(g); if (!c || c.act !== a) break; built[a]++;   /* Q5: trialCur restituisce l'atto precedente se la costruzione del successivo fallisce → si conta SOLO se è l'atto atteso */ fps[a].add(hash(JSON.stringify(c.ch)));
           size[a] += c.ch.parts ? c.ch.parts.length : c.ch.key ? c.ch.key.length : c.ch.recalls ? c.ch.recalls.length : c.ch.rounds ? c.ch.rounds.length : c.ch.statements ? c.ch.statements.length : c.ch.left ? c.ch.left.length : c.ch.items ? c.ch.items.length : c.ch.qs ? c.ch.qs.length : 0;
           E.trialSubmit(g, {}, 0); if (c.ch.parts) c.ch.parts.forEach((_, p) => E.trialSubmit(g, {}, p)); if (a < 2) E.trialAdvance(g);
         }
