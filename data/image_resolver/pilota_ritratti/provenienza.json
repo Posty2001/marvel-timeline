@@ -1,0 +1,9 @@
+{
+ "schema": "tva-provenienza-ritratti/1",
+ "nota": "Registro SEPARATO dalle immagini e dall'importatore. L'importatore attuale perde l'indicazione AI, quindi la provenienza non viaggia con il file: vive solo qui. Solo metadati, nessuna immagine.",
+ "voci": {
+  "id-maggott": {"origine": "AI", "etichetta": "illustrazione non ufficiale", "generatore": null, "data": null, "stato": "in attesa"},
+  "id-hypno-hustler": {"origine": "AI", "etichetta": "illustrazione non ufficiale", "generatore": null, "data": null, "stato": "in attesa"}
+ },
+ "da_completare": "aggiungere le altre otto voci del pilota con la stessa forma; generatore/data/seed si compilano alla consegna dell'immagine"
+}

@@ -1,0 +1,13 @@
+{
+ "schema": "tva-pilota-ritratti/1",
+ "aggiornato": "2026-12-09",
+ "stato": "predisposto, NESSUN import eseguito",
+ "regola_anteprima": "ogni immagine del pilota mostra il badge «AI» sull'anteprima (illustrazione non ufficiale); il badge non dipende dal file importato",
+ "sostituzioni": [
+  {"esce": "id-knull", "motivo": "nell'Atlante TEST esiste solo la scheda Sony (uni-sony-s-spider-man-universe-ssu): il ritratto dei fumetti non avrebbe una scheda Terra-616"},
+  {"esce": "id-doctor-doom", "motivo": "nell'Atlante TEST esistono solo schede cinematografiche (uni-earth-199999-mcu): nessuna scheda Terra-616"},
+  {"entra": "id-maggott", "universo": "uni-earth-616", "livello": "C", "stato_verifica": "verificata"},
+  {"entra": "id-hypno-hustler", "universo": "uni-earth-616", "livello": "C", "stato_verifica": "verificata"}
+ ],
+ "invariati": "gli altri otto personaggi del pilota restano com'erano; l'elenco completo delle 10 voci non e' nel repository: da incollare per completare questo file"
+}
