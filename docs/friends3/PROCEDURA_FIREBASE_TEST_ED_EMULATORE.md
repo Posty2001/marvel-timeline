@@ -34,3 +34,5 @@ Claude **prepara** regole, test e codice; **non** crea/modifica progetti Firebas
 
 ## F. Limite noto di questa sandbox
 `npm install` verso `registry.npmjs.org` → HTTP 403 dal proxy; Java/emulatore non installabili qui. Perciò la matrice sull'emulatore va eseguita sul PC dell'utente (oppure con una futura autorizzazione di rete esplicita).
+
+> ⚠ **Aggiornamento F0 Security Audit (09/12)**: la procedura operativa valida per l'emulatore è `firebase/friends3-kit/RUN.md` (progetto fittizio `demo-tva-friends3`, 46 test, `npm install` → `package-lock.json` da committare). Le sezioni sopra che citano `demo-tva-test` o il calcolo SRI degli script `gstatic` sono **superate** (DT8: copia locale dell'SDK con `npm run sdk`). Nessun SRI su gstatic.

@@ -44,3 +44,5 @@ Criteri: tutti PASS sull'emulatore ufficiale; esito da riportare integralmente; 
 
 ## 4. Test applicativi (a due contesti Playwright con SDK mock) e regressioni
 Coerenza identità Tessera↔Friends (nessun secondo editor), nessun riferimento a Firestore, guardie T0 e censimento Tessera, suite `friends_*`/`fa2_*` riallineate (v. `ANALISI_TEST_FALLITI.md`), Quiz/Rankings/Missioni invariati. Collaudo reale con due persone solo dopo, e solo ciò che l'utente conferma viene dichiarato.
+
+> ⚠ **Aggiornamento F0 Security Audit (09/12)**: «create-only» per `chat/*` è superato: i messaggi sono creabili in coppia col contatore, modificabili dall'autore con `ed` valido, eliminabili solo come tombstone; le reazioni stanno in `rx/{mid}/{uid}`; consensi di riattivazione legati a `meta/rev`; il blocco taglia gli accessi lato regole. Modello e criteri: `SPECIFICA_DETTAGLI_TECNICI_APERTI.md` §18; regole e test: `firebase/friends3-kit/`.

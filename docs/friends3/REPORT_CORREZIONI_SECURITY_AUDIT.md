@@ -1,0 +1,24 @@
+# Friends 3.0 — F0 Security Audit: report sintetico delle correzioni (09/12/2026)
+Solo kit Firebase (`firebase/friends3-kit`) e specifiche; nessuna modifica al runtime, alle 133 catture, a D1–D13/DT1–DT9. **F1 NON avviata. Emulatore ufficiale NON eseguito (npm 403).**
+
+| # | Criticità | Correzione nelle regole | Prova (suite 46 test) |
+|---|---|---|---|
+| 1 | Consensi `reactivate` persistenti | `meta/rev` +1 a ogni chiusura/riattivazione; consenso valido solo se = revisione corrente a coppia chiusa; riattivazione richiede i due consensi = revisione; partner fisso | 11a (3 cicli, consensi obsoleti di uno o dell'altro), 11b, 11c |
+| 2 | Blocco non applicato a chat/lettura | Condizione «nessun `block`» in lettura/scrittura di chat, rx, read, cnt, archive, join, conferme, consensi, riattivazione; meta/block restano leggibili | 12a–12d, 09 |
+| 3 | Membro confermabile senza consumare l'invito | Conferma = scrittura atomica `members` + `invites/used=uid` + `meta/partner`, accoppiamento bidirezionale; `exp` ≤ now+24 h; revoca; membri/partner immutabili; creazione coppia senza «squatting» | 13a–13i, 02, 04 |
+| 4 | Reazioni ereditate dal `.write` del messaggio | Reazioni spostate in `rx/{mid}/{uid}`; nessun `rx` ammesso dentro al messaggio (regola esplicita + `$o`) | 14a–14c |
+| 5 | Modifiche senza timestamp valido | `ed` > max(ts, ed precedente) e ≤ now+5 min; from/ts/reply immutabili; delete = `del`+`t:''`+`ed`; tombstone congelato; `reply` esistente | 15a–15f, 05 |
+| 6 | Limite 20.000 non applicato | `cnt` accoppiato (+1 con creazione, ≤ 20.000; −1 con cancellazione fisica); archivio: ticket + doppia conferma hash, cancellazione solo ≤ `upTo`, ≤ `n`, una per volta | 16a–16i |
+
+**Stato 20.000**: regole implementate nel kit; **operazioni app (esportazione, hash, UI, ritentativo, ripresa) = F2, non implementate.** Il server non verifica il file dell'archivio: «verificato» = conferma di entrambi i membri con lo stesso hash.
+
+## Evidenza (distinta)
+- **Scritti**: 46 test (47 voci con il marcatore backend). **Eseguiti**: sul **simulatore** `tests/sim-backend.mjs`, 46/46 superati (evidenza NON ufficiale). **Emulatore ufficiale: non eseguito → nessun test dichiarato superato in via ufficiale.**
+- **Mutazioni** (7 modifiche volontarie alle regole): 4 catturate subito; 1 (consenso del solo creatore) non catturata → aggiunto il caso e ricontrollata (catturata); 2 restano «ridondanti» per difesa a strati (limite 20.000 anche in `cnt/active` validate; `rx` nel messaggio anche in `$o`).
+- Non ottenibili qui: `package-lock.json` (si crea con `npm install` sul PC, da committare), `npm run sdk`.
+
+## Rischi residui dichiarati
+1. Le 3 ipotesi sul comportamento dell'emulatore (RUN.md): multi-percorso su `newData.parent()`, validate degli antenati/null, propagazione di `.write`. Se un test fallisce: correggere le regole.
+2. Contesa sul contatore: invii simultanei dei due membri possono dare «permission denied» e richiedere un ritentativo lato client (F2).
+3. Invito: `exp` deve usare l'ora server (`serverTimeOffset`); ts messaggi tollerati fino a +5 min.
+4. Nessun limite di frequenza server-side; campo `t` ≤ 2000 caratteri.

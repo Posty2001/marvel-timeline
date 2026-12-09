@@ -14,15 +14,15 @@ Modello (R-B): `invites/{hash}` · `pairs/{pid}/{meta,join,members,card,chat,rea
 - **Conferma**: il creatore esegue **un unico aggiornamento multi-percorso atomico**: `members/{uidB}=true`, `meta/b=uidB`, `meta/state='active'`, `invites/{hash}/used=true`, entro la finestra `exp`. Regole: `members/{uid}` scrivibile solo dal creatore, solo se esiste `join/{uid}` e invito non usato/non scaduto.
 - **Massimo 2 membri anche con richieste concorrenti**: (1) `.validate` su `members`: `newData.numChildren() <= 2`; (2) `meta/b` scrivibile **una sola volta** (`!data.exists()`); (3) `invites/{hash}/used` passa false→true una volta. Le scritture RTDB sono valutate dal server **in sequenza sullo stato corrente**: due conferme concorrenti → la seconda trova `used:true` / `b` già presente e fallisce. Da confermare con test di concorrenza sull'emulatore (matrice §A di `SICUREZZA_E_TEST_EMULATORE.md`, estesa con «due conferme simultanee»).
 - **Anti-replay**: invito monouso + scadenza + hash; un codice usato o scaduto non produce `join`. **Rischio dichiarato**: nessun rate limit server → tentativi di indovinare il codice non sono bloccabili; mitigazioni: ≈ 60 bit di entropia, durata ≤ 24 h, nessun listing, `join` richiede e-mail verificata, il creatore vede ogni richiesta e può revocare.
-- **Revoca/blocco/uscita**: `meta/state` passa a `'closed'` in modo **irreversibile** (`!data.exists() || newData.val()==='closed'`; da `closed` non si torna); ogni lettura/scrittura sotto `pairs/{pid}` richiede `state != 'closed'` **e** `members/{uid}` esistente. `block/{uid}` scritto dal solo bloccante chiude l'accesso dell'altro. Uscita = `closed` + rimozione `userPairs` proprio. Nuovo legame = nuovo `pid` e nuovo invito; il vecchio spazio non si riapre.
-- **Da approvare**: durata 24 h; uscita irreversibile (nessun «riapri»).
+⚠ **SUPERATO da §18 (F0 Security Audit)** — non applicare: - **Revoca/blocco/uscita**: `meta/state` passa a `'closed'` in modo **irreversibile** (`!data.exists() || newData.val()==='closed'`; da `closed` non si torna); ogni lettura/scrittura sotto `pairs/{pid}` richiede `state != 'closed'` **e** `members/{uid}` esistente. `block/{uid}` scritto dal solo bloccante chiude l'accesso dell'altro. Uscita = `closed` + rimozione `userPairs` proprio. Nuovo legame = nuovo `pid` e nuovo invito; il vecchio spazio non si riapre.
+⚠ **SUPERATO da §18 (F0 Security Audit)** — non applicare: (uscita non irreversibile per DT2) - **Da approvare**: durata 24 h; uscita irreversibile (nessun «riapri»).
 
 ## 3. Identità (D7) — fonte unica
 La `card/{uid}` è una **proiezione di sola pubblicazione** (≤ 2 KB) calcolata da Tessera + Variante + Evolution, scritta solo dal proprietario, validata per whitelist di campi e lunghezze. Visibilità per campo: default **privato**; i campi non condivisi **non sono scritti** nel cloud (non basta nasconderli in UI). Foto locale: mai nel cloud (stesso criterio di sync/backup della Tessera); l'avatar condiviso è l'emblema/avatar della Tessera. Nessun editor di profilo in Friends: «Apri in Tessera». Evolution (sigilli, specializzazione, titolo di prestigio) condivisibili per campo, sola lettura da `tvaTessera3`/ledger. **Da approvare**: elenco dei campi di default ON (proposta: nome, VAR-ID, avatar, motto, titolo, emblema, livello e rango; il resto OFF).
 
 ## 4. Messaggi: creazione, modifica, cancellazione (D3)
-- **Creazione**: `chat/{mid}` **create-only** (`!data.exists()`); `mid` generato dal client (ID ordinabile per tempo + casuale); validate: `from === auth.uid`, `ts === now` (timestamp server), `text` 1–1000 caratteri (stringa), `replyTo` opzionale (≤ 40, deve riferire un `mid` della stessa coppia), nessun campo extra.
-- **Modifica**: **non prevista** (nessuna modifica del testo inviato) — evita riscritture silenziose. **Da approvare** (alternativa: modifica con marcatura «modificato»).
+⚠ **Parzialmente superato da §18** (la creazione è coppiata al contatore; ts ≤ now+5 min, non `=== now`): - **Creazione**: `chat/{mid}` **create-only** (`!data.exists()`); `mid` generato dal client (ID ordinabile per tempo + casuale); validate: `from === auth.uid`, `ts === now` (timestamp server), `text` 1–1000 caratteri (stringa), `replyTo` opzionale (≤ 40, deve riferire un `mid` della stessa coppia), nessun campo extra.
+⚠ **SUPERATO da §18 (F0 Security Audit)** — non applicare: (DT3: modifica ammessa con `ed`) - **Modifica**: **non prevista** (nessuna modifica del testo inviato) — evita riscritture silenziose. **Da approvare** (alternativa: modifica con marcatura «modificato»).
 - **Cancellazione dei propri messaggi**: solo dal mittente, come **tombstone visibile** (`del:true`, testo svuotato): l'altro vede «messaggio eliminato». Nessuna cancellazione fisica né dell'altro né automatica; svuotare il testo libera spazio.
 - **Reazioni**: `chat/{mid}/rx/{uid}` ∈ whitelist di 6 emoji, scrivibile solo dal proprio `uid`. **Conferme di lettura**: `read/{uid}` = ultimo `mid` letto, scrivibile solo dal proprio `uid`; «consegnato» = scritto nel cloud, «letto» = `read` dell'altro ≥ `mid`.
 - **Ricerca**: locale sui messaggi caricati/archiviati nel dispositivo (nessuna query server); per la cronologia non ancora scaricata, caricamento a pagine fino al risultato (§5).
@@ -35,7 +35,7 @@ La `card/{uid}` è una **proiezione di sola pubblicazione** (≤ 2 KB) calcolata
 
 ## 6. Coda offline, deduplicazione, comunicazioni (D11)
 - **Fatto tecnico da verificare in TEST**: nell'SDK web di Realtime Database le scritture in attesa vivono in memoria e **non sopravvivono alla chiusura della pagina**. Quindi serve una **outbox applicativa persistente** (chiave additiva `…-friends3-outbox`, IndexedDB/localStorage) con `mid` già assegnato.
-- **Deduplicazione**: l'ID client + regola create-only rendono il reinvio **idempotente**; su «permission denied» per nodo già esistente il client verifica l'esistenza e marca «consegnato». Ricezione: dedupe per `mid`.
+⚠ Vedi §18.6 (dedupe e contatore): - **Deduplicazione**: l'ID client + regola create-only rendono il reinvio **idempotente**; su «permission denied» per nodo già esistente il client verifica l'esistenza e marca «consegnato». Ricezione: dedupe per `mid`.
 - **Comunicazioni**: eventi (nuovo messaggio, richiesta di legame, match, sfida, promemoria) derivati dai nodi della coppia e mostrati nel Centro Comunicazioni in-app all'apertura; promemoria serate = calcolo locale. Nessuna push.
 
 ## 7. Backup, conflitti, revoche, migrazioni (D10)
@@ -76,6 +76,8 @@ Condivisione per singola classifica (flag `rank/{uid}/{rid}/shared`); si pubblic
 ## 13. Account (D9)
 Auth F-A1 riusato (e-mail/password + verifica e-mail); nel progetto TEST il dominio autorizzato è solo l'host TEST; sessioni persistenti con uscita dal dispositivo; recupero password via e-mail Firebase (modello senza dati personali oltre l'indirizzo); collegamento VAR-ID↔uid tramite la proiezione `card` (mai un VAR-ID alternativo). L'e-mail verificata è condizione di ogni regola (`email_verified`). Da verificare in console: limiti giornalieri e-mail di verifica/recupero (non verificati finora).
 
+> ⚠ **SUPERATO da DT8 e §18.7**: nessun SRI su gstatic; si usa la copia locale versionata (`firebase/friends3-kit`, `npm run sdk`).
+
 ## 14. SRI e dipendenze Firebase
 App usa SDK **compat 10.13.0** da `gstatic` (app, auth, database). **Proposta**: bloccare la versione, aggiungere `integrity="sha384-…"` + `crossorigin="anonymous"` a ogni script Firebase; calcolo hash **dal PC dell'utente** (la sandbox non raggiunge gstatic; comando nella procedura); in alternativa, copia locale dei tre file nel repository (nessuna dipendenza esterna, precache SW). Nessun upgrade di versione senza ricalcolo e test. Da approvare: SRI da CDN (leggero) vs copia locale (+~280 KB, controllo totale).
 
@@ -83,7 +85,7 @@ App usa SDK **compat 10.13.0** da `gstatic` (app, auth, database). **Proposta**:
 Stima prudente: 100 messaggi/giorno × 400 B ≈ 40 KB/giorno ≈ 15 MB/anno; al tetto di 20.000 messaggi ≈ 8 MB. Download: caricamento iniziale 50 messaggi ≈ 20 KB × 100 sessioni/mese ≈ 2 MB + realtime ≈ 10 MB/mese. Costo previsto **0 €**, ampiamente sotto 1 GB / 10 GB / 100 connessioni.
 
 ## 16. Questioni residue per l'utente (nessuna blocca le anteprime)
-Q1 durata invito 24 h · Q2 uscita irreversibile · Q3 nessuna modifica dei messaggi · Q4 tetto 20.000 messaggi · Q5 promemoria match a 60 giorni · Q6 pesi affinità 40/40/20 · Q7 campi condivisi di default · Q8 SRI vs copia locale · Q9 nessuna esecuzione dell'emulatore da Claude finché non c'è rete autorizzata.
+> ⚠ **Q2, Q3 e Q8 sono risolte da D/DT approvate** (uscita non definitiva, modifica ammessa, copia locale SDK): non più questioni aperte. Q1 durata invito 24 h · Q2 uscita irreversibile · Q3 nessuna modifica dei messaggi · Q4 tetto 20.000 messaggi · Q5 promemoria match a 60 giorni · Q6 pesi affinità 40/40/20 · Q7 campi condivisi di default · Q8 SRI vs copia locale · Q9 nessuna esecuzione dell'emulatore da Claude finché non c'è rete autorizzata.
 
 ---
 # 17. Revisione F0 Final Polish (09/12/2026 17:40) — vale su quanto sopra in caso di conflitto
@@ -126,3 +128,28 @@ Codice VAR-ID · motto · XP totali · titolo equipaggiato · emblemi e cornice 
 | Compatibilità con stanze/sync preesistenti | censimento nodi legacy, nessuna scrittura su di essi | da fare in F1 |
 | Revisioni cloud prodotte dal registro Missioni v2 | verificare che Friends non le tocchi e che il sync non le perda | da fare in F2 |
 | Stime di quota/traffico/storage | `QUOTE_E_COSTI.md` (stime), misure reali in F4 | stima aggiornata |
+
+---
+# 18. Revisione F0 SECURITY AUDIT (09/12/2026 22:57) — vale su quanto sopra in caso di conflitto
+Fonte unica delle regole: `firebase/friends3-kit/database.rules.json` (proposta, NON applicata, emulatore ufficiale NON eseguito; v. `firebase/friends3-kit/RUN.md`). Non riapre D1–D13 né DT1–DT9.
+
+## 18.1 Modello dati (regole)
+`invites/{h}` {by, pid, exp ≤ now+24 h, used = uid del richiedente | revoked} · `pairs/{pid}/meta` {state, createdBy, createdAt, rev, partner?} · `join/{uid}` · `members/{uid}` · `reactivate/{uid}` (numero = revisione) · `block/{uid}` · `chat/{mid}` {from, ts, t, reply?, ed?, del?} · **`rx/{mid}/{uid}`** (reazioni, separate dal messaggio) · `read/{uid}` · **`cnt` {active, last}** · **`archive/pending`** {by, upTo, n, hash, removed, ack/{uid}} · `userPairs/{uid}/{pid}`.
+
+## 18.2 Riattivazione (DT2) legata alla revisione
+Ogni chiusura e ogni riattivazione incrementa `meta/rev` di 1. Il consenso `reactivate/{uid}` vale **solo se uguale alla revisione corrente della chiusura** e a coppia chiusa; la riattivazione richiede i consensi di creatore e partner uguali a quella revisione. Una chiusura successiva cambia la revisione e **invalida tutti i consensi precedenti** (nessuna cancellazione richiesta al client). Il partner è fissato una sola volta.
+
+## 18.3 Blocco
+`block/{uid}` (scritto solo dal bloccante) taglia **per entrambi** chat, reazioni, letture, contatore, archivio, nuove richieste/conferme, consensi e riattivazione. `meta`, `members`, `block` restano leggibili ai membri (per mostrare lo stato). Solo chi ha bloccato può sbloccare; con coppia ancora attiva l'accesso riprende.
+
+## 18.4 Inviti e membri
+Creazione dell'invito: solo il creatore, solo per la propria coppia attiva senza partner, `exp` ≤ now + 24 h (il client calcola `exp` con `.info/serverTimeOffset`). Conferma di un membro = **un'unica scrittura atomica** `members/{uid}` + `invites/{h}/used = uid` + `meta/partner = uid`: ogni scrittura separata o parziale è rifiutata (accoppiamento bidirezionale). Revoca = solo del creatore, mai su inviti usati, irreversibile. Membri e partner immutabili (nessuna rimozione/sostituzione).
+
+## 18.5 Messaggi e reazioni
+Le reazioni stanno in `rx/{mid}/{uid}` (scrivibili solo dal proprietario); nessuna autorizzazione di scrittura del messaggio può raggiungerle. Modifica del testo: richiede `ed` valido (> max(ts, ed precedente), ≤ now + 5 min); `from`, `ts`, `reply` immutabili; eliminazione = `del:true` + `t:''` + `ed`; un tombstone è congelato (nessuna modifica/ripristino). `reply` deve riferire un messaggio esistente alla creazione.
+
+## 18.6 Limite 20.000, contatore e archiviazione (stato: regole sì, operazioni app = F2)
+Le regole non possono contare i figli: il **contatore `cnt.active`** è modificabile solo in coppia con la creazione (+1, ≤ 20.000, `cnt.last = mid`) o con una cancellazione fisica verificata (−1). Nessuna scrittura oltre soglia; invii concorrenti sull'ultimo posto → uno solo riesce, l'altro riceve «permission denied» e il client ritenta rileggendo `cnt`. **Archiviazione verificata**: ticket `archive/pending` (n ≤ 5.000, `upTo`, `hash` a 64 car.) + conferma `ack/{uid}` **di entrambi** i membri con lo stesso hash; solo allora si cancellano fisicamente, uno per volta e accoppiati a `cnt` e `removed`, messaggi con `ts ≤ upTo`, al massimo `n`. Il server non verifica il contenuto del file (la «verifica» è la doppia conferma). **Da fare in F2 (NON implementato)**: esportazione/costruzione dell'archivio, calcolo hash, interfaccia di conferma, ritentativo dell'invio, ripresa della conversazione. Nessuna perdita di dati dalle regole: nessuna cancellazione senza ticket confermato da entrambi.
+
+## 18.7 SDK e verifica
+SDK = copia locale versionata (DT8), nessun SRI su gstatic. Verifica delle regole: **solo** emulatore ufficiale (`npm test` nel kit). Evidenza attuale: 46 test scritti, eseguiti su un simulatore NON ufficiale (46/46); emulatore **non eseguito** (npm 403); `package-lock.json` non ottenibile qui.
