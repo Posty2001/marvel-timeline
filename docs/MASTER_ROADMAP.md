@@ -630,7 +630,7 @@ Richiesta dell'utente (audit indipendente su `0382778`: integrità confermata, r
 
 
 
-### Storico — Quiz Marvel 2.0 · Q7 FINAL DEVICE POLISH (09/12/2026, build `20261209-1200-q7dp`)
+### Storico — Quiz Marvel 2.0 · Q7 FINAL DEVICE POLISH (09/12/2026, build `20261209-1200-q7dp`, commit `59da69b`, ZIP `NETLIFY_TEST_20261209-1200-q7dp.zip` 16,59 MB, 868 file, 0 errori, 1 avviso crawl)
 - Richiesta dell'utente dopo collaudo reale su Safari iPhone (Ruota 5/10, PC 0→7, trofeo 2/5→3/5, persistenza confermata; altre verifiche Apple NON ancora fatte): un unico macro-intervento in 14 punti, solo presentazione.
 - Eseguito: tema scuro predefinito al primo avvio (scelte esplicite preservate); griglia modalità Hub uniforme; 9 copertine e 8 emblemi di grado originali (`quiz2/ui-art.js`); mappa con nomi completi, etichette senza collisioni (`placeLabels`) e scheda livello compatta/richiudibile; Statistiche senza sovrapposizioni; navigazione Carriera in griglia; Onnisciente con 3 valori separati per categoria; trofei a tre stati; risultati con PC reali (differenza del registro) e «Ricompense ottenute»; errori della partita ≠ errori disponibili; pausa che nasconde davvero la domanda; 7.048 concetti riconciliati (unione deduplicata di tutte le fonti con spoiler moderato; etichetta «concetti distinti»).
 - Registrati e NON implementati: manutenzione Q2/Q3 (spiegazioni, link domanda↔dossier, domanda↔episodio, spoiler profili, crescita `qp:`, limiti `er:`/`qa:`) e punti per la macro-fase 11 (Missioni classiche, Miss Minutes/menu fluttuante, Archivio sigillato, Mandati, ricompense Evolution, Road to Doomsday, anteprima «Rete di Ragnatele»).
