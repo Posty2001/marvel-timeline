@@ -10,7 +10,7 @@ import json, os, re, sys, time, glob, unicodedata, urllib.request, urllib.parse,
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = 'TVA-Archives-ImageResolver/1.0 (progetto personale non commerciale; probe di fattibilita; github.com/Posty2001/marvel-timeline)'
-PAUSA = 0.25
+PAUSA = 0.6
 CONNETTORI_SOSPESI = {
     'tmdb': 'ToU non leggibili (robots) e termini di caching contraddittori: sospeso (si usano solo i 287 candidati gia\' calcolati offline)',
     'comicvine': 'solo uso non commerciale, nessuna regola esplicita sulle immagini, divieto di riproduzione su altri supporti: sospeso',
@@ -50,10 +50,18 @@ def http_get(url, method='GET'):
 GET = http_get  # sostituibile nei test
 
 def api(base, **p):
-    p['format'] = 'json'; p['maxlag'] = '5'
-    st, t = GET(base + '?' + urllib.parse.urlencode(p))
-    try: return json.loads(t) if st == 200 else None
-    except Exception: return None
+    """Chiamata API MediaWiki. Gestisce gli errori applicativi (maxlag, ratelimited) con attesa e nuovi tentativi; mai eccezioni."""
+    p['format'] = 'json'; p['maxlag'] = '10'; p['errorformat'] = 'plaintext'
+    for i in range(5):
+        st, t = GET(base + '?' + urllib.parse.urlencode(p))
+        try: d = json.loads(t) if st == 200 else None
+        except Exception: d = None
+        if d is not None and 'error' not in d: return d
+        code = ((d or {}).get('error') or {}).get('code') or ('http-%s' % st)
+        ST.err['api:' + code] += 1
+        if ST.err['api:' + code] <= 3: print('API', code, (t or '')[:200].replace('\n', ' '), flush=True)
+        time.sleep(min(5 * (i + 1), 30))
+    return None
 
 WD = 'https://www.wikidata.org/w/api.php'; CM = 'https://commons.wikimedia.org/w/api.php'; EW = 'https://en.wikipedia.org/w/api.php'
 
@@ -87,6 +95,9 @@ def wd_entities(qids):
     for ch in chunks(sorted(set(q for q in qids if q)), 40):
         d = api(WD, action='wbgetentities', ids='|'.join(ch), props='labels|aliases|descriptions|claims|sitelinks',
                 languages='en', sitefilter='enwiki')
+        if d is None:
+            for q in ch: res[q] = {'errore_api': True}
+            continue
         for q, e in ((d or {}).get('entities') or {}).items():
             if 'missing' in e: res[q] = {'missing': True}; continue
             cl = e.get('claims', {})
@@ -211,7 +222,7 @@ def esegui(campione, out_dir, head=False):
     print('fase 2: ricerca alternativa', flush=True)
     ricerca = {}
     for e in ent:
-        if e['qid'] and not wd.get(e['qid'], {}).get('missing'): continue
+        if e['qid'] and not wd.get(e['qid'], {}).get('missing') and not wd.get(e['qid'], {}).get('errore_api'): continue
         qs = [re.sub(r'\s*\(.*?\)', '', e['nome']).strip()] + [a for a in e['alias'][:2]]
         seen, res = set(), []
         for q in qs:
@@ -225,7 +236,7 @@ def esegui(campione, out_dir, head=False):
     wpimg = wp_pageimages(titoli_wp)
     files = set()
     for w in wd.values():
-        if w.get('missing'): continue
+        if w.get('missing') or w.get('errore_api'): continue
         files.update(w['p18'])
         if w.get('enwiki') and w['enwiki'] in wpimg: files.add(wpimg[w['enwiki']])
     fi_cm = file_info(files, CM)
@@ -238,16 +249,16 @@ def esegui(campione, out_dir, head=False):
     risultati = []
     for e in ent:
         cands = []
-        if e['qid'] and wd.get(e['qid']) and not wd[e['qid']].get('missing'):
+        if e['qid'] and wd.get(e['qid']) and not wd[e['qid']].get('missing') and not wd[e['qid']].get('errore_api'):
             cands.append(dict(via='qid-canon', qid=e['qid'], **wd[e['qid']]))
-        elif e['qid']: cands.append({'via': 'qid-canon', 'qid': e['qid'], 'missing': True})
+        elif e['qid']: cands.append({'via': 'qid-canon', 'qid': e['qid'], 'missing': True, 'motivo': 'errore API' if (wd.get(e['qid']) or {}).get('errore_api') else 'QID inesistente su Wikidata'})
         for c in ricerca.get(e['id'], []):
             w = wd.get(c['qid'])
-            if w and not w.get('missing'): cands.append(dict(via='ricerca', qid=c['qid'], **w))
+            if w and not w.get('missing') and not w.get('errore_api'): cands.append(dict(via='ricerca', qid=c['qid'], **w))
         valut = []
         for c in cands:
             if c.get('missing'):
-                valut.append({'qid': c['qid'], 'via': c['via'], 'score': 0, 'fascia': 'scartata', 'bloccanti': ['QID inesistente su Wikidata'], 'file': None}); continue
+                valut.append({'qid': c['qid'], 'via': c['via'], 'score': 0, 'fascia': 'scartata', 'bloccanti': [c.get('motivo', 'QID inesistente su Wikidata')], 'file': None}); continue
             fn = (c['p18'][0] if c['p18'] else None) or (wpimg.get(c['enwiki']) if c.get('enwiki') else None)
             fi = FI.get(fn) if fn else None
             c2 = dict(c, file=fn)
@@ -312,6 +323,7 @@ def metriche(risultati, dup, ent_n):
                                 'recuperate_con_riferimento': sum(1 for r in risultati if not r['qid_canon'] and r['stato'] != 'nessuna'),
                                 'recuperate_alta': sum(1 for r in risultati if not r['qid_canon'] and r['stato'] == 'proposta-alta')},
         'qid_canon_non_validi': sum(1 for r in risultati if r['qid_canon'] and r['candidati'] and r['candidati'][0]['via'] == 'qid-canon' and 'QID inesistente su Wikidata' in r['candidati'][0].get('bloccanti', [])),
+        'qid_canon_senza_risposta_api': sum(1 for r in risultati if r['qid_canon'] and r['candidati'] and 'errore API' in r['candidati'][0].get('bloccanti', [])),
         'head_check': {'eseguiti': len(head), 'ok_200': sum(1 for h in head if h == 200), 'altro': dict(C(h for h in head if h != 200))},
         'limiti_costi': {'richieste_per_host': dict(ST.req), 'errori': dict(ST.err), 'http_429': ST.r429,
                          'byte_api_scaricati': ST.bytes, 'secondi': round(time.time() - ST.t, 1), 'costo_eur': 0,

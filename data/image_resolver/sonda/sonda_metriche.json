@@ -1,0 +1,78 @@
+{
+ "campione": 100,
+ "stati": {
+  "nessuna": 100
+ },
+ "per_strato": {
+  "mcu": {
+   "n": 20,
+   "nessuna": 20,
+   "con_qid_canon": 10,
+   "con_riferimento": 0
+  },
+  "principali": {
+   "n": 20,
+   "nessuna": 20,
+   "con_qid_canon": 0,
+   "con_riferimento": 0
+  },
+  "secondari_poco_noti": {
+   "n": 25,
+   "nessuna": 25,
+   "con_qid_canon": 3,
+   "con_riferimento": 0
+  },
+  "solo_fumetti": {
+   "n": 20,
+   "nessuna": 20,
+   "con_qid_canon": 18,
+   "con_riferimento": 0
+  },
+  "varianti": {
+   "n": 15,
+   "nessuna": 15,
+   "con_qid_canon": 0,
+   "con_riferimento": 0
+  }
+ },
+ "con_riferimento_immagine": 0,
+ "candidati_ambigui": 0,
+ "duplicati_file": 0,
+ "identita_coinvolte_in_duplicati": 0,
+ "licenze_riferimenti": {},
+ "riferimenti_scartati_perche_non_liberi": 0,
+ "ricerca_alternativa": {
+  "voci_senza_qid": 69,
+  "recuperate_con_riferimento": 0,
+  "recuperate_alta": 0
+ },
+ "qid_canon_non_validi": 31,
+ "head_check": {
+  "eseguiti": 0,
+  "ok_200": 0,
+  "altro": {}
+ },
+ "limiti_costi": {
+  "richieste_per_host": {
+   "www.wikidata.org": 101
+  },
+  "errori": {},
+  "http_429": 9,
+  "byte_api_scaricati": 45378,
+  "secondi": 486.3,
+  "costo_eur": 0,
+  "immagini_scaricate": 0
+ },
+ "soglie_provvisorie": {
+  "alta": 0.85,
+  "media": 0.6
+ },
+ "connettori_sospesi": {
+  "tmdb": "ToU non leggibili (robots) e termini di caching contraddittori: sospeso (si usano solo i 287 candidati gia' calcolati offline)",
+  "comicvine": "solo uso non commerciale, nessuna regola esplicita sulle immagini, divieto di riproduzione su altri supporti: sospeso",
+  "marvel_api": "portale non piu' raggiungibile / servizio dismesso: sospeso",
+  "fandom": "testo CC BY-SA ma immagini NON CC (fair use): sospeso",
+  "imdb": "scraping vietato dai termini: sospeso"
+ },
+ "avvertenza": "Esistenza di un riferimento != correttezza dell'immagine: la correttezza visiva e' NON VERIFICATA per tutte le voci."
+}

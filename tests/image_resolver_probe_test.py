@@ -55,4 +55,14 @@ chk(m['limiti_costi']['immagini_scaricate'] == 0 and m['limiti_costi']['costo_eu
 chk(set(m['connettori_sospesi']) == {'tmdb', 'comicvine', 'marvel_api', 'fandom', 'imdb'}, 'connettori sospesi dichiarati')
 chk(P.norm('Peter Parker (Earth-616)') == 'peter parker', 'normalizzazione')
 chk(P.classe_licenza({'licenza': 'CC BY-SA 4.0'}) == 'libera' and P.classe_licenza({'licenza': 'Fair use', 'non_libera': 'true'}) == 'non-libera' and P.classe_licenza(None) == 'assente', 'classi licenza')
+# errore applicativo (maxlag) -> nuovo tentativo, poi esito; errore persistente != QID inesistente
+import time as _t; _t.sleep = lambda x: None
+n = {'c': 0}
+def flaky(url, method='GET'):
+    n['c'] += 1
+    return (200, json.dumps({'error': {'code': 'maxlag'}})) if n['c'] < 3 else (200, json.dumps({'entities': {'Q1': {'labels': {}, 'claims': {}}}}))
+P.GET = flaky
+chk('Q1' in P.wd_entities(['Q1']) and not P.wd_entities(['Q1'])['Q1'].get('errore_api'), 'maxlag ritentato')
+P.GET = lambda url, method='GET': (200, json.dumps({'error': {'code': 'maxlag'}}))
+chk(P.wd_entities(['Q9'])['Q9'].get('errore_api') is True, 'errore persistente = errore_api, non missing')
 print('OK' if not fail else 'FAIL', ok, 'controlli', fail, 'falliti'); sys.exit(1 if fail else 0)
