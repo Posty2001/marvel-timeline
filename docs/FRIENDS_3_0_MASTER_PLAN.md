@@ -1,5 +1,7 @@
 # TVA Friends 3.0 — Master Plan (progettazione, 09/12/2026)
 
+**Stato: SOLO PROGETTAZIONE — Revisione 3 (09/12/2026 17:19): decisioni D1–D13 APPROVATE INTEGRALMENTE dall'utente.** Registro definitivo: `docs/friends3/DECISIONI_D1_D13.md`; specifica tecnica: `SPECIFICA_DETTAGLI_TECNICI_APERTI.md`; procedura Firebase/emulatore: `PROCEDURA_FIREBASE_TEST_ED_EMULATORE.md`; piano F0–F4: `PIANO_F1_F4.md`; costi: `QUOTE_E_COSTI.md`; **prototipo HTML navigabile**: `docs/friends3/prototipo/index.html` (dati sintetici, 29 schermate, catture iPhone 390×844 / iPad verticale / iPad orizzontale in `prototipo/catture/`, emulazione Chromium ≠ Safari reale). **Dove questo documento contraddice il registro D1–D13 (§0 Rev. 2, §3–§9, §12), vale il registro.** F1 NON avviata: attesa approvazione di anteprime e residui Q1–Q9.
+
 **Stato: SOLO PROGETTAZIONE — Revisione 2 (09/12/2026 16:25).** Decisioni dell'utente e pacchetto di approvazione in §0.
 
 **Stato precedente: SOLO PROGETTAZIONE.** Nessuna funzionalità Friends implementata, nessun file dell'app modificato, nessun servizio toccato, nessun deploy. Il documento va approvato (struttura, decisioni del §12, poi anteprime grafiche) prima di qualsiasi sviluppo. Build di riferimento analizzata: `20261209-1200-q7dp`.

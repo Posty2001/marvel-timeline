@@ -26,3 +26,6 @@ Costo ricorrente previsto: **0 €**. Rischi: passare a Blaze (non autorizzato),
 
 ## Conseguenze della separazione TEST/produzione
 Con un progetto TEST separato le quote di TEST **non si sommano** a quelle di produzione (le soglie sono per progetto); la produzione, congelata, non è influenzata. Un progetto aggiuntivo su Spark non ha costo; l'eventuale limite sul numero di progetti per account non è stato verificato.
+
+## Aggiornamento 09/12/2026 17:19 — chat persistente (D3)
+Assunzioni prudenti dichiarate: 100 messaggi/giorno per coppia × 400 B (con overhead JSON) = 40 KB/giorno ≈ 15 MB/anno; tetto proposto 20.000 messaggi ≈ 8 MB. Download: caricamento iniziale di 50 messaggi ≈ 20 KB × 100 sessioni/mese ≈ 2 MB, più realtime ≈ 10 MB/mese in totale ≈ 0,1 % di 10 GB. Archiviazione ≈ 0,8 % di 1 GB al tetto. Connessioni ≤ 4 (4 % di 100). Nessuna immagine nel database. Costo previsto: **0 €/mese**. Rischi: listener senza `limitToLast` (moltiplicano il download), passaggio non autorizzato a Blaze, caricamento di immagini. Le stime sono calcoli, non misure: da verificare in TEST con l'uso della console (Utilizzo).
