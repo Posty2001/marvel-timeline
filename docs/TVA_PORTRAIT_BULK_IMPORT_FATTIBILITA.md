@@ -68,3 +68,11 @@ Procedere con il **Bulk Import** (copertura massima con il minimo lavoro, 0 € 
 - **D-IR-13** Formato di ottimizzazione preferito: JPEG ≤ 1024 px (consigliato) oppure originali intatti?
 
 Vincoli rispettati: nessuna modifica a Friends 3.0, a dati narrativi o ritratti salvati; nessun deploy.
+
+
+## Conferme D-IR-10…13 (09/12/2026 13:10)
+- **D-IR-10**: Portrait Bulk Import approvato solo come strumento **complementare** (non soluzione definitiva del reperimento); implementazione NON avviata. Obiettivo principale: automatizzare il reperimento, non solo l'importazione.
+- **D-IR-11**: modello esportabile delle 2.147 voci pronto: `data/image_resolver/modello/modello_voci.{csv,json}` (`python3 tools/image_resolver_modello.py --scrivi|--verifica`); `nome_file_suggerito` = ID canonico.
+- **D-IR-12**: tre richieste di autorizzazione in inglese in `docs/imageresolver/richieste_autorizzazione/` (NON inviate; connettori sospesi fino a risposta scritta).
+- **D-IR-13**: ottimizzazione JPEG, lato lungo ≤ 1024 px, qualità 0,82, opzione «conserva originale», mai ingrandire immagini più piccole.
+- Centro Approvazione: non sviluppare oltre finché non esiste una fonte utilizzabile. Illustrazioni AI: `docs/TVA_IMAGE_RESOLVER_IA_ILLUSTRAZIONI_FATTIBILITA.md`.
