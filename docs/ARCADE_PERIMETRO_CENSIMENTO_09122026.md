@@ -44,3 +44,6 @@ Conclusione: la rimozione/sospensione era già registrata ma solo come «previst
 3. `arcadeCompletati()` e il backup leggono chiavi dei giochi esclusi: se i giochi sono nascosti, **le chiavi vanno comunque lette e conservate** (nessuna pulizia).
 4. Precache SW e packaging includono ancora i due giochi (peso/offline): decisione di rimozione dal pacchetto da prendere.
 5. Ordine delle fasi: Friends 3.0 resta subordinato alla chiusura operativa del Quiz Marvel 2.0.
+
+## 5. Conferma definitiva (09/12/2026 11:15)
+D-ARC-1 confermata: Time Crisis rimosso e Multiverse Escape sospeso dall'app distribuita; sorgenti conservati nel repository; da escludere in futuro da pacchetto Netlify e precache SW (punto 4.4 deciso: **escludere**); chiavi, statistiche, ricompense e compatibilità con i backup preservate (punto 4.3 deciso: **conservare e leggere**). Non implementato.
