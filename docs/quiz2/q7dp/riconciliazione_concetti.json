@@ -1,0 +1,21 @@
+{
+ "allNonTva": 7656,
+ "allowed": 7048,
+ "allByFirstSource": {
+  "legacy base": 212,
+  "legacy fatti/catalogo": 1417,
+  "Q2 (+formati derivati V/F)": 4790,
+  "Q3 profili/derivati": 1237
+ },
+ "allowedByFirstSource": {
+  "legacy base": 212,
+  "legacy fatti/catalogo": 1409,
+  "Q2 (+formati derivati V/F)": 4190,
+  "Q3 profili/derivati": 1237
+ },
+ "q2q": 4791,
+ "etichetta_UI": "UI: 7048 concetti disponibili",
+ "nota": "Misura in Chromium sul catalogo del build q7dp; conta CHIAVI CONCETTO distinte (tag) di tutte le fonti del pool (esclusa la categoria tva) che passano il filtro spoiler moderato (predefinito). Non è il numero di domande Q2 (4.791) né i concetti giocabili Q2 (5.031: includono profili/fatti): è l'unione deduplicata di Q2 + formati derivati V/F (stesso tag, contati una volta) + contenuti precedenti + profili.",
+ "pool_domande_totali": 14434,
+ "concetti_distinti_totali_incl_tva": 7819
+}

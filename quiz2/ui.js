@@ -5,7 +5,9 @@
 (function (root) {
   'use strict';
   var KEY = 'tva-quiz-theme', X = null, I = root.tvaQuizIcons, mq = null;
-  function lsGet() { try { return root.localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } }
+  /* Final Device Polish — DECISIONE DEFINITIVA: la prima apertura è SCURA, indipendentemente dal tema del dispositivo. Una scelta esplicita (auto|light|dark) già salvata non viene mai
+     cancellata né riscritta; un valore assente o non valido vale «dark» ma NON viene scritto (così «nessuna scelta» resta distinguibile da «Automatico scelto»). */
+  function lsGet() { try { var v = root.localStorage.getItem(KEY); return v === 'auto' || v === 'light' || v === 'dark' ? v : 'dark'; } catch (e) { return 'dark'; } }
   function lsSet(v) { try { root.localStorage.setItem(KEY, v); } catch (e) { } }
   function resolved(pref) { return pref === 'light' || pref === 'dark' ? pref : (root.matchMedia && root.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
   function applyTheme(pref) {
@@ -29,7 +31,7 @@
     return h('div', { class: 'qv-head' }, [mark, h('span', { class: 'qv-ttl' }, [title || 'TVA Quiz Marvel'])].concat(extra || [], [b]));
   }
   function seg(items, active, onpick, label) {
-    var h = X.h, row = h('div', { class: 'qv-seg', role: 'group', 'aria-label': label || 'Sezioni' });
+    var h = X.h, row = h('div', { class: 'qv-seg' + (items.length >= 4 ? ' qv-seg-grid' : ''), role: 'group', 'aria-label': label || 'Sezioni' });
     items.forEach(function (it) { row.appendChild(h('button', { type: 'button', 'data-sec': it[0], 'aria-pressed': it[0] === active ? 'true' : 'false', onclick: function () { onpick(it[0], row); } }, [it[1]])); });
     return row;
   }
@@ -58,7 +60,13 @@
     var wh = $('#btnWheel', main); if (wh) swapFirst(wh, ic('ruota', 24));
     Object.keys(MODEIC).forEach(function (id) { var b = $('#' + id, main); if (b) swapFirst(b, ic(MODEIC[id], 24)); });
     Object.keys(TILEIC).forEach(function (id) { var b = $('#' + id, main); if (b && !$('.qv-ic', b)) { var s = ic(TILEIC[id], 20); s.style.cssText = 'position:absolute;right:10px;top:10px;opacity:.9'; b.style.position = 'relative'; b.appendChild(s); } });
-    var ms = $$('.modes', main)[0]; if (ms) { var t = h('h3', { class: 'qv-sec-t' }, ['Modalità di gioco']); main.insertBefore(t, ms); }
+    /* Final Device Polish: tutte le modalità in UNA griglia adattiva di pulsanti uniformi (prima: 5 + 3 in due blocchi di dimensioni diverse); nessuna modalità eliminata */
+    var mods = $$('.modes', main); if (mods.length) {
+      var mg = h('div', { class: 'qv-modegrid', id: 'qvModes', role: 'group', 'aria-label': 'Modalità di gioco' });
+      mods.forEach(function (m) { [].slice.call(m.children).forEach(function (b) { b.classList.add('qv-modebtn'); var lab = b.lastChild; if (lab && lab.nodeType === 3) { var sp = h('span', { class: 'qv-modelab' }, [lab.nodeValue]); b.replaceChild(sp, lab); } var mid = (b.id || '').replace('mode-', ''); if (MODEC[mid]) b.style.setProperty('--mc', MODEC[mid]); mg.appendChild(b); }); });
+      main.insertBefore(h('h3', { class: 'qv-sec-t', id: 'qvModesT' }, ['Modalità di gioco']), mods[0]); main.insertBefore(mg, mods[0]); mods.forEach(function (m) { m.remove(); });
+    }
+    if (rs) rs.classList.add('qv-resume'); if (wh) wh.classList.add('qv-wheel');
   }
   function camp(app, main) {
     main.classList.add('camp-s'); main.insertBefore(head(), main.firstChild);
@@ -68,11 +76,46 @@
       if (lock && sp) { var st = sp.lastElementChild; if (st) st.textContent = st.textContent.replace(/^🔒\s*/, 'Bloccato · '); }
     });
   }
+  /* Etichette dei nodi: posizione scelta senza collisioni con nodi, altre etichette e bordi della mappa (candidati in ordine di preferenza; se nessuno è perfetto, il meno sovrapposto) */
+  var PLK = { boss: ['b', 'r', 'l', 't'], optL: ['ob', 'r', 't', 'ot', 'b', 'l'], optR: ['obr', 'l', 't', 'otr', 'b', 'r'], chL: ['r', 'b', 't', 'l', 'ob', 'obr', 'ot', 'otr'], chR: ['l', 'b', 't', 'r', 'obr', 'ob', 'otr', 'ot'] };
+  function placeLabels(main) {
+    var map = $('#map', main); if (!map || !map.isConnected) return;
+    var nodes = $$('.node', map), W = [132, 100, 76, 60, 46], done = [], rm = map.getBoundingClientRect();
+    function ov(a, b) { var w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return w > 2 && h > 2 ? w * h : 0; }
+    function score(n, nl) { var a = nl.getBoundingClientRect(), sc = 0; if (a.left < rm.left || a.right > rm.right) sc += 5000 + Math.abs(Math.min(0, a.left - rm.left)) * 50 + Math.max(0, a.right - rm.right) * 50;
+      nodes.forEach(function (k) { if (k !== n) sc += ov(a, k.getBoundingClientRect()); }); done.forEach(function (d) { sc += ov(a, d.getBoundingClientRect()); }); return sc; }
+    var order = nodes.slice().sort(function (a, b) { return (a.id === 'node-boss' ? -1 : 0) - (b.id === 'node-boss' ? -1 : 0); });
+    order.forEach(function (n) {
+      var nl = $('.nl', n); if (!nl) return; var best = null, kinds = PLK[nl.getAttribute('data-k')] || PLK.chL;
+      outer: for (var wi = 0; wi < W.length; wi++) for (var ki = 0; ki < kinds.length; ki++) {
+        nl.className = 'nl qv-nl-' + kinds[ki]; nl.style.setProperty('--nlw', W[wi] + 'px'); var sc = score(n, nl) + wi * 3 + ki;
+        if (!best || sc < best.sc) best = { sc: sc, k: kinds[ki], w: W[wi] }; if (sc < 4) break outer;
+      }
+      nl.className = 'nl qv-nl-' + best.k; nl.style.setProperty('--nlw', best.w + 'px'); done.push(nl);
+    });
+    if (!map.__qvLay) { map.__qvLay = 1; var again = function () { if (map.isConnected) placeLabels(main); else window.removeEventListener('resize', again); }; window.addEventListener('resize', again); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (map.isConnected) placeLabels(main); }); }
+  }
   function world(app, main) {
     var wid = X.cur().w; if (!wid || $('.qv-cover', main)) return;
-    $$('.node .ni', main).forEach(function (e) { if (/🔒/.test(e.textContent)) { e.textContent = ''; e.appendChild(ic('lock', 20)); } }); $$('.node .nl', main).forEach(function (e) { e.textContent = e.textContent.replace(/🔒\s*/, ''); });
-    var c = '#d2b184'; try { var v = X.E.campaignView().filter(function (w) { return w.id === wid; })[0]; if (v) c = v.cat === 'mix' ? '#d2b184' : X.color(v.cat); } catch (e) { }
-    var cv = I.cover(wid, null, c, ''); cv.style.borderRadius = '14px'; cv.style.maxHeight = '110px'; var k = main.firstElementChild; main.insertBefore(cv, k);
+    $$('.node .ni', main).forEach(function (e) { if (/🔒/.test(e.textContent)) { e.textContent = ''; e.appendChild(ic('lock', 20)); } });
+    var v = null, c = '#d2b184'; try { v = X.E.campaignView().filter(function (w) { return w.id === wid; })[0]; if (v) c = v.cat === 'mix' ? '#d2b184' : X.color(v.cat); } catch (e) { }
+    /* Final Device Polish — mappa: nomi COMPLETI (l'engine li tronca a 10/14 caratteri), etichetta accanto al nodo verso il centro, mai sopra i nodi vicini */
+    var byId = {}; if (v) { v.levels.forEach(function (l) { byId[l.id] = l; }); }
+    $$('.node', main).forEach(function (n) {
+      var nl = $('.nl', n); if (!nl) return; var id = n.getAttribute('data-id'), l = id ? byId[id] : null, isBoss = n.id === 'node-boss', left = parseFloat(n.style.left) || 50;
+      var nm = isBoss ? (v && v.boss ? v.boss.name : '') : (l ? l.name : txt(nl)), stars = l && l.stars ? '★★★'.slice(0, l.stars) : '', hold = isBoss ? (v && v.boss && v.boss.defeated ? 'superata' : v && v.boss && v.boss.unlocked ? 'pronta' : 'bloccata') : '';
+      nl.textContent = ''; nl.appendChild(X.h('span', { class: 'qv-nm' }, [nm])); if (stars) nl.appendChild(X.h('span', { class: 'qv-ns' }, [stars])); else if (hold) nl.appendChild(X.h('span', { class: 'qv-ns' }, [hold]));
+      nl.setAttribute('data-k', isBoss ? 'boss' : n.classList.contains('opt') ? 'opt' + (left < 50 ? 'L' : 'R') : left < 50 ? 'chL' : 'chR');
+    });
+    placeLabels(main);
+    /* scheda livello: compatta, richiudibile, non copre l'esplorazione (si trasforma in una barra bassa; i dettagli si aprono a richiesta) */
+    var sheet = $('#sheet', main);
+    if (sheet && !$('.qv-sheetdock', main)) {
+      var open = X.cur().sheetOpen === true, dock = X.h('div', { class: 'qv-sheetdock', 'data-open': open ? 'true' : 'false' });
+      var tg = X.h('button', { type: 'button', class: 'qv-sheet-tg', id: 'qvSheetTg', 'aria-expanded': open ? 'true' : 'false', 'aria-controls': 'sheet', 'aria-label': 'Dettagli del livello', onclick: function () { var o = dock.getAttribute('data-open') !== 'true'; dock.setAttribute('data-open', o ? 'true' : 'false'); tg.setAttribute('aria-expanded', o ? 'true' : 'false'); X.cur().sheetOpen = o; tg.lastChild.nodeValue = o ? 'Riduci' : 'Dettagli'; } }, [ic('chevron', 16), open ? 'Riduci' : 'Dettagli']);
+      sheet.parentNode.insertBefore(dock, sheet); dock.appendChild(tg); dock.appendChild(sheet);
+    }
+    var cv = I.cover(wid, null, c, ''); cv.classList.add('qv-cover-w'); var k = main.firstElementChild; main.insertBefore(cv, k);
   }
   function stats(app, main) {
     var h = X.h; main.classList.add('stat-s'); main.insertBefore(head(), main.firstChild);
@@ -113,9 +156,21 @@
       var near = S.trophies.filter(function (t) { return !t.earned && t.reachable !== false && t.need > 0 && t.have < t.need; }).sort(function (a, b) { return b.have / b.need - a.have / a.need; })[0];
       if (near) box.appendChild(h('div', { class: 'qv-next', id: 'qvNextGoal' }, [h('div', { class: 'qv-fs-l' }, ['Trofeo più vicino']), h('div', { class: 'qv-next-r' }, [trArt(near, 40), h('div', { class: 'sp' }, [h('b', {}, [near.name]), h('small', {}, [near.cond]), h('span', { class: 'bar', 'aria-hidden': 'true' }, [h('i', { style: 'width:' + Math.round(100 * Math.min(1, near.have / near.need)) + '%' })])]), h('b', { class: 'qv-next-n' }, [near.have + '/' + near.need])])]));
     }
-    var onn = $('#carOnn', main); if (onn) { onn.classList.add('qv-onn'); var ok = 0, all = 0; $$('.car-req', onn).forEach(function (r) { all++; var d = r.classList.contains('ok'); if (d) ok++; var m = r.firstElementChild; if (m) { m.textContent = ''; m.appendChild(ic(d ? 'check' : 'lock', 18)); } var v = /(\d+) \/ (\d+)/.exec(txt(r.lastElementChild)); if (v) r.appendChild(h('span', { class: 'bar', 'aria-hidden': 'true' }, [h('i', { style: 'width:' + Math.round(100 * Math.min(1, v[1] / Math.max(1, v[2]))) + '%' })])); }); var k = $('.kicker', onn); if (k) k.textContent = 'Requisiti dell’Onnisciente · ' + ok + ' di ' + all;
-      var rule = null, cg = h('div', { class: 'qv-onn-cats' }); $$('.car-req', onn).forEach(function (r) { var lab = r.children[1], m = lab && /^([^:]+): (\d+ concetti padroneggiati.*)$/.exec(txt(lab)); if (!m) return; rule = rule || m[2]; lab.textContent = m[1]; r.classList.add('qv-onn-cat'); cg.appendChild(r); });
-      if (cg.children.length) { onn.appendChild(h('p', { class: 'qv-fs-l', id: 'qvOnnRule' }, ['Per ciascuna delle 8 categorie: ' + rule])); onn.appendChild(cg); } }
+    var WN0 = root.tvaCarriera && root.tvaCarriera.WNAME || {}, onn = $('#carOnn', main); if (onn) { onn.classList.add('qv-onn'); var ok = 0, all = 0; $$('.car-req', onn).forEach(function (r) { all++; var d = r.classList.contains('ok'); if (d) ok++; var m = r.firstElementChild; if (m) { m.textContent = ''; m.appendChild(ic(d ? 'check' : 'lock', 18)); } var v = /(\d+) \/ (\d+)/.exec(txt(r.lastElementChild)); if (v) r.appendChild(h('span', { class: 'bar', 'aria-hidden': 'true' }, [h('i', { style: 'width:' + Math.round(100 * Math.min(1, v[1] / Math.max(1, v[2]))) + '%' })])); }); var k = $('.kicker', onn); if (k) k.textContent = 'Requisiti dell’Onnisciente · ' + ok + ' di ' + all;
+      var rule = null, cg = h('div', { class: 'qv-onn-cats', role: 'list' }), its = S && S.onn && S.onn.items ? S.onn.items.filter(function (i) { return /^cat-/.test(i.id); }) : [];
+      var ROWS = {}; $$('.car-req', onn).forEach(function (r) { var lab = r.children[1], m = lab && /^([^:]+): (\d+ concetti padroneggiati.*)$/.exec(txt(lab)); if (!m) return; rule = rule || m[2]; lab.textContent = m[1]; r.classList.add('qv-onn-cat'); ROWS[m[1]] = r; r.remove(); });
+      if (rule && its.length) {
+        var tm = /(\d+) concetti.*?(\d+) % su .*?(\d+) risposte/.exec(rule) || [0, 25, 75, 50], TM = +tm[1], TP = +tm[2], TA = +tm[3];
+        its.forEach(function (it) {
+          var cat = it.id.replace('cat-', ''), nm = WN0[cat] || cat, a = it.answers || 0, pr = it.precision, okM = it.have >= TM, okA = a >= TA, okP = pr != null && pr >= TP;
+          function metric(l, val, fr, ok) { return h('div', { class: 'qv-onm' + (ok ? ' ok' : '') }, [h('span', { class: 'qv-onl' }, [ic(ok ? 'check' : 'lock', 14), l]), h('b', { class: 'qv-onv' }, [val]), h('span', { class: 'bar', 'aria-hidden': 'true' }, [h('i', { style: 'width:' + Math.round(100 * Math.max(0, Math.min(1, fr))) + '%' })])]); }
+          var card = h('div', { class: 'qv-onc' + (it.done ? ' ok' : ''), role: 'listitem', 'data-cat': cat, 'aria-label': nm + ': ' + (it.done ? 'requisito soddisfatto' : 'requisito in corso') + '. Concetti padroneggiati ' + it.have + ' su ' + TM + ', risposte valide ' + a + ' su ' + TA + ', precisione ' + (pr == null ? 'non ancora misurabile' : pr + ' %') + ' su ' + TP + ' %.' }, [
+            (function () { var r0 = ROWS[nm]; if (!r0) return h('div', { class: 'qv-onh' }, [h('b', {}, [nm]), h('span', { class: 'qv-onst' }, [it.done ? 'Soddisfatto' : 'In corso'])]); r0.classList.add('qv-onh'); r0.appendChild(h('span', { class: 'qv-onst' }, [it.done ? 'Soddisfatto' : 'In corso'])); return r0; })(),
+            metric('Concetti padroneggiati', it.have + ' / ' + TM, it.have / TM, okM),
+            metric('Risposte valide', a + ' / ' + TA, a / TA, okA),
+            metric('Precisione', (pr == null ? '—' : pr + ' %') + ' / ' + TP + ' %', pr == null ? 0 : pr / TP, okP)]);
+          cg.appendChild(card); });
+        onn.appendChild(h('p', { class: 'qv-fs-l', id: 'qvOnnRule' }, ['Per ciascuna delle 8 categorie servono tutti e tre i valori: ' + TM + ' concetti padroneggiati, ' + TA + ' risposte valide e precisione ≥ ' + TP + ' % (calcolati dal rilascio Q6, separati per categoria).'])); onn.appendChild(cg); } }
     var br = $('#carBreak', main); if (br) { br.classList.add('qv-tiles4'); $$(':scope > .row', br).forEach(function (r) { r.classList.add('qv-tile'); }); }
     /* --- Maestria: 8 categorie come schede con anello --- */
     var ma = $('#carMaestria', main), WN = root.tvaCarriera && root.tvaCarriera.WNAME || {}, WH = root.tvaCarriera && root.tvaCarriera.WHEEL || [];
@@ -164,6 +219,7 @@
   function rules(app, main) {
     var h = X.h; main.insertBefore(head(), main.firstChild);
     main.insertBefore(seg([['pref', 'Preferenze'], ['regole', 'Regole']], 'regole', function (k) { if (k === 'pref') X.go('settings'); }, 'Impostazioni'), main.children[1]);
+    main.insertBefore(h('section', { class: 'card qv-conc', id: 'qvConcRule' }, [h('div', { class: 'kicker' }, ['Come si contano i «concetti disponibili»']), h('p', { class: 'srcl' }, ['Nella schermata di avvio il numero indica i concetti distinti giocabili con le tue impostazioni: unisce il catalogo Quiz 2.0, i contenuti precedenti e i profili. Le varianti dello stesso fatto (anche Vero/Falso) contano una volta sola. I contenuti bloccati dalla protezione spoiler non sono inclusi. Non coincide quindi con il numero di domande del catalogo.'])]), main.children[2] || null);
   }
 
   /* ---- Impostazioni (route additiva «settings»): aspetto, audio/movimento, spoiler, segnalazioni, azzeramento ---- */
@@ -172,8 +228,8 @@
     kids.push(head());
     kids.push(seg([['pref', 'Preferenze'], ['regole', 'Regole']], 'pref', function (k) { if (k === 'regole') X.go('rules'); }, 'Impostazioni'));
     var th = h('div', { class: 'qv-theme', role: 'group', 'aria-label': 'Tema' });
-    [['auto', 'Sistema', 'auto'], ['light', 'Chiaro', 'sun'], ['dark', 'Scuro', 'moon']].forEach(function (t) { th.appendChild(h('button', { type: 'button', id: 'theme-' + t[0], 'aria-pressed': pref === t[0] ? 'true' : 'false', onclick: function () { lsSet(t[0]); applyTheme(t[0]); X.render(); } }, [ic(t[2], 22), t[1]])); });
-    kids.push(h('div', { class: 'card qv-set', id: 'setTheme' }, [h('div', { class: 'kicker' }, ['Aspetto']), h('p', { class: 'srcl' }, ['«Sistema» segue il tema del dispositivo; la scelta resta salvata solo su questo dispositivo.']), th]));
+    [['dark', 'Scuro', 'moon'], ['light', 'Chiaro', 'sun'], ['auto', 'Automatico', 'auto']].forEach(function (t) { th.appendChild(h('button', { type: 'button', id: 'theme-' + t[0], 'aria-pressed': pref === t[0] ? 'true' : 'false', onclick: function () { lsSet(t[0]); applyTheme(t[0]); X.render(); } }, [ic(t[2], 22), t[1]])); });
+    kids.push(h('div', { class: 'card qv-set', id: 'setTheme' }, [h('div', { class: 'kicker' }, ['Aspetto']), h('p', { class: 'srcl' }, ['Il tema predefinito è «Scuro». «Automatico» segue il tema del dispositivo; la scelta resta salvata solo su questo dispositivo.']), th]));
     var snd = st().settings.sound, rmv = st().settings.reduceMotion;
     kids.push(h('div', { class: 'card qv-set', id: 'setAudio' }, [h('div', { class: 'kicker' }, ['Audio e movimento']), h('div', { class: 'row' }, [
       h('button', { type: 'button', class: 'btn half', id: 'btnSound', onclick: function () { st().settings.sound = !st().settings.sound; E.save(); X.render(); } }, [ic(snd ? 'soundOn' : 'soundOff', 22), 'Effetti sonori: ' + (snd ? 'attivi' : 'disattivati')]),
@@ -244,7 +300,7 @@
     bar.appendChild(h('p', { class: 'qv-sum', id: 'qvSummary' }, [sum.join(' · ') || 'Impostazioni predefinite']));
     if (ci && ci.av != null) {
       var fr = Math.min(1, ci.av / Math.max(1, ci.rec));
-      bar.appendChild(h('div', { class: 'qv-capm', id: 'qvCap' }, [h('span', { class: 'qv-capn' }, [h('b', {}, [String(ci.av)]), ' concetti disponibili']), h('span', { class: 'bar', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': ci.rec, 'aria-valuenow': Math.min(ci.av, ci.rec), 'aria-label': 'Capienza: ' + ci.av + ' concetti, consigliati ' + ci.rec }, [h('i', { style: 'width:' + Math.round(100 * fr) + '%' })]), h('small', {}, ['min ' + ci.min + ' · consigliati ' + ci.rec])]));
+      bar.appendChild(h('div', { class: 'qv-capm', id: 'qvCap' }, [h('span', { class: 'qv-capn' }, [h('b', {}, [String(ci.av)]), ' concetti distinti']), h('span', { class: 'bar', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': ci.rec, 'aria-valuenow': Math.min(ci.av, ci.rec), 'aria-label': 'Capienza: ' + ci.av + ' concetti distinti disponibili (tutte le fonti, con la tua protezione spoiler; le varianti dello stesso fatto contano una volta), consigliati ' + ci.rec }, [h('i', { style: 'width:' + Math.round(100 * fr) + '%' })]), h('small', {}, ['min ' + ci.min + ' · consigliati ' + ci.rec])]));
     }
     if (cap) { cap.classList.add('qv-capmsg'); if (ci && ci.av != null) cap.setAttribute('data-qv', 'det'); bar.appendChild(cap); }
     if (start) { start.classList.add('qv-go'); start.textContent = ''; start.appendChild(ic('play', 20)); start.appendChild(document.createTextNode(start.disabled ? 'Filtri troppo stretti' : 'Inizia')); start.setAttribute('aria-describedby', 'qvSummary'); }
@@ -300,10 +356,47 @@
     [heroBox, h('div', { class: 'qv-trial-side' }, [rec, leg, modes, av, rulesBox]), bar].forEach(function (e) { if (e) main.appendChild(e); });
   }
   /* ---- risultati: esito leggibile subito, poi progressi, azioni, dettagli ---- */
+
+  /* ---- Punti Carriera reali di una partita: differenza tra due letture del registro (mai stime); nessuna scrittura, nulla aggiunto alla partita salvata ---- */
+  var PCG = {}, PCK = [];
+  function capBase() {   /* a inizio partita (schermata di gioco senza risposte) si legge il registro: i PC della partita sono la differenza a fine partita */
+    try {
+      var g = X.E.resume && X.E.resume(); if (!g || g.done || g.gid == null || PCG[g.gid] || !root.TVACarr || !root.TVACarr.snapshot) return;
+      var n = (g.answers || []).filter(Boolean).length, o = {}; if (n === 0) { var s0 = root.TVACarr.snapshot(); o = { pre: s0.pc.total, bdPre: s0.pc.bd, gradePre: s0.grade.n }; } else o = { na: true };
+      PCG[g.gid] = o; PCK.push(g.gid); if (PCK.length > 20) delete PCG[PCK.shift()];
+    } catch (e) { }
+  }
+  function wrapQ6() {
+    try {
+      var E = X && X.E; if (!E || !E.CFG || typeof E.CFG.q6end !== 'function' || E.CFG.q6end.__qv) return; var orig = E.CFG.q6end;
+      var w = function (g) {
+        try { orig(g); } finally {
+          try { var o = g && PCG[g.gid], post = root.TVACarr && root.TVACarr.snapshot ? root.TVACarr.snapshot() : null;
+            if (o && !o.na && post) { o.post = post.pc.total; o.bdPost = post.pc.bd; o.gradePost = post.grade.n; o.gradeName = post.grade.name; } } catch (e) { }
+        }
+      };
+      w.__qv = 1; E.CFG.q6end = w;
+    } catch (e) { }
+  }
+  function pcCard(g) {
+    var h = X.h, o = g && PCG[g.gid], kids = [h('div', { class: 'kicker' }, ['Punti Carriera'])];
+    if (!o || o.na || o.post == null || o.pre == null) { kids.push(h('p', { class: 'srcl', id: 'qvPcNA' }, ['Non disponibile per questa partita: i Punti Carriera guadagnati si leggono solo se la partita è iniziata e conclusa in questa sessione senza interruzioni.'])); }
+    else {
+      var gain = o.post - o.pre, LB = [['concetti', 'Concetti nuovi'], ['errori', 'Errori recuperati'], ['livelli', 'Livelli della Campagna'], ['prove', 'Prove Supreme'], ['prima', 'Progressi precedenti al rilascio'], ['ricostruiti', 'Progressi ricostruiti']], rows = [];
+      LB.forEach(function (l) { var d = (o.bdPost[l[0]] || 0) - (o.bdPre[l[0]] || 0); if (d > 0) rows.push(h('div', { class: 'qv-pcr' }, [h('span', {}, [l[1]]), h('b', {}, ['+' + d + ' PC'])])); });
+      kids.push(h('div', { class: 'qv-pcg' }, [h('b', { id: 'qvPcGain' }, [(gain > 0 ? '+' : '') + gain + ' PC']), h('small', {}, ['Totale ' + o.post + ' PC · separati dal punteggio della partita e dall’XP TVA'])]));
+      if (gain > 0 && rows.length) kids.push(h('div', { class: 'qv-pcl' }, rows)); else if (gain === 0) kids.push(h('p', { class: 'srcl' }, ['Nessun nuovo punto accreditato in questa partita.']));
+      if (o.gradePost > o.gradePre) kids.push(h('p', { class: 'qv-pcup' }, ['Nuovo grado: ' + o.gradeName]));
+    }
+    return h('div', { class: 'card qv-pc', id: 'qvPcRes' }, kids);
+  }
   function resultUI(app, main) {
     var h = X.h, kick = $(':scope > .kicker', main), hd = $('h1.rhead', main), rtop = $('.rtop', main); if (!rtop) return;
     var hero = h('section', { class: 'card qv-res-hero', id: 'qvResHero', 'aria-labelledby': hd ? (hd.id || (hd.id = 'qvResH')) : null }, [kick, hd, rtop, $('#campStarsRes', main), $('#records', main)]);
     var tiles = $('#statTiles', main), prog = ['.rbadge', '#campRes', '#cpuRes', '#dailyRes', '#unl'].map(function (s) { return $(s, main); }).filter(Boolean);
+    var uk = $('#unl .kicker', main); if (uk) uk.textContent = 'Ricompense ottenute';
+    try { var g0 = X.cur().g; if (g0 && g0.mode !== 'boss') { var pcc = pcCard(g0), ui = prog.indexOf($('#unl', main)); if (ui >= 0) prog.splice(ui, 0, pcc); else prog.push(pcc); } } catch (e) { }
+    try { var rb = $('#btnReview', main), tot = X.E.review(500).length, mine = X.cur().g && X.cur().g.result ? X.cur().g.result.total - X.cur().g.result.ok : 0; if (rb) { rb.textContent = 'Ripassa errori (' + Math.min(10, tot) + ')'; rb.setAttribute('aria-label', 'Ripassa errori: ' + Math.min(10, tot) + ' domande dall’archivio completo (' + tot + ' disponibili)'); } var dn = $('#qvPcRes', main) || null; window.__qvErr = { mine: mine, tot: tot }; prog.push(X.h('p', { class: 'srcl qv-errnote', id: 'qvErrNote' }, ['Errori di questa partita: ' + mine + ' · Disponibili al ripasso nell’archivio completo: ' + tot + ' (il ripasso ne propone al massimo 10).'])); } catch (e) { }
     var acts = $$(':scope > .btn, :scope > .row', main).filter(function (e) { return e.matches('.btn') || $('#btnReview,#btnAgain', e); });
     var det = $$(':scope > .card, :scope > details', main).filter(function (e) { return prog.indexOf(e) < 0 && e !== hero; });
     var cf = $('.confetti', main);
@@ -316,12 +409,13 @@
   }
   var SCREENS = { play: playUI, setup: setupUI, cats: plain, duel: plain, home: home, camp: camp, world: world, stats: stats, coll: coll, carriera: carriera, rules: rules, bossintro: bossUI, result: resultUI };
   function clean(main) {
+    $$('#unl .kicker', main).forEach(function (k) { if (/^Sbloccato davvero/.test(k.textContent)) k.textContent = 'Ricompense ottenute'; });
     $$('.ach .ic', main).forEach(function (e) { if ($('.qv-ic', e)) return; var lock = e.parentNode.classList.contains('lock') || /🔒/.test(e.textContent); e.textContent = ''; e.appendChild(ic(lock ? 'lock' : 'medal', 26)); });
     var EM = { '🔒': 'lock', '💡': 'info', '⏭': 'misto', '⚑': 'flag', '✦': 'star', '🏅': null };
     $$('button,.chip,summary', main).forEach(function (b) { var t = b.firstChild; if (!t || t.nodeType !== 3) return; var m = /^(🔒|💡|⏭|⚑|✦|🏅)\s*/.exec(t.nodeValue); if (!m) return; t.nodeValue = t.nodeValue.slice(m[0].length); if (EM[m[1]]) b.insertBefore(ic(EM[m[1]], 16), t); });
   }
   function after(screen, app) {
-    try { var main = $('main.scr', app); if (!main) return; nav(app); clean(main); if (SCREENS[screen]) SCREENS[screen](app, main); var tb = $('.tabs', app); document.documentElement.style.setProperty('--qv-tabs-h', (tb && tb.offsetWidth > tb.offsetHeight ? tb.offsetHeight : 0) + 'px'); } catch (e) { try { console.warn('tvaQuizUI', screen, e); } catch (x) { } }
+    try { wrapQ6(); if (screen === 'play') capBase(); var main = $('main.scr', app); if (!main) return; nav(app); clean(main); if (SCREENS[screen]) SCREENS[screen](app, main); var tb = $('.tabs', app); document.documentElement.style.setProperty('--qv-tabs-h', (tb && tb.offsetWidth > tb.offsetHeight ? tb.offsetHeight : 0) + 'px'); } catch (e) { try { console.warn('tvaQuizUI', screen, e); } catch (x) { } }
   }
   function install(ctx) { X = ctx; watchSystem(); applyTheme(); }
   applyTheme(); watchSystem();

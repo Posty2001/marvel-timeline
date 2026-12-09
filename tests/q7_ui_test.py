@@ -53,7 +53,9 @@ with sync_playwright() as pw:
     p.click('.qv-seg button[data-sec=regole]'); p.wait_for_timeout(300)
     chk(p.evaluate("location.hash||document.getElementById('app').getAttribute('data-screen')") == 'rules', 'Regole raggiungibili da Impostazioni')
     chk(not errs, 'nessun errore JS: %s' % errs); c.close()
-    c, p, errs = sess(b, (390, 844), 'light'); chk(p.evaluate("document.documentElement.getAttribute('data-qv-theme')") == 'light', 'primo avvio segue il sistema (chiaro)'); c.close()
+    c, p, errs = sess(b, (390, 844), 'light'); chk(p.evaluate("document.documentElement.getAttribute('data-qv-theme')") == 'dark' and p.evaluate("localStorage.getItem('tva-quiz-theme')") is None, 'primo avvio SCURO anche con dispositivo chiaro (nessuna scrittura)'); c.close()
+    c, p, errs = sess(b, (390, 844), 'light'); p.evaluate("localStorage.setItem('tva-quiz-theme','auto')"); p.reload(); p.wait_for_timeout(800)
+    chk(p.evaluate("document.documentElement.getAttribute('data-qv-theme')") == 'light', 'scelta esplicita «Automatico» segue il dispositivo (chiaro)'); c.close()
     # 2 integrità dei dati + emblemi/trofei/copertine + emoji
     c, p, errs = sess(b, (390, 844), 'dark')
     keys = ['tvaquiz-lab-v1', 'tvaquiz-v2']; go(p, "TVAQuizLab.go('home')"); p.wait_for_timeout(1500)

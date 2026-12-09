@@ -73,7 +73,7 @@
   var NAMES = ['Iniziato del Multiverso', 'Apprendista dell’Archivio', 'Custode della Conoscenza', 'Ricercatore dell’Archivio', 'Maestro del Multiverso', 'Erudito Marvel', 'Enciclopedia Vivente', 'Onnisciente'];
   function ring(r, w, op) { return '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="var(--qv-gold)" stroke-width="' + w + '"' + (op ? ' stroke-opacity="' + op + '"' : '') + '/>'; }
   function dots(n, r, rad, fill) { var o = '', i, a; for (i = 0; i < n; i++) { a = i * 2 * Math.PI / n - Math.PI / 2; o += '<circle cx="' + (50 + rad * Math.cos(a)).toFixed(1) + '" cy="' + (50 + rad * Math.sin(a)).toFixed(1) + '" r="' + r + '" fill="' + (fill || 'var(--qv-gold)') + '"/>'; } return o; }
-  function grade(n, px, state) {
+  function gradeBase(n, px, state) {
     n = Math.max(1, Math.min(8, n | 0 || 1));
     var body = '', hex = '<path d="M50 6l38 22v44L50 94 12 72V28z" fill="var(--qv-s2)" stroke="var(--qv-gold)" stroke-width="2.4" stroke-linejoin="round"/>';
     var shield = '<path d="M50 7l34 13v26c0 22-14 38-34 47C30 84 16 68 16 46V20z" fill="var(--qv-s2)" stroke="var(--qv-gold)" stroke-width="2.4" stroke-linejoin="round"/>';
@@ -114,11 +114,14 @@
     w08: function (c) { return '<path d="M28 70c14-40 30-40 40-8s26 28 40-8" fill="none" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/><path d="M70 32l24 14-24 14z" fill="none" stroke="var(--qv-amb)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="34" cy="26" r="4" fill="' + c + '" fill-opacity=".7"/><circle cx="130" cy="74" r="5" fill="' + c + '" fill-opacity=".5"/>'; },
     w09: function (c) { return dots(8, 3.4, 34, c).replace(/cx="(\d+(?:\.\d+)?)"/g, function (m, v) { return 'cx="' + (+v + 30) + '"'; }) + '<path d="M70 28h20M70 72h20M72 28c0 14 16 14 16 22s-16 8-16 22M88 28c0 14-16 14-16 22s16 8 16 22" fill="none" stroke="var(--qv-amb)" stroke-width="2.2" stroke-linejoin="round"/>'; }
   };
-  function cover(wid, cat, color, state) {
+  function coverBase(wid, cat, color, state) {
     var c = color || 'var(--qv-gold)', art = (WORLD_ART[wid] || WORLD_ART.w09)(c), lock = state === 'lock';
     var bg = '<defs><linearGradient id="qvg-' + wid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c + '" stop-opacity=".26"/><stop offset="1" stop-color="var(--qv-s1)" stop-opacity="1"/></linearGradient></defs><rect x="-80" width="320" height="100" fill="url(#qvg-' + wid + ')"/>';
     var sv = svg(bg + '<g' + (lock ? ' opacity=".4"' : '') + '>' + art + '</g>', 160, '-80 0 320 100', 'qv-cover' + (lock ? ' lock' : ''));
     sv.setAttribute('preserveAspectRatio', 'xMidYMid slice'); sv.removeAttribute('width'); sv.removeAttribute('height'); return sv;
   }
+  /* Final Device Polish: se `ui-art.js` è presente, emblemi e copertine ricchi; altrimenti le versioni semplici di Q7 (ripiego) */
+  function grade(n, px, state) { var A = root.tvaQuizArt; try { if (A && A.grade) return A.grade(n, px, state); } catch (e) { } return gradeBase(n, px, state); }
+  function cover(wid, cat, color, state) { var A = root.tvaQuizArt; try { if (A && A.cover) return A.cover(wid, color, state); } catch (e) { } return coverBase(wid, cat, color, state); }
   root.tvaQuizIcons = { ic: ic, grade: grade, trophy: trophy, cover: cover, NAMES: NAMES, PATHS: P, TG: TG, WORLDS: Object.keys(WORLD_ART) };
 })(window);

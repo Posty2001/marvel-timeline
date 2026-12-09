@@ -100,19 +100,23 @@
     var a = -Math.PI / 2 + fr * 2 * Math.PI, x = 32 + 28 * Math.cos(a), y = 30 + 28 * Math.sin(a);
     return '<path class="qv-tr-arc" d="M32 2A28 28 0 ' + (fr > 0.5 ? 1 : 0) + ' 1 ' + x.toFixed(2) + ' ' + y.toFixed(2) + '" fill="none" stroke="var(--qv-amb)" stroke-width="2.6" stroke-linecap="round"/>';
   }
+  var CNT = 0;
   function art(tr, px) {
-    var id = tr.id, g = tr.g, earned = !!tr.earned, na = tr.reachable === false && !earned;
-    var tone = earned ? 'var(--qv-gold)' : 'var(--qv-mute)', ink = earned ? 'var(--qv-gold-ink)' : 'var(--qv-soft)';
-    var frame = '<path d="' + (FRAME[g] || FRAME.precisione) + '" fill="' + (earned ? 'color-mix(in srgb,var(--qv-gold) 18%,var(--qv-s2))' : 'var(--qv-s1)') + '" stroke="' + tone + '" stroke-width="2.2" stroke-linejoin="round"' + (na ? ' stroke-dasharray="3 3"' : '') + '/>';
-    if (INNER[g]) frame += '<path d="' + INNER[g] + '" fill="none" stroke="' + tone + '" stroke-width=".9" stroke-opacity=".55"/>';
+    var id = tr.id, g = tr.g, earned = !!tr.earned, na = tr.reachable === false && !earned, uid = 'qvt' + (++CNT);
+    var tone = earned ? 'var(--qv-gold)' : na ? 'var(--qv-mute)' : 'var(--qv-soft)', ink = earned ? 'var(--qv-gold-ink)' : 'var(--qv-soft)', fp = FRAME[g] || FRAME.precisione;
+    var defs = '<defs><linearGradient id="' + uid + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="' + (earned ? '.3' : '.09') + '"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="' + (earned ? '.16' : '.1') + '"/></linearGradient></defs>';
+    var shadow = '<ellipse cx="32" cy="69.5" rx="' + (earned ? 14 : 9) + '" ry="2.2" fill="#000" opacity="' + (earned ? '.38' : '.2') + '"/>';
+    var frame = '<path d="' + fp + '" fill="' + (earned ? 'color-mix(in srgb,var(--qv-gold) 20%,var(--qv-s2))' : 'var(--qv-s1)') + '" stroke="' + tone + '" stroke-width="2.2" stroke-linejoin="round"' + (na ? ' stroke-dasharray="3 3"' : '') + '/><path d="' + fp + '" fill="url(#' + uid + 'g)" stroke="none"/>';
+    if (INNER[g]) frame += '<path d="' + INNER[g] + '" fill="none" stroke="' + tone + '" stroke-width=".9" stroke-opacity=".6"/>';
     var mot = '<g fill="none" stroke="' + ink + '" color="' + ink + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (M[id] || TARGET) + '</g>';
-    var plinth = earned ? '<path d="M20 60h24l-3 8H23z" fill="var(--qv-amb)" stroke="' + tone + '" stroke-width="1.2"/>' : '<path d="M22 61h20" stroke="' + tone + '" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".6"/>';
+    var plinth = earned ? '<path d="M20 60h24l-3 8H23z" fill="var(--qv-amb)" stroke="' + tone + '" stroke-width="1.2"/><path d="M22 61.4h20" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>' : '<path d="M22 61h20" stroke="' + tone + '" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".7"/>';
     var prog = !earned && !na && tr.need > 0 ? arc((tr.have || 0) / tr.need) : '';
-    var lock = !earned ? '<g transform="translate(46 2)"><circle cx="7" cy="7" r="7" fill="var(--qv-bg)" stroke="' + tone + '" stroke-width="1.2"/><path d="M4.5 7.2h5v4h-5zM5.6 7.2V5.6a1.4 1.4 0 012.8 0v1.6" fill="none" stroke="' + ink + '" stroke-width="1.1"/></g>' : '';
+    var mark = earned ? '<g transform="translate(46 2)"><circle cx="7" cy="7" r="7" fill="var(--qv-gold)" stroke="var(--qv-bg)" stroke-width="1"/><path d="M3.8 7.2l2.1 2.1 4.2-4.4" fill="none" stroke="var(--qv-on-gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>'
+      : na ? '<g transform="translate(46 2)"><circle cx="7" cy="7" r="7" fill="var(--qv-bg)" stroke="' + tone + '" stroke-width="1.2"/><path d="M4.5 7.2h5v4h-5zM5.6 7.2V5.6a1.4 1.4 0 012.8 0v1.6" fill="none" stroke="' + ink + '" stroke-width="1.1"/></g>' : '';
     var s = document.createElementNS(NS, 'svg');
     s.setAttribute('viewBox', '0 0 64 72'); s.setAttribute('width', px || 56); s.setAttribute('height', Math.round((px || 56) * 72 / 64)); s.setAttribute('focusable', 'false'); s.setAttribute('aria-hidden', 'true');
     s.setAttribute('class', 'qv-trophy qv-tr-' + g + ' ' + (earned ? 'on' : na ? 'na' : 'off')); s.setAttribute('data-tr', id);
-    s.innerHTML = '<g' + (na ? ' opacity=".55"' : '') + '>' + plinth + frame + mot + prog + lock + '</g>';
+    s.innerHTML = defs + shadow + '<g' + (na ? ' opacity=".7"' : '') + '>' + plinth + frame + mot + prog + mark + '</g>';
     return s;
   }
   root.tvaQuizTrophies = { art: art, IDS: Object.keys(M), GROUPS: Object.keys(FRAME), motif: function (id) { return M[id] || ''; } };

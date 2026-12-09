@@ -7,6 +7,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from t2_common import URL
 from playwright.sync_api import sync_playwright
 ok = bad = 0
+def expand(pg):
+    """Q7 Final Device Polish: la scheda livello è compatta; i dettagli (selezione, capienza) si aprono con «Dettagli»."""
+    try:
+        if pg.locator('#qvSheetTg').count() and pg.get_attribute('#qvSheetTg', 'aria-expanded') == 'false': pg.click('#qvSheetTg'); pg.wait_for_timeout(200)
+    except Exception: pass
+
 def chk(n, c, x=''):
     global ok, bad
     if c: ok += 1; print('PASS', n)
@@ -58,11 +64,11 @@ with sync_playwright() as pw:
         chk('2c %dpx: nessun errore di pagina' % vp['width'], not e2, str(e2[:2])); c2.close()
     # ---- scheda livello ----
     p.evaluate("TVAQuizLab.go('world',{w:'w01'})"); p.wait_for_selector('#map')
-    p.click('#lvl-mcu-A2'); p.wait_for_selector('#btnEnter')
+    p.click('#lvl-mcu-A2'); p.wait_for_selector('#btnEnter'); expand(p)
     t = p.inner_text('#sheet')
     chk('3a scheda: «Percorso opzionale», nome, selezione per formato «indizi»', 'percorso opzionale' in t.lower() and 'Volti e voci' in t and 'formato indizi' in p.inner_text('#lvlFilter'), t[:200])
     chk('3b pulsante attivo (livello sbloccato, capienza sufficiente)', p.get_attribute('#btnEnter', 'disabled') is None)
-    p.click('#lvl-mcu-A1'); p.wait_for_selector('#lvlFilter'); chk('3c tipologia mostrata («personaggi, poteri e artefatti»)', 'artefatti' in p.inner_text('#lvlFilter'))
+    p.click('#lvl-mcu-A1'); expand(p); p.wait_for_selector('#lvlFilter'); chk('3c tipologia mostrata («personaggi, poteri e artefatti»)', 'artefatti' in p.inner_text('#lvlFilter'))
     p.click('#lvl-mcu-A2'); p.click('#btnEnter'); p.wait_for_selector('#prog')
     g = p.evaluate("()=>{const g=TVAQuiz.resume();return {mode:g.mode,n:g.n,fmt:g.fmt||null,lvl:g.lvl&&g.lvl.id,tipo:g.tipo||null}}")
     chk('3d la partita parte con livello, formato e lunghezza del livello', g['mode'] == 'campagna' and g['lvl'] == 'mcu-A2' and g['fmt'] == ['who'] and g['n'] == 10, str(g))
