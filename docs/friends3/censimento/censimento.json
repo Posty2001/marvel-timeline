@@ -1,0 +1,180 @@
+[
+ [
+  "iphone",
+  "varianti",
+  "ok",
+  {
+   "w": 390,
+   "cw": 390,
+   "body": 390,
+   "vw": 390
+  }
+ ],
+ [
+  "iphone",
+  "nexus",
+  "ok",
+  {
+   "w": 390,
+   "cw": 390,
+   "body": 390,
+   "vw": 390
+  }
+ ],
+ [
+  "iphone",
+  "squadre",
+  "ok",
+  {
+   "w": 390,
+   "cw": 390,
+   "body": 390,
+   "vw": 390
+  }
+ ],
+ [
+  "iphone",
+  "serate",
+  "ok",
+  {
+   "w": 390,
+   "cw": 390,
+   "body": 390,
+   "vw": 390
+  }
+ ],
+ [
+  "iphone",
+  "sfide",
+  "ok",
+  {
+   "w": 390,
+   "cw": 390,
+   "body": 390,
+   "vw": 390
+  }
+ ],
+ [
+  "iphone",
+  "archivio",
+  "ok",
+  {
+   "w": 390,
+   "cw": 390,
+   "body": 390,
+   "vw": 390
+  }
+ ],
+ [
+  "iphone",
+  "com",
+  "ok",
+  {
+   "w": 390,
+   "cw": 390,
+   "body": 390,
+   "vw": 390
+  }
+ ],
+ [
+  "iphone",
+  "sala",
+  "ok",
+  null
+ ],
+ [
+  "iphone",
+  "pageerror",
+  "[]",
+  null
+ ],
+ [
+  "ipad",
+  "varianti",
+  "ok",
+  {
+   "w": 820,
+   "cw": 820,
+   "body": 820,
+   "vw": 820
+  }
+ ],
+ [
+  "ipad",
+  "nexus",
+  "ok",
+  {
+   "w": 820,
+   "cw": 820,
+   "body": 820,
+   "vw": 820
+  }
+ ],
+ [
+  "ipad",
+  "squadre",
+  "ok",
+  {
+   "w": 820,
+   "cw": 820,
+   "body": 820,
+   "vw": 820
+  }
+ ],
+ [
+  "ipad",
+  "serate",
+  "ok",
+  {
+   "w": 820,
+   "cw": 820,
+   "body": 820,
+   "vw": 820
+  }
+ ],
+ [
+  "ipad",
+  "sfide",
+  "ok",
+  {
+   "w": 820,
+   "cw": 820,
+   "body": 820,
+   "vw": 820
+  }
+ ],
+ [
+  "ipad",
+  "archivio",
+  "ok",
+  {
+   "w": 820,
+   "cw": 820,
+   "body": 820,
+   "vw": 820
+  }
+ ],
+ [
+  "ipad",
+  "com",
+  "ok",
+  {
+   "w": 820,
+   "cw": 820,
+   "body": 820,
+   "vw": 820
+  }
+ ],
+ [
+  "ipad",
+  "sala",
+  "ok",
+  null
+ ],
+ [
+  "ipad",
+  "pageerror",
+  "[]",
+  null
+ ]
+]

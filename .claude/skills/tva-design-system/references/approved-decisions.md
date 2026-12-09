@@ -29,3 +29,10 @@ Rimandi: `CLAUDE.md`, `docs/MASTER_ROADMAP.md`. Qui il riassunto operativo per i
 
 ## Coerenza cromatica M5.2 (direzione APPROVATA 03/12/2026, 9,5/10)
 Riferimento ufficiale per le macro-fase successive: `references/coerenza-cromatica-m52.md`. **Macro-fase Missioni ed Evolution 2.0 APPROVATA e CONGELATA il 03/12/2026** (build `20261203-2000-m52b`, commit `799a65d`, branch `release/missioni-evolution-2.0-m52b`); baseline visiva `docs/missioni2/m52/confronto/`. Componenti: Oggi/Campagne/Stagione/Evoluzione, Archivio sigillato, obiettivi personali.
+
+## Quiz Marvel 2.0 — direzioni grafiche approvate (Q7, chiusura operativa 09/12/2026)
+- Tema scuro predefinito al primo avvio (preferenza locale `tva-quiz-theme`: sistema→scelta esplicita; le scelte esplicite si preservano); oro piatto, arancione SOLO per Ruota e stati; nome «Varco del Multiverso»; navigazione a 4 voci + Impostazioni; Sala dei 60 trofei in Carriera (trofei a tre stati).
+- Hub a griglia uniforme; 9 copertine e 8 emblemi di grado originali SVG (`quiz2/ui-art.js`); mappa con nomi completi, etichette senza collisioni (`placeLabels`) e scheda livello richiudibile; risultati con PC reali (mai stimati) e «Ricompense ottenute»; pausa che nasconde la domanda; rail e pannelli iPad.
+- **Ruota del Multiverso = riferimento estetico DEFINITIVO (D11): non toccare.**
+- Osservazioni aperte dal collaudo 09/12 (da trattare in fase 11, NON risolte): distribuzione dell'Hub Quiz su iPad verticale, parole spezzate nei pulsanti modalità, etichette dei trofei, uso dello spazio nelle mappe.
+- Direzione per fase 11 (registrata, non implementata): redesign Arcade e Rankings con antracite/oro/ambra, tema scuro predefinito, iconografia SVG TVA; Friends 3.0 deve rispettare lo stesso sistema (v. piano).

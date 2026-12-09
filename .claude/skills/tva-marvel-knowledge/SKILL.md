@@ -35,3 +35,5 @@ Sequenza documentata in `docs/DATABASE_EXPANSION_INCREMENTALE.md`: raccolta (wor
 
 ## Aggiornare questa skill
 Dopo ogni macro-fase approvata: nuove decisioni (D*), nuovi casi di omonimia/continuità risolti, conteggi di riferimento (da `db_conteggi.py`), fonti nuove/escluse con motivo.
+
+**Aggiornamento 09/12/2026 — Quiz Marvel 2.0 chiuso operativamente con riserve (build `20261209-1200-q7dp`, commit `59da69b`, branch `release/quiz-marvel-2.0-q7dp`, ZIP `QUIZ_MARVEL_2_0_APPROVATA_q7dp.zip`).** Catalogo Q2 CONGELATO: 4.791 domande, 5.031 concetti giocabili distinti, 557 profili; 73 «verificata» (obiettivo permanente 10.000+ fatti verificati, crescita con `tools/quiz_q2_cert_incrementale.py`; documentata ≠ verificata). Aperti: collegamenti Quiz–Atlante e domanda→episodio, spoiler dei profili, manutenzione M1–M5.
