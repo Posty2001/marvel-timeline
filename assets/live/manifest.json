@@ -2,32 +2,32 @@
  "attribution": {
   "tmdb": true
  },
- "content_hash": "13b4f7bed0de500a",
+ "content_hash": "0797d62182d2b367",
  "counts": {
   "by_category": {
-   "animazione": 2,
+   "animazione": 1,
    "film": 5,
    "serie": 0,
    "videogioco": 0
   },
-  "calendar": 7,
+  "calendar": 6,
   "confirmed": 0,
   "excluded": 7,
-  "in_timeline": 4,
+  "in_timeline": 3,
   "not_in_timeline": 3,
-  "provisional": 7,
+  "provisional": 6,
   "released": 0,
-  "trailers": 2,
+  "trailers": 0,
   "trailers_by_category": {
-   "None": 1,
+   "None": 0,
    "animazione": 0,
    "film": 0,
    "serie": 0,
-   "videogioco": 1
+   "videogioco": 0
   },
   "undated_candidates": 2
  },
- "generated_at": "2026-12-05T14:27:53+00:00",
+ "generated_at": "2026-12-09T19:02:51+00:00",
  "notes": [
   "Confermato = fonte ufficiale verificabile; altrimenti provvisorio.",
   "Indiscrezioni escluse in 1.0."
@@ -43,13 +43,13 @@
    "status": "disabled"
   },
   "tmdb": {
-   "count": 7,
+   "count": 6,
    "errors": [],
-   "requests": 48,
+   "requests": 47,
    "status": "ok"
   },
   "youtube": {
-   "count": 2,
+   "count": 0,
    "identity": [
     {
      "author": "Marvel Entertainment",

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T14:27:53+00:00",
+ "generated_at": "2026-12-09T19:02:51+00:00",
  "items": [
   {
    "category": "film",
@@ -77,45 +77,6 @@
     "id": 138503,
     "season": 2,
     "type": "tv"
-   },
-   "updatedAt": "2026-11-21",
-   "warnings": [],
-   "window": null
-  },
-  {
-   "category": "animazione",
-   "confidence": "provisional",
-   "date": "2027-06-16",
-   "dateBasis": "TMDB",
-   "dateIT": null,
-   "dateTMDB": "2027-06-16",
-   "firstSeen": "2026-11-21",
-   "history": [],
-   "key": "tmdb:movie:911916",
-   "kind": "movie",
-   "missing": [
-    "dateIT"
-   ],
-   "officialDates": [],
-   "poster": "/vhmHrWUrUKoctCwXhYTJzLGy0t9.jpg",
-   "precision": "day",
-   "reason": "Data da TMDB, non confermata da una fonte ufficiale. In produzione",
-   "signals": [
-    "company"
-   ],
-   "sources": [
-    {
-     "name": "TMDB",
-     "official": false,
-     "url": "https://www.themoviedb.org/movie/911916"
-    }
-   ],
-   "state": "upcoming",
-   "timelineId": "027",
-   "title": "Spider-Man: Beyond the Spider-Verse",
-   "tmdb": {
-    "id": 911916,
-    "type": "movie"
    },
    "updatedAt": "2026-11-21",
    "warnings": [],
