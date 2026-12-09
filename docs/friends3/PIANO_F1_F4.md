@@ -11,3 +11,11 @@ Macro-fasi **invariate**; ogni fase = un intervento consolidato (verifiche essen
 | **F4 — Rifinitura, sicurezza e collaudo Apple** | revisione sicurezza (differential-review + owasp) · prestazioni/quote reali · rifinitura grafica con baseline prima/dopo · iPhone/iPad reali · aggiornamento Design System e skill TVA · congelamento dopo approvazione | tutte | report finale; collaudo Apple da parte dell'utente |
 
 **Fuori perimetro**: Squadre Marvel, Arena 2.0, push/Functions/Blaze, Firestore, nuove fonti di XP, modifiche ai core congelati. **Interazioni**: redesign Rankings/Arcade/Tessera Stile (fase 11) e Image Resolver restano indipendenti; ogni punto di contatto è un contratto di sola lettura.
+
+## Piano definitivo F0 Final Polish (09/12/2026 17:40) — integra la tabella sopra
+- **F0 (questa consegna):** registro D1–D13 + DT1–DT9, prototipo v2 (30 schermate + 15 stati, tre viewport), kit regole/SDK, report verifiche. Uscita: approvazione grafica dell'utente.
+- **F1 — Fondazioni:** progetto Firebase TEST (azioni dell'utente), **esecuzione del kit con l'emulatore** (DT9), SDK locale (DT8) con CSP `'self'`, account D9, legame D1/DT1–DT2 (invito, conferma, uscita, blocco, riattivazione), identità unica (DT7). Nessuna UI oltre il necessario; i core congelati non si toccano.
+- **F2 — Realtime e chat:** chat D3 con modifica/tombstone (DT3), outbox persistente + dedupe, riconciliazione, limite/archivio (DT4), Comunicazioni in-app, backup generale senza riattivare accessi revocati, test su Safari/iPhone/iPad reali.
+- **F3 — Attività:** Match (DT5), Rankings + affinità (DT6, API in sola lettura), Duelli (motore Quiz invariato), Serate (selezione dalla Timeline), Live Room, Archivio.
+- **F4 — Rifinitura e collaudo:** differential-review + owasp, quote reali, baseline grafica prima/dopo con la rubrica a 10 criteri, collaudo Apple reale (visivo su iPad verticale/orizzontale), aggiornamento TVA Design System e skill dopo l'approvazione.
+Nessuna fase parte senza approvazione esplicita; nessuna è «completata» senza approvazione.

@@ -25,3 +25,18 @@ Solo `test/tva-archives` · produzione congelata · budget complessivo ≤ 1 €
 
 ## Residui da approvare (non ancora decisioni)
 Le raccomandazioni nella specifica (`SPECIFICA_DETTAGLI_TECNICI_APERTI.md`, sezione «Da approvare» di ogni punto) sono proposte di Claude. Le anteprime vanno approvate prima di F1.
+
+## Residui tecnici DT1–DT9 — APPROVATI (09/12/2026 17:40, F0 Final Polish)
+Non si riaprono D1–D13. Le DT precisano i dettagli tecnici; dove modificano la specifica precedente, vale la DT (sezione 17 di `SPECIFICA_DETTAGLI_TECNICI_APERTI.md`).
+
+| ID | Decisione | Effetto sulla specifica precedente |
+|---|---|---|
+| **DT1** Invito | 24 h, monouso, alta entropia, accettazione + conferma del creatore, max 2 membri, protezione da riuso e concorrenza | conferma §2; regole `join/` + `members/` (kit) |
+| **DT2** Riattivazione Nexus | Uscita non definitiva: chiusura con revoca immediata degli accessi cloud; riattivazione tra le **stesse due identità** con nuovo consenso esplicito di entrambi e nuova autorizzazione (`meta/rev`+1); storico condiviso recuperabile se ancora disponibile; mai automatica via backup; mai con blocco; nessun accesso allo storico a un nuovo partner. Uscita, blocco, riattivazione ed eliminazione sono azioni distinte | **sostituisce** «chiusura irreversibile» (§2) |
+| **DT3** Modifica messaggi | L'autore modifica il proprio messaggio («Modificato», timestamp originale + ultima modifica); «Messaggio eliminato» (tombstone) visibile; nessuno modifica contenuto o autore dell'altro | **sostituisce** «create-only» (§4): regole di sola modifica autorizzata |
+| **DT4** Limite chat | 20.000 messaggi attivi per Nexus, avviso al 90 %, caricamento progressivo, archiviazione + esportazione verificata (impronta), recupero dell'archivio, liberazione della capacità cloud **solo dopo verifica**, nessuna cancellazione silenziosa o blocco permanente; incluso nel backup generale | integra §4/§7 |
+| **DT5** Match | Solo due preferenze positive; Forse/Non ora solo locali; promemoria in-app a 60 giorni, nessuna scadenza automatica; preferenze modificabili; link diretto a Serate | conferma §11 |
+| **DT6** Affinità | 40 % sovrapposizione · 40 % posizioni · 20 % fasce Tier; pesi ripartiti in proporzione se una componente non è confrontabile; assenza di dati ≠ incompatibilità; formule e casi limite in §17.3 | integra §12 |
+| **DT7** Visibilità Tessera | Nessun campo condiviso prima del consenso esplicito; ogni campo disattivabile; la Tessera del partner è l'identità TVA effettiva; esclusi foto locale, diario, note | integra §3 (12 campi, §17.4) |
+| **DT8** SDK locale | Copia locale versionata degli script Firebase: versioni bloccate, provenienza, licenza, integrità SHA-384, compatibilità CSP, aggiornamenti controllati, funzionamento offline; nessuna CDN non necessaria | **sostituisce** «SRI su gstatic» (§14) |
+| **DT9** Verifica regole | Emulatore ufficiale **obbligatorio**; se la sandbox lo impedisce: kit riproducibile (comandi, dipendenze, test, report). **Nessuna verifica non eseguita va dichiarata superata** | `firebase/friends3-kit/` |

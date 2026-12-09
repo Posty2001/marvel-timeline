@@ -220,3 +220,7 @@ Automatica: Playwright a due contesti (due profili) con SDK mock per la logica; 
 ## 14. Rischi e dipendenze
 - Firebase condiviso con la produzione (D12); regole non provate su emulatore; email di verifica non recapitate; limite 100 connessioni; Safari iOS (eviction, IndexedDB); coesistenza col redesign di Rankings e di Tessera/Stile (fase 11, **prioritaria**) — Friends F3 dipende dall'API Rankings e dal catalogo Tessera stabile; `friends_test` da riallineare; linguetta Miss Minutes; due persone reali necessarie al collaudo.
 - Dipendenze: chiusura operativa Quiz 2.0 (**avvenuta con riserve, 09/12**), D-ARC-1, Design System aggiornato, approvazione del presente piano.
+
+---
+## Revisione 4 — F0 Final Polish (09/12/2026 17:40)
+Approvate D1–D13 e **DT1–DT9** (registro: `docs/friends3/DECISIONI_D1_D13.md`). Prototipo v2 (30 schermate, 3 viewport, confronto prima/dopo), specifica consolidata (§17 di `SPECIFICA_DETTAGLI_TECNICI_APERTI.md`: riattivazione, messaggi modificabili, archivio a 20.000, formule di affinità, 12 campi di visibilità, SDK locale, criteri di accettazione), piano F1–F4 definitivo (`PIANO_F1_F4.md`), costi (`QUOTE_E_COSTI.md`), kit riproducibile `firebase/friends3-kit/`, report delle verifiche `docs/friends3/REPORT_VERIFICHE_F0_FINAL.md` (verificato / simulato / statico / NON verificato). Ultima consegna progettuale di F0: **F1 NON avviare** senza l'approvazione grafica dell'utente; test regole con emulatore NON ESEGUITI; non dichiarare «completata».

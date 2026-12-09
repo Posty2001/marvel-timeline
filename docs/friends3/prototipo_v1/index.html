@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Friends 3.0 — Prototipo navigabile (dati sintetici)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101014;--s1:#16161c;--s2:#1d1d25;--s3:#25252f;--line:rgba(242,232,216,.1);--line2:rgba(242,232,216,.2);--ink:#F2E8D8;--mute:rgba(242,232,216,.66);--gold:#E3C79B;--amb:#F59A23;--gold-btn:#D2B184;--on-gold:#1a120c;--danger:#ffb4a6;--ok:#9ad7a5;--cy:#4fd0ff;--vio:#b48ae0;--red:#ff5c5f;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--serif:'Spectral',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:light){:root:not([data-t="dark"]){--bg:#efe4c9;--s1:#f5ecd6;--s2:#e9dcbc;--s3:#ddcda3;--line:rgba(36,29,20,.14);--line2:rgba(36,29,20,.28);--ink:#241d14;--mute:#5b4e3a;--gold:#6b4226;--amb:#923f08;--gold-btn:#6b4226;--on-gold:#fff7e6;--danger:#9c3b2e;--ok:#2f6b3f;--cy:#1d6a8a;--vio:#6a3d9a;--red:#9c3b2e}}
+:root[data-t="light"]{--bg:#efe4c9;--s1:#f5ecd6;--s2:#e9dcbc;--s3:#ddcda3;--line:rgba(36,29,20,.14);--line2:rgba(36,29,20,.28);--ink:#241d14;--mute:#5b4e3a;--gold:#6b4226;--amb:#923f08;--gold-btn:#6b4226;--on-gold:#fff7e6;--danger:#9c3b2e;--ok:#2f6b3f;--cy:#1d6a8a;--vio:#6a3d9a;--red:#9c3b2e}
+*{box-sizing:border-box}[hidden]{display:none!important}a{color:inherit;text-decoration:none}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;min-width:44px}
+h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{min-height:100vh;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto 1fr auto}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(var(--sat) + 8px) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.top .ttl{flex:1;min-width:0}.top .ttl b{font-family:var(--serif);font-size:1.15rem;color:var(--gold);display:block;line-height:1.1}.top .ttl small{color:var(--mute);font-size:.72rem}
+.ibtn{position:relative;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line)}
+.dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--amb)}
+.banner{display:none;padding:9px 14px;font-size:.82rem;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+body[data-st="offline"] .banner.off,body[data-st="sync"] .banner.syn,body[data-st="err"] .banner.err{display:flex}
+.banner.off{background:#3a2d12;color:#ffd99a}.banner.syn{background:#14283a;color:#a9dcff}.banner.err{background:#3a1a16;color:var(--danger)}
+main{padding:14px 14px 96px;max-width:760px;width:100%;margin:0 auto}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,#000);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(var(--sab) + 4px)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;color:var(--mute);text-decoration:none;min-height:52px;justify-content:center;border-radius:12px}
+.btn,.chip{box-sizing:border-box}
+.nav a[aria-current="page"]{color:var(--gold)}.nav a[aria-current="page"] svg{stroke:var(--amb)}
+.nav a:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+section.v{display:none}section.v.on{display:block}
+.stack>*+*{margin-top:12px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card.hl{border-color:color-mix(in srgb,var(--gold) 45%,transparent);background:linear-gradient(160deg,var(--s2),var(--s1))}
+.lbl{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1;min-width:0}
+.mute{color:var(--mute)}.gold{color:var(--gold)}.small{font-size:.8rem}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);font-weight:600}
+.btn.p{background:var(--gold-btn);color:var(--on-gold);border-color:transparent}.btn.d{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}.btn.w{width:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);font-size:.74rem;color:var(--mute)}
+.chip.g{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}.chip.ok{color:var(--ok)}.chip.am{color:var(--amb)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--on-gold);flex:none;border:2px solid var(--gold)}
+.av.a{background:radial-gradient(circle at 30% 25%,#f4dcae,#b98a46)}.av.b{background:radial-gradient(circle at 30% 25%,#cfe9ff,#5d8fb8);border-color:var(--cy)}
+.av.sm{width:36px;height:36px;font-size:.9rem}
+.bond{display:flex;align-items:center;justify-content:center;gap:0;padding:6px 0}
+.bond .arc{flex:1;max-width:120px;height:2px;background:linear-gradient(90deg,var(--gold),var(--cy));position:relative;margin:0 6px}
+.bond .arc::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);background:var(--bg);border:2px solid var(--amb)}
+.names{display:flex;justify-content:space-around;text-align:center}.names b{display:block;font-family:var(--serif)}
+.tessera{border-radius:18px;padding:14px;color:#f4e8d3;background:linear-gradient(135deg,#2a1519,#4a2a1c 60%,#2a1519);border:1px solid #e3c79b;position:relative;overflow:hidden}
+.tessera.p2{background:linear-gradient(135deg,#0f2230,#1b3a52 60%,#0f2230);border-color:var(--cy)}
+.tessera::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.12),transparent 45%);pointer-events:none}
+.tessera h3{font-size:1.25rem;color:#e3c79b}.tessera .vid{font:600 .72rem/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;opacity:.8}
+.tessera .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-size:.72rem}.tessera .meta b{display:block;font-size:1rem;font-family:var(--serif);color:#fff}
+.tessera .lock{opacity:.55;font-style:italic}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.tabs button{padding:0 14px;border-radius:99px;border:1px solid var(--line2);white-space:nowrap;color:var(--mute)}
+.tabs button[aria-selected="true"]{background:var(--gold-btn);color:var(--on-gold);border-color:transparent;font-weight:600}
+.tile{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--s1);text-decoration:none;color:inherit;min-height:64px}
+.tile .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--s3)}
+.tile.live .ic{color:var(--red)}.tile.match .ic{color:var(--vio)}.tile.duel .ic{color:var(--cy)}.tile.sera .ic{color:var(--amb)}
+.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);min-height:52px}
+.sw:last-child{border:0}.sw input{width:46px;height:28px;accent-color:var(--amb)}
+.chat{display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:9px 12px;border-radius:16px;font-size:.92rem;position:relative}
+.m.me{align-self:flex-end;background:color-mix(in srgb,var(--gold) 22%,var(--s2));border-bottom-right-radius:4px}.m.th{align-self:flex-start;background:var(--s2);border-bottom-left-radius:4px}
+.m .q{border-left:3px solid var(--amb);padding:2px 8px;margin-bottom:6px;font-size:.78rem;color:var(--mute);background:rgba(0,0,0,.15);border-radius:4px}
+.m .st{font-size:.66rem;color:var(--mute);text-align:right;margin-top:3px;display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.m .rx{display:flex;gap:4px;margin-top:4px}.m .rx span{font-size:.78rem;padding:1px 8px;border-radius:99px;background:var(--s3)}
+.m.hit{outline:2px solid var(--amb)}.day{align-self:center;font-size:.7rem;color:var(--mute);padding:2px 10px;border-radius:99px;background:var(--s2)}
+.comp{position:sticky;bottom:calc(66px + var(--sab));display:flex;gap:8px;padding:8px 0;background:var(--bg)}
+input.t,textarea.t{flex:1;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);color:var(--ink);font:inherit;min-width:0}
+.pref{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pref button{border:1px solid var(--line2);border-radius:12px;font-size:.78rem;padding:4px;min-height:48px}
+.pref button[aria-pressed="true"]{background:var(--gold-btn);color:var(--on-gold);border-color:transparent;font-weight:700}
+.pref button[data-v="n"][aria-pressed="true"]{background:var(--s3);color:var(--ink)}
+.poster{width:44px;height:62px;border-radius:6px;flex:none;display:grid;place-items:center;font:700 .62rem var(--serif);text-align:center;color:#fff;padding:2px}
+.bar{height:8px;border-radius:9px;background:var(--s3);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--amb))}
+.tier{display:grid;grid-template-columns:44px 1fr;gap:8px;margin-bottom:6px}.tier b{display:grid;place-items:center;border-radius:10px;font-family:var(--serif);font-size:1.2rem;color:#1a120c;min-height:44px}
+.tier div{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:1px dashed var(--line2);border-radius:10px;min-height:44px}
+.empty{text-align:center;padding:26px 14px;color:var(--mute)}.empty svg{width:44px;height:44px;opacity:.6;margin-bottom:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.78rem}.cal span{min-height:40px;display:grid;place-items:center;border-radius:10px}.cal .ev{background:color-mix(in srgb,var(--amb) 30%,transparent);border:1px solid var(--amb);font-weight:700}.cal .hd{color:var(--mute);font-size:.66rem;min-height:20px}.cal .past{border:1px solid var(--ok)}
+.list>*{padding:10px 0;border-bottom:1px solid var(--line)}.list>*:last-child{border:0}
+.code{font:700 1.5rem ui-monospace,Menlo,monospace;letter-spacing:.2em;text-align:center;padding:14px;border:1px dashed var(--gold);border-radius:14px;color:var(--gold)}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:9px;background:var(--s3)}.steps i.on{background:var(--amb)}
+.ribbon{display:block;text-align:center;font-size:.7rem;padding:5px 10px;background:var(--s3);color:var(--mute);border-bottom:1px solid var(--line)}.proto{position:fixed;right:10px;bottom:calc(74px + var(--sab));z-index:40;background:var(--s3);border:1px solid var(--line2);border-radius:99px;font-size:.72rem;padding:0 12px;color:var(--mute)}
+.side{display:none}
+@media (min-width:768px){
+ .app{grid-template-columns:230px 1fr;grid-template-rows:auto auto 1fr}
+ .top,.banner,.ribbon{grid-column:1/-1}
+ .nav{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);grid-template-columns:1fr;grid-auto-rows:56px;align-content:start;border-top:0;border-right:1px solid var(--line);padding:12px 10px;bottom:auto}
+ .nav a{flex-direction:row;gap:12px;justify-content:flex-start;padding:0 14px;font-size:.92rem}
+ .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+ main{max-width:none;padding:0 0 40px}
+ .comp{bottom:0}.ribbon{display:block;text-align:center;font-size:.7rem;padding:5px 10px;background:var(--s3);color:var(--mute);border-bottom:1px solid var(--line)}.proto{bottom:16px}
+}
+@media (min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 320px}.side{display:block;position:sticky;top:80px;align-self:start}.grid3{grid-template-columns:repeat(3,1fr)!important}}
+.grid3{display:grid;grid-template-columns:1fr;gap:10px}@media (min-width:768px){.grid3{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){.card,.tile{transition:border-color .2s}.tile:hover{border-color:var(--gold)}}
+</style></head>
+<body data-st="">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-ins" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-att" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+<symbol id="i-rank" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
+<symbol id="i-arc" viewBox="0 0 24 24"><path d="M4 7h16v4H4zM6 11v9h12v-9M10 15h4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4"/></symbol>
+<symbol id="i-swd" viewBox="0 0 24 24"><path d="M5 19 19 5M14 5h5v5M5 5l14 14"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+<symbol id="i-srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 11a3.5 3.5 0 0 1-.5 7z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+</defs></svg>
+<div class="app">
+<header class="top">
+ <button class="ibtn" id="bk" aria-label="Indietro" hidden><svg class="i"><use href="#i-back"/></svg></button>
+ <div class="ttl"><b id="ttl">Insieme</b><small id="sub">Spazio Nexus privato · Marta e Dario</small></div>
+ <a class="ibtn" href="#comunicazioni" aria-label="Comunicazioni (3 nuove)"><svg class="i"><use href="#i-bell"/></svg><i class="dot"></i></a>
+ <a class="ibtn" href="#impostazioni" aria-label="Impostazioni"><svg class="i"><use href="#i-gear"/></svg></a>
+</header>
+<div class="banner off" role="status"><svg class="i"><use href="#i-cloud"/></svg>Offline — i messaggi restano in coda e partono al ritorno della rete.</div>
+<div class="banner syn" role="status"><svg class="i"><use href="#i-cloud"/></svg>Sincronizzazione in corso… 2 elementi da inviare.</div>
+<div class="banner err" role="alert"><svg class="i"><use href="#i-cloud"/></svg>Impossibile sincronizzare (permesso negato). Riprova dal Centro Comunicazioni.</div>
+<a class="ribbon" href="#mappa">Prototipo navigabile · dati sintetici · apri la mappa delle schermate</a>
+<nav class="nav" aria-label="Sezioni Friends">
+ <a href="#insieme" data-m="insieme"><svg class="i"><use href="#i-ins"/></svg>Insieme</a>
+ <a href="#chat" data-m="chat"><svg class="i"><use href="#i-chat"/></svg>Chat</a>
+ <a href="#attivita" data-m="attivita"><svg class="i"><use href="#i-att"/></svg>Attività</a>
+ <a href="#rankings" data-m="rankings"><svg class="i"><use href="#i-rank"/></svg>Rankings</a>
+ <a href="#archivio" data-m="archivio"><svg class="i"><use href="#i-arc"/></svg>Archivio</a>
+</nav>
+<div class="wrap"><main id="main">
+
+<!-- INSIEME -->
+<section class="v" id="v-insieme" data-m="insieme" data-t="Insieme">
+ <div class="stack">
+ <div class="card hl">
+  <div class="bond"><div class="av a">MV</div><div class="arc"></div><div class="av b">DK</div></div>
+  <div class="names"><div><b>Marta Vell</b><span class="chip g">Variante Prima</span></div><div><b>Dario Kess</b><span class="chip">Agente Senior</span></div></div>
+  <p class="small mute" style="text-align:center;margin:10px 0 0">Legame Nexus attivo dal 02/11/2026 · 2 membri autorizzati</p>
+ </div>
+ <div class="grid2">
+  <a class="tile" href="#tessera-mia"><div class="ic"><svg class="i"><use href="#i-eye"/></svg></div><div><b>La mia Tessera</b><div class="small mute">Come mi vede Dario</div></div></a>
+  <a class="tile" href="#tessera-partner"><div class="ic"><svg class="i"><use href="#i-ins"/></svg></div><div><b>Tessera di Dario</b><div class="small mute">Campi condivisi</div></div></a>
+ </div>
+ <div class="card"><div class="lbl">Prossima serata Marvel</div><div class="row" style="margin-top:6px"><div class="sp"><h3>Loki · Stagione 1</h3><div class="small mute">Sab 12 dic · 21:00 · scelta dal Match</div></div><a class="btn p" href="#serate">Apri</a></div></div>
+ <div class="card"><div class="lbl">Insieme in breve</div>
+  <div class="grid2" style="margin-top:8px"><div><h3>3</h3><div class="small mute">match aperti</div></div><div><h3>2</h3><div class="small mute">sfide in corso</div></div><div><h3>14</h3><div class="small mute">titoli in comune</div></div><div><h3>71%</h3><div class="small mute">affinità Rankings</div></div></div></div>
+ <div class="card"><div class="row"><div class="sp"><b>Identità e privacy</b><div class="small mute">Hub Nexus · gestione dalla Tessera</div></div><a class="btn" href="#visibilita">Apri</a></div>
+ <div class="row" style="margin-top:8px"><div class="sp small mute">Legame: invito, scadenza, blocco, uscita</div><a class="btn" href="#legame">Gestisci</a></div></div>
+ </div>
+</section>
+
+<!-- SENZA LEGAME -->
+<section class="v" id="v-nolink" data-m="insieme" data-t="Insieme" data-sub="Nessun legame Nexus">
+ <div class="card empty"><svg class="i"><use href="#i-link"/></svg><h3>Il tuo spazio è ancora vuoto</h3><p>Friends è uno spazio privato per due Varianti. Crea un invito o accetta quello di un amico.</p>
+ <div class="stack"><a class="btn p w" href="#invito">Crea un invito</a><a class="btn w" href="#accetta">Ho un codice d'invito</a></div></div>
+ <p class="small mute">Nessuna ricerca di utenti: il legame nasce solo da un codice monouso.</p>
+</section>
+
+<!-- INVITO / ACCETTA / CONFERMA -->
+<section class="v" id="v-invito" data-m="insieme" data-t="Crea invito" data-sub="Passo 1 di 3">
+ <div class="stack"><div class="steps"><i class="on"></i><i></i><i></i></div>
+ <div class="card"><div class="lbl">Codice monouso</div><div class="code">TVA-K7Q2-M4NX</div>
+ <p class="small mute">Scade tra 23 h 59 min · usabile una sola volta · consegnalo di persona o su un canale che controlli.</p>
+ <div class="grid2"><button class="btn">Copia</button><button class="btn d">Revoca</button></div></div>
+ <div class="card"><b>Dopo l'accettazione</b><p class="small mute">Dario invia la richiesta con il codice; tu devi confermare. Solo allora lo spazio si apre a entrambi (massimo due membri).</p><a class="btn w" href="#conferma">Simula: Dario ha accettato</a></div></div>
+</section>
+<section class="v" id="v-accetta" data-m="insieme" data-t="Ho un codice" data-sub="Passo 2 di 3">
+ <div class="stack"><div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+ <div class="card"><div class="lbl">Inserisci il codice</div><div class="row" style="margin-top:6px"><input class="t" value="TVA-K7Q2-M4NX" aria-label="Codice"></div>
+ <p class="small mute">Verrai collegato solo dopo la conferma di chi ha creato l'invito. Il tuo account deve avere l'e-mail verificata.</p><a class="btn p w" href="#attesa">Invia richiesta</a></div></div>
+</section>
+<section class="v" id="v-attesa" data-m="insieme" data-t="In attesa" data-sub="Passo 2 di 3">
+ <div class="card empty"><svg class="i"><use href="#i-cloud"/></svg><h3>Richiesta inviata</h3><p>Marta deve confermare il legame. Riceverai una notifica in-app.</p><a class="btn w" href="#insieme">Torna a Insieme</a></div>
+</section>
+<section class="v" id="v-conferma" data-m="insieme" data-t="Conferma legame" data-sub="Passo 3 di 3">
+ <div class="stack"><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+ <div class="card hl"><div class="bond"><div class="av a">MV</div><div class="arc"></div><div class="av b">DK</div></div>
+ <p style="text-align:center"><b>Dario Kess</b> (VAR-3M8P-1186) chiede di unirsi al tuo spazio Nexus.</p>
+ <p class="small mute">Confermando, entrambi potete leggere solo ciò che condividete. Potrai uscire o bloccare in ogni momento.</p>
+ <div class="grid2"><a class="btn p" href="#insieme">Conferma</a><a class="btn d" href="#nolink">Rifiuta</a></div></div></div>
+</section>
+
+<!-- LEGAME -->
+<section class="v" id="v-legame" data-m="insieme" data-t="Legame Nexus" data-sub="Sicurezza dello spazio">
+ <div class="stack"><div class="card"><div class="sw"><div class="sp"><b>Membri autorizzati</b><div class="small mute">2 / 2 (limite massimo)</div></div><span class="chip ok">attivo</span></div>
+ <div class="sw"><div class="sp"><b>Nuovo invito</b><div class="small mute">Disponibile solo dopo uscita o revoca</div></div><button class="btn" disabled>Non disponibile</button></div>
+ <div class="sw"><div class="sp"><b>Blocca Dario</b><div class="small mute">Interrompe lettura e scrittura</div></div><button class="btn d">Blocca</button></div>
+ <div class="sw"><div class="sp"><b>Esci dal legame</b><div class="small mute">I tuoi dati locali restano con te</div></div><button class="btn d">Esci</button></div></div>
+ <a class="btn w" href="#revocato">Anteprima: legame revocato dal partner</a></div>
+</section>
+<section class="v" id="v-revocato" data-m="insieme" data-t="Legame revocato" data-sub="Accesso chiuso">
+ <div class="card empty"><svg class="i"><use href="#i-lock"/></svg><h3>Dario ha chiuso il legame</h3><p>Non puoi più leggere né scrivere nello spazio. Chat, archivio e classifiche condivise restano nel tuo backup locale in sola lettura; il ripristino da backup non riapre l'accesso.</p><a class="btn p w" href="#nolink">Crea un nuovo invito</a></div>
+</section>
+
+<!-- TESSERE -->
+<section class="v" id="v-tessera-mia" data-m="insieme" data-t="La mia Tessera" data-sub="Come la vede Dario">
+ <div class="stack"><div class="tessera"><div class="row"><div class="av a sm">MV</div><div class="sp"><h3>Marta Vell</h3><div class="vid">VAR-7Q2K-0419</div></div><span class="chip" style="color:#e3c79b;border-color:#e3c79b">Variante Prima</span></div>
+ <p style="font-style:italic;margin:10px 0 0">«Ogni linea temporale ha un'uscita.»</p>
+ <div class="meta"><div>Livello<b>32</b></div><div>Rango<b>Archivista</b></div><div>XP<b>14.280</b></div><div>Universo<b>Terra-616</b></div><div>Luogo<b>Cosenza</b></div><div>Sigilli<b>7</b></div></div></div>
+ <div class="card"><div class="lbl">Fonte unica</div><p class="small mute" style="margin:4px 0 8px">Questa carta è la Tessera TVA (Atelier, Stile, Evolution). Friends non ha un secondo profilo: qui si decide solo la visibilità.</p><div class="grid2"><a class="btn" href="#visibilita">Visibilità</a><button class="btn">Apri in Tessera</button></div></div></div>
+</section>
+<section class="v" id="v-tessera-partner" data-m="insieme" data-t="Tessera di Dario" data-sub="Solo campi condivisi">
+ <div class="stack"><div class="tessera p2"><div class="row"><div class="av b sm">DK</div><div class="sp"><h3>Dario Kess</h3><div class="vid">VAR-3M8P-1186</div></div><span class="chip" style="color:#bfe6ff;border-color:var(--cy)">Agente Senior</span></div>
+ <p style="font-style:italic;margin:10px 0 0">«Prima il canone, poi la teoria.»</p>
+ <div class="meta"><div>Livello<b>27</b></div><div>Rango<b>Esploratore</b></div><div>XP<b class="lock">nascosto</b></div><div>Universo<b>Terra-199999</b></div><div>Luogo<b class="lock">nascosto</b></div><div>Sigilli<b>4</b></div></div></div>
+ <div class="card"><div class="lbl">Vetrina condivisa</div><div class="row" style="margin-top:8px;gap:8px"><span class="chip g">Custode delle Stagioni</span><span class="chip">Variante Prima</span><span class="chip">Badge Atlante</span></div><p class="small mute">I campi nascosti sono scelti da Dario: la carta rispecchia la sua identità reale, senza copie modificabili.</p></div></div>
+</section>
+<section class="v" id="v-visibilita" data-m="insieme" data-t="Identità e privacy" data-sub="Cosa vede Dario">
+ <div class="stack"><div class="card"><p class="small mute" style="margin:0 0 4px">Default privato. Ogni campo si condivide solo con consenso esplicito.</p>
+ <label class="sw"><div class="sp"><b>Nome agente · VAR-ID · avatar</b><div class="small mute">Necessari al legame</div></div><input type="checkbox" checked disabled></label>
+ <label class="sw"><div class="sp"><b>Motto, titolo, emblema</b></div><input type="checkbox" checked></label>
+ <label class="sw"><div class="sp"><b>Livello e rango</b></div><input type="checkbox" checked></label>
+ <label class="sw"><div class="sp"><b>XP totali</b></div><input type="checkbox"></label>
+ <label class="sw"><div class="sp"><b>Vetrina, personalizzazioni, badge</b></div><input type="checkbox" checked></label>
+ <label class="sw"><div class="sp"><b>Sigilli, specializzazione (Evolution)</b></div><input type="checkbox" checked></label>
+ <label class="sw"><div class="sp"><b>Universo e luogo di origine</b></div><input type="checkbox"></label>
+ <label class="sw"><div class="sp"><b>Preferenze Marvel (personaggio, universo)</b></div><input type="checkbox" checked></label>
+ <label class="sw"><div class="sp"><b>Foto locale</b><div class="small mute">Resta sul dispositivo: non viaggia mai nel cloud</div></div><input type="checkbox" disabled></label></div>
+ <p class="small mute">Diario, note, voti e progressi non vengono mai condivisi.</p></div>
+</section>
+
+<!-- CHAT -->
+<section class="v" id="v-chat" data-m="chat" data-t="Chat" data-sub="Cronologia persistente · 214 messaggi">
+ <div class="row" style="margin-bottom:10px"><a class="btn sp" href="#chat-cerca"><svg class="i"><use href="#i-srch"/></svg>Cerca nella conversazione</a></div>
+ <div class="chat" id="chatlist"></div>
+ <div class="comp"><input class="t" id="cin" placeholder="Scrivi a Dario…" aria-label="Messaggio"><button class="btn p" id="csend" aria-label="Invia"><svg class="i"><use href="#i-send"/></svg></button></div>
+ <p class="small mute">Tocca un messaggio: rispondi · reagisci · elimina (solo i tuoi, con conferma). Nessuna cancellazione automatica.</p>
+</section>
+<section class="v" id="v-chat-cerca" data-m="chat" data-t="Cerca in chat" data-sub="Ricerca locale">
+ <div class="row"><input class="t" id="qin" value="Loki" aria-label="Cerca"><span class="chip" id="qn">2 risultati</span></div>
+ <div class="chat" id="qlist" style="margin-top:12px"></div>
+</section>
+
+<!-- ATTIVITA -->
+<section class="v" id="v-attivita" data-m="attivita" data-t="Attività" data-sub="Insieme a Dario">
+ <div class="stack"><a class="tile match" href="#match"><div class="ic"><svg class="i"><use href="#i-film"/></svg></div><div class="sp"><b>Nexus Match</b><div class="small mute">3 match · 5 titoli da votare</div></div><span class="chip am">3</span></a>
+ <a class="tile sera" href="#serate"><div class="ic"><svg class="i"><use href="#i-cal"/></svg></div><div class="sp"><b>Serate Marvel</b><div class="small mute">Prossima: sab 12 dic</div></div></a>
+ <a class="tile duel" href="#duelli"><div class="ic"><svg class="i"><use href="#i-swd"/></svg></div><div class="sp"><b>Duelli</b><div class="small mute">1 sfida da giocare · 1 in attesa</div></div><span class="chip am">1</span></a>
+ <a class="tile live" href="#live"><div class="ic"><svg class="i"><use href="#i-radio"/></svg></div><div class="sp"><b>TVA Live Room</b><div class="small mute">Stanza privata della coppia</div></div><span class="chip">offline</span></a></div>
+</section>
+<section class="v" id="v-match" data-m="attivita" data-t="Nexus Match" data-sub="Per ogni titolo: la tua scelta">
+ <div class="stack"><div class="card"><div class="lbl">Trasparenza</div><p class="small mute" style="margin:4px 0 0">«Lo voglio vedere» è condiviso con Dario e visibile a lui. «Forse» e «Non ora» restano solo sul tuo dispositivo.</p></div>
+ <div class="card list" id="matchlist"></div>
+ <a class="btn w" href="#match-ok">Anteprima: risultato positivo</a></div>
+</section>
+<section class="v" id="v-match-ok" data-m="attivita" data-t="È un match!" data-sub="Due preferenze positive">
+ <div class="stack"><div class="card hl" style="text-align:center"><div class="bond"><div class="av a">MV</div><div class="arc"></div><div class="av b">DK</div></div>
+ <h3>Doctor Strange</h3><p class="mute small">Entrambi lo volete vedere. Titolo in Timeline: Fase 4.</p><span class="chip g">Match</span></div>
+ <div class="card"><b>Trasforma in serata</b><div class="grid2" style="margin-top:8px"><a class="btn p" href="#serate">Pianifica serata</a><button class="btn">Più tardi</button></div>
+ <p class="small mute">Se uno dei due segna il titolo come già visto, il match passa in archivio senza serata. Se cambia scelta, il match si ritira.</p></div></div>
+</section>
+<section class="v" id="v-serate" data-m="attivita" data-t="Serate Marvel" data-sub="Calendario e storico">
+ <div class="stack"><div class="card"><div class="row"><b class="sp">Dicembre 2026</b><span class="chip">1 in programma</span></div>
+ <div class="cal" style="margin-top:8px"><span class="hd">L</span><span class="hd">M</span><span class="hd">M</span><span class="hd">G</span><span class="hd">V</span><span class="hd">S</span><span class="hd">D</span>
+ <span class="past">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="past">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="ev">12</span><span>13</span></div></div>
+ <div class="card"><div class="lbl">In programma</div><h3>Loki · S1 E1–E3</h3><div class="small mute">Sab 12 dic, 21:00 · promemoria in-app 1 h prima</div></div>
+ <div class="card"><div class="lbl">Storico</div><div class="list"><div class="row"><div class="sp"><b>Black Widow</b><div class="small mute">6 dic · 2 h 14</div></div><span class="chip ok">vista</span></div><div class="row"><div class="sp"><b>WandaVision E1–E2</b><div class="small mute">1 dic</div></div><span class="chip ok">vista</span></div></div></div></div>
+</section>
+<section class="v" id="v-duelli" data-m="attivita" data-t="Duelli" data-sub="Quiz uno contro uno">
+ <div class="stack"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="as">Asincrono</button><button role="tab" aria-selected="false" data-tab="rt">Realtime</button></div>
+ <div id="t-as" class="stack"><div class="card"><div class="lbl">Da giocare</div><div class="row"><div class="sp"><b>Sfida di Dario · 10 domande</b><div class="small mute">Stesso seme e impronta: domande identiche · scade tra 5 giorni</div></div><button class="btn p">Gioca</button></div></div>
+ <div class="card"><div class="lbl">Inviata</div><div class="row"><div class="sp"><b>La tua sfida «Fase 3»</b><div class="small mute">In attesa del risultato di Dario</div></div><span class="chip">in attesa</span></div></div></div>
+ <div id="t-rt" class="stack" hidden><div class="card"><div class="lbl">Sfida in diretta</div><p class="small mute" style="margin:4px 0 8px">Entrambi online. Il punteggio è calcolato su entrambi i dispositivi e confrontato; nessun arbitro server.</p><div class="row"><span class="chip ok">Dario online</span><div class="sp"></div><button class="btn p">Avvia duello</button></div></div>
+ <div class="card"><b>Se uno si disconnette</b><p class="small mute">Dopo 30 s la sfida si sospende; riprende al ritorno o si chiude come «abbandonata» senza penalità.</p></div></div>
+ <a class="btn w" href="#duelli-ris">Risultati e storico</a></div>
+</section>
+<section class="v" id="v-duelli-ris" data-m="attivita" data-t="Risultati sfide" data-sub="Storico">
+ <div class="stack"><div class="card hl" style="text-align:center"><div class="lbl">Ultima sfida</div><h3 style="font-size:2rem">8 — 6</h3><p class="small mute">Hai vinto contro Dario · «Fase 2» · impronta verificata</p><button class="btn p">Rivincita</button></div>
+ <div class="card"><div class="lbl">Storico · 7 sfide</div><div class="list"><div class="row"><div class="sp"><b>Fase 2</b><div class="small mute">8–6</div></div><span class="chip ok">vinta</span></div><div class="row"><div class="sp"><b>Multiverso</b><div class="small mute">5–9</div></div><span class="chip">persa</span></div><div class="row"><div class="sp"><b>Eroi della Terra</b><div class="small mute">7–7</div></div><span class="chip am">pari</span></div></div></div>
+ <p class="small mute">Il duello non assegna XP, PC né ricompense; il motore del Quiz non è coinvolto.</p></div>
+</section>
+<section class="v" id="v-live" data-m="attivita" data-t="TVA Live Room" data-sub="Stanza privata della coppia">
+ <div class="stack"><div class="card hl"><div class="row"><span class="chip ok">● in diretta</span><div class="sp"></div><span class="small mute">Accessibile solo a Marta e Dario</span></div><h3 style="margin-top:8px">Maratona Fase 3</h3>
+ <div class="list"><div class="row"><div class="av a sm">MV</div><div class="sp"><b>Marta</b></div><b class="gold">1.240</b></div><div class="row"><div class="av b sm">DK</div><div class="sp"><b>Dario</b></div><b>1.180</b></div></div></div>
+ <div class="card"><b>Classifica realtime</b><div class="bar" style="margin:8px 0"><i style="width:51%"></i></div><p class="small mute">Funzioni della Live Room esistente, adattate allo spazio della coppia. Nessuna stanza pubblica; i dati legacy restano leggibili.</p></div></div>
+</section>
+
+<!-- RANKINGS -->
+<section class="v" id="v-rankings" data-m="rankings" data-t="Rankings" data-sub="Classifiche condivise">
+ <div class="stack"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-rk="top">Top</button><button role="tab" aria-selected="false" data-rk="tier">Tier List</button></div>
+ <div id="rk-top" class="card"><div class="row"><b class="sp">Top 5 film Fase 1–3</b><span class="chip g">condivisa</span></div><div class="list" id="toplist"></div></div>
+ <div id="rk-tier" class="card" hidden><div class="row" style="margin-bottom:8px"><b class="sp">Tier List: serie Disney+</b><span class="chip">privata</span></div><div id="tierlist"></div></div>
+ <div class="card"><div class="lbl">Condivisione per classifica</div><label class="sw"><div class="sp"><b>Top 5 Fase 1–3</b></div><input type="checkbox" checked></label><label class="sw"><div class="sp"><b>Tier List serie</b></div><input type="checkbox"></label><label class="sw"><div class="sp"><b>Top eroi preferiti</b></div><input type="checkbox" checked></label><p class="small mute">Si condividono solo ID titolo, ordine e fasce. Mai note né immagini.</p></div>
+ <a class="btn p w" href="#confronto">Confronta con Dario</a></div>
+</section>
+<section class="v" id="v-confronto" data-m="rankings" data-t="Confronto" data-sub="Top 5 Fase 1–3">
+ <div class="stack"><div class="card hl" style="text-align:center"><div class="lbl">Affinità complessiva</div><h3 style="font-size:2.4rem" class="gold">71%</h3><div class="bar"><i style="width:71%"></i></div></div>
+ <div class="grid3"><div class="card"><div class="lbl">Sovrapposizione</div><h3>4 / 5</h3><div class="small mute">Jaccard 0,67 sui titoli in comune</div></div><div class="card"><div class="lbl">Posizioni</div><h3>0,78</h3><div class="small mute">1 − distanza di Spearman normalizzata</div></div><div class="card"><div class="lbl">Fasce Tier</div><h3>3 su 4</h3><div class="small mute">stessa fascia nei titoli comuni</div></div></div>
+ <div class="card"><div class="lbl">Affiancati</div><div class="list" id="cmplist"></div></div>
+ <div class="card"><b>Dati insufficienti</b><p class="small mute">Con meno di 3 titoli in comune l'indicatore mostra «Non confrontabile». Con liste di lunghezza diversa si confronta solo la parte comune.</p></div></div>
+</section>
+
+<!-- ARCHIVIO -->
+<section class="v" id="v-archivio" data-m="archivio" data-t="Archivio" data-sub="Condiviso e privato">
+ <div class="stack"><div class="tabs"><button aria-selected="true">Tutto</button><button aria-selected="false">Serate</button><button aria-selected="false">Sfide</button><button aria-selected="false">Match</button></div>
+ <div class="card list"><div class="row"><div class="ic" style="width:40px;height:40px;border-radius:10px;background:var(--s3);display:grid;place-items:center"><svg class="i"><use href="#i-cal"/></svg></div><div class="sp"><b>Serata: Black Widow</b><div class="small mute">6 dic · note condivise: 2</div></div></div>
+ <div class="row"><div class="ic" style="width:40px;height:40px;border-radius:10px;background:var(--s3);display:grid;place-items:center"><svg class="i"><use href="#i-swd"/></svg></div><div class="sp"><b>Duello «Fase 2» 8–6</b><div class="small mute">5 dic</div></div></div>
+ <div class="row"><div class="ic" style="width:40px;height:40px;border-radius:10px;background:var(--s3);display:grid;place-items:center"><svg class="i"><use href="#i-film"/></svg></div><div class="sp"><b>Match: Eternals</b><div class="small mute">28 nov · visto insieme</div></div></div></div>
+ <div class="card empty"><svg class="i"><use href="#i-arc"/></svg><b>Nessun ricordo fissato</b><p class="small">Fissa una serata o una sfida per tenerla sempre in cima.</p></div></div>
+</section>
+
+<!-- COMUNICAZIONI -->
+<section class="v" id="v-comunicazioni" data-m="insieme" data-t="Comunicazioni" data-sub="Solo notifiche in-app">
+ <div class="stack"><div class="card list"><div class="row"><span class="chip am">nuova</span><div class="sp"><b>Dario ha risposto in chat</b><div class="small mute">2 min fa</div></div></div>
+ <div class="row"><span class="chip am">nuova</span><div class="sp"><b>Nuovo match: Doctor Strange</b><div class="small mute">1 h fa</div></div></div>
+ <div class="row"><span class="chip am">nuova</span><div class="sp"><b>Sfida ricevuta · «Fase 3»</b><div class="small mute">ieri</div></div></div>
+ <div class="row"><span class="chip">letta</span><div class="sp"><b>Promemoria serata Black Widow</b><div class="small mute">6 dic</div></div></div></div>
+ <p class="small mute">Nessuna notifica push: gli avvisi compaiono quando apri l'app.</p><a class="btn w" href="#stati">Anteprima degli stati di errore</a></div>
+</section>
+<section class="v" id="v-impostazioni" data-m="insieme" data-t="Impostazioni" data-sub="Friends">
+ <div class="stack"><a class="tile" href="#account"><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><div class="sp"><b>Account e sessioni</b><div class="small mute">marta@esempio.test · verificato</div></div></a>
+ <a class="tile" href="#backup"><div class="ic"><svg class="i"><use href="#i-cloud"/></svg></div><div class="sp"><b>Backup e ripristino</b><div class="small mute">Incluso nel backup generale TVA</div></div></a>
+ <a class="tile" href="#visibilita"><div class="ic"><svg class="i"><use href="#i-eye"/></svg></div><div class="sp"><b>Identità e privacy</b></div></a>
+ <a class="tile" href="#stati"><div class="ic"><svg class="i"><use href="#i-att"/></svg></div><div class="sp"><b>Stati del prototipo</b><div class="small mute">Offline, errore, sincronizzazione</div></div></a>
+ <a class="tile" href="#mappa"><div class="ic"><svg class="i"><use href="#i-ins"/></svg></div><div class="sp"><b>Mappa del prototipo</b></div></a></div>
+</section>
+<section class="v" id="v-backup" data-m="insieme" data-t="Backup e ripristino" data-sub="Backup generale TVA">
+ <div class="stack"><div class="card"><div class="row"><div class="sp"><b>Ultimo backup</b><div class="small mute">oggi 16:40 · rev. 12 · include stato Friends</div></div><span class="chip ok">ok</span></div><div class="grid2" style="margin-top:10px"><button class="btn p">Esegui backup</button><button class="btn">Ripristina…</button></div></div>
+ <div class="card"><div class="lbl">Regole di ripristino</div><div class="list small"><div>Il ripristino non riapre legami revocati né accessi cloud.</div><div>Conflitti: vince la revisione più recente; la copia scartata resta come file.</div><div>Nessuna duplicazione di messaggi (ID univoci).</div><div>I backup storici restano compatibili.</div></div></div>
+ <div class="card"><b>Conflitto di revisione</b><p class="small mute">Questo dispositivo: rev. 12 · Backup: rev. 14. Cosa tenere?</p><div class="grid2"><button class="btn">Tieni questo</button><button class="btn p">Usa backup</button></div></div></div>
+</section>
+<section class="v" id="v-account" data-m="insieme" data-t="Account" data-sub="Accesso e recupero">
+ <div class="stack"><div class="card"><div class="lbl">Accedi</div><div class="stack"><input class="t" value="marta@esempio.test" aria-label="E-mail"><input class="t" type="password" value="••••••••••" aria-label="Password"><a class="btn p w" href="#insieme">Accedi</a></div></div>
+ <div class="card"><div class="row"><span class="chip ok">e-mail verificata</span><div class="sp"></div><a class="btn" href="#recupero">Password dimenticata</a></div><p class="small mute">Senza e-mail verificata lo spazio Nexus resta chiuso.</p></div>
+ <div class="card"><b>Sessioni attive</b><div class="list small"><div class="row"><div class="sp">iPhone di Marta · adesso</div><button class="btn">Esci</button></div><div class="row"><div class="sp">iPad · 3 giorni fa</div><button class="btn">Esci</button></div></div></div></div>
+</section>
+<section class="v" id="v-recupero" data-m="insieme" data-t="Recupero account" data-sub="Password">
+ <div class="stack"><div class="card"><div class="lbl">Recupero password</div><input class="t" value="marta@esempio.test" aria-label="E-mail" style="width:100%;margin:8px 0"><button class="btn p w">Invia e-mail di recupero</button><p class="small mute">Riceverai un link. L'identità resta collegata alla Tessera: cambiare password non cambia VAR-ID.</p></div></div>
+</section>
+<section class="v" id="v-stati" data-m="insieme" data-t="Stati del prototipo" data-sub="Simulazione">
+ <div class="stack"><div class="card"><div class="lbl">Banner globale</div><div class="grid2" style="margin-top:8px"><button class="btn" data-st="">Normale</button><button class="btn" data-st="offline">Offline</button><button class="btn" data-st="sync">Sincronizzazione</button><button class="btn" data-st="err">Errore</button></div></div>
+ <div class="card"><div class="lbl">Messaggio con errore di invio</div><div class="chat" style="margin-top:8px"><div class="m me">Ci vediamo sabato?<div class="st" style="color:var(--danger)">non inviato · <b>Riprova</b></div></div><div class="m me">Metto in coda<div class="st">in coda · invio al ritorno della rete</div></div></div></div>
+ <div class="card"><div class="lbl">Tema</div><div class="grid2" style="margin-top:8px"><button class="btn" data-th="dark">Scuro</button><button class="btn" data-th="light">Chiaro</button></div></div>
+ <a class="btn w" href="#revocato">Legame revocato</a> <a class="btn w" href="#nolink" style="margin-top:8px">Senza legame</a></div>
+</section>
+<section class="v" id="v-mappa" data-m="insieme" data-t="Mappa" data-sub="Tutte le schermate">
+ <div class="card list" id="maplist"></div>
+</section>
+</main>
+<aside class="side" aria-label="Contesto">
+ <div class="card"><div class="lbl">Partner</div><div class="row" style="margin:8px 0"><div class="av b sm">DK</div><div class="sp"><b>Dario Kess</b><div class="small mute">online · iPad</div></div></div><div class="tessera p2" style="padding:10px"><div class="vid">VAR-3M8P-1186</div><div style="font-family:var(--serif);font-size:1rem;margin-top:4px">Agente Senior · Liv. 27</div></div></div>
+ <div class="card" style="margin-top:12px"><div class="lbl">Prossima serata</div><b>Loki S1</b><div class="small mute">Sab 12 dic · 21:00</div></div>
+ <div class="card" style="margin-top:12px"><div class="lbl">Da fare</div><div class="small">1 sfida · 5 titoli da votare</div></div>
+</aside>
+</div></div>
+<script>
+(function(){'use strict';
+var V=[['insieme','Insieme popolato'],['nolink','Stato senza legame'],['invito','Invito'],['accetta','Accettazione'],['attesa','Attesa conferma'],['conferma','Conferma del creatore'],['legame','Gestione legame'],['revocato','Legame revocato'],['tessera-mia','Tessera propria'],['tessera-partner','Tessera del partner'],['visibilita','Visibilità'],['chat','Chat'],['chat-cerca','Ricerca chat'],['attivita','Attività'],['match','Match: preferenze'],['match-ok','Match: risultato positivo'],['serate','Serate'],['duelli','Duelli'],['duelli-ris','Risultati sfide'],['live','Live Room privata'],['rankings','Rankings Top/Tier'],['confronto','Confronto e affinità'],['archivio','Archivio'],['comunicazioni','Comunicazioni'],['impostazioni','Impostazioni'],['backup','Backup e ripristino'],['account','Autenticazione'],['recupero','Recupero account'],['stati','Stati offline/errore/sync']];
+var M=[
+ ['d','Ieri','',''],['th','Hai visto il trailer di Loki S2?','','Loki'],['me','Sì! Stasera lo riguardo.','','Loki'],
+ ['th','Per sabato: Loki S1 o Doctor Strange?','',''],['me','Loki. Poi Strange al prossimo giro.','Per sabato: Loki S1 o Doctor Strange?',''],['th','Ottimo 👍','','']];
+var rx={5:'👍 1'};
+function chat(el,filter){el.innerHTML='';M.forEach(function(m,i){if(m[0]==='d'){if(!filter){var d=document.createElement('div');d.className='day';d.textContent=m[1];el.appendChild(d)}return}
+ if(filter&&m[1].toLowerCase().indexOf(filter.toLowerCase())<0&&(m[2]||'').toLowerCase().indexOf(filter.toLowerCase())<0)return;
+ var b=document.createElement('div');b.className='m '+m[0]+(filter?' hit':'');
+ if(m[2]&&m[2]!=='r'){var q=document.createElement('div');q.className='q';q.textContent=m[2];b.appendChild(q)}
+ b.appendChild(document.createTextNode(m[1]));
+ if(rx[i]){var r=document.createElement('div');r.className='rx';var s=document.createElement('span');s.textContent=rx[i];r.appendChild(s);b.appendChild(r)}
+ if(m[0]==='me'){var s2=document.createElement('div');s2.className='st';s2.textContent=i===4?'letto 21:14':'consegnato';b.appendChild(s2)}
+ b.tabIndex=0;b.addEventListener('click',function(){if(!filter)window._reply=m[1]});el.appendChild(b)})}
+function toprow(n,t,p){return '<div class="row"><b class="gold" style="width:22px">'+n+'</b><div class="sp"><b>'+t+'</b></div><span class="chip">'+p+'</span></div>'}
+function build(){chat(document.getElementById('chatlist'),'');
+ var ql=document.getElementById('qlist'),qi=document.getElementById('qin');function sq(){chat(ql,qi.value);document.getElementById('qn').textContent=ql.children.length+' risultati'}qi.addEventListener('input',sq);sq();
+ var ml=document.getElementById('matchlist');[['Doctor Strange','Fase 4','v','v'],['Black Panther','Fase 3','v','f'],['Eternals','Fase 4','f','n'],['Shang-Chi','Fase 4','',''],['The Marvels','Fase 5','','']].forEach(function(t,i){var d=document.createElement('div');var c=['#7a2b2b','#2b4a7a','#4a2b7a','#2b7a5a','#7a5a2b'][i];
+ d.innerHTML='<div class="row" style="align-items:flex-start"><div class="poster" style="background:'+c+'"></div><div class="sp"><b></b><div class="small mute"></div><div class="small" style="margin-top:4px"></div></div></div><div class="pref" style="margin-top:8px"><button data-v="v" aria-pressed="false">Lo voglio vedere</button><button data-v="f" aria-pressed="false">Forse</button><button data-v="n" aria-pressed="false">Non ora</button></div>';
+ d.querySelector('b').textContent=t[0];d.querySelector('.poster').textContent=t[0].split(' ')[0];d.querySelector('.mute').textContent=t[1];
+ var note=d.querySelector('.small:last-child');function upd(v){note.textContent=v==='v'?'Condiviso con Dario'+(t[3]==='v'?' · Dario lo vuole vedere → match!':''):v?'Solo su questo dispositivo':''}
+ d.querySelectorAll('.pref button').forEach(function(b){b.addEventListener('click',function(){d.querySelectorAll('.pref button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});upd(b.dataset.v)});if(b.dataset.v===t[2]){b.setAttribute('aria-pressed','true');upd(t[2])}});ml.appendChild(d)});
+ var tl=document.getElementById('toplist');tl.innerHTML=toprow(1,'Avengers: Endgame','Tu')+toprow(2,'Black Panther','Tu')+toprow(3,'Iron Man','Tu')+toprow(4,'Thor: Ragnarok','Tu')+toprow(5,'Guardiani della Galassia','Tu');
+ var T=[['S','#e3c79b',['Loki','WandaVision']],['A','#f59a23',['Hawkeye','Ms. Marvel']],['B','#4fd0ff',['Falcon e Winter Soldier']],['C','#b48ae0',['Moon Knight']]],tr=document.getElementById('tierlist');
+ T.forEach(function(x){var r=document.createElement('div');r.className='tier';var b=document.createElement('b');b.textContent=x[0];b.style.background=x[1];var d=document.createElement('div');x[2].forEach(function(n){var s=document.createElement('span');s.className='chip';s.textContent=n;d.appendChild(s)});r.appendChild(b);r.appendChild(d);tr.appendChild(r)});
+ document.getElementById('cmplist').innerHTML=toprow(1,'Endgame  ⇄  Black Panther','▲ 1')+toprow(2,'Black Panther  ⇄  Endgame','▼ 1')+toprow(3,'Iron Man  ⇄  Iron Man','= ')+toprow(4,'Ragnarok  ⇄  Guardiani','▲ 1')+toprow(5,'Guardiani  ⇄  —','solo tu');
+ var mp=document.getElementById('maplist');V.forEach(function(v,i){var a=document.createElement('a');a.href='#'+v[0];a.className='row';a.style.cssText='text-decoration:none;color:inherit;min-height:44px';a.textContent=(i+1)+'. '+v[1];mp.appendChild(a)})}
+function route(){var h=(location.hash||'#insieme').slice(1);var s=document.getElementById('v-'+h)||document.getElementById('v-insieme');document.querySelectorAll('section.v').forEach(function(x){x.classList.toggle('on',x===s)});
+ var m=s.dataset.m;document.querySelectorAll('.nav a').forEach(function(a){if(a.dataset.m===m)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.getElementById('ttl').textContent=s.dataset.t;document.getElementById('sub').textContent=s.dataset.sub||'Spazio Nexus privato · Marta e Dario';
+ var root=['insieme','chat','attivita','rankings','archivio'].indexOf(h)>=0;document.getElementById('bk').hidden=root;window.scrollTo(0,0)}
+document.getElementById('bk').addEventListener('click',function(){history.back()});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-tab]');if(t){document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b===t?'true':'false')});document.getElementById('t-as').hidden=t.dataset.tab!=='as';document.getElementById('t-rt').hidden=t.dataset.tab!=='rt'}
+ var r=e.target.closest('[data-rk]');if(r){document.querySelectorAll('[data-rk]').forEach(function(b){b.setAttribute('aria-selected',b===r?'true':'false')});document.getElementById('rk-top').hidden=r.dataset.rk!=='top';document.getElementById('rk-tier').hidden=r.dataset.rk!=='tier'}
+ var s=e.target.closest('[data-st]');if(s&&s.tagName==='BUTTON')document.body.dataset.st=s.dataset.st;
+ var th=e.target.closest('[data-th]');if(th)document.documentElement.dataset.t=th.dataset.th});
+document.getElementById('csend').addEventListener('click',function(){var i=document.getElementById('cin');if(!i.value.trim())return;M.push(['me',i.value,window._reply||'','']);window._reply=null;i.value='';chat(document.getElementById('chatlist'),'')});
+window.addEventListener('hashchange',route);build();route();
+})();
+</script></body></html>

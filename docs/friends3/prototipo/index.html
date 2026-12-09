@@ -1,391 +1,629 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8">
+<html lang="it" data-t="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Friends 3.0 — Prototipo navigabile (dati sintetici)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="dark light">
+<title>Friends 3.0 — Prototipo F0 Final Polish (dati sintetici)</title>
+<!-- Nessuna dipendenza esterna: font di sistema (serif locali), avatar locali in assets/, locandine = segnaposto SVG originali. -->
 <style>
-:root{--bg:#101014;--s1:#16161c;--s2:#1d1d25;--s3:#25252f;--line:rgba(242,232,216,.1);--line2:rgba(242,232,216,.2);--ink:#F2E8D8;--mute:rgba(242,232,216,.66);--gold:#E3C79B;--amb:#F59A23;--gold-btn:#D2B184;--on-gold:#1a120c;--danger:#ffb4a6;--ok:#9ad7a5;--cy:#4fd0ff;--vio:#b48ae0;--red:#ff5c5f;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--serif:'Spectral',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-@media (prefers-color-scheme:light){:root:not([data-t="dark"]){--bg:#efe4c9;--s1:#f5ecd6;--s2:#e9dcbc;--s3:#ddcda3;--line:rgba(36,29,20,.14);--line2:rgba(36,29,20,.28);--ink:#241d14;--mute:#5b4e3a;--gold:#6b4226;--amb:#923f08;--gold-btn:#6b4226;--on-gold:#fff7e6;--danger:#9c3b2e;--ok:#2f6b3f;--cy:#1d6a8a;--vio:#6a3d9a;--red:#9c3b2e}}
-:root[data-t="light"]{--bg:#efe4c9;--s1:#f5ecd6;--s2:#e9dcbc;--s3:#ddcda3;--line:rgba(36,29,20,.14);--line2:rgba(36,29,20,.28);--ink:#241d14;--mute:#5b4e3a;--gold:#6b4226;--amb:#923f08;--gold-btn:#6b4226;--on-gold:#fff7e6;--danger:#9c3b2e;--ok:#2f6b3f;--cy:#1d6a8a;--vio:#6a3d9a;--red:#9c3b2e}
-*{box-sizing:border-box}[hidden]{display:none!important}a{color:inherit;text-decoration:none}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;min-width:44px}
-h1,h2,h3{font-family:var(--serif);margin:0;font-weight:600}
+:root{--bg:#101014;--bg2:#0b0b0e;--s1:#16161c;--s2:#1d1d25;--s3:#262631;--line:rgba(242,232,216,.1);--line2:rgba(242,232,216,.2);--ink:#F2E8D8;--mute:rgba(242,232,216,.68);--gold:#E3C79B;--amb:#F59A23;--gbtn:#D2B184;--ongold:#1a120c;--danger:#ffb4a6;--ok:#9ad7a5;
+--c-chat:#7db7ff;--c-match:#b48ae0;--c-duel:#ff7a7a;--c-sera:#F59A23;--c-live:#4fd0ff;--c-rank:#E3C79B;--c-arch:#d8a064;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--navh:62px}
+:root[data-t="light"]{--bg:#efe4c9;--bg2:#e6d8b3;--s1:#f6edd8;--s2:#ece0c0;--s3:#e0d2ab;--line:rgba(36,29,20,.14);--line2:rgba(36,29,20,.3);--ink:#241d14;--mute:#5b4e3a;--gold:#6b4226;--amb:#923f08;--gbtn:#6b4226;--ongold:#fff7e6;--danger:#9c3b2e;--ok:#2f6b3f;--c-chat:#1d5fa8;--c-match:#6a3d9a;--c-duel:#b02a2a;--c-sera:#923f08;--c-live:#12708f;--c-rank:#6b4226;--c-arch:#8a5524}
+@media (prefers-color-scheme:light){:root[data-t="auto"]{--bg:#efe4c9;--bg2:#e6d8b3;--s1:#f6edd8;--s2:#ece0c0;--s3:#e0d2ab;--line:rgba(36,29,20,.14);--line2:rgba(36,29,20,.3);--ink:#241d14;--mute:#5b4e3a;--gold:#6b4226;--amb:#923f08;--gbtn:#6b4226;--ongold:#fff7e6;--danger:#9c3b2e;--ok:#2f6b3f;--c-chat:#1d5fa8;--c-match:#6a3d9a;--c-duel:#b02a2a;--c-sera:#923f08;--c-live:#12708f;--c-rank:#6b4226;--c-arch:#8a5524}}
+*{box-sizing:border-box}[hidden]{display:none!important}a{color:inherit;text-decoration:none}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--serif);margin:0;font-weight:700;letter-spacing:.005em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;min-width:44px;-webkit-tap-highlight-color:transparent}
+input,textarea,select{font:inherit;color:inherit}
 svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.app{min-height:100vh;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto 1fr auto}
-.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(var(--sat) + 8px) 14px 8px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
-.top .ttl{flex:1;min-width:0}.top .ttl b{font-family:var(--serif);font-size:1.15rem;color:var(--gold);display:block;line-height:1.1}.top .ttl small{color:var(--mute);font-size:.72rem}
-.ibtn{position:relative;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line)}
-.dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--amb)}
-.banner{display:none;padding:9px 14px;font-size:.82rem;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.app{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(var(--sat) + 6px) calc(12px + var(--sar)) 6px calc(12px + var(--sal));display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.top .ttl{flex:1;min-width:0}.top .ttl b{font:700 1.18rem/1.1 var(--serif);color:var(--gold);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .ttl small{color:var(--mute);font-size:.72rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibtn{position:relative;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);min-width:44px;min-height:44px}
+.dot{position:absolute;top:8px;right:8px;min-width:16px;height:16px;border-radius:9px;background:var(--amb);color:#1a120c;font:700 .62rem/16px var(--sans);text-align:center;padding:0 4px}
+.banner{display:none;padding:8px calc(14px + var(--sal));font-size:.8rem;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 body[data-st="offline"] .banner.off,body[data-st="sync"] .banner.syn,body[data-st="err"] .banner.err{display:flex}
-.banner.off{background:#3a2d12;color:#ffd99a}.banner.syn{background:#14283a;color:#a9dcff}.banner.err{background:#3a1a16;color:var(--danger)}
-main{padding:14px 14px 96px;max-width:760px;width:100%;margin:0 auto}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,#000);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(var(--sab) + 4px)}
-.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.68rem;color:var(--mute);text-decoration:none;min-height:52px;justify-content:center;border-radius:12px}
-.btn,.chip{box-sizing:border-box}
-.nav a[aria-current="page"]{color:var(--gold)}.nav a[aria-current="page"] svg{stroke:var(--amb)}
-.nav a:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.banner.off{background:#3a2d12;color:#ffd99a}.banner.syn{background:#14283a;color:#a9dcff}.banner.err{background:#3a1a16;color:#ffb4a6}
+:root[data-t="light"] .banner{filter:saturate(.8)}
+.ribbon{display:block;text-align:center;font-size:.66rem;padding:4px 10px;background:var(--bg2);color:var(--mute);border-bottom:1px solid var(--line);letter-spacing:.02em}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg2) 95%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px calc(6px + var(--sar)) calc(var(--sab) + 6px) calc(6px + var(--sal))}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;color:var(--mute);min-height:50px;justify-content:center;border-radius:14px;position:relative}
+.nav a[aria-current="page"]{background:linear-gradient(180deg,#e9d3ad,#d2b184);color:var(--ongold);font-weight:700}
+:root[data-t="light"] .nav a[aria-current="page"]{background:linear-gradient(180deg,#8a5a34,#6b4226);color:#fff7e6}
+.nav .nb{position:absolute;top:3px;right:calc(50% - 22px);min-width:15px;height:15px;border-radius:8px;background:var(--amb);color:#1a120c;font:700 .58rem/15px var(--sans);text-align:center}
+main{padding:12px calc(14px + var(--sar)) calc(var(--navh) + var(--sab) + 28px) calc(14px + var(--sal));min-width:0}
 section.v{display:none}section.v.on{display:block}
+.vg{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto}
+.vg>.aside{display:none}
 .stack>*+*{margin-top:12px}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px}
-.card.hl{border-color:color-mix(in srgb,var(--gold) 45%,transparent);background:linear-gradient(160deg,var(--s2),var(--s1))}
-.lbl{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.row{display:flex;align-items:center;gap:10px}.sp{flex:1;min-width:0}
-.mute{color:var(--mute)}.gold{color:var(--gold)}.small{font-size:.8rem}
-.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);font-weight:600}
-.btn.p{background:var(--gold-btn);color:var(--on-gold);border-color:transparent}.btn.d{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}.btn.w{width:100%}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);font-size:.74rem;color:var(--mute)}
-.chip.g{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}.chip.ok{color:var(--ok)}.chip.am{color:var(--amb)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--on-gold);flex:none;border:2px solid var(--gold)}
-.av.a{background:radial-gradient(circle at 30% 25%,#f4dcae,#b98a46)}.av.b{background:radial-gradient(circle at 30% 25%,#cfe9ff,#5d8fb8);border-color:var(--cy)}
-.av.sm{width:36px;height:36px;font-size:.9rem}
-.bond{display:flex;align-items:center;justify-content:center;gap:0;padding:6px 0}
-.bond .arc{flex:1;max-width:120px;height:2px;background:linear-gradient(90deg,var(--gold),var(--cy));position:relative;margin:0 6px}
-.bond .arc::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);background:var(--bg);border:2px solid var(--amb)}
-.names{display:flex;justify-content:space-around;text-align:center}.names b{display:block;font-family:var(--serif)}
-.tessera{border-radius:18px;padding:14px;color:#f4e8d3;background:linear-gradient(135deg,#2a1519,#4a2a1c 60%,#2a1519);border:1px solid #e3c79b;position:relative;overflow:hidden}
-.tessera.p2{background:linear-gradient(135deg,#0f2230,#1b3a52 60%,#0f2230);border-color:var(--cy)}
-.tessera::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.12),transparent 45%);pointer-events:none}
-.tessera h3{font-size:1.25rem;color:#e3c79b}.tessera .vid{font:600 .72rem/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;opacity:.8}
-.tessera .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-size:.72rem}.tessera .meta b{display:block;font-size:1rem;font-family:var(--serif);color:#fff}
-.tessera .lock{opacity:.55;font-style:italic}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.tabs button{padding:0 14px;border-radius:99px;border:1px solid var(--line2);white-space:nowrap;color:var(--mute)}
-.tabs button[aria-selected="true"]{background:var(--gold-btn);color:var(--on-gold);border-color:transparent;font-weight:600}
-.tile{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--s1);text-decoration:none;color:inherit;min-height:64px}
-.tile .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--s3)}
-.tile.live .ic{color:var(--red)}.tile.match .ic{color:var(--vio)}.tile.duel .ic{color:var(--cy)}.tile.sera .ic{color:var(--amb)}
-.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);min-height:52px}
-.sw:last-child{border:0}.sw input{width:46px;height:28px;accent-color:var(--amb)}
-.chat{display:flex;flex-direction:column;gap:8px}
-.m{max-width:82%;padding:9px 12px;border-radius:16px;font-size:.92rem;position:relative}
-.m.me{align-self:flex-end;background:color-mix(in srgb,var(--gold) 22%,var(--s2));border-bottom-right-radius:4px}.m.th{align-self:flex-start;background:var(--s2);border-bottom-left-radius:4px}
-.m .q{border-left:3px solid var(--amb);padding:2px 8px;margin-bottom:6px;font-size:.78rem;color:var(--mute);background:rgba(0,0,0,.15);border-radius:4px}
-.m .st{font-size:.66rem;color:var(--mute);text-align:right;margin-top:3px;display:flex;gap:4px;justify-content:flex-end;align-items:center}
-.m .rx{display:flex;gap:4px;margin-top:4px}.m .rx span{font-size:.78rem;padding:1px 8px;border-radius:99px;background:var(--s3)}
-.m.hit{outline:2px solid var(--amb)}.day{align-self:center;font-size:.7rem;color:var(--mute);padding:2px 10px;border-radius:99px;background:var(--s2)}
-.comp{position:sticky;bottom:calc(66px + var(--sab));display:flex;gap:8px;padding:8px 0;background:var(--bg)}
-input.t,textarea.t{flex:1;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);color:var(--ink);font:inherit;min-width:0}
-.pref{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pref button{border:1px solid var(--line2);border-radius:12px;font-size:.78rem;padding:4px;min-height:48px}
-.pref button[aria-pressed="true"]{background:var(--gold-btn);color:var(--on-gold);border-color:transparent;font-weight:700}
-.pref button[data-v="n"][aria-pressed="true"]{background:var(--s3);color:var(--ink)}
-.poster{width:44px;height:62px;border-radius:6px;flex:none;display:grid;place-items:center;font:700 .62rem var(--serif);text-align:center;color:#fff;padding:2px}
-.bar{height:8px;border-radius:9px;background:var(--s3);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--amb))}
-.tier{display:grid;grid-template-columns:44px 1fr;gap:8px;margin-bottom:6px}.tier b{display:grid;place-items:center;border-radius:10px;font-family:var(--serif);font-size:1.2rem;color:#1a120c;min-height:44px}
-.tier div{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border:1px dashed var(--line2);border-radius:10px;min-height:44px}
-.empty{text-align:center;padding:26px 14px;color:var(--mute)}.empty svg{width:44px;height:44px;opacity:.6;margin-bottom:6px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:.78rem}.cal span{min-height:40px;display:grid;place-items:center;border-radius:10px}.cal .ev{background:color-mix(in srgb,var(--amb) 30%,transparent);border:1px solid var(--amb);font-weight:700}.cal .hd{color:var(--mute);font-size:.66rem;min-height:20px}.cal .past{border:1px solid var(--ok)}
-.list>*{padding:10px 0;border-bottom:1px solid var(--line)}.list>*:last-child{border:0}
-.code{font:700 1.5rem ui-monospace,Menlo,monospace;letter-spacing:.2em;text-align:center;padding:14px;border:1px dashed var(--gold);border-radius:14px;color:var(--gold)}
+/* generic */
+.dual{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media (min-width:768px){.dual.d2{grid-template-columns:1fr 1fr}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:14px;min-width:0}
+.card.flat{background:transparent}.card.tight{padding:10px}
+.lbl{font:600 .66rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px;min-width:0}.sp{flex:1;min-width:0}.wrap{flex-wrap:wrap}
+.mute{color:var(--mute)}.gold{color:var(--gold)}.small{font-size:.8rem}.tiny{font-size:.7rem}.ctr{text-align:center}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:14px;border:1px solid var(--line2);background:var(--s2);font-weight:600;white-space:nowrap}
+.btn.p{background:linear-gradient(180deg,#e9d3ad,#d2b184);color:var(--ongold);border-color:transparent}
+:root[data-t="light"] .btn.p{background:linear-gradient(180deg,#8a5a34,#6b4226)}
+.btn.d{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 50%,transparent)}.btn.g{background:transparent}.btn.w{width:100%}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:44px;padding:0 12px;font-size:.84rem}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1px solid var(--line2);font-size:.72rem;color:var(--mute);white-space:nowrap;line-height:1.5}
+.chip.g{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}.chip.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}.chip.am{color:var(--amb);border-color:color-mix(in srgb,var(--amb) 55%,transparent)}.chip.bad{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 55%,transparent)}
+.chip svg.i{width:14px;height:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--s1);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1;padding:0 14px;border-radius:12px;white-space:nowrap;color:var(--mute);font-size:.86rem}
+.seg button[aria-selected="true"]{background:linear-gradient(180deg,#e9d3ad,#d2b184);color:var(--ongold);font-weight:700}
+:root[data-t="light"] .seg button[aria-selected="true"]{background:linear-gradient(180deg,#8a5a34,#6b4226);color:#fff7e6}
+.bar{height:8px;border-radius:9px;background:var(--s3);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--amb),var(--gold))}
+.sw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);min-height:56px}.sw:last-child{border:0}
+.tg{position:relative;width:50px;height:30px;border-radius:16px;background:var(--s3);border:1px solid var(--line2);flex:none;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);opacity:.75;transition:transform .2s}
+.tg[aria-checked="true"]{background:var(--amb)}.tg[aria-checked="true"]::after{transform:translateX(20px);background:#1a120c;opacity:1}
+.tgw{display:grid;place-items:center;min-width:56px;min-height:44px}
+.sec{display:flex;align-items:baseline;gap:8px;margin:6px 2px 2px}.sec h3{font-size:1.12rem;color:var(--gold)}.sec .more{margin-left:auto;font-size:.8rem;color:var(--mute);min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:flex-end;padding:0 4px}
+/* avatar & identities */
+.av{display:inline-block;vertical-align:middle;width:56px;height:56px;border-radius:50%;background:#222 center/cover;border:2px solid var(--gold);flex:none;position:relative}
+.av.b{border-color:#8fcdf0}.av.sm{width:36px;height:36px;border-width:2px}.av.xs{width:28px;height:28px;border-width:1.5px}
+.av.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#58d68d;border:2px solid var(--bg)}
+.tess{display:block;width:100%;height:auto;border-radius:20px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+:root[data-t="light"] .tess{filter:drop-shadow(0 8px 16px rgba(60,40,10,.3))}
+.tess-mini{border-radius:14px}
+/* posters */
+.poster{position:relative;display:block;width:100%;aspect-ratio:2/3;border-radius:12px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.poster svg{display:block;width:100%;height:100%}
+.pw{width:56px;flex:none}.pw.m{width:72px}.pw.l{width:96px}
+/* hero hub */
+.hero{position:relative;border-radius:24px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:#0c0b10;padding:16px 12px 14px}
+.hero>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .ids{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;align-items:start;gap:0}
+.idc{text-align:center;min-width:0}.idc .name{font:700 1.08rem/1.15 var(--serif);color:#f6ead2;margin-top:6px;overflow:hidden;text-overflow:ellipsis}.idc .ttlz{font-size:.7rem;color:#e3c79b;font-style:italic;font-family:var(--serif)}
+.medal{position:relative;width:96px;height:96px;margin:0 auto}.medal svg{position:absolute;inset:-8px;width:112px;height:112px}.medal .ph{position:absolute;inset:8px;border-radius:50%;background:#222 center/cover}
+.lvl{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:1px 9px;border-radius:99px;background:linear-gradient(180deg,#f0dcb6,#caa467);color:#1a120c;font:700 .66rem/18px var(--sans);white-space:nowrap}
+.lvl.b{background:linear-gradient(180deg,#d6efff,#7db7e0)}
+.bondmid{position:relative;height:96px}.bondmid svg{position:absolute;left:50%;top:0;transform:translateX(-50%);width:120px;height:96px;overflow:visible}
+.herofoot{position:relative;margin-top:16px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.herofoot .chip{background:rgba(0,0,0,.35);color:#f0e1c4;border-color:rgba(227,199,155,.4)}
+/* quick tiles */
+.qt{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 20%,var(--s1)),var(--s1) 70%);min-height:104px;overflow:hidden}
+.qt .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--ac)}
+.qt b{font:700 1rem var(--serif)}.qt small{color:var(--mute);font-size:.74rem;line-height:1.25}
+.qt .bd{position:absolute;top:10px;right:10px;min-width:22px;height:22px;border-radius:11px;background:var(--ac);color:#101014;font:700 .72rem/22px var(--sans);text-align:center;padding:0 6px}
+.stat{min-width:116px;padding:10px 12px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}.stat b{display:block;font:700 1.35rem/1.1 var(--serif);color:var(--gold)}.stat span{font-size:.7rem;color:var(--mute)}
+.hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 1px}.hs::-webkit-scrollbar{display:none}
+.next{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:stretch;background:linear-gradient(135deg,color-mix(in srgb,var(--c-sera) 18%,var(--s1)),var(--s1) 65%);border-color:color-mix(in srgb,var(--c-sera) 35%,transparent)}
+/* chat */
+.chatwrap{display:flex;flex-direction:column;gap:6px}
+.m{max-width:84%;padding:8px 12px 6px;border-radius:18px;font-size:.93rem;position:relative;min-width:60px}
+.m.me{align-self:flex-end;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 34%,var(--s2)),color-mix(in srgb,var(--gold) 18%,var(--s2)));border-bottom-right-radius:5px}
+.m.th{align-self:flex-start;background:var(--s2);border-bottom-left-radius:5px;border:1px solid var(--line)}
+.m .q{border-left:3px solid var(--c-chat);padding:3px 8px;margin:0 0 5px;font-size:.76rem;color:var(--mute);background:rgba(0,0,0,.18);border-radius:6px}.m .q b{display:block;color:var(--c-chat);font-size:.68rem}
+.m .meta{display:flex;gap:6px;justify-content:flex-end;align-items:center;font-size:.64rem;color:var(--mute);margin-top:3px}
+.m .meta svg.i{width:14px;height:14px}.m .meta .rd{color:var(--c-chat)}
+.m.del{background:transparent;border:1px dashed var(--line2);color:var(--mute);font-style:italic}
+.m.err{border:1px solid color-mix(in srgb,var(--danger) 60%,transparent)}.m.q0{opacity:.78}
+.m .rxr{display:flex;gap:4px;margin:4px 0 -2px}.rx{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:99px;background:var(--s3);font-size:.7rem;min-height:24px}.rx svg.i{width:14px;height:14px}.rx.mine{border:1px solid var(--c-chat)}
+.mod{font-style:italic;color:var(--mute)}
+.day{align-self:center;font-size:.68rem;color:var(--mute);padding:3px 12px;border-radius:99px;background:var(--s1);border:1px solid var(--line);margin:6px 0}
+.hl{outline:2px solid var(--amb);outline-offset:2px}
+.comp{position:sticky;bottom:calc(var(--navh) + var(--sab) + 4px);display:flex;gap:8px;padding:8px;border-radius:20px;background:color-mix(in srgb,var(--s2) 96%,transparent);border:1px solid var(--line2);align-items:flex-end;box-shadow:0 -8px 20px rgba(0,0,0,.25)}
+.comp textarea{flex:1;min-height:44px;max-height:110px;padding:11px 12px;border-radius:14px;border:0;background:transparent;resize:none;line-height:1.3}
+.rxbar{display:flex;gap:4px;padding:6px;border-radius:99px;background:var(--s3);border:1px solid var(--line2);width:max-content;margin:4px 0}
+.rxbar button{min-width:44px;min-height:44px;border-radius:50%;display:grid;place-items:center;color:var(--c-chat)}
+/* keyboard simulation */
+.kbd{display:none}body.kb .kbd{display:block;position:fixed;left:0;right:0;bottom:0;height:300px;background:#2b2c33;border-top:1px solid #444;z-index:60;padding:8px}
+body.kb .nav{display:none}body.kb .comp{bottom:306px}body.kb main{padding-bottom:340px}
+.kbd i{display:inline-block;height:44px;width:calc(10% - 5px);margin:3px 2px;border-radius:7px;background:#4a4b55}.kbd em{display:block;text-align:center;font-size:.62rem;color:#9a9ba5;padding:6px 0 0}
+/* match */
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:none;margin:0 -2px}.deck::-webkit-scrollbar{display:none}
+.mc{scroll-snap-align:center;flex:0 0 min(78%,300px);display:flex;flex-direction:column;gap:10px}
+.mc .info{padding:0 4px}.mc h3{font-size:1.2rem}
+.pref{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px}.pref button{border:1px solid var(--line2);border-radius:14px;font-size:.76rem;padding:2px 4px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px}
+.pref button svg.i{width:20px;height:20px}
+.pref button[aria-pressed="true"]{border-color:transparent;font-weight:700}
+.pref button[data-v="v"][aria-pressed="true"]{background:linear-gradient(180deg,#d9c0ff,#b48ae0);color:#1d0f33}
+.pref button[data-v="f"][aria-pressed="true"]{background:var(--s3);color:var(--ink);border:1px solid var(--gold)}
+.pref button[data-v="n"][aria-pressed="true"]{background:var(--s3);color:var(--mute);border:1px dashed var(--line2)}
+.pt{display:flex;align-items:center;gap:6px;font-size:.72rem;min-height:20px}
+.celeb{position:relative;overflow:hidden;border-radius:26px;padding:22px 14px 18px;text-align:center;background:radial-gradient(circle at 50% 18%,#3a2459,#15101f 70%);border:1px solid #b48ae0}
+.celeb .rays{position:absolute;inset:0;opacity:.5}
+/* duelli */
+.vs{position:relative;border-radius:24px;overflow:hidden;min-height:250px;background:#0d0d12;border:1px solid var(--line2)}
+.vs .half{position:absolute;top:0;bottom:0;width:58%}.vs .l{left:0;background:linear-gradient(120deg,#5a2a16,#1a0e0a 85%);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}.vs .r{right:0;background:linear-gradient(240deg,#12384f,#09141c 85%);clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.vs .in{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 8px;min-height:250px}
+.vs .vt{font:800 2.6rem/1 var(--serif);color:#ffd9a0;text-shadow:0 0 22px rgba(245,154,35,.6);font-style:italic}
+.vs .pl{text-align:center;color:#fff}.vs .pl b{display:block;font:700 1rem var(--serif);margin-top:6px}.vs .pl small{color:#f0dcb8;font-size:.7rem}
+.mode{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c-duel) 14%,var(--s1)),var(--s1) 70%);text-align:left;width:100%}
+.mode[aria-pressed="true"]{border-color:var(--c-duel);box-shadow:0 0 0 1px var(--c-duel) inset}
+.res{display:grid;grid-template-columns:1fr 56px 1fr;gap:8px;align-items:center}.res .n{font:800 2.4rem/1 var(--serif)}
+.cmp{display:grid;grid-template-columns:1fr 84px 1fr;gap:6px;align-items:center;font-size:.8rem}.cmp .b{height:10px;border-radius:6px;background:var(--s3);overflow:hidden}.cmp .b i{display:block;height:100%}
+.opt{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line2);background:var(--s2);text-align:left;width:100%;min-height:52px}
+.opt.sel{border-color:var(--c-duel);background:color-mix(in srgb,var(--c-duel) 16%,var(--s2))}
+/* live */
+.room{position:relative;border-radius:24px;overflow:hidden;padding:16px;border:1px solid color-mix(in srgb,var(--c-live) 45%,transparent);background:linear-gradient(160deg,#0a2330,#0d0f16 70%)}
+.room .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(79,208,255,.05) 0 1px,transparent 1px 4px);pointer-events:none}
+.pres{display:inline-flex;align-items:center;gap:6px;font-size:.72rem}.pres i{width:8px;height:8px;border-radius:50%;background:#58d68d}
+.pod{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.stp{border-radius:16px 16px 6px 6px;padding:10px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--c-live) 24%,var(--s2)),var(--s2))}
+.feed>div{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.feed>div:last-child{border:0}
+/* rankings */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;padding-top:10px}
+.podium .pp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.72rem}
+.podium .base{width:100%;border-radius:10px 10px 4px 4px;display:grid;place-items:center;font:800 1.4rem var(--serif);color:#1a120c}
+.sbs{display:grid;grid-template-columns:1fr 36px 1fr;gap:6px;align-items:stretch}
+.rk{display:flex;align-items:center;gap:8px;padding:6px;border-radius:12px;background:var(--s2);border:1px solid var(--line);min-height:56px;min-width:0}.rk.co{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--s2))}.rk.un{opacity:.78}
+.rk .no{font:800 1rem var(--serif);width:20px;text-align:center;color:var(--gold)}.rk .nm{font-size:.76rem;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dl{display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700}.dl.up{color:var(--ok)}.dl.dn{color:var(--danger)}.dl.eq{color:var(--mute)}
+.tier{display:grid;grid-template-columns:44px 1fr;gap:8px;margin-bottom:8px}.tier>b{display:grid;place-items:center;border-radius:12px;font:800 1.3rem var(--serif);color:#1a120c;min-height:54px}
+.tier>div{display:flex;flex-wrap:wrap;gap:8px;padding:8px;border:1px dashed var(--line2);border-radius:12px;min-height:54px;align-items:center}
+.tpost{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:99px;background:var(--s2);border:1px solid var(--line);font-size:.74rem}.tpost.co{border-color:var(--gold)}.tpost .mini{width:22px;height:30px;border-radius:5px;overflow:hidden}.tpost .mini svg{width:100%;height:100%;display:block}
+.ring{position:relative;width:112px;height:112px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 1.7rem var(--serif);color:var(--gold)}
+.ringm{width:64px;height:64px}.ringm b{font-size:1.05rem}
+/* archivio */
+.mem{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--s1);display:flex;flex-direction:column;text-align:left;width:100%;min-height:0}
+.mem .pt2{aspect-ratio:3/2;position:relative;overflow:hidden}.mem .pt2 svg{width:100%;height:100%;display:block}
+.mem .tx{padding:8px 10px 10px}.mem .tx b{font:700 .9rem var(--serif);display:block;line-height:1.2}.mem .pin{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;color:var(--gold)}
+.coll{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:var(--s1);border:1px solid var(--line)}.coll .stk{position:relative;width:70px;height:56px;flex:none}.coll .stk span{position:absolute;width:38px;height:54px;border-radius:7px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.5)}.coll .stk span svg{width:100%;height:100%;display:block}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .hd{font-size:.66rem;color:var(--mute);padding:2px}.cal .d{position:relative;min-height:46px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.8rem;border:1px solid transparent;overflow:hidden}
+.cal .d.ev{border-color:var(--c-sera);background:color-mix(in srgb,var(--c-sera) 20%,transparent);font-weight:700}.cal .d.past{border-color:color-mix(in srgb,var(--ok) 50%,transparent)}.cal .d.today{box-shadow:0 0 0 2px var(--gold) inset}.cal .d.off{opacity:.35}.cal .d i{width:5px;height:5px;border-radius:50%;background:var(--c-sera);margin-top:2px}.cal .d.past i{background:var(--ok)}
+.ep{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);min-height:52px;width:100%;text-align:left}
+.ck{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;color:transparent}.ck[aria-checked="true"]{background:var(--c-sera);border-color:var(--c-sera);color:#1a120c}.ck svg.i{width:16px;height:16px;stroke-width:3}
 .steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:9px;background:var(--s3)}.steps i.on{background:var(--amb)}
-.ribbon{display:block;text-align:center;font-size:.7rem;padding:5px 10px;background:var(--s3);color:var(--mute);border-bottom:1px solid var(--line)}.proto{position:fixed;right:10px;bottom:calc(74px + var(--sab));z-index:40;background:var(--s3);border:1px solid var(--line2);border-radius:99px;font-size:.72rem;padding:0 12px;color:var(--mute)}
-.side{display:none}
-@media (min-width:768px){
- .app{grid-template-columns:230px 1fr;grid-template-rows:auto auto 1fr}
- .top,.banner,.ribbon{grid-column:1/-1}
- .nav{position:sticky;top:64px;align-self:start;height:calc(100vh - 64px);grid-template-columns:1fr;grid-auto-rows:56px;align-content:start;border-top:0;border-right:1px solid var(--line);padding:12px 10px;bottom:auto}
- .nav a{flex-direction:row;gap:12px;justify-content:flex-start;padding:0 14px;font-size:.92rem}
- .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
- main{max-width:none;padding:0 0 40px}
- .comp{bottom:0}.ribbon{display:block;text-align:center;font-size:.7rem;padding:5px 10px;background:var(--s3);color:var(--mute);border-bottom:1px solid var(--line)}.proto{bottom:16px}
+.code{font:700 1.6rem var(--mono);letter-spacing:.14em;text-align:center;padding:16px 8px;border:1px dashed var(--gold);border-radius:16px;color:var(--gold);background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.empty{text-align:center;padding:28px 16px}.empty .eb{width:88px;height:88px;margin:0 auto 10px}.empty h3{font-size:1.25rem;margin-bottom:6px}
+.list>*{padding:11px 0;border-bottom:1px solid var(--line)}.list>*:last-child{border:0}
+.zone{border-radius:18px;padding:14px;border:1px solid var(--line);background:var(--s1)}.zone.dng{border-color:color-mix(in srgb,var(--danger) 45%,transparent)}.zone .zh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.zone .zi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--s3)}
+.tl{position:relative;padding-left:26px}.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--amb),transparent)}.tl>div{position:relative;padding:0 0 14px}.tl>div::before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}.tl>div.ok::before{background:var(--gold)}
+.legend{font-size:.72rem;color:var(--mute)}.legend b{color:var(--gold)}
+/* animations (solo se consentite) */
+@media (prefers-reduced-motion:no-preference){
+ .twk{animation:twk 3.6s ease-in-out infinite alternate}@keyframes twk{from{opacity:.35}to{opacity:1}}
+ .pulse{animation:pls 2.4s ease-in-out infinite}@keyframes pls{0%,100%{opacity:.55}50%{opacity:1}}
+ .orb{transform-origin:60px 48px;animation:orb 14s linear infinite}@keyframes orb{to{transform:rotate(360deg)}}
+ .vs .l{animation:slL .5s cubic-bezier(.2,.8,.2,1) both}.vs .r{animation:slR .5s cubic-bezier(.2,.8,.2,1) both}.vs .vt{animation:pop .6s .25s cubic-bezier(.2,1.4,.3,1) both}
+ @keyframes slL{from{transform:translateX(-30%);opacity:0}}@keyframes slR{from{transform:translateX(30%);opacity:0}}@keyframes pop{from{transform:scale(.3);opacity:0}}
+ .celeb .rays{animation:rot 40s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+ .ringf{transition:stroke-dashoffset .9s ease}.bar i,.cmp .b i{transition:width .7s ease}
+ .sheen{animation:sh 6s ease-in-out infinite}@keyframes sh{0%,60%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
 }
-@media (min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 320px}.side{display:block;position:sticky;top:80px;align-self:start}.grid3{grid-template-columns:repeat(3,1fr)!important}}
-.grid3{display:grid;grid-template-columns:1fr;gap:10px}@media (min-width:768px){.grid3{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:no-preference){.card,.tile{transition:border-color .2s}.tile:hover{border-color:var(--gold)}}
+/* ===== iPad: rail compatta (verticale) → sidebar + pannello contesto (orizzontale) ===== */
+@media (min-width:768px){
+ :root{--navh:0px}
+ .app{grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto auto 1fr}
+ .top,.banner,.ribbon{grid-column:1/-1}
+ .nav{position:sticky;top:0;grid-column:1;grid-row:4;align-self:start;height:calc(100vh - 100px);bottom:auto;display:flex;flex-direction:column;gap:6px;border-top:0;border-right:1px solid var(--line);padding:14px 8px;background:var(--bg2)}
+ .nav a{min-height:68px;font-size:.66rem}
+ main{grid-column:2;grid-row:4;padding:16px calc(20px + var(--sar)) 40px 20px}
+ .vg{max-width:none;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}.dual{display:grid;gap:14px;grid-template-columns:1fr 1fr}.vg>.aside.keep{display:block}
+ .comp{bottom:12px}body.kb .comp{bottom:346px}
+ .hero{padding:26px 20px 20px}.medal{width:120px;height:120px}.medal svg{width:140px;height:140px;inset:-10px}.bondmid{height:120px}.bondmid svg{width:180px;height:120px}.hero .ids{grid-template-columns:1fr 120px 1fr}
+ .deck{flex-wrap:wrap;overflow:visible}.mc{flex:0 0 calc(33.3% - 10px)}
+}
+@media (min-width:1100px){
+ .app{grid-template-columns:232px minmax(0,1fr)}
+ .nav{align-items:stretch}.nav a{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 16px;font-size:.92rem;min-height:56px}
+ .vg{grid-template-columns:minmax(0,1fr) 340px}
+ .vg>*{grid-column:1}.vg>.aside{display:block;grid-column:2;grid-row:1/span 14;position:sticky;top:76px;align-self:start}.vg>.aside .stack>*+*{margin-top:12px}
+ .mc{flex:0 0 calc(25% - 11px)}
+}
 </style></head>
 <body data-st="">
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="i-ins" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
-<symbol id="i-att" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
-<symbol id="i-rank" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></symbol>
-<symbol id="i-arc" viewBox="0 0 24 24"><path d="M4 7h16v4H4zM6 11v9h12v-9M10 15h4"/></symbol>
-<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
-<symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4"/></symbol>
-<symbol id="i-swd" viewBox="0 0 24 24"><path d="M5 19 19 5M14 5h5v5M5 5l14 14"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
-<symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10"/></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-ins" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="5"/><circle cx="15.5" cy="12" r="5"/><path d="M12 8.2a5 5 0 0 1 0 7.6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9.5L5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+<symbol id="i-att" viewBox="0 0 24 24"><path d="M13.5 3 5 13.5h6L10 21l9-11h-6.2z"/></symbol>
+<symbol id="i-rank" viewBox="0 0 24 24"><path d="M3 20h18M6 20v-6h4v6M10 20V6h4v14M14 20v-9h4v9"/></symbol>
+<symbol id="i-arc" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="4.5" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M9.5 12.5h5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17.5V11a6 6 0 0 1 12 0v6.5l1.8 1.8H4.2zM10 21.3h4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M3.5 11 20.5 3.5 13 20.5l-2.2-6.3z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M8 4v16M16 4v16M3.5 9h4.5M3.5 15h4.5M16 9h4.5M16 15h4.5"/></symbol>
+<symbol id="i-swd" viewBox="0 0 24 24"><path d="M4 20 16 8M13 5h6v6M20 20 8 8M11 5H5v6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
-<symbol id="i-srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></symbol>
-<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 11a3.5 3.5 0 0 1-.5 7z"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+<symbol id="i-srch" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5.2-5.2"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.2 4.2 0 0 1-.6-8.3A6 6 0 0 1 18 11.5a3.5 3.5 0 0 1-.5 7z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-checks" viewBox="0 0 24 24"><path d="m2.5 12.5 4 4L14 8M10 15l1.5 1.5L21 7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h10a6 6 0 0 1 6 6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9 6.5V4h6v2.5M6.5 6.5 7.5 20h9l1-13.5M10 10.5v6M14 10.5v6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 6 13.5h5L10 21l8-11h-5z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8z"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3M9 9.8v.1M15 9.8v.1"/></symbol>
+<symbol id="i-thumb" viewBox="0 0 24 24"><path d="M8 11v9H4.5v-9zM8 11l3.5-7c1.6 0 2.5 1.2 2.1 2.8L13 10h5.5a2 2 0 0 1 2 2.4l-1.3 6a2 2 0 0 1-2 1.6H8"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5.5 5.5 5.5 10.5A5.5 5.5 0 0 1 6.5 14c0-2 1-3.2 2-4.2.3 1.2.8 1.9 1.5 2.2C10 9.5 10.5 6 12 3z"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.7A8 8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a15 15 0 0 1-3 3.7M6.3 7.3C4 9 2.5 12 2.5 12S6 18.5 12 18.5a8.6 8.6 0 0 0 3.4-.7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3.5 3.5H6.5L10 10zM12 13.5V21"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 19.5h14"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.7 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.8 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 4.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 19.5h3M14 8l4 4-4 4M18 12H9"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 13-5l2 2M19.5 4.5v4.5H15M19.5 12a7.5 7.5 0 0 1-13 5l-2-2M4.5 19.5V15H9"/></symbol>
+<symbol id="i-arch2" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="4.5" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M12 11.5v5M9.5 14l2.5 2.5 2.5-2.5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+<symbol id="i-tva" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6.5 14.5 3.5-3.5 2.5 2 4.5-5"/><circle cx="6.5" cy="14.5" r=".7"/><circle cx="17" cy="8" r=".7"/></symbol>
+<symbol id="i-kb" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6 10h.1M9 10h.1M12 10h.1M15 10h.1M18 10h.1M7 14h10"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 6H4.5v1.5a3 3 0 0 0 3 3M16.5 6h3v1.5a3 3 0 0 1-3 3M12 14v4M8.5 20h7"/></symbol>
 </defs></svg>
 <div class="app">
 <header class="top">
  <button class="ibtn" id="bk" aria-label="Indietro" hidden><svg class="i"><use href="#i-back"/></svg></button>
- <div class="ttl"><b id="ttl">Insieme</b><small id="sub">Spazio Nexus privato · Marta e Dario</small></div>
- <a class="ibtn" href="#comunicazioni" aria-label="Comunicazioni (3 nuove)"><svg class="i"><use href="#i-bell"/></svg><i class="dot"></i></a>
+ <div class="ttl"><b id="ttl">Insieme</b><small id="sub"></small></div>
+ <a class="ibtn" href="#comunicazioni" aria-label="Comunicazioni, 3 nuove"><svg class="i"><use href="#i-bell"/></svg><i class="dot">3</i></a>
  <a class="ibtn" href="#impostazioni" aria-label="Impostazioni"><svg class="i"><use href="#i-gear"/></svg></a>
 </header>
-<div class="banner off" role="status"><svg class="i"><use href="#i-cloud"/></svg>Offline — i messaggi restano in coda e partono al ritorno della rete.</div>
-<div class="banner syn" role="status"><svg class="i"><use href="#i-cloud"/></svg>Sincronizzazione in corso… 2 elementi da inviare.</div>
-<div class="banner err" role="alert"><svg class="i"><use href="#i-cloud"/></svg>Impossibile sincronizzare (permesso negato). Riprova dal Centro Comunicazioni.</div>
-<a class="ribbon" href="#mappa">Prototipo navigabile · dati sintetici · apri la mappa delle schermate</a>
+<div class="banner off" role="status"><svg class="i"><use href="#i-cloud"/></svg>Offline: i messaggi restano in coda e partono al ritorno della rete.</div>
+<div class="banner syn" role="status"><svg class="i"><use href="#i-refresh"/></svg>Sincronizzazione in corso: 2 elementi da inviare.</div>
+<div class="banner err" role="alert"><svg class="i"><use href="#i-alert"/></svg>Sincronizzazione non riuscita (permesso negato). Riprova dal Centro Comunicazioni.</div>
+<a class="ribbon" href="#mappa">Prototipo navigabile · dati sintetici · interazioni simulate · mappa delle schermate</a>
 <nav class="nav" aria-label="Sezioni Friends">
  <a href="#insieme" data-m="insieme"><svg class="i"><use href="#i-ins"/></svg>Insieme</a>
- <a href="#chat" data-m="chat"><svg class="i"><use href="#i-chat"/></svg>Chat</a>
+ <a href="#chat" data-m="chat"><svg class="i"><use href="#i-chat"/></svg>Chat<i class="nb">2</i></a>
  <a href="#attivita" data-m="attivita"><svg class="i"><use href="#i-att"/></svg>Attività</a>
  <a href="#rankings" data-m="rankings"><svg class="i"><use href="#i-rank"/></svg>Rankings</a>
  <a href="#archivio" data-m="archivio"><svg class="i"><use href="#i-arc"/></svg>Archivio</a>
 </nav>
-<div class="wrap"><main id="main">
-
-<!-- INSIEME -->
-<section class="v" id="v-insieme" data-m="insieme" data-t="Insieme">
- <div class="stack">
- <div class="card hl">
-  <div class="bond"><div class="av a">MV</div><div class="arc"></div><div class="av b">DK</div></div>
-  <div class="names"><div><b>Marta Vell</b><span class="chip g">Variante Prima</span></div><div><b>Dario Kess</b><span class="chip">Agente Senior</span></div></div>
-  <p class="small mute" style="text-align:center;margin:10px 0 0">Legame Nexus attivo dal 02/11/2026 · 2 membri autorizzati</p>
- </div>
- <div class="grid2">
-  <a class="tile" href="#tessera-mia"><div class="ic"><svg class="i"><use href="#i-eye"/></svg></div><div><b>La mia Tessera</b><div class="small mute">Come mi vede Dario</div></div></a>
-  <a class="tile" href="#tessera-partner"><div class="ic"><svg class="i"><use href="#i-ins"/></svg></div><div><b>Tessera di Dario</b><div class="small mute">Campi condivisi</div></div></a>
- </div>
- <div class="card"><div class="lbl">Prossima serata Marvel</div><div class="row" style="margin-top:6px"><div class="sp"><h3>Loki · Stagione 1</h3><div class="small mute">Sab 12 dic · 21:00 · scelta dal Match</div></div><a class="btn p" href="#serate">Apri</a></div></div>
- <div class="card"><div class="lbl">Insieme in breve</div>
-  <div class="grid2" style="margin-top:8px"><div><h3>3</h3><div class="small mute">match aperti</div></div><div><h3>2</h3><div class="small mute">sfide in corso</div></div><div><h3>14</h3><div class="small mute">titoli in comune</div></div><div><h3>71%</h3><div class="small mute">affinità Rankings</div></div></div></div>
- <div class="card"><div class="row"><div class="sp"><b>Identità e privacy</b><div class="small mute">Hub Nexus · gestione dalla Tessera</div></div><a class="btn" href="#visibilita">Apri</a></div>
- <div class="row" style="margin-top:8px"><div class="sp small mute">Legame: invito, scadenza, blocco, uscita</div><a class="btn" href="#legame">Gestisci</a></div></div>
- </div>
-</section>
-
-<!-- SENZA LEGAME -->
-<section class="v" id="v-nolink" data-m="insieme" data-t="Insieme" data-sub="Nessun legame Nexus">
- <div class="card empty"><svg class="i"><use href="#i-link"/></svg><h3>Il tuo spazio è ancora vuoto</h3><p>Friends è uno spazio privato per due Varianti. Crea un invito o accetta quello di un amico.</p>
- <div class="stack"><a class="btn p w" href="#invito">Crea un invito</a><a class="btn w" href="#accetta">Ho un codice d'invito</a></div></div>
- <p class="small mute">Nessuna ricerca di utenti: il legame nasce solo da un codice monouso.</p>
-</section>
-
-<!-- INVITO / ACCETTA / CONFERMA -->
-<section class="v" id="v-invito" data-m="insieme" data-t="Crea invito" data-sub="Passo 1 di 3">
- <div class="stack"><div class="steps"><i class="on"></i><i></i><i></i></div>
- <div class="card"><div class="lbl">Codice monouso</div><div class="code">TVA-K7Q2-M4NX</div>
- <p class="small mute">Scade tra 23 h 59 min · usabile una sola volta · consegnalo di persona o su un canale che controlli.</p>
- <div class="grid2"><button class="btn">Copia</button><button class="btn d">Revoca</button></div></div>
- <div class="card"><b>Dopo l'accettazione</b><p class="small mute">Dario invia la richiesta con il codice; tu devi confermare. Solo allora lo spazio si apre a entrambi (massimo due membri).</p><a class="btn w" href="#conferma">Simula: Dario ha accettato</a></div></div>
-</section>
-<section class="v" id="v-accetta" data-m="insieme" data-t="Ho un codice" data-sub="Passo 2 di 3">
- <div class="stack"><div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
- <div class="card"><div class="lbl">Inserisci il codice</div><div class="row" style="margin-top:6px"><input class="t" value="TVA-K7Q2-M4NX" aria-label="Codice"></div>
- <p class="small mute">Verrai collegato solo dopo la conferma di chi ha creato l'invito. Il tuo account deve avere l'e-mail verificata.</p><a class="btn p w" href="#attesa">Invia richiesta</a></div></div>
-</section>
-<section class="v" id="v-attesa" data-m="insieme" data-t="In attesa" data-sub="Passo 2 di 3">
- <div class="card empty"><svg class="i"><use href="#i-cloud"/></svg><h3>Richiesta inviata</h3><p>Marta deve confermare il legame. Riceverai una notifica in-app.</p><a class="btn w" href="#insieme">Torna a Insieme</a></div>
-</section>
-<section class="v" id="v-conferma" data-m="insieme" data-t="Conferma legame" data-sub="Passo 3 di 3">
- <div class="stack"><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
- <div class="card hl"><div class="bond"><div class="av a">MV</div><div class="arc"></div><div class="av b">DK</div></div>
- <p style="text-align:center"><b>Dario Kess</b> (VAR-3M8P-1186) chiede di unirsi al tuo spazio Nexus.</p>
- <p class="small mute">Confermando, entrambi potete leggere solo ciò che condividete. Potrai uscire o bloccare in ogni momento.</p>
- <div class="grid2"><a class="btn p" href="#insieme">Conferma</a><a class="btn d" href="#nolink">Rifiuta</a></div></div></div>
-</section>
-
-<!-- LEGAME -->
-<section class="v" id="v-legame" data-m="insieme" data-t="Legame Nexus" data-sub="Sicurezza dello spazio">
- <div class="stack"><div class="card"><div class="sw"><div class="sp"><b>Membri autorizzati</b><div class="small mute">2 / 2 (limite massimo)</div></div><span class="chip ok">attivo</span></div>
- <div class="sw"><div class="sp"><b>Nuovo invito</b><div class="small mute">Disponibile solo dopo uscita o revoca</div></div><button class="btn" disabled>Non disponibile</button></div>
- <div class="sw"><div class="sp"><b>Blocca Dario</b><div class="small mute">Interrompe lettura e scrittura</div></div><button class="btn d">Blocca</button></div>
- <div class="sw"><div class="sp"><b>Esci dal legame</b><div class="small mute">I tuoi dati locali restano con te</div></div><button class="btn d">Esci</button></div></div>
- <a class="btn w" href="#revocato">Anteprima: legame revocato dal partner</a></div>
-</section>
-<section class="v" id="v-revocato" data-m="insieme" data-t="Legame revocato" data-sub="Accesso chiuso">
- <div class="card empty"><svg class="i"><use href="#i-lock"/></svg><h3>Dario ha chiuso il legame</h3><p>Non puoi più leggere né scrivere nello spazio. Chat, archivio e classifiche condivise restano nel tuo backup locale in sola lettura; il ripristino da backup non riapre l'accesso.</p><a class="btn p w" href="#nolink">Crea un nuovo invito</a></div>
-</section>
-
-<!-- TESSERE -->
-<section class="v" id="v-tessera-mia" data-m="insieme" data-t="La mia Tessera" data-sub="Come la vede Dario">
- <div class="stack"><div class="tessera"><div class="row"><div class="av a sm">MV</div><div class="sp"><h3>Marta Vell</h3><div class="vid">VAR-7Q2K-0419</div></div><span class="chip" style="color:#e3c79b;border-color:#e3c79b">Variante Prima</span></div>
- <p style="font-style:italic;margin:10px 0 0">«Ogni linea temporale ha un'uscita.»</p>
- <div class="meta"><div>Livello<b>32</b></div><div>Rango<b>Archivista</b></div><div>XP<b>14.280</b></div><div>Universo<b>Terra-616</b></div><div>Luogo<b>Cosenza</b></div><div>Sigilli<b>7</b></div></div></div>
- <div class="card"><div class="lbl">Fonte unica</div><p class="small mute" style="margin:4px 0 8px">Questa carta è la Tessera TVA (Atelier, Stile, Evolution). Friends non ha un secondo profilo: qui si decide solo la visibilità.</p><div class="grid2"><a class="btn" href="#visibilita">Visibilità</a><button class="btn">Apri in Tessera</button></div></div></div>
-</section>
-<section class="v" id="v-tessera-partner" data-m="insieme" data-t="Tessera di Dario" data-sub="Solo campi condivisi">
- <div class="stack"><div class="tessera p2"><div class="row"><div class="av b sm">DK</div><div class="sp"><h3>Dario Kess</h3><div class="vid">VAR-3M8P-1186</div></div><span class="chip" style="color:#bfe6ff;border-color:var(--cy)">Agente Senior</span></div>
- <p style="font-style:italic;margin:10px 0 0">«Prima il canone, poi la teoria.»</p>
- <div class="meta"><div>Livello<b>27</b></div><div>Rango<b>Esploratore</b></div><div>XP<b class="lock">nascosto</b></div><div>Universo<b>Terra-199999</b></div><div>Luogo<b class="lock">nascosto</b></div><div>Sigilli<b>4</b></div></div></div>
- <div class="card"><div class="lbl">Vetrina condivisa</div><div class="row" style="margin-top:8px;gap:8px"><span class="chip g">Custode delle Stagioni</span><span class="chip">Variante Prima</span><span class="chip">Badge Atlante</span></div><p class="small mute">I campi nascosti sono scelti da Dario: la carta rispecchia la sua identità reale, senza copie modificabili.</p></div></div>
-</section>
-<section class="v" id="v-visibilita" data-m="insieme" data-t="Identità e privacy" data-sub="Cosa vede Dario">
- <div class="stack"><div class="card"><p class="small mute" style="margin:0 0 4px">Default privato. Ogni campo si condivide solo con consenso esplicito.</p>
- <label class="sw"><div class="sp"><b>Nome agente · VAR-ID · avatar</b><div class="small mute">Necessari al legame</div></div><input type="checkbox" checked disabled></label>
- <label class="sw"><div class="sp"><b>Motto, titolo, emblema</b></div><input type="checkbox" checked></label>
- <label class="sw"><div class="sp"><b>Livello e rango</b></div><input type="checkbox" checked></label>
- <label class="sw"><div class="sp"><b>XP totali</b></div><input type="checkbox"></label>
- <label class="sw"><div class="sp"><b>Vetrina, personalizzazioni, badge</b></div><input type="checkbox" checked></label>
- <label class="sw"><div class="sp"><b>Sigilli, specializzazione (Evolution)</b></div><input type="checkbox" checked></label>
- <label class="sw"><div class="sp"><b>Universo e luogo di origine</b></div><input type="checkbox"></label>
- <label class="sw"><div class="sp"><b>Preferenze Marvel (personaggio, universo)</b></div><input type="checkbox" checked></label>
- <label class="sw"><div class="sp"><b>Foto locale</b><div class="small mute">Resta sul dispositivo: non viaggia mai nel cloud</div></div><input type="checkbox" disabled></label></div>
- <p class="small mute">Diario, note, voti e progressi non vengono mai condivisi.</p></div>
-</section>
-
-<!-- CHAT -->
-<section class="v" id="v-chat" data-m="chat" data-t="Chat" data-sub="Cronologia persistente · 214 messaggi">
- <div class="row" style="margin-bottom:10px"><a class="btn sp" href="#chat-cerca"><svg class="i"><use href="#i-srch"/></svg>Cerca nella conversazione</a></div>
- <div class="chat" id="chatlist"></div>
- <div class="comp"><input class="t" id="cin" placeholder="Scrivi a Dario…" aria-label="Messaggio"><button class="btn p" id="csend" aria-label="Invia"><svg class="i"><use href="#i-send"/></svg></button></div>
- <p class="small mute">Tocca un messaggio: rispondi · reagisci · elimina (solo i tuoi, con conferma). Nessuna cancellazione automatica.</p>
-</section>
-<section class="v" id="v-chat-cerca" data-m="chat" data-t="Cerca in chat" data-sub="Ricerca locale">
- <div class="row"><input class="t" id="qin" value="Loki" aria-label="Cerca"><span class="chip" id="qn">2 risultati</span></div>
- <div class="chat" id="qlist" style="margin-top:12px"></div>
-</section>
-
-<!-- ATTIVITA -->
-<section class="v" id="v-attivita" data-m="attivita" data-t="Attività" data-sub="Insieme a Dario">
- <div class="stack"><a class="tile match" href="#match"><div class="ic"><svg class="i"><use href="#i-film"/></svg></div><div class="sp"><b>Nexus Match</b><div class="small mute">3 match · 5 titoli da votare</div></div><span class="chip am">3</span></a>
- <a class="tile sera" href="#serate"><div class="ic"><svg class="i"><use href="#i-cal"/></svg></div><div class="sp"><b>Serate Marvel</b><div class="small mute">Prossima: sab 12 dic</div></div></a>
- <a class="tile duel" href="#duelli"><div class="ic"><svg class="i"><use href="#i-swd"/></svg></div><div class="sp"><b>Duelli</b><div class="small mute">1 sfida da giocare · 1 in attesa</div></div><span class="chip am">1</span></a>
- <a class="tile live" href="#live"><div class="ic"><svg class="i"><use href="#i-radio"/></svg></div><div class="sp"><b>TVA Live Room</b><div class="small mute">Stanza privata della coppia</div></div><span class="chip">offline</span></a></div>
-</section>
-<section class="v" id="v-match" data-m="attivita" data-t="Nexus Match" data-sub="Per ogni titolo: la tua scelta">
- <div class="stack"><div class="card"><div class="lbl">Trasparenza</div><p class="small mute" style="margin:4px 0 0">«Lo voglio vedere» è condiviso con Dario e visibile a lui. «Forse» e «Non ora» restano solo sul tuo dispositivo.</p></div>
- <div class="card list" id="matchlist"></div>
- <a class="btn w" href="#match-ok">Anteprima: risultato positivo</a></div>
-</section>
-<section class="v" id="v-match-ok" data-m="attivita" data-t="È un match!" data-sub="Due preferenze positive">
- <div class="stack"><div class="card hl" style="text-align:center"><div class="bond"><div class="av a">MV</div><div class="arc"></div><div class="av b">DK</div></div>
- <h3>Doctor Strange</h3><p class="mute small">Entrambi lo volete vedere. Titolo in Timeline: Fase 4.</p><span class="chip g">Match</span></div>
- <div class="card"><b>Trasforma in serata</b><div class="grid2" style="margin-top:8px"><a class="btn p" href="#serate">Pianifica serata</a><button class="btn">Più tardi</button></div>
- <p class="small mute">Se uno dei due segna il titolo come già visto, il match passa in archivio senza serata. Se cambia scelta, il match si ritira.</p></div></div>
-</section>
-<section class="v" id="v-serate" data-m="attivita" data-t="Serate Marvel" data-sub="Calendario e storico">
- <div class="stack"><div class="card"><div class="row"><b class="sp">Dicembre 2026</b><span class="chip">1 in programma</span></div>
- <div class="cal" style="margin-top:8px"><span class="hd">L</span><span class="hd">M</span><span class="hd">M</span><span class="hd">G</span><span class="hd">V</span><span class="hd">S</span><span class="hd">D</span>
- <span class="past">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="past">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="ev">12</span><span>13</span></div></div>
- <div class="card"><div class="lbl">In programma</div><h3>Loki · S1 E1–E3</h3><div class="small mute">Sab 12 dic, 21:00 · promemoria in-app 1 h prima</div></div>
- <div class="card"><div class="lbl">Storico</div><div class="list"><div class="row"><div class="sp"><b>Black Widow</b><div class="small mute">6 dic · 2 h 14</div></div><span class="chip ok">vista</span></div><div class="row"><div class="sp"><b>WandaVision E1–E2</b><div class="small mute">1 dic</div></div><span class="chip ok">vista</span></div></div></div></div>
-</section>
-<section class="v" id="v-duelli" data-m="attivita" data-t="Duelli" data-sub="Quiz uno contro uno">
- <div class="stack"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="as">Asincrono</button><button role="tab" aria-selected="false" data-tab="rt">Realtime</button></div>
- <div id="t-as" class="stack"><div class="card"><div class="lbl">Da giocare</div><div class="row"><div class="sp"><b>Sfida di Dario · 10 domande</b><div class="small mute">Stesso seme e impronta: domande identiche · scade tra 5 giorni</div></div><button class="btn p">Gioca</button></div></div>
- <div class="card"><div class="lbl">Inviata</div><div class="row"><div class="sp"><b>La tua sfida «Fase 3»</b><div class="small mute">In attesa del risultato di Dario</div></div><span class="chip">in attesa</span></div></div></div>
- <div id="t-rt" class="stack" hidden><div class="card"><div class="lbl">Sfida in diretta</div><p class="small mute" style="margin:4px 0 8px">Entrambi online. Il punteggio è calcolato su entrambi i dispositivi e confrontato; nessun arbitro server.</p><div class="row"><span class="chip ok">Dario online</span><div class="sp"></div><button class="btn p">Avvia duello</button></div></div>
- <div class="card"><b>Se uno si disconnette</b><p class="small mute">Dopo 30 s la sfida si sospende; riprende al ritorno o si chiude come «abbandonata» senza penalità.</p></div></div>
- <a class="btn w" href="#duelli-ris">Risultati e storico</a></div>
-</section>
-<section class="v" id="v-duelli-ris" data-m="attivita" data-t="Risultati sfide" data-sub="Storico">
- <div class="stack"><div class="card hl" style="text-align:center"><div class="lbl">Ultima sfida</div><h3 style="font-size:2rem">8 — 6</h3><p class="small mute">Hai vinto contro Dario · «Fase 2» · impronta verificata</p><button class="btn p">Rivincita</button></div>
- <div class="card"><div class="lbl">Storico · 7 sfide</div><div class="list"><div class="row"><div class="sp"><b>Fase 2</b><div class="small mute">8–6</div></div><span class="chip ok">vinta</span></div><div class="row"><div class="sp"><b>Multiverso</b><div class="small mute">5–9</div></div><span class="chip">persa</span></div><div class="row"><div class="sp"><b>Eroi della Terra</b><div class="small mute">7–7</div></div><span class="chip am">pari</span></div></div></div>
- <p class="small mute">Il duello non assegna XP, PC né ricompense; il motore del Quiz non è coinvolto.</p></div>
-</section>
-<section class="v" id="v-live" data-m="attivita" data-t="TVA Live Room" data-sub="Stanza privata della coppia">
- <div class="stack"><div class="card hl"><div class="row"><span class="chip ok">● in diretta</span><div class="sp"></div><span class="small mute">Accessibile solo a Marta e Dario</span></div><h3 style="margin-top:8px">Maratona Fase 3</h3>
- <div class="list"><div class="row"><div class="av a sm">MV</div><div class="sp"><b>Marta</b></div><b class="gold">1.240</b></div><div class="row"><div class="av b sm">DK</div><div class="sp"><b>Dario</b></div><b>1.180</b></div></div></div>
- <div class="card"><b>Classifica realtime</b><div class="bar" style="margin:8px 0"><i style="width:51%"></i></div><p class="small mute">Funzioni della Live Room esistente, adattate allo spazio della coppia. Nessuna stanza pubblica; i dati legacy restano leggibili.</p></div></div>
-</section>
-
-<!-- RANKINGS -->
-<section class="v" id="v-rankings" data-m="rankings" data-t="Rankings" data-sub="Classifiche condivise">
- <div class="stack"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-rk="top">Top</button><button role="tab" aria-selected="false" data-rk="tier">Tier List</button></div>
- <div id="rk-top" class="card"><div class="row"><b class="sp">Top 5 film Fase 1–3</b><span class="chip g">condivisa</span></div><div class="list" id="toplist"></div></div>
- <div id="rk-tier" class="card" hidden><div class="row" style="margin-bottom:8px"><b class="sp">Tier List: serie Disney+</b><span class="chip">privata</span></div><div id="tierlist"></div></div>
- <div class="card"><div class="lbl">Condivisione per classifica</div><label class="sw"><div class="sp"><b>Top 5 Fase 1–3</b></div><input type="checkbox" checked></label><label class="sw"><div class="sp"><b>Tier List serie</b></div><input type="checkbox"></label><label class="sw"><div class="sp"><b>Top eroi preferiti</b></div><input type="checkbox" checked></label><p class="small mute">Si condividono solo ID titolo, ordine e fasce. Mai note né immagini.</p></div>
- <a class="btn p w" href="#confronto">Confronta con Dario</a></div>
-</section>
-<section class="v" id="v-confronto" data-m="rankings" data-t="Confronto" data-sub="Top 5 Fase 1–3">
- <div class="stack"><div class="card hl" style="text-align:center"><div class="lbl">Affinità complessiva</div><h3 style="font-size:2.4rem" class="gold">71%</h3><div class="bar"><i style="width:71%"></i></div></div>
- <div class="grid3"><div class="card"><div class="lbl">Sovrapposizione</div><h3>4 / 5</h3><div class="small mute">Jaccard 0,67 sui titoli in comune</div></div><div class="card"><div class="lbl">Posizioni</div><h3>0,78</h3><div class="small mute">1 − distanza di Spearman normalizzata</div></div><div class="card"><div class="lbl">Fasce Tier</div><h3>3 su 4</h3><div class="small mute">stessa fascia nei titoli comuni</div></div></div>
- <div class="card"><div class="lbl">Affiancati</div><div class="list" id="cmplist"></div></div>
- <div class="card"><b>Dati insufficienti</b><p class="small mute">Con meno di 3 titoli in comune l'indicatore mostra «Non confrontabile». Con liste di lunghezza diversa si confronta solo la parte comune.</p></div></div>
-</section>
-
-<!-- ARCHIVIO -->
-<section class="v" id="v-archivio" data-m="archivio" data-t="Archivio" data-sub="Condiviso e privato">
- <div class="stack"><div class="tabs"><button aria-selected="true">Tutto</button><button aria-selected="false">Serate</button><button aria-selected="false">Sfide</button><button aria-selected="false">Match</button></div>
- <div class="card list"><div class="row"><div class="ic" style="width:40px;height:40px;border-radius:10px;background:var(--s3);display:grid;place-items:center"><svg class="i"><use href="#i-cal"/></svg></div><div class="sp"><b>Serata: Black Widow</b><div class="small mute">6 dic · note condivise: 2</div></div></div>
- <div class="row"><div class="ic" style="width:40px;height:40px;border-radius:10px;background:var(--s3);display:grid;place-items:center"><svg class="i"><use href="#i-swd"/></svg></div><div class="sp"><b>Duello «Fase 2» 8–6</b><div class="small mute">5 dic</div></div></div>
- <div class="row"><div class="ic" style="width:40px;height:40px;border-radius:10px;background:var(--s3);display:grid;place-items:center"><svg class="i"><use href="#i-film"/></svg></div><div class="sp"><b>Match: Eternals</b><div class="small mute">28 nov · visto insieme</div></div></div></div>
- <div class="card empty"><svg class="i"><use href="#i-arc"/></svg><b>Nessun ricordo fissato</b><p class="small">Fissa una serata o una sfida per tenerla sempre in cima.</p></div></div>
-</section>
-
-<!-- COMUNICAZIONI -->
-<section class="v" id="v-comunicazioni" data-m="insieme" data-t="Comunicazioni" data-sub="Solo notifiche in-app">
- <div class="stack"><div class="card list"><div class="row"><span class="chip am">nuova</span><div class="sp"><b>Dario ha risposto in chat</b><div class="small mute">2 min fa</div></div></div>
- <div class="row"><span class="chip am">nuova</span><div class="sp"><b>Nuovo match: Doctor Strange</b><div class="small mute">1 h fa</div></div></div>
- <div class="row"><span class="chip am">nuova</span><div class="sp"><b>Sfida ricevuta · «Fase 3»</b><div class="small mute">ieri</div></div></div>
- <div class="row"><span class="chip">letta</span><div class="sp"><b>Promemoria serata Black Widow</b><div class="small mute">6 dic</div></div></div></div>
- <p class="small mute">Nessuna notifica push: gli avvisi compaiono quando apri l'app.</p><a class="btn w" href="#stati">Anteprima degli stati di errore</a></div>
-</section>
-<section class="v" id="v-impostazioni" data-m="insieme" data-t="Impostazioni" data-sub="Friends">
- <div class="stack"><a class="tile" href="#account"><div class="ic"><svg class="i"><use href="#i-lock"/></svg></div><div class="sp"><b>Account e sessioni</b><div class="small mute">marta@esempio.test · verificato</div></div></a>
- <a class="tile" href="#backup"><div class="ic"><svg class="i"><use href="#i-cloud"/></svg></div><div class="sp"><b>Backup e ripristino</b><div class="small mute">Incluso nel backup generale TVA</div></div></a>
- <a class="tile" href="#visibilita"><div class="ic"><svg class="i"><use href="#i-eye"/></svg></div><div class="sp"><b>Identità e privacy</b></div></a>
- <a class="tile" href="#stati"><div class="ic"><svg class="i"><use href="#i-att"/></svg></div><div class="sp"><b>Stati del prototipo</b><div class="small mute">Offline, errore, sincronizzazione</div></div></a>
- <a class="tile" href="#mappa"><div class="ic"><svg class="i"><use href="#i-ins"/></svg></div><div class="sp"><b>Mappa del prototipo</b></div></a></div>
-</section>
-<section class="v" id="v-backup" data-m="insieme" data-t="Backup e ripristino" data-sub="Backup generale TVA">
- <div class="stack"><div class="card"><div class="row"><div class="sp"><b>Ultimo backup</b><div class="small mute">oggi 16:40 · rev. 12 · include stato Friends</div></div><span class="chip ok">ok</span></div><div class="grid2" style="margin-top:10px"><button class="btn p">Esegui backup</button><button class="btn">Ripristina…</button></div></div>
- <div class="card"><div class="lbl">Regole di ripristino</div><div class="list small"><div>Il ripristino non riapre legami revocati né accessi cloud.</div><div>Conflitti: vince la revisione più recente; la copia scartata resta come file.</div><div>Nessuna duplicazione di messaggi (ID univoci).</div><div>I backup storici restano compatibili.</div></div></div>
- <div class="card"><b>Conflitto di revisione</b><p class="small mute">Questo dispositivo: rev. 12 · Backup: rev. 14. Cosa tenere?</p><div class="grid2"><button class="btn">Tieni questo</button><button class="btn p">Usa backup</button></div></div></div>
-</section>
-<section class="v" id="v-account" data-m="insieme" data-t="Account" data-sub="Accesso e recupero">
- <div class="stack"><div class="card"><div class="lbl">Accedi</div><div class="stack"><input class="t" value="marta@esempio.test" aria-label="E-mail"><input class="t" type="password" value="••••••••••" aria-label="Password"><a class="btn p w" href="#insieme">Accedi</a></div></div>
- <div class="card"><div class="row"><span class="chip ok">e-mail verificata</span><div class="sp"></div><a class="btn" href="#recupero">Password dimenticata</a></div><p class="small mute">Senza e-mail verificata lo spazio Nexus resta chiuso.</p></div>
- <div class="card"><b>Sessioni attive</b><div class="list small"><div class="row"><div class="sp">iPhone di Marta · adesso</div><button class="btn">Esci</button></div><div class="row"><div class="sp">iPad · 3 giorni fa</div><button class="btn">Esci</button></div></div></div></div>
-</section>
-<section class="v" id="v-recupero" data-m="insieme" data-t="Recupero account" data-sub="Password">
- <div class="stack"><div class="card"><div class="lbl">Recupero password</div><input class="t" value="marta@esempio.test" aria-label="E-mail" style="width:100%;margin:8px 0"><button class="btn p w">Invia e-mail di recupero</button><p class="small mute">Riceverai un link. L'identità resta collegata alla Tessera: cambiare password non cambia VAR-ID.</p></div></div>
-</section>
-<section class="v" id="v-stati" data-m="insieme" data-t="Stati del prototipo" data-sub="Simulazione">
- <div class="stack"><div class="card"><div class="lbl">Banner globale</div><div class="grid2" style="margin-top:8px"><button class="btn" data-st="">Normale</button><button class="btn" data-st="offline">Offline</button><button class="btn" data-st="sync">Sincronizzazione</button><button class="btn" data-st="err">Errore</button></div></div>
- <div class="card"><div class="lbl">Messaggio con errore di invio</div><div class="chat" style="margin-top:8px"><div class="m me">Ci vediamo sabato?<div class="st" style="color:var(--danger)">non inviato · <b>Riprova</b></div></div><div class="m me">Metto in coda<div class="st">in coda · invio al ritorno della rete</div></div></div></div>
- <div class="card"><div class="lbl">Tema</div><div class="grid2" style="margin-top:8px"><button class="btn" data-th="dark">Scuro</button><button class="btn" data-th="light">Chiaro</button></div></div>
- <a class="btn w" href="#revocato">Legame revocato</a> <a class="btn w" href="#nolink" style="margin-top:8px">Senza legame</a></div>
-</section>
-<section class="v" id="v-mappa" data-m="insieme" data-t="Mappa" data-sub="Tutte le schermate">
- <div class="card list" id="maplist"></div>
-</section>
-</main>
-<aside class="side" aria-label="Contesto">
- <div class="card"><div class="lbl">Partner</div><div class="row" style="margin:8px 0"><div class="av b sm">DK</div><div class="sp"><b>Dario Kess</b><div class="small mute">online · iPad</div></div></div><div class="tessera p2" style="padding:10px"><div class="vid">VAR-3M8P-1186</div><div style="font-family:var(--serif);font-size:1rem;margin-top:4px">Agente Senior · Liv. 27</div></div></div>
- <div class="card" style="margin-top:12px"><div class="lbl">Prossima serata</div><b>Loki S1</b><div class="small mute">Sab 12 dic · 21:00</div></div>
- <div class="card" style="margin-top:12px"><div class="lbl">Da fare</div><div class="small">1 sfida · 5 titoli da votare</div></div>
-</aside>
-</div></div>
+<main id="main"></main>
+</div>
+<div class="kbd" aria-hidden="true"><em>Tastiera di sistema simulata (non è la tastiera iOS reale)</em><div id="kk"></div></div>
 <script>
 (function(){'use strict';
-var V=[['insieme','Insieme popolato'],['nolink','Stato senza legame'],['invito','Invito'],['accetta','Accettazione'],['attesa','Attesa conferma'],['conferma','Conferma del creatore'],['legame','Gestione legame'],['revocato','Legame revocato'],['tessera-mia','Tessera propria'],['tessera-partner','Tessera del partner'],['visibilita','Visibilità'],['chat','Chat'],['chat-cerca','Ricerca chat'],['attivita','Attività'],['match','Match: preferenze'],['match-ok','Match: risultato positivo'],['serate','Serate'],['duelli','Duelli'],['duelli-ris','Risultati sfide'],['live','Live Room privata'],['rankings','Rankings Top/Tier'],['confronto','Confronto e affinità'],['archivio','Archivio'],['comunicazioni','Comunicazioni'],['impostazioni','Impostazioni'],['backup','Backup e ripristino'],['account','Autenticazione'],['recupero','Recupero account'],['stati','Stati offline/errore/sync']];
-var M=[
- ['d','Ieri','',''],['th','Hai visto il trailer di Loki S2?','','Loki'],['me','Sì! Stasera lo riguardo.','','Loki'],
- ['th','Per sabato: Loki S1 o Doctor Strange?','',''],['me','Loki. Poi Strange al prossimo giro.','Per sabato: Loki S1 o Doctor Strange?',''],['th','Ottimo 👍','','']];
-var rx={5:'👍 1'};
-function chat(el,filter){el.innerHTML='';M.forEach(function(m,i){if(m[0]==='d'){if(!filter){var d=document.createElement('div');d.className='day';d.textContent=m[1];el.appendChild(d)}return}
- if(filter&&m[1].toLowerCase().indexOf(filter.toLowerCase())<0&&(m[2]||'').toLowerCase().indexOf(filter.toLowerCase())<0)return;
- var b=document.createElement('div');b.className='m '+m[0]+(filter?' hit':'');
- if(m[2]&&m[2]!=='r'){var q=document.createElement('div');q.className='q';q.textContent=m[2];b.appendChild(q)}
- b.appendChild(document.createTextNode(m[1]));
- if(rx[i]){var r=document.createElement('div');r.className='rx';var s=document.createElement('span');s.textContent=rx[i];r.appendChild(s);b.appendChild(r)}
- if(m[0]==='me'){var s2=document.createElement('div');s2.className='st';s2.textContent=i===4?'letto 21:14':'consegnato';b.appendChild(s2)}
- b.tabIndex=0;b.addEventListener('click',function(){if(!filter)window._reply=m[1]});el.appendChild(b)})}
-function toprow(n,t,p){return '<div class="row"><b class="gold" style="width:22px">'+n+'</b><div class="sp"><b>'+t+'</b></div><span class="chip">'+p+'</span></div>'}
-function build(){chat(document.getElementById('chatlist'),'');
- var ql=document.getElementById('qlist'),qi=document.getElementById('qin');function sq(){chat(ql,qi.value);document.getElementById('qn').textContent=ql.children.length+' risultati'}qi.addEventListener('input',sq);sq();
- var ml=document.getElementById('matchlist');[['Doctor Strange','Fase 4','v','v'],['Black Panther','Fase 3','v','f'],['Eternals','Fase 4','f','n'],['Shang-Chi','Fase 4','',''],['The Marvels','Fase 5','','']].forEach(function(t,i){var d=document.createElement('div');var c=['#7a2b2b','#2b4a7a','#4a2b7a','#2b7a5a','#7a5a2b'][i];
- d.innerHTML='<div class="row" style="align-items:flex-start"><div class="poster" style="background:'+c+'"></div><div class="sp"><b></b><div class="small mute"></div><div class="small" style="margin-top:4px"></div></div></div><div class="pref" style="margin-top:8px"><button data-v="v" aria-pressed="false">Lo voglio vedere</button><button data-v="f" aria-pressed="false">Forse</button><button data-v="n" aria-pressed="false">Non ora</button></div>';
- d.querySelector('b').textContent=t[0];d.querySelector('.poster').textContent=t[0].split(' ')[0];d.querySelector('.mute').textContent=t[1];
- var note=d.querySelector('.small:last-child');function upd(v){note.textContent=v==='v'?'Condiviso con Dario'+(t[3]==='v'?' · Dario lo vuole vedere → match!':''):v?'Solo su questo dispositivo':''}
- d.querySelectorAll('.pref button').forEach(function(b){b.addEventListener('click',function(){d.querySelectorAll('.pref button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});upd(b.dataset.v)});if(b.dataset.v===t[2]){b.setAttribute('aria-pressed','true');upd(t[2])}});ml.appendChild(d)});
- var tl=document.getElementById('toplist');tl.innerHTML=toprow(1,'Avengers: Endgame','Tu')+toprow(2,'Black Panther','Tu')+toprow(3,'Iron Man','Tu')+toprow(4,'Thor: Ragnarok','Tu')+toprow(5,'Guardiani della Galassia','Tu');
- var T=[['S','#e3c79b',['Loki','WandaVision']],['A','#f59a23',['Hawkeye','Ms. Marvel']],['B','#4fd0ff',['Falcon e Winter Soldier']],['C','#b48ae0',['Moon Knight']]],tr=document.getElementById('tierlist');
- T.forEach(function(x){var r=document.createElement('div');r.className='tier';var b=document.createElement('b');b.textContent=x[0];b.style.background=x[1];var d=document.createElement('div');x[2].forEach(function(n){var s=document.createElement('span');s.className='chip';s.textContent=n;d.appendChild(s)});r.appendChild(b);r.appendChild(d);tr.appendChild(r)});
- document.getElementById('cmplist').innerHTML=toprow(1,'Endgame  ⇄  Black Panther','▲ 1')+toprow(2,'Black Panther  ⇄  Endgame','▼ 1')+toprow(3,'Iron Man  ⇄  Iron Man','= ')+toprow(4,'Ragnarok  ⇄  Guardiani','▲ 1')+toprow(5,'Guardiani  ⇄  —','solo tu');
- var mp=document.getElementById('maplist');V.forEach(function(v,i){var a=document.createElement('a');a.href='#'+v[0];a.className='row';a.style.cssText='text-decoration:none;color:inherit;min-height:44px';a.textContent=(i+1)+'. '+v[1];mp.appendChild(a)})}
-function route(){var h=(location.hash||'#insieme').slice(1);var s=document.getElementById('v-'+h)||document.getElementById('v-insieme');document.querySelectorAll('section.v').forEach(function(x){x.classList.toggle('on',x===s)});
- var m=s.dataset.m;document.querySelectorAll('.nav a').forEach(function(a){if(a.dataset.m===m)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.getElementById('ttl').textContent=s.dataset.t;document.getElementById('sub').textContent=s.dataset.sub||'Spazio Nexus privato · Marta e Dario';
- var root=['insieme','chat','attivita','rankings','archivio'].indexOf(h)>=0;document.getElementById('bk').hidden=root;window.scrollTo(0,0)}
-document.getElementById('bk').addEventListener('click',function(){history.back()});
-document.addEventListener('click',function(e){var t=e.target.closest('[data-tab]');if(t){document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',b===t?'true':'false')});document.getElementById('t-as').hidden=t.dataset.tab!=='as';document.getElementById('t-rt').hidden=t.dataset.tab!=='rt'}
- var r=e.target.closest('[data-rk]');if(r){document.querySelectorAll('[data-rk]').forEach(function(b){b.setAttribute('aria-selected',b===r?'true':'false')});document.getElementById('rk-top').hidden=r.dataset.rk!=='top';document.getElementById('rk-tier').hidden=r.dataset.rk!=='tier'}
- var s=e.target.closest('[data-st]');if(s&&s.tagName==='BUTTON')document.body.dataset.st=s.dataset.st;
- var th=e.target.closest('[data-th]');if(th)document.documentElement.dataset.t=th.dataset.th});
-document.getElementById('csend').addEventListener('click',function(){var i=document.getElementById('cin');if(!i.value.trim())return;M.push(['me',i.value,window._reply||'','']);window._reply=null;i.value='';chat(document.getElementById('chatlist'),'')});
-window.addEventListener('hashchange',route);build();route();
+var U=0;function gid(){return 'g'+(++U)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ic(n,c){return '<svg class="i '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+function rnd(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)|0;var t=Math.imul(a^a>>>15,1|a);t=(t+Math.imul(t^t>>>7,61|t))^t;return((t^t>>>14)>>>0)/4294967296}}
+/* ================= DATI SINTETICI ================= */
+var ME={n:'Marta Vell',vid:'VAR-318204',t:'Variante Prima',lv:32,xp:14280,pr:.7,rk:'Archivista',av:'variante',mo:'Ogni linea temporale ha un’uscita.',pc:'#2a1519',pc2:'#0e0709',sc:'#e3c79b',uni:'Terra-616',lu:'Cosenza',sg:7};
+var PA={n:'Dario Kess',vid:'VAR-771956',t:'Custode delle Stagioni',lv:27,xp:9640,pr:.45,rk:'Esploratore',av:'esploratore',mo:'Prima il canone, poi la teoria.',pc:'#0f2230',pc2:'#070d14',sc:'#9fd6f5',uni:'Terra-199999',lu:'—',sg:4};
+var PAL=[['#7a1f2b','#e8a24a'],['#1f3a7a','#6fc3ff'],['#3a1f6e','#c9a3ff'],['#0f5a4a','#8fe0b8'],['#6e4a14','#ffd36b'],['#5a1a5a','#ff8fd0'],['#1a4a6e','#9fe6ff'],['#6e1f14','#ffb08a']];
+var T={strange:['Doctor Strange','FILM',2,'Fase 3',2016,'1 h 55'],bp:['Black Panther','FILM',1,'Fase 3',2018,'2 h 14'],eternals:['Eternals','FILM',2,'Fase 4',2021,'2 h 37'],shang:['Shang-Chi','FILM',3,'Fase 4',2021,'2 h 12'],marvels:['The Marvels','FILM',5,'Fase 5',2023,'1 h 45'],
+endgame:['Avengers: Endgame','FILM',4,'Fase 3',2019,'3 h 1'],iron:['Iron Man','FILM',0,'Fase 1',2008,'2 h 6'],rag:['Thor: Ragnarok','FILM',6,'Fase 3',2017,'2 h 10'],guard:['Guardiani della Galassia','FILM',3,'Fase 2',2014,'2 h 1'],iw:['Avengers: Infinity War','FILM',7,'Fase 3',2018,'2 h 29'],ws:['Captain America: The Winter Soldier','FILM',1,'Fase 2',2014,'2 h 16'],cw:['Captain America: Civil War','FILM',0,'Fase 3',2016,'2 h 27'],nwh:['Spider-Man: No Way Home','FILM',5,'Fase 3',2021,'2 h 28'],
+loki:['Loki','SERIE',6,'Fase 4',2021,'2 stagioni'],wanda:['WandaVision','SERIE',5,'Fase 4',2021,'9 episodi'],hawk:['Hawkeye','SERIE',0,'Fase 4',2021,'6 episodi'],msm:['Ms. Marvel','SERIE',3,'Fase 4',2022,'6 episodi'],moon:['Moon Knight','SERIE',2,'Fase 4',2022,'6 episodi'],falcon:['Falcon e Winter Soldier','SERIE',1,'Fase 4',2021,'6 episodi'],bw:['Black Widow','FILM',7,'Fase 4',2021,'2 h 14']};
+function wrap(t,n){var w=t.split(' '),L=[],c='';w.forEach(function(x){if((c+' '+x).trim().length>n&&c){L.push(c);c=x}else c=(c+' '+x).trim()});if(c)L.push(c);return L.slice(0,4)}
+function poster(key,o){o=o||{};var d=T[key],p=PAL[d[2]%8],g=gid(),m=d[2]%4,r=rnd(d[2]*97+key.length*13),mo='',L=wrap(d[0],11),i;
+ if(m===0)for(i=0;i<5;i++)mo+='<circle cx="100" cy="118" r="'+(18+i*20)+'" fill="none" stroke="'+p[1]+'" stroke-width="'+(i%2?1:2.4)+'" opacity="'+(.9-i*.15)+'"/>';
+ else if(m===1)for(i=0;i<14;i++){var a=i/14*Math.PI*2;mo+='<line x1="100" y1="118" x2="'+(100+150*Math.cos(a)).toFixed(1)+'" y2="'+(118+150*Math.sin(a)).toFixed(1)+'" stroke="'+p[1]+'" stroke-width="'+(i%3?1:2.6)+'" opacity=".55"/>'}
+ else if(m===2)for(i=0;i<6;i++){var x=r()*160+20,y=r()*130+30;mo+='<polygon points="'+x.toFixed(0)+','+y.toFixed(0)+' '+(x+40+r()*30).toFixed(0)+','+(y+10).toFixed(0)+' '+(x+10).toFixed(0)+','+(y+60+r()*30).toFixed(0)+'" fill="'+p[1]+'" opacity="'+(.18+r()*.3).toFixed(2)+'"/>'}
+ else for(i=0;i<8;i++)mo+='<path d="M0 '+(40+i*22)+'Q100 '+(10+i*22+r()*40)+' 200 '+(40+i*22)+'" fill="none" stroke="'+p[1]+'" stroke-width="1.4" opacity="'+(.7-i*.07).toFixed(2)+'"/>';
+ var tx=L.map(function(l,j){return '<text x="100" y="'+(222+j*26-(L.length-1)*4)+'" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="'+(L.length>2?20:24)+'" fill="#fff4dc" stroke="rgba(0,0,0,.45)" stroke-width=".6">'+esc(l)+'</text>'}).join('');
+ return '<span class="poster'+(o.c?' '+o.c:'')+'"><svg viewBox="0 0 200 300" role="img" aria-label="Locandina segnaposto: '+esc(d[0])+'" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset="1" stop-color="#0a0a0e"/></linearGradient><linearGradient id="'+g+'b" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></linearGradient></defs><rect width="200" height="300" fill="url(#'+g+')"/>'+mo+'<rect width="200" height="300" fill="url(#'+g+'b)"/><text x="12" y="22" font-family="Arial,sans-serif" font-size="9" letter-spacing="2" fill="'+p[1]+'">'+d[1]+'</text><rect x="1.5" y="1.5" width="197" height="297" rx="9" fill="none" stroke="'+p[1]+'" stroke-opacity=".45" stroke-width="1.5"/>'+tx+'</svg></span>'}
+function mini(key){var d=T[key],p=PAL[d[2]%8];return '<span class="mini"><svg viewBox="0 0 20 30" aria-hidden="true"><rect width="20" height="30" fill="'+p[0]+'"/><circle cx="10" cy="12" r="6" fill="none" stroke="'+p[1]+'" stroke-width="1.4"/><rect y="20" width="20" height="10" fill="#000" opacity=".5"/></svg></span>'}
+/* Tessera TVA: stesso linguaggio della Tessera reale (cornice oro doppia, TIME VARIANCE AUTHORITY, finestra avatar, VAR-ID mono, LV/XP/barra) */
+function glyphB(k,x,y,c){var g='';if(k==='star')g='<path d="m0-8 2.3 5 5.4.6-4 3.7 1.1 5.3L0 3.7l-4.8 2.9 1.1-5.3-4-3.7 5.4-.6z" transform="scale(.8)"/>';else if(k==='leaf')g='<path d="M0-8C7-4 7 4 0 8-7 4-7-4 0-8zM0-8V8" transform="scale(.9)"/>';else g='<circle r="6"/><path d="M-9 0h18M0-9v18" transform="scale(.85)"/>';return '<g transform="translate('+x+' '+y+')" fill="none" stroke="'+c+'" stroke-width="1.5" stroke-linejoin="round">'+g+'</g>'}
+function card(o){var g=gid(),sc=o.sc,i,st='',r=rnd(o.n.length*31);
+ for(i=0;i<16;i++)st+='<circle class="twk" style="animation-delay:'+(r()*3).toFixed(1)+'s" cx="'+(r()*420+10).toFixed(0)+'" cy="'+(r()*290+10).toFixed(0)+'" r="'+(.6+r()*1.1).toFixed(1)+'" fill="'+sc+'" opacity=".6"/>';
+ var nm=o.n,fs=nm.length>12?25:30,bd='';
+ (o.badges||[]).slice(0,4).forEach(function(b,k){bd+='<circle cx="'+(42+k*30)+'" cy="244" r="12" fill="rgba(0,0,0,.35)" stroke="'+sc+'" stroke-width="1.5"/>'+glyphB(b,42+k*30,244,sc)});
+ if(!bd)bd='<text x="30" y="246" font-family="Menlo,monospace" font-size="9.5" letter-spacing="1.6" fill="'+sc+'" opacity=".7">NESSUN DISTINTIVO</text>';
+ var xp=o.hide&&o.hide.xp?'<g fill="none" stroke="'+sc+'" stroke-width="1.5"><rect x="318" y="199" width="10" height="9" rx="1.5"/><path d="M320 199v-3a3 3 0 0 1 6 0v3"/></g><text x="404" y="208" text-anchor="end" font-family="Menlo,monospace" font-size="14" fill="#e9dcc2" opacity=".75">XP ····</text>':'<text x="404" y="208" text-anchor="end" font-family="Menlo,monospace" font-size="14" fill="#f2e8d8">'+o.xp.toLocaleString('it-IT')+' XP</text>';
+ var mo=o.hide&&o.hide.mo?'':'<text x="158" y="272" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#e9dcc2" opacity=".85">«'+esc(o.mo.length>34?o.mo.slice(0,33)+'…':o.mo)+'»</text>';
+ var vid=o.hide&&o.hide.vid?'VAR-······':o.vid;
+ return '<svg class="tess '+(o.cls||'')+'" viewBox="0 0 440 314" role="img" aria-label="Tessera TVA di '+esc(o.n)+'"><defs><linearGradient id="'+g+'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+o.pc+'"/><stop offset="1" stop-color="'+o.pc2+'"/></linearGradient><radialGradient id="'+g+'r" cx=".85" cy=".2" r=".7"><stop offset="0" stop-color="'+sc+'" stop-opacity=".22"/><stop offset="1" stop-color="'+sc+'" stop-opacity="0"/></radialGradient><linearGradient id="'+g+'s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="'+g+'c"><rect x="0" y="0" width="440" height="314" rx="20"/></clipPath><clipPath id="'+g+'v"><rect x="32" y="84" width="100" height="130"/></clipPath></defs>'
+ +'<g clip-path="url(#'+g+'c)"><rect width="440" height="314" fill="url(#'+g+'a)"/><rect width="440" height="314" fill="url(#'+g+'r)"/>'
+ +'<g fill="none" stroke="'+sc+'" stroke-opacity=".07"><circle cx="372" cy="250" r="60"/><circle cx="372" cy="250" r="105"/><circle cx="372" cy="250" r="155"/></g>'+st
+ +'<rect class="sheen" x="-80" y="0" width="70" height="314" fill="url(#'+g+'s)" transform="skewX(-18)"/></g>'
+ +'<rect x="8" y="8" width="424" height="298" rx="14" fill="none" stroke="'+sc+'" stroke-width="3"/><rect x="15" y="15" width="410" height="284" rx="9" fill="none" stroke="'+sc+'" stroke-opacity=".5"/>'
+ +'<circle cx="46" cy="42" r="15" fill="none" stroke="'+sc+'" stroke-width="1.5"/><path d="m38 47 6-6 4 3 7-8" fill="none" stroke="'+sc+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+ +'<text x="72" y="48" font-family="Menlo,Consolas,monospace" font-size="14" font-weight="700" letter-spacing="2.4" fill="#f2e8d8">TIME VARIANCE AUTHORITY</text><path d="M30 64H410" stroke="'+sc+'" stroke-opacity=".5"/>'
+ +'<image href="assets/av_'+o.av+'.webp" x="32" y="84" width="100" height="130" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+g+'v)"/><rect x="31" y="83" width="102" height="132" fill="none" stroke="'+sc+'" stroke-width="2.4"/><path d="M36 96V88h8M128 202v8h-8" fill="none" stroke="'+sc+'" stroke-width="1.6"/>'
+ +bd+'<rect x="146" y="80" width="268" height="208" rx="6" fill="rgba(255,255,255,.04)" stroke="'+sc+'" stroke-opacity=".28"/>'
+ +'<text x="158" y="98" font-family="Menlo,monospace" font-size="11" letter-spacing="3.2" fill="'+sc+'">AGENTE</text><text x="158" y="130" font-family="Georgia,serif" font-weight="700" font-size="'+fs+'" fill="#fff">'+esc(nm)+'</text>'
+ +'<text x="158" y="152" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#e9dcc2">'+esc(o.t)+'</text><text x="158" y="178" font-family="Menlo,monospace" font-weight="700" font-size="17" letter-spacing="1.6" fill="'+sc+'">'+vid+'</text>'
+ +'<text x="158" y="208" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#f2e8d8">LV '+o.lv+'</text>'+xp
+ +'<rect x="158" y="220" width="246" height="7" rx="3.5" fill="rgba(255,255,255,.12)"/><rect x="158" y="220" width="'+Math.round(246*o.pr)+'" height="7" rx="3.5" fill="'+sc+'"/><text x="158" y="246" font-family="Menlo,monospace" font-size="11" fill="#c9bda5">'+Math.round(o.pr*160)+' / 160</text>'+mo+'</svg>'}
+function cardOf(P,hide,cls){return card({n:P.n,vid:P.vid,t:P.t,lv:P.lv,xp:P.xp,pr:P.pr,av:P.av,mo:P.mo,pc:P.pc,pc2:P.pc2,sc:P.sc,badges:P===ME?['star','leaf','cross']:['leaf','star'],hide:hide,cls:cls})}
+/* Hero: nebulosa multiversale + intreccio del Legame */
+function heroBg(){var g=gid(),r=rnd(7),s='',i;for(i=0;i<46;i++)s+='<circle class="twk" style="animation-delay:'+(r()*4).toFixed(1)+'s" cx="'+(r()*400).toFixed(0)+'" cy="'+(r()*300).toFixed(0)+'" r="'+(.5+r()*1.2).toFixed(1)+'" fill="#f6ead2" opacity=".7"/>';
+ var br='';for(i=0;i<5;i++)br+='<path d="M0 '+(60+i*42)+'C120 '+(20+i*50)+' 280 '+(120+i*20)+' 400 '+(70+i*40)+'" fill="none" stroke="'+(i%2?'#7db7ff':'#E3C79B')+'" stroke-opacity=".14" stroke-width="1.2"/>';
+ return '<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="'+g+'a" cx=".18" cy=".3" r=".65"><stop offset="0" stop-color="#F59A23" stop-opacity=".34"/><stop offset="1" stop-color="#F59A23" stop-opacity="0"/></radialGradient><radialGradient id="'+g+'b" cx=".85" cy=".35" r=".65"><stop offset="0" stop-color="#4fb0ff" stop-opacity=".32"/><stop offset="1" stop-color="#4fb0ff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="#0c0b10"/><rect width="400" height="300" fill="url(#'+g+'a)"/><rect width="400" height="300" fill="url(#'+g+'b)"/>'+br+s+'</svg>'}
+function bond(){var g=gid();return '<svg viewBox="0 0 120 96" aria-hidden="true"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3C79B"/><stop offset="1" stop-color="#8fcdf0"/></linearGradient><radialGradient id="'+g+'g"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="48" r="26" fill="url(#'+g+'g)" class="pulse"/><path d="M0 48C20 12 40 84 60 48S100 12 120 48" fill="none" stroke="url(#'+g+')" stroke-width="2.2"/><path d="M0 48C20 84 40 12 60 48S100 84 120 48" fill="none" stroke="url(#'+g+')" stroke-width="2.2" opacity=".75"/><g class="orb"><circle cx="60" cy="22" r="2.4" fill="#fff4dc"/><circle cx="60" cy="74" r="2" fill="#bfe6ff"/></g><circle cx="60" cy="48" r="13" fill="#0c0b10" stroke="#F59A23" stroke-width="2"/><path d="m53 52 4.5-4.5 3 2.4 6-6.4" fill="none" stroke="#ffd9a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function medal(P,b,lv){var g=gid(),c=b?'#8fcdf0':'#E3C79B',t='';for(var i=0;i<48;i++){var a=i/48*Math.PI*2;t+='<line x1="'+(56+48*Math.cos(a)).toFixed(1)+'" y1="'+(56+48*Math.sin(a)).toFixed(1)+'" x2="'+(56+(i%4?51:53)*Math.cos(a)).toFixed(1)+'" y2="'+(56+(i%4?51:53)*Math.sin(a)).toFixed(1)+'" stroke="'+c+'" stroke-opacity="'+(i%4?.45:.9)+'"/>'}
+ return '<div class="medal"><div class="ph" style="background-image:url(assets/av_'+P.av+'.webp)" role="img" aria-label="Avatar di '+esc(P.n)+'"></div><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="45" fill="none" stroke="'+c+'" stroke-width="2.6"/><circle cx="56" cy="56" r="41.5" fill="none" stroke="'+c+'" stroke-opacity=".4"/>'+t+'<circle cx="92" cy="92" r="11" fill="#14100a" stroke="'+c+'" stroke-width="1.6"/>'+glyphB(b?'leaf':'star',92,92,c)+'</svg><span class="lvl'+(b?' b':'')+'">LV '+lv+'</span></div>'}
+function illu(k){var g={link:'M30 44a10 10 0 0 0 14 0l7-7a10 10 0 0 0-14-14l-2 2M46 36a10 10 0 0 0-14 0l-7 7a10 10 0 0 0 14 14l2-2',chat:'M22 24h44v30H40l-12 10V54h-6z',film:'M24 24h40v40H24zM34 24v40M54 24v40M24 36h10M24 52h10M54 36h10M54 52h10',arc:'M20 26h48v12H20zM24 38v26h40V38M38 48h12',star:'M44 22l7 14 15 2-11 11 3 15-14-8-14 8 3-15-11-11 15-2z'}[k]||'';return '<svg class="eb" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="none" stroke="#E3C79B" stroke-opacity=".35" stroke-dasharray="3 5"/><circle cx="44" cy="44" r="30" fill="rgba(245,154,35,.08)" stroke="#E3C79B" stroke-opacity=".5"/><path d="'+g+'" fill="none" stroke="#E3C79B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+/* ================= AFFINITÀ (formule DT6, usate anche dai test) ================= */
+var RK={film:{n:'Top 8 film Fase 1–3',kind:'top',A:['endgame','bp','iron','rag','guard','iw','nwh','strange'],B:['bp','endgame','iron','iw','ws','rag','cw','guard']},
+ serie:{n:'Tier List serie Disney+',kind:'tier',A:{S:['loki','wanda'],A:['hawk','msm'],B:['falcon'],C:['moon']},B:{S:['loki'],A:['wanda','moon'],B:['hawk','msm'],C:[]}},
+ eroi:{n:'Top eroi preferiti',kind:'top',A:['iron','bp','strange','guard','rag'],B:null},
+ mini:{n:'Top 3 villain',kind:'top',A:['iw','ws','cw'],B:['iw','guard']}};
+var MINLEN=3,MINCOM=3,W={ov:.4,pos:.4,tier:.2};
+function tierOf(t,k){var r=null;['S','A','B','C'].forEach(function(x){if(t[x].indexOf(k)>=0)r=x});return r}
+function flat(t){var o=[];['S','A','B','C'].forEach(function(x){o=o.concat(t[x])});return o}
+function affinity(def){var A=def.kind==='tier'?flat(def.A):def.A,B=def.B?(def.kind==='tier'?flat(def.B):def.B):null,out={ok:false,why:'',comp:{},w:{},score:null,n:0,uni:0,nA:A.length,nB:B?B.length:0,excl:0,common:[]};
+ if(!B){out.why='Dario non condivide questa classifica';return out}
+ if(A.length<MINLEN||B.length<MINLEN){out.why='Servono almeno '+MINLEN+' elementi in ciascuna classifica';return out}
+ var C=A.filter(function(k){return B.indexOf(k)>=0}),uni=A.length+B.length-C.length;out.common=C;out.n=C.length;out.uni=uni;out.excl=(A.length-C.length)+(B.length-C.length);
+ out.comp.ov=C.length/uni;
+ if(C.length>=MINCOM){var a=A.filter(function(k){return B.indexOf(k)>=0}),b=B.filter(function(k){return A.indexOf(k)>=0}),n=C.length,s=0;
+  a.forEach(function(k,i){var j=b.indexOf(k);s+=(i-j)*(i-j)});var rho=1-6*s/(n*(n*n-1));out.sumd2=s;out.rho=rho;out.comp.pos=(rho+1)/2}
+ if(def.kind==='tier'&&C.length>=MINCOM){var ix={S:0,A:1,B:2,C:3},t=0;C.forEach(function(k){var d=Math.abs(ix[tierOf(def.A,k)]-ix[tierOf(def.B,k)]);t+=d===0?1:d===1?.5:0});out.comp.tier=t/C.length}
+ var ws=0,sum=0;['ov','pos','tier'].forEach(function(k){if(out.comp[k]!==undefined){ws+=W[k];sum+=W[k]*out.comp[k]}});
+ ['ov','pos','tier'].forEach(function(k){out.w[k]=out.comp[k]!==undefined?W[k]/ws:0});
+ out.score=sum/ws;out.ok=true;out.partial=out.comp.pos===undefined;return out}
+function pct(x){return Math.round(x*100)}
+window.TVA_PROTO={RK:RK,affinity:affinity,W:W,MINLEN:MINLEN,MINCOM:MINCOM};
+/* ================= STATO, UTILITÀ ================= */
+var S={vis:{vid:1,mo:1,xp:1,tit:1,emb:1,liv:1,sig:1,vet:1,bad:1,est:1,uni:1,pref:1},sel:null,draft:'',edit:null,closed:false,riat:0,aff:'film',inv:0,arch:0,verif:0,mm:0};
+var TH='dark';try{var _t=localStorage.getItem('f3proto-theme');if(_t==='light'||_t==='auto'||_t==='dark')TH=_t}catch(e){}
+function setTheme(t){TH=t;document.documentElement.setAttribute('data-t',t);try{localStorage.setItem('f3proto-theme',t)}catch(e){}}
+setTheme(TH);
+var main=document.getElementById('main');
+function toast(m){var d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function lk(h,c,t,a){return '<a class="'+c+'" href="#'+h+'"'+(a||'')+'>'+t+'</a>'}
+function bt(c,a,t){return '<button class="btn '+c+'" '+a+'>'+t+'</button>'}
+function sec(h,more){return '<div class="sec"><h3>'+h+'</h3>'+(more||'')+'</div>'}
+function chip(c,t,i){return '<span class="chip '+c+'">'+(i?ic(i):'')+t+'</span>'}
+function av(P,c){return '<span class="av '+(c||'')+(P===PA?' b':'')+'" style="background-image:url(assets/av_'+P.av+'.webp)" role="img" aria-label="Avatar di '+esc(P.n)+'"></span>'}
+function tg(on,label,key,sub){return '<div class="sw"><div class="sp"><div>'+label+'</div>'+(sub?'<div class="small mute">'+sub+'</div>':'')+'</div><button class="tgw" role="switch" aria-checked="'+(on?'true':'false')+'" aria-label="'+esc(label.replace(/<[^>]+>/g,''))+'" data-a="tg"'+(key?' data-k="'+key+'"':'')+'><span class="tg" aria-checked="'+(on?'true':'false')+'"></span></button></div>'}
+function seg(g,items,cur){return '<div class="seg" role="tablist">'+items.map(function(x){return '<button role="tab" data-a="tab" data-g="'+g+'" data-k="'+x[0]+'" aria-selected="'+(x[0]===cur?'true':'false')+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function pane(g,k,cur,h){return '<div data-pane="'+g+'" data-k="'+k+'"'+(k===cur?'':' hidden')+'>'+h+'</div>'}
+function ring(p,c){var C=2*Math.PI*42;return '<div class="ring'+(c?' '+c:'')+'" role="img" aria-label="Affinità '+pct(p)+' per cento"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--s3)" stroke-width="9"/><circle class="ringf" cx="50" cy="50" r="42" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-p)).toFixed(1)+'"/></svg><b>'+pct(p)+'%</b></div>'}
+function affAll(){var ks=['film','serie','mini'],v=[];Object.keys(RK).forEach(function(k){var a=affinity(RK[k]);if(a.ok)v.push(a.score)});return v.reduce(function(a,b){return a+b},0)/v.length}
+var AFF={};Object.keys(RK).forEach(function(k){AFF[k]=affinity(RK[k])});var AFFALL=affAll();
+window.TVA_PROTO.AFF=AFF;window.TVA_PROTO.AFFALL=AFFALL;
+function ctx(extra){return '<div class="stack"><div class="card"><div class="row">'+av(PA,'on')+'<div class="sp"><b>'+PA.n+'</b><div class="small mute">'+PA.t+' · LV '+PA.lv+'</div><div class="pres"><i></i>Online ora</div></div></div><div style="margin-top:12px"><a href="#tessera">'+cardOf(PA,null,'tess-mini')+'</a></div></div>'+
+ '<div class="card"><div class="lbl">Prossima serata</div><div class="row" style="margin-top:8px"><span class="pw">'+poster('endgame')+'</span><div class="sp"><b>Avengers: Endgame</b><div class="small mute">sab 12 dic · 21:00</div><div class="chip ok" style="margin-top:6px">'+ic('check')+'Confermata da entrambi</div></div></div></div>'+(extra||'')+'</div>'}
+/* ================= VIEWS ================= */
+var views={};function def(id,o,f){views[id]={o:o,f:f}}
+/* --- Insieme --- */
+function hubHero(){return '<div class="hero">'+heroBg()+'<div class="ids"><div class="idc">'+medal(ME,0,ME.lv)+'<div class="name">'+ME.n+'</div><div class="ttlz">'+ME.t+'</div></div><div class="bondmid">'+bond()+'</div><div class="idc">'+medal(PA,1,PA.lv)+'<div class="name">'+PA.n+'</div><div class="ttlz">'+PA.t+'</div></div></div><div class="herofoot">'+chip('g','Nexus attivo dal 3 marzo 2026','link')+chip('','Affinità '+pct(AFFALL)+'%','rank')+chip('','Due Varianti, un solo legame','ins')+'</div></div>'}
+function qt(h,i,n,d,ac,b){return '<a class="qt" style="--ac:'+ac+'" href="#'+h+'"><span class="ic">'+ic(i)+'</span><b>'+n+'</b><small>'+d+'</small>'+(b?'<i class="bd">'+b+'</i>':'')+'</a>'}
+def('insieme',{nav:'insieme',t:'Insieme',s:'Nexus con Dario Kess',root:1},function(){
+ var nx='<div class="card next"><span class="poster-wrap">'+poster('endgame')+'</span><div class="stack" style="display:flex;flex-direction:column;justify-content:center"><div class="lbl" style="color:var(--c-sera)">Prossima serata · tra 3 giorni</div><h3 style="font-size:1.35rem">Avengers: Endgame</h3><div class="small mute">Sabato 12 dicembre · 21:00 · 3 h 1 min</div><div class="row wrap">'+chip('ok','Tu: confermata','check')+chip('ok','Dario: confermato','check')+'</div><div class="row wrap" style="margin-top:4px">'+lk('serata-dettaglio','btn p sm','Dettagli')+lk('live','btn sm','Apri la Live Room')+'</div></div></div>';
+ var q='<div class="grid2">'+qt('chat','chat','Chat','«Porto io il popcorn» · 2 nuovi','var(--c-chat)',2)+qt('match','star','Nexus Match','3 titoli in attesa di scelta','var(--c-match)',3)+qt('duelli','swd','Duelli','Sfida ricevuta da Dario','var(--c-duel)',1)+qt('live','radio','Live Room','Pronta · nessuno connesso','var(--c-live)')+'</div>';
+ var st='<div class="hs">'+[['14','serate insieme'],['9','Match condivisi'],['6 · 5','duelli (1 pari)'],['1.284','messaggi'],[pct(AFFALL)+'%','affinità media']].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('')+'</div>';
+ var tes='<div class="dual d2"><a href="#tessera">'+cardOf(ME,null,'tess-mini')+'</a><a href="#tessera">'+cardOf(PA,null,'tess-mini')+'</a></div>';
+ var fd='<div class="card"><div class="feed">'+[['bolt','Dario ti ha sfidato a un Duello Quiz','2 min fa','var(--c-duel)'],['star','Nuovo Match: Doctor Strange','ieri','var(--c-match)'],['cal','Serata «Black Panther» aggiunta all’Archivio','21 nov','var(--c-arch)']].map(function(x){return '<div><span class="ic" style="color:'+x[3]+'">'+ic(x[0])+'</span><div class="sp"><div>'+x[1]+'</div><div class="tiny mute">'+x[2]+'</div></div></div>'}).join('')+'</div></div>';
+ var b=hubHero()+nx+q+sec('Riepilogo condiviso')+st+sec('Le vostre Tessere','<a class="more" href="#tessera">Apri</a>')+tes+sec('Ultime attività')+fd;
+ return {b:b,a:ctx('<div class="card"><div class="lbl">Affinità media</div><div class="row" style="margin-top:8px">'+ring(AFFALL)+'<div class="sp small mute">Calcolata sulle classifiche condivise. <a class="gold" href="#affinita">Come si calcola</a></div></div></div>')}});
+/* --- Tessera del partner --- */
+var VF=[['vid','Codice VAR-ID','VAR-318204'],['mo','Motto','«Ogni linea temporale ha un’uscita.»'],['xp','XP totali','14.280 XP'],['tit','Titolo equipaggiato','Variante Prima'],['emb','Emblemi e cornice','Cornice oro doppia'],['liv','Livello e rango','LV 32 · Archivista'],['sig','Sigilli e specializzazione','7 sigilli · Archivio'],['vet','Vetrina (6 slot)','6 elementi esposti'],['bad','Badge e trofei','14 badge · 22 trofei'],['est','Personalizzazioni estetiche','Sfondo «Variante Prima»'],['uni','Universo e origine','Terra-616 · Cosenza'],['pref','Preferenze Marvel','Personaggio e universo preferiti']];
+def('tessera',{nav:'insieme',t:'Tessere',s:'Identità TVA effettiva',up:'insieme'},function(){
+ var hide={};if(!S.vis.vid)hide.vid=1;if(!S.vis.mo)hide.mo=1;if(!S.vis.xp)hide.xp=1;
+ var mine='<div class="stack"><div class="tw">'+cardOf(ME,hide)+'</div><div class="card"><div class="lbl">Che cosa vede Dario</div><div class="small mute" style="margin:4px 0 6px">Nessun campo è condiviso prima del tuo consenso. Ogni campo si disattiva quando vuoi; la Tessera resta quella dell’app, non esiste un secondo profilo.</div>'+VF.map(function(f){return tg(S.vis[f[0]],f[1],'vis:'+f[0],S.vis[f[0]]?f[2]:'Nascosto a Dario')}).join('')+'<div class="row wrap" style="margin-top:10px">'+chip('','Mai condivisi: foto locale','lock')+chip('','diario','lock')+chip('','note personali','lock')+'</div></div></div>';
+ var his='<div class="stack"><div class="tw">'+cardOf(PA)+'</div><div class="grid2"><div class="stat"><b>Terra-199999</b><span>Universo di origine</span></div><div class="stat"><b>Custode delle Stagioni</b><span>Titolo equipaggiato</span></div><div class="stat"><b>4 sigilli</b><span>Specializzazione: Cronista</span></div><div class="stat"><b>Spider-Man (Raimi)</b><span>Personaggio preferito</span></div></div><div class="card"><div class="lbl">Vetrina di Dario</div><div class="grid3" style="margin-top:8px">'+['bp','loki','strange'].map(function(k){return poster(k)}).join('')+'</div></div></div>';
+ return {b:seg('t',[['p','Dario'],['m','Come ti vede lui']],'p')+pane('t','p','p',his)+pane('t','m','p',mine),a:ctx()}});
+/* --- Chat --- */
+var CH=[{w:'day',t:'Ieri'},
+{id:1,w:'th',t:'Allora, sabato Endgame? Lo rivedo volentieri sul grande schermo di casa.',ts:'20:41'},
+{id:2,w:'me',t:'Sì! Porto io il popcorn. Ma prima chiudiamo il Match su Loki.',ts:'20:44',q:{f:'Dario',t:'Allora, sabato Endgame? Lo rivedo volentieri…'},st:'read',rx:[{k:'heart',n:1}]},
+{id:3,w:'th',t:'Affare fatto. Alle 20:30?',ts:'20:46',rx:[]},
+{id:4,w:'me',t:'Facciamo alle 21:00, così ceno prima.',ts:'20:47',ed:'20:52',st:'read'},
+{id:5,w:'th',del:1,ts:'20:58'},
+{w:'day',t:'Oggi'},
+{id:6,w:'th',t:'Ho appena visto la scena post-credits di The Marvels. Ne parliamo?',ts:'08:12',rx:[{k:'smile',n:1,mine:1}]},
+{id:7,w:'me',t:'Dopo pranzo. Intanto ti ho mandato una sfida Quiz.',ts:'12:30',st:'read'},
+{id:8,w:'me',t:'Spero ti piaccia la categoria «Multiverso».',ts:'12:31',st:'sent'},
+{id:9,w:'me',t:'Ci sono, rispondo appena torna la rete.',ts:'12:33',st:'queued'},
+{id:10,w:'me',t:'Messaggio non inviato: permesso negato.',ts:'12:34',st:'err'}];
+var RXI={heart:'heart',thumb:'thumb',smile:'smile',flame:'flame'};
+function msgHTML(m){
+ if(m.w==='day')return '<div class="day">'+m.t+'</div>';
+ var cl='m '+m.w+(m.del?' del':'')+(m.st==='err'?' err':'')+(m.st==='queued'?' q0':'')+(S.sel===m.id?' hl':'');
+ var h='<div class="'+cl+'" data-a="msg" data-id="'+m.id+'" tabindex="0" role="button" aria-label="Messaggio di '+(m.w==='me'?'te':'Dario')+', ore '+m.ts+'">';
+ if(m.del)h+='Messaggio eliminato<div class="meta"><span>'+m.ts+'</span></div>';
+ else{if(m.q)h+='<div class="q"><b>'+m.q.f+'</b>'+esc(m.q.t)+'</div>';h+=esc(m.t);
+  if(m.rx&&m.rx.length)h+='<div class="rxr">'+m.rx.map(function(r){return '<span class="rx'+(r.mine?' mine':'')+'">'+ic(RXI[r.k])+r.n+'</span>'}).join('')+'</div>';
+  h+='<div class="meta">'+(m.ed?'<span class="mod">Modificato · inviato '+m.ts+', modificato '+m.ed+'</span>':'<span>'+m.ts+'</span>');
+  if(m.w==='me'){if(m.st==='read')h+='<span class="rd">'+ic('checks')+'</span>';else if(m.st==='sent')h+=ic('check');else if(m.st==='queued')h+=ic('clock')+'<span>In coda</span>';else if(m.st==='err')h+='<span style="color:var(--danger)">'+ic('alert')+'Non inviato</span>'}
+  h+='</div>';if(m.st==='err')h+='<button class="btn sm" style="margin-top:6px" data-a="retry">'+ic('refresh')+'Riprova</button>'}
+ h+='</div>';
+ if(S.sel===m.id&&!m.del)h+='<div class="rxbar" style="align-self:'+(m.w==='me'?'flex-end':'flex-start')+'">'+['heart','thumb','smile','flame'].map(function(k){return '<button data-a="rx" data-k="'+k+'" data-id="'+m.id+'" aria-label="Reagisci con '+k+'">'+ic(k)+'</button>'}).join('')+'<button data-a="rep" data-id="'+m.id+'" aria-label="Rispondi">'+ic('reply')+'</button>'+(m.w==='me'?'<button data-a="edit" data-id="'+m.id+'" aria-label="Modifica">'+ic('edit')+'</button><button data-a="del" data-id="'+m.id+'" aria-label="Elimina">'+ic('trash')+'</button>':'')+'</div>';
+ return h}
+def('chat',{nav:'chat',t:'Chat',s:'Dario Kess · online',root:1},function(){
+ var cap='<div class="card tight row" style="border-color:color-mix(in srgb,var(--amb) 55%,transparent)"><span style="color:var(--amb)">'+ic('alert')+'</span><div class="sp small"><b>Cronologia al 91 %</b> · 18.140 di 20.000 messaggi attivi</div>'+lk('chat-storico','btn sm','Gestisci')+'</div>';
+ var tb='<div class="row">'+'<div class="sp row">'+av(PA,'sm on')+'<div><b>Dario Kess</b><div class="pres"><i></i>Online · letto alle 12:31</div></div></div>'+lk('chat-cerca','ibtn','<svg class="i"><use href="#i-srch"/></svg>',' aria-label="Cerca nella chat"')+'</div>';
+ var rp=S.reply?'<div class="card tight row small"><span class="gold">'+ic('reply')+'</span><div class="sp">Rispondi a: «'+esc((CH.filter(function(x){return x.id===S.reply})[0]||{}).t||'')+'»</div><button class="btn sm g" data-a="canc">Annulla</button></div>':'';
+ var ed=S.edit?'<div class="card tight row small"><span class="gold">'+ic('edit')+'</span><div class="sp">Stai modificando un tuo messaggio. Il testo originale resta visibile come «Modificato».</div><button class="btn sm g" data-a="canc">Annulla</button></div>':'';
+ var cm='<div class="comp"><button class="ibtn" data-a="kb" aria-label="Mostra o nascondi la tastiera simulata">'+ic('kb')+'</button><textarea id="ta" rows="1" placeholder="Scrivi a Dario…" aria-label="Scrivi un messaggio">'+esc(S.draft)+'</textarea><button class="btn p" data-a="send" aria-label="Invia">'+ic('send')+'</button></div>';
+ var aside='<div class="stack"><div class="card"><div class="lbl">Messaggi fissati</div><div class="small" style="margin-top:8px">«Sabato 12, ore 21:00, Endgame.» <span class="mute tiny">— Dario</span></div></div><div class="card"><div class="lbl">Condiviso in chat</div><div class="grid3" style="margin-top:8px">'+['endgame','loki','strange'].map(function(k){return poster(k)}).join('')+'</div></div><div class="card"><div class="lbl">Stato</div><div class="small mute" style="margin-top:6px">Consegna: 1 in coda, 1 non inviato. I messaggi mantengono l’ordine d’invio anche se arrivano fuori sequenza.</div></div></div>';
+ return {b:tb+cap+ed+'<div class="chatwrap" id="cw">'+CH.map(msgHTML).join('')+'</div>'+rp+cm,a:aside}});
+def('chat-cerca',{nav:'chat',t:'Cerca nella chat',s:'Nexus con Dario',up:'chat'},function(){
+ var rs=[['Dario','12 nov','…il Match su <mark>Loki</mark> è stato il mio preferito…'],['Tu','3 nov','Ti consiglio <mark>Loki</mark> stagione 2 prima di Endgame.'],['Dario','28 ott','Per me <mark>Loki</mark> resta il villain migliore.']];
+ return {b:'<div class="card row"><span class="gold">'+ic('srch')+'</span><input aria-label="Cerca" value="Loki" style="flex:1;background:transparent;border:0;min-height:44px"><button class="btn sm g">Cancella</button></div><div class="small mute">3 risultati in 18.140 messaggi (compresi quelli archiviati scaricati)</div><div class="card list">'+rs.map(function(r){return '<div><div class="row"><b>'+r[0]+'</b><span class="mute tiny">'+r[1]+'</span></div><div class="small">'+r[2]+'</div></div>'}).join('')+'</div>',a:ctx()}});
+def('chat-storico',{nav:'chat',t:'Cronologia e archivio',s:'Limite 20.000 messaggi attivi',up:'chat'},function(){
+ var done=S.arch,steps=['Scegli il periodo da archiviare','Esporta l’archivio (file con impronta)','Verifica l’archivio','Libera capacità sul cloud'];
+ var stp=steps.map(function(x,i){return '<div class="'+(i<done?'ok':'')+'"><b>'+(i+1)+'. '+x+'</b><div class="small mute">'+[ 'Es. 1.800 messaggi più vecchi: 3 mar – 30 giu 2026','File .tvachat · SHA-256 3f9a…c41e · 1,2 MB','Il file viene riletto e confrontato con il cloud: 1.800 su 1.800 corrispondono','Solo dopo la verifica: capacità riportata a 16.340 messaggi'][i]+'</div></div>'}).join('');
+ var btn=done<4?bt('p w','data-a="arch"',['Archivia periodo (simulato)','Esporta e calcola impronta (simulato)','Verifica archivio (simulato)','Libera capacità cloud (simulato)'][done]):chip('ok','Capacità liberata dopo verifica','check');
+ var b='<div class="card"><div class="row">'+ring(done<4?.91:.82)+'<div class="sp"><b>18.140 / 20.000 messaggi attivi</b><div class="small mute">Avviso al 90 %. A 20.000 puoi continuare a scrivere dopo aver archiviato: nulla viene cancellato in silenzio.</div></div></div></div><div class="card"><div class="lbl">Procedura guidata</div><div class="tl" style="margin-top:10px">'+stp+'</div>'+btn+'</div><div class="card"><div class="lbl">Garanzie</div><div class="list small"><div>'+ic('shield')+' L’archivio è incluso nel backup generale e si recupera quando vuoi.</div><div>'+ic('shield')+' La capacità cloud si libera solo dopo la verifica dell’archivio.</div><div>'+ic('shield')+' Mai perdita di messaggi né blocco permanente della chat.</div></div></div>';
+ return {b:b,a:ctx()}});
+/* --- Attività --- */
+def('attivita',{nav:'attivita',t:'Attività',s:'Serate, Match, Duelli, Live Room',root:1},function(){
+ function big(h,k,n,d,ac,ik){return '<a class="card" style="display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,'+ac+' 18%,var(--s1)),var(--s1) 70%)" href="#'+h+'"><span class="pw m">'+poster(k)+'</span><div><div class="row"><span style="color:'+ac+'">'+ic(ik)+'</span><h3>'+n+'</h3></div><div class="small mute" style="margin-top:4px">'+d+'</div></div></a>'}
+ return {b:'<div class="stack">'+big('serate','endgame','Serate','Prossima: sabato 12 · 21:00. 2 in calendario.','var(--c-sera)','cal')+big('match','strange','Nexus Match','3 titoli da valutare · 2 Match aperti','var(--c-match)','star')+big('duelli','marvels','Duelli','1 ricevuto · 6–5 nel bilancio (1 pari)','var(--c-duel)','swd')+big('live','loki','TVA Live Room','Stanza privata di coppia, sempre pronta','var(--c-live)','radio')+'</div>',a:ctx()}});
+/* --- Match --- */
+var MT=['strange','bp','eternals','shang','marvels','wanda'];
+function mcard(k){var d=T[k],p=k==='strange';return '<div class="mc">'+poster(k)+'<div class="info"><h3>'+d[0]+'</h3><div class="small mute">'+d[1]+' · '+d[3]+' · '+d[4]+' · '+d[5]+'</div><div class="pt" style="margin:6px 0"><span class="mute">Nessuna scelta</span></div></div><div class="pref" role="group" aria-label="Preferenza per '+esc(d[0])+'"><button data-a="pref" data-t="'+k+'" data-v="v" aria-pressed="false">'+ic('heart')+'Voglio vederlo</button><button data-a="pref" data-t="'+k+'" data-v="f" aria-pressed="false">'+ic('clock')+'Forse</button><button data-a="pref" data-t="'+k+'" data-v="n" aria-pressed="false">'+ic('eyeoff')+'Non ora</button></div></div>'}
+def('match',{nav:'attivita',t:'Nexus Match',s:'Solo le preferenze positive si condividono',up:'attivita'},function(){
+ var deck='<div class="deck" role="list">'+MT.map(mcard).join('')+'</div><div class="small mute ctr">Condiviso con Dario solo «Voglio vederlo». «Forse» e «Non ora» restano sul tuo dispositivo.</div>';
+ var mine='<div class="card list">'+[['bp','Voglio vederlo','Condivisa'],['eternals','Forse','Solo locale · promemoria in-app tra 12 giorni'],['shang','Non ora','Solo locale'],['wanda','Voglio vederlo','Condivisa · in attesa di Dario']].map(function(x){return '<div class="row">'+mini(x[0])+'<div class="sp"><b>'+T[x[0]][0]+'</b><div class="small mute">'+x[2]+'</div></div><button class="btn sm g" data-a="toast" data-m="Preferenza modificabile in ogni momento (simulato)">Modifica</button></div>'}).join('')+'</div><div class="small mute">Il promemoria per i «Forse» arriva dopo 60 giorni nell’app. Nessuna scadenza automatica: la preferenza resta finché non la cambi.</div>';
+ var open='<div class="stack">'+[['strange','Match dal 6 dic','Serata non ancora pianificata'],['guard','Match dal 28 nov','Pianificato: dom 13 dic']].map(function(x){return '<div class="card row">'+'<span class="pw">'+poster(x[0])+'</span><div class="sp"><b>'+T[x[0]][0]+'</b><div class="small mute">'+x[1]+'</div><div style="margin-top:6px">'+lk('serata-nuova','btn sm p',x[2].indexOf('Pianif')===0?'Vedi serata':'Pianifica una serata')+'</div></div></div>'}).join('')+'</div>';
+ var b=seg('mt',[['s','Scopri'],['p','Le mie preferenze'],['o','Match aperti']],'s')+pane('mt','s','s',deck)+pane('mt','p','s',mine)+pane('mt','o','s',open);
+ return {b:b,a:'<div class="stack"><div class="card"><div class="lbl">Match aperti</div>'+open+'</div></div>'}});
+def('match-celebra',{nav:'attivita',t:'È un Match!',s:'Doctor Strange',up:'match'},function(){
+ var r='',i;for(i=0;i<16;i++){var a=i/16*Math.PI*2;r+='<line x1="200" y1="150" x2="'+(200+300*Math.cos(a)).toFixed(0)+'" y2="'+(150+300*Math.sin(a)).toFixed(0)+'" stroke="#b48ae0" stroke-opacity="'+(i%2?.18:.35)+'" stroke-width="'+(i%2?6:12)+'"/>'}
+ return {b:'<div class="celeb"><svg class="rays" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+r+'</svg><div style="position:relative"><div class="lbl" style="color:#d9c0ff">Nexus Match</div><h2 style="font-size:2rem;margin:6px 0;color:#fff">È un Match!</h2><p class="small" style="color:#e6d9f7">Tu e Dario volete vedere lo stesso titolo.</p><div class="row" style="justify-content:center;gap:14px;margin:14px 0">'+av(ME)+'<span class="pw l">'+poster('strange')+'</span>'+av(PA)+'</div><div class="row wrap" style="justify-content:center">'+lk('serata-nuova','btn p','Pianifica la serata')+lk('match','btn','Più tardi')+'</div></div></div>',a:ctx()}});
+/* --- Serate --- */
+def('serate',{nav:'attivita',t:'Serate',s:'Calendario condiviso',up:'attivita'},function(){
+ var evs={12:'ev',19:'ev',27:'ev',4:'past',21:'past'},c='';['L','M','M','G','V','S','D'].forEach(function(x){c+='<div class="hd">'+x+'</div>'});c+='<div class="d off"></div>';
+ for(var d=1;d<=31;d++)c+='<div class="d '+(evs[d]||'')+(d===9?' today':'')+'" aria-label="'+d+' dicembre'+(evs[d]?(evs[d]==='ev'?', serata in programma':', serata conclusa'):'')+'">'+d+(evs[d]?'<i></i>':'')+'</div>';
+ var nx='<div class="card next"><span>'+poster('endgame')+'</span><div style="display:flex;flex-direction:column;justify-content:center;gap:6px"><div class="lbl" style="color:var(--c-sera)">Prossima</div><h3>Avengers: Endgame</h3><div class="small mute">sab 12 dic · 21:00</div><div class="row wrap">'+chip('ok','Confermata da entrambi','checks')+'</div>'+lk('serata-dettaglio','btn sm p','Dettagli')+'</div></div>';
+ var up='<div class="card list">'+[['sab 19 dic · 20:30','guard','In attesa di Dario'],['dom 27 dic · 21:00','iw','Confermata da te']].map(function(x){return '<div class="row">'+mini(x[1])+'<div class="sp"><b>'+T[x[1]][0]+'</b><div class="small mute">'+x[0]+'</div></div>'+chip('am',x[2])+'</div>'}).join('')+'</div>';
+ var hi='<div class="card list">'+[['strange','4 dic · Doctor Strange','Vista insieme'],['bp','21 nov · Black Panther','Vista insieme'],['wanda','8 nov · WandaVision ep. 1–3','3 episodi']].map(function(x){return '<div class="row">'+mini(x[0])+'<div class="sp"><b>'+x[1]+'</b><div class="small mute">'+x[2]+'</div></div>'+lk('archivio-dettaglio','btn sm g','Ricordo')+'</div>'}).join('')+'</div>';
+ return {b:nx+'<div class="card"><div class="row"><h3 class="sp">Dicembre 2026</h3>'+lk('serata-nuova','btn p sm',ic('plus')+'Pianifica')+'</div><div class="cal" style="margin-top:10px">'+c+'</div></div>'+sec('In programma')+up+sec('Storico')+hi,a:ctx()}});
+def('serata-nuova',{nav:'attivita',t:'Pianifica una serata',s:'Da Timeline MCU',up:'serate'},function(){
+ var tt=['strange','shang','loki'].map(function(k){return '<button class="opt" data-a="pick" data-k="'+k+'" aria-pressed="false">'+mini(k)+'<div class="sp"><b>'+T[k][0]+'</b><div class="small mute">'+T[k][1]+' · '+T[k][3]+' · '+T[k][5]+'</div></div><span class="ck" aria-checked="false">'+ic('check')+'</span></button>'}).join('');
+ var eps=[1,2,3,4,5,6].map(function(n){return '<button class="ep" data-a="ep" role="checkbox" aria-checked="'+(n<4?'true':'false')+'"><span class="ck" aria-checked="'+(n<4?'true':'false')+'">'+ic('check')+'</span><div class="sp"><b>Ep. '+n+' · '+['Glorioso scopo','Variante','Il Soggetto','La Rinascita','Gli Eroi','Il Giorno'][n-1]+'</b><div class="small mute">42 min</div></div></button>'}).join('');
+ var dt=['sab 12 · 21:00','dom 13 · 20:30','sab 19 · 20:30'].map(function(x,i){return '<button class="chip'+(i?'':' g')+'" style="min-height:44px;padding:0 14px" data-a="date" aria-pressed="'+(i?'false':'true')+'">'+x+'</button>'}).join('');
+ var b='<div class="steps" aria-label="Passi: titolo, data, riepilogo"><i class="on"></i><i class="on"></i><i></i></div>'+seg('sn',[['f','Film'],['s','Serie'],['e','Episodi']],'f')+pane('sn','f','f','<div class="stack">'+tt+'</div><div class="small mute">Titoli letti dalla Timeline dell’app (qui: segnaposto).</div>')+pane('sn','s','f','<div class="small mute">Scegli una serie per pianificare più episodi.</div>')+pane('sn','e','f','<div class="card"><b>Loki · Stagione 1</b><div style="margin-top:6px">'+eps+'</div></div>')+'<div class="card"><div class="lbl">Quando</div><div class="row wrap" style="margin-top:8px">'+dt+'</div></div><div class="card row"><div class="sp"><b>Partecipanti</b><div class="small mute">Dario riceve la proposta e conferma.</div></div>'+av(ME,'xs')+av(PA,'xs')+'</div>'+bt('p w','data-a="toast" data-m="Serata creata (simulato). Dario riceve la proposta."',ic('check')+'Crea la serata')+'<div class="small mute ctr">In modifica: la stessa schermata con «Salva modifiche» e «Annulla serata».</div>';
+ return {b:b,a:ctx()}});
+def('serata-dettaglio',{nav:'attivita',t:'Avengers: Endgame',s:'Sabato 12 dicembre · 21:00',up:'serate'},function(){
+ return {b:'<div class="card next"><span>'+poster('endgame')+'</span><div style="display:flex;flex-direction:column;justify-content:center;gap:6px"><div class="lbl" style="color:var(--c-sera)">Fase 3 · 2019 · 3 h 1</div><h3>Avengers: Endgame</h3><div class="small mute">Terza visione insieme di un film MCU quest’anno.</div></div></div><div class="card"><div class="lbl">Partecipanti</div><div class="list"><div class="row">'+av(ME,'sm')+'<b class="sp">Tu</b>'+chip('ok','Confermata','check')+'</div><div class="row">'+av(PA,'sm')+'<b class="sp">Dario</b>'+chip('ok','Confermato','check')+'</div></div></div><div class="grid2">'+lk('serata-nuova','btn w','Modifica')+bt('d w','data-a="toast" data-m="Serata annullata (simulato). Dario riceve l’avviso."','Annulla serata')+'</div>'+lk('live','btn p w','Apri la Live Room')+lk('archivio-dettaglio','btn w','Aggiungi un ricordo all’Archivio'),a:ctx()}});
+/* --- Duelli --- */
+function engLbl(){return '<div class="small mute ctr">Domande dal motore Quiz Marvel 2.0 (invariato): qui si presenta solo la sfida.</div>'}
+def('duelli',{nav:'attivita',t:'Duelli',s:'Quiz a due, asincroni o in tempo reale',up:'attivita'},function(){
+ var rc='<div class="card" style="border-color:color-mix(in srgb,var(--c-duel) 55%,transparent)"><div class="row"><span style="color:var(--c-duel)">'+ic('bolt')+'</span><b class="sp">Dario ti ha sfidato</b><span class="tiny mute">2 min fa</span></div><div class="small mute" style="margin:4px 0 10px">Categoria Multiverso · 10 domande · asincrono: rispondi quando vuoi.</div><div class="row">'+lk('duello-vs','btn p sm','Accetta e prepara')+bt('sm g','data-a="toast" data-m="Sfida rimandata (simulato)"','Più tardi')+'</div></div>';
+ var md='<div class="stack"><button class="mode" data-a="mode" aria-pressed="true"><span style="color:var(--c-duel)">'+ic('clock')+'</span><div><b>Asincrono</b><div class="small mute">Ognuno risponde quando può; il risultato arriva a entrambi.</div></div></button><button class="mode" data-a="mode" aria-pressed="false"><span style="color:var(--c-duel)">'+ic('bolt')+'</span><div><b>Tempo reale</b><div class="small mute">Entrambi online: domande contemporanee e progressi visibili.</div></div></button></div>'+lk('duello-vs','btn p w','Sfida Dario');
+ var sn='<div class="card list">'+[['Tu','Dario','Multiverso','8–6','V'],['Dario','Tu','Fase 2','7–7','P'],['Tu','Dario','Ranghi TVA','5–9','S']].map(function(x){return '<div class="row"><b class="sp">'+x[0]+' vs '+x[1]+'</b><span class="small mute">'+x[2]+'</span><b>'+x[3]+'</b>'+chip(x[4]==='V'?'ok':x[4]==='S'?'bad':'',x[4]==='V'?'Vinto':x[4]==='S'?'Perso':'Pari')+'</div>'}).join('')+'</div>';
+ var b=seg('du',[['r','Ricevute'],['n','Nuova sfida'],['s','Storico']],'r')+pane('du','r','r',rc+'<div class="card list small"><div class="row">'+ic('clock')+'<span class="sp">Inviata a Dario: «Fase 2» — in attesa</span></div></div>')+pane('du','n','r',md)+pane('du','s','r',sn)+engLbl();
+ return {b:b,a:'<div class="stack"><div class="card"><div class="lbl">Bilancio</div><div class="res" style="margin-top:10px"><div class="ctr"><div class="n gold">6</div><div class="small">Tu</div></div><div class="ctr mute">1 pari</div><div class="ctr"><div class="n">5</div><div class="small">Dario</div></div></div></div>'+ctx().replace('<div class="stack">','').replace(/<\/div>$/,'')+'</div>'}});
+def('duello-vs',{nav:'attivita',t:'Duello',s:'Multiverso · 10 domande',up:'duelli'},function(){
+ return {b:'<div class="vs"><div class="half l"></div><div class="half r"></div><div class="in"><div class="pl">'+av(ME)+'<b>'+ME.n.split(' ')[0]+'</b><small>'+ME.t+' · LV '+ME.lv+'</small></div><div class="vt" aria-label="contro">VS</div><div class="pl">'+av(PA)+'<b>'+PA.n.split(' ')[0]+'</b><small>'+PA.t+' · LV '+PA.lv+'</small></div></div></div><div class="card"><div class="grid2"><div><div class="lbl">Modalità</div><b>Asincrono</b></div><div><div class="lbl">Categoria</div><b>Multiverso</b></div><div><div class="lbl">Domande</div><b>10 · 20 s ciascuna</b></div><div><div class="lbl">Spoiler</div><b>Moderato</b></div></div></div>'+lk('duello-corso','btn p w','Inizia il duello')+engLbl(),a:ctx()}});
+def('duello-corso',{nav:'attivita',t:'Duello in corso',s:'Domanda 4 di 10',up:'duello-vs'},function(){
+ var op=['Terra-616','Terra-199999','Terra-838','Terra-1610'];
+ return {b:'<div class="card"><div class="row"><span class="small mute">Tu</span><div class="bar sp"><i style="width:30%"></i></div><b>3/10</b></div><div class="row" style="margin-top:8px"><span class="small mute">Dario</span><div class="bar sp"><i style="width:60%;background:linear-gradient(90deg,#4fb0ff,#9fe6ff)"></i></div><b>6/10</b></div><div class="small mute" style="margin-top:8px">Modalità asincrona: Dario ha già risposto, il suo punteggio resta nascosto fino alla fine.</div></div><div class="card"><div class="row"><span class="lbl">Domanda 4</span><span class="sp"></span>'+chip('am','14 s','clock')+'</div><h3 style="margin:10px 0">In quale universo vive il Doctor Strange del Sacro Ordine di «Multiverse of Madness»?</h3><div class="stack">'+op.map(function(o,i){return '<button class="opt'+(i===0?' sel':'')+'" data-a="opt" aria-pressed="'+(i===0?'true':'false')+'"><span class="ck" aria-checked="'+(i===0?'true':'false')+'">'+ic('check')+'</span><b>'+o+'</b></button>'}).join('')+'</div></div>'+lk('duello-risultato','btn p w','Conferma risposta')+engLbl(),a:ctx()}});
+def('duello-risultato',{nav:'attivita',t:'Risultato',s:'Multiverso · 10 domande',up:'duelli'},function(){
+ var cm=[['Multiverso',4,3],['Fase 2',3,4],['Eroi',2,2]];
+ return {b:'<div class="card"><div class="lbl ctr">Vittoria</div><div class="res" style="margin-top:10px"><div class="ctr">'+av(ME)+'<div class="n gold">9</div></div><div class="ctr mute">—</div><div class="ctr">'+av(PA)+'<div class="n">7</div></div></div><div class="ctr" style="margin-top:8px">'+chip('ok','Bilancio: 7 vinti · 5 persi · 1 pari','trophy')+'</div></div><div class="card"><div class="lbl">Per categoria</div><div class="stack" style="margin-top:8px">'+cm.map(function(x){return '<div class="cmp"><div class="b"><i style="width:'+(x[1]*25)+'%;background:var(--gold);margin-left:auto"></i></div><b class="ctr small">'+x[0]+'</b><div class="b"><i style="width:'+(x[2]*25)+'%;background:#7db7ff"></i></div></div>'}).join('')+'</div></div><div class="grid2">'+lk('duello-vs','btn p','Rivincita')+lk('duelli','btn','Storico')+'</div>'+engLbl(),a:ctx()}});
+/* --- Live Room --- */
+def('live',{nav:'attivita',t:'TVA Live Room',s:'Stanza privata del Nexus',up:'attivita'},function(){
+ return {b:'<div class="room"><div class="scan"></div><div style="position:relative"><div class="row"><span style="color:var(--c-live)">'+ic('radio')+'</span><h3 class="sp">Sessione: Quiz lampo</h3>'+chip('ok','In corso','bolt')+'</div><div class="row" style="justify-content:center;gap:18px;margin:16px 0"><div class="ctr">'+av(ME,'on')+'<div class="small">Tu</div><div class="pres"><i></i>Presente</div></div><div class="ctr mute tiny">Nexus<br>connesso</div><div class="ctr">'+av(PA,'on')+'<div class="small">Dario</div><div class="pres"><i></i>Presente</div></div></div><div class="pod"><div class="stp"><div class="lbl">Tu</div><b style="font:800 1.8rem var(--serif)">480</b><div class="tiny mute">3 risposte esatte di fila</div></div><div class="stp" style="opacity:.9"><div class="lbl">Dario</div><b style="font:800 1.8rem var(--serif)">420</b><div class="tiny mute">–60 dal primo</div></div></div></div></div><div class="card"><div class="lbl">Attività condivisa</div><div class="feed" style="margin-top:6px">'+[['bolt','Dario ha risposto correttamente (Q6)','adesso'],['star','Tu hai chiuso il round 2 con +120','1 min fa'],['radio','Dario si è connesso','3 min fa']].map(function(x){return '<div><span style="color:var(--c-live)">'+ic(x[0])+'</span><div class="sp">'+x[1]+'</div><span class="tiny mute">'+x[2]+'</span></div>'}).join('')+'</div></div><div class="grid2">'+bt('p','data-a="toast" data-m="Sessione avviata (simulato)"','Nuova sessione')+bt('','data-a="toast" data-m="Sei uscito dalla stanza (simulato)"','Esci dalla stanza')+'</div><div class="small mute ctr">La Live Room è una sessione condivisa dal vivo; il Duello è una sfida singola, anche asincrona.</div>',a:ctx()}});
+/* --- Rankings --- */
+var TC={S:'#E3C79B',A:'#F59A23',B:'#7db7ff',C:'#9aa0aa'};
+function tierHTML(t,other,lab){return '<div class="lbl" style="margin:8px 0 6px">'+lab+'</div>'+['S','A','B','C'].map(function(k){return '<div class="tier"><b style="background:'+TC[k]+'">'+k+'</b><div>'+(t[k].length?t[k].map(function(x){var co=other[k].indexOf(x)>=0||flat(other).indexOf(x)>=0;return '<span class="tpost'+(co?' co':'')+'">'+mini(x)+T[x][0].split(':')[0].slice(0,16)+'</span>'}).join(''):'<span class="small mute">—</span>')+'</div></div>'}).join('')}
+function topSbs(r){var A=r.A,B=r.B;return '<div class="sbs"><div class="lbl ctr">Tu</div><div></div><div class="lbl ctr">Dario</div></div>'+A.map(function(k,i){var j=B?B.indexOf(k):-1,d=j<0?null:i-j,bk=B&&B[i];return '<div class="sbs" style="margin-top:6px"><div class="rk'+(j>=0?' co':'')+'"><span class="no">'+(i+1)+'</span>'+mini(k)+'<span class="nm">'+T[k][0]+'</span></div><div class="dl '+(d===null?'eq':d===0?'eq':d>0?'up':'dn')+'" aria-label="'+(d===null?'solo tuo':d===0?'stessa posizione':'differenza '+Math.abs(d))+'">'+(d===null?'·':d===0?'=':(d>0?'+':'−')+Math.abs(d))+'</div>'+(bk?'<div class="rk'+(B.indexOf(bk)>=0&&A.indexOf(bk)>=0?' co':' un')+'"><span class="no">'+(i+1)+'</span>'+mini(bk)+'<span class="nm">'+T[bk][0]+'</span></div>':'<div class="rk un mute small">—</div>')+'</div>'}).join('')}
+def('rankings',{nav:'rankings',t:'Rankings',s:'Le vostre classifiche a confronto',root:1},function(){
+ var k=S.aff,r=RK[k],a=AFF[k];
+ var pod='<div class="podium">'+[1,0,2].map(function(i){var kk=RK.film.A[i];return '<div class="pp"><span class="pw m">'+poster(kk)+'</span><b>'+T[kk][0].split(':')[0]+'</b><div class="base" style="height:'+(i===0?62:i===1?44:30)+'px;background:linear-gradient(180deg,'+['#E3C79B','#c9ced6','#c98d5a'][i]+',#7a5a30)">'+(i+1)+'</div></div>'}).join('')+'</div>';
+ function det(kk){var rr=RK[kk],aa=AFF[kk],body=rr.kind==='tier'?tierHTML(rr.A,rr.B,'Tu')+tierHTML(rr.B,rr.A,'Dario'):(rr.B?topSbs(rr):'<div class="empty"><div class="eb">'+illu('star').replace('class="eb" ','class="eb" ')+'</div><h3>Dario non la condivide</h3><p class="small mute">La sua classifica «'+rr.n+'» è privata. Non è incompatibilità: semplicemente non c’è nulla da confrontare.</p></div>');
+  var af=aa.ok?'<div class="card row">'+ring(aa.score,'ringm')+'<div class="sp"><b>Affinità '+pct(aa.score)+'%</b><div class="small mute">'+aa.n+' titoli in comune su '+aa.uni+' · '+lk('affinita','gold','dettaglio del calcolo')+'</div></div></div>':'<div class="card row"><span class="gold">'+ic('alert')+'</span><div class="sp small"><b>Non confrontabile</b><br>'+aa.why+'.</div></div>';
+  return '<div class="stack"><div class="card"><div class="row"><h3 class="sp">'+rr.n+'</h3>'+chip('','Tu '+(rr.kind==='tier'?flat(rr.A).length:rr.A.length)+' · Dario '+(rr.B?(rr.kind==='tier'?flat(rr.B).length:rr.B.length):'—'))+'</div>'+body+'</div>'+af+'</div>'}
+ var tabs=seg('rk',[['film','Film'],['serie','Serie'],['eroi','Eroi'],['mini','Villain']],k);
+ var panes=['film','serie','eroi','mini'].map(function(kk){return pane('rk',kk,k,det(kk))}).join('');
+ var sh='<div class="card"><div class="lbl">Condivisione selettiva</div>'+tg(1,'Top 8 film Fase 1–3','','Visibile a Dario')+tg(1,'Tier List serie Disney+','','Visibile a Dario')+tg(0,'Top eroi preferiti','','Non condivisa')+tg(1,'Top 3 villain','','Visibile a Dario')+'</div>';
+ return {b:'<div class="card"><div class="row"><div class="sp"><div class="lbl">Affinità media</div><h3>Siete in sintonia</h3><div class="small mute">Media delle categorie confrontabili.</div></div>'+ring(AFFALL)+'</div></div>'+tabs+panes+sec('Podio — Top film')+'<div class="card">'+pod+'</div>',a:'<div class="stack">'+sh+'<div class="card"><div class="lbl">Affinità per categoria</div><div class="list small">'+['film','serie','eroi','mini'].map(function(kk){var aa=AFF[kk];return '<div class="row"><span class="sp">'+RK[kk].n+'</span>'+(aa.ok?'<b class="gold" data-aff="'+kk+'">'+pct(aa.score)+'%</b>':'<span class="mute">non confrontabile</span>')+'</div>'}).join('')+'</div></div></div>'}});
+def('affinita',{nav:'rankings',t:'Come si calcola',s:'Affinità delle classifiche',up:'rankings'},function(){
+ var rows=['film','serie'].map(function(kk){var a=AFF[kk],r=RK[kk];return '<div class="card"><div class="row"><h3 class="sp">'+r.n+'</h3><b class="gold" style="font-size:1.4rem" data-aff="'+kk+'">'+pct(a.score)+'%</b></div><div class="list small">'+
+  '<div class="row"><span class="sp">Sovrapposizione = comuni ÷ unione</span><b>'+a.n+' ÷ '+a.uni+' = '+a.comp.ov.toFixed(3)+'</b></div>'+
+  '<div class="row"><span class="sp">Posizioni (Spearman, ρ+1)/2</span><b>Σd² = '+a.sumd2+' · ρ = '+a.rho.toFixed(3)+' → '+a.comp.pos.toFixed(3)+'</b></div>'+
+  (a.comp.tier!==undefined?'<div class="row"><span class="sp">Fasce Tier (uguale 1 · adiacente 0,5)</span><b>'+a.comp.tier.toFixed(3)+'</b></div>':'<div class="row"><span class="sp">Fasce Tier</span><span class="mute">non applicabili: pesi ripartiti</span></div>')+
+  '<div class="row"><span class="sp">Pesi effettivi</span><b>'+pct(a.w.ov)+' / '+pct(a.w.pos)+' / '+pct(a.w.tier)+'</b></div></div></div>'}).join('');
+ var ed='<div class="card"><div class="lbl">Regole e casi limite</div><div class="list small"><div>Pesi di base: 40 % sovrapposizione, 40 % posizioni, 20 % fasce Tier.</div><div>Se una componente non è confrontabile i pesi restano proporzionali (es. 40/40 → 50/50).</div><div>Servono almeno 3 elementi per classifica e 3 titoli in comune per le componenti di posizione.</div><div>L’assenza di dati non è incompatibilità: la classifica è «non confrontabile», non 0 %.</div><div>Affinità media = media semplice delle categorie confrontabili: '+pct(AFFALL)+'% con questi dati dimostrativi.</div></div></div>';
+ return {b:rows+ed,a:ctx()}});
+/* --- Archivio --- */
+function memCard(k,t,sub,kind,pin){return '<a class="mem" data-kind="'+kind+'" href="#archivio-dettaglio"><div class="pt2">'+poster(k)+(pin?'<span class="pin">'+ic('pin')+'</span>':'')+'</div><div class="tx"><b>'+t+'</b><span class="tiny mute">'+sub+'</span></div></a>'}
+def('archivio',{nav:'archivio',t:'Archivio',s:'Ricordi, Match, Duelli, raccolte',root:1},function(){
+ var fl=[['all','Tutto'],['serata','Serate'],['match','Match'],['duello','Duelli'],['pin','Fissati'],['coll','Raccolte']];
+ var items=[['strange','Doctor Strange','Serata · 4 dic','serata',1],['bp','Black Panther','Serata · 21 nov','serata',0],['marvels','The Marvels','Match · 29 nov','match',0],['loki','Quiz «Multiverso»','Duello · 6 dic · 9–7','duello',1],['wanda','WandaVision','Serata · 8 nov','serata',0],['eternals','Eternals','Match · 14 nov','match',0]];
+ var gr='<div class="grid2" id="memg">'+items.map(function(x){return memCard(x[0],x[1],x[2],x[3],x[4]).replace('data-kind="'+x[3]+'"','data-kind="'+x[3]+(x[4]?' pin':'')+'"')}).join('')+'</div>';
+ var cl='<div class="stack">'+[['Maratona Fase 3',['endgame','iw','bp'],'12 titoli · condivisa con Dario'],['Da rivedere in inverno',['shang','eternals'],'5 titoli · solo tua'],['Serate perfette',['strange','guard','rag'],'7 ricordi · condivisa']].map(function(c){return '<a class="coll" href="#archivio-dettaglio"><div class="stk">'+c[1].map(function(k,i){return '<span style="left:'+(i*14)+'px;transform:rotate('+(i*5-5)+'deg)">'+poster(k)+'</span>'}).join('')+'</div><div class="sp"><b>'+c[0]+'</b><div class="small mute">'+c[2]+'</div></div>'+ic('link').replace('<svg','<svg style="opacity:0"')+'</a>'}).join('')+'</div>';
+ var b=seg('ar',fl,'all')+'<div id="arlist">'+gr+'</div>'+sec('Raccolte personalizzate',bt('sm','data-a="toast" data-m="Nuova raccolta creata (simulato)"',ic('plus')+'Nuova'))+cl;
+ return {b:b,a:'<div class="stack"><div class="card"><div class="lbl">Archivio condiviso</div><div class="grid2" style="margin-top:8px"><div class="stat"><b>14</b><span>serate</span></div><div class="stat"><b>9</b><span>Match</span></div><div class="stat"><b>12</b><span>duelli</span></div><div class="stat"><b>3</b><span>raccolte</span></div></div></div><div class="card"><div class="lbl">Cronologia chat archiviata</div><div class="small mute" style="margin:6px 0 10px">1.800 messaggi archiviati e recuperabili.</div>'+lk('chat-storico','btn sm w','Gestisci cronologia')+'</div></div>'}});
+def('archivio-dettaglio',{nav:'archivio',t:'Doctor Strange',s:'Serata del 4 dicembre',up:'archivio'},function(){
+ return {b:'<div class="card next"><span>'+poster('strange')+'</span><div style="display:flex;flex-direction:column;justify-content:center;gap:6px"><div class="lbl" style="color:var(--c-arch)">Ricordo fissato</div><h3>Doctor Strange</h3><div class="small mute">Venerdì 4 dicembre · 21:00 · Vista insieme</div><div class="row wrap">'+chip('g','Fissato','pin')+chip('','Raccolta: Serate perfette','folder')+'</div></div></div><div class="card"><div class="lbl">Note condivise</div><p style="margin:8px 0 0;font-family:var(--serif);font-style:italic">«Il multiverso è un posto affollato. Alle 22:40 Dario ha detto: “Sapevo che Mordo avrebbe scelto così”.»</p></div><div class="card"><div class="lbl">Partecipanti</div><div class="row" style="margin-top:8px">'+av(ME,'sm')+av(PA,'sm')+'<div class="sp small mute">Voto condiviso: 4,5 / 5</div></div></div><div class="grid2">'+bt('','data-a="toast" data-m="Ricordo modificato (simulato)"',ic('edit')+'Modifica')+bt('','data-a="toast" data-m="Aggiunto a una raccolta (simulato)"',ic('folder')+'Aggiungi a raccolta')+'</div>',a:ctx()}});
+/* --- Comunicazioni --- */
+def('comunicazioni',{nav:'insieme',t:'Comunicazioni',s:'3 da leggere',up:'insieme'},function(){
+ var n=[['bolt','Sfida ricevuta','Dario ti ha sfidato: Multiverso, 10 domande.','duello-vs','var(--c-duel)',1],['star','Nuovo Match','Tu e Dario volete vedere Doctor Strange.','match-celebra','var(--c-match)',1],['clock','Promemoria Match','Hai 1 «Forse» da 60 giorni: vuoi ricontrollarlo?','match','var(--c-match)',1],['alert','Cronologia al 91 %','Archivia i messaggi più vecchi per continuare senza interruzioni.','chat-storico','var(--amb)',0],['cloud','Sincronizzazione','2 messaggi in coda: partiranno al ritorno della rete.','stati','var(--c-chat)',0]];
+ return {b:'<div class="stack">'+n.map(function(x){return '<a class="card row" href="#'+x[3]+'" style="align-items:flex-start"><span style="color:'+x[4]+'">'+ic(x[0])+'</span><div class="sp"><div class="row"><b class="sp">'+x[1]+'</b>'+(x[5]?'<i class="dot" style="position:static">•</i>':'')+'</div><div class="small mute">'+x[2]+'</div></div></a>'}).join('')+'</div>',a:ctx()}});
+/* --- Impostazioni --- */
+def('impostazioni',{nav:'insieme',t:'Impostazioni',s:'Friends',up:'insieme'},function(){
+ var th=seg('th',[['dark','Scuro'],['light','Chiaro'],['auto','Automatico']],TH).replace(/data-a="tab" data-g="th"/g,'data-a="theme"');
+ function L(h,i,t,d){return '<a class="row" style="padding:12px 0;border-bottom:1px solid var(--line);min-height:56px" href="#'+h+'">'+ic(i)+'<div class="sp"><b>'+t+'</b><div class="small mute">'+d+'</div></div>'+ic('back').replace('<svg','<svg style="transform:rotate(180deg)"')+'</a>'}
+ return {b:'<div class="card"><div class="lbl">Aspetto</div><div style="margin-top:8px">'+th+'</div><div class="small mute" style="margin-top:8px">Predefinito: scuro, anche se il dispositivo è in modalità chiara. Scelta salvata solo su questo dispositivo.</div></div><div class="card"><div class="lbl">Legame e privacy</div>'+L('tessera','eye','Che cosa vede Dario','12 campi della Tessera, ognuno disattivabile')+L('legame','link','Il legame Nexus','Uscita, blocco, riattivazione, eliminazione')+L('backup','down','Backup e recupero','Non riattiva accessi revocati')+L('account','user','Account','E-mail verificata')+'</div><div class="card"><div class="lbl">Notifiche nell’app</div>'+tg(1,'Messaggi e reazioni','')+tg(1,'Serate e promemoria','')+tg(1,'Sfide e Match','')+tg(0,'Promemoria dei «Forse»','','Dopo 60 giorni')+'</div><details class="card"><summary style="min-height:44px;display:flex;align-items:center;font-weight:700">Informazioni tecniche</summary><div class="list small mute"><div>Progetto: tva-friends-test (separato dalla produzione)</div><div>Firebase SDK: copia locale 10.13.0 · integrità verificata</div><div>Regole: pairs, userPairs, invites (proposte, da verificare con emulatore)</div><div>Animazioni: rispetta «Riduci movimento» del sistema</div></div></details>',a:ctx()}});
+/* --- Legame: uscita / blocco / riattivazione / eliminazione --- */
+def('legame',{nav:'insieme',t:'Il legame Nexus',s:S.closed?'Chiuso · riattivabile':'Attivo dal 3 marzo 2026',up:'impostazioni'},function(){
+ function zone(ic1,t,d,cons,btn,cls){return '<div class="zone '+(cls||'')+'"><div class="zh"><span class="zi">'+ic(ic1)+'</span><h3>'+t+'</h3></div><p class="small" style="margin:0 0 6px">'+d+'</p><ul class="small mute" style="margin:0 0 10px;padding-left:18px">'+cons.map(function(c){return '<li>'+c+'</li>'}).join('')+'</ul>'+btn+'</div>'}
+ var st='<div class="card row"><span class="chip '+(S.closed?'am':'ok')+'">'+(S.closed?'Legame chiuso':'Legame attivo')+'</span><div class="sp small mute">'+(S.closed?'Accessi cloud revocati. Lo storico condiviso è ancora recuperabile.':'Due Varianti collegate. Massimo due membri.')+'</div></div>';
+ var u=zone('out','Esci dal Nexus','Chiude il legame. Non è definitivo.',['Gli accessi cloud di entrambi vengono revocati subito','Nessun nuovo messaggio, sfida o serata','Si può riattivare solo con il consenso esplicito di entrambi'],S.closed?'<span class="chip">Già chiuso</span>':bt('w','data-a="close"','Esci dal Nexus (simulato)'));
+ var bl=zone('ban','Blocca Dario','Impedisce qualsiasi contatto e qualsiasi riattivazione.',['Finché il blocco è attivo la riattivazione non è possibile','Puoi sbloccare Dario in ogni momento','Non cancella lo storico'],bt('w d','data-a="toast" data-m="Blocco applicato (simulato)"','Blocca (simulato)'));
+ var ri=zone('refresh','Riattiva il legame',S.closed?'Ripristina il Nexus tra le stesse due identità.':'Disponibile solo quando il legame è chiuso.',['Serve il consenso esplicito di entrambi, ogni volta','Nuova autorizzazione cloud: mai automatica, mai da un backup','Riattivazione impossibile con un blocco attivo'],S.closed?lk('riattiva','btn p w','Avvia la riattivazione'):'<button class="btn w" disabled>Non disponibile: il legame è attivo</button>');
+ var el=zone('trash','Elimina definitivamente','Rimuove dal cloud i dati condivisi del Nexus.',['Operazione irreversibile per il cloud','Il tuo backup locale non viene toccato','Un nuovo partner non vedrà mai lo storico precedente'],bt('w d','data-a="toast" data-m="Serve una conferma con parola di sicurezza (simulato)"','Elimina (simulato)'),'dng');
+ return {b:st+'<div class="dual">'+u+bl+ri+el+'</div>',a:ctx()}});
+def('riattiva',{nav:'insieme',t:'Riattiva il Nexus',s:'Consenso di entrambi',up:'legame'},function(){
+ var n=S.riat,rows=[['Richiesta inviata a Dario','Tu hai chiesto di riattivare il legame.'],['Consenso esplicito di Dario','Dario deve confermare. Senza il suo sì non succede nulla.'],['Tuo consenso finale','Riconferma da parte tua, perché la riattivazione non è mai automatica.'],['Nuova autorizzazione cloud','Viene creata una nuova autorizzazione per le stesse due identità.'],['Storico condiviso','Recupero della cronologia ancora disponibile.']];
+ var stp=rows.map(function(r,i){return '<div class="'+(i<n?'ok':'')+'"><b>'+(i+1)+'. '+r[0]+'</b><div class="small mute">'+r[1]+'</div></div>'}).join('');
+ return {b:'<div class="card"><div class="steps" style="margin-bottom:12px">'+rows.map(function(_,i){return '<i class="'+(i<n?'on':'')+'"></i>'}).join('')+'</div><div class="tl">'+stp+'</div>'+(n<5?bt('p w','data-a="riat"','Avanza al passo successivo (simulato)'):'<div class="stack">'+chip('ok','Nexus riattivato tra le stesse due identità','check')+lk('insieme','btn p w','Torna a Insieme')+'</div>')+'</div><div class="card"><div class="lbl">Regole</div><div class="list small"><div>'+ic('shield')+' Mai automatica: né da un backup né da un ripristino.</div><div>'+ic('shield')+' Mai con un blocco attivo.</div><div>'+ic('shield')+' Nessun accesso allo storico a un nuovo partner.</div><div>'+ic('shield')+' Lo storico condiviso si recupera solo se è ancora disponibile.</div></div></div>',a:ctx()}});
+/* --- Backup, account, invito, accetta, recupero --- */
+def('backup',{nav:'insieme',t:'Backup e recupero',s:'Backup generale dell’app',up:'impostazioni'},function(){
+ return {b:'<div class="card"><div class="row"><span class="gold">'+ic('down')+'</span><div class="sp"><b>Backup generale</b><div class="small mute">Ultimo backup: 8 dic · 22:14 · 6,4 MB</div></div></div><div class="list small" style="margin-top:8px"><div>Include: messaggi e archivio chat, Match, raccolte, preferenze locali.</div><div>Esclusi: foto locale e dati personali non condivisi.</div></div><div class="grid2" style="margin-top:10px">'+bt('p','data-a="toast" data-m="Backup creato (simulato)"','Crea backup')+bt('','data-a="toast" data-m="Selezione file (simulata)"','Ripristina')+'</div></div><div class="card" style="border-color:color-mix(in srgb,var(--amb) 55%,transparent)"><div class="row"><span style="color:var(--amb)">'+ic('shield')+'</span><div class="sp"><b>Il ripristino non riattiva accessi revocati</b><div class="small mute">Se il legame è chiuso o un accesso è stato revocato, ripristinare un backup restituisce solo i dati locali: per tornare insieme serve la riattivazione con il consenso di entrambi.</div></div></div></div>',a:ctx()}});
+def('account',{nav:'insieme',t:'Account',s:'Accesso e sicurezza',up:'impostazioni'},function(){
+ return {b:'<div class="card"><div class="row">'+av(ME)+'<div class="sp"><b>'+ME.n+'</b><div class="small mute">marta.vell@esempio.test</div>'+chip('ok','E-mail verificata','check')+'</div></div></div><div class="stack">'+bt('w','data-a="toast" data-m="Disconnessione (simulata)"',ic('out')+'Esci da questo dispositivo')+lk('recupero','btn w','Recupera su un nuovo dispositivo')+'</div><div class="zone dng"><div class="zh"><span class="zi">'+ic('trash')+'</span><h3>Elimina l’account Friends</h3></div><p class="small mute" style="margin:0 0 10px">Rimuove l’accesso e i dati cloud. Distinto dall’uscita dal Nexus e dal blocco.</p>'+bt('w d','data-a="toast" data-m="Serve conferma con parola di sicurezza (simulato)"','Elimina (simulato)')+'</div>',a:ctx()}});
+def('invito',{nav:'insieme',t:'Invita una persona',s:'Il legame ha due soli membri',up:'insieme'},function(){
+ var n=S.inv,txt=['In attesa che l’invito venga accettato','Invito accettato: conferma per creare il legame','Legame creato'][n];
+ return {b:'<div class="card"><div class="lbl">Codice invito</div><div class="code" style="margin-top:8px">K7QM-4XD9-TR2W</div><div class="row wrap" style="margin-top:10px;justify-content:center">'+chip('am','Scade tra 23 h 41 min','clock')+chip('','Monouso','lock')+chip('','Alta entropia','shield')+'</div></div><div class="card row">'+(n===2?'<span class="gold">'+ic('check')+'</span>':'<span class="gold">'+ic('clock')+'</span>')+'<div class="sp"><b>'+txt+'</b><div class="small mute">Dopo l’accettazione l’invito non è più utilizzabile da nessun altro, anche con richieste simultanee.</div></div></div>'+(n<2?bt('p w','data-a="inv"',n===0?'Simula accettazione di Dario':'Conferma e crea il legame'):lk('insieme','btn p w','Apri Insieme'))+bt('w g','data-a="toast" data-m="Codice copiato (simulato)"',ic('share')+'Condividi il codice'),a:ctx()}});
+def('accetta',{nav:'insieme',t:'Accetta un invito',s:'Inserisci il codice ricevuto',up:'insieme'},function(){
+ return {b:'<div class="card"><div class="lbl">Codice</div><input aria-label="Codice invito" value="K7QM-4XD9-TR2W" style="width:100%;margin-top:8px;min-height:52px;border-radius:14px;border:1px dashed var(--gold);background:transparent;text-align:center;font:700 1.2rem var(--mono);letter-spacing:.12em"></div><div class="card"><div class="lbl">Che cosa condividi</div><div class="small mute" style="margin:4px 0">Nessun campo viene condiviso senza il tuo consenso. Puoi cambiarlo in ogni momento.</div>'+tg(1,'Nome agente e avatar','')+tg(1,'Livello, rango e titolo','')+tg(0,'XP totali','','Nascosto')+tg(1,'Vetrina e badge','')+'</div>'+bt('p w','data-a="toast" data-m="Legame creato (simulato)"','Dai il consenso e crea il legame'),a:ctx()}});
+def('recupero',{nav:'insieme',t:'Recupero',s:'Nuovo dispositivo',up:'account'},function(){
+ return {b:'<div class="card"><div class="steps"><i class="on"></i><i class="on"></i><i></i></div><div class="tl" style="margin-top:12px"><div class="ok"><b>1. Accedi con la tua e-mail</b><div class="small mute">E-mail verificata richiesta.</div></div><div class="ok"><b>2. Ripristina il backup generale</b><div class="small mute">Solo dati locali: nessun accesso viene riaperto.</div></div><div><b>3. Verifica il legame</b><div class="small mute">Se era attivo, riprende. Se chiuso o bloccato, resta com’era.</div></div></div></div>'+lk('backup','btn w','Backup e recupero'),a:ctx()}});
+/* --- Stati e mappa --- */
+def('stati',{nav:'insieme',t:'Stati e connessione',s:'Offline, coda, errori',up:'impostazioni'},function(){
+ return {b:'<div class="card"><div class="lbl">Simula lo stato (cambia la barra in alto)</div><div class="row wrap" style="margin-top:8px">'+['','offline','sync','err'].map(function(k,i){return '<button class="btn sm" data-a="st" data-k="'+k+'">'+['Connesso','Offline','Sincronizzazione','Errore'][i]+'</button>'}).join('')+'</div></div><div class="card"><div class="lbl">Coda in uscita</div><div class="list small"><div class="row">'+ic('clock')+'<span class="sp">«Ci sono, rispondo appena torna la rete.»</span>'+chip('am','In coda')+'</div><div class="row">'+ic('alert')+'<span class="sp">«Messaggio non inviato…»</span>'+chip('bad','Non inviato')+'</div></div><div class="small mute" style="margin-top:8px">La coda è memorizzata sul dispositivo e sopravvive alla chiusura dell’app; ogni messaggio ha un identificativo per evitare doppioni.</div></div><div class="card empty"><div class="eb">'+illu('chat')+'</div><h3>Nessun messaggio</h3><p class="small mute">Scrivi il primo messaggio a Dario.</p></div><div class="card empty"><div class="eb">'+illu('film')+'</div><h3>Nessuna serata in programma</h3><p class="small mute">Pianifica la prima dal calendario.</p></div>',a:ctx()}});
+var MAP=[['insieme','Insieme','Hub'],['tessera','Tessere','Tessera del partner e visibilità'],['chat','Chat','Messaggi, modifica, reazioni'],['chat-cerca','Chat · cerca','Ricerca'],['chat-storico','Chat · archivio','Limite 20.000'],['attivita','Attività','Hub attività'],['match','Match','Scoperta e preferenze'],['match-celebra','Match · celebrazione','Titolo in comune'],['serate','Serate','Calendario'],['serata-nuova','Serate · crea/modifica','Selezione da Timeline'],['serata-dettaglio','Serate · dettaglio','Conferme'],['duelli','Duelli','Ricevute, nuova, storico'],['duello-vs','Duelli · VS','Preparazione'],['duello-corso','Duelli · in corso','Avanzamento'],['duello-risultato','Duelli · risultato','W/L/D'],['live','Live Room','Sessione condivisa'],['rankings','Rankings','Confronto e affinità'],['affinita','Rankings · calcolo','Formule'],['archivio','Archivio','Filtri e raccolte'],['archivio-dettaglio','Archivio · dettaglio','Ricordo'],['comunicazioni','Comunicazioni','Notifiche'],['impostazioni','Impostazioni','Tema, privacy'],['legame','Legame Nexus','Uscita/blocco/riattivazione/eliminazione'],['riattiva','Riattivazione','Doppio consenso'],['backup','Backup','Ripristino'],['account','Account',''],['invito','Invito','24 h, monouso'],['accetta','Accetta invito','Consenso campi'],['recupero','Recupero','Nuovo dispositivo'],['stati','Stati','Offline, coda, errori']];
+def('mappa',{nav:'insieme',t:'Mappa del prototipo',s:''+MAP.length+' schermate',up:'insieme'},function(){
+ return {b:'<div class="card"><div class="lbl">Che cosa è reale qui</div><div class="list small"><div><b>Simulato:</b> tastiera, invio messaggi, risposte del partner, coda, stati rete, conferme, calcoli di sincronizzazione.</div><div><b>Statico:</b> locandine segnaposto (SVG originali), avatar, testi, date.</div><div><b>Calcolato davvero:</b> affinità delle classifiche (formule DT6).</div><div><b>Non verificato:</b> Safari/iPad reali, regole Firebase con emulatore, rete reale.</div></div></div><div class="card list">'+MAP.map(function(m){return '<a class="row" href="#'+m[0]+'" style="min-height:48px"><b class="sp">'+m[1]+'</b><span class="small mute">'+m[2]+'</span></a>'}).join('')+'</div>',a:ctx()}});
+window.TVA_PROTO.views=Object.keys(views);
+/* ================= ROUTER ================= */
+function fillKb(){var k=document.getElementById('kk');if(k&&!k.firstChild){var h='';for(var i=0;i<30;i++)h+='<i></i>';k.innerHTML=h}}
+function render(keep){var h=(location.hash||'#insieme').slice(1),id=h.split('/')[0];if(!views[id])id='insieme';var v=views[id],r=v.f(),o=v.o;
+ main.innerHTML='<section class="v on"><div class="vg">'+r.b+(r.a?'<aside class="aside" aria-label="Contesto del Nexus">'+r.a+'</aside>':'')+'</div></section>';
+ document.getElementById('ttl').textContent=o.t;document.getElementById('sub').textContent=id==='legame'?(S.closed?'Chiuso · riattivabile':'Attivo dal 3 marzo 2026'):o.s;
+ document.getElementById('bk').hidden=!!o.root;document.getElementById('bk').dataset.up=o.up||'insieme';
+ Array.prototype.forEach.call(document.querySelectorAll('.nav a'),function(a){if(a.dataset.m===o.nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=o.t+' — Friends 3.0 (prototipo)';document.body.dataset.v=id;
+ if(!keep)window.scrollTo(0,0)}
+window.addEventListener('hashchange',function(){document.body.classList.remove('kb');render()});
+document.getElementById('bk').addEventListener('click',function(){location.hash='#'+this.dataset.up});
+function curMsg(id){return CH.filter(function(m){return m.id==+id})[0]}
+function nowT(){return '12:40'}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-a]');if(!el)return;var a=el.dataset.a,m;
+ if(a==='tab'){var g=el.dataset.g,k=el.dataset.k;Array.prototype.forEach.call(document.querySelectorAll('[data-a="tab"][data-g="'+g+'"]'),function(b){b.setAttribute('aria-selected',b===el?'true':'false')});Array.prototype.forEach.call(document.querySelectorAll('[data-pane="'+g+'"]'),function(p){p.hidden=p.dataset.k!==k});if(g==='rk')S.aff=k;if(g==='ar'){var L=document.querySelectorAll('#memg .mem');Array.prototype.forEach.call(L,function(c){c.hidden=!(k==='all'||(c.dataset.kind||'').split(' ').indexOf(k)>=0||k==='coll'&&false)});var gr=document.getElementById('memg');if(k==='coll')gr.hidden=true;else gr.hidden=false}}
+ else if(a==='theme'){setTheme(el.dataset.k);Array.prototype.forEach.call(document.querySelectorAll('[data-a="theme"]'),function(b){b.setAttribute('aria-selected',b===el?'true':'false')})}
+ else if(a==='tg'){var on=el.getAttribute('aria-checked')!=='true';el.setAttribute('aria-checked',on);el.firstChild.setAttribute('aria-checked',on);var key=el.dataset.k;if(key&&key.indexOf('vis:')===0){S.vis[key.slice(4)]=on?1:0;render(true)}}
+ else if(a==='st'){document.body.dataset.st=el.dataset.k}
+ else if(a==='pref'){var mc=el.closest('.mc'),v=el.dataset.v;Array.prototype.forEach.call(el.parentNode.children,function(b){b.setAttribute('aria-pressed',b===el?'true':'false')});mc.querySelector('.pt').innerHTML={v:'<span style="color:var(--c-match)">'+ic('heart')+'</span> Condivisa con Dario',f:'<span class="mute">Solo sul tuo dispositivo · promemoria tra 60 giorni</span>',n:'<span class="mute">Solo sul tuo dispositivo</span>'}[v];if(el.dataset.t==='strange'&&v==='v')location.hash='#match-celebra'}
+ else if(a==='opt'){Array.prototype.forEach.call(document.querySelectorAll('[data-a="opt"]'),function(b){var on=b===el;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);b.querySelector('.ck').setAttribute('aria-checked',on)})}
+ else if(a==='pick'){Array.prototype.forEach.call(document.querySelectorAll('[data-a="pick"]'),function(b){var on=b===el;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);b.querySelector('.ck').setAttribute('aria-checked',on)})}
+ else if(a==='ep'){var on2=el.getAttribute('aria-checked')!=='true';el.setAttribute('aria-checked',on2);el.querySelector('.ck').setAttribute('aria-checked',on2)}
+ else if(a==='date'){Array.prototype.forEach.call(document.querySelectorAll('[data-a="date"]'),function(b){var on=b===el;b.classList.toggle('g',on);b.setAttribute('aria-pressed',on)})}
+ else if(a==='mode'){Array.prototype.forEach.call(document.querySelectorAll('[data-a="mode"]'),function(b){b.setAttribute('aria-pressed',b===el?'true':'false')})}
+ else if(a==='msg'){S.sel=S.sel===+el.dataset.id?null:+el.dataset.id;render(true)}
+ else if(a==='rx'){m=curMsg(el.dataset.id);m.rx=m.rx||[];var f=m.rx.filter(function(r){return r.k===el.dataset.k})[0];if(f){if(f.mine){f.n--;f.mine=0;if(f.n<=0)m.rx.splice(m.rx.indexOf(f),1)}else{f.n++;f.mine=1}}else m.rx.push({k:el.dataset.k,n:1,mine:1});S.sel=null;render(true)}
+ else if(a==='rep'){S.reply=+el.dataset.id;S.sel=null;render(true)}
+ else if(a==='edit'){m=curMsg(el.dataset.id);S.edit=m.id;S.draft=m.t;S.sel=null;render(true)}
+ else if(a==='del'){curMsg(el.dataset.id).del=1;S.sel=null;render(true)}
+ else if(a==='canc'){S.edit=null;S.reply=null;S.draft='';render(true)}
+ else if(a==='retry'){CH.forEach(function(x){if(x.st==='err'){x.st='sent';x.t='Messaggio inviato al secondo tentativo.'}});render(true)}
+ else if(a==='send'){var ta=document.getElementById('ta'),t=(ta?ta.value:S.draft).trim();if(!t){toast('Scrivi un messaggio');return}
+  if(S.edit){m=curMsg(S.edit);m.t=t;m.ed=nowT();S.edit=null}else{var q=null;if(S.reply){var o2=curMsg(S.reply);q={f:o2.w==='me'?'Tu':'Dario',t:o2.t.slice(0,44)+'…'}}CH.push({id:CH.length+20,w:'me',t:t,ts:nowT(),st:document.body.dataset.st==='offline'?'queued':'sent',q:q});S.reply=null}
+  S.draft='';document.body.classList.remove('kb');render(true);window.scrollTo(0,document.body.scrollHeight)}
+ else if(a==='kb'){document.body.classList.toggle('kb');fillKb()}
+ else if(a==='close'){S.closed=true;render(true);toast('Legame chiuso: accessi cloud revocati (simulato)')}
+ else if(a==='riat'){S.riat++;if(S.riat>=5)S.closed=false;render(true)}
+ else if(a==='inv'){S.inv++;render(true)}
+ else if(a==='arch'){S.arch++;render(true)}
+ else if(a==='toast'){toast(el.dataset.m||'Fatto (simulato)')}
+});
+document.addEventListener('input',function(e){if(e.target.id==='ta')S.draft=e.target.value});
+document.addEventListener('focusin',function(e){if(e.target.id==='ta'&&matchMedia('(max-width:767px)').matches){document.body.classList.add('kb');fillKb()}});
+render();
 })();
-</script></body></html>
+</script>
+<style>
+.toast{position:fixed;left:50%;bottom:calc(var(--navh) + var(--sab) + 18px);transform:translateX(-50%);z-index:90;background:var(--s3);color:var(--ink);border:1px solid var(--line2);padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:90vw;font-size:.86rem}
+.next>span{display:block}.tw{max-width:520px;margin:0 auto;width:100%}
+.mini{display:block;width:34px;height:50px;border-radius:7px;overflow:hidden;flex:none;box-shadow:0 3px 8px rgba(0,0,0,.4)}.mini svg{width:100%;height:100%;display:block}
+.mem .pt2 .poster{height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}.mem .pt2 .poster svg{height:100%}
+mark{background:color-mix(in srgb,var(--amb) 35%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.empty .eb{display:block}.coll .stk span .poster{aspect-ratio:auto;height:100%;border-radius:0;box-shadow:none}.coll{min-height:72px}
+.zone ul{line-height:1.45}.card h3{line-height:1.15}.pp b{font-size:.72rem;line-height:1.1}.poster svg text{font-synthesis:none}
+details>summary{cursor:pointer}.card.row{display:flex}.chip{max-width:100%;white-space:normal}
+@media (min-width:768px){.chatwrap{max-width:720px}.tw{max-width:560px}}
+</style>
+</body></html>

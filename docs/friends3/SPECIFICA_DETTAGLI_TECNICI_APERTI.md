@@ -84,3 +84,45 @@ Stima prudente: 100 messaggi/giorno × 400 B ≈ 40 KB/giorno ≈ 15 MB/anno; al
 
 ## 16. Questioni residue per l'utente (nessuna blocca le anteprime)
 Q1 durata invito 24 h · Q2 uscita irreversibile · Q3 nessuna modifica dei messaggi · Q4 tetto 20.000 messaggi · Q5 promemoria match a 60 giorni · Q6 pesi affinità 40/40/20 · Q7 campi condivisi di default · Q8 SRI vs copia locale · Q9 nessuna esecuzione dell'emulatore da Claude finché non c'è rete autorizzata.
+
+---
+# 17. Revisione F0 Final Polish (09/12/2026 17:40) — vale su quanto sopra in caso di conflitto
+
+## 17.1 Legame e riattivazione (DT1, DT2)
+- Modello: `invites/{hash}` {by, pid, exp(24 h), used} · `pairs/{pid}/{meta{state,createdBy,createdAt,rev}, join/{uid}, members/{uid}, reactivate/{uid}, block/{uid}, chat, read}` · `userPairs/{uid}/{pid}`.
+- Ingresso: l'invitato scrive `join/{suo uid}` citando l'invito (valido, non scaduto, non usato); **il creatore conferma** con un unico aggiornamento atomico `members/{uid}=true` + `invites/{h}/used=true`. Il server serializza le scritture: un terzo membro è respinto da `members.numChildren<=2`; un secondo invitato non può usare lo stesso invito.
+- Uscita: `meta/state=closed` → tutte le regole di lettura/scrittura di `chat`/`read` richiedono `state==active`: la revoca è **immediata e per entrambi**. Resta leggibile solo `meta` e scrivibili `reactivate/*` e `block/*`.
+- Riattivazione: richiede `reactivate/{uid}` di **entrambi** i membri (consenso esplicito, ogni volta), nessun `block`, e `meta/rev` incrementato (nuova autorizzazione). Il ripristino di un backup **non scrive mai** su `meta/members/reactivate`. Un nuovo partner non è mai aggiunto a un Nexus con storico: nasce un nuovo `pid`.
+- Eliminazione definitiva (cloud) e blocco sono azioni separate; il blocco impedisce la riattivazione finché è attivo.
+
+## 17.2 Messaggi modificabili (DT3) e limite (DT4)
+- Regola: scrittura solo se membro + `state==active` + (creazione con `from==auth.uid` | modifica da parte dell'autore). `from` e `ts` immutabili; `ed` ≥ `ts`; `del` solo `true` e non revocabile; **nessuna cancellazione fisica** (`newData.exists()`); reazioni `rx/{uid}` solo proprie; letture `read/{uid}` solo proprie.
+- Messaggi fuori sequenza: ordine per `ts` del mittente con `id` come spareggio; l'interfaccia non riordina ciò che l'utente sta leggendo.
+- Archiviazione a 20.000: (1) scelta del periodo (i più vecchi) → (2) esportazione `.tvachat` con impronta SHA-256 → (3) verifica per rilettura e confronto con il cloud → (4) liberazione della capacità, **solo se la verifica coincide**. Archivio incluso nel backup generale e ricaricabile; la ricerca include gli archivi caricati. Se la verifica fallisce non si cancella nulla.
+
+## 17.3 Affinità (DT6) — formule
+Per ogni classifica con ≥3 elementi per parte: **O** = comuni ÷ unione; **P** = (ρ+1)/2 con ρ di Spearman sui soli titoli comuni (≥3 comuni); **T** = media su comuni (stessa fascia 1 · adiacente 0,5 · altrimenti 0) solo per le Tier List. Peso base 0,4 / 0,4 / 0,2; se una componente manca i pesi restano proporzionali (film: 0,5/0,5). Assenza di dati o classifica non condivisa = «non confrontabile», mai 0 %. Affinità media = media semplice delle categorie confrontabili.
+Esempi del prototipo (dati dimostrativi): **Film** 6 comuni su unione 10 → O=0,600; Σd²=8, ρ=0,771 → P=0,886; punteggio = 0,5·0,600+0,5·0,886 = **74 %**. **Serie** 5 comuni su 6 → O=0,833; Σd²=6, ρ=0,700 → P=0,850; T=2,5÷5=0,500; punteggio = 0,4·0,833+0,4·0,850+0,2·0,500 = **77 %**. **Media 76 %**. «Eroi» (Dario non condivide) e «Villain» (2 elementi) = non confrontabili. Ricalcolo indipendente: `python3 tests/friends3_affinita_proto_test.py` (verifica che i numeri mostrati coincidano).
+
+## 17.4 Visibilità della Tessera (DT7) — 12 campi, ognuno disattivabile
+Codice VAR-ID · motto · XP totali · titolo equipaggiato · emblemi e cornice · livello e rango · sigilli e specializzazione · vetrina (6 slot) · badge e trofei · personalizzazioni estetiche · universo e origine · preferenze Marvel (personaggio/universo). Nome agente e avatar sono l'identità minima del legame (dopo il consenso). **Mai condivisi:** foto locale, diario, note personali. Fonte unica: la Tessera dell'app (+ Variante + Evolution); nessun secondo profilo, nessuna sincronizzazione artificiale.
+
+## 17.5 SDK locale (DT8)
+`npm run sdk` (kit) copia `firebase-app/auth/database-compat.js` della versione bloccata in `vendor/firebase/<versione>/` con `PROVENANCE.json` (origine npm ufficiale, licenza Apache-2.0, SHA-384). In F1 le pagine caricano gli script da `'self'` (CSP senza gstatic), il Service Worker li precarica (funzionamento offline), gli aggiornamenti passano da una nuova esecuzione dello script e da un confronto delle impronte. Nessuna CDN.
+
+## 17.6 Criteri di accettazione tecnici (documentati ≠ risolti: ognuno richiede la prova indicata)
+| Criterio | Prova prevista | Stato |
+|---|---|---|
+| Isolamento TEST/produzione | config per host, progetto separato | da fare in F1 |
+| Due soli membri con scritture concorrenti | test 4 e 10 del kit (emulatore) | **NON ESEGUITO** |
+| Revoca effettiva | test 8 (emulatore) | **NON ESEGUITO** |
+| Riattivazione consensuale | test 8–9 (emulatore) | **NON ESEGUITO** |
+| Protezione dalle scritture parziali | aggiornamenti multi-percorso atomici (test 2) | **NON ESEGUITO** |
+| Autore immutabile, modifiche, reazioni, tombstone | test 5–6 | **NON ESEGUITO** |
+| Messaggi fuori sequenza | test applicativo F2 (ordinamento per ts+id) | da fare in F2 |
+| Coda offline persistente + dedupe, riconciliazione alla riapertura | test F2 su Safari reale (la coda in memoria dell'SDK non basta) | da fare in F2 |
+| Backup/ripristino senza riattivare accessi revocati | test F2: il ripristino non scrive su `meta/members/reactivate` | da fare in F2 |
+| Archiviazione chat verificata | test F2 con impronta | da fare in F2 |
+| Compatibilità con stanze/sync preesistenti | censimento nodi legacy, nessuna scrittura su di essi | da fare in F1 |
+| Revisioni cloud prodotte dal registro Missioni v2 | verificare che Friends non le tocchi e che il sync non le perda | da fare in F2 |
+| Stime di quota/traffico/storage | `QUOTE_E_COSTI.md` (stime), misure reali in F4 | stima aggiornata |
