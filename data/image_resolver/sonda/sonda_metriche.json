@@ -1,28 +1,30 @@
 {
  "campione": 100,
  "stati": {
-  "nessuna": 99,
-  "in-revisione": 1
+  "nessuna": 85,
+  "in-revisione": 15
  },
  "per_strato": {
   "mcu": {
    "n": 20,
-   "nessuna": 20,
+   "nessuna": 18,
+   "in-revisione": 2,
    "con_qid_canon": 10,
-   "con_riferimento": 0
+   "con_riferimento": 2
   },
   "principali": {
    "n": 20,
-   "nessuna": 19,
-   "in-revisione": 1,
+   "in-revisione": 6,
+   "nessuna": 14,
    "con_qid_canon": 0,
-   "con_riferimento": 1
+   "con_riferimento": 6
   },
   "secondari_poco_noti": {
    "n": 25,
-   "nessuna": 25,
+   "nessuna": 18,
+   "in-revisione": 7,
    "con_qid_canon": 3,
-   "con_riferimento": 0
+   "con_riferimento": 7
   },
   "solo_fumetti": {
    "n": 20,
@@ -37,37 +39,48 @@
    "con_riferimento": 0
   }
  },
- "con_riferimento_immagine": 1,
- "candidati_ambigui": 0,
- "duplicati_file": 0,
- "identita_coinvolte_in_duplicati": 0,
+ "con_riferimento_immagine": 15,
+ "candidati_ambigui": 2,
+ "duplicati_file": 1,
+ "identita_coinvolte_in_duplicati": 2,
  "licenze_riferimenti": {
-  "libera": 1
+  "libera": 15
  },
+ "candidati_con_file_per_origine_e_licenza": {
+  "wikidata-P18|libera": 81,
+  "wikipedia-lead|libera": 22,
+  "wikidata-P18|sconosciuta": 4,
+  "wikipedia-lead|sconosciuta": 1
+ },
+ "scartati_probabile_foto_reale": 33,
  "riferimenti_scartati_perche_non_liberi": 0,
  "ricerca_alternativa": {
   "voci_senza_qid": 69,
-  "recuperate_con_riferimento": 1,
+  "recuperate_con_riferimento": 15,
   "recuperate_alta": 0
  },
  "qid_canon_non_validi": 0,
  "qid_canon_senza_risposta_api": 0,
  "head_check": {
-  "eseguiti": 1,
-  "ok_200": 1,
-  "altro": {}
+  "eseguiti": 8,
+  "ok_200": 4,
+  "altro": {
+   "429": 4
+  }
  },
  "limiti_costi": {
   "richieste_per_host": {
-   "www.wikidata.org": 103,
-   "en.wikipedia.org": 1,
-   "commons.wikimedia.org": 1,
-   "upload.wikimedia.org": 1
+   "www.wikidata.org": 107,
+   "en.wikipedia.org": 5,
+   "commons.wikimedia.org": 3,
+   "upload.wikimedia.org": 13
   },
-  "errori": {},
-  "http_429": 9,
-  "byte_api_scaricati": 780783,
-  "secondi": 526.8,
+  "errori": {
+   "upload.wikimedia.org:429": 4
+  },
+  "http_429": 19,
+  "byte_api_scaricati": 4825030,
+  "secondi": 1189.6,
   "costo_eur": 0,
   "immagini_scaricate": 0
  },

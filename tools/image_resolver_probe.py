@@ -158,7 +158,7 @@ def classe_licenza(fi):
     if re.search(r'(public domain|pd|cc0|cc[- ]by|cc[- ]by-sa|gfdl|free art)', L): return 'libera'
     return 'sconosciuta'
 
-RX_FOTO = re.compile(r'(cosplay|comic[- ]?con|convention|premiere|festival|panel|skidmore|\(\d{6,}\)|\b\d{8,}\b|\(cropped\)|photo|photograph|\bby [A-Z][a-z]+ [A-Z][a-z]+)', re.I)
+RX_FOTO = re.compile(r'(cosplay|cosplayer|comikaze|sdcc|dragon ?con|comic[- ]?con|convention|premiere|festival|panel|skidmore|\(\d{6,}\)|\b\d{8,}\b|\(cropped\)|photo|photograph|\bby [A-Z][a-z]+ [A-Z][a-z]+)', re.I)
 
 # ---------- punteggio ----------
 def punteggio(e, cand, fi):

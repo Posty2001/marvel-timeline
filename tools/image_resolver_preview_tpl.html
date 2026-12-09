@@ -29,7 +29,7 @@ h1{margin:0;font-size:20px;color:var(--gold);letter-spacing:.2px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;min-height:44px;font-size:13px}
 .seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:var(--pan2)}
-.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:13px;color:var(--fg)}
+.fb label.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:13px;color:var(--fg)}
 .bulk{position:sticky;top:64px;z-index:15;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .bulk .sp{flex:1;min-width:8px}
 .btn{border:1px solid var(--line);background:var(--pan);border-radius:10px;padding:8px 12px;display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
@@ -77,9 +77,10 @@ h1{margin:0;font-size:20px;color:var(--gold);letter-spacing:.2px}
   <div class="counts" id="counts" role="group" aria-label="Filtra per stato"></div>
 </header>
 <div class="note"><b>Come funziona.</b> Approvare significa salvare il <i>riferimento</i> (fonte, licenza, attribuzione) per la visualizzazione remota: non scarica né archivia l'immagine. La correttezza visiva resta <b>non verificata</b> finché non la confermi tu. I ritratti già approvati non vengono mai sovrascritti.</div>
+<div class="note"><b>Dati.</b> Le voci senza etichetta provengono dalla sonda reale (100 identità); quelle con etichetta <b>DEMO</b> sono simulate solo per mostrare i flussi di approvazione, sostituzione e annullamento.</div>
 <div class="banner" id="incr"><span><b class="mono" id="incrn">3</b> nuove identità dal database non ancora valutate</span><button class="btn" id="incrbtn">Valuta le nuove</button></div>
 <div class="layout">
-  <details class="filters" id="flt" open><summary><span>Filtri</span><span class="mono" id="fcount"></span></summary>
+  <details class="filters" id="flt"><summary><span>Filtri</span><span class="mono" id="fcount"></span></summary>
     <div class="fb">
       <label>Cerca<input type="search" id="q" placeholder="Nome o ID"></label>
       <label>Affidabilità<div class="seg" id="fAff" role="group"></div></label>
@@ -129,7 +130,7 @@ function match(v){
 function card(v){
   const [lab,cl]=STATI[v.st];const h=hue(v.id);
   const ph='<div class="ph" style="--g:linear-gradient(160deg,hsl('+h+' 22% 20%),hsl('+((h+40)%360)+' 18% 10%))">'+SIL+'<span class="tag">'+(v.st==='no'?'Emblema TVA · nessun riferimento':v.st==='ap'?'Ritratto privato preservato':'Segnaposto · riferimento non verificato')+'</span></div>';
-  const chips=v.st==='no'?'':'<span class="chip mono">'+v.score.toFixed(2)+'</span><span class="chip">'+v.fonte+'</span><span class="chip">'+v.lic+'</span>'+(v.amb?'<span class="chip w">ambigua</span>':'')+(v.dup?'<span class="chip w">file duplicato</span>':'');
+  const chips=v.st==='no'?'':'<span class="chip mono">'+v.score.toFixed(2)+'</span><span class="chip">'+v.fonte+'</span><span class="chip">'+v.lic+'</span>'+(v.amb?'<span class="chip w">ambigua</span>':'')+(v.dup?'<span class="chip w">file duplicato</span>':'')+(v.demo?'<span class="chip w">DEMO</span>':'');
   const act=v.st==='no'?'<button data-do="find">Cerca alternativa</button>':v.st==='rif'?'<button data-do="reopen">Riapri</button>':'<button data-do="replace">Sostituisci</button><button data-do="reject">Rifiuta</button>';
   const cb=(v.lock||v.st==='no'||v.st==='rif'||v.st==='ap')?'':'<label class="sel"><input type="checkbox" '+(v.sel?'checked':'')+' data-do="sel" aria-label="Seleziona '+v.nome.replace(/"/g,'')+'"></label>';
   return '<article class="card '+(v.lock?'lock':'')+'" data-id="'+v.id+'" data-sel="'+v.sel+'">'+ph+cb+'<span class="badge '+cl+'">'+lab+'</span><div class="meta"><div class="nm">'+v.nome+'</div><div class="un">'+v.uni+' · '+v.cat+'</div><div class="chips">'+chips+'</div></div><div class="act">'+act+'</div></article>'}
@@ -171,5 +172,7 @@ $('#sheet').onclick=e=>{const v=byId($('#sheet').dataset.id);
   if(e.target.id==='shEmb'){const o=v.st;v.st='no';v.sel=false;push('Emblema TVA mantenuto: '+v.nome,()=>{v.st=o});$('#sheet').classList.remove('on');render()}
   const p=e.target.closest('[data-pick]');if(p){const c=v.cand[+p.dataset.pick],o=[v.st,v.score,v.lic];v.st='rev';v.score=c.s;v.lic=c.lic;v.amb=false;push('Riferimento sostituito: '+v.nome,()=>{[v.st,v.score,v.lic]=o});$('#sheet').classList.remove('on');render()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('on')});
+const _o={proposta:0,rev:1,ap:2,no:3,rif:4};S.sort((a,b)=>_o[a.st]-_o[b.st]||b.score-a.score);
+if(innerWidth>=900)$('#flt').open=true;
 render();
 </script></body></html>
