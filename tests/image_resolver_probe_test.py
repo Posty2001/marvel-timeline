@@ -65,4 +65,5 @@ P.GET = flaky
 chk('Q1' in P.wd_entities(['Q1']) and not P.wd_entities(['Q1'])['Q1'].get('errore_api'), 'maxlag ritentato')
 P.GET = lambda url, method='GET': (200, json.dumps({'error': {'code': 'maxlag'}}))
 chk(P.wd_entities(['Q9'])['Q9'].get('errore_api') is True, 'errore persistente = errore_api, non missing')
+chk(P.RX_FOTO.search('Elektra - Kyllie Cosplay - Renaud D. Photography.jpg') and P.RX_FOTO.search('Andrew Garfield by Gage Skidmore (cropped).jpg') and not P.RX_FOTO.search('Iron Man armor Mark III.png'), 'euristica foto reale')
 print('OK' if not fail else 'FAIL', ok, 'controlli', fail, 'falliti'); sys.exit(1 if fail else 0)

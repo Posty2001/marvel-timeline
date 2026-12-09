@@ -1,7 +1,8 @@
 {
  "campione": 100,
  "stati": {
-  "nessuna": 100
+  "nessuna": 99,
+  "in-revisione": 1
  },
  "per_strato": {
   "mcu": {
@@ -12,9 +13,10 @@
   },
   "principali": {
    "n": 20,
-   "nessuna": 20,
+   "nessuna": 19,
+   "in-revisione": 1,
    "con_qid_canon": 0,
-   "con_riferimento": 0
+   "con_riferimento": 1
   },
   "secondari_poco_noti": {
    "n": 25,
@@ -35,31 +37,37 @@
    "con_riferimento": 0
   }
  },
- "con_riferimento_immagine": 0,
+ "con_riferimento_immagine": 1,
  "candidati_ambigui": 0,
  "duplicati_file": 0,
  "identita_coinvolte_in_duplicati": 0,
- "licenze_riferimenti": {},
+ "licenze_riferimenti": {
+  "libera": 1
+ },
  "riferimenti_scartati_perche_non_liberi": 0,
  "ricerca_alternativa": {
   "voci_senza_qid": 69,
-  "recuperate_con_riferimento": 0,
+  "recuperate_con_riferimento": 1,
   "recuperate_alta": 0
  },
- "qid_canon_non_validi": 31,
+ "qid_canon_non_validi": 0,
+ "qid_canon_senza_risposta_api": 0,
  "head_check": {
-  "eseguiti": 0,
-  "ok_200": 0,
+  "eseguiti": 1,
+  "ok_200": 1,
   "altro": {}
  },
  "limiti_costi": {
   "richieste_per_host": {
-   "www.wikidata.org": 101
+   "www.wikidata.org": 103,
+   "en.wikipedia.org": 1,
+   "commons.wikimedia.org": 1,
+   "upload.wikimedia.org": 1
   },
   "errori": {},
   "http_429": 9,
-  "byte_api_scaricati": 45378,
-  "secondi": 486.3,
+  "byte_api_scaricati": 780783,
+  "secondi": 526.8,
   "costo_eur": 0,
   "immagini_scaricate": 0
  },

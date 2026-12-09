@@ -7,12 +7,72 @@
   "universo": "uni-earth-77640",
   "omonimi": 12,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q65929830",
+   "via": "ricerca",
+   "label": "Leonard Samson",
+   "desc": "fictional character from 2008 film 'The Incredible Hulk'",
+   "enwiki": null,
+   "score": 0.3,
+   "fascia": "scartata",
+   "motivi": [
+    "nome esatto via ricerca (+0.30)",
+    "nessuna conferma incrociata di ID (0)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "nessuna immagine",
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
+  },
+  "candidati": [
+   {
+    "qid": "Q65929830",
+    "via": "ricerca",
+    "label": "Leonard Samson",
+    "desc": "fictional character from 2008 film 'The Incredible Hulk'",
+    "enwiki": null,
+    "score": 0.3,
+    "fascia": "scartata",
+    "motivi": [
+     "nome esatto via ricerca (+0.30)",
+     "nessuna conferma incrociata di ID (0)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "nessuna immagine",
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -39,12 +99,105 @@
   "universo": "uni-earth-58163",
   "omonimi": 5,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 2,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q651682",
+   "via": "ricerca",
+   "label": "Gateway",
+   "desc": "1977 novel by Frederik Pohl",
+   "enwiki": "Gateway (novel)",
+   "score": 0.3,
+   "fascia": "scartata",
+   "motivi": [
+    "nome esatto via ricerca (+0.30)",
+    "nessuna conferma incrociata di ID (0)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "descrizione non da personaggio: 1977 novel by Frederik Pohl",
+    "nessuna immagine",
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
+  },
+  "candidati": [
+   {
+    "qid": "Q651682",
+    "via": "ricerca",
+    "label": "Gateway",
+    "desc": "1977 novel by Frederik Pohl",
+    "enwiki": "Gateway (novel)",
+    "score": 0.3,
+    "fascia": "scartata",
+    "motivi": [
+     "nome esatto via ricerca (+0.30)",
+     "nessuna conferma incrociata di ID (0)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "descrizione non da personaggio: 1977 novel by Frederik Pohl",
+     "nessuna immagine",
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
+   },
+   {
+    "qid": "Q72025746",
+    "via": "ricerca",
+    "label": "gateway city",
+    "desc": "populated place that serves as a common access point for a neighbouring area that might be more remo",
+    "enwiki": null,
+    "score": 0.0,
+    "fascia": "scartata",
+    "motivi": [
+     "nessuna conferma incrociata di ID (0)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "nome non corrispondente",
+     "descrizione senza indizi di personaggio",
+     "nessuna immagine",
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -55,12 +208,72 @@
   "universo": "uni-earth-8096",
   "omonimi": 12,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q65929830",
+   "via": "ricerca",
+   "label": "Leonard Samson",
+   "desc": "fictional character from 2008 film 'The Incredible Hulk'",
+   "enwiki": null,
+   "score": 0.3,
+   "fascia": "scartata",
+   "motivi": [
+    "nome esatto via ricerca (+0.30)",
+    "nessuna conferma incrociata di ID (0)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "nessuna immagine",
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
+  },
+  "candidati": [
+   {
+    "qid": "Q65929830",
+    "via": "ricerca",
+    "label": "Leonard Samson",
+    "desc": "fictional character from 2008 film 'The Incredible Hulk'",
+    "enwiki": null,
+    "score": 0.3,
+    "fascia": "scartata",
+    "motivi": [
+     "nome esatto via ricerca (+0.30)",
+     "nessuna conferma incrociata di ID (0)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "nessuna immagine",
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -71,12 +284,74 @@
   "universo": "uni-earth-13122",
   "omonimi": 12,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q913359",
+   "via": "ricerca",
+   "label": "Elektra",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Elektra (character)",
+   "score": 0.5,
+   "fascia": "scartata",
+   "motivi": [
+    "alias via ricerca (+0.20)",
+    "nessuna conferma incrociata di ID (0)",
+    "riferimento immagine presente (+0.20)",
+    "licenza libera (+0.10)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": "Elektra - Kyllie Cosplay - Renaud D. Photography.jpg",
+   "fonte_file": "commons",
+   "licenza": "CC BY-SA 2.5",
+   "classe_licenza": "libera",
+   "autore": "Photographe : Renaud D. Photography - Facebook Modèle : Kyllie Cosplay - Facebook",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Elektra_-_Kyllie_Cosplay_-_Renaud_D._Photography.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina_file": "https://commons.wikimedia.org/wiki/File:Elektra_-_Kyllie_Cosplay_-_Renaud_D._Photography.jpg",
+   "dim": [
+    2001,
+    3000
+   ],
+   "mime": "image/jpeg"
+  },
+  "candidati": [
+   {
+    "qid": "Q913359",
+    "via": "ricerca",
+    "label": "Elektra",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Elektra (character)",
+    "score": 0.5,
+    "fascia": "scartata",
+    "motivi": [
+     "alias via ricerca (+0.20)",
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "Elektra - Kyllie Cosplay - Renaud D. Photography.jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY-SA 2.5",
+    "classe_licenza": "libera",
+    "autore": "Photographe : Renaud D. Photography - Facebook Modèle : Kyllie Cosplay - Facebook",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Elektra_-_Kyllie_Cosplay_-_Renaud_D._Photography.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:Elektra_-_Kyllie_Cosplay_-_Renaud_D._Photography.jpg",
+    "dim": [
+     2001,
+     3000
+    ],
+    "mime": "image/jpeg"
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -87,12 +362,74 @@
   "universo": "uni-earth-12041",
   "omonimi": 12,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q648125",
+   "via": "ricerca",
+   "label": "Wasp",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Wasp (character)",
+   "score": 0.5,
+   "fascia": "scartata",
+   "motivi": [
+    "alias via ricerca (+0.20)",
+    "nessuna conferma incrociata di ID (0)",
+    "riferimento immagine presente (+0.20)",
+    "licenza libera (+0.10)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": "Riddle as the Wasp (7573734284).jpg",
+   "fonte_file": "commons",
+   "licenza": "CC BY 2.0",
+   "classe_licenza": "libera",
+   "autore": "Pat Loika",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Riddle_as_the_Wasp_%287573734284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina_file": "https://commons.wikimedia.org/wiki/File:Riddle_as_the_Wasp_%287573734284%29.jpg",
+   "dim": [
+    3456,
+    5184
+   ],
+   "mime": "image/jpeg"
+  },
+  "candidati": [
+   {
+    "qid": "Q648125",
+    "via": "ricerca",
+    "label": "Wasp",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Wasp (character)",
+    "score": 0.5,
+    "fascia": "scartata",
+    "motivi": [
+     "alias via ricerca (+0.20)",
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "Riddle as the Wasp (7573734284).jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY 2.0",
+    "classe_licenza": "libera",
+    "autore": "Pat Loika",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Riddle_as_the_Wasp_%287573734284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:Riddle_as_the_Wasp_%287573734284%29.jpg",
+    "dim": [
+     3456,
+     5184
+    ],
+    "mime": "image/jpeg"
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -103,12 +440,74 @@
   "universo": "uni-earth-9411",
   "omonimi": 12,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q648125",
+   "via": "ricerca",
+   "label": "Wasp",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Wasp (character)",
+   "score": 0.5,
+   "fascia": "scartata",
+   "motivi": [
+    "alias via ricerca (+0.20)",
+    "nessuna conferma incrociata di ID (0)",
+    "riferimento immagine presente (+0.20)",
+    "licenza libera (+0.10)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": "Riddle as the Wasp (7573734284).jpg",
+   "fonte_file": "commons",
+   "licenza": "CC BY 2.0",
+   "classe_licenza": "libera",
+   "autore": "Pat Loika",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Riddle_as_the_Wasp_%287573734284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina_file": "https://commons.wikimedia.org/wiki/File:Riddle_as_the_Wasp_%287573734284%29.jpg",
+   "dim": [
+    3456,
+    5184
+   ],
+   "mime": "image/jpeg"
+  },
+  "candidati": [
+   {
+    "qid": "Q648125",
+    "via": "ricerca",
+    "label": "Wasp",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Wasp (character)",
+    "score": 0.5,
+    "fascia": "scartata",
+    "motivi": [
+     "alias via ricerca (+0.20)",
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "Riddle as the Wasp (7573734284).jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY 2.0",
+    "classe_licenza": "libera",
+    "autore": "Pat Loika",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Riddle_as_the_Wasp_%287573734284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:Riddle_as_the_Wasp_%287573734284%29.jpg",
+    "dim": [
+     3456,
+     5184
+    ],
+    "mime": "image/jpeg"
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -135,12 +534,74 @@
   "universo": "uni-earth-12041",
   "omonimi": 13,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q7940698",
+   "via": "ricerca",
+   "label": "Volstagg",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Volstagg",
+   "score": 0.6,
+   "fascia": "scartata",
+   "motivi": [
+    "nome esatto via ricerca (+0.30)",
+    "nessuna conferma incrociata di ID (0)",
+    "riferimento immagine presente (+0.20)",
+    "licenza libera (+0.10)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": "San Diego Comic-Con 2012 - The Warriors Three (7585278770).jpg",
+   "fonte_file": "commons",
+   "licenza": "CC BY-SA 2.0",
+   "classe_licenza": "libera",
+   "autore": "William Tung from USA",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/San_Diego_Comic-Con_2012_-_The_Warriors_Three_%287585278770%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina_file": "https://commons.wikimedia.org/wiki/File:San_Diego_Comic-Con_2012_-_The_Warriors_Three_%287585278770%29.jpg",
+   "dim": [
+    3264,
+    2448
+   ],
+   "mime": "image/jpeg"
+  },
+  "candidati": [
+   {
+    "qid": "Q7940698",
+    "via": "ricerca",
+    "label": "Volstagg",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Volstagg",
+    "score": 0.6,
+    "fascia": "scartata",
+    "motivi": [
+     "nome esatto via ricerca (+0.30)",
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "San Diego Comic-Con 2012 - The Warriors Three (7585278770).jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY-SA 2.0",
+    "classe_licenza": "libera",
+    "autore": "William Tung from USA",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/San_Diego_Comic-Con_2012_-_The_Warriors_Three_%287585278770%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:San_Diego_Comic-Con_2012_-_The_Warriors_Three_%287585278770%29.jpg",
+    "dim": [
+     3264,
+     2448
+    ],
+    "mime": "image/jpeg"
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -183,12 +644,74 @@
   "universo": "uni-earth-2149",
   "omonimi": 12,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q913359",
+   "via": "ricerca",
+   "label": "Elektra",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Elektra (character)",
+   "score": 0.5,
+   "fascia": "scartata",
+   "motivi": [
+    "alias via ricerca (+0.20)",
+    "nessuna conferma incrociata di ID (0)",
+    "riferimento immagine presente (+0.20)",
+    "licenza libera (+0.10)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": "Elektra - Kyllie Cosplay - Renaud D. Photography.jpg",
+   "fonte_file": "commons",
+   "licenza": "CC BY-SA 2.5",
+   "classe_licenza": "libera",
+   "autore": "Photographe : Renaud D. Photography - Facebook Modèle : Kyllie Cosplay - Facebook",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Elektra_-_Kyllie_Cosplay_-_Renaud_D._Photography.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina_file": "https://commons.wikimedia.org/wiki/File:Elektra_-_Kyllie_Cosplay_-_Renaud_D._Photography.jpg",
+   "dim": [
+    2001,
+    3000
+   ],
+   "mime": "image/jpeg"
+  },
+  "candidati": [
+   {
+    "qid": "Q913359",
+    "via": "ricerca",
+    "label": "Elektra",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Elektra (character)",
+    "score": 0.5,
+    "fascia": "scartata",
+    "motivi": [
+     "alias via ricerca (+0.20)",
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "Elektra - Kyllie Cosplay - Renaud D. Photography.jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY-SA 2.5",
+    "classe_licenza": "libera",
+    "autore": "Photographe : Renaud D. Photography - Facebook Modèle : Kyllie Cosplay - Facebook",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Elektra_-_Kyllie_Cosplay_-_Renaud_D._Photography.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:Elektra_-_Kyllie_Cosplay_-_Renaud_D._Photography.jpg",
+    "dim": [
+     2001,
+     3000
+    ],
+    "mime": "image/jpeg"
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -199,12 +722,74 @@
   "universo": "uni-earth-1610",
   "omonimi": 13,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q7940698",
+   "via": "ricerca",
+   "label": "Volstagg",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Volstagg",
+   "score": 0.6,
+   "fascia": "scartata",
+   "motivi": [
+    "nome esatto via ricerca (+0.30)",
+    "nessuna conferma incrociata di ID (0)",
+    "riferimento immagine presente (+0.20)",
+    "licenza libera (+0.10)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": "San Diego Comic-Con 2012 - The Warriors Three (7585278770).jpg",
+   "fonte_file": "commons",
+   "licenza": "CC BY-SA 2.0",
+   "classe_licenza": "libera",
+   "autore": "William Tung from USA",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/San_Diego_Comic-Con_2012_-_The_Warriors_Three_%287585278770%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina_file": "https://commons.wikimedia.org/wiki/File:San_Diego_Comic-Con_2012_-_The_Warriors_Three_%287585278770%29.jpg",
+   "dim": [
+    3264,
+    2448
+   ],
+   "mime": "image/jpeg"
+  },
+  "candidati": [
+   {
+    "qid": "Q7940698",
+    "via": "ricerca",
+    "label": "Volstagg",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Volstagg",
+    "score": 0.6,
+    "fascia": "scartata",
+    "motivi": [
+     "nome esatto via ricerca (+0.30)",
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "San Diego Comic-Con 2012 - The Warriors Three (7585278770).jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY-SA 2.0",
+    "classe_licenza": "libera",
+    "autore": "William Tung from USA",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/San_Diego_Comic-Con_2012_-_The_Warriors_Three_%287585278770%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:San_Diego_Comic-Con_2012_-_The_Warriors_Three_%287585278770%29.jpg",
+    "dim": [
+     3264,
+     2448
+    ],
+    "mime": "image/jpeg"
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -215,12 +800,76 @@
   "universo": "uni-earth-2149",
   "omonimi": 2,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q8454",
+   "via": "ricerca",
+   "label": "capital punishment",
+   "desc": "legal process whereby a person is put to death by the state as a punishment for an actual or suppose",
+   "enwiki": "Capital punishment",
+   "score": 0.3,
+   "fascia": "scartata",
+   "motivi": [
+    "nessuna conferma incrociata di ID (0)",
+    "riferimento immagine presente (+0.20)",
+    "licenza libera (+0.10)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "nome non corrispondente",
+    "descrizione senza indizi di personaggio",
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": "Rättvisa skipas.jpg",
+   "fonte_file": "commons",
+   "licenza": "Public domain",
+   "classe_licenza": "libera",
+   "autore": "Ivar Ekström",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/R%C3%A4ttvisa_skipas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina_file": "https://commons.wikimedia.org/wiki/File:R%C3%A4ttvisa_skipas.jpg",
+   "dim": [
+    3332,
+    2072
+   ],
+   "mime": "image/jpeg"
+  },
+  "candidati": [
+   {
+    "qid": "Q8454",
+    "via": "ricerca",
+    "label": "capital punishment",
+    "desc": "legal process whereby a person is put to death by the state as a punishment for an actual or suppose",
+    "enwiki": "Capital punishment",
+    "score": 0.3,
+    "fascia": "scartata",
+    "motivi": [
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "nome non corrispondente",
+     "descrizione senza indizi di personaggio",
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "Rättvisa skipas.jpg",
+    "fonte_file": "commons",
+    "licenza": "Public domain",
+    "classe_licenza": "libera",
+    "autore": "Ivar Ekström",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/R%C3%A4ttvisa_skipas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:R%C3%A4ttvisa_skipas.jpg",
+    "dim": [
+     3332,
+     2072
+    ],
+    "mime": "image/jpeg"
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -231,12 +880,140 @@
   "universo": "uni-earth-92131",
   "omonimi": 12,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 3,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q7788402",
+   "via": "ricerca",
+   "label": "Ronan",
+   "desc": "male given name",
+   "enwiki": "Ronan",
+   "score": 0.6,
+   "fascia": "scartata",
+   "motivi": [
+    "nome esatto via ricerca (+0.30)",
+    "nessuna conferma incrociata di ID (0)",
+    "riferimento immagine presente (+0.20)",
+    "licenza libera (+0.10)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "descrizione senza indizi di personaggio",
+    "variante: nessuna immagine di un altro personaggio/universo"
+   ],
+   "file": "SaintRonan.jpg",
+   "fonte_file": "commons",
+   "licenza": "CC BY-SA 3.0",
+   "classe_licenza": "libera",
+   "autore": "Dixou",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/SaintRonan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina_file": "https://commons.wikimedia.org/wiki/File:SaintRonan.jpg",
+   "dim": [
+    1632,
+    2382
+   ],
+   "mime": "image/jpeg"
+  },
+  "candidati": [
+   {
+    "qid": "Q7788402",
+    "via": "ricerca",
+    "label": "Ronan",
+    "desc": "male given name",
+    "enwiki": "Ronan",
+    "score": 0.6,
+    "fascia": "scartata",
+    "motivi": [
+     "nome esatto via ricerca (+0.30)",
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "descrizione senza indizi di personaggio",
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "SaintRonan.jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY-SA 3.0",
+    "classe_licenza": "libera",
+    "autore": "Dixou",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/SaintRonan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:SaintRonan.jpg",
+    "dim": [
+     1632,
+     2382
+    ],
+    "mime": "image/jpeg"
+   },
+   {
+    "qid": "Q966977",
+    "via": "ricerca",
+    "label": "Ronan",
+    "desc": "city in Lake County, Montana, United States",
+    "enwiki": "Ronan, Montana",
+    "score": 0.6,
+    "fascia": "scartata",
+    "motivi": [
+     "nome esatto via ricerca (+0.30)",
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "descrizione senza indizi di personaggio",
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "Ronan from North Crow.jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY-SA 3.0",
+    "classe_licenza": "libera",
+    "autore": "Run shane run Shane McMillan",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Ronan_from_North_Crow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:Ronan_from_North_Crow.jpg",
+    "dim": [
+     604,
+     406
+    ],
+    "mime": "image/jpeg"
+   },
+   {
+    "qid": "Q7365461",
+    "via": "ricerca",
+    "label": "Ronan Farrow",
+    "desc": "American journalist",
+    "enwiki": "Ronan Farrow",
+    "score": 0.3,
+    "fascia": "scartata",
+    "motivi": [
+     "nessuna conferma incrociata di ID (0)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "nome non corrispondente",
+     "descrizione senza indizi di personaggio",
+     "variante: nessuna immagine di un altro personaggio/universo"
+    ],
+    "file": "Pulitzer2018-ronan-farrow-20180530-wp.jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY-SA 4.0",
+    "classe_licenza": "libera",
+    "autore": "Fuzheado",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Pulitzer2018-ronan-farrow-20180530-wp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:Pulitzer2018-ronan-farrow-20180530-wp.jpg",
+    "dim": [
+     4000,
+     6000
+    ],
+    "mime": "image/jpeg"
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -247,12 +1024,70 @@
   "universo": "uni-earth-96283-raimi-verse",
   "omonimi": 1,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 1,
   "ambigua": false,
   "stato": "nessuna",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q88467048",
+   "via": "ricerca",
+   "label": "Mary Jane Watson Menzies",
+   "desc": "editor",
+   "enwiki": null,
+   "score": 0.2,
+   "fascia": "scartata",
+   "motivi": [
+    "alias via ricerca (+0.20)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [
+    "descrizione senza indizi di personaggio",
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
+  },
+  "candidati": [
+   {
+    "qid": "Q88467048",
+    "via": "ricerca",
+    "label": "Mary Jane Watson Menzies",
+    "desc": "editor",
+    "enwiki": null,
+    "score": 0.2,
+    "fascia": "scartata",
+    "motivi": [
+     "alias via ricerca (+0.20)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "descrizione senza indizi di personaggio",
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -263,12 +1098,130 @@
   "universo": "uni-earth-120703-garfield-verse",
   "omonimi": 3,
   "qid_canon": null,
-  "n_candidati": 0,
+  "n_candidati": 3,
   "ambigua": false,
-  "stato": "nessuna",
+  "stato": "in-revisione",
   "correttezza_visiva": "non verificata",
-  "migliore": null,
-  "candidati": [],
+  "migliore": {
+   "qid": "Q98454793",
+   "via": "ricerca",
+   "label": "Peter Parker",
+   "desc": "fictional character in Marc Webb's Amazing Spider-Man films",
+   "enwiki": "Peter Parker (The Amazing Spider-Man film series)",
+   "score": 0.6,
+   "fascia": "media",
+   "motivi": [
+    "nome esatto via ricerca (+0.30)",
+    "riferimento immagine presente (+0.20)",
+    "licenza libera (+0.10)",
+    "omonimi nel database: tetto 0.84 (revisione)"
+   ],
+   "bloccanti": [],
+   "file": "Andrew Garfield by Gage Skidmore (cropped).jpg",
+   "fonte_file": "commons",
+   "licenza": "CC BY-SA 3.0",
+   "classe_licenza": "libera",
+   "autore": "Gage Skidmore",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Andrew_Garfield_by_Gage_Skidmore_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina_file": "https://commons.wikimedia.org/wiki/File:Andrew_Garfield_by_Gage_Skidmore_%28cropped%29.jpg",
+   "dim": [
+    1743,
+    2208
+   ],
+   "mime": "image/jpeg",
+   "http_head": 200,
+   "content_length": 0
+  },
+  "candidati": [
+   {
+    "qid": "Q98454793",
+    "via": "ricerca",
+    "label": "Peter Parker",
+    "desc": "fictional character in Marc Webb's Amazing Spider-Man films",
+    "enwiki": "Peter Parker (The Amazing Spider-Man film series)",
+    "score": 0.6,
+    "fascia": "media",
+    "motivi": [
+     "nome esatto via ricerca (+0.30)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [],
+    "file": "Andrew Garfield by Gage Skidmore (cropped).jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY-SA 3.0",
+    "classe_licenza": "libera",
+    "autore": "Gage Skidmore",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Andrew_Garfield_by_Gage_Skidmore_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:Andrew_Garfield_by_Gage_Skidmore_%28cropped%29.jpg",
+    "dim": [
+     1743,
+     2208
+    ],
+    "mime": "image/jpeg",
+    "http_head": 200,
+    "content_length": 0
+   },
+   {
+    "qid": "Q79037",
+    "via": "ricerca",
+    "label": "Spider-Man",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Spider-Man",
+    "score": 0.5,
+    "fascia": "scartata",
+    "motivi": [
+     "alias via ricerca (+0.20)",
+     "riferimento immagine presente (+0.20)",
+     "licenza libera (+0.10)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [],
+    "file": "Madame Tussauds London - Spider-Man statue.jpg",
+    "fonte_file": "commons",
+    "licenza": "CC BY 2.0",
+    "classe_licenza": "libera",
+    "autore": "Cristian Bortes / bortescristian",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Madame_Tussauds_London_-_Spider-Man_statue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:Madame_Tussauds_London_-_Spider-Man_statue.jpg",
+    "dim": [
+     2816,
+     2112
+    ],
+    "mime": "image/jpeg"
+   },
+   {
+    "qid": "Q7176297",
+    "via": "ricerca",
+    "label": "Peter Parker",
+    "desc": "British businessman (1924–2002)",
+    "enwiki": "Peter Parker (British businessman)",
+    "score": 0.5,
+    "fascia": "scartata",
+    "motivi": [
+     "nome esatto via ricerca (+0.30)",
+     "riferimento immagine presente (+0.20)",
+     "omonimi nel database: tetto 0.84 (revisione)"
+    ],
+    "bloccanti": [
+     "descrizione senza indizi di personaggio",
+     "licenza non determinata"
+    ],
+    "file": "Peter Parker 1995.jpg",
+    "fonte_file": "commons",
+    "licenza": "No restrictions",
+    "classe_licenza": "sconosciuta",
+    "autore": "Library of the London School of Economics and Political Science",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Peter_Parker_1995.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "pagina_file": "https://commons.wikimedia.org/wiki/File:Peter_Parker_1995.jpg",
+    "dim": [
+     4162,
+     5626
+    ],
+    "mime": "image/jpeg"
+   }
+  ],
   "duplicato_con": []
  },
  {
@@ -606,23 +1559,61 @@
   "migliore": {
    "qid": "Q129144472",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Ben Urich",
+   "desc": "fictional character in the Marvel Cinematic Universe",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q129144472",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Ben Urich",
+    "desc": "fictional character in the Marvel Cinematic Universe",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -690,23 +1681,61 @@
   "migliore": {
    "qid": "Q66194056",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Hutter",
+   "desc": "fictional character from 2011 film 'Captain America: The First Avenger'",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q66194056",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Hutter",
+    "desc": "fictional character from 2011 film 'Captain America: The First Avenger'",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -742,23 +1771,61 @@
   "migliore": {
    "qid": "Q66133359",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Horuz",
+   "desc": "fictional character from 2014 film 'Guardians of the Galaxy'",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q66133359",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Horuz",
+    "desc": "fictional character from 2014 film 'Guardians of the Galaxy'",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -778,23 +1845,61 @@
   "migliore": {
    "qid": "Q26772344",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Gef",
+   "desc": "fictional character from 2017 film 'Guardians of the Galaxy Vol. 2'",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q26772344",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Gef",
+    "desc": "fictional character from 2017 film 'Guardians of the Galaxy Vol. 2'",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -814,23 +1919,61 @@
   "migliore": {
    "qid": "Q65952811",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Meredith Quill",
+   "desc": "fictional character from the Marvel Cinematic Universe",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q65952811",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Meredith Quill",
+    "desc": "fictional character from the Marvel Cinematic Universe",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -850,23 +1993,61 @@
   "migliore": {
    "qid": "Q129167244",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Buck Cashman",
+   "desc": "fictional character in the Marvel Cinematic Universe",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q129167244",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Buck Cashman",
+    "desc": "fictional character in the Marvel Cinematic Universe",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -886,23 +2067,61 @@
   "migliore": {
    "qid": "Q65935320",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Gabe Jones",
+   "desc": "fictional character from 2011 film 'Captain America: The First Avenger'",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q65935320",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Gabe Jones",
+    "desc": "fictional character from 2011 film 'Captain America: The First Avenger'",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -954,23 +2173,61 @@
   "migliore": {
    "qid": "Q66133380",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Sonny Burch",
+   "desc": "fictional character from 2018 film 'Ant-Man and the Wasp'",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q66133380",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Sonny Burch",
+    "desc": "fictional character from 2018 film 'Ant-Man and the Wasp'",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1006,23 +2263,61 @@
   "migliore": {
    "qid": "Q66190289",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Jack Rollins",
+   "desc": "fictional character from the Marvel Cinematic Universe",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q66190289",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Jack Rollins",
+    "desc": "fictional character from the Marvel Cinematic Universe",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1058,23 +2353,61 @@
   "migliore": {
    "qid": "Q65929755",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Alexander Pierce",
+   "desc": "fictional character from the Marvel Cinematic Universe",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q65929755",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Alexander Pierce",
+    "desc": "fictional character from the Marvel Cinematic Universe",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1094,23 +2427,61 @@
   "migliore": {
    "qid": "Q19867627",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Shiklah",
+   "desc": "comic book character",
+   "enwiki": "Shiklah",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q19867627",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Shiklah",
+    "desc": "comic book character",
+    "enwiki": "Shiklah",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1130,23 +2501,59 @@
   "migliore": {
    "qid": "Q26919651",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Cobra (Marvel Comics)",
+   "desc": "multiple characters in Marvel comics",
+   "enwiki": "Cobra (Marvel Comics)",
+   "score": 0.6,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q26919651",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Cobra (Marvel Comics)",
+    "desc": "multiple characters in Marvel comics",
+    "enwiki": "Cobra (Marvel Comics)",
+    "score": 0.6,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1166,23 +2573,61 @@
   "migliore": {
    "qid": "Q9311511",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Roderick Kingsley",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Roderick Kingsley",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q9311511",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Roderick Kingsley",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Roderick Kingsley",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1202,23 +2647,59 @@
   "migliore": {
    "qid": "Q28127085",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Ironheart",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Ironheart (character)",
+   "score": 0.6,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q28127085",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Ironheart",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Ironheart (character)",
+    "score": 0.6,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1238,23 +2719,61 @@
   "migliore": {
    "qid": "Q3546603",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Karolina Dean",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Karolina Dean",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q3546603",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Karolina Dean",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Karolina Dean",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1274,23 +2793,59 @@
   "migliore": {
    "qid": "Q7089016",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Olympian",
+   "desc": "fictional humanoid species in Marvel Comics",
+   "enwiki": "Olympians (Marvel Comics)",
+   "score": 0.6,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q7089016",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Olympian",
+    "desc": "fictional humanoid species in Marvel Comics",
+    "enwiki": "Olympians (Marvel Comics)",
+    "score": 0.6,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1310,23 +2865,61 @@
   "migliore": {
    "qid": "Q2757603",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Egghead",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Egghead (Marvel Comics)",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q2757603",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Egghead",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Egghead (Marvel Comics)",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1346,23 +2939,59 @@
   "migliore": {
    "qid": "Q3337686",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Ned Leeds",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Ned Leeds",
+   "score": 0.6,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q3337686",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Ned Leeds",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Ned Leeds",
+    "score": 0.6,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1382,23 +3011,61 @@
   "migliore": {
    "qid": "Q734247",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Chase Stein",
+   "desc": "character from Marvel Comics",
+   "enwiki": "Chase Stein",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q734247",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Chase Stein",
+    "desc": "character from Marvel Comics",
+    "enwiki": "Chase Stein",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1418,23 +3085,61 @@
   "migliore": {
    "qid": "Q431125",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Stilt-Man",
+   "desc": "name of different Marvel supervillains",
+   "enwiki": "Stilt-Man",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q431125",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Stilt-Man",
+    "desc": "name of different Marvel supervillains",
+    "enwiki": "Stilt-Man",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1454,23 +3159,61 @@
   "migliore": {
    "qid": "Q7292400",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Randy Robertson",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Randy Robertson (character)",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q7292400",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Randy Robertson",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Randy Robertson (character)",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1490,23 +3233,61 @@
   "migliore": {
    "qid": "Q2633496",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Bushwacker",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Bushwacker (comics)",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q2633496",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Bushwacker",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Bushwacker (comics)",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1526,23 +3307,61 @@
   "migliore": {
    "qid": "Q3859385",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Misty Knight",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Misty Knight",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q3859385",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Misty Knight",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Misty Knight",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1562,23 +3381,61 @@
   "migliore": {
    "qid": "Q3008503",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Cyclone",
+   "desc": "alias of a number of fictional characters in Marvel Comics",
+   "enwiki": "Cyclone (Marvel Comics)",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q3008503",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Cyclone",
+    "desc": "alias of a number of fictional characters in Marvel Comics",
+    "enwiki": "Cyclone (Marvel Comics)",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1598,23 +3455,61 @@
   "migliore": {
    "qid": "Q2919094",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Kiwi Black",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Kiwi Black",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q2919094",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Kiwi Black",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Kiwi Black",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1666,23 +3561,61 @@
   "migliore": {
    "qid": "Q3967283",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Sprite",
+   "desc": "fictional character in the Marvel universe",
+   "enwiki": "Sprite (Eternal)",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q3967283",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Sprite",
+    "desc": "fictional character in the Marvel universe",
+    "enwiki": "Sprite (Eternal)",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1702,23 +3635,61 @@
   "migliore": {
    "qid": "Q7645047",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Supreme Intelligence",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Supreme Intelligence",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q7645047",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Supreme Intelligence",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Supreme Intelligence",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -1738,23 +3709,61 @@
   "migliore": {
    "qid": "Q2915564",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Sauron",
+   "desc": "fictional character in Marvel Comics",
+   "enwiki": "Sauron (Marvel Comics)",
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q2915564",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Sauron",
+    "desc": "fictional character in Marvel Comics",
+    "enwiki": "Sauron (Marvel Comics)",
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -2014,23 +4023,61 @@
   "migliore": {
    "qid": "Q23751498",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Ramirez",
+   "desc": "fictional character from 2008 film 'Iron Man'",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q23751498",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Ramirez",
+    "desc": "fictional character from 2008 film 'Iron Man'",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -2130,23 +4177,61 @@
   "migliore": {
    "qid": "Q23991271",
    "via": "qid-canon",
-   "score": 0,
+   "label": "May Parker",
+   "desc": "fictional character from the Marvel Cinematic Universe",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q23991271",
     "via": "qid-canon",
-    "score": 0,
+    "label": "May Parker",
+    "desc": "fictional character from the Marvel Cinematic Universe",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []
@@ -2166,23 +4251,61 @@
   "migliore": {
    "qid": "Q66196132",
    "via": "qid-canon",
-   "score": 0,
+   "label": "Mrs. Davis",
+   "desc": "fictional character from 2013 film 'Iron Man 3'",
+   "enwiki": null,
+   "score": 0.7,
    "fascia": "scartata",
-   "bloccanti": [
-    "QID inesistente su Wikidata"
+   "motivi": [
+    "QID dal canon (+0.45)",
+    "etichetta/alias coerenti (+0.15)",
+    "confermato da altro identificatore (+0.10)"
    ],
-   "file": null
+   "bloccanti": [
+    "nessuna immagine"
+   ],
+   "file": null,
+   "fonte_file": null,
+   "licenza": null,
+   "classe_licenza": "assente",
+   "autore": null,
+   "url": null,
+   "pagina_file": null,
+   "dim": [
+    null,
+    null
+   ],
+   "mime": null
   },
   "candidati": [
    {
     "qid": "Q66196132",
     "via": "qid-canon",
-    "score": 0,
+    "label": "Mrs. Davis",
+    "desc": "fictional character from 2013 film 'Iron Man 3'",
+    "enwiki": null,
+    "score": 0.7,
     "fascia": "scartata",
-    "bloccanti": [
-     "QID inesistente su Wikidata"
+    "motivi": [
+     "QID dal canon (+0.45)",
+     "etichetta/alias coerenti (+0.15)",
+     "confermato da altro identificatore (+0.10)"
     ],
-    "file": null
+    "bloccanti": [
+     "nessuna immagine"
+    ],
+    "file": null,
+    "fonte_file": null,
+    "licenza": null,
+    "classe_licenza": "assente",
+    "autore": null,
+    "url": null,
+    "pagina_file": null,
+    "dim": [
+     null,
+     null
+    ],
+    "mime": null
    }
   ],
   "duplicato_con": []

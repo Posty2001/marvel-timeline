@@ -158,6 +158,8 @@ def classe_licenza(fi):
     if re.search(r'(public domain|pd|cc0|cc[- ]by|cc[- ]by-sa|gfdl|free art)', L): return 'libera'
     return 'sconosciuta'
 
+RX_FOTO = re.compile(r'(cosplay|comic[- ]?con|convention|premiere|festival|panel|skidmore|\(\d{6,}\)|\b\d{8,}\b|\(cropped\)|photo|photograph|\bby [A-Z][a-z]+ [A-Z][a-z]+)', re.I)
+
 # ---------- punteggio ----------
 def punteggio(e, cand, fi):
     """Ritorna (score, motivi, bloccanti). cand: dict con 'via','qid','label','aliases','desc'."""
@@ -181,6 +183,7 @@ def punteggio(e, cand, fi):
     if fi:
         nome_f = (cand.get('file') or '').lower()
         if re.search(r'(poster|logo|cover|banner|flag|map|symbol|insignia|emblem|\.svg)', nome_f): blocc.append('file non ritratto (poster/logo/cover/svg)')
+        if RX_FOTO.search(cand.get('file') or ''): blocc.append('probabile foto reale (cosplay/evento/interprete): non e\' un ritratto del personaggio')
         s += 0.20; mot.append('riferimento immagine presente (+0.20)')
         cl = classe_licenza(fi)
         if cl == 'libera': s += 0.10; mot.append('licenza libera (+0.10)')
@@ -259,15 +262,18 @@ def esegui(campione, out_dir, head=False):
         for c in cands:
             if c.get('missing'):
                 valut.append({'qid': c['qid'], 'via': c['via'], 'score': 0, 'fascia': 'scartata', 'bloccanti': [c.get('motivo', 'QID inesistente su Wikidata')], 'file': None}); continue
-            fn = (c['p18'][0] if c['p18'] else None) or (wpimg.get(c['enwiki']) if c.get('enwiki') else None)
-            fi = FI.get(fn) if fn else None
-            c2 = dict(c, file=fn)
-            s, mot, bl = punteggio(e, c2, fi)
-            valut.append({'qid': c['qid'], 'via': c['via'], 'label': c['label'], 'desc': c['desc'][:100], 'enwiki': c.get('enwiki'),
-                          'score': s, 'fascia': fascia(s, bl), 'motivi': mot, 'bloccanti': bl, 'file': fn,
-                          'fonte_file': (fi or {}).get('sorgente_file'), 'licenza': (fi or {}).get('licenza'), 'classe_licenza': classe_licenza(fi),
-                          'autore': (fi or {}).get('autore'), 'url': (fi or {}).get('url'), 'pagina_file': (fi or {}).get('pagina'),
-                          'dim': [(fi or {}).get('w'), (fi or {}).get('h')], 'mime': (fi or {}).get('mime')})
+            opz = [(f, 'wikidata-P18') for f in c['p18'][:2]]
+            if c.get('enwiki') and wpimg.get(c['enwiki']) and wpimg[c['enwiki']] not in c['p18']: opz.append((wpimg[c['enwiki']], 'wikipedia-lead'))
+            if not opz: opz = [(None, None)]
+            for fn, orig in opz:
+                fi = FI.get(fn) if fn else None
+                c2 = dict(c, file=fn)
+                s, mot, bl = punteggio(e, c2, fi)
+                valut.append({'qid': c['qid'], 'via': c['via'], 'label': c['label'], 'desc': c['desc'][:100], 'enwiki': c.get('enwiki'),
+                              'score': s, 'fascia': fascia(s, bl), 'motivi': mot, 'bloccanti': bl, 'file': fn, 'origine_file': orig,
+                              'fonte_file': (fi or {}).get('sorgente_file'), 'licenza': (fi or {}).get('licenza'), 'classe_licenza': classe_licenza(fi),
+                              'autore': (fi or {}).get('autore'), 'url': (fi or {}).get('url'), 'pagina_file': (fi or {}).get('pagina'),
+                              'dim': [(fi or {}).get('w'), (fi or {}).get('h')], 'mime': (fi or {}).get('mime')})
         valut.sort(key=lambda x: -x['score'])
         migliore = valut[0] if valut else None
         qtop = [x for x in valut if x['fascia'] in ('alta', 'media') and x.get('file')]
@@ -277,7 +283,7 @@ def esegui(campione, out_dir, head=False):
             stato = 'proposta-alta' if migliore['fascia'] == 'alta' and not ambigua else 'in-revisione'
         risultati.append({'id': e['id'], 'nome': e['nome'], 'tipo': e['tipo'], 'strato': e['strato'], 'universo': e['universo'],
                           'omonimi': e['omonimi'], 'qid_canon': e['qid'], 'n_candidati': len(valut), 'ambigua': ambigua,
-                          'stato': stato, 'correttezza_visiva': 'non verificata', 'migliore': migliore, 'candidati': valut[:4]})
+                          'stato': stato, 'correttezza_visiva': 'non verificata', 'migliore': migliore, 'candidati': valut[:8]})
     # 5) duplicati (stesso file proposto a identita' diverse)
     per_file = collections.defaultdict(list)
     for r in risultati:
@@ -318,6 +324,8 @@ def metriche(risultati, dup, ent_n):
         'candidati_ambigui': sum(1 for r in risultati if r['ambigua']),
         'duplicati_file': len(dup), 'identita_coinvolte_in_duplicati': sum(len(v) for v in dup.values()),
         'licenze_riferimenti': dict(lic),
+        'candidati_con_file_per_origine_e_licenza': dict(C('%s|%s' % (c.get('origine_file'), c.get('classe_licenza')) for r in risultati for c in r['candidati'] if c.get('file')) ),
+        'scartati_probabile_foto_reale': sum(1 for r in risultati for c in r['candidati'] if any('foto reale' in b for b in c.get('bloccanti', []))),
         'riferimenti_scartati_perche_non_liberi': sum(1 for r in risultati for c in r['candidati'] if any('non libera' in b for b in c.get('bloccanti', []))),
         'ricerca_alternativa': {'voci_senza_qid': sum(1 for r in risultati if not r['qid_canon']),
                                 'recuperate_con_riferimento': sum(1 for r in risultati if not r['qid_canon'] and r['stato'] != 'nessuna'),
