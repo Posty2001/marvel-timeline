@@ -111,10 +111,6 @@ on:
         description: 'DB Expansion - relazioni narrative documentate da Wikidata (branch db-raw)'
         type: boolean
         default: false
-      img_probe:
-        description: 'Image Resolver Fase 1 - sonda di fattibilita (solo metadati Wikidata/Commons/Wikipedia, nessun download di immagini, branch db-raw)'
-        type: boolean
-        default: false
       live_recover_from:
         description: TVA Live RECUPERO di emergenza - SHA di un commit precedente di questo branch con un catalogo valido; con live_commit lo ripristina con generated_at nuovo (senza TMDB)
         type: string
@@ -125,7 +121,7 @@ permissions:
 
 jobs:
   sync:
-    if: ${{ !inputs.img_probe && !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_w5 && !inputs.db_w5b && !inputs.db_cvmd && !inputs.db_w8 && !inputs.db_w5c && !inputs.db_relv && !inputs.db_w6 && !inputs.db_rel && !inputs.mm_tmdb && !inputs.solo_atlante_pilot && inputs.atlante_job == '' && !((inputs.solo_live_build || inputs.live_recover_from != '') && inputs.live_commit) }}
+    if: ${{ !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_w5 && !inputs.db_w5b && !inputs.db_cvmd && !inputs.db_w8 && !inputs.db_w5c && !inputs.db_relv && !inputs.db_w6 && !inputs.db_rel && !inputs.mm_tmdb && !inputs.solo_atlante_pilot && inputs.atlante_job == '' && !((inputs.solo_live_build || inputs.live_recover_from != '') && inputs.live_commit) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -299,7 +295,7 @@ jobs:
 
   atlante-pilot:
     # Atlante A3.1 pilota: SOLO metadati (percorsi CDN, dimensioni, voti). La chiave resta nei Secret, mai nell output ne nel frontend.
-    if: ${{ !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_rel && !inputs.mm_tmdb && (inputs.solo_atlante_pilot || (inputs.atlante_job != '' && !startsWith(inputs.atlante_job, 'engine') && !startsWith(inputs.atlante_job, 'quiz-'))) }}
+    if: ${{ !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_rel && !inputs.mm_tmdb && (inputs.solo_atlante_pilot || (inputs.atlante_job != '' && !startsWith(inputs.atlante_job, 'engine') && !startsWith(inputs.atlante_job, 'quiz-') && inputs.atlante_job != 'img-probe')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -1323,7 +1319,8 @@ jobs:
   image-probe:
     # Image Resolver Fase 1: sonda di fattibilita' SOLO METADATI (Wikidata CC0, API Commons/Wikipedia). Nessun Secret, nessun download o archiviazione di immagini.
     # Connettori TMDB/Comic Vine/Marvel/Fandom/IMDb SOSPESI. Scrive SOLO sul branch dati db-raw (cartella image_resolver/).
-    if: ${{ inputs.img_probe }}
+    # Si avvia con atlante_job=img-probe (limite GitHub di 25 input).
+    if: ${{ inputs.atlante_job == 'img-probe' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
