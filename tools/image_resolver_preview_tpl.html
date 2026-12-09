@@ -76,7 +76,7 @@ h1{margin:0;font-size:20px;color:var(--gold);letter-spacing:.2px}
   <div class="sub">Anteprima grafica · nessuna immagine reale, nessun download · dati della sonda di fattibilità</div>
   <div class="counts" id="counts" role="group" aria-label="Filtra per stato"></div>
 </header>
-<div class="note"><b>Come funziona.</b> Approvare significa salvare il <i>riferimento</i> (fonte, licenza, attribuzione) per la visualizzazione remota: non scarica né archivia l'immagine. La correttezza visiva resta <b>non verificata</b> finché non la confermi tu. I ritratti già approvati non vengono mai sovrascritti.</div>
+<div class="note"><b>Come funziona.</b> Solo le proposte ad alta affidabilità sono approvabili; «Da cercare» (media) non lo è mai finché non soddisfa i criteri. Una licenza libera <b>non</b> prova che l'immagine sia il personaggio giusto. Approvare significa salvare il <i>riferimento</i> (fonte, licenza, attribuzione) per la visualizzazione remota: non scarica né archivia l'immagine. La correttezza visiva resta <b>non verificata</b> finché non la confermi tu. I ritratti già approvati non vengono mai sovrascritti.</div>
 <div class="note"><b>Dati.</b> Le voci senza etichetta provengono dalla sonda reale (100 identità); quelle con etichetta <b>DEMO</b> sono simulate solo per mostrare i flussi di approvazione, sostituzione e annullamento.</div>
 <div class="banner" id="incr"><span><b class="mono" id="incrn">3</b> nuove identità dal database non ancora valutate</span><button class="btn" id="incrbtn">Valuta le nuove</button></div>
 <div class="layout">
@@ -110,9 +110,9 @@ h1{margin:0;font-size:20px;color:var(--gold);letter-spacing:.2px}
 <script>
 const DATA=/*__DATA__*/[];
 const SIL='<svg class="sil" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="11" fill="#E3C79B"/><path d="M10 60c2-16 12-24 22-24s20 8 22 24z" fill="#E3C79B"/></svg>';
-const STATI={proposta:['Alta affidabilità','b-alta'],rev:['Da rivedere','b-rev'],no:['Senza immagine','b-no'],ap:['Approvata','b-ap'],rif:['Rifiutata','b-no']};
+const STATI={proposta:['Alta affidabilità','b-alta'],cerca:['Da cercare','b-rev'],rev:['Da rivedere','b-rev'],no:['Senza immagine','b-no'],ap:['Approvata','b-ap'],rif:['Rifiutata','b-no']};
 const $=s=>document.querySelector(s);
-const map={'proposta-alta':'proposta','in-revisione':'rev','nessuna':'no','approvata-esistente':'ap'};
+const map={'proposta-alta':'proposta','in-revisione':'cerca','nessuna':'no','approvata-esistente':'ap'};
 let S=DATA.map(v=>({...v,st:map[v.stato]||'no',sel:false,lock:v.stato==='approvata-esistente'}));
 let F={aff:'tutte',fonte:'',uni:'',cat:'',amb:false,q:'',stato:''},hist=[],pend=null;
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
@@ -120,7 +120,7 @@ function opts(el,vals,all){el.innerHTML='<option value="">'+all+'</option>'+[...
 opts($('#fFonte'),S.map(v=>v.fonte),'Tutte le fonti');opts($('#fUni'),S.map(v=>v.uni),'Tutti gli universi');opts($('#fCat'),S.map(v=>v.cat),'Tutte le categorie');
 $('#fAff').innerHTML=[['tutte','Tutte'],['alta','Alta ≥ 0,85'],['media','Media 0,60–0,85'],['nessuna','Nessuna']].map(a=>'<button type="button" data-a="'+a[0]+'" aria-pressed="'+(a[0]==='tutte')+'">'+a[1]+'</button>').join('');
 function match(v){
-  if(F.stato&&v.st!==F.stato)return false;
+  if(F.stato==='demo'){if(!v.demo)return false}else if(F.stato&&v.st!==F.stato)return false;
   if(F.aff==='alta'&&!(v.score>=.85))return false;
   if(F.aff==='media'&&!(v.score>=.6&&v.score<.85))return false;
   if(F.aff==='nessuna'&&v.st!=='no')return false;
@@ -129,15 +129,15 @@ function match(v){
   if(F.q&&!(v.nome+' '+v.id).toLowerCase().includes(F.q))return false;return true}
 function card(v){
   const [lab,cl]=STATI[v.st];const h=hue(v.id);
-  const ph='<div class="ph" style="--g:linear-gradient(160deg,hsl('+h+' 22% 20%),hsl('+((h+40)%360)+' 18% 10%))">'+SIL+'<span class="tag">'+(v.st==='no'?'Emblema TVA · nessun riferimento':v.st==='ap'?'Ritratto privato preservato':'Segnaposto · riferimento non verificato')+'</span></div>';
+  const ph='<div class="ph" style="--g:linear-gradient(160deg,hsl('+h+' 22% 20%),hsl('+((h+40)%360)+' 18% 10%))">'+SIL+'<span class="tag">'+(v.st==='no'?'Emblema TVA · nessun riferimento':v.st==='cerca'?'Da cercare · non approvabile come ritratto':v.st==='ap'?'Ritratto privato preservato':'Segnaposto · riferimento non verificato')+'</span></div>';
   const chips=v.st==='no'?'':'<span class="chip mono">'+v.score.toFixed(2)+'</span><span class="chip">'+v.fonte+'</span><span class="chip">'+v.lic+'</span>'+(v.amb?'<span class="chip w">ambigua</span>':'')+(v.dup?'<span class="chip w">file duplicato</span>':'')+(v.demo?'<span class="chip w">DEMO</span>':'');
-  const act=v.st==='no'?'<button data-do="find">Cerca alternativa</button>':v.st==='rif'?'<button data-do="reopen">Riapri</button>':'<button data-do="replace">Sostituisci</button><button data-do="reject">Rifiuta</button>';
-  const cb=(v.lock||v.st==='no'||v.st==='rif'||v.st==='ap')?'':'<label class="sel"><input type="checkbox" '+(v.sel?'checked':'')+' data-do="sel" aria-label="Seleziona '+v.nome.replace(/"/g,'')+'"></label>';
+  const act=(v.st==='no'||v.st==='cerca')?'<button data-do="find">Cerca alternativa</button>':v.st==='rif'?'<button data-do="reopen">Riapri</button>':'<button data-do="replace">Sostituisci</button><button data-do="reject">Rifiuta</button>';
+  const cb=(v.lock||v.st!=='proposta')?'':'<label class="sel"><input type="checkbox" '+(v.sel?'checked':'')+' data-do="sel" aria-label="Seleziona '+v.nome.replace(/"/g,'')+'"></label>';
   return '<article class="card '+(v.lock?'lock':'')+'" data-id="'+v.id+'" data-sel="'+v.sel+'">'+ph+cb+'<span class="badge '+cl+'">'+lab+'</span><div class="meta"><div class="nm">'+v.nome+'</div><div class="un">'+v.uni+' · '+v.cat+'</div><div class="chips">'+chips+'</div></div><div class="act">'+act+'</div></article>'}
 function render(){
   const L=S.filter(match);$('#grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">Nessuna identità con questi filtri.</div>';
-  const c=k=>S.filter(v=>v.st===k).length;
-  $('#counts').innerHTML=[['','Tutte',S.length],['proposta','Alta affidabilità',c('proposta')],['rev','Da rivedere',c('rev')],['no','Senza immagine',c('no')],['ap','Approvate',c('ap')],['rif','Rifiutate',c('rif')]].map(a=>'<button class="cnt" data-s="'+a[0]+'" aria-pressed="'+(F.stato===a[0])+'">'+a[1]+' <b class="mono">'+a[2]+'</b></button>').join('');
+  const R_=S.filter(v=>!v.demo),c=k=>R_.filter(v=>v.st===k).length,nd=S.length-R_.length;
+  $('#counts').innerHTML=[['','Tutte (reali)',R_.length],['proposta','Alta affidabilità',c('proposta')],['cerca','Da cercare',c('cerca')],['no','Senza immagine',c('no')],['ap','Approvate',c('ap')],['rif','Rifiutate',c('rif')],['demo','DEMO (esclusi dai conteggi)',nd]].map(a=>'<button class="cnt" data-s="'+a[0]+'" aria-pressed="'+(F.stato===a[0])+'">'+a[1]+' <b class="mono">'+a[2]+'</b></button>').join('');
   const n=S.filter(v=>v.sel).length;$('#nSel').textContent=n+' selezionate';$('#approve').disabled=!n;$('#undo').disabled=!hist.length;
   $('#nAlta').textContent='('+S.filter(v=>v.st==='proposta'&&!v.amb&&!v.dup).length+')';$('#fcount').textContent=L.length+' / '+S.length;
   $('#log').innerHTML=hist.slice(-6).reverse().map(h=>'<li><span>'+h.t+'</span></li>').join('')||'<li><span>Nessuna azione</span></li>'}
@@ -170,9 +170,9 @@ function sheet(v){
 $('#sheet').onclick=e=>{const v=byId($('#sheet').dataset.id);
   if(e.target.id==='sheet'||e.target.id==='shClose')$('#sheet').classList.remove('on');
   if(e.target.id==='shEmb'){const o=v.st;v.st='no';v.sel=false;push('Emblema TVA mantenuto: '+v.nome,()=>{v.st=o});$('#sheet').classList.remove('on');render()}
-  const p=e.target.closest('[data-pick]');if(p){const c=v.cand[+p.dataset.pick],o=[v.st,v.score,v.lic];v.st='rev';v.score=c.s;v.lic=c.lic;v.amb=false;push('Riferimento sostituito: '+v.nome,()=>{[v.st,v.score,v.lic]=o});$('#sheet').classList.remove('on');render()}};
+  const p=e.target.closest('[data-pick]');if(p){const c=v.cand[+p.dataset.pick],o=[v.st,v.score,v.lic];v.st=(c.s>=.85&&c.lic==='libera')?'proposta':'cerca';v.score=c.s;v.lic=c.lic;v.amb=false;push('Riferimento sostituito: '+v.nome,()=>{[v.st,v.score,v.lic]=o});$('#sheet').classList.remove('on');render()}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('on')});
-const _o={proposta:0,rev:1,ap:2,no:3,rif:4};S.sort((a,b)=>_o[a.st]-_o[b.st]||b.score-a.score);
+const _o={proposta:0,cerca:1,rev:2,ap:3,no:4,rif:5};S.sort((a,b)=>_o[a.st]-_o[b.st]||b.score-a.score);
 if(innerWidth>=900)$('#flt').open=true;
 render();
 </script></body></html>
