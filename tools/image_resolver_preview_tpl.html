@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Centro Approvazione Ritratti — anteprima</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0f0d0a;--pan:#17130e;--pan2:#1e1912;--line:#4a3f2f;--gold:#E3C79B;--amber:#F59A23;--fg:#f1e8d8;--dim:#a8997f;--ok:#7fd0a0;--warn:#F59A23;--bad:#ff5c5f;--ink:#1a1208;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 'Spectral',Georgia,serif;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left))}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mono{font-family:'IBM Plex Mono',monospace}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 82%,transparent);padding:10px 0 8px}
+h1{margin:0;font-size:20px;color:var(--gold);letter-spacing:.2px}
+.sub{color:var(--dim);font-size:12.5px}
+.note{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--pan);font-size:12.5px;color:var(--dim)}
+.note b{color:var(--gold);font-weight:600}
+.counts{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.cnt{flex:0 0 auto;border:1px solid var(--line);background:var(--pan);border-radius:999px;padding:6px 12px;font-size:12.5px;min-height:36px;display:flex;gap:6px;align-items:center}
+.cnt b{color:var(--gold)}.cnt[aria-pressed=true]{border-color:var(--gold);background:var(--pan2)}
+.layout{display:grid;gap:12px}
+.filters{border:1px solid var(--line);border-radius:12px;background:var(--pan)}
+.filters summary{list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;cursor:pointer;color:var(--gold)}
+.filters summary::-webkit-details-marker{display:none}
+.fb{padding:4px 12px 12px;display:grid;gap:10px}
+.fb label{display:grid;gap:4px;font-size:12px;color:var(--dim)}
+.fb select,.fb input[type=search]{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;min-height:44px;font-size:13px}
+.seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:var(--pan2)}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:13px;color:var(--fg)}
+.bulk{position:sticky;top:64px;z-index:15;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.bulk .sp{flex:1;min-width:8px}
+.btn{border:1px solid var(--line);background:var(--pan);border-radius:10px;padding:8px 12px;display:inline-flex;gap:6px;align-items:center;font-size:13.5px}
+.btn.pri{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 90px}
+.card{position:relative;background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card[data-sel=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.ph{position:relative;aspect-ratio:3/4;display:grid;place-items:center;background:var(--g,#1e1912)}
+.ph svg.sil{width:46%;opacity:.55}
+.ph .tag{position:absolute;left:6px;bottom:6px;right:6px;font-size:10.5px;color:#d8c8a6;background:rgba(15,13,10,.72);border-radius:6px;padding:2px 6px}
+.sel{position:absolute;top:6px;left:6px;width:44px;height:44px;display:grid;place-items:center}
+.sel input{width:22px;height:22px;accent-color:#E3C79B}
+.badge{position:absolute;top:8px;right:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(15,13,10,.8);border:1px solid var(--line)}
+.b-alta{color:var(--ok);border-color:#3f7a5a}.b-rev{color:var(--warn);border-color:#8a5a14}.b-no{color:var(--dim)}.b-ap{color:var(--gold);border-color:var(--gold)}
+.meta{padding:8px 10px 6px;display:grid;gap:2px}
+.nm{color:var(--gold);font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.un{color:var(--dim);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chip{font-size:10.5px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--dim)}
+.chip.w{color:var(--warn);border-color:#8a5a14}
+.act{display:flex;gap:6px;padding:6px 8px 8px;margin-top:auto}
+.act button{flex:1;font-size:12.5px;padding:4px 6px;border:1px solid var(--line);background:var(--bg);border-radius:8px}
+.card.lock .act{display:none}
+.sheet{position:fixed;inset:0;z-index:40;display:none;background:rgba(0,0,0,.6)}
+.sheet.on{display:block}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--pan);border-top:1px solid var(--gold);border-radius:16px 16px 0 0;padding:14px max(14px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom))}
+.panel h2{margin:0 0 4px;font-size:17px;color:var(--gold)}
+.opt{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;margin:8px 0;background:var(--bg)}
+.opt .th{width:56px;aspect-ratio:3/4;border-radius:6px;background:var(--pan2);display:grid;place-items:center;color:var(--dim);font-size:10px}
+.opt small{color:var(--dim);display:block;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:50;background:var(--pan2);border:1px solid var(--gold);border-radius:12px;padding:8px 12px;display:none;gap:10px;align-items:center;max-width:94vw}
+.toast.on{display:flex}
+.log{margin:0;padding:0;list-style:none;font-size:12.5px;color:var(--dim)}
+.log li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.banner{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px dashed var(--gold);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:13px}
+.empty{grid-column:1/-1;text-align:center;color:var(--dim);padding:30px 0}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{left:auto;width:min(460px,100%);top:0;max-height:none;border-radius:16px 0 0 16px;border-top:0;border-left:1px solid var(--gold)}}
+@media (min-width:900px){.layout{grid-template-columns:260px 1fr;align-items:start}.filters{position:sticky;top:76px}.filters summary{pointer-events:none}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+</style></head><body>
+<header>
+  <h1>Centro Approvazione Ritratti</h1>
+  <div class="sub">Anteprima grafica · nessuna immagine reale, nessun download · dati della sonda di fattibilità</div>
+  <div class="counts" id="counts" role="group" aria-label="Filtra per stato"></div>
+</header>
+<div class="note"><b>Come funziona.</b> Approvare significa salvare il <i>riferimento</i> (fonte, licenza, attribuzione) per la visualizzazione remota: non scarica né archivia l'immagine. La correttezza visiva resta <b>non verificata</b> finché non la confermi tu. I ritratti già approvati non vengono mai sovrascritti.</div>
+<div class="banner" id="incr"><span><b class="mono" id="incrn">3</b> nuove identità dal database non ancora valutate</span><button class="btn" id="incrbtn">Valuta le nuove</button></div>
+<div class="layout">
+  <details class="filters" id="flt" open><summary><span>Filtri</span><span class="mono" id="fcount"></span></summary>
+    <div class="fb">
+      <label>Cerca<input type="search" id="q" placeholder="Nome o ID"></label>
+      <label>Affidabilità<div class="seg" id="fAff" role="group"></div></label>
+      <label>Fonte<select id="fFonte"></select></label>
+      <label>Universo<select id="fUni"></select></label>
+      <label>Categoria<select id="fCat"></select></label>
+      <label class="chk"><input type="checkbox" id="fAmb"> Solo casi ambigui o duplicati</label>
+      <button class="btn" id="reset">Azzera filtri</button>
+      <hr style="border:0;border-top:1px solid var(--line);width:100%">
+      <div class="sub">Cronologia (annullabile)</div><ul class="log" id="log"></ul>
+    </div>
+  </details>
+  <main>
+    <div class="bulk" role="toolbar" aria-label="Azioni di gruppo">
+      <button class="btn" id="selAlta">Seleziona alta affidabilità <span class="mono" id="nAlta"></span></button>
+      <button class="btn" id="selNone">Deseleziona</button>
+      <span class="sp"></span>
+      <span class="sub mono" id="nSel">0 selezionate</span>
+      <button class="btn pri" id="approve" disabled>Approva selezionate</button>
+      <button class="btn" id="undo" disabled>Annulla ultima</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button class="btn" id="tundo">Annulla</button></div>
+<script>
+const DATA=/*__DATA__*/[];
+const SIL='<svg class="sil" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="11" fill="#E3C79B"/><path d="M10 60c2-16 12-24 22-24s20 8 22 24z" fill="#E3C79B"/></svg>';
+const STATI={proposta:['Alta affidabilità','b-alta'],rev:['Da rivedere','b-rev'],no:['Senza immagine','b-no'],ap:['Approvata','b-ap'],rif:['Rifiutata','b-no']};
+const $=s=>document.querySelector(s);
+const map={'proposta-alta':'proposta','in-revisione':'rev','nessuna':'no','approvata-esistente':'ap'};
+let S=DATA.map(v=>({...v,st:map[v.stato]||'no',sel:false,lock:v.stato==='approvata-esistente'}));
+let F={aff:'tutte',fonte:'',uni:'',cat:'',amb:false,q:'',stato:''},hist=[],pend=null;
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+function opts(el,vals,all){el.innerHTML='<option value="">'+all+'</option>'+[...new Set(vals)].filter(x=>x&&x!=='—').sort().map(x=>'<option>'+x+'</option>').join('')}
+opts($('#fFonte'),S.map(v=>v.fonte),'Tutte le fonti');opts($('#fUni'),S.map(v=>v.uni),'Tutti gli universi');opts($('#fCat'),S.map(v=>v.cat),'Tutte le categorie');
+$('#fAff').innerHTML=[['tutte','Tutte'],['alta','Alta ≥ 0,85'],['media','Media 0,60–0,85'],['nessuna','Nessuna']].map(a=>'<button type="button" data-a="'+a[0]+'" aria-pressed="'+(a[0]==='tutte')+'">'+a[1]+'</button>').join('');
+function match(v){
+  if(F.stato&&v.st!==F.stato)return false;
+  if(F.aff==='alta'&&!(v.score>=.85))return false;
+  if(F.aff==='media'&&!(v.score>=.6&&v.score<.85))return false;
+  if(F.aff==='nessuna'&&v.st!=='no')return false;
+  if(F.fonte&&v.fonte!==F.fonte)return false;if(F.uni&&v.uni!==F.uni)return false;if(F.cat&&v.cat!==F.cat)return false;
+  if(F.amb&&!(v.amb||v.dup))return false;
+  if(F.q&&!(v.nome+' '+v.id).toLowerCase().includes(F.q))return false;return true}
+function card(v){
+  const [lab,cl]=STATI[v.st];const h=hue(v.id);
+  const ph='<div class="ph" style="--g:linear-gradient(160deg,hsl('+h+' 22% 20%),hsl('+((h+40)%360)+' 18% 10%))">'+SIL+'<span class="tag">'+(v.st==='no'?'Emblema TVA · nessun riferimento':v.st==='ap'?'Ritratto privato preservato':'Segnaposto · riferimento non verificato')+'</span></div>';
+  const chips=v.st==='no'?'':'<span class="chip mono">'+v.score.toFixed(2)+'</span><span class="chip">'+v.fonte+'</span><span class="chip">'+v.lic+'</span>'+(v.amb?'<span class="chip w">ambigua</span>':'')+(v.dup?'<span class="chip w">file duplicato</span>':'');
+  const act=v.st==='no'?'<button data-do="find">Cerca alternativa</button>':v.st==='rif'?'<button data-do="reopen">Riapri</button>':'<button data-do="replace">Sostituisci</button><button data-do="reject">Rifiuta</button>';
+  const cb=(v.lock||v.st==='no'||v.st==='rif'||v.st==='ap')?'':'<label class="sel"><input type="checkbox" '+(v.sel?'checked':'')+' data-do="sel" aria-label="Seleziona '+v.nome.replace(/"/g,'')+'"></label>';
+  return '<article class="card '+(v.lock?'lock':'')+'" data-id="'+v.id+'" data-sel="'+v.sel+'">'+ph+cb+'<span class="badge '+cl+'">'+lab+'</span><div class="meta"><div class="nm">'+v.nome+'</div><div class="un">'+v.uni+' · '+v.cat+'</div><div class="chips">'+chips+'</div></div><div class="act">'+act+'</div></article>'}
+function render(){
+  const L=S.filter(match);$('#grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">Nessuna identità con questi filtri.</div>';
+  const c=k=>S.filter(v=>v.st===k).length;
+  $('#counts').innerHTML=[['','Tutte',S.length],['proposta','Alta affidabilità',c('proposta')],['rev','Da rivedere',c('rev')],['no','Senza immagine',c('no')],['ap','Approvate',c('ap')],['rif','Rifiutate',c('rif')]].map(a=>'<button class="cnt" data-s="'+a[0]+'" aria-pressed="'+(F.stato===a[0])+'">'+a[1]+' <b class="mono">'+a[2]+'</b></button>').join('');
+  const n=S.filter(v=>v.sel).length;$('#nSel').textContent=n+' selezionate';$('#approve').disabled=!n;$('#undo').disabled=!hist.length;
+  $('#nAlta').textContent='('+S.filter(v=>v.st==='proposta'&&!v.amb&&!v.dup).length+')';$('#fcount').textContent=L.length+' / '+S.length;
+  $('#log').innerHTML=hist.slice(-6).reverse().map(h=>'<li><span>'+h.t+'</span></li>').join('')||'<li><span>Nessuna azione</span></li>'}
+function push(t,fn){hist.push({t,undo:fn});toast(t)}
+function toast(t){$('#tmsg').textContent=t;$('#toast').classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+function undo(){const h=hist.pop();if(!h)return;h.undo();$('#toast').classList.remove('on');render()}
+const byId=id=>S.find(v=>v.id===id);
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const v=byId(b.closest('.card').dataset.id);const d=b.dataset.do;
+  if(d==='sel'){v.sel=b.checked;render();return}
+  if(d==='reject'){const o=v.st;v.st='rif';v.sel=false;push('Rifiutata: '+v.nome,()=>{v.st=o});render()}
+  if(d==='reopen'){v.st='rev';render()}
+  if(d==='replace'||d==='find')sheet(v)});
+$('#selAlta').onclick=()=>{S.forEach(v=>v.sel=v.st==='proposta'&&!v.amb&&!v.dup&&match(v));render()};
+$('#selNone').onclick=()=>{S.forEach(v=>v.sel=false);render()};
+$('#approve').onclick=()=>{const L=S.filter(v=>v.sel);const prev=L.map(v=>[v,v.st]);L.forEach(v=>{v.st='ap';v.sel=false});push('Approvate '+L.length+' identità (solo riferimento)',()=>prev.forEach(([v,s])=>{v.st=s}));render()};
+$('#undo').onclick=undo;$('#tundo').onclick=undo;
+$('#counts').onclick=e=>{const b=e.target.closest('[data-s]');if(b){F.stato=b.dataset.s;render()}};
+$('#fAff').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;F.aff=b.dataset.a;document.querySelectorAll('#fAff button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+$('#fFonte').onchange=e=>{F.fonte=e.target.value;render()};$('#fUni').onchange=e=>{F.uni=e.target.value;render()};$('#fCat').onchange=e=>{F.cat=e.target.value;render()};
+$('#fAmb').onchange=e=>{F.amb=e.target.checked;render()};$('#q').oninput=e=>{F.q=e.target.value.toLowerCase();render()};
+$('#reset').onclick=()=>{F={aff:'tutte',fonte:'',uni:'',cat:'',amb:false,q:'',stato:''};$('#q').value='';$('#fFonte').value=$('#fUni').value=$('#fCat').value='';$('#fAmb').checked=false;document.querySelectorAll('#fAff button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));render()};
+$('#incrbtn').onclick=()=>{F.stato='no';render();toast('Mostrate le identità senza proposta')};
+function sheet(v){
+  const C=v.cand&&v.cand.length?v.cand:[];
+  $('#panel').innerHTML='<h2 id="shT">'+v.nome+'</h2><div class="sub">Scegli un riferimento alternativo o incolla un identificativo Wikidata. Nulla viene scaricato.</div>'+
+  (C.length?C.map((c,i)=>'<div class="opt"><div class="th">'+(c.f?'riferimento':'nessuno')+'</div><div><b>'+(c.l||c.q)+'</b> <span class="mono" style="color:var(--dim)">'+c.q+'</span><small>'+(c.f||'nessun file')+' · punteggio '+c.s.toFixed(2)+' · '+(c.lic||'—')+'</small>'+(c.b&&c.b.length?'<small style="color:var(--warn)">'+c.b.join(' · ')+'</small>':'')+'</div><button class="btn" data-pick="'+i+'" '+(c.f&&c.lic==='libera'?'':'disabled')+'>Usa</button></div>').join(''):'<div class="empty">Nessun candidato: puoi indicare un QID Wikidata o lasciare l\'emblema TVA.</div>')+
+  '<label class="sub" style="display:grid;gap:4px;margin-top:10px">Indica un QID Wikidata<input class="mono" style="background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px" placeholder="Q12345"></label>'+
+  '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="shClose">Chiudi</button><button class="btn" id="shEmb">Mantieni emblema TVA</button></div>';
+  $('#sheet').classList.add('on');$('#sheet').dataset.id=v.id;$('#shClose').focus()}
+$('#sheet').onclick=e=>{const v=byId($('#sheet').dataset.id);
+  if(e.target.id==='sheet'||e.target.id==='shClose')$('#sheet').classList.remove('on');
+  if(e.target.id==='shEmb'){const o=v.st;v.st='no';v.sel=false;push('Emblema TVA mantenuto: '+v.nome,()=>{v.st=o});$('#sheet').classList.remove('on');render()}
+  const p=e.target.closest('[data-pick]');if(p){const c=v.cand[+p.dataset.pick],o=[v.st,v.score,v.lic];v.st='rev';v.score=c.s;v.lic=c.lic;v.amb=false;push('Riferimento sostituito: '+v.nome,()=>{[v.st,v.score,v.lic]=o});$('#sheet').classList.remove('on');render()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('on')});
+render();
+</script></body></html>

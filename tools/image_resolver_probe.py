@@ -25,24 +25,25 @@ class Stats:
 ST = Stats()
 
 def http_get(url, method='GET'):
+    tmo, tent = (10, 2) if method == 'HEAD' else (30, 4)
     """Restituisce (status, testo). Ritenta su 429/5xx con backoff. Mai scarica immagini (solo API JSON o HEAD)."""
     host = urllib.parse.urlparse(url).netloc
-    for i in range(4):
+    for i in range(tent):
         time.sleep(PAUSA)
         try:
             rq = urllib.request.Request(url, method=method, headers={'User-Agent': UA, 'Accept-Encoding': 'identity'})
-            with urllib.request.urlopen(rq, timeout=30) as r:
+            with urllib.request.urlopen(rq, timeout=tmo) as r:
                 body = r.read() if method == 'GET' else b''
                 ST.req[host] += 1; ST.bytes += len(body)
                 return r.status, body.decode('utf-8', 'replace') if method == 'GET' else dict(r.headers)
         except urllib.error.HTTPError as e:
             ST.req[host] += 1
             if e.code == 429: ST.r429 += 1
-            if e.code in (429, 500, 502, 503, 504) and i < 3:
+            if e.code in (429, 500, 502, 503, 504) and i < tent - 1:
                 time.sleep(float(e.headers.get('Retry-After') or 2 ** (i + 1))); continue
             ST.err[f'{host}:{e.code}'] += 1; return e.code, ''
         except Exception as e:
-            if i < 3: time.sleep(2 ** (i + 1)); continue
+            if i < tent - 1: time.sleep(2 ** (i + 1)); continue
             ST.err[f'{host}:{type(e).__name__}'] += 1; return 0, ''
     return 0, ''
 
@@ -187,6 +188,11 @@ def fascia(s, blocc):
     return 'alta' if s >= SOGLIA_ALTA else ('media' if s >= SOGLIA_MEDIA else 'scartata')
 
 # ---------- pipeline ----------
+def salva(out, ris, dup):
+    json.dump(ris, open(os.path.join(out, 'sonda_risultati.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(metriche(ris, dup, len(ris)), open(os.path.join(out, 'sonda_metriche.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'duplicati': dup}, open(os.path.join(out, 'sonda_duplicati.json'), 'w'), ensure_ascii=False, indent=1)
+
 def esegui(campione, out_dir, head=False):
     os.makedirs(out_dir, exist_ok=True)
     voci = campione['voci']; ids = {v['id'] for v in voci}
@@ -199,8 +205,10 @@ def esegui(campione, out_dir, head=False):
                     'universo': v.get('universo'), 'omonimi': v.get('omonimi', 0), 'alias': r.get('alias') or [],
                     'interpreti': r.get('interpreti') or [], 'qid': x.get('wikidata') or r.get('wikidata'), 'altri_id': altri})
     # 1) QID del canon
+    print('fase 1: QID del canon', flush=True)
     wd = wd_entities([e['qid'] for e in ent])
     # 2) ricerca alternativa per chi non ha QID (nome, alias; MAI affidata solo al nome in caso di omonimi)
+    print('fase 2: ricerca alternativa', flush=True)
     ricerca = {}
     for e in ent:
         if e['qid'] and not wd.get(e['qid'], {}).get('missing'): continue
@@ -211,6 +219,7 @@ def esegui(campione, out_dir, head=False):
                 if c['qid'] not in seen: seen.add(c['qid']); res.append(c)
         ricerca[e['id']] = res[:8]
     wd.update(wd_entities([c['qid'] for L in ricerca.values() for c in L if c['qid'] not in wd]))
+    print('fase 3: file candidati', flush=True)
     # 3) file candidati: P18 + immagine lead di enwiki
     titoli_wp = [w['enwiki'] for w in wd.values() if w.get('enwiki')]
     wpimg = wp_pageimages(titoli_wp)
@@ -269,8 +278,11 @@ def esegui(campione, out_dir, head=False):
         r['duplicato_con'] = [x for x in per_file.get(m['file'], []) if x != r['id']] if (m and m.get('file') and r['stato'] != 'nessuna') else []
         if r['duplicato_con'] and r['stato'] == 'proposta-alta': r['stato'] = 'in-revisione'; r['nota'] = 'stesso file proposto a piu\' identita\''
     # 6) disponibilita' reale (HEAD, nessun download)
+    salva(out_dir, risultati, dup)
     if head:
+        t0 = time.time()
         for r in risultati:
+            if time.time() - t0 > 600: print('HEAD: limite di 10 minuti raggiunto, interrotto', flush=True); break
             m = r['migliore']
             if r['stato'] != 'nessuna' and m and m.get('url'):
                 st, hd = GET(m['url'], method='HEAD')
@@ -312,10 +324,7 @@ def metriche(risultati, dup, ent_n):
 def main(a):
     camp = json.load(open(a[0])); out = a[1]
     ris, dup = esegui(camp, out, head='--head' in a)
-    json.dump(ris, open(os.path.join(out, 'sonda_risultati.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    m = metriche(ris, dup, len(camp['voci']))
-    json.dump(m, open(os.path.join(out, 'sonda_metriche.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    json.dump({'duplicati': dup}, open(os.path.join(out, 'sonda_duplicati.json'), 'w'), ensure_ascii=False, indent=1)
+    salva(out, ris, dup); m = metriche(ris, dup, len(camp['voci']))
     print(json.dumps({k: m[k] for k in ('campione', 'stati', 'con_riferimento_immagine', 'candidati_ambigui', 'duplicati_file', 'licenze_riferimenti', 'head_check', 'limiti_costi')}, ensure_ascii=False, indent=1))
 
 if __name__ == '__main__':

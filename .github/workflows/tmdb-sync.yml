@@ -1341,7 +1341,7 @@ jobs:
       - name: Sonda
         id: sonda
         continue-on-error: true
-        run: python3 tools/image_resolver_probe.py data/image_resolver/campione_100.json raw_out --head
+        run: python3 -u tools/image_resolver_probe.py data/image_resolver/campione_100.json raw_out --head
       - name: Salva sul branch dati db-raw
         if: always()
         env:
