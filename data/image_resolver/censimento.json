@@ -1,0 +1,65 @@
+{
+ "totale": 2147,
+ "per_tipo": {
+  "identita": 1976,
+  "variante": 171
+ },
+ "per_livello": {
+  "C": 1563,
+  "B": 269,
+  "A": 315
+ },
+ "per_universo_top": [
+  [
+   "uni-earth-616",
+   1386
+  ],
+  [
+   "uni-earth-199999-mcu",
+   396
+  ],
+  [
+   "ND",
+   48
+  ],
+  [
+   "uni-earth-10005-fox-verse",
+   32
+  ],
+  [
+   "uni-sony-s-spider-man-universe-ssu",
+   17
+  ],
+  [
+   "uni-earth-12041",
+   12
+  ],
+  [
+   "uni-earth-1610",
+   11
+  ],
+  [
+   "uni-earth-51156",
+   11
+  ]
+ ],
+ "identificatori": {
+  "qid": 1420,
+  "marveldb": 1085,
+  "mcuwiki": 213,
+  "comicvine": 772,
+  "wikipedia": 1218
+ },
+ "con_interpreti": 467,
+ "con_alias": 910,
+ "con_omonimi_di_base": 572,
+ "senza_alcun_identificatore": 277,
+ "rotta_tmdb_possibile (interpreti)": 467,
+ "rotta_comicvine_possibile": 772,
+ "rotta_wikidata_commons_possibile (QID)": 1420,
+ "almeno_una_rotta": 1699,
+ "nessuna_rotta (solo emblema TVA)": 448,
+ "candidati_scena_tmdb_gia_calcolati": 287,
+ "ritratti_nel_repository": 0,
+ "nota_ritratti": "I ritratti approvati sono PRIVATI (IndexedDB sul dispositivo): il repository non li contiene per progetto; il conteggio reale e' il contatore runtime «senza ritratto» dell'Atlante (non misurabile da qui)."
+}
