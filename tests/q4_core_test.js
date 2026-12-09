@@ -221,7 +221,8 @@ function play(E, id, good) {
       const W = { document: { addEventListener() {}, readyState: 'loading', hidden: false, querySelector() { return null; } }, addEventListener() {}, localStorage: ls, fetch: u => (/quiz\.json$/.test(u) ? Promise.resolve({ ok: true, json: () => Promise.resolve(manifest) }) : Promise.reject(new Error('x'))), Date, JSON, Object, Array, Math, Promise, setTimeout, isFinite, Number, String, Set };
       W.window = W; W.tvaM1 = require('../missioni2/engine.js'); vm.runInNewContext(segSrc, W); return W.tvaM1Segnali;
     }
-    const nowMs = Date.UTC(2026, 11, 8, 15), mk = (lv, hist) => ({ v: 1, campaign: { levels: lv, bosses: {} }, stats: { hist }, daily: {} });
+    /* orologio REALE: segnali.js misura il riscaldamento (2,5 s) da Date.now() al caricamento; una data fissa rendeva il test dipendente dall'ora di esecuzione (falliva dopo l'08/12 15:00) */
+    const nowMs = Date.now(), mk = (lv, hist) => ({ v: 1, campaign: { levels: lv, bosses: {} }, stats: { hist }, daily: {} });
     const hist = [{ ts: nowMs - 1000, mode: 'campagna', n: 10, ok: 9 }];
     const snap = { h: [], lv: { 'mcu-L1': 1 }, pl: { 'mcu-L1': 1 }, dd: [], t: nowMs - 3600000 };
     const lvStato = { 'mcu-L1': { stars: 1, plays: 1 }, 'mcu-L2': { stars: 1, plays: 1 } };

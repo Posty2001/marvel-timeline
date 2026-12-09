@@ -41,4 +41,13 @@ _pm = _js.load(open(os.path.join(ROOT, 'arcade', 'assets', 'precache.json'), enc
 ck('precache.json: file esistenti, solo ./arcade/assets/, nessun .., peso <= 4,5 MB', all(f.startswith('./arcade/assets/') and '..' not in f and os.path.exists(os.path.join(ROOT, f[2:])) for f in _pm['files']) and _pm['bytes'] <= 4_500_000, _pm['bytes'])
 ck('sw.js: precacheArcadeImages in install, con budget di tempo e catch per file', 'precacheArcadeImages(cache)' in swsrc and 'ARCADE_IMG_BUDGET_MS' in swsrc and 'Promise.race' in swsrc)
 ck('precache.json incluso nel pacchetto Netlify', 'arcade/assets/precache.json' in S)
+# Guardia 09/12 (Q7 Final Polish): gli avvisi del crawl non dichiarano mai «preesistente» per deduzione; file presente + richiesta interrotta != file mancante
+import tempfile as _tf
+_d = _tf.mkdtemp(); os.makedirs(os.path.join(_d, 'quiz2')); open(os.path.join(_d, 'quiz2', 'ui.js'), 'w').write('x')
+_w1 = R.crawl_warn(_d, '/quiz2/ui.js', 'FAILED', 'net::ERR_ABORTED'); _w2 = R.crawl_warn(_d, '/manca.js', 404, '')
+ck('crawl_warn: file nuovo presente e richiesta interrotta -> «richiesta interrotta», mai «preesistente»', 'interrotta' in _w1 and 'preesistente' not in _w1 and 'ERR_ABORTED' in _w1, _w1)
+_w3 = R.crawl_warn(_d, '/quiz2/ui.js', 'FAILED', 'csp')
+ck('crawl_warn: risorsa bloccata dalla CSP -> ERRORE (difetto reale), mai avviso', _w3.startswith('ERRORE') and 'Content Security Policy' in _w3, _w3)
+ck('crawl_warn: file assente in entrambi -> «riferimento da verificare»', 'assente sia' in _w2 and 'preesistente' not in _w2, _w2)
+ck('release_package.py non contiene più l\'etichetta «preesistente» negli avvisi del crawl', "identico nel repository, preesistente" not in open(os.path.join(ROOT, 'tools', 'release_package.py'), encoding='utf8').read())
 print('release_packaging_test: %d ok, %d fail' % (ok, fail)); sys.exit(1 if fail else 0)

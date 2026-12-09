@@ -92,23 +92,74 @@
     var card = h('div', { class: 'card', id: 'qvSala' }, [h('div', { class: 'qv-cont' }, [I.trophy('conoscenza', 2, 'on', 44), h('div', { class: 'sp' }, [h('b', {}, ['Sala dei trofei']), h('div', { class: 'srcl' }, ['I 60 trofei della Carriera Quiz, con condizioni e stato.'])])]), h('button', { type: 'button', class: 'btn', id: 'btnSala', style: 'margin-top:10px', onclick: function () { X.go('carriera', { sec: 'trofei' }); } }, ['Apri la Sala dei trofei'])]);
     var p = $('p.srcl', main); (p || h2).insertAdjacentElement('afterend', card);
   }
+  var GN = { conoscenza: 'Conoscenza', precisione: 'Precisione', campagna: 'Campagna', specializzazioni: 'Specializzazioni', combo: 'Serie e Ruota', prove: 'Prove Supreme', duelli: 'Duelli', esplorazione: 'Esplorazione' };
+  var CATG = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08'];
+  function carState() { try { return root.TVACarr ? root.TVACarr.state() : null; } catch (e) { return null; } }
+  function trArt(t, px) { var T = root.tvaQuizTrophies; return T ? T.art(t, px) : I.trophy(t.g, 0, t.earned ? 'on' : t.reachable === false ? 'na' : 'off', px); }
+  function ringSvg(fr, px, label) {   /* anello di avanzamento (decorativo: il valore è anche in testo) */
+    var r = 15.5, L = 2 * Math.PI * r, d = (Math.max(0, Math.min(1, fr)) * L).toFixed(2);
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 36 36'); s.setAttribute('width', px); s.setAttribute('height', px); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'qv-ring');
+    s.innerHTML = '<circle cx="18" cy="18" r="' + r + '" fill="none" stroke="var(--qv-line2)" stroke-width="3"/>' + (fr > 0 ? '<circle cx="18" cy="18" r="' + r + '" fill="none" stroke="var(--qv-gold)" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + d + ' ' + L.toFixed(2) + '" transform="rotate(-90 18 18)"/>' : '');
+    return s;
+  }
   function carriera(app, main) {
     var hero = $('#carHero', main); if (!hero) { if (!$('.qv-head', main)) main.insertBefore(head(), main.firstChild); return; }
-    if ($('.qv-head', main)) return;
-    if ($('.qv-seg', main)) return;
-    var h = X.h; main.classList.add('car-s');
+    if ($('.qv-head', main) || $('.qv-seg', main)) return;
+    var h = X.h, S = carState(); main.classList.add('car-s');
+    /* --- Grado: emblema, PC, prossimo obiettivo --- */
     var kn = $('.kicker', hero), n = kn ? (/Grado (\d)/.exec(kn.textContent) || [0, 1])[1] | 0 : 1;
-    hero.classList.add('qv-carhero'); var box = h('div', { class: 'sp' }); while (hero.firstChild) box.appendChild(hero.firstChild); hero.appendChild(I.grade(n, 84)); hero.appendChild(box);
-    hero.style.alignItems = 'flex-start';
-    var T = root.tvaCarriera && root.tvaCarriera.TROPHIES || [], idx = {}, cnt = {}; T.forEach(function (t) { cnt[t.g] = cnt[t.g] || 0; idx[t.id] = { g: t.g, i: cnt[t.g]++ }; });
-    $$('.car-tr', main).forEach(function (el) { var d = idx[el.getAttribute('data-id')]; if (!d) return; el.insertBefore(I.trophy(d.g, d.i, el.classList.contains('on') ? 'on' : el.classList.contains('na') ? 'na' : 'off', 52), el.firstChild); });
-    var tr = $('#carTrofei', main); if (tr) { var grid = null; $$(':scope > .car-tr, :scope > .car-gh', tr).forEach(function (e) { if (e.classList.contains('car-gh')) { grid = null; return; } if (!grid) { grid = h('div', { class: 'qv-trgrid' }); tr.insertBefore(grid, e); } grid.appendChild(e); }); }
+    hero.classList.add('qv-carhero'); var box = h('div', { class: 'sp' }); while (hero.firstChild) box.appendChild(hero.firstChild); hero.appendChild(I.grade(n, 96)); hero.appendChild(box);
+    if (S && S.trophies) {
+      var near = S.trophies.filter(function (t) { return !t.earned && t.reachable !== false && t.need > 0 && t.have < t.need; }).sort(function (a, b) { return b.have / b.need - a.have / a.need; })[0];
+      if (near) box.appendChild(h('div', { class: 'qv-next', id: 'qvNextGoal' }, [h('div', { class: 'qv-fs-l' }, ['Trofeo più vicino']), h('div', { class: 'qv-next-r' }, [trArt(near, 40), h('div', { class: 'sp' }, [h('b', {}, [near.name]), h('small', {}, [near.cond]), h('span', { class: 'bar', 'aria-hidden': 'true' }, [h('i', { style: 'width:' + Math.round(100 * Math.min(1, near.have / near.need)) + '%' })])]), h('b', { class: 'qv-next-n' }, [near.have + '/' + near.need])])]));
+    }
+    var onn = $('#carOnn', main); if (onn) { onn.classList.add('qv-onn'); var ok = 0, all = 0; $$('.car-req', onn).forEach(function (r) { all++; var d = r.classList.contains('ok'); if (d) ok++; var m = r.firstElementChild; if (m) { m.textContent = ''; m.appendChild(ic(d ? 'check' : 'lock', 18)); } var v = /(\d+) \/ (\d+)/.exec(txt(r.lastElementChild)); if (v) r.appendChild(h('span', { class: 'bar', 'aria-hidden': 'true' }, [h('i', { style: 'width:' + Math.round(100 * Math.min(1, v[1] / Math.max(1, v[2]))) + '%' })])); }); var k = $('.kicker', onn); if (k) k.textContent = 'Requisiti dell’Onnisciente · ' + ok + ' di ' + all;
+      var rule = null, cg = h('div', { class: 'qv-onn-cats' }); $$('.car-req', onn).forEach(function (r) { var lab = r.children[1], m = lab && /^([^:]+): (\d+ concetti padroneggiati.*)$/.exec(txt(lab)); if (!m) return; rule = rule || m[2]; lab.textContent = m[1]; r.classList.add('qv-onn-cat'); cg.appendChild(r); });
+      if (cg.children.length) { onn.appendChild(h('p', { class: 'qv-fs-l', id: 'qvOnnRule' }, ['Per ciascuna delle 8 categorie: ' + rule])); onn.appendChild(cg); } }
+    var br = $('#carBreak', main); if (br) { br.classList.add('qv-tiles4'); $$(':scope > .row', br).forEach(function (r) { r.classList.add('qv-tile'); }); }
+    /* --- Maestria: 8 categorie come schede con anello --- */
+    var ma = $('#carMaestria', main), WN = root.tvaCarriera && root.tvaCarriera.WNAME || {}, WH = root.tvaCarriera && root.tvaCarriera.WHEEL || [];
+    if (ma) { var mg = h('div', { class: 'qv-mgrid' }); $$('.car-cat', ma).forEach(function (el) {
+      var cat = el.getAttribute('data-cat'), i = WH.indexOf(cat), info = txt($('b', el)), m = /(\d+) padroneggiati · (\d+) accreditati su (\d+)/.exec(info), fr = m ? (+m[2]) / Math.max(1, +m[3]) : 0, prec = txt($('.srcl', el)), w = $('.bar', el);
+      if (w) w.remove(); var top = $('.row', el); if (top) top.remove();
+      var glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); glyph.setAttribute('viewBox', '14 10 36 34'); glyph.setAttribute('width', 26); glyph.setAttribute('height', 26); glyph.setAttribute('aria-hidden', 'true');
+      glyph.innerHTML = '<g fill="none" stroke="currentColor" color="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (root.tvaQuizTrophies ? root.tvaQuizTrophies.motif(CATG[i] || 'S06') : '') + '</g>';
+      var ring = h('div', { class: 'qv-mring' }, [ringSvg(fr, 64), h('span', { class: 'qv-mglyph' }, [glyph])]);
+      el.textContent = ''; el.classList.add('qv-mcard');
+      el.appendChild(ring); el.appendChild(h('div', { class: 'sp' }, [h('b', {}, [WN[cat] || cat]), h('div', { class: 'qv-mnum' }, [h('b', {}, [m ? m[2] : '0']), ' / ' + (m ? m[3] : '0') + ' accreditati']), h('small', {}, [(m ? m[1] : '0') + ' padroneggiati']), h('small', { class: 'qv-mprec' }, [prec])]));
+      el.setAttribute('aria-label', (WN[cat] || cat) + ': ' + info + '. ' + prec); mg.appendChild(el); });
+      ma.appendChild(mg); }
+    /* --- Sala dei trofei: 60 composizioni, filtri per stato --- */
+    var tr = $('#carTrofei', main), TD = {}; (S && S.trophies || []).forEach(function (t) { TD[t.id] = t; });
+    if (tr) {
+      var cnt = {}, tot = {}; Object.keys(TD).forEach(function (id) { var t = TD[id]; tot[t.g] = (tot[t.g] || 0) + 1; if (t.earned) cnt[t.g] = (cnt[t.g] || 0) + 1; });
+      $$('.car-tr', tr).forEach(function (el) {
+        var t = TD[el.getAttribute('data-id')]; if (!t) return; var st = t.earned ? 'on' : t.reachable === false ? 'na' : 'prog';
+        var nm = txt($('b', el)), stt = txt($('.row .srcl', el)), cond = txt(el.lastElementChild);
+        el.textContent = ''; el.setAttribute('data-st', st); el.setAttribute('role', 'listitem');
+        el.setAttribute('aria-label', nm + ': ' + (t.earned ? 'ottenuto' : t.reachable === false ? 'non ottenibile' : 'in corso, ' + t.have + ' su ' + t.need) + '. ' + t.cond);
+        el.appendChild(trArt(t, 64)); el.appendChild(h('b', { class: 'qv-trn' }, [nm])); el.appendChild(h('span', { class: 'qv-trs ' + st }, [stt]));
+        if (st === 'prog') el.appendChild(h('span', { class: 'bar', 'aria-hidden': 'true' }, [h('i', { style: 'width:' + Math.round(100 * Math.min(1, t.have / t.need)) + '%' })]));
+        el.appendChild(h('small', { class: 'qv-trc' }, [cond]));
+      });
+      var grid = null; $$(':scope > .car-tr, :scope > .car-gh', tr).forEach(function (e) {
+        if (e.classList.contains('car-gh')) { grid = null; var g = Object.keys(GN).filter(function (k) { return GN[k] === txt(e); })[0]; if (g) { e.textContent = ''; e.appendChild(h('span', {}, [GN[g]])); e.appendChild(h('small', {}, [(cnt[g] || 0) + ' / ' + (tot[g] || 0)])); e.setAttribute('data-g', g); } return; }
+        if (!grid) { grid = h('div', { class: 'qv-trgrid', role: 'list' }); tr.insertBefore(grid, e); } grid.appendChild(e); });
+      var got = Object.keys(TD).filter(function (id) { return TD[id].earned; }).length, flt = X.cur().trf || 'all';
+      var fr0 = h('div', { class: 'qv-trsum' }, [h('div', { class: 'qv-big' }, [h('b', {}, [String(got)]), h('small', {}, ['di ' + Object.keys(TD).length + ' trofei ottenuti'])]), ringSvg(got / Math.max(1, Object.keys(TD).length), 56)]);
+      var applyF = function (k) { X.cur().trf = k; $$('.car-tr', tr).forEach(function (e) { var s0 = e.getAttribute('data-st'); e.hidden = !(k === 'all' || (k === 'on' && s0 === 'on') || (k === 'prog' && s0 === 'prog') || (k === 'na' && s0 === 'na')); }); $$('.qv-trgrid', tr).forEach(function (g) { var vis = $$('.car-tr', g).some(function (e) { return !e.hidden; }); g.hidden = !vis; var gh = g.previousElementSibling; if (gh && gh.classList.contains('car-gh')) gh.hidden = !vis; }); };
+      var fs = seg([['all', 'Tutti'], ['on', 'Ottenuti'], ['prog', 'In corso'], ['na', 'Non ottenibili']], flt, function (k, r) { applyF(k); setPressed(r, k); }, 'Filtra i trofei');
+      fs.id = 'qvTrFilter'; var k0 = $('.kicker', tr); if (k0) { k0.insertAdjacentElement('afterend', fr0); fr0.insertAdjacentElement('afterend', fs); } applyF(flt);
+    }
+    /* --- Registro errori e statistiche: numeri in evidenza --- */
+    var er = $('#carErrori', main); if (er) { er.classList.add('qv-err'); var rows = $$(':scope > .row', er), tl = h('div', { class: 'qv-tiles2' }); rows.forEach(function (r) { var v = txt(r.lastElementChild), l = txt(r.firstChild); r.remove(); tl.appendChild(h('div', { class: 'qv-tile big' }, [h('b', {}, [v]), h('small', {}, [l])])); }); var kk = $('.kicker', er); if (kk) kk.insertAdjacentElement('afterend', tl);
+      try { var wr = X.E.review(10); er.appendChild(h('button', { type: 'button', class: 'btn', id: 'btnCarReview', disabled: wr.length < 3 ? true : null, onclick: function () { X.E.newGame({ mode: 'allenamento', n: Math.min(10, wr.length), qs: wr.slice(0, 10) }); X.go('play'); } }, [ic('allenamento', 20), wr.length < 3 ? 'Ripasso disponibile da 3 errori' : 'Ripassa gli errori (' + wr.length + ')'])); } catch (e) { } }
+    var cs = $('#carStats', main); if (cs) { var tg = h('div', { class: 'qv-tiles2' }); $$(':scope > .row', cs).forEach(function (r) { var v = txt(r.lastElementChild), l = txt(r.firstChild); r.remove(); tg.appendChild(h('div', { class: 'qv-tile' }, [h('b', {}, [v]), h('small', {}, [l])])); }); var k2 = $('.kicker', cs); if (k2) k2.insertAdjacentElement('afterend', tg); }
+    /* --- sezioni --- */
     var SEC = { grado: ['#carHero', '#carOnn', '#carBreak'], maestria: ['#carMaestria'], trofei: ['#carTrofei'], errori: ['#carErrori'], stat: ['#carStats'] };
-    var wide = root.matchMedia && root.matchMedia('(min-width:768px) and (min-height:600px)').matches;
-    function show(k) { Object.keys(SEC).forEach(function (s) { SEC[s].forEach(function (q) { var e = $(q, main); if (e) { e.classList.add('qv-sec'); e.hidden = s !== k; } }); }); X.cur().sec = k; }
+    function show(k) { Object.keys(SEC).forEach(function (s) { SEC[s].forEach(function (q) { var e = $(q, main); if (e) { e.classList.add('qv-sec'); e.hidden = s !== k; } }); }); main.setAttribute('data-sec', k); X.cur().sec = k; }
     var start = X.cur().sec || 'grado', row = seg([['grado', 'Grado'], ['maestria', 'Maestria'], ['trofei', 'Sala dei trofei'], ['errori', 'Registro errori'], ['stat', 'Statistiche']], start, function (k, r) { show(k); setPressed(r, k); }, 'Sezioni della Carriera');
     main.insertBefore(row, hero); main.insertBefore(head(), main.firstChild); show(start);
-    if (wide) { /* iPad: Grado sempre visibile a sinistra, sezione scelta a destra */ }
   }
   function rules(app, main) {
     var h = X.h; main.insertBefore(head(), main.firstChild);
@@ -138,15 +189,139 @@
   }
 
   function plain(app, main) { main.insertBefore(head(), main.firstChild); }
-  function play(app, main) { var b = $('#btnPause', main); if (b) { b.textContent = ''; b.appendChild(ic('pause', 22)); } }
-  var SCREENS = { play: play, setup: plain, cats: plain, duel: plain, home: home, camp: camp, world: world, stats: stats, coll: coll, carriera: carriera, rules: rules };
+
+  /* ================= Q7 Final Polish ================= */
+  function txt(e) { return e ? (e.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  function uid(p) { uid.n = (uid.n || 0) + 1; return 'qv-' + p + uid.n; }
+  function section(title, icon, nodes, opts) {   /* sezione riconoscibile: titolo con icona + valore attivo + contenuto (i nodi del motore vengono SPOSTATI, non ricreati: i gestori restano) */
+    var h = X.h, id = uid('s'), val = h('span', { class: 'qv-fs-v' }), hd = h('h3', { class: 'qv-fs-t', id: id }, [ic(icon, 20), h('span', { class: 'qv-fs-n' }, [title]), val]);
+    var sc = h((opts && opts.tag) || 'section', { class: 'qv-fs' + (opts && opts.cls ? ' ' + opts.cls : ''), 'aria-labelledby': id }, [hd]);
+    nodes.forEach(function (n) { if (n) sc.appendChild(n); });
+    var on = $$('[aria-pressed=true],.chip.on', sc).filter(function (b) { return !b.disabled; }).map(txt).filter(Boolean);
+    var tm = $('#optTimer', sc); if (tm) on = [tm.checked ? 'Attivo · 30 s' : 'Disattivato'];
+    val.textContent = on.length ? on.slice(0, 3).join(' · ') + (on.length > 3 ? ' +' + (on.length - 3) : '') : (opts && opts.empty) || '';
+    return sc;
+  }
+  var MODEC = { ruota: '#9b6bff', sfida: '#e8742c', misto: '#d2b184', categoria: '#d2b184', allenamento: '#59c98b', cpu: '#9b6bff', rapida: '#ffb347', ascesa: '#e8742c', sopravvivenza: '#e5584b' };
+  var MODEI = { ruota: 'ruota', sfida: 'sfida', misto: 'misto', categoria: 'categoria', allenamento: 'allenamento', cpu: 'duello', rapida: 'rapida', ascesa: 'ascesa', sopravvivenza: 'sopravvivenza' };
+  var MODET = { ruota: ['Categoria scelta dalla Ruota', 'Eventi ×2 e 50/50'], sfida: ['Difficoltà crescente', 'Da Principiante a Leggenda'], misto: ['Tutte le categorie', 'Difficoltà adattiva'], categoria: ['Una o più categorie', 'Difficoltà a scelta'], allenamento: ['Aiuti illimitati', 'Spiegazioni complete'], cpu: ['Stesse domande per te e la CPU', '4 livelli di avversario'], rapida: ['Ritmo veloce'], ascesa: ['20 domande', 'Difficoltà che sale'], sopravvivenza: ['Fino a 30 domande', 'Vite limitate'] };
+  function capInfo(p) {   /* legge il messaggio di capienza del motore (sola lettura) */
+    if (!p) return null; var m = /Concetti disponibili con questi filtri: (\d+) \(minimo (\d+), consigliati (\d+)\)\.?\s*(.*)$/.exec(txt(p));
+    return m ? { av: +m[1], min: +m[2], rec: +m[3], msg: m[4], warn: !!p.style.color } : { av: null, msg: txt(p), warn: !!p.style.color };
+  }
+  function setupUI(app, main) {
+    var h = X.h, mode = X.cur().mode, color = MODEC[mode] || '#d2b184', ch = [].slice.call(main.children);
+    var k0 = ch[0], h2 = $('h2', main), desc = h2 && h2.nextElementSibling && h2.nextElementSibling.matches('p.srcl') ? h2.nextElementSibling : null;
+    var groups = {}, cur = null;
+    ch.forEach(function (e) { if (e === k0 || e === h2 || e === desc) return; if (e.classList.contains('kicker')) { cur = txt(e); groups[cur] = [e]; return; } if (e.tagName === 'LABEL' || e.id === 'q3extras' || e.id === 'btnStart') { cur = null; return; } if (cur) groups[cur].push(e); });
+    function grp(prefix) { var k = Object.keys(groups).filter(function (x) { return x.indexOf(prefix) === 0; })[0]; if (!k) return []; var g = groups[k]; g[0].remove(); return g.slice(1); }
+    var ex = $('#q3extras', main), exGroups = {}; cur = null;
+    if (ex) [].slice.call(ex.children).forEach(function (e) { if (e.classList.contains('kicker')) { cur = txt(e); exGroups[cur] = []; e.remove(); return; } if (cur && !/^(srsDue|q3cap|q3load)$/.test(e.id)) exGroups[cur].push(e); });
+    var cats = grp('Categorie'), cpu = grp('Avversario'), len = grp('Lunghezza'), dif = grp('Difficolt'), timer = $('label #optTimer', main) ? $('#optTimer', main).parentNode : null;
+    var sp = $('#spoilPanel', main), comics = sp ? $('[aria-label=Fumetti]', sp) : null, spd = $('#spoilDesc', main);
+    var fmt = exGroups.Formato || [], tip = exGroups['Tipologia (classificazione editoriale)'] || [], fmtOff = $('#fmtOff', main), tipOff = $('#tipoOff', main);
+    fmt = fmt.filter(function (e) { return e !== fmtOff; }); tip = tip.filter(function (e) { return e !== tipOff; });
+    var srs = $('#srsDue', main), load = $('#q3load', main), cap = $('#q3cap', main), start = $('#btnStart', main);
+    /* identità della modalità */
+    var traits = (MODET[mode] || []).map(function (t) { return h('span', { class: 'qv-trait' }, [t]); });
+    var hero = h('div', { class: 'qv-modehero', style: '--mc:' + color }, [h('span', { class: 'qv-mode-ic' }, [ic(MODEI[mode] || 'play', 34)]), h('div', { class: 'sp' }, [k0, h2, desc, traits.length ? h('div', { class: 'qv-traits' }, traits) : null])]);
+    if (k0) { k0.classList.add('qv-mode-k'); k0.textContent = 'Modalità · ' + txt(k0); }
+    var secs = [];
+    if (cats.length || cpu.length || srs || load) secs.push(section('Impostazioni essenziali', 'sliders', [cats.length ? h('div', { class: 'qv-fs-l' }, ['Categorie · puoi sceglierne più di una']) : null].concat(cats, cpu.length ? [h('div', { class: 'qv-fs-l' }, ['Avversario CPU'])] : [], cpu, [srs, load]), { empty: cats.length ? 'Tutte le categorie' : '' }));
+    if (len.length || dif.length) secs.push(section('Durata e difficoltà', 'gauge', (len.length ? [h('div', { class: 'qv-fs-l' }, ['Numero di domande'])] : []).concat(len, dif.length ? [h('div', { class: 'qv-fs-l' }, ['Difficoltà'])] : [], dif)));
+    if (timer) secs.push(section('Timer', 'timer', [timer]));
+    if (sp) { if (comics) comics.remove(); secs.push(section('Protezione spoiler', 'spoiler', [sp])); }
+    if (fmt.length || tip.length) secs.push(section('Formati e tipologie', 'categoria', (fmt.length ? [h('div', { class: 'qv-fs-l' }, ['Formato delle domande'])] : []).concat(fmt, tip.length ? [h('div', { class: 'qv-fs-l' }, ['Tipologia (classificazione editoriale)'])] : [], tip), { empty: 'Tutti' }));
+    if (comics || fmtOff || tipOff) {
+      var adv = h('details', { class: 'qv-fs qv-adv', id: 'qvAdvanced' }, [h('summary', {}, [ic('settings', 20), h('span', { class: 'qv-fs-n' }, ['Opzioni avanzate']), h('span', { class: 'qv-fs-v' }, [comics ? txt($('[aria-pressed=true]', comics)) : ''])])]);
+      if (comics) { adv.appendChild(h('div', { class: 'qv-fs-l' }, ['Domande sui fumetti'])); adv.appendChild(comics); }
+      if (fmtOff) adv.appendChild(fmtOff); if (tipOff) adv.appendChild(tipOff); secs.push(adv);
+    }
+    if (spd && sp) sp.appendChild(spd);
+    /* barra di avvio: selezioni attive, capienza, Inizia */
+    var sum = []; secs.forEach(function (sc) { var v = txt($('.qv-fs-v', sc)), n = txt($('.qv-fs-n', sc)); if (!v || sc.classList.contains('qv-adv')) return; if (n === 'Timer') v = /Attivo/.test(v) ? 'Timer 30 s' : 'Senza timer'; v = v.split(' · ').filter(function (x) { return !/^(Tutti|Tutte)$/.test(x); }).join(' · '); if (v) sum.push(v); });
+    var ci = capInfo(cap), bar = h('div', { class: 'qv-startbar' + (ci && ci.warn ? ' warn' : ''), id: 'qvStartBar' });
+    bar.appendChild(h('p', { class: 'qv-sum', id: 'qvSummary' }, [sum.join(' · ') || 'Impostazioni predefinite']));
+    if (ci && ci.av != null) {
+      var fr = Math.min(1, ci.av / Math.max(1, ci.rec));
+      bar.appendChild(h('div', { class: 'qv-capm', id: 'qvCap' }, [h('span', { class: 'qv-capn' }, [h('b', {}, [String(ci.av)]), ' concetti disponibili']), h('span', { class: 'bar', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': ci.rec, 'aria-valuenow': Math.min(ci.av, ci.rec), 'aria-label': 'Capienza: ' + ci.av + ' concetti, consigliati ' + ci.rec }, [h('i', { style: 'width:' + Math.round(100 * fr) + '%' })]), h('small', {}, ['min ' + ci.min + ' · consigliati ' + ci.rec])]));
+    }
+    if (cap) { cap.classList.add('qv-capmsg'); if (ci && ci.av != null) cap.setAttribute('data-qv', 'det'); bar.appendChild(cap); }
+    if (start) { start.classList.add('qv-go'); start.textContent = ''; start.appendChild(ic('play', 20)); start.appendChild(document.createTextNode(start.disabled ? 'Filtri troppo stretti' : 'Inizia')); start.setAttribute('aria-describedby', 'qvSummary'); }
+    var meter = $('#qvCap', bar); if (meter || start) { var gr2 = h('div', { class: 'qv-gorow' }, [meter || h('span', { class: 'sp' }), start]); bar.appendChild(gr2); }
+    main.textContent = ''; main.classList.add('qv-setup'); main.style.setProperty('--mc', color);
+    main.appendChild(head('Nuova partita')); main.appendChild(hero);
+    var col = h('div', { class: 'qv-setup-sec' }, secs); main.appendChild(col); main.appendChild(bar);
+  }
+  /* ---- partita: HUD con gerarchia (tempo/avanzamento, categoria/difficoltà, combo), aiuti raggruppati ---- */
+  function playUI(app, main) {
+    var h = X.h, b = $('#btnPause', main); if (b) { b.textContent = ''; b.appendChild(ic('pause', 22)); }
+    var q = $('#qcard', main); if (!q) { trialPlayUI(app, main); return; }
+    var top = $('.topbar.play', main), ctx = $('.ctx', main), prog = $('#prog', main), pts = $('#pts', main), cr = $('#comboRow', main), tm = $('#timer', main), headRow = prog && prog.parentNode, catChip = headRow && headRow.firstElementChild;
+    var hud = h('div', { class: 'qv-hud', id: 'qvHud' });
+    var r1 = h('div', { class: 'qv-hud-r1' }, [b, h('div', { class: 'qv-hud-c' }, [h('span', { class: 'qv-hud-l' }, [txt(ctx)]), prog]), pts]);
+    hud.appendChild(r1); var sg = $('#segs', main); if (sg) hud.appendChild(sg);
+    if (catChip) { var dd = txt(catChip).split(' · '); catChip.classList.add('qv-catchip'); catChip.setAttribute('aria-label', 'Categoria ' + dd[0].toLowerCase() + ', difficoltà ' + (dd[1] || '').toLowerCase()); }
+    var r2 = h('div', { class: 'qv-hud-r2' }, [catChip, h('span', { class: 'sp' }), cr]);
+    if (tm) { tm.classList.add('qv-timer'); tm.insertBefore(ic('timer', 16), tm.firstChild); r2.appendChild(tm); watchTimer(tm); }
+    hud.appendChild(r2);
+    if (top) top.replaceWith(hud); else main.insertBefore(hud, main.firstChild);
+    if (ctx) ctx.remove(); if (headRow && headRow.parentNode && !headRow.children.length) headRow.remove(); else if (headRow && headRow.classList.contains('row') && headRow !== r2) headRow.remove();
+    var lf = $('#lifes', main); if (lf) { lf.classList.add('qv-helps'); lf.insertBefore(h('span', { class: 'qv-helps-l' }, ['Aiuti']), lf.firstChild); }
+    main.classList.add('qv-play');
+  }
+  function watchTimer(tm) {
+    var upd = function () { var n = parseInt(txt(tm), 10); if (isFinite(n)) { tm.style.setProperty('--p', Math.max(0, Math.min(1, n / 30)).toFixed(3)); tm.classList.toggle('low', n <= 10); } };
+    upd(); try { new MutationObserver(upd).observe(tm, { childList: true, characterData: true, subtree: true }); } catch (e) { }
+  }
+  function trialPlayUI(app, main) { if (main.classList.contains('trial')) main.classList.add('qv-play', 'qv-trialplay'); }
+  /* ---- Prove Supreme: presentazione ---- */
+  var MEDALS = [['bronzo', 'Bronzo', 70], ['argento', 'Argento', 85], ['oro', 'Oro', 95]];
+  function bossUI(app, main) {
+    var h = X.h, w = null; try { w = X.E.campaignView().filter(function (x) { return x.id === X.cur().w; })[0]; } catch (e) { }
+    if (!w) return; var bs = w.boss, hero = $('.bosshero', main), name = $('#trialName', main), desc = name && name.nextElementSibling, rulesCard = $('.card ul.rules', main), modes = $('#trModes', main), best = $('#trBest', main), go = $('#btnBossGo', main), cap = $('#capMsg', main), rep = $('#replaceWarn', main), back = $('#btnBack', main);
+    var acts = h('ol', { class: 'qv-acts', 'aria-label': 'Tre Atti' }, [1, 2, 3].map(function (n) { return h('li', {}, [h('b', {}, [['I', 'II', 'III'][n - 1]]), h('span', {}, ['Atto · 0–100'])]); }));
+    var idb = h('div', { class: 'qv-trial-id' }, [h('div', { class: 'kicker' }, ['Prova Suprema · ' + w.name]), name, desc, acts, h('p', { class: 'qv-trial-rule' }, ['Punteggio = media dei tre Atti · si supera da 70'])]);
+    var heroBox = h('div', { class: 'qv-trial-hero', style: '--mc:#ffb347' }, [hero, idb]);
+    var bm = /record in questa modalità: (\d+)\/100/.exec(txt(best)), tries = /Tentativi: (\d+)/.exec(txt(best)), got = bs.medal || null, gi = MEDALS.map(function (m) { return m[0]; }).indexOf(got);
+    var med = h('div', { class: 'qv-medals', role: 'list', 'aria-label': 'Medaglie' }, MEDALS.map(function (m, i) { var on = gi >= i; return h('div', { class: 'qv-medal ' + m[0] + (on ? ' on' : ''), role: 'listitem', 'aria-label': m[1] + ' da ' + m[2] + (on ? ': ottenuta' : ': non ancora') }, [ic(on ? 'medal' : 'lock', 22), h('b', {}, [m[1]]), h('small', {}, ['da ' + m[2]])]); }));
+    var rec = h('section', { class: 'card qv-trial-rec', id: 'qvTrialRec', 'aria-label': 'Record personale' }, [h('div', { class: 'qv-fs-t' }, [ic('trophy', 20), h('span', { class: 'qv-fs-n' }, ['Record personale'])]),
+      h('div', { class: 'qv-recrow' }, [h('div', { class: 'qv-big' }, [h('b', {}, [bm ? bm[1] : '—']), h('small', {}, [bm ? '/100 in questa modalità' : 'nessun record in questa modalità'])]), h('div', { class: 'qv-big' }, [h('b', {}, [tries ? tries[1] : String(bs.tries || 0)]), h('small', {}, ['tentativi'])])]), med]);
+    var leg = h('section', { class: 'card qv-trial-leg' + (bs.legendUnlocked ? ' on' : ''), id: 'qvLegend' }, [h('div', { class: 'qv-fs-t' }, [ic(bs.legendUnlocked ? 'gem' : 'lock', 20), h('span', { class: 'qv-fs-n' }, ['Modalità Leggenda']), h('span', { class: 'qv-fs-v' }, [bs.legendUnlocked ? 'Sbloccata' : 'Bloccata'])]), h('p', { class: 'srcl' }, [bs.legendUnlocked ? 'Domande più difficili e medaglia del Multiverso. Attivala tra le opzioni.' : 'Si sblocca superando questa Prova almeno una volta (70 punti).'])]);
+    var av = h('section', { class: 'qv-avail' + (cap && cap.classList.contains('err') ? ' warn' : ''), id: 'qvAvail', role: 'status' }, [ic(cap && cap.classList.contains('err') ? 'alert' : 'check', 20), h('div', { class: 'sp' }, [h('b', {}, [cap && cap.classList.contains('err') ? 'Disponibilità da verificare' : 'Pronta da giocare']), cap ? cap : h('p', { class: 'srcl' }, ['Le domande per i tre Atti sono disponibili con i filtri attuali.']), rep])]);
+    if (best) best.remove();
+    if (modes) { var mk = $('.kicker', modes); if (mk) mk.remove(); modes.classList.add('qv-trial-opt'); modes.insertBefore(h('div', { class: 'qv-fs-t' }, [ic('sliders', 20), h('span', { class: 'qv-fs-n' }, ['Opzioni della Prova'])]), modes.firstChild); }
+    var rulesBox = null; if (rulesCard) { var rc = rulesCard.parentNode; rulesBox = h('details', { class: 'card qv-rules', id: 'qvTrialRules' }, [h('summary', {}, [ic('rules', 20), 'Regolamento completo'])]); [].slice.call(rc.children).forEach(function (e) { if (e.tagName !== 'H3') rulesBox.appendChild(e); }); rc.remove(); }
+    if (go) { go.textContent = ''; go.appendChild(ic('play', 20)); go.appendChild(document.createTextNode('Inizia la Prova')); }
+    var bar = h('div', { class: 'qv-startbar qv-trial-go' }, [go]);
+    var topRow = back ? back.parentNode : null;
+    main.textContent = ''; main.classList.add('qv-trial');
+    if (topRow) { var tk = $('.kicker', topRow); if (tk) tk.textContent = 'Prove Supreme'; main.appendChild(topRow); }
+    [heroBox, h('div', { class: 'qv-trial-side' }, [rec, leg, modes, av, rulesBox]), bar].forEach(function (e) { if (e) main.appendChild(e); });
+  }
+  /* ---- risultati: esito leggibile subito, poi progressi, azioni, dettagli ---- */
+  function resultUI(app, main) {
+    var h = X.h, kick = $(':scope > .kicker', main), hd = $('h1.rhead', main), rtop = $('.rtop', main); if (!rtop) return;
+    var hero = h('section', { class: 'card qv-res-hero', id: 'qvResHero', 'aria-labelledby': hd ? (hd.id || (hd.id = 'qvResH')) : null }, [kick, hd, rtop, $('#campStarsRes', main), $('#records', main)]);
+    var tiles = $('#statTiles', main), prog = ['.rbadge', '#campRes', '#cpuRes', '#dailyRes', '#unl'].map(function (s) { return $(s, main); }).filter(Boolean);
+    var acts = $$(':scope > .btn, :scope > .row', main).filter(function (e) { return e.matches('.btn') || $('#btnReview,#btnAgain', e); });
+    var det = $$(':scope > .card, :scope > details', main).filter(function (e) { return prog.indexOf(e) < 0 && e !== hero; });
+    var cf = $('.confetti', main);
+    main.textContent = ''; main.classList.add('qv-res'); if (cf) main.appendChild(cf);
+    var left = h('div', { class: 'qv-res-left' }, [hero]); main.appendChild(left); if (tiles) main.appendChild(tiles);
+    if (prog.length) main.appendChild(h('section', { class: 'qv-res-prog', 'aria-label': 'Esito e progressi' }, [h('h3', { class: 'qv-sec-t' }, ['Esito e progressi'])].concat(prog)));
+    if (acts.length) left.appendChild(h('div', { class: 'qv-actions', id: 'qvActions' }, acts));
+    if (det.length) main.appendChild(h('section', { class: 'qv-res-det', 'aria-label': 'Dettagli' }, [h('h3', { class: 'qv-sec-t' }, ['Dettagli della partita'])].concat(det)));
+    $$('#unl .ach .ic', main).forEach(function (e) { e.textContent = ''; e.appendChild(ic('medal', 26)); });
+  }
+  var SCREENS = { play: playUI, setup: setupUI, cats: plain, duel: plain, home: home, camp: camp, world: world, stats: stats, coll: coll, carriera: carriera, rules: rules, bossintro: bossUI, result: resultUI };
   function clean(main) {
     $$('.ach .ic', main).forEach(function (e) { if ($('.qv-ic', e)) return; var lock = e.parentNode.classList.contains('lock') || /🔒/.test(e.textContent); e.textContent = ''; e.appendChild(ic(lock ? 'lock' : 'medal', 26)); });
     var EM = { '🔒': 'lock', '💡': 'info', '⏭': 'misto', '⚑': 'flag', '✦': 'star', '🏅': null };
     $$('button,.chip,summary', main).forEach(function (b) { var t = b.firstChild; if (!t || t.nodeType !== 3) return; var m = /^(🔒|💡|⏭|⚑|✦|🏅)\s*/.exec(t.nodeValue); if (!m) return; t.nodeValue = t.nodeValue.slice(m[0].length); if (EM[m[1]]) b.insertBefore(ic(EM[m[1]], 16), t); });
   }
   function after(screen, app) {
-    try { var main = $('main.scr', app); if (!main) return; nav(app); clean(main); if (SCREENS[screen]) SCREENS[screen](app, main); } catch (e) { try { console.warn('tvaQuizUI', screen, e); } catch (x) { } }
+    try { var main = $('main.scr', app); if (!main) return; nav(app); clean(main); if (SCREENS[screen]) SCREENS[screen](app, main); var tb = $('.tabs', app); document.documentElement.style.setProperty('--qv-tabs-h', (tb && tb.offsetWidth > tb.offsetHeight ? tb.offsetHeight : 0) + 'px'); } catch (e) { try { console.warn('tvaQuizUI', screen, e); } catch (x) { } }
   }
   function install(ctx) { X = ctx; watchSystem(); applyTheme(); }
   applyTheme(); watchSystem();

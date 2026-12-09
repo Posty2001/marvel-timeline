@@ -52,7 +52,11 @@
     link: 'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',
     pause: 'M8 5v14M16 5v14',
     medal: 'M12 14a5 5 0 100-10 5 5 0 000 10zM8.5 13.2L7 21l5-3 5 3-1.5-7.8',
-    bolt: 'M13 3L5 13h6l-1 8 8-10h-6z'
+    bolt: 'M13 3L5 13h6l-1 8 8-10h-6z',
+    timer: 'M12 9v4.5l3 2M9.5 2.5h5M12 5a8 8 0 100 16 8 8 0 000-16z',
+    sliders: 'M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1M15 5v4M9 10v4M17 15v4',
+    gauge: 'M4.5 17a8 8 0 0115 0M12 17l4.5-5.5',
+    gem: 'M6 9l3-4h6l3 4-6 10zM6 9h12'
   };
   function svg(inner, px, vb, cls, label) {
     var s = document.createElementNS(NS, 'svg');

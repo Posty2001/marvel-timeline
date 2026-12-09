@@ -186,6 +186,9 @@ SEED = {'marvel-ultimate-timeline-user-name': 'Verifica', 'marvel-ultimate-timel
         'marvel-ultimate-timeline-favorites': json.dumps({'001': True, '004': True})}
 
 
+FAIL_WHY = {}   # (base, path) -> motivo del fallimento riportato dal browser (es. net::ERR_ABORTED)
+
+
 def crawl(base, p):
     """Percorre sezioni e pagine; ritorna ({path: status}, [errori pagina], [passi falliti])."""
     st, perr, fails = {}, [], []
@@ -193,7 +196,12 @@ def crawl(base, p):
     ctx.add_init_script("((d)=>{if(localStorage.getItem('__rp'))return;localStorage.setItem('__rp','1');Object.keys(d).forEach(k=>localStorage.setItem(k,d[k]))})(" + json.dumps(SEED) + ")")
     pg = ctx.new_page()
     pg.on('response', lambda r: st.__setitem__(r.url.replace(base, '').split('?')[0], r.status) if r.url.startswith(base) else None)
-    pg.on('requestfailed', lambda r: st.__setitem__(r.url.replace(base, '').split('?')[0], 'FAILED') if r.url.startswith(base) else None)
+    def _fail(r):
+        if not r.url.startswith(base): return
+        u = r.url.replace(base, '').split('?')[0]; st[u] = 'FAILED'
+        try: FAIL_WHY[(base, u)] = str(r.failure or '')[:60]
+        except Exception: FAIL_WHY[(base, u)] = ''
+    pg.on('requestfailed', _fail)
     pg.on('pageerror', lambda e: perr.append(str(e)[:160]))
 
     def step(name, fn, wait=900):
@@ -298,6 +306,19 @@ def cold_offline_check(base, p, root=None, wait_ms=40000):
     b.close(); return out
 
 
+def crawl_warn(pkg, u, s, why):
+    """Classifica onestamente un avviso del crawl uguale nel pacchetto e nel repository: mai «preesistente» per deduzione."""
+    rel = u.lstrip('/').split('#')[0] or 'index.html'
+    presente = os.path.isfile(os.path.join(pkg, rel.replace('/', os.sep)))
+    if s == 'FAILED' and 'csp' in (why or '').lower():
+        return 'ERRORE crawl: %s -> bloccata dalla Content Security Policy della pagina [%s] (il file esiste ma il browser non lo carica: difetto reale, non un avviso)' % (u, why)
+    if s == 'FAILED' and presente:
+        return 'crawl: %s -> richiesta interrotta%s (file presente nel pacchetto; annullata dalla navigazione del crawl, uguale nel repository: non è un file mancante)' % (u, (' [' + why + ']') if why else '')
+    if presente:
+        return 'crawl: %s -> %s (file presente nel pacchetto, stesso esito nel repository: da controllare)' % (u, s)
+    return 'crawl: %s -> %s (assente sia nel pacchetto sia nel repository: riferimento da verificare)' % (u, s)
+
+
 def verify_zip(zpath, browser=True, expected=None):
     """Estrae in cartella pulita e verifica il pacchetto FINALE. Ritorna (errori, avvisi, dettagli)."""
     errs, warns, det = [], [], {}
@@ -336,7 +357,7 @@ def verify_zip(zpath, browser=True, expected=None):
             det['richieste_pacchetto'] = len(st_p); det['richieste_repo'] = len(st_r)
             for u, s in sorted(st_p.items()):
                 if s != 200 and s != 304 and (st_r.get(u) in (200, 304)): errs.append('crawl: %s -> %s nel pacchetto ma OK nel repository' % (u, s))
-                elif s in (404, 'FAILED') and st_r.get(u) in (404, 'FAILED'): warns.append('crawl: %s -> %s (identico nel repository, preesistente)' % (u, s))
+                elif s in (404, 'FAILED') and st_r.get(u) in (404, 'FAILED'): (lambda m: (errs if m.startswith('ERRORE') else warns).append(m))(crawl_warn(pkg, u, s, FAIL_WHY.get((b1, u), '')))
             for u in st_r:
                 if st_r[u] in (200, 304) and u not in st_p: warns.append('crawl: %s richiesto nel repository ma non nel pacchetto (variazione di percorso, da controllare)' % u)
             for e in pe_p:
