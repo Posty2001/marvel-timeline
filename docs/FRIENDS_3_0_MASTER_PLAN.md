@@ -1,8 +1,27 @@
 # TVA Friends 3.0 — Master Plan (progettazione, 09/12/2026)
 
-**Stato: SOLO PROGETTAZIONE.** Nessuna funzionalità Friends implementata, nessun file dell'app modificato, nessun servizio toccato, nessun deploy. Il documento va approvato (struttura, decisioni del §12, poi anteprime grafiche) prima di qualsiasi sviluppo. Build di riferimento analizzata: `20261209-1200-q7dp`.
+**Stato: SOLO PROGETTAZIONE — Revisione 2 (09/12/2026 16:25).** Decisioni dell'utente e pacchetto di approvazione in §0.
+
+**Stato precedente: SOLO PROGETTAZIONE.** Nessuna funzionalità Friends implementata, nessun file dell'app modificato, nessun servizio toccato, nessun deploy. Il documento va approvato (struttura, decisioni del §12, poi anteprime grafiche) prima di qualsiasi sviluppo. Build di riferimento analizzata: `20261209-1200-q7dp`.
 
 Sigle delle fonti: **R7** = roadmap §07 · **DU** = «Decisioni dell'utente» 24/11 · **RV** = requisito vincolante identità unica 28/11 · **REG** = `docs/REGISTRO_MASTER_TVA_ARCHIVES.md` A7 · **RF** = `docs/REPORT_TVA_FRIENDS.md` · **FA** = `docs/REPORT_FA2_FA3.md` + `firebase/PIANO_FA2_FA3.md` · **FS** = `docs/REPORT_FA2_FA3_SICUREZZA.md` · **C:friends-js** = `index.html` righe ~40664–41606 · **C:friends3-js** = righe ~41607–41870 · **C:auth** = ~40536–40611 · **C:sync** = ~29152–29411 · **C:rank** = `rankings-*` (~41873–43500) · **CAT** = catture `docs/friends3/censimento/`.
+
+---
+## 0. Revisione 2 — decisioni dell'utente e pacchetto di approvazione (09/12/2026 16:25)
+**Registrato (decisioni dell'utente):** D12 APPROVATA (progetto Firebase TEST completamente separato dalla produzione, piano gratuito, produzione non modificata); D4 direzione favorevole (generatore duelli esistente, motore Quiz 2.0 congelato non modificato; modalità asincrona e realtime = proposte da approvare); D5 «Nexus Match» e D6 condivisione selettiva Rankings = proposte dell'utente, dettagli da approvare; identità Friends collegata integralmente a **Tessera, Variante ed Evolution**; **privacy per appartenenza autorizzata allo spazio Nexus privato** (nessuna lettura di profili/dati altrui da parte di utenti verificati qualsiasi → i nodi `handles`/`profiles` delle regole proposte il 12/11 sono **scartati**). **Le decisioni non ancora discusse NON sono approvate. Nessuna implementazione, produzione non toccata, nessun deploy.** TVA Image Resolver resta attività complementare indipendente e non interferisce.
+
+**Documenti del pacchetto (tutti in `docs/friends3/`):**
+| # | Richiesta | Documento |
+|---|---|---|
+| 1 | Tabella D1–D13 (alternative, raccomandazioni, conseguenze) | `DECISIONI_D1_D13.md` |
+| 2 | Piano integrale | questo file |
+| 3 | 16 catture del censimento | `censimento/*.png` (8 schermate × iPhone/iPad) + `censimento.json` |
+| 4 | Macro-fasi F1–F4 | §10 |
+| 5 | Separazione Firebase TEST/produzione | `FIREBASE_SEPARAZIONE_TEST_PRODUZIONE.md` |
+| 6 | Sicurezza e test emulatore | `SICUREZZA_E_TEST_EMULATORE.md` |
+| 7 | Test falliti | `ANALISI_TEST_FALLITI.md` (supera §2.3) |
+| 8 | Anteprime grafiche | `ANTEPRIME_PROPOSTA.md` (proposta, nulla prodotto) |
+| 9 | Quote e costi | `QUOTE_E_COSTI.md` (aggiorna §7) |
 
 ---
 ## 1. Requisiti storici recuperati
@@ -81,7 +100,7 @@ Legenda stati: **IMPL-OK** implementata e funzionante (in locale, con test) · *
 ---
 ## 4. Criticità tecniche
 
-1. **Privacy delle regole proposte**: `handles/$vid` e `profiles/$uid` sono **leggibili da qualunque utente verificato** → enumerazione di profili e di VID; incompatibile con «spazio privato per due». Da riprogettare con lettura limitata ai due membri della coppia.
+1. **Privacy delle regole proposte**: `handles/$vid` e `profiles/$uid` sono **leggibili da qualunque utente verificato** → enumerazione; **scartate** (requisito R-B, 09/12). Sostituite da accesso solo per appartenenza alla coppia (`SICUREZZA_E_TEST_EMULATORE.md`).
 2. **Firestore** in `friends3-js` contro la decisione 24/11; l'SDK extra è caricato a richiesta.
 3. **Progetto Firebase unico per TEST e produzione**: pubblicare nuove regole incide sulle regole condivise con l'app in produzione (congelata). Servono un progetto Firebase **separato di TEST** (gratuito) o regole rigorosamente additive verificate: richiede autorizzazione dell'utente (§12 D12).
 4. **Sicurezza solo simulata**: regole provate su simulatore e mock, **mai su emulatore ufficiale né su Firebase reale** (FS). SRI Firebase non calcolato.
@@ -156,13 +175,18 @@ Campanella (Comunicazioni) nell'intestazione; **Legame e privacy** in Impostazio
 **iPad**: due pannelli (elenco + dettaglio), chat a destra; verticale con rail laterale.
 Principi: nessuna sovrapposizione con la linguetta Miss Minutes, titoli uniformi, parole non spezzate, stati vuoti informativi, riferimenti grafici = Quiz 2.0, Centrale TVA, Tessera. Censimento attuale: `docs/friends3/censimento/` (16 catture iPhone/iPad, emulazione Chromium).
 
-## 10. Piano di implementazione per macro-interventi (nessun frammento; una consegna ciascuno)
-- **F0 — Approvazione** (nessun codice): struttura, decisioni §12, poi anteprime grafiche. Azioni dell'utente: valutazione del progetto Firebase separato (D12), esecuzione dell'emulatore regole sul suo PC.
-- **F1 — Fondazioni, identità e coppia**: riscrittura di `friends3` su RTDB (via Firestore), progetto/regole su emulatore, handshake di coppia, proiezione unica da Tessera, privacy unificata, scheda Squadre nascosta, riallineamento di `friends_test`. Guardie: T0 Tessera, `friends_*`, `fa2_*`, nuove suite regole.
-- **F2 — Realtime e comunicazioni**: chat, presenza minima, Centro comunicazioni su canale pair, offline/coda.
-- **F3 — Attività condivise**: Rankings condivisi e confronto, Duelli (secondo D4), Serate e Match film (secondo D5), Archivio condiviso.
-- **F4 — Design, iPhone/iPad e hardening**: UI secondo anteprime approvate, accessibilità, prestazioni, backup/ripristino Friends, collaudo.
-Ogni macro-intervento: test pertinenti, nessuna regressione su Tessera/Quiz/Missioni/Rankings, report breve, **approvazione esplicita** dell'utente.
+## 10. Macro-fasi F0–F4 (una consegna ciascuna, nessun frammento; nessuna avviata)
+**F0 — Approvazione (nessun codice).** Obiettivo: approvare struttura, decisioni D1–D11 e D13, elenco delle anteprime e relative anteprime. Azioni dell'utente: creare il progetto Firebase TEST (D12), eseguire l'emulatore sul PC. Uscita: decisioni registrate, anteprime approvate.
+
+**F1 — Fondazioni, identità e spazio Nexus privato.** Contenuto: riscrittura di `friends3` su Realtime Database (rimozione di Firestore), configurazione TEST separata con guardia anti-produzione, handshake a codice monouso con conferma del creatore, `pairs/members/card` con regole per appartenenza, **proiezione unica** da Tessera + Variante + Evolution (nessun secondo profilo), mappa privacy unificata, scheda Squadre nascosta (D1), riallineamento dei test (`ANALISI_TEST_FALLITI.md`) e decisione sulla regola di sync del registro Missioni v2. Dipendenze: D1, D7, D8, D9, D12 (già approvata). Test: matrice di autorizzazioni sull'emulatore ufficiale (eseguita dall'utente), coerenza Tessera↔Friends, T0 Tessera 56/56 e censimento, suite `friends_*`/`fa2_*`. Rischi: regole non provate sull'emulatore; carta di Evolution con campi non decisi (D7). Esclusi: chat, rankings, duelli, match.
+
+**F2 — Realtime e comunicazioni.** Chat (D3), presenza minima opzionale, Centro comunicazioni su canale della coppia, coda offline e stato di sincronizzazione onesto, backup/ripristino dello stato Friends (D10). Dipendenze: F1, D3, D10, D11. Test: due contesti con mock, due account reali sul TEST; nessun duplicato né perdita offline→online; consumo entro Spark. Rischi: listener non limitati, limiti Safari iOS, assenza di rate limit server.
+
+**F3 — Attività condivise.** **Nexus Match** (D5, dopo i punti aperti M1–M3), **Rankings condivisi e confronto** (D6, con API di sola lettura additiva in Rankings, da coordinare con la fase 11), **Duelli** (D4: asincrono; realtime solo se approvato) con il generatore esistente, Serate, Archivio condiviso. Dipendenze: F2, approvazione dei dettagli D4/D5/D6. Test: confronto corretto su dati sintetici, stesso seme e impronta dei duelli (hash golden invariati), match senza esporre «Forse»/«Non ora». Rischi: privacy dell'intersezione senza funzioni server; coesistenza col redesign di Rankings.
+
+**F4 — Design, iPhone/iPad e hardening.** UI secondo le anteprime approvate, layout dedicati iPhone/iPad, accessibilità, prestazioni, SRI degli script, collaudo reale su due dispositivi, aggiornamento di Design System e skill. Test: visual check prima/dopo, rubrica a 10 criteri (giudizio finale dell'utente), regressioni complete al consolidamento. Rischi: linguetta Miss Minutes, verifiche Apple reali richieste all'utente.
+
+Ogni fase: test pertinenti, nessuna regressione su Tessera/Quiz/Missioni/Rankings, report breve, **approvazione esplicita** prima della successiva; nessun deploy né modifica alla produzione.
 
 ## 11. Criteri di accettazione (per macro-intervento)
 - **F1**: una sola fonte per ogni campo identitario (test di coerenza Tessera↔Friends); nessun secondo editor; regole `pairs` superano l'emulatore ufficiale con matrice di autorizzazioni (membro/estraneo/non verificato); nessun riferimento a Firestore; nessuna perdita di dati preesistenti; T0 56/56 e censimento invariati.
@@ -171,22 +195,22 @@ Ogni macro-intervento: test pertinenti, nessuna regressione su Tessera/Quiz/Miss
 - **F4**: layout iPhone/iPad dedicati senza sovrapposizioni (linguetta Miss Minutes inclusa), contrasto AA, tap ≥ 44 px, parole non spezzate, tema scuro predefinito, offline preservato.
 - Trasversali: 0 € ricorrente, XP/PC invariati, nessuna dichiarazione «verificato su Safari/iPad» senza collaudo reale.
 
-## 12. Decisioni ancora necessarie (con raccomandazione)
-| ID | Decisione | Raccomandazione |
-|---|---|---|
-| D1 | Scheda **Squadre** ancora visibile | nasconderla dalla UI, codice conservato |
-| D2 | **Live Room**: adattamento alla coppia | tenerla come «Sala storica» secondaria; nessun lavoro finché non richiesto |
-| D3 | Chat: conservazione e cancellazione | ultimi 200 messaggi, 30 giorni, cancellazione propria; solo testo |
-| D4 | **Duelli**: generatore del catalogo (attuale) oppure Quiz 2.0 | mantenere il generatore attuale (Quiz congelato); un ponte di sola lettura verso Quiz 2.0 solo con autorizzazione esplicita |
-| D5 | **Match film**: semantica (specifica assente) | ognuno segna «da vedere» dal catalogo; match = intersezione, con proposta di serata |
-| D6 | **Rankings condivisi**: cosa si condivide e come si confronta | snapshot per singolo ranking con opt-in, senza immagini; confronto = sovrapposizione + differenze di posizione |
-| D7 | Visibilità predefinita al partner (livello/rango/XP, vetrina, foto) | nome, emblema, titolo visibili; il resto a scelta dell'utente |
-| D8 | Formazione della coppia | solo codice di invito, nessuna ricerca pubblica |
-| D9 | Account | e-mail/password con verifica (F-A1 esistente) |
-| D10 | Dati Friends nel backup/ripristino | sì, con chiave additiva dichiarata |
-| D11 | Notifiche | solo in-app (niente push) |
-| D12 | **Progetto Firebase separato di TEST** (gratuito) o regole additive sul progetto condiviso | progetto separato: richiede la tua autorizzazione; non eseguito |
-| D13 | Anteprime grafiche: quali schermate | Insieme, Chat, Attività, Rankings, iPad a due pannelli |
+## 12. Decisioni D1–D13 (stato 09/12/2026 16:25) — tabella completa in `docs/friends3/DECISIONI_D1_D13.md`
+| ID | Stato |
+|---|---|
+| D1 Scheda Squadre | non discussa |
+| D2 Live Room | non discussa |
+| D3 Chat | non discussa |
+| D4 Duelli | direzione favorevole (generatore esistente, Quiz 2.0 non modificato); modalità da approvare |
+| D5 Match film | proposta dell'utente «Nexus Match»; punti aperti M1–M3 |
+| D6 Rankings | proposta dell'utente; formule di affinità da definire |
+| D7 Visibilità predefinita | non discussa (principio R-B fissato) |
+| D8 Formazione coppia | non discussa (la ricerca pubblica è incompatibile con R-B) |
+| D9 Account | non discussa |
+| D10 Backup | non discussa |
+| D11 Notifiche | non discussa |
+| D12 Firebase TEST separato | **APPROVATA** |
+| D13 Anteprime | non discussa (proposta in `ANTEPRIME_PROPOSTA.md`) |
 
 ## 13. Strategia di collaudo
 Automatica: Playwright a due contesti (due profili) con SDK mock per la logica; **matrice di autorizzazioni sull'emulatore Firebase ufficiale (sul PC dell'utente)**; suite di non regressione (T0, censimento, `tessera2_*`, Quiz, Rankings). Manuale reale: due persone con due account verificati su iPhone e iPad (consegna, offline, tastiera, safe-area, Condividi). Nessuna verifica Apple dichiarata senza esito riferito dall'utente. Evitare test ridondanti: rieseguire solo le suite toccate.

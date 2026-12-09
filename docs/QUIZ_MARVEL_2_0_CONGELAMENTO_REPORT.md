@@ -19,6 +19,7 @@ Non modificare: `quiz2/*` (core, engine, formati, carriera, ui), `quiz/index.htm
 ## 3. Verifiche Apple effettivamente svolte (solo ciò che l'utente ha confermato)
 - **iPhone, Safari, build q7dp** (collaudo dell'utente): Ruota 5/10; PC 0→7 nel riepilogo risultati; trofeo 2/5→3/5; persistenza dei progressi confermata.
 - **iPhone e iPad (09/12, 11:09)**: collaudo generale con osservazioni su Arcade, Rankings, Tessera e rifinitura globale (registrate in roadmap §12 e fase 11). Tra queste, la distribuzione dell'Hub Quiz su iPad verticale è una **osservazione da migliorare**, non una verifica superata.
+- **Collaudo VISIVO reale su iPad, verticale e orizzontale (confermato dall'utente il 09/12, registrato il 09/12 16:25).** Riguarda **solo l'aspetto e la disposizione** delle schermate su iPad reale; **non** costituisce verifica funzionale (persistenza, modalità di gioco, backup, offline, sincronizzazione), che restano non confermate. Le osservazioni già registrate (distribuzione dell'Hub su iPad verticale) restano **da migliorare** finché l'utente non indica diversamente; nessun esito aggiuntivo è stato comunicato e nessuno è dedotto.
 - **Non confermati dall'utente e quindi NON dichiarati**: backup e ripristino con progressi Quiz, offline a freddo reale, collaudo delle singole modalità (Rapida, Ascesa, Sopravvivenza, Allenamento, Giornaliera, Campagna, Prove Supreme), quota di archiviazione Safari, sincronizzazione tra dispositivi.
 
 ## 4. Criticità e verifiche aperte (preservate integralmente)
@@ -40,3 +41,6 @@ Non modificare: `quiz2/*` (core, engine, formati, carriera, ui), `quiz/index.htm
 
 ## 5. Design System e skill TVA
 Aggiornati con le decisioni grafiche approvate del Quiz (v. `.claude/skills/tva-design-system/references/approved-decisions.md` e le sezioni «Stato 09/12/2026» delle skill pertinenti).
+
+## 5. Conferma dell'utente (09/12/2026 16:25)
+Congelamento operativo di Quiz Marvel 2.0 **con riserve** confermato dall'utente. Nessun file del Quiz modificato; le riserve del §4 restano aperte.
