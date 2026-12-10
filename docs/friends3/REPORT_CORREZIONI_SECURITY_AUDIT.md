@@ -22,3 +22,12 @@ Solo kit Firebase (`firebase/friends3-kit`) e specifiche; nessuna modifica al ru
 2. Contesa sul contatore: invii simultanei dei due membri possono dare «permission denied» e richiedere un ritentativo lato client (F2).
 3. Invito: `exp` deve usare l'ora server (`serverTimeOffset`); ts messaggi tollerati fino a +5 min.
 4. Nessun limite di frequenza server-side; campo `t` ≤ 2000 caratteri.
+
+---
+## Addendum 10/12 — errore del compilatore ufficiale (`numChildren`)
+- Primo `npm test` reale (Windows, Node 24.21, npm 11.19, Java 21, emulatore DB 4.11.2): **errore di caricamento delle regole**, 0 test eseguiti. Causa radice: `numChildren()` non esiste nelle Security Rules (`members/.validate` e `members/$uid/.write`).
+- Correzione senza indebolimento: max 2 membri reso strutturale (chiavi ammesse = `createdBy`/`partner`; partner una sola volta; conferma solo con creatore unico presente e `$uid` ≠ creatore). Nuovo test 13j; totale **47 test**, tutti conservati.
+- Discrepanza simulatore↔compilatore: il simulatore esegue JavaScript libero e aveva persino `numChildren()` implementato (ereditato dal kit precedente) → nessun controllo sull'insieme di metodi ammessi. Rimedio: `numChildren` rimosso dal simulatore, nuovo `tests/rules-lint.mjs` (elenco ufficiale; sulle vecchie regole riproduce esattamente i 2 errori dell'emulatore; sulle nuove 0 problemi su 63 espressioni). Il lint è in `npm test` prima dell'emulatore. Rimane valido: solo l'emulatore ufficiale è il giudice.
+- Mutazioni sulle nuove regole strutturali: 3 non catturate perché ridondanti (difesa a strati: partner-once, invito unico, chiave `$uid`). Registrato.
+- Dipendenze: avvisi di `npm install` registrati in `RUN.md` (superstatic/Node 24, 32 vulnerabilità transitive di firebase-tools, script di `protobufjs`/`re2`); nessun aggiornamento forzato.
+- **Stato**: nessun test ufficiale ancora eseguito. F1 non autorizzata.

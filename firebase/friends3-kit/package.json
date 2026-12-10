@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "lint:rules": "node tests/rules-lint.mjs",
     "sdk": "node scripts/fetch-sdk.mjs",
-    "test": "firebase emulators:exec --only database --project demo-tva-friends3 \"node --test tests/pairs.rules.test.mjs\"",
-    "test:sim": "node tests/run-sim.mjs"
+    "test": "node tests/rules-lint.mjs && firebase emulators:exec --only database --project demo-tva-friends3 \"node --test tests/pairs.rules.test.mjs\"",
+    "test:sim": "node tests/rules-lint.mjs && node tests/run-sim.mjs"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "3.0.4",

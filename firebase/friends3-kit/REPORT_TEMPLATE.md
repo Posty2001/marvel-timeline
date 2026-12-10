@@ -1,11 +1,15 @@
 # Report esecuzione kit Friends 3.0 — F0 Security Audit (da compilare dall'utente)
-Data: ____  Node: ____  Java: ____  firebase-tools: 13.29.1  rules-unit-testing: 3.0.4  firebase: 10.13.0  OS: ____
-Comando: `npm test` (emulatore ufficiale)  ·  `package-lock.json` generato e committato: sì / no
+Data: ____  Node: 24.21.0  npm: 11.19.0  Java: Temurin 21.0.13  firebase-tools: 13.29.1(?) emulatore DB: v4.11.2  OS: Windows
+Comando: `npm test` (lint + emulatore ufficiale)  ·  `package-lock.json` generato e committato: sì / no  ·  `npm audit` allegato: sì / no
 
-Legenda colonne: **Scritto** = presente nella suite · **Sim.** = eseguito/superato sul simulatore (evidenza NON ufficiale, già compilata) · **Emulatore** = da compilare (PASS / FAIL / NON ESEGUIBILE).
+**Cronologia**: 10/12 mattina — 1ª esecuzione: errore di compilazione delle regole (`numChildren`), 0 test eseguiti. Corretto (vedi RUN.md). Esito della 2ª esecuzione: ____
+
+Legenda: **Sim.** = eseguito sul simulatore (evidenza NON ufficiale, già compilata) · **Emulatore** = da compilare (PASS / FAIL / NON ESEGUIBILE).
 
 | # | Test | Scritto | Sim. | Emulatore | Note |
 |---|------|---|---|---|---|
+| L | `npm run lint:rules` (compatibilità sintattica) | sì | PASS | ____ | |
+| C | Caricamento regole nell'emulatore senza errori | sì | n/d | ____ | |
 | 01 | creazione: solo e-mail verificata, coppia atomica | sì | PASS | ____ | |
 | 02 | invito monouso: creazione, richiesta, conferma congiunta, riuso negato | sì | PASS | ____ | |
 | 03 | invito scaduto rifiutato alla richiesta | sì | PASS | ____ | |
@@ -31,6 +35,7 @@ Legenda colonne: **Scritto** = presente nella suite · **Sim.** = eseguito/super
 | 13f | durata massima 24 h effettiva e inviti solo per la propria coppia | sì | PASS | ____ | |
 | 13g | nessun invito per una coppia già completa; nessun nuovo partner | sì | PASS | ____ | |
 | 13h | membri immutabili: nessuna rimozione, sostituzione o riscrittura del nodo | sì | PASS | ____ | |
+| 13j | max 2 membri senza numChildren: solo creatore + partner, nessuna seconda conferma | sì | PASS | ____ | |
 | 13i | creazione: nessun «squatting» di una coppia altrui o orfana | sì | PASS | ____ | |
 | 14a | l’autore del messaggio non può toccare le reazioni altrui in nessun modo | sì | PASS | ____ | |
 | 14b | reazioni: solo proprie, valori ammessi, solo su messaggi esistenti e non eliminati | sì | PASS | ____ | |
@@ -53,18 +58,17 @@ Legenda colonne: **Scritto** = presente nella suite · **Sim.** = eseguito/super
 | 17 | userPairs: solo il proprio indice e solo per coppie di cui si è membri | sì | PASS | ____ | |
 | 18 | default negato: nessun percorso non previsto è scrivibile o leggibile | sì | PASS | ____ | |
 
-## Ipotesi da confermare (vedi RUN.md)
+## Ipotesi da confermare
 | Ipotesi | Confermata? | Note |
 |---|---|---|
-| 1 newData.parent() riflette l'intero aggiornamento multi-percorso | ____ | test 02, 04, 13a, 16a, 16f |
-| 2 .validate degli antenati valutato; non valutato su null | ____ | test 13h, 14a, 15b |
-| 3 .write propagato ai discendenti (reazioni separate) | ____ | test 14a |
+| 1 newData.parent() riflette l'intero aggiornamento multi-percorso | ____ | 02, 04, 13a, 13j, 16a, 16f |
+| 2 .validate degli antenati valutato; non valutato su null | ____ | 13h, 14a, 15b |
+| 3 .write propagato ai discendenti (reazioni separate) | ____ | 14a |
 
 ## Altro
 | Voce | Esito |
 |---|---|
-| `npm run sdk`: SHA-384 registrati in PROVENANCE.json | ____ |
-| Regole rifiutate dall'emulatore al caricamento (errori di sintassi/semantica) | ____ |
+| `npm run sdk`: SHA-384 in PROVENANCE.json | ____ |
 | Test falliti: correzione proposta (regola, non test) | ____ |
 
 Un test non eseguito resta «NON ESEGUIBILE/NON ESEGUITO»: mai PASS per analogia con il simulatore.

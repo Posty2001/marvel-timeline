@@ -275,6 +275,17 @@ test('13h membri immutabili: nessuna rimozione, sostituzione o riscrittura del n
   await assertFails(remove(ref(a, P('meta'))));
   await assertFails(remove(ref(a, `pairs/${PID}`)));
   await assertFails(update(ref(a), { [P('meta/createdBy')]: 'bob' }));
+  await assertFails(update(ref(a), { [P('members/carol')]: true }));                          // chiave ≠ createdBy/partner (max 2 strutturale)
+  await assertFails(update(ref(a), { [P('members/carol')]: true, [P('meta/partner')]: 'carol' })); // partner già fissato
+});
+test('13j max 2 membri senza numChildren: solo creatore + partner, nessuna seconda conferma', async () => {
+  await seedSolo({}); await adm(db => set(ref(db, P('join')), { bob: { h: H, ts: 1 }, carol: { h: H, ts: 2 } }));
+  const a = ctx('alice');
+  await assertFails(confirm(a, 'alice'));                                                      // il creatore non si «ri-conferma»
+  await assertSucceeds(confirm(a, 'bob'));
+  await assertFails(confirm(a, 'carol'));                                                      // partner già fissato, invito usato
+  await assertFails(update(ref(a), { [P('members/carol')]: true }));
+  assert.deepEqual(Object.keys(await dbval(P('members'))).sort(), ['alice', 'bob']);
 });
 test('13i creazione: nessun «squatting» di una coppia altrui o orfana', async () => {
   await assertFails(set(ref(ctx('alice'), P('members/alice')), true));                          // senza meta

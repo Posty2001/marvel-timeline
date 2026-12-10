@@ -3,6 +3,7 @@
 //  (1) in un aggiornamento multi-percorso newData.parent()/child() riflette l'INTERO risultato atomico;
 //  (2) i .validate degli antenati del percorso scritto sono valutati; i .validate non sono valutati su valori null;
 //  (3) .write si propaga ai discendenti (basta un antenato che conceda).
+// Il simulatore NON implementa numChildren(): metodo inesistente nel compilatore ufficiale (vedi rules-lint.mjs).
 // Differenza nota: in JS null<=N è true, nelle regole il confronto con null è falso (il simulatore è più permissivo lì).
 import { readFileSync } from 'node:fs';
 String.prototype.matches = function (re) { return re.test(String(this)); };
@@ -25,7 +26,6 @@ class Snap {
   parent() { return new Snap(this.h, this.ps.slice(0, -1)); }
   hasChild(p) { return this.child(p).exists(); }
   hasChildren(a) { const v = this.v; if (v === null || typeof v !== 'object') return false; return a ? a.every(k => k in v) : Object.keys(v).length > 0; }
-  numChildren() { const v = this.v; return (v !== null && typeof v === 'object') ? Object.keys(v).length : 0; }
   isString() { return typeof this.v === 'string'; }
   isNumber() { return typeof this.v === 'number'; }
   isBoolean() { return typeof this.v === 'boolean'; }
