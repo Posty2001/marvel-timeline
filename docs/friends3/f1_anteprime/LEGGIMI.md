@@ -1,0 +1,1 @@
+Anteprime F1: dati sintetici, rete finta, Chromium emulato (NON Safari/iPad reale). 9 schermate × iPhone 390×844 / iPad verticale 820×1180 / iPad orizzontale 1180×820 × tema scuro/chiaro. Generate da tools/f1_anteprime.py.
