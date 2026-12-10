@@ -10,7 +10,7 @@ Node.js 20 LTS o superiore (`node -v`), Java 11+ (`java -version`). Nessun accou
 ## Procedura (PowerShell, dalla cartella `firebase/friends3-kit`)
 ```
 npm install      # 1ª volta: installa le versioni bloccate in package.json e CREA package-lock.json → committarlo (poi usare «npm ci»)
-npm test         # lint statico delle regole + EMULATORE UFFICIALE: avvia il Realtime Database locale ed esegue tests/pairs.rules.test.mjs (47 test)
+npm test         # lint statico delle regole + EMULATORE UFFICIALE: avvia il Realtime Database locale ed esegue tests/pairs.rules.test.mjs (48 test + marcatore backend = 49 voci)
 npm run sdk      # DT8: copia locale dell'SDK in vendor/firebase/<versione>/ + PROVENANCE.json (SHA-384)
 ```
 Se `npm test` non parte: verificare Java; poi `npx firebase emulators:start --only database --project demo-tva-friends3` e, in un secondo terminale, `node --test tests/pairs.rules.test.mjs`.
@@ -22,7 +22,7 @@ Controlli preliminari senza emulatore (NON ufficiali): `npm run lint:rules` (com
 3. `.write` si propaga ai discendenti (un antenato che concede basta): per questo le reazioni stanno in `rx/` e non sotto il messaggio.
 4. Confronti con `null` nelle regole falliscono; il simulatore (JS) è più permissivo in quel punto.
 
-## Cosa copre la suite (47 test)
+## Cosa copre la suite (48 test + marcatore backend = 49 voci)
 01–10 test della consegna precedente (adattati) · 11 riattivazione legata alla revisione (consensi per `meta/rev`, ≥ 2 cicli consecutivi, consensi obsoleti) · 12 blocco (taglia chat/reazioni/letture/contatore/archivio per entrambi; sblocco; conferme/richieste) · 13 inviti e membri (scritture separate o parziali, richiedente errato, scadenza dopo l'accettazione, usato/revocato/altra coppia, 24 h effettive, concorrenza, membri e partner immutabili, nessun «squatting») · 14 reazioni separate (`rx/<mid>/<uid>`; nessun accesso altrui via messaggio, nodo o riscrittura) · 15 messaggi (ed valido e crescente, autore/ts/risposta immutabili, tombstone congelato, riscrittura dell'intero messaggio, forma e id) · 16 limite 20.000, contatore accoppiato, concorrenza alla soglia, ticket di archiviazione con doppia conferma, cancellazione fisica solo entro `upTo`/`n`, ripresa dopo la liberazione · 17–18 indice utente e default negato.
 
 ## Cosa NON è implementato (resta F2) e cosa NON dimostrano i test
@@ -34,9 +34,9 @@ Controlli preliminari senza emulatore (NON ufficiali): `npm run lint:rules` (com
 | Componente | Scritto | Eseguito | Superato | Non eseguibile qui |
 |---|---|---|---|---|
 | Regole `database.rules.json`: JSON valido + `npm run lint:rules` (63 espressioni, 0 metodi non supportati) | sì | sì | sì (lint NON ufficiale; il compilatore ufficiale resta da eseguire) | — |
-| Suite 47 test su **simulatore** | sì | sì (47/47) | sì (47/47, evidenza non ufficiale) | — |
+| Suite 48 test su **simulatore** | sì | sì (49/49 voci) | sì (49/49 voci, evidenza non ufficiale) | — |
 | Mutazioni di prova sulle regole (7) | sì | sì | 4 catturate + 3 ridondanti per difesa a strati (vedi report) | — |
-| Suite 47 test su **emulatore ufficiale** | sì | **no** | **non dichiarabile** | npm 403 |
+| Suite 48 test su **emulatore ufficiale** | sì | **no** | **non dichiarabile** | npm 403 |
 | `package-lock.json` | — | — | — | npm 403 (si genera con `npm install`) |
 | `npm run sdk` (SHA-384 SDK) | sì | no | non dichiarabile | rete |
 

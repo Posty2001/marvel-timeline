@@ -8,7 +8,8 @@ import { initializeTestEnvironment, assertFails, assertSucceeds, ref, set, get, 
 let env; const PID = 'p1', H = 'invh1', DAY = 86400000, HASH = 'a'.repeat(64), HASH2 = 'b'.repeat(64);
 const NOW = () => Date.now();
 const ctx = (uid, v = true) => env.authenticatedContext(uid, { email_verified: v }).database();
-const adm = fn => env.withSecurityRulesDisabled(async c => fn(c.database()));
+// withSecurityRulesDisabled() della libreria ufficiale restituisce Promise<void>: il risultato del callback va catturato qui.
+const adm = async fn => { let out; await env.withSecurityRulesDisabled(async c => { out = await fn(c.database()); }); return out; };
 const P = s => `pairs/${PID}/${s}`;
 before(async () => {
   env = await initializeTestEnvironment({ projectId: 'demo-tva-friends3', database: { rules: readFileSync(new URL('../database.rules.json', import.meta.url), 'utf8'), host: '127.0.0.1', port: 9000 } });
@@ -35,6 +36,15 @@ const reopen = (db, rev) => update(ref(db), { [P('meta/state')]: 'active', [P('m
 const dbval = async path => adm(async db => (await get(ref(db, path))).val());
 
 // ───────────────────────── 1–10: test della consegna precedente (adattati alla nuova struttura) ─────────────────────────
+test('00b integrità harness: letture privilegiate di scalare, oggetto e nodo inesistente', async () => {
+  await adm(db => set(ref(db), { zz: { s: 'ciao', n: 7, o: { a: 1, b: 'x' } } }));
+  assert.equal(await dbval('zz/s'), 'ciao');
+  assert.equal(await dbval('zz/n'), 7);
+  assert.deepEqual(await dbval('zz/o'), { a: 1, b: 'x' });
+  assert.equal(await dbval('zz/non/esiste'), null);
+  assert.equal(await adm(async () => 42), 42);
+});
+
 test('01 creazione: solo e-mail verificata, coppia atomica', async () => {
   const mk = db => update(ref(db), { [P('meta')]: META(), [P('members/alice')]: true });
   await assertFails(mk(ctx('alice', false)));
@@ -309,7 +319,10 @@ test('14a l’autore del messaggio non può toccare le reazioni altrui in nessun
   await assertFails(update(ref(a, P('chat/m1')), { 'rx/bob': 'flame' }));
   await assertFails(set(ref(a, P('chat/m1/rx')), { bob: 'flame' }));
   await assertFails(set(ref(a, P('chat/m1')), { ...m('alice'), rx: { bob: 'flame' } }));       // riscrittura dell’intero messaggio
-  await assertFails(set(ref(a, P('chat/m1')), { ...m('alice'), rx: {} }));
+  // `rx: {}` = oggetto vuoto = nodo inesistente in RTDB: la scrittura riscrive lo stesso messaggio (no-op identico) e NON altera
+  // alcuna reazione (le reazioni vere stanno in rx/<mid>/<uid>, fuori dal messaggio). Non è una violazione: si verifica l'invarianza.
+  await assertSucceeds(set(ref(a, P('chat/m1')), { ...m('alice'), rx: {} }));
+  assert.equal(await dbval(P('chat/m1/rx')), null);
   assert.equal(await dbval(P('rx/m1/bob')), 'heart');
 });
 test('14b reazioni: solo proprie, valori ammessi, solo su messaggi esistenti e non eliminati', async () => {

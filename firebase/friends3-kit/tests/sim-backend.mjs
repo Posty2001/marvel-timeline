@@ -104,7 +104,7 @@ export async function initializeTestEnvironment(cfg) {
   const rules = JSON.parse(cfg.database.rules); current = new DB(rules);
   return {
     authenticatedContext: (uid, tok = {}) => ({ database: () => ({ db: current, auth: { uid, token: { email_verified: false, ...tok } } }) }),
-    withSecurityRulesDisabled: async fn => fn({ database: () => ({ db: current, admin: true }) }),
+    withSecurityRulesDisabled: async fn => { await fn({ database: () => ({ db: current, admin: true }) }); }, // contratto reale: Promise<void>
     clearDatabase: async () => { current.h = { v: null }; }, cleanup: async () => {}
   };
 }
@@ -112,7 +112,10 @@ export const ref = (d, p = '') => ({ d, ps: parts(p) });
 export async function set(r, value) { return write(r, [{ ps: r.ps, value: clone(value) }]); }
 export async function remove(r) { return write(r, [{ ps: r.ps, value: null }]); }
 export async function update(r, map) { return write(r, Object.entries(map).map(([k, v]) => ({ ps: r.ps.concat(parts(k)), value: clone(v) }))); }
+// RTDB reale: oggetti vuoti = nodo inesistente (null); si scartano ricorsivamente prima di applicare la scrittura.
+function prune(v) { if (v && typeof v === 'object') { for (const k of Object.keys(v)) { v[k] = prune(v[k]); if (v[k] === null) delete v[k]; } return Object.keys(v).length ? v : null; } return v; }
 function write(r, ops) {
+  ops = ops.map(o => ({ ...o, value: prune(o.value) }));
   const { db, auth, admin } = r.d;
   if (admin) { const nh = { v: clone(db.h.v) }; for (const o of ops) nh.v = setP(nh.v, o.ps, o.value); db.h = nh; return Promise.resolve(); }
   try { db.apply(auth, ops); return Promise.resolve(); } catch (e) { return Promise.reject(e); }
