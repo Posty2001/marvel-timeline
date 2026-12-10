@@ -227,3 +227,5 @@ Approvate D1–D13 e **DT1–DT9** (registro: `docs/friends3/DECISIONI_D1_D13.md
 
 
 > ⚠ **Aggiornamento F0 Security Audit (09/12/2026)**: dove questo documento cita messaggi «create-only», SRI degli script Firebase su gstatic, uscita irreversibile o regole `users/handles` nel progetto condiviso, valgono le decisioni D1–D13/DT1–DT9 e il §18 di `friends3/SPECIFICA_DETTAGLI_TECNICI_APERTI.md` (kit: `firebase/friends3-kit/`, progetto Firebase TEST separato). Limite 20.000 messaggi: regole implementate nel kit, **operazioni di archiviazione lato app = F2**. Emulatore ufficiale NON eseguito.
+---
+> **Aggiornamento 10/12/2026 (collaudo regole):** suite ufficiale 49/49 PASS sull'emulatore v4.11.2; baseline congelata in `firebase/friends3-kit/BASELINE_F0.json`; configurazione del progetto TEST predisposta (`docs/friends3/CONFIGURAZIONE_PROGETTO_TEST.md`), non eseguita. D1–D13 e DT1–DT9 invariate. F1 non avviata.

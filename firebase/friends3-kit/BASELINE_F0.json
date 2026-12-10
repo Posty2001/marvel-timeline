@@ -1,0 +1,43 @@
+{
+ "nome": "Baseline regole Friends 3.0 + suite ufficiale F0",
+ "data": "2026-12-10",
+ "normalizzazione": "hash SHA-256 con fine riga CRLF→LF",
+ "esito_ufficiale": {
+  "voci": 49,
+  "pass": 49,
+  "fail": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "durata_ms": 18924.3218,
+  "exit_code": 0,
+  "lint": "63 espressioni, 0 problemi",
+  "backend": "emulatore ufficiale"
+ },
+ "ambiente_utente": {
+  "os": "Windows",
+  "node": "v24.21.0",
+  "npm": "11.19.0",
+  "java": "Temurin 21.0.13 LTS",
+  "firebase_emulator_database": "v4.11.2"
+ },
+ "dipendenze_dichiarate": {
+  "@firebase/rules-unit-testing": "3.0.4",
+  "firebase": "10.13.0",
+  "firebase-tools": "13.29.1"
+ },
+ "package_lock": "generato sul PC dell'utente, NON ancora nel repository: da allegare; versioni risolte da registrare quando ricevuto",
+ "commit_sorgenti_collaudati": "6f80778 (test/tva-archives); le regole sono invariate dal commit dcf4f6d",
+ "file": {
+  "database.rules.json": "23abe3c2d6df3ed761d1ff2b4230aa5942fbf40644cf8c361007e163ac36b4de",
+  "firebase.json": "09fa63e524b3f9ca15d7e7b57ad526d3147e2f7dbb16186a9ef5a136e0695199",
+  "package.json": "2a87180c9d1cc4a1347502570c089491542989a70ef9884f18f1e8efc505fa8e",
+  "tests/pairs.rules.test.mjs": "b5007ccfeae2945f53d3d586e559f3bcc1248ca182548a5cbd97a77a57c45b6d",
+  "tests/backend.mjs": "b1ae7dbff6d183aa29ad7fb99a153a0dd5d015bad1a1717fa686f847c1277150",
+  "tests/emulator-backend.mjs": "d42d0c5bd9043390b273527486321f6d3d00361f5ceea5a637689e41df5ea765",
+  "tests/rules-lint.mjs": "1c8e1fac878c99e8e4f6ff51993eaf28aa345f8655e282a7a2748298dd78a565",
+  "tests/sim-backend.mjs": "f48d196c7142bce39c6466fcf9dae67317a3ddf5b9b370fbfd48c316cb034ddb",
+  "tests/run-sim.mjs": "e0993a6ffd0ddf9e9aaf6fae1259120467e47a6eafd3aa1792fabbac18411136"
+ },
+ "regola": "Modificare regole o suite 49/49 solo con motivazione documentata e nuovo collaudo ufficiale; la suite resta di regressione per F1–F4.",
+ "nota_package_json": "hash calcolato dopo l'aggiunta dello script npm «baseline»; dipendenze e script di test identici a quelli collaudati"
+}

@@ -1,0 +1,8 @@
+{
+  "_nota": "Solo configurazione web PUBBLICA del progetto TEST (mai service account, mai chiavi private). Copiare in config.test.json (ignorato da git) solo dopo la creazione del progetto.",
+  "apiKey": "SEGNAPOSTO",
+  "authDomain": "SEGNAPOSTO.firebaseapp.com",
+  "databaseURL": "https://SEGNAPOSTO-default-rtdb.europe-west1.firebasedatabase.app",
+  "projectId": "SEGNAPOSTO",
+  "appId": "SEGNAPOSTO"
+}

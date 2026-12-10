@@ -1,6 +1,6 @@
 # Kit riproducibile — regole Friends 3.0 (F0 Security Audit) + copia locale SDK (DT8/DT9)
 
-**Stato: nessun test ufficiale ancora eseguito.** Il primo `npm test` sul PC dell'utente (10/12) si è fermato PRIMA dei test: il compilatore ufficiale ha rifiutato `numChildren()` (metodo inesistente nelle Security Rules). Corretto; vedi «Correzione 10/12» sotto. La sandbox di sviluppo non raggiunge npm (403). Le regole in `database.rules.json` sono una **proposta**, non applicata a nessun progetto Firebase. Nessun test va dichiarato «superato» finché non esiste il report dell'emulatore compilato (`REPORT_TEMPLATE.md`).
+**Stato (10/12/2026): COLLAUDO UFFICIALE SUPERATO — 49/49 voci PASS sull'emulatore ufficiale v4.11.2 (lint 63 espressioni, 0 problemi, exit code 0, 18924 ms; Node v24.21.0, npm 11.19.0, Temurin 21.0.13). Baseline congelata in `BASELINE_F0.json` (`npm run baseline`).** Storia: il primo `npm test` sul PC dell'utente (10/12) si è fermato PRIMA dei test: il compilatore ufficiale ha rifiutato `numChildren()` (metodo inesistente nelle Security Rules). Corretto; vedi «Correzione 10/12» sotto. La sandbox di sviluppo non raggiunge npm (403). Le regole in `database.rules.json` sono una **proposta**, non applicata a nessun progetto Firebase. Il superamento dei 49 test approva la suite preliminare di sicurezza, non la certificazione di funzionalità ancora da implementare.
 
 Cosa è stato eseguito davvero (e cosa no) → tabella in fondo.
 
@@ -36,8 +36,8 @@ Controlli preliminari senza emulatore (NON ufficiali): `npm run lint:rules` (com
 | Regole `database.rules.json`: JSON valido + `npm run lint:rules` (63 espressioni, 0 metodi non supportati) | sì | sì | sì (lint NON ufficiale; il compilatore ufficiale resta da eseguire) | — |
 | Suite 48 test su **simulatore** | sì | sì (49/49 voci) | sì (49/49 voci, evidenza non ufficiale) | — |
 | Mutazioni di prova sulle regole (7) | sì | sì | 4 catturate + 3 ridondanti per difesa a strati (vedi report) | — |
-| Suite 48 test su **emulatore ufficiale** | sì | **no** | **non dichiarabile** | npm 403 |
-| `package-lock.json` | — | — | — | npm 403 (si genera con `npm install`) |
+| Suite 48 test (+marcatore) su **emulatore ufficiale** | sì | sì (utente, 10/12) | **sì: 49/49** (riferito dall'utente, log verificato dal terzo controllore; non eseguito da Claude) | — |
+| `package-lock.json` | — | sì (PC utente) | generato | **da allegare al repository** (non ricevuto) |
 | `npm run sdk` (SHA-384 SDK) | sì | no | non dichiarabile | rete |
 
 ## Dopo l'esecuzione
@@ -51,3 +51,8 @@ Compilare `REPORT_TEMPLATE.md` (comando, data, versioni, esito per test) e conse
 
 ## Dipendenze (da registrare; NESSUN aggiornamento forzato)
 `npm install` (Node 24.21, npm 11.19): `superstatic@9.2.0` non dichiara compatibilità con Node 24 (engines); 32 vulnerabilità segnalate (22 moderate, 9 alte, 1 critica); avvisi sugli script di installazione di `protobufjs` e `re2`. Sono dipendenze transitive di `firebase-tools` usate solo in locale (strumento di sviluppo, nessun codice nel runtime dell'app). **Non eseguire `npm audit fix --force`** (può cambiare versione di firebase-tools in modo incompatibile). Azioni: committare `package-lock.json`, conservare l'output di `npm audit` e `node -v` nel report, valutare la versione di Node (20/22 LTS sono quelle dichiaratamente compatibili) e un eventuale upgrade mirato di firebase-tools in una fase dedicata, dopo il collaudo.
+
+
+## Baseline F0 e riserve (10/12/2026)
+**Baseline**: regole + suite 49/49 + versioni (`@firebase/rules-unit-testing` 3.0.4, `firebase` 10.13.0, `firebase-tools` 13.29.1) congelate in `BASELINE_F0.json`; `npm run baseline` fallisce se un file cambia. La suite è di **regressione obbligatoria** in F1–F4: ogni modifica alle regole richiede motivazione, nuovi test negativi e nuovo collaudo ufficiale; nessun test si indebolisce. **Nessun aggiornamento forzato delle dipendenze.**
+**Riserve da preservare**: (1) analisi delle 32 vulnerabilità di `npm audit` (transitive di firebase-tools, solo locale); (2) compatibilità dichiarata delle dipendenze con Node 24 (`superstatic@9.2.0`); (3) script di installazione di `protobufjs`/`re2`; (4) archiviazione reale della chat = F2; (5) accoppiamento del contatore `removed` alle cancellazioni effettive; (6) protezione dei messaggi modificati dopo la conferma dell'hash di archiviazione; (7) coda offline persistente; (8) backup/ripristino senza recupero di autorizzazioni revocate; (9) collaudo Safari reale iPhone/iPad; (10) verifiche WCAG.

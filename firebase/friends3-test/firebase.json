@@ -1,0 +1,3 @@
+{
+  "database": { "rules": "../friends3-kit/database.rules.json" }
+}
