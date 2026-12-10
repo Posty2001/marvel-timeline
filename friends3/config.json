@@ -1,0 +1,9 @@
+{
+  "apiKey": "AIzaSyCkx2SiFTMWqx2jodm47dj5X9gBXi_eWTU",
+  "authDomain": "tva-friends-test.firebaseapp.com",
+  "databaseURL": "https://tva-friends-test-default-rtdb.europe-west1.firebasedatabase.app",
+  "projectId": "tva-friends-test",
+  "storageBucket": "tva-friends-test.firebasestorage.app",
+  "messagingSenderId": "1036213079494",
+  "appId": "1:1036213079494:web:5f4a6c48286c43311136c7"
+}

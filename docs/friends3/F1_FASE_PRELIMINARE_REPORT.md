@@ -27,3 +27,6 @@ Decisioni: nessun `npm audit fix --force`, nessun aggiornamento (firebase 13.x �
 - (a) **Superato**: config web pubblica ricevuta (apiKey, appId 1:1036213079494:web:…, messagingSenderId, storageBucket); `node firebase/friends3-test/verify-test-config.mjs` → exit 0. `config.test.json` e `.firebaserc` restano fuori da git. `measurementId` escluso; `storageBucket` presente ma Storage NON usato.
 - (d) **Superato**: regole pubblicate (incollate dall'utente) confrontate con `firebase/friends3-kit/database.rules.json`: uguaglianza semantica JSON verificata, hash canonico identico (`5666ed27…`). Il confronto prova il contenuto, non che il testo sia quello attivo ora nel database (evidenza fornita dall'utente).
 - (g) **Ancora aperto**: conferma piano Spark / nessuna fatturazione / nessun Analytics, da fornire dall'utente. F1 resta subordinata a questo controllo.
+
+## Aggiornamento 10/12 (post-autorizzazione)
+Piano Spark, assenza di fatturazione e di Analytics **confermati dall'utente** («confermo»). F1 avviata e consegnata in TEST: vedi `F1_REPORT.md`.

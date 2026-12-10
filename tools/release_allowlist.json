@@ -10,7 +10,8 @@
     "quiz/**",
     "quiz2/**",
     "miss-minutes/**",
-    "missioni2/**"
+    "missioni2/**",
+    "friends3/**"
   ],
   "exclude": [
     "**/tests/**",

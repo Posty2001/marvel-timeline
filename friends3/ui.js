@@ -1,0 +1,428 @@
+/* TVA FRIENDS 3.0 — F1 — interfaccia (SOLO TEST). Riproduce il prototipo F0 Final Polish per: account, identità/Tessera condivisa,
+   Nexus privato, invito, accettazione, uscita/blocco/riattivazione, stati di connessione. Chat, Attività, Rankings e Archivio sono F2–F4
+   e NON compaiono (nessuno slot vuoto). Solo textContent / nodi creati: nessun innerHTML da dati. */
+(function (W) {
+'use strict';
+var C = W.tvaF3Core, Net = W.tvaF3Net, D = W.document;
+var KEY = 'marvel-ultimate-timeline-friends3-nexus-v1';
+var root = null, S = null, mounted = false, unsubs = [], lastFocus = null;
+
+/* ---------- archivio locale (additivo; nessuna scrittura sulle chiavi preesistenti) ---------- */
+function lsGet(k) { try { return W.localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { W.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function isObj(o) { return o !== null && typeof o === 'object' && !Array.isArray(o); }
+function loadStore() {
+  var o = null; try { o = JSON.parse(lsGet(KEY) || 'null'); } catch (e) {}
+  var st = { v: 1, theme: 'dark', consent: {}, inv: {}, pend: null, link: null, cache: {} };
+  if (!isObj(o)) return st;
+  if (o.theme === 'light' || o.theme === 'auto' || o.theme === 'dark') st.theme = o.theme;
+  if (isObj(o.consent)) Object.keys(o.consent).slice(0, 8).forEach(function (p) { if (/^n[0-9a-z]{12}$/.test(p)) st.consent[p] = C.sanitizeConsent(o.consent[p]); });
+  if (isObj(o.inv)) Object.keys(o.inv).slice(0, 8).forEach(function (p) { var i = o.inv[p]; if (/^n[0-9a-z]{12}$/.test(p) && isObj(i) && typeof i.text === 'string' && /^[0-9a-f]{64}$/.test(i.h || '') && +i.exp > 0) st.inv[p] = { text: i.text.slice(0, 40), h: i.h, exp: +i.exp }; });
+  if (isObj(o.pend) && /^n[0-9a-z]{12}$/.test(o.pend.pid || '') && /^[0-9a-f]{64}$/.test(o.pend.h || '')) st.pend = { pid: o.pend.pid, h: o.pend.h, ts: +o.pend.ts || 0 };
+  if (isObj(o.link) && typeof o.link.uid === 'string' && /^v[a-z0-9]{8,12}$/.test(o.link.vid || '')) st.link = { uid: o.link.uid.slice(0, 128), vid: o.link.vid, tid: /^VAR-[0-9]{6}$/.test(o.link.tid || '') ? o.link.tid : '', at: +o.link.at || 0 };
+  if (isObj(o.cache)) Object.keys(o.cache).slice(0, 8).forEach(function (p) { if (isObj(o.cache[p]) && typeof o.cache[p].pn === 'string') st.cache[p] = { pn: C.cut(o.cache[p].pn, 20) }; });
+  return st;
+}
+function saveStore() { lsSet(KEY, JSON.stringify(S.store)); }
+
+/* ---------- DOM ---------- */
+function h(tag, a, kids) {
+  var e = D.createElement(tag); a = a || {};
+  Object.keys(a).forEach(function (k) {
+    var v = a[k]; if (v === false || v == null) return;
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k.slice(0, 2) === 'on' && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  });
+  (kids || []).forEach(function (c) { if (c == null || c === false) return; e.appendChild(typeof c === 'string' ? D.createTextNode(c) : c); });
+  return e;
+}
+var NS = 'http://www.w3.org/2000/svg';
+function ic(n) { var s = D.createElementNS(NS, 'svg'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); var u = D.createElementNS(NS, 'use'); u.setAttribute('href', '#f3i-' + n); s.appendChild(u); return s; }
+function chip(cls, text, icon) { return h('span', { class: 'chip ' + (cls || '') }, [icon ? ic(icon) : null, text]); }
+function btn(cls, label, fn, o) { o = o || {}; var b = h('button', { class: 'btn ' + cls, type: 'button', disabled: o.disabled ? true : false, 'aria-label': o.aria }, [o.icon ? ic(o.icon) : null, label]); if (fn) b.addEventListener('click', fn); return b; }
+function initial(n) { n = String(n || '?').trim(); return (n.charAt(0) || '?').toUpperCase(); }
+function av(name, partner, big) { return h('span', { class: 'f3av' + (partner ? ' b' : '') + (big ? ' lg' : ''), 'aria-hidden': 'true', text: initial(name) }); }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function remain(exp) { var ms = exp - Net.serverNow(); if (ms <= 0) return null; var m = Math.floor(ms / 60000); return Math.floor(m / 60) + ' h ' + pad(m % 60) + ' min'; }
+function toast(t) { var old = root.querySelector('.toast'); if (old) old.remove(); var e = h('div', { class: 'toast', role: 'status', text: t }); root.appendChild(e); setTimeout(function () { try { e.remove(); } catch (x) {} }, 4200); }
+
+function dlg(title, kids, actions) {
+  return new Promise(function (res) {
+    var prev = D.activeElement, wrap = h('div', { class: 'f3dlg', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
+    function done(v) { wrap.remove(); root.removeEventListener('keydown', key, true); try { if (prev && prev.focus) prev.focus(); } catch (e) {} res(v); }
+    function key(e) { if (e.key === 'Escape') { e.stopPropagation(); done(false); } }
+    var box = h('div', {}, [h('h3', { text: title })].concat(kids || []).concat([h('div', { class: 'row wrap', style: 'margin-top:14px;justify-content:flex-end' }, actions(done))]));
+    wrap.appendChild(box); root.appendChild(wrap); root.addEventListener('keydown', key, true);
+    var f = box.querySelector('button'); if (f) f.focus();
+  });
+}
+function confirmDlg(title, text, ok, danger, bullets) {
+  var kids = [h('p', { class: 'small', style: 'margin:0 0 6px', text: text })];
+  if (bullets) kids.push(h('ul', { class: 'small mute', style: 'margin:0;padding-left:18px' }, bullets.map(function (b) { return h('li', { text: b }); })));
+  return dlg(title, kids, function (done) { return [btn('g', 'Annulla', function () { done(false); }), btn(danger ? 'd' : 'p', ok, function () { done(true); })]; });
+}
+
+/* ---------- sorgente: la Tessera è l'UNICA fonte (nessun secondo profilo) ---------- */
+function readSource() {
+  var b = W.tvaFriends && W.tvaFriends.bridge, p = null, idt = null, pub = null;
+  try { p = b ? b.profile() : null; } catch (e) {}
+  try { idt = W.tvaIdentity && W.tvaIdentity.get ? W.tvaIdentity.get() : null; } catch (e) {}
+  try { pub = W.tvaT2 && W.tvaT2.publicIdentity ? W.tvaT2.publicIdentity() : null; } catch (e) {}
+  if (!p || !p.name) return { ready: !!p, src: null, vid: p ? p.vid : '', tid: p ? p.tid : '', t2: !!pub };
+  var emb = p.emx >= 0 ? 'x' + p.emx : 'l' + (p.emblem | 0);
+  var src = { nome: p.name, avatar: emb, emblema: emb, tid: pub && pub.varId ? pub.varId : '', motto: idt && idt.motto ? idt.motto : '',
+    origine: pub ? [pub.universoOrigine, pub.luogoOrigine].filter(Boolean).join(' · ') : '', preferenze: pub ? [pub.universoPreferito, pub.personaggioPreferito].filter(Boolean).join(' · ') : '',
+    rango: pub && pub.rango ? pub.rango : '', livello: pub && typeof pub.livello === 'number' ? pub.livello : null, titolo: pub && pub.titoloPersonale ? pub.titoloPersonale : '' };
+  return { ready: true, src: src, vid: p.vid, tid: p.tid, t2: !!pub };
+}
+
+/* ---------- stato ---------- */
+function newState() {
+  return { store: loadStore(), user: null, screen: 'boot', stack: [], pairs: null, pid: null, nx: null, view: null, busy: false, err: '', info: '', conn: 'ok',
+    authTab: 'login', email: '', rulesOld: false, tick: 0, pubBusy: false, lastPubKey: '' };
+}
+function go(screen, push) { if (push !== false && S.screen && S.screen !== 'boot' && S.screen !== screen) S.stack.push(S.screen); S.screen = screen; S.err = ''; S.info = ''; render(true); }
+function back() { S.screen = S.stack.pop() || 'insieme'; S.err = ''; S.info = ''; render(true); }
+function home() { S.stack = []; S.screen = rootFor(); S.err = ''; render(true); }
+function rootFor() { if (!S.user) return 'auth'; if (!S.user.verified) return 'verify'; return 'insieme'; }
+function theme(t) { S.store.theme = t; saveStore(); root.setAttribute('data-t', t); render(); }
+function run(fn, okMsg) {
+  if (S.busy) return Promise.resolve(); S.busy = true; S.err = ''; S.info = ''; render();
+  return Promise.resolve().then(fn).then(function (r) { S.busy = false; if (okMsg) S.info = okMsg; render(); return r; }, function (e) { S.busy = false; S.err = C.errText(e); if (e && e.code === 'f3/timeout') S.err = 'Nessuna conferma dal server. Controlla lo stato qui sotto prima di riprovare.'; render(); });
+}
+
+/* ---------- ciclo di vita: account → Nexus ---------- */
+function stop() { unsubs.forEach(function (f) { try { f(); } catch (e) {} }); unsubs = []; }
+function onUser(u) {
+  stop(); S.user = u; S.pairs = null; S.pid = null; S.nx = null; S.view = null;
+  if (!u) { S.screen = 'auth'; S.stack = []; render(true); return; }
+  if (!u.verified) { S.screen = 'verify'; S.stack = []; render(true); return; }
+  if (S.screen === 'auth' || S.screen === 'verify' || S.screen === 'boot') S.screen = 'insieme';
+  startData(); render(true);
+}
+function startData() {
+  unsubs.push(Net.nexus.watchPairs(S.user.uid, function (list, e) {
+    if (!list) { S.err = C.errText(e); render(); return; }
+    S.pairs = list; var pid = list.length ? list[0].pid : null;
+    if (pid !== S.pid) { watchNx(pid); }
+    render();
+  }));
+  startPoll();
+}
+var pollT = 0;
+function startPoll() {                          /* l'invitato scopre la conferma provando a leggere meta; ogni 5 s finché è in attesa */
+  clearInterval(pollT);
+  pollT = setInterval(function () {
+    S.tick++; if (S.screen === 'insieme' && S.view && S.view.kind === 'solo' && S.store.inv[S.pid]) render();
+    var p = S.store.pend; if (!p || !S.user || !S.user.verified || !Net.online()) return;
+    Net.nexus.probeMember(p.pid).then(function (ok) { if (!ok) return; return Net.nexus.linkUserPair(S.user.uid, p.pid).then(function () { S.store.pend = null; saveStore(); toast('Legame creato.'); }, function () {}); });
+  }, 5000);
+}
+function watchNx(pid) {
+  S.pid = pid; S.nx = null; S.view = null; if (!pid) return;
+  unsubs.push(Net.nexus.watchNexus(pid, S.user.uid, function (snap) { S.nx = snap; S.rulesOld = snap.errors && (snap.errors.join === 'PERMISSION_DENIED' && snap.meta && snap.meta.createdBy === S.user.uid && snap.meta.state === 'active' && !snap.meta.partner); S.view = C.nexusView(snap); afterNx(); render(); }));
+}
+function myConsent() { return C.sanitizeConsent(S.store.consent[S.pid]); }
+function afterNx() {
+  var v = S.view, pid = S.pid; if (!v || !pid) return;
+  if (v.partner && S.nx && S.nx.cards && S.nx.cards[v.partner] && S.nx.cards[v.partner].n) { var c = S.store.cache[pid]; if (!c || c.pn !== S.nx.cards[v.partner].n) { S.store.cache[pid] = { pn: C.cut(S.nx.cards[v.partner].n, 20) }; saveStore(); } }
+  if (v.kind === 'closed' && myConsent().minimal) { S.store.consent[pid] = C.sanitizeConsent(null); saveStore(); }          /* nuova condivisione solo con nuovo consenso esplicito */
+  if (v.kind === 'active' && !v.blockedByMe && !v.blockedByPartner) reconcile();
+  if (v.kind === 'solo' && S.store.inv[pid] && !remain(S.store.inv[pid].exp)) { delete S.store.inv[pid]; saveStore(); }
+}
+function cardKey(c) { var o = {}, k; Object.keys(c || {}).sort().forEach(function (x) { if (x !== 'rev') o[x] = c[x]; }); return JSON.stringify(o); }
+/* allinea la card nel cloud al consenso locale: pubblica solo ciò che è consentito; ritira il resto (anche una card rimasta da un legame precedente) */
+function reconcile() {
+  if (S.pubBusy || !S.user || !S.pid || !Net.online()) return;
+  var lk = S.store.link, so = readSource(); if (lk && so.vid && lk.vid !== so.vid) return;                   /* identità locale cambiata: nessuna pubblicazione */
+  var cur = S.nx && S.nx.cards ? S.nx.cards[S.user.uid] : null, want = so.src ? C.buildCard(so.src, myConsent(), ((cur && cur.rev) | 0) + 1) : null;
+  var key = want ? cardKey(want) : 'none:' + !!cur;
+  if (want && cur && cardKey(cur) === cardKey(want)) return;
+  if (!want && !cur) return;
+  if (S.lastPubKey === key + '|' + (cur ? cur.rev : 0)) return;
+  S.lastPubKey = key + '|' + (cur ? cur.rev : 0); S.pubBusy = true;
+  var p = want ? Net.nexus.publishCard(S.pid, S.user.uid, want) : Net.nexus.removeCard(S.pid, S.user.uid);
+  p.then(function () { S.pubBusy = false; }, function (e) { S.pubBusy = false; if (e && /PERMISSION_DENIED/.test(String(e.code))) { S.rulesOld = true; S.err = C.errText({ code: 'f3/rules-old' }); } render(); });
+}
+
+/* ---------- azioni ---------- */
+var A = {
+  login: function () { var f = root.querySelector('#f3e'), g = root.querySelector('#f3p'); S.email = f.value; return run(function () { return Net.auth.login(f.value, g.value); }); },
+  register: function () {
+    var f = root.querySelector('#f3e'), g = root.querySelector('#f3p'), g2 = root.querySelector('#f3p2'); S.email = f.value;
+    if (g.value !== g2.value) { S.err = 'Le due password non coincidono.'; render(); return; }
+    return run(function () { return Net.auth.register(f.value, g.value); });
+  },
+  reset: function () { var f = root.querySelector('#f3e'); S.email = f.value; return run(function () { return Net.auth.reset(f.value); }, 'Se l’indirizzo è registrato, riceverai un’e-mail con il link per scegliere una nuova password.'); },
+  resend: function () { return run(function () { return Net.auth.resend(); }, 'E-mail di verifica inviata. Controlla anche la cartella dello spam.'); },
+  verified: function () { return run(function () { return Net.auth.refreshVerified().then(function (v) { if (!v) { S.info = 'L’e-mail non risulta ancora verificata: apri il link ricevuto, poi riprova.'; return; } S.user = Object.assign({}, S.user, { verified: true }); onUser(S.user); }); }); },
+  logout: function () { return confirmDlg('Disconnettersi?', 'Esci dal tuo account Friends su questo dispositivo. Tessera, Variante e dati locali non vengono toccati.', 'Disconnetti', false).then(function (ok) { if (!ok) return; clearInterval(pollT); Net.auth.logout().then(function () { S.stack = []; }); }); },
+  linkId: function () {
+    var so = readSource(); if (!so.ready || !so.vid) { S.err = 'Tessera non disponibile.'; render(); return; }
+    S.store.link = { uid: S.user.uid, vid: so.vid, tid: /^VAR-[0-9]{6}$/.test(so.tid || '') ? so.tid : '', at: Date.now() }; saveStore(); S.info = 'Account collegato alla tua Tessera.'; render();
+  },
+  unlink: function () { return confirmDlg('Scollegare questo dispositivo?', 'Viene rimosso solo il collegamento locale tra l’account e la Tessera. Il Nexus nel cloud e la tua Tessera non vengono modificati.', 'Scollega', true).then(function (ok) { if (!ok) return; S.store.link = null; saveStore(); render(); }); },
+  create: function () { return run(function () { return Net.nexus.create(S.user.uid).then(function (pid) { return Net.nexus.invite(S.user.uid, pid).then(function (inv) { S.store.inv[pid] = { text: inv.text, h: inv.h, exp: inv.exp }; saveStore(); }); }); }, 'Nexus creato. Condividi il codice con la persona che vuoi invitare.'); },
+  newInvite: function () { return run(function () { return Net.nexus.invite(S.user.uid, S.pid).then(function (inv) { S.store.inv[S.pid] = { text: inv.text, h: inv.h, exp: inv.exp }; saveStore(); }); }, 'Nuovo codice generato (valido 24 ore, monouso).'); },
+  revoke: function () { var i = S.store.inv[S.pid]; if (!i) return; return confirmDlg('Revocare il codice?', 'Il codice smetterà di funzionare subito. Potrai generarne uno nuovo.', 'Revoca', true).then(function (ok) { if (!ok) return; return run(function () { return Net.nexus.revoke(i.h).then(function () { delete S.store.inv[S.pid]; saveStore(); }); }, 'Codice revocato.'); }); },
+  copy: function (text) { try { W.navigator.clipboard.writeText(text).then(function () { toast('Codice copiato'); }, function () { toast('Copia non riuscita: selezionalo e copialo a mano.'); }); } catch (e) { toast('Copia non riuscita: selezionalo e copialo a mano.'); } },
+  accept: function () {
+    var f = root.querySelector('#f3t'); var txt = f.value;
+    return run(function () { return Net.nexus.accept(S.user.uid, txt).then(function (r) { S.store.pend = { pid: r.pid, h: r.h, ts: r.ts }; saveStore(); S.screen = 'insieme'; S.stack = []; }); }, 'Richiesta inviata. Il creatore del Nexus deve ora confermare: lo scoprirai qui.');
+  },
+  cancelPend: function () { S.store.pend = null; saveStore(); render(); },
+  confirmJoin: function (p) {
+    return confirmDlg('Creare il legame?', 'Confermi che questa richiesta arriva dalla persona che hai invitato. Il legame avrà due soli membri e il codice non potrà più essere usato.', 'Conferma e crea il legame', false, ['Richiesta ricevuta ' + new Date(p.ts).toLocaleString('it-IT'), 'Non è possibile aggiungere un terzo membro']).then(function (ok) {
+      if (!ok) return; return run(function () { return Net.nexus.confirm(S.pid, p.uid, p.h).then(function () { delete S.store.inv[S.pid]; saveStore(); }); }, 'Legame creato.');
+    });
+  },
+  close: function () {
+    var v = S.view; if (!v) return;
+    return confirmDlg('Uscire dal Nexus?', 'Il legame viene chiuso. Non è definitivo.', 'Esci dal Nexus', true, ['Gli accessi cloud di entrambi vengono revocati subito', 'Nessun nuovo contenuto condiviso', 'Si può riattivare solo con il consenso esplicito di entrambi']).then(function (ok) {
+      if (!ok) return;
+      return run(function () {
+        var cur = S.nx && S.nx.cards && S.nx.cards[S.user.uid], pre = cur ? Net.nexus.removeCard(S.pid, S.user.uid).catch(function () {}) : Promise.resolve();
+        return pre.then(function () { S.store.consent[S.pid] = C.sanitizeConsent(null); saveStore(); return Net.nexus.close(S.pid, v.rev); });
+      }, 'Legame chiuso.');
+    });
+  },
+  consent: function () { return run(function () { return Net.nexus.consent(S.pid, S.user.uid, S.view.rev); }, 'Consenso registrato. Il legame si riattiva quando lo conferma anche l’altra persona.'); },
+  withdraw: function () { return run(function () { return Net.nexus.withdraw(S.pid, S.user.uid); }, 'Consenso ritirato.'); },
+  reopen: function () { return confirmDlg('Riattivare il Nexus?', 'Entrambi avete dato il consenso: il legame torna attivo con una nuova autorizzazione. Nessun dato viene condiviso finché non lo decidi di nuovo nella tua Tessera.', 'Riattiva', false).then(function (ok) { if (ok) return run(function () { return Net.nexus.reopen(S.pid, S.view.rev); }, 'Legame riattivato.'); }); },
+  block: function () { return confirmDlg('Bloccare ' + pname() + '?', 'Impedisce qualsiasi contatto e qualsiasi riattivazione finché il blocco è attivo.', 'Blocca', true, ['Puoi sbloccare in ogni momento', 'Non cancella nulla']).then(function (ok) { if (ok) return run(function () { return Net.nexus.block(S.pid, S.user.uid); }, 'Persona bloccata.'); }); },
+  unblock: function () { return run(function () { return Net.nexus.unblock(S.pid, S.user.uid); }, 'Persona sbloccata.'); },
+  toggle: function (id) {
+    var c = myConsent(); if (id === 'minimal') { c.minimal = !c.minimal; if (!c.minimal) c.fields = {}; } else { if (!c.minimal) return; if (c.fields[id]) delete c.fields[id]; else c.fields[id] = true; }
+    S.store.consent[S.pid] = c; saveStore(); S.lastPubKey = ''; render(); reconcile();
+  }
+};
+function pname() { var c = S.nx && S.nx.cards && S.view && S.view.partner ? S.nx.cards[S.view.partner] : null; return (c && c.n) || (S.store.cache[S.pid] && S.store.cache[S.pid].pn) || 'l’altra persona'; }
+
+/* ---------- viste ---------- */
+function field(id, label, type, ph, extra) { return [h('label', { class: 'f3l', for: id, text: label }), h('input', Object.assign({ class: 'f3in', id: id, type: type, placeholder: ph || '', autocomplete: type === 'password' ? 'current-password' : (type === 'email' ? 'email' : 'off'), autocapitalize: 'none', spellcheck: 'false' }, extra || {}))]; }
+function msgs() { return [S.err ? h('div', { class: 'f3err', role: 'alert', text: S.err }) : null, S.info ? h('div', { class: 'f3ok', role: 'status', text: S.info }) : null]; }
+function submitOnEnter(root_, fn) { root_.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); fn(); } }); }
+
+function vAuth() {
+  var reg = S.authTab === 'register', box = h('div', { class: 'card' });
+  var tabs = h('div', { class: 'tabs2', role: 'tablist' }, [['login', 'Accedi'], ['register', 'Registrati']].map(function (t) { return h('button', { type: 'button', role: 'tab', 'aria-selected': S.authTab === t[0] ? 'true' : 'false', text: t[1], onclick: function () { S.authTab = t[0]; S.err = ''; S.info = ''; render(true); } }); }));
+  var kids = [tabs, h('p', { class: 'small mute', style: 'margin:12px 0 0', text: reg ? 'Crea l’account per usare Friends. Ti invieremo un’e-mail di verifica: senza verifica non puoi creare né accettare inviti.' : 'Accedi con l’e-mail del tuo account Friends. Il resto dell’app funziona anche senza accesso.' })];
+  kids = kids.concat(field('f3e', 'E-mail', 'email', 'nome@esempio.it', { value: S.email || '' }));
+  kids = kids.concat(field('f3p', 'Password', 'password', reg ? 'almeno 8 caratteri' : '', { autocomplete: reg ? 'new-password' : 'current-password' }));
+  if (reg) kids = kids.concat(field('f3p2', 'Ripeti la password', 'password', '', { autocomplete: 'new-password' }));
+  kids = kids.concat(msgs());
+  kids.push(h('div', { class: 'stack', style: 'margin-top:14px' }, [btn('p w', reg ? 'Crea account' : 'Accedi', reg ? A.register : A.login, { disabled: S.busy }), !reg ? btn('g w', 'Password dimenticata', function () { go('reset'); }) : null]));
+  kids.forEach(function (k) { if (k) box.appendChild(k); }); submitOnEnter(box, reg ? A.register : A.login);
+  return { t: 'Friends', s: 'Accedi o crea il tuo account', root: true, b: [intro(), box] };
+}
+function intro() { return h('div', { class: 'card flat ctr' }, [h('h3', { text: 'Il tuo Nexus privato' }), h('p', { class: 'small mute', style: 'margin:6px 0 0', text: 'Un legame tra due sole persone. Nessuna directory, nessun profilo pubblico: ciò che condividi lo decidi tu, campo per campo.' })]); }
+function vReset() {
+  var box = h('div', { class: 'card' }, [h('p', { class: 'small mute', style: 'margin:0', text: 'Inserisci l’e-mail dell’account: ti invieremo un link per scegliere una nuova password.' })]);
+  field('f3e', 'E-mail', 'email', 'nome@esempio.it', { value: S.email || '' }).forEach(function (k) { box.appendChild(k); }); msgs().forEach(function (k) { if (k) box.appendChild(k); });
+  box.appendChild(h('div', { class: 'stack', style: 'margin-top:14px' }, [btn('p w', 'Invia il link', A.reset, { disabled: S.busy })])); submitOnEnter(box, A.reset);
+  return { t: 'Recupero password', s: 'Nessuna modifica alla Tessera', up: 'auth', b: [box] };
+}
+function vVerify() {
+  var u = S.user;
+  return { t: 'Verifica l’e-mail', s: 'Ultimo passo', root: true, b: [h('div', { class: 'card' }, [
+    h('div', { class: 'steps' }, [h('i', { class: 'on' }), h('i', { class: 'on' }), h('i')]),
+    h('div', { class: 'tl', style: 'margin-top:12px' }, [
+      h('div', { class: 'ok' }, [h('b', { text: '1. Account creato' }), h('div', { class: 'small mute', text: u.email })]),
+      h('div', {}, [h('b', { text: '2. Apri il link nell’e-mail' }), h('div', { class: 'small mute', text: 'Controlla anche lo spam. Il link va aperto dal browser.' })]),
+      h('div', {}, [h('b', { text: '3. Torna qui e conferma' }), h('div', { class: 'small mute', text: 'Serve per creare un Nexus o accettare un invito.' })])]),
+    msgs()[0], msgs()[1],
+    h('div', { class: 'stack', style: 'margin-top:12px' }, [btn('p w', 'Ho verificato', A.verified, { disabled: S.busy, icon: 'check' }), btn('w', 'Reinvia l’e-mail', A.resend, { disabled: S.busy }), btn('g w', 'Usa un altro account', A.logout)])])] };
+}
+
+function identityLine() {
+  var so = readSource(), lk = S.store.link, st = 'none';
+  if (lk) st = lk.uid !== S.user.uid ? 'foreign' : (so.vid && lk.vid !== so.vid ? 'changed' : 'ok');
+  return { so: so, lk: lk, st: st };
+}
+function vInsieme() {
+  var v = S.view, body = [], id = identityLine();
+  if (id.st === 'none') body.push(linkCard(id)); else if (id.st !== 'ok') body.push(linkCard(id));
+  if (S.pairs === null) return { t: 'Insieme', s: 'Caricamento…', nav: 'insieme', root: true, b: [h('div', { class: 'card flat ctr small mute', text: 'Caricamento del Nexus…' })] };
+  var pend = S.store.pend;
+  if (!v && pend) body.push(pendCard(pend));
+  else if (!v) body.push(noNexus());
+  else if (v.kind === 'solo') body.push(soloCard(v));
+  else if (v.kind === 'active') body.push(activeCard(v));
+  else if (v.kind === 'closed') body.push(closedCard(v));
+  return { t: 'Insieme', s: v && v.kind === 'active' ? 'Il tuo Nexus' : 'Nexus privato', nav: 'insieme', root: true, b: body };
+}
+function linkCard(id) {
+  var so = id.so, t = { none: ['Collega l’account alla tua Tessera', 'L’identità resta una sola: Friends legge nome, codice VAR-ID e Variante dalla tua Tessera e non crea un secondo profilo.'], foreign: ['Dispositivo collegato a un altro account', 'Questo dispositivo è collegato a un altro account Friends. Non viene condiviso nulla finché non scolleghi o accedi con l’account giusto.'], changed: ['La Tessera su questo dispositivo è cambiata', 'L’ID Variante locale è diverso da quello collegato all’account (nuovo dispositivo o backup). Nessuna condivisione finché non scegli.'] }[id.st];
+  var kids = [h('div', { class: 'row' }, [h('span', { class: 'gold' }, [ic('link')]), h('div', { class: 'sp' }, [h('b', { text: t[0] }), h('div', { class: 'small mute', text: t[1] })])])];
+  if (id.st === 'none' && so.src) kids.push(h('div', { class: 'small', style: 'margin-top:8px', text: 'Variante: ' + so.src.nome + (so.tid ? ' · ' + so.tid : '') }));
+  if (id.st === 'none' || id.st === 'changed') kids.push(h('div', { class: 'stack', style: 'margin-top:10px' }, [btn('p w', id.st === 'none' ? 'Collega' : 'Ricollega a questa Tessera', A.linkId, { disabled: !so.src }), id.st === 'changed' ? btn('g w', 'Scollega', A.unlink) : null]));
+  else kids.push(h('div', { class: 'stack', style: 'margin-top:10px' }, [btn('g w', 'Scollega questo dispositivo', A.unlink)]));
+  return h('div', { class: 'card' }, kids);
+}
+function noNexus() {
+  return h('div', { class: 'stack' }, [
+    h('div', { class: 'card empty' }, [bond(false), h('h3', { text: 'Nessun Nexus' }), h('p', { class: 'small mute', text: 'Crea un legame privato per due, oppure accetta l’invito che hai ricevuto.' })]),
+    h('div', { class: 'dual' }, [btn('p w', 'Crea il tuo Nexus', A.create, { disabled: S.busy, icon: 'plus' }), btn('w', 'Ho un invito', function () { go('accetta'); }, { icon: 'link' })]), msgs()[0], msgs()[1]]);
+}
+function pendCard(p) {
+  return h('div', { class: 'card' }, [h('div', { class: 'steps' }, [h('i', { class: 'on' }), h('i', { class: 'on' }), h('i')]), h('div', { class: 'tl', style: 'margin-top:12px' }, [
+    h('div', { class: 'ok' }, [h('b', { text: '1. Invito accettato' }), h('div', { class: 'small mute', text: 'La tua richiesta è stata inviata.' })]),
+    h('div', {}, [h('b', { text: '2. In attesa del creatore' }), h('div', { class: 'small mute', text: 'Deve confermare per creare il legame. Questa schermata si aggiorna da sola.' })]),
+    h('div', {}, [h('b', { text: '3. Legame creato' }), h('div', { class: 'small mute', text: 'Solo allora potrai condividere la tua Tessera.' })])]),
+    h('div', { class: 'stack', style: 'margin-top:12px' }, [btn('g w', 'Annulla la richiesta', A.cancelPend)])]);
+}
+function soloCard(v) {
+  var i = S.store.inv[S.pid], rem = i ? remain(i.exp) : null, kids = [];
+  kids.push(h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Codice invito' }),
+    i && rem ? h('div', { class: 'code', style: 'margin-top:8px;font-size:1.05rem;letter-spacing:.08em;word-break:break-all', 'aria-label': 'Codice invito', text: i.text }) : h('p', { class: 'small mute', style: 'margin:8px 0 0', text: i ? 'Il codice è scaduto.' : 'Nessun codice attivo. Generane uno per invitare una persona.' }),
+    i && rem ? h('div', { class: 'row wrap', style: 'margin-top:10px;justify-content:center' }, [chip('am', 'Scade tra ' + rem, 'clock'), chip('', 'Monouso', 'lock'), chip('', '2 membri al massimo', 'user')]) : null,
+    h('div', { class: 'stack', style: 'margin-top:12px' }, [
+      i && rem ? btn('p w', 'Copia il codice', function () { A.copy(i.text); }, { icon: 'share' }) : null,
+      btn(i && rem ? 'w' : 'p w', i && rem ? 'Genera un nuovo codice' : 'Genera il codice', A.newInvite, { disabled: S.busy, icon: 'refresh' }),
+      i && rem ? btn('g w', 'Revoca il codice', A.revoke, { disabled: S.busy }) : null]),
+    h('p', { class: 'small mute', style: 'margin:10px 0 0', text: 'Invia il codice con un canale privato. Chi lo riceve lo inserisce in «Ho un invito»; tu confermi la richiesta qui sotto.' })]));
+  kids.push(h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Richieste' })].concat(
+    S.rulesOld ? [h('p', { class: 'small', style: 'margin:8px 0 0', text: C.errText({ code: 'f3/rules-old' }) })] :
+    v.pending.length ? v.pending.map(function (p, n) { return h('div', { class: 'fld' }, [h('span', { class: 'f3av', 'aria-hidden': 'true', text: '?' }), h('div', { class: 'sp' }, [h('b', { text: 'Richiesta ' + (n + 1) }), h('div', { class: 'small mute', text: 'Ricevuta il ' + new Date(p.ts).toLocaleString('it-IT') })]), btn('p sm', 'Conferma', function () { A.confirmJoin(p); }, { disabled: S.busy })]); })
+      : [h('p', { class: 'small mute', style: 'margin:8px 0 0', text: 'Nessuna richiesta. Quando la persona inserisce il codice, la vedrai qui.' })])));
+  kids.push(msgs()[0], msgs()[1]);
+  return h('div', { class: 'stack' }, kids);
+}
+function bond(on) {
+  var s = D.createElementNS(NS, 'svg'); s.setAttribute('class', 'bondsvg'); s.setAttribute('viewBox', '0 0 120 96'); s.setAttribute('width', '120'); s.setAttribute('height', '96'); s.setAttribute('aria-hidden', 'true');
+  function el(n, a) { var e = D.createElementNS(NS, n); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); s.appendChild(e); return e; }
+  el('circle', { cx: 38, cy: 48, r: 26, fill: 'none', stroke: 'var(--gold)', 'stroke-width': 2.4, opacity: on ? 1 : .55 });
+  el('circle', { cx: 82, cy: 48, r: 26, fill: 'none', stroke: '#8fcdf0', 'stroke-width': 2.4, opacity: on ? 1 : .55, 'stroke-dasharray': on ? '' : '4 5' });
+  if (on) el('path', { d: 'M60 27.5a26 26 0 0 1 0 41', fill: 'none', stroke: 'var(--amb)', 'stroke-width': 3, 'stroke-linecap': 'round' });
+  return s;
+}
+function activeCard(v) {
+  var me = readSource(), myName = me.src ? me.src.nome : 'Tu', pn = pname(), cards = S.nx.cards || {}, pc = cards[v.partner], mine = cards[S.user.uid];
+  var hero = h('div', { class: 'hero' }, [h('div', { class: 'ids' }, [
+    h('div', { class: 'idc' }, [av(myName, false, true), h('div', { class: 'name', text: myName }), h('div', { class: 'ttlz', text: mine && mine.ti ? mine.ti : 'Tu' })]),
+    h('div', { class: 'bondmid' }, [bond(true)]),
+    h('div', { class: 'idc' }, [av(pn, true, true), h('div', { class: 'name', text: pn }), h('div', { class: 'ttlz', text: pc && pc.ti ? pc.ti : (pc ? 'Partner' : 'In attesa della sua Tessera') })])]),
+    h('div', { class: 'herofoot' }, [chip('ok', 'Legame attivo', 'check'), chip('', '2 membri', 'user'), v.blockedByMe ? chip('bad', 'Hai bloccato ' + pn, 'ban') : null, v.blockedByPartner ? chip('bad', 'Sei stato bloccato', 'ban') : null])]);
+  var tiles = h('div', { class: 'dual' }, [tile('Le Tessere', 'Cosa condividi e cosa vedi', 'user', function () { go('tessere'); }), tile('Il legame', 'Uscita, blocco, riattivazione', 'link', function () { go('legame'); })]);
+  var note = h('div', { class: 'card flat small mute', text: 'Chat, Attività, Rankings e Archivio arriveranno nelle prossime fasi di Friends 3.0.' });
+  return h('div', { class: 'stack' }, [hero, v.blockedByMe || v.blockedByPartner ? h('div', { class: 'card small', text: v.blockedByMe ? 'Finché il blocco è attivo non si condivide nulla e il legame non si può riattivare.' : 'Il legame è sospeso: l’altra persona ha attivato un blocco.' }) : tiles, note, msgs()[0], msgs()[1]]);
+}
+function tile(t, d, icon, fn) { var b = h('button', { class: 'card', type: 'button', style: 'text-align:left;display:flex;gap:12px;align-items:center;width:100%' }, [h('span', { class: 'gold' }, [ic(icon)]), h('span', { class: 'sp' }, [h('b', { text: t, style: 'display:block' }), h('span', { class: 'small mute', text: d })])]); b.addEventListener('click', fn); return b; }
+function closedCard(v) {
+  var pn = pname(), steps = [['Il tuo consenso', v.myConsent], ['Il consenso di ' + pn, v.partnerConsent]];
+  var kids = [h('div', { class: 'card' }, [h('div', { class: 'row' }, [chip('am', 'Legame chiuso', 'out'), h('span', { class: 'sp small mute', text: 'Accessi cloud revocati. Nulla viene condiviso.' })])]),
+    h('div', { class: 'card' }, [h('h3', { text: 'Riattiva il Nexus' }), h('p', { class: 'small mute', style: 'margin:6px 0 10px', text: 'Si riattiva tra le stesse due identità, solo con il consenso esplicito di entrambi.' }),
+      h('div', { class: 'tl' }, steps.map(function (s) { return h('div', { class: s[1] ? 'ok' : '' }, [h('b', { text: s[0] }), h('div', { class: 'small mute', text: s[1] ? 'Dato' : 'Non ancora' })]); })),
+      h('div', { class: 'stack', style: 'margin-top:10px' }, [
+        v.canReopen ? btn('p w', 'Riattiva il legame', A.reopen, { disabled: S.busy, icon: 'refresh' }) : (v.myConsent ? btn('w', 'Ritira il mio consenso', A.withdraw, { disabled: S.busy }) : btn('p w', 'Dò il mio consenso', A.consent, { disabled: S.busy || !v.canConsent })),
+        !v.canConsent ? h('div', { class: 'small mute', text: 'Con un blocco attivo la riattivazione non è possibile.' }) : null,
+        v.blockedByMe ? btn('w', 'Sblocca ' + pn, A.unblock, { disabled: S.busy, icon: 'shield' }) : btn('w d', 'Blocca ' + pn, A.block, { disabled: S.busy, icon: 'ban' })])]), msgs()[0], msgs()[1]];
+  return h('div', { class: 'stack' }, kids);
+}
+
+function vTessere() {
+  var v = S.view, so = readSource();
+  if (!v || v.kind !== 'active') return { t: 'Le Tessere', s: 'Disponibile con un legame attivo', up: 'insieme', nav: 'tessere', b: [h('div', { class: 'card flat ctr small mute', text: 'Le Tessere si condividono quando il Nexus ha due membri.' })] };
+  var c = myConsent(), blocked = v.blockedByMe || v.blockedByPartner, states = C.fieldStates(so.src, c, {}), pc = S.nx.cards ? S.nx.cards[v.partner] : null, pn = pname();
+  function sw(id, label, on, dis, hint) {
+    var t = h('button', { class: 'tg', type: 'button', role: 'switch', 'aria-checked': on ? 'true' : 'false', 'aria-label': label, disabled: dis ? true : false });
+    t.addEventListener('click', function () { if (!dis) A.toggle(id); });
+    return h('div', { class: 'fld' + (dis ? ' dis' : '') }, [h('div', { class: 'sp' }, [h('b', { text: label }), hint ? h('div', { class: 'small mute', text: hint }) : null]), h('span', { class: 'tgw' }, [t])]);
+  }
+  var mine = [h('div', { class: 'lbl', text: 'La tua Tessera' }), h('p', { class: 'small mute', style: 'margin:6px 0 4px', text: 'Fonte unica: la tua Tessera. Nulla è condiviso finché non lo decidi. Foto locale, diario e note non vengono mai condivisi.' }),
+    sw('minimal', 'Nome agente e avatar', c.minimal, blocked || !so.src, c.minimal ? 'Condivisi con ' + pn : 'Identità minima del legame: non condivisa')];
+  states.forEach(function (f) {
+    var hint = f.state === 'nodata' ? 'Non ancora disponibile per Friends' : (f.state === 'private' ? (so.t2 ? 'Privato nella tua Tessera o assente' : 'Apri «La mia Tessera» una volta per attivarlo') : '');
+    mine.push(sw(f.id, f.label, f.on, blocked || !c.minimal || f.state !== 'ok', hint));
+  });
+  var theirs = [h('div', { class: 'lbl', text: 'La Tessera di ' + pn }), pc ? theirCard(pc) : h('p', { class: 'small mute', style: 'margin:8px 0 0', text: 'Non ha ancora condiviso nulla.' })];
+  return { t: 'Le Tessere', s: 'Visibilità, campo per campo', up: 'insieme', nav: 'tessere', b: [h('div', { class: 'dual d2' }, [h('div', { class: 'card' }, mine), h('div', { class: 'card' }, theirs)]), S.rulesOld ? h('div', { class: 'card small', text: C.errText({ code: 'f3/rules-old' }) }) : null, msgs()[0]] };
+}
+function theirCard(c) {
+  var rows = [['Codice VAR-ID', c.tid], ['Motto', c.mo], ['Titolo', c.ti], ['Livello', c.lv != null ? 'Livello ' + c.lv + (c.rk ? ' · ' + c.rk : '') : c.rk], ['XP', c.xp != null ? String(c.xp) : ''], ['Emblema', c.em], ['Sigilli', c.se], ['Vetrina', c.ve], ['Badge', c.bd], ['Estetica', c.pe], ['Origine', c.or], ['Preferenze', c.pf]].filter(function (r) { return r[1]; });
+  return h('div', { class: 'stack', style: 'margin-top:8px' }, [h('div', { class: 'row' }, [av(c.n, true), h('div', { class: 'sp' }, [h('b', { text: c.n })])])].concat(rows.length ? rows.map(function (r) { return h('div', { class: 'small' }, [h('span', { class: 'mute', text: r[0] + ': ' }), r[1]]); }) : [h('div', { class: 'small mute', text: 'Condivide solo nome e avatar.' })]));
+}
+function vLegame() {
+  var v = S.view; if (!v) return { t: 'Il legame', s: '', up: 'insieme', b: [] };
+  var pn = pname();
+  function zone(icon, t, d, bul, action, cls) { return h('div', { class: 'zone ' + (cls || '') }, [h('div', { class: 'zh' }, [h('span', { class: 'zi' }, [ic(icon)]), h('h3', { text: t })]), h('p', { class: 'small', style: 'margin:0 0 6px', text: d }), h('ul', { class: 'small mute', style: 'margin:0 0 10px;padding-left:18px' }, bul.map(function (b) { return h('li', { text: b }); })), action]); }
+  var st = h('div', { class: 'card row' }, [chip(v.kind === 'closed' ? 'am' : 'ok', v.kind === 'closed' ? 'Legame chiuso' : 'Legame attivo'), h('div', { class: 'sp small mute', text: v.kind === 'closed' ? 'Accessi cloud revocati.' : 'Due identità collegate, nessun terzo membro.' })]);
+  var out = zone('out', 'Esci dal Nexus', 'Chiude il legame. Non è definitivo.', ['Gli accessi cloud di entrambi vengono revocati subito', 'Nessun nuovo contenuto condiviso', 'Si può riattivare solo con il consenso esplicito di entrambi'], v.kind === 'active' ? btn('w d', 'Esci dal Nexus', A.close, { disabled: S.busy }) : h('span', { class: 'chip am', text: 'Già chiuso' }));
+  var bl = zone('ban', (v.blockedByMe ? 'Sblocca ' : 'Blocca ') + pn, 'Impedisce qualsiasi contatto e qualsiasi riattivazione.', ['Finché il blocco è attivo la riattivazione non è possibile', 'Puoi sbloccare in ogni momento', 'Non cancella nulla'], v.blockedByMe ? btn('w', 'Sblocca ' + pn, A.unblock, { disabled: S.busy }) : btn('w d', 'Blocca ' + pn, A.block, { disabled: S.busy }));
+  var ri = zone('refresh', 'Riattiva il legame', v.kind === 'closed' ? 'Ripristina il Nexus tra le stesse due identità.' : 'Disponibile solo quando il legame è chiuso.', ['Serve il consenso esplicito di entrambi, ogni volta', 'Nuova autorizzazione cloud: mai automatica', 'Impossibile con un blocco attivo'], v.kind === 'closed' ? btn('p w', 'Vai alla riattivazione', function () { go('insieme'); }) : h('span', { class: 'chip', text: 'Non applicabile' }));
+  return { t: 'Il legame Nexus', s: v.kind === 'closed' ? 'Chiuso · riattivabile' : 'Attivo', up: 'insieme', nav: 'impost', b: [st, h('div', { class: 'dual' }, [out, bl, ri]), msgs()[0], msgs()[1]] };
+}
+function vAccetta() {
+  var box = h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Codice' })]);
+  box.appendChild(h('input', { class: 'f3in', id: 'f3t', type: 'text', 'aria-label': 'Codice invito', placeholder: 'XXXX-XXXX-XXXX-XXXX-XXXX-XXXX', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', style: 'margin-top:8px;text-align:center;font-family:var(--mono);letter-spacing:.06em;border-style:dashed;border-color:var(--gold)' }));
+  box.appendChild(h('p', { class: 'small mute', style: 'margin:10px 0 0', text: 'Il codice è valido 24 ore e una sola volta. Dopo l’invio, il creatore del Nexus deve confermare.' })); msgs().forEach(function (k) { if (k) box.appendChild(k); });
+  box.appendChild(h('div', { class: 'stack', style: 'margin-top:12px' }, [btn('p w', 'Invia la richiesta', A.accept, { disabled: S.busy })])); submitOnEnter(box, A.accept);
+  return { t: 'Accetta un invito', s: 'Inserisci il codice ricevuto', up: 'insieme', nav: 'insieme', b: [box] };
+}
+function vAccount() {
+  var u = S.user, id = identityLine(), so = id.so;
+  var th = h('div', { class: 'seg', role: 'tablist', 'aria-label': 'Tema' }, [['dark', 'Scuro'], ['light', 'Chiaro'], ['auto', 'Automatico']].map(function (t) { return h('button', { type: 'button', role: 'tab', 'aria-selected': S.store.theme === t[0] ? 'true' : 'false', text: t[1], onclick: function () { theme(t[0]); } }); }));
+  var conn = Net.online() ? chip('ok', 'Connesso', 'cloud') : chip('am', 'Offline', 'alert');
+  return { t: 'Account', s: 'Accesso, sicurezza, aspetto', up: 'insieme', nav: 'impost', b: [
+    h('div', { class: 'card' }, [h('div', { class: 'row' }, [av(so.src ? so.src.nome : u.email, false), h('div', { class: 'sp' }, [h('b', { text: so.src ? so.src.nome : 'Account' }), h('div', { class: 'small mute', text: u.email }), h('div', { class: 'row wrap', style: 'margin-top:4px' }, [chip(u.verified ? 'ok' : 'am', u.verified ? 'E-mail verificata' : 'E-mail non verificata', u.verified ? 'check' : 'alert'), conn])])])]),
+    h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Aspetto' }), h('div', { style: 'margin-top:8px' }, [th]), h('div', { class: 'small mute', style: 'margin-top:8px', text: 'Predefinito: scuro. La scelta resta solo su questo dispositivo.' })]),
+    h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Identità' }), h('p', { class: 'small', style: 'margin:8px 0 0', text: id.st === 'ok' ? 'Account collegato alla tua Tessera' + (id.lk.tid ? ' (' + id.lk.tid + ')' : '') + '.' : 'Nessun collegamento attivo con la Tessera.' }), h('div', { class: 'stack', style: 'margin-top:10px' }, [id.st === 'ok' || id.st === 'foreign' ? btn('w', 'Scollega questo dispositivo', A.unlink) : btn('w', 'Collega alla Tessera', A.linkId, { disabled: !so.src })])]),
+    h('div', { class: 'stack' }, [S.pid ? btn('w', 'Il legame Nexus', function () { go('legame'); }, { icon: 'link' }) : null, btn('w d', 'Disconnetti', A.logout, { icon: 'out' })]), msgs()[0], msgs()[1]] };
+}
+var VIEWS = { auth: vAuth, reset: vReset, verify: vVerify, insieme: vInsieme, tessere: vTessere, legame: vLegame, accetta: vAccetta, account: vAccount };
+
+/* ---------- guscio ---------- */
+function render(force) {
+  if (!mounted) return;
+  var ae = D.activeElement; if (!force && ae && root.contains(ae) && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;   /* mai cancellare ciò che si sta scrivendo */
+  var scr = S.screen; if (scr === 'boot') { paint({ t: 'Friends', s: 'Connessione…', root: true, b: [h('div', { class: 'card flat ctr small mute', text: 'Connessione al servizio…' })] }); return; }
+  if (S.user && !S.user.verified && ['auth', 'reset'].indexOf(scr) < 0) scr = S.screen = 'verify';
+  if (!S.user && ['auth', 'reset'].indexOf(scr) < 0) scr = S.screen = 'auth';
+  var v = (VIEWS[scr] || vInsieme)(); paint(v);
+}
+function paint(v) {
+  var st = root.scrollTop, fe = D.activeElement, fid = fe && fe.id && root.contains(fe) ? fe.id : '';
+  var vals = {}; Array.prototype.forEach.call(root.querySelectorAll('input.f3in'), function (i) { vals[i.id] = i.value; });
+  var online = Net.online(); root.setAttribute('data-st', !online ? 'offline' : '');
+  var navItems = S.user && S.user.verified ? [['insieme', 'Insieme', 'ins', 'insieme'], ['tessere', 'Tessere', 'user', 'tessere'], ['account', 'Impostazioni', 'gear', 'impost']] : [];
+  var top = h('header', { class: 'top' }, [
+    v.root || !v.up ? null : h('button', { class: 'ibtn', type: 'button', 'aria-label': 'Indietro', onclick: back }, [ic('back')]),
+    h('div', { class: 'ttl' }, [h('b', { text: v.t }), h('small', { text: v.s || '' })]),
+    S.user && S.user.verified ? h('button', { class: 'ibtn', type: 'button', 'aria-label': 'Account e impostazioni', onclick: function () { go('account'); } }, [ic('gear')]) : null,
+    h('button', { class: 'ibtn', type: 'button', 'aria-label': 'Chiudi Friends', onclick: close }, [h('span', { 'aria-hidden': 'true', text: '✕' })])]);
+  var banners = [h('div', { class: 'banner off', role: 'status' }, [ic('alert'), 'Sei offline: le modifiche al Nexus sono sospese. Nulla viene perso.'])];
+  var ribbon = h('div', { class: 'ribbon', text: 'Ambiente di PROVA (TEST) · dati separati dalla produzione' });
+  var main = h('main', { id: 'f3main' }, [h('section', { class: 'v on' }, [h('div', { class: 'vg' }, v.b.filter(Boolean))])]);
+  var nav = navItems.length ? h('nav', { class: 'nav', 'aria-label': 'Sezioni Friends' }, navItems.map(function (n) { var a = h('a', { href: '#', role: 'link', 'aria-current': v.nav === n[3] ? 'page' : false }, [ic(n[2]), n[1]]); a.addEventListener('click', function (e) { e.preventDefault(); S.stack = []; S.screen = n[0]; S.err = ''; S.info = ''; render(true); }); return a; })) : null;
+  var app = h('div', { class: 'app' }, [top].concat(banners).concat([ribbon, nav, main]));
+  var old = root.querySelector('.app'); if (old) old.remove(); var tt = root.querySelector('.toast'); root.insertBefore(app, tt || null);
+  Object.keys(vals).forEach(function (k) { var i = root.querySelector('#' + k); if (i && vals[k]) i.value = vals[k]; });
+  root.scrollTop = st; if (fid) { var f = root.querySelector('#' + fid); if (f) { try { f.focus(); } catch (e) {} } }
+  D.title = D.title.replace(/ — Friends$/, '');
+}
+
+/* ---------- apertura / chiusura ---------- */
+function ensureRoot() {
+  if (root) return;
+  if (!D.getElementById('f3Css')) { var l = D.createElement('link'); l.id = 'f3Css'; l.rel = 'stylesheet'; l.href = 'friends3/friends3.css'; D.head.appendChild(l); }
+  root = h('div', { id: 'f3Root', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'TVA Friends', hidden: true });
+  root.appendChild(h('div', { id: 'f3Sprite' })); D.body.appendChild(root);
+  try { var sp = new DOMParser().parseFromString(W.tvaF3Icons || '', 'image/svg+xml').documentElement; if (sp && sp.nodeName === 'svg') root.querySelector('#f3Sprite').appendChild(D.importNode(sp, true)); } catch (e) {}
+  root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !root.querySelector('.f3dlg')) close(); });
+}
+function open() {
+  ensureRoot(); S = S || newState(); root.setAttribute('data-t', S.store.theme); root.hidden = false; mounted = true;
+  lastFocus = D.activeElement; D.documentElement.style.overflow = 'hidden';
+  W.addEventListener('online', onNet); W.addEventListener('offline', onNet); W.addEventListener('tva-f3-conn', onNet);
+  render(true);
+  if (S.screen === 'boot' || !S.booted) {
+    S.booted = true;
+    Net.init().then(function () { Net.auth.onChange(function (u) { onUser(u); }); }, function (e) { S.screen = 'fatal'; VIEWS.fatal = function () { return { t: 'Friends', s: 'Non disponibile', root: true, b: [h('div', { class: 'card' }, [h('b', { text: 'Servizio non disponibile' }), h('p', { class: 'small mute', text: C.errText(e) + (e && e.code === 'f3/sdk-blocked' ? ' Controlla la connessione e riprova.' : '') }), btn('w', 'Riprova', function () { S.booted = false; S.screen = 'boot'; open(); })])] }; }; render(true); });
+  }
+  var f = root.querySelector('.ibtn[aria-label="Chiudi Friends"]'); if (f) f.focus();
+}
+function onNet() { if (mounted) render(true); }
+function close() { if (!root) return; root.hidden = true; mounted = false; D.documentElement.style.overflow = ''; W.removeEventListener('online', onNet); W.removeEventListener('offline', onNet); W.removeEventListener('tva-f3-conn', onNet); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} }
+W.tvaF3UI = Object.freeze({ open: open, close: close, state: function () { return S ? { screen: S.screen, pid: S.pid, user: S.user ? { uid: S.user.uid, verified: S.user.verified } : null, view: S.view ? S.view.kind : null } : null } });
+})(window);
