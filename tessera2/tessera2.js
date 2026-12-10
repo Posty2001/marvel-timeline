@@ -671,6 +671,7 @@
     return o;
   }
   W.tvaT2 = { version: 2, core: C, state: function () { return clone(S2); }, snapshot: snap, refresh: onOpen, go: go, section: function () { return sec; }, publicIdentity: publicIdentity, loadAtlas: loadAtlas, atlasCounts: function () { return atCounts && clone(atCounts); }, draft: function () { return draft && clone(draft); } };
+  if (W.tvaTesseraPubRead) W.tvaTesseraPubRead.attach(W, { state: function () { return S2; }, vet: vet, itemInfo: itemInfo, badges: BADGES, bgName: function () { var g = S2.sfondoAnim && C.isUnlocked(S2, S2.sfondoAnim) && C.BG_BY[S2.sfondoAnim]; return g ? g.n : ''; } });   /* F1.1: contratto di lettura pubblica (sola lettura) */
   if (!W.tvaTrophies) W.tvaTrophies = { v: 1, list: function () { return []; } };
 
   build(); watch(); applyMode(); onOpen();

@@ -155,7 +155,7 @@ def sw_check(pkg_dir):
 
 
 def essential_files(pkg_dir):
-    need = ['index.html', 'sw.js', 'tessera2/tessera2.js', 'tessera2/core.js', 'tessera2/scene5.js', 'tessera2/tessera2.css', 'tessera2/data/regole.json', 'atlante2/a3.js', 'atlante2/a4.js', 'atlante2/a5.js',
+    need = ['index.html', 'sw.js', 'tessera2/tessera2.js', 'tessera2/core.js', 'tessera2/pubread.js', 'tessera2/scene5.js', 'tessera2/tessera2.css', 'tessera2/data/regole.json', 'atlante2/a3.js', 'atlante2/a4.js', 'atlante2/a5.js',
             'atlante2/data/index.json', 'atlante2/data/nexus/g.json', 'atlante2/data/db/stub.json', 'atlante2/data/db/rel.json', 'miss-minutes/index.html', 'miss-minutes/app.js', 'miss-minutes/engine.js',
             'miss-minutes/knowledge/core.json', 'miss-minutes/eval/domande.json', 'assets/episodes/index.json', 'assets/avatars/agente.webp', 'quiz/index.html', 'arcade/index.html', 'arcade/who-am-i/index.html',
             'arcade/time-crisis/index.html', 'arcade/draft/index.html', 'arcade/escape/index.html', 'arcade/shared/arcade-nav.js']

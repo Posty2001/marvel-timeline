@@ -69,12 +69,22 @@ function readSource() {
   try { p = b ? b.profile() : null; } catch (e) {}
   try { idt = W.tvaIdentity && W.tvaIdentity.get ? W.tvaIdentity.get() : null; } catch (e) {}
   try { pub = W.tvaT2 && W.tvaT2.publicIdentity ? W.tvaT2.publicIdentity() : null; } catch (e) {}
-  if (!p || !p.name) return { ready: !!p, src: null, vid: p ? p.vid : '', tid: p ? p.tid : '', t2: !!pub };
+  var tp = null, fp = { vals: {}, avail: {} };                                                                /* F1.1: contratto di sola lettura della Tessera (XP, sigilli, vetrina, badge, estetica) */
+  try { tp = W.tvaTesseraPublic ? W.tvaTesseraPublic.read() : null; fp = C.fromPublic(tp); } catch (e) {}
+  if (!p || !p.name) return { ready: !!p, src: null, vid: p ? p.vid : '', tid: p ? p.tid : '', t2: !!pub, avail: fp.avail };
   var emb = p.emx >= 0 ? 'x' + p.emx : 'l' + (p.emblem | 0);
   var src = { nome: p.name, avatar: emb, emblema: emb, tid: pub && pub.varId ? pub.varId : '', motto: idt && idt.motto ? idt.motto : '',
     origine: pub ? [pub.universoOrigine, pub.luogoOrigine].filter(Boolean).join(' · ') : '', preferenze: pub ? [pub.universoPreferito, pub.personaggioPreferito].filter(Boolean).join(' · ') : '',
-    rango: pub && pub.rango ? pub.rango : '', livello: pub && typeof pub.livello === 'number' ? pub.livello : null, titolo: pub && pub.titoloPersonale ? pub.titoloPersonale : '' };
-  return { ready: true, src: src, vid: p.vid, tid: p.tid, t2: !!pub };
+    rango: pub && pub.rango ? pub.rango : '', livello: pub && typeof pub.livello === 'number' ? pub.livello : null, titolo: pub && pub.titoloPersonale ? pub.titoloPersonale : '',
+    xp: fp.vals.xp, sigilli: fp.vals.sigilli, vetrina: fp.vals.vetrina, badge: fp.vals.badge, estetica: fp.vals.estetica };
+  return { ready: true, src: src, vid: p.vid, tid: p.tid, t2: !!pub, avail: fp.avail };
+}
+
+/* F1.1: la Tessera si carica in modo lazy; Friends ne chiede il caricamento (idempotente) e si abbona ai suoi cambiamenti (sola lettura). */
+var unsubTess = null;
+function ensureTessera() {
+  try { if (!W.tvaTesseraPublic && W.tvaT2Ensure) W.tvaT2Ensure(); } catch (e) {}
+  if (!unsubTess && W.tvaTesseraPublic) { try { unsubTess = W.tvaTesseraPublic.subscribe(function () { if (S) { if (S.view && S.view.kind === 'active') reconcile(); if (mounted) render(); } }); } catch (e) {} }
 }
 
 /* ---------- stato ---------- */
@@ -114,6 +124,7 @@ var pollT = 0;
 function startPoll() {                          /* l'invitato scopre la conferma provando a leggere meta; ogni 5 s finché è in attesa */
   clearInterval(pollT);
   pollT = setInterval(function () {
+    ensureTessera(); if (S.view && S.view.kind === 'active') reconcile();      /* la privacy della Tessera può cambiare senza evento: rilettura periodica */
     S.tick++; if (S.screen === 'insieme' && S.view && S.view.kind === 'solo' && S.store.inv[S.pid]) render();
     var p = S.store.pend; if (!p || !S.user || !S.user.verified || !Net.online()) return;
     Net.nexus.probeMember(p.pid).then(function (ok) { if (!ok) return; return Net.nexus.linkUserPair(S.user.uid, p.pid).then(function () { S.store.pend = null; saveStore(); toast('Legame creato.'); }, function () {}); });
@@ -133,7 +144,7 @@ function afterNx() {
 }
 function cardKey(c) { var o = {}, k; Object.keys(c || {}).sort().forEach(function (x) { if (x !== 'rev') o[x] = c[x]; }); return JSON.stringify(o); }
 /* allinea la card nel cloud al consenso locale: pubblica solo ciò che è consentito; ritira il resto (anche una card rimasta da un legame precedente) */
-function reconcile() {
+function reconcile(force) {
   if (S.pubBusy || !S.user || !S.pid || !Net.online()) return;
   var lk = S.store.link, so = readSource(); if (lk && so.vid && lk.vid !== so.vid) return;                   /* identità locale cambiata: nessuna pubblicazione */
   var cur = S.nx && S.nx.cards ? S.nx.cards[S.user.uid] : null, want = so.src ? C.buildCard(so.src, myConsent(), ((cur && cur.rev) | 0) + 1) : null;
@@ -141,7 +152,9 @@ function reconcile() {
   if (want && cur && cardKey(cur) === cardKey(want)) return;
   if (!want && !cur) return;
   if (S.lastPubKey === key + '|' + (cur ? cur.rev : 0)) return;
-  S.lastPubKey = key + '|' + (cur ? cur.rev : 0); S.pubBusy = true;
+  var shrink = want && cur && Object.keys(cur).some(function (k) { return k !== 'rev' && !(k in want); });
+  if (!force && !shrink && want && cur && Date.now() - (S.lastPubAt || 0) < 8000) { clearTimeout(S.rT); S.rT = setTimeout(function () { reconcile(); }, 8200 - (Date.now() - (S.lastPubAt || 0))); return; }                     /* variazioni frequenti (es. XP): al massimo una scrittura ogni 8 s; il ritiro non è mai ritardato */
+  S.lastPubKey = key + '|' + (cur ? cur.rev : 0); S.pubBusy = true; S.lastPubAt = Date.now();
   var p = want ? Net.nexus.publishCard(S.pid, S.user.uid, want) : Net.nexus.removeCard(S.pid, S.user.uid);
   p.then(function () { S.pubBusy = false; }, function (e) { S.pubBusy = false; if (e && /PERMISSION_DENIED/.test(String(e.code))) { S.rulesOld = true; S.err = C.errText({ code: 'f3/rules-old' }); } render(); });
 }
@@ -194,7 +207,7 @@ var A = {
   unblock: function () { return run(function () { return Net.nexus.unblock(S.pid, S.user.uid); }, 'Persona sbloccata.'); },
   toggle: function (id) {
     var c = myConsent(); if (id === 'minimal') { c.minimal = !c.minimal; if (!c.minimal) c.fields = {}; } else { if (!c.minimal) return; if (c.fields[id]) delete c.fields[id]; else c.fields[id] = true; }
-    S.store.consent[S.pid] = c; saveStore(); S.lastPubKey = ''; render(); reconcile();
+    S.store.consent[S.pid] = c; saveStore(); S.lastPubKey = ''; render(); reconcile(true);
   }
 };
 function pname() { var c = S.nx && S.nx.cards && S.view && S.view.partner ? S.nx.cards[S.view.partner] : null; return (c && c.n) || (S.store.cache[S.pid] && S.store.cache[S.pid].pn) || 'l’altra persona'; }
@@ -324,7 +337,7 @@ function closedCard(v) {
 function vTessere() {
   var v = S.view, so = readSource();
   if (!v || v.kind !== 'active') return { t: 'Le Tessere', s: 'Disponibile con un legame attivo', up: 'insieme', nav: 'tessere', b: [h('div', { class: 'card flat ctr small mute', text: 'Le Tessere si condividono quando il Nexus ha due membri.' })] };
-  var c = myConsent(), blocked = v.blockedByMe || v.blockedByPartner, states = C.fieldStates(so.src, c, {}), pc = S.nx.cards ? S.nx.cards[v.partner] : null, pn = pname();
+  var c = myConsent(), blocked = v.blockedByMe || v.blockedByPartner, states = C.fieldStates(so.src, c, so.avail || {}), pc = S.nx.cards ? S.nx.cards[v.partner] : null, pn = pname();
   function sw(id, label, on, dis, hint) {
     var t = h('button', { class: 'tg', type: 'button', role: 'switch', 'aria-checked': on ? 'true' : 'false', 'aria-label': label, disabled: dis ? true : false });
     t.addEventListener('click', function () { if (!dis) A.toggle(id); });
@@ -333,7 +346,8 @@ function vTessere() {
   var mine = [h('div', { class: 'lbl', text: 'La tua Tessera' }), h('p', { class: 'small mute', style: 'margin:6px 0 4px', text: 'Fonte unica: la tua Tessera. Nulla è condiviso finché non lo decidi. Foto locale, diario e note non vengono mai condivisi.' }),
     sw('minimal', 'Nome agente e avatar', c.minimal, blocked || !so.src, c.minimal ? 'Condivisi con ' + pn : 'Identità minima del legame: non condivisa')];
   states.forEach(function (f) {
-    var hint = f.state === 'nodata' ? 'Non ancora disponibile per Friends' : (f.state === 'private' ? (so.t2 ? 'Privato nella tua Tessera o assente' : 'Apri «La mia Tessera» una volta per attivarlo') : '');
+    var hint = f.state === 'nodata' ? 'Non ancora disponibile: la Tessera si sta caricando' : (f.state === 'private' ? (so.t2 ? 'Privato nella tua Tessera o ancora vuoto' : 'Apri «La mia Tessera» una volta per attivarlo') : '');
+    if (!hint && so.src) { var pv = { xp: so.src.xp != null ? so.src.xp + ' XP' : '', sigilli: so.src.sigilli, vetrina: so.src.vetrina, badge: so.src.badge, estetica: so.src.estetica }[f.id]; if (pv) hint = C.cut(pv, 70); }   /* anteprima del valore reale (sola lettura dalla Tessera) */
     mine.push(sw(f.id, f.label, f.on, blocked || !c.minimal || f.state !== 'ok', hint));
   });
   var theirs = [h('div', { class: 'lbl', text: 'La Tessera di ' + pn }), pc ? theirCard(pc) : h('p', { class: 'small mute', style: 'margin:8px 0 0', text: 'Non ha ancora condiviso nulla.' })];
@@ -415,7 +429,7 @@ function open() {
   ensureRoot(); S = S || newState(); root.setAttribute('data-t', S.store.theme); root.hidden = false; mounted = true;
   lastFocus = D.activeElement; D.documentElement.style.overflow = 'hidden';
   W.addEventListener('online', onNet); W.addEventListener('offline', onNet); W.addEventListener('tva-f3-conn', onNet);
-  render(true);
+  ensureTessera(); render(true);
   if (S.screen === 'boot' || !S.booted) {
     S.booted = true;
     Net.init().then(function () { Net.auth.onChange(function (u) { onUser(u); }); }, function (e) { S.screen = 'fatal'; VIEWS.fatal = function () { return { t: 'Friends', s: 'Non disponibile', root: true, b: [h('div', { class: 'card' }, [h('b', { text: 'Servizio non disponibile' }), h('p', { class: 'small mute', text: C.errText(e) + (e && e.code === 'f3/sdk-blocked' ? ' Controlla la connessione e riprova.' : '') }), btn('w', 'Riprova', function () { S.booted = false; S.screen = 'boot'; open(); })])] }; }; render(true); });
@@ -423,6 +437,6 @@ function open() {
   var f = root.querySelector('.ibtn[aria-label="Chiudi Friends"]'); if (f) f.focus();
 }
 function onNet() { if (mounted) render(true); }
-function close() { if (!root) return; root.hidden = true; mounted = false; D.documentElement.style.overflow = ''; W.removeEventListener('online', onNet); W.removeEventListener('offline', onNet); W.removeEventListener('tva-f3-conn', onNet); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} }
+function close() { if (!root) return; if (unsubTess) { try { unsubTess(); } catch (e) {} unsubTess = null; } root.hidden = true; mounted = false; D.documentElement.style.overflow = ''; W.removeEventListener('online', onNet); W.removeEventListener('offline', onNet); W.removeEventListener('tva-f3-conn', onNet); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} }
 W.tvaF3UI = Object.freeze({ open: open, close: close, state: function () { return S ? { screen: S.screen, pid: S.pid, user: S.user ? { uid: S.user.uid, verified: S.user.verified } : null, view: S.view ? S.view.kind : null } : null } });
 })(window);

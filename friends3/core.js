@@ -115,6 +115,19 @@ function isNum(x) { return typeof x === 'number' && isFinite(x); }
 function cut(s, n) { s = String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').trim(); return s.length > n ? s.slice(0, n) : s; }
 function fieldIds() { return FIELDS.map(function (f) { return f.id; }); }
 
+/* F1.1 — converte il contratto di lettura della Tessera (window.tvaTesseraPublic.read()) in valori `src` + disponibilità. Pura, senza accesso a dati locali.
+   Stati del contratto: 'ok' | 'privato' (categoria non visibile in Tessera: il valore non c'è) | 'nd' (fonte non ancora pronta → «non disponibile»). */
+function fromPublic(pub) {
+  var o = { vals: {}, avail: {} }; if (!pub || typeof pub !== 'object' || !pub.stati) return o;
+  ['xp', 'sigilli', 'vetrina', 'badge', 'estetica'].forEach(function (k) { o.avail[k] = pub.stati[k] === 'ok' || pub.stati[k] === 'privato'; });
+  if (pub.xp && isNum(pub.xp.totale)) o.vals.xp = pub.xp.totale;
+  if (pub.sigilli) { var g = pub.sigilli, sp = (g.spec || []).filter(function (s) { return s && s.nome; }).map(function (s) { return cut(s.nome, 30) + ' ' + Math.max(1, Math.min(3, s.got | 0)) + '/3'; });
+    o.vals.sigilli = ['Stagioni concluse ' + (g.stagioni | 0), (g.sigilli | 0) + ' sigilli'].concat(sp.length ? [sp.join(', ')] : []).join(' · '); }
+  if (pub.vetrina && pub.vetrina.length) o.vals.vetrina = pub.vetrina.map(function (x) { return cut(x.nome, 30); }).filter(Boolean).join(' · ');
+  if (pub.badge) o.vals.badge = (pub.badge.ottenuti | 0) + (isNum(pub.badge.totali) ? '/' + (pub.badge.totali | 0) : '') + (pub.badge.lista && pub.badge.lista.length ? ' · ' + pub.badge.lista.map(function (n) { return cut(n, 30); }).join(', ') : '');
+  if (pub.estetica) { var e = pub.estetica, r = [['Tema', e.tema], ['Cornice', e.cornice], ['Effetto', e.effetto], ['Sfondo', e.sfondo]].filter(function (x) { return x[1]; }).map(function (x) { return x[0] + ' ' + cut(x[1], 30); }); if (r.length) o.vals.estetica = r.join(' · '); }
+  return o;
+}
 /* consenso locale: { minimal: bool, fields: {id:true}, rev } — default: nulla condiviso. Solo id noti, solo `true`. */
 function sanitizeConsent(c) {
   var o = { minimal: false, fields: {}, rev: 0 }; if (!c || typeof c !== 'object') return o;
@@ -174,6 +187,6 @@ function checkCreds(email, pw, strict) {
 
 return { TEST: TEST, PROD_IDS: PROD_IDS, assertTestConfig: assertTestConfig, hostAllowed: hostAllowed,
   newToken: newToken, tokenFor: tokenFor, parseToken: parseToken, normToken: normToken, hashSecret: hashSecret, inviteExp: inviteExp, DAY: DAY,
-  ops: ops, nexusView: nexusView, FIELDS: FIELDS, fieldIds: fieldIds, sanitizeConsent: sanitizeConsent, buildCard: buildCard, fieldStates: fieldStates,
+  ops: ops, nexusView: nexusView, FIELDS: FIELDS, fieldIds: fieldIds, sanitizeConsent: sanitizeConsent, buildCard: buildCard, fieldStates: fieldStates, fromPublic: fromPublic,
   errText: errText, checkCreds: checkCreds, cut: cut };
 });

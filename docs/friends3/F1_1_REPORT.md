@@ -1,0 +1,34 @@
+# Friends 3.0 — F1.1 «Tessera in sola lettura» e correzione del kit Windows (10/12/2026)
+Build TEST `20261210-1700-f11` (branch `test/tva-archives`). Produzione congelata, nessun deploy, F2 non avviata, 0 € aggiuntivi. **F1 e F1.1 NON dichiarate «completate»**: serve il collaudo ufficiale delle regole sul PC dell'utente e l'approvazione esplicita.
+
+## 1. Decisioni applicate
+D-LS-1 opzione A (contratto additivo `window.tvaTesseraPublic`) · D-LS-2 mappa privacy approvata (XP e sigilli → «statistiche», vetrina → «vetrina», badge → «emblemi», estetica → «carta») · D-LS-3 solo la modifica additiva necessaria alla Tessera congelata.
+
+## 2. Che cosa è stato fatto
+| Elemento | Dettaglio |
+|---|---|
+| `tessera2/pubread.js` (nuovo) | Modulo puro (UMD): `build()` testabile in Node + `attach()`. Sola lettura: nessuna scrittura, nessun ricalcolo. XP = `marvelXpInfo.xp` (la stessa fonte del numero mostrato dalla Tessera). Sigilli = `tvaStag.vista` + livelli `tvaEvo.SPEC/kSig` dal registro Missioni (letti, mai scritti). Vetrina = `vet()` + `itemInfo()` della Tessera (solo oggetti sbloccati, solo nomi). Badge = distintivi ottenuti. Estetica = tema/cornice/effetto equipaggiati (`tvaRewards.equipped`) + sfondo animato sbloccato. Nessuna foto, diario, note. API congelata (`Object.freeze`). |
+| Stati per campo | `ok` · `privato` (categoria non visibile in Tessera: il valore non esce dal contratto) · `nd` (fonte non ancora pronta: «non disponibile», mai valori simulati). |
+| Modifiche additive alla Tessera congelata (esatte e uniche) | (1) `tessera2/tessera2.js`: **una riga** che chiama `tvaTesseraPubRead.attach(...)` dopo la definizione di `tvaT2`; (2) `index.html`, solo nel loader lazy della Tessera: `tessera2/pubread.js` come primo file e `window.tvaT2Ensure=load;` (idempotente, per chiedere il caricamento senza aprire la Tessera). Più `sw.js` (precache di `pubread.js`) e `tools/release_package.py` (file richiesto). |
+| Guardia T0 | Nuova sezione **G** (70 controlli, prima 62): `tessera2.js` = riferimento `6ed96e4` + esattamente 1 riga; loader = riferimento + solo le due modifiche; resto di `index.html` identico (escluso il numero di build); `core.js`, `sfondi.js`, `scene5.js`, `tessera2.css` identici. Nessuna protezione esistente indebolita (E1 XP/livello, E2 ranghi, catalogo, D1–D4 invariati). |
+| Friends (`friends3/core.js`, `ui.js`) | `fromPublic()` (pura) converte il contratto in valori/disponibilità; `readSource()` li legge; i 5 campi sono ora realmente selezionabili campo per campo con anteprima del valore. Card cloud nei limiti delle regole F1 (`xp`≤1e9, `se`≤160, `ve`≤300, `bd`≤300, `pe`≤200). Il caricamento della Tessera è richiesto da Friends all'apertura (`tvaT2Ensure`). |
+| Aggiornamento coerente | Abbonamento al contratto (eventi Tessera, XP, storage) + rilettura ogni 5 s con Friends aperto. Pubblicazioni di variazioni al massimo ogni 8 s (differite, mai perse); **i ritiri non sono mai ritardati**. |
+| Ritiro del consenso | Interruttore di un campo → card ricostruita **senza** il campo (sostituzione, quindi rimozione dal cloud); ritiro dell'identità minima → `removeCard`; campo reso privato in Tessera → rimosso dalla card al ciclo successivo. Test con rete simulata che registra le scritture. |
+| Nessuna perdita | Nessun dato originale scritto; contratto in sola lettura (test: localStorage identico prima/dopo la lettura). XP, ranghi, titoli, ricompense, sblocchi invariati (T0 D1–D4, censimento catalogo, `tessera2_ui_test` 110/110). |
+| Compatibilità fase 11 (redesign Tessera/Stile) | Friends dipende solo dal contratto v1 (nomi e conteggi, non da DOM o struttura): il redesign può cambiare la Tessera purché mantenga `tvaTesseraPublic.read()` v1. |
+
+## 3. Correzione del kit Windows
+`f1/regress-baseline-on-f1.mjs`: la copia temporanea della suite F0 era in `%TEMP%` (fuori da `node_modules` del kit → import di `@firebase/rules-unit-testing`/`firebase/database` non risolti in modalità emulatore). Ora la cartella temporanea `.f1reg-*` è **dentro il kit** e viene rimossa in `finally`; percorsi con `fileURLToPath` (anche `lint-f1.mjs` e `make-rules.mjs`); suite F0 intatta (`npm run baseline`: 10 file integri); default = **emulatore ufficiale** (rifiuta di partire senza `FIREBASE_DATABASE_EMULATOR_HOST`, exit 2; il simulatore solo con `--sim`); verifica `pass 49 / fail 0` altrimenti exit 1. `RUN_F1.md` riscritto con comandi PowerShell eseguibili (nessuna sintassi `VAR=valore`); nuovo `f1/collaudo-f1.ps1` esegue i 5 passi richiesti (baseline, generatore, lint, 8 test F1 su emulatore, 49 test F0 su emulatore) e scrive `ESITO_COLLAUDO_F1.txt`. Regole F1 e baseline **invariate** (`make-rules.mjs --check` ok).
+Verificato qui: import risolti con i moduli reali (`npm i` in copia: errori solo di connessione all'emulatore assente, nessun modulo non risolto; cartella temporanea rimossa); simulatore: 8/8 e 49/49 (NON ufficiale).
+
+## 4. Verifiche eseguite (output nell'audit)
+`node tests/f11_pubread_test.js` 30/30 (contratto, privacy D-LS-2, stati, limiti, sola lettura, card nei limiti) · `python3 tests/f11_ui_test.py` 57/57 (iPhone, iPad verticale, iPad orizzontale; Tessera reale + rete simulata: XP = XP della Tessera, nessuna scrittura locale, card con XP/badge/estetica, aggiornamento al cambio XP, ritiro campo, privacy Tessera → rimozione, ritiro identità → card rimossa) · `f1_core_test` 42/42 · `f1_ui_test` 34/34 · `friends3_config_guard` 19/19 · `tessera_t0_test` 70/0 · `tessera_censimento --verifica` ok · `tessera2_core_test` 13 · `tessera2_ui_test` 110/110 · `quiz_csp_test` 14/0 · `sw_cold_offline_test` 0 fail · `release_packaging_test` 21/0.
+
+## 5. NON eseguito / riserve (tutte le precedenti restano)
+- **Emulatore ufficiale sulle regole F1 e sul kit corretto: NON eseguibile dalla sandbox** → collaudo a cura dell'utente (`f1\collaudo-f1.ps1`). Fino ad allora le regole F1 NON vanno pubblicate.
+- Nessun accesso a Firebase TEST reale; nessuna prova a due dispositivi; Chromium emulato ≠ Safari/iPad reali.
+- Dati condivisi con Friends chiuso: gli aggiornamenti partono con Friends aperto (il modulo Friends non gira in background, per scelta: nessun caricamento di Firebase all'avvio). Un campo reso privato in Tessera con Friends chiuso viene ritirato alla riapertura successiva.
+- «Sigilli»: usa il registro canonico delle Stagioni v2 e i livelli delle specializzazioni; se Centrale Operazioni non è ancora caricata (caricamento lazy all'idle) il campo è «non disponibile» finché non lo è.
+- Vetrina vuota o categoria privata: nessun valore condiviso (indicato nell'interfaccia).
+- `tvaTrophies` è ancora uno stub vuoto in Tessera: «Badge e trofei» condivide i 14 distintivi.
+- Identità unica: nessun secondo profilo; Squadre Marvel e Arena 2.0 non reintrodotte; Quiz, Missioni, Atlas, Database, Miss Minutes e Image Resolver non toccati.

@@ -2,8 +2,9 @@
 import { mkdtempSync, mkdirSync, cpSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-const kit = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const kit = fileURLToPath(new URL('..', import.meta.url));
 const tmp = mkdtempSync(join(tmpdir(), 'f1lint-')); mkdirSync(join(tmp, 'tests'));
 cpSync(join(kit, 'tests/rules-lint.mjs'), join(tmp, 'tests/rules-lint.mjs'));
 writeFileSync(join(tmp, 'database.rules.json'), readFileSync(join(kit, 'f1/database.rules.f1.json'))); writeFileSync(join(tmp, 'package.json'), '{"type":"module"}');

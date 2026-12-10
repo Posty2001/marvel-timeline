@@ -3,6 +3,7 @@
 //  2) pairs/$pid/card/$uid: proiezione dell'identità (DT7), solo il proprietario scrive, solo i membri leggono, whitelist dei campi.
 // Uso: node f1/make-rules.mjs [--check]   (--check: fallisce se il file generato non coincide)
 import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 const here = p => new URL(p, import.meta.url);
 const base = JSON.parse(readFileSync(here('../database.rules.json'), 'utf8'));
 const r = JSON.parse(JSON.stringify(base));
@@ -30,4 +31,4 @@ pair.card = {
 const out = JSON.stringify(r, null, 1) + '\n';
 const file = here('./database.rules.f1.json');
 if (process.argv.includes('--check')) { if (readFileSync(file, 'utf8') !== out) { console.error('database.rules.f1.json non coincide con il generatore'); process.exit(1); } console.log('F1 rules: coerenti col generatore'); }
-else { writeFileSync(file, out); console.log('scritto', file.pathname); }
+else { writeFileSync(file, out); console.log('scritto', fileURLToPath(file)); }

@@ -238,6 +238,29 @@ try:
     ok('E2 definizione dei ranghi (TESSERA_TIERS) identica al riferimento', tiers(old) == tiers(new))
 except Exception as e:
     ok('E1/E2 confronto con riferimento Git', False, e)
+# ---------- G. F1.1: UNICA modifica additiva autorizzata (D-LS-3, 10/12/2026) alla Tessera congelata ----------
+# Riferimento = ultimo commit prima di F1.1. Si ammette SOLO: (1) una riga in tessera2.js che aggancia il contratto di lettura, (2) nel loader della Tessera
+# in index.html il nuovo file pubread.js (primo della lista) e `window.tvaT2Ensure=load;`. Qualsiasi altra differenza fa fallire la guardia.
+REF11 = '6ed96e4'
+try:
+    import re as _re
+    o11 = subprocess.run(['git', 'show', REF11 + ':tessera2/tessera2.js'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines(True)
+    n11 = open(os.path.join(ROOT, 'tessera2/tessera2.js')).read().splitlines(True)
+    extra = [l for l in n11 if l not in o11]; gone = [l for l in o11 if l not in n11]
+    ok('G1 tessera2.js: nessuna riga rimossa o modificata rispetto a %s' % REF11, not gone, gone[:2])
+    ok('G1 tessera2.js: unica riga aggiunta = aggancio del contratto di lettura', len(extra) == 1 and 'tvaTesseraPubRead.attach' in extra[0] and len(n11) == len(o11) + 1, [e[:80] for e in extra])
+    oi = subprocess.run(['git', 'show', REF11 + ':index.html'], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    ni = open(os.path.join(ROOT, 'index.html')).read()
+    def loader(t):
+        a = t.index('<script id="tessera2-loader">'); return t[a:t.index('</script>', a)]
+    exp = loader(oi).replace("files=['tessera2/core.js'", "files=['tessera2/pubread.js','tessera2/core.js'").replace("  if('IntersectionObserver' in window){ var io", "  window.tvaT2Ensure=load;   /* F1.1: Friends può chiedere il caricamento (idempotente) senza aprire la Tessera */\n  if('IntersectionObserver' in window){ var io")
+    ok('G2 loader Tessera: solo pubread.js e tvaT2Ensure rispetto a %s' % REF11, loader(ni) == exp)
+    def fuori(t): return _re.sub(r'<meta name="tva-build" content="[^"]*">', '', t.replace(loader(t), ''))   # il numero di build cambia a ogni rilascio: unica differenza ammessa fuori dal loader
+    ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build)', fuori(oi) == fuori(ni))
+    for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:
+        ok('G4 %s identico a %s' % (f, REF11), subprocess.run(['git', 'show', REF11 + ':' + f], cwd=ROOT, capture_output=True, text=True).stdout == open(os.path.join(ROOT, f)).read())
+except Exception as e:
+    ok('G confronto con riferimento F1.1', False, e)
 ok('F1 nessun errore di pagina durante i test', not errs, errs[:3])
 srv.shutdown()
 bad = [n for n, c in res if not c]

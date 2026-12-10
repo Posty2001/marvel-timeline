@@ -12,19 +12,20 @@ FAKE += r"""
 N.watchPairs=function(u,cb){setTimeout(function(){cb(mode.m==='none'?[]:[{pid:'n0123456789ab',ts:1}]);},0);return function(){};};
 N.watchNexus=function(pid,uid,cb){setTimeout(function(){var me=uid;var meta={createdBy:me,state:mode.m==='closed'?'closed':'active',rev:3,partner:mode.m==='solo'?'':'u2'};
  cb({uid:me,meta:meta,join:mode.m==='solo'?{u9:{h:'c'.repeat(64),ts:Date.now()-60000}}:{},block:{},reactivate:mode.m==='closed'?{u2:3}:{},
- cards:mode.m==='active'?{u2:{n:'Mara Vance',av:'x3',rev:1,ti:'Custode del Tempo',tid:'VAR-204117',mo:'Il tempo è una scelta.',rk:'Agente',lv:12},u1:{n:'Franco',av:'x1',rev:1}}:{},errors:[]});},0);return function(){};};
+ cards:mode.m==='active'?{u2:{n:'Mara Vance',av:'x3',rev:1,ti:'Custode del Tempo',tid:'VAR-204117',mo:'Il tempo è una scelta.',rk:'Agente',lv:12,xp:2840,se:'Stagioni concluse 2 · 21 sigilli · Cronista del Tempo 3/3',ve:'Critico · Emblema Ragno · Esploratore',bd:'6/14 · Critico, Esploratore, Archivista',pe:'Tema Cosmic · Cornice Oro · Sfondo Orologio spezzato'},u1:{n:'Franco',av:'x1',rev:1}}:{},errors:[]});},0);return function(){};};
 })(window);
 """
 def run(b, vp, theme, pre_mode, steps):
     c = b.new_context(viewport={'width': vp[0], 'height': vp[1]}, service_workers='block'); p = c.new_page()
-    c.add_init_script("window.__f3pre='%s'" % pre_mode)
+    c.add_init_script("window.__f3pre='%s';localStorage.setItem('marvel-ultimate-timeline-tessera-v2',JSON.stringify({v:1,privacy:{carta:'a',identita:'a',rango:'a',titolo:'a',preferiti:'a',statistiche:'a',emblemi:'a',vetrina:'a'}}));localStorage.setItem('marvel-ultimate-timeline-user-name','Franco')" % pre_mode)
     p.route('**/friends3/net.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=FAKE))
     p.goto(base + '/index.html'); p.wait_for_timeout(2200)
     p.evaluate("()=>{journeyStarted.checked=true;homeHubExited.checked=true;journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); p.wait_for_timeout(600)
     p.evaluate("localStorage.setItem('marvel-ultimate-timeline-friends3-nexus-v1',JSON.stringify({v:1,theme:'%s'}))" % theme)
     p.evaluate("window.tvaF3.open()"); p.wait_for_selector('#f3Root .app'); p.wait_for_timeout(500)
     steps(p); c.close()
-def shot(p, n): p.wait_for_timeout(600); p.screenshot(path=n)
+def shot(p, n):
+    p.wait_for_timeout(600); p.evaluate("()=>{window.scrollTo(0,0);document.querySelectorAll('#f3Root *').forEach(function(e){if(e.scrollTop)e.scrollTop=0})}"); p.wait_for_timeout(200); p.screenshot(path=n)
 def login(p):
     p.fill('#f3e', 'ok@b.it'); p.fill('#f3p', 'password1'); p.click('#f3Root .btn.p.w'); p.wait_for_timeout(1200)
 with sync_playwright() as pw:
@@ -42,7 +43,13 @@ with sync_playwright() as pw:
             run(b, vp, th, 'solo', lambda p: (login(p), shot(p, pre + '6_invito_richiesta.png')))
             def s7(p):
                 login(p); shot(p, pre + '7_legame_attivo.png')
-                p.click('#f3Root .nav a:has-text("Tessere")'); p.wait_for_timeout(500); shot(p, pre + '8_tessere_condivisione.png')
+                p.click('#f3Root .nav a:has-text("Tessere")'); p.wait_for_timeout(2500)
+                def tg(l): p.click('#f3Root .fld:has(b:text-is("%s")) .tg' % l); p.wait_for_timeout(250)
+                tg('Nome agente e avatar')
+                for l in ('XP totali', 'Vetrina (6 slot)', 'Badge e trofei', 'Personalizzazioni estetiche'):
+                    try: tg(l)
+                    except Exception: pass
+                shot(p, pre + '8_tessere_condivisione.png')
             run(b, vp, th, 'active', s7)
             run(b, vp, th, 'closed', lambda p: (login(p), shot(p, pre + '9_chiuso_riattivazione.png')))
     b.close()
