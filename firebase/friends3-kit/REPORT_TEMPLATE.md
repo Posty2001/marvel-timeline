@@ -1,6 +1,6 @@
 # Report esecuzione kit Friends 3.0 — F0 Security Audit — COLLAUDO UFFICIALE SUPERATO (49/49)
 Data: 10/12/2026  Node: v24.21.0  npm: 11.19.0  Java: Temurin 21.0.13 LTS  firebase-tools: 13.29.1 (versione bloccata in package.json)  emulatore DB: v4.11.2  OS: Windows (PC dell'utente)
-Comando: `npm test` (lint + emulatore ufficiale)  ·  `package-lock.json` generato sul PC dell'utente: sì — **NON ancora ricevuto nel repository** (da allegare)  ·  `npm audit` allegato: no (32 vulnerabilità segnalate, analisi in riserva)
+Comando: `npm test` (lint + emulatore ufficiale)  ·  `package-lock.json` generato sul PC dell'utente: sì — acquisito nel repository il 10/12 (SHA-256 in `BASELINE_F0.json`)  ·  `npm audit` allegato: no (32 vulnerabilità segnalate, analisi in riserva)
 
 **Cronologia**: 10/12 mattina — 1ª esecuzione: errore di compilazione delle regole (`numChildren`), 0 test eseguiti. Corretto (vedi RUN.md). 2ª esecuzione (dopo numChildren): 48 voci, 38 PASS / 10 FAIL (9 `undefined` = bug dell'harness `adm()`, 1 = attesa errata di 14a). 3ª esecuzione (dopo PATCH_ROUND2, 10/12): **49 voci, 49 PASS, 0 FAIL, 0 skipped, 0 cancelled, 18924,3218 ms, exit code 0**; lint 63 espressioni, 0 problemi; backend = emulatore ufficiale. Esito riferito dall'utente e confermato dal terzo controllore sul log completo; il log non è nel repository.
 

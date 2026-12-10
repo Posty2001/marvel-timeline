@@ -37,7 +37,7 @@ Controlli preliminari senza emulatore (NON ufficiali): `npm run lint:rules` (com
 | Suite 48 test su **simulatore** | sì | sì (49/49 voci) | sì (49/49 voci, evidenza non ufficiale) | — |
 | Mutazioni di prova sulle regole (7) | sì | sì | 4 catturate + 3 ridondanti per difesa a strati (vedi report) | — |
 | Suite 48 test (+marcatore) su **emulatore ufficiale** | sì | sì (utente, 10/12) | **sì: 49/49** (riferito dall'utente, log verificato dal terzo controllore; non eseguito da Claude) | — |
-| `package-lock.json` | — | sì (PC utente) | generato | **da allegare al repository** (non ricevuto) |
+| `package-lock.json` | — | sì (PC utente) | generato | acquisito 10/12 (SHA-256 in baseline; usare `npm ci`) |
 | `npm run sdk` (SHA-384 SDK) | sì | no | non dichiarabile | rete |
 
 ## Dopo l'esecuzione

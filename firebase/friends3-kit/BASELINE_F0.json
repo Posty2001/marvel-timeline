@@ -25,7 +25,28 @@
   "firebase": "10.13.0",
   "firebase-tools": "13.29.1"
  },
- "package_lock": "generato sul PC dell'utente, NON ancora nel repository: da allegare; versioni risolte da registrare quando ricevuto",
+ "package_lock": {
+  "stato": "acquisito (generato sul PC dell'utente con l'installazione del collaudo ufficiale 49/49)",
+  "file": "package-lock.json",
+  "lockfileVersion": 3,
+  "pacchetti": 709,
+  "sha256_byte_originali": "02bb658c42340a977db3b96d28c33e2a4b41e579b4e30f6a2ce04e4fe7387696",
+  "sha256_normalizzato_LF": "02bb658c42340a977db3b96d28c33e2a4b41e579b4e30f6a2ce04e4fe7387696",
+  "versioni_risolte": {
+   "firebase": "10.13.0",
+   "firebase-tools": "13.29.1",
+   "@firebase/rules-unit-testing": "3.0.4",
+   "superstatic": "9.2.0",
+   "protobufjs": "7.6.6",
+   "re2": "1.27.2"
+  },
+  "pacchetti_con_script_di_installazione": [
+   "fsevents",
+   "protobufjs",
+   "re2"
+  ],
+  "nota": "Nessun aggiornamento delle dipendenze; usare «npm ci» per riprodurre l'installazione collaudata."
+ },
  "commit_sorgenti_collaudati": "6f80778 (test/tva-archives); le regole sono invariate dal commit dcf4f6d",
  "file": {
   "database.rules.json": "23abe3c2d6df3ed761d1ff2b4230aa5942fbf40644cf8c361007e163ac36b4de",
@@ -36,7 +57,8 @@
   "tests/emulator-backend.mjs": "d42d0c5bd9043390b273527486321f6d3d00361f5ceea5a637689e41df5ea765",
   "tests/rules-lint.mjs": "1c8e1fac878c99e8e4f6ff51993eaf28aa345f8655e282a7a2748298dd78a565",
   "tests/sim-backend.mjs": "f48d196c7142bce39c6466fcf9dae67317a3ddf5b9b370fbfd48c316cb034ddb",
-  "tests/run-sim.mjs": "e0993a6ffd0ddf9e9aaf6fae1259120467e47a6eafd3aa1792fabbac18411136"
+  "tests/run-sim.mjs": "e0993a6ffd0ddf9e9aaf6fae1259120467e47a6eafd3aa1792fabbac18411136",
+  "package-lock.json": "02bb658c42340a977db3b96d28c33e2a4b41e579b4e30f6a2ce04e4fe7387696"
  },
  "regola": "Modificare regole o suite 49/49 solo con motivazione documentata e nuovo collaudo ufficiale; la suite resta di regressione per F1–F4.",
  "nota_package_json": "hash calcolato dopo l'aggiunta dello script npm «baseline»; dipendenze e script di test identici a quelli collaudati"
