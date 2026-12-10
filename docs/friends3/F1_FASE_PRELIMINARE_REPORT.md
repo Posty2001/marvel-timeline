@@ -22,3 +22,8 @@ Classificazione per albero di dipendenze (calcolata dal lock):
 - 1 voce su `@firebase/rules-unit-testing` (solo test).
 
 Decisioni: nessun `npm audit fix --force`, nessun aggiornamento (firebase 13.x è major; romperebbe la baseline collaudata). Revisione dell'SDK solo con motivazione + nuova baseline. Residuo accettato e dichiarato: l'SDK servito è 10.13.0 (compat, solo App+Auth+Database); i suoi advisory propri, se ne emergono, vanno rivalutati.
+
+## Aggiornamento 10/12 11:45
+- (a) **Superato**: config web pubblica ricevuta (apiKey, appId 1:1036213079494:web:…, messagingSenderId, storageBucket); `node firebase/friends3-test/verify-test-config.mjs` → exit 0. `config.test.json` e `.firebaserc` restano fuori da git. `measurementId` escluso; `storageBucket` presente ma Storage NON usato.
+- (d) **Superato**: regole pubblicate (incollate dall'utente) confrontate con `firebase/friends3-kit/database.rules.json`: uguaglianza semantica JSON verificata, hash canonico identico (`5666ed27…`). Il confronto prova il contenuto, non che il testo sia quello attivo ora nel database (evidenza fornita dall'utente).
+- (g) **Ancora aperto**: conferma piano Spark / nessuna fatturazione / nessun Analytics, da fornire dall'utente. F1 resta subordinata a questo controllo.
