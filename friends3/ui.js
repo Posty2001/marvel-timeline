@@ -450,10 +450,12 @@ function paint(v) {
   var ribbon = h('div', { class: 'ribbon', text: 'Ambiente di PROVA (TEST) · dati separati dalla produzione' });
   var main = h('main', { id: 'f3main' }, [h('section', { class: 'v on' }, [h('div', { class: 'vg' }, v.b.filter(Boolean))])]);
   var nav = navItems.length ? h('nav', { class: 'nav', 'aria-label': 'Sezioni Friends' }, navItems.map(function (n) { var a = h('a', { href: '#', role: 'link', 'aria-current': v.nav === n[3] ? 'page' : false }, [ic(n[2]), n[1]]); a.addEventListener('click', function (e) { e.preventDefault(); S.stack = []; S.screen = n[0]; S.err = ''; S.info = ''; render(true); }); return a; })) : null;
-  var app = h('div', { class: 'app' }, [top].concat(banners).concat([ribbon, nav, main]));
+  var classic = h('div', { class: 'ctr', style: 'padding:4px 12px' }, [h('button', { class: 'btn g sm', type: 'button', id: 'f3Classic', onclick: function () { close(); try { W.dispatchEvent(new Event('tva-friends-classic')); } catch (e) {} } }, ['Funzioni classiche: Varianti, Serate, Duelli, Archivio'])]);
+  var app = h('div', { class: 'app' }, [top].concat(banners).concat([ribbon, classic, nav, main]));
   var old = root.querySelector('.app'); if (old) old.remove(); var tt = root.querySelector('.toast'); root.insertBefore(app, tt || null);
   Object.keys(vals).forEach(function (k) { var i = root.querySelector('#' + k); if (i && vals[k]) i.value = vals[k]; });
   root.scrollTop = st; if (fid) { var f = root.querySelector('#' + fid); if (f) { try { f.focus(); } catch (e) {} } }
+  if (!root.hidden && !root.contains(D.activeElement)) { var cf = root.querySelector('.ibtn[aria-label="Chiudi Friends"]'); if (cf) { try { cf.focus(); } catch (e) {} } }   /* finestra modale: il focus non deve restare fuori dal pannello dopo un ridisegno */
   D.title = D.title.replace(/ — Friends$/, '');
 }
 
@@ -461,7 +463,7 @@ function paint(v) {
 function ensureRoot() {
   if (root) return;
   if (!D.getElementById('f3Css')) { var l = D.createElement('link'); l.id = 'f3Css'; l.rel = 'stylesheet'; l.href = 'friends3/friends3.css'; D.head.appendChild(l); }
-  root = h('div', { id: 'f3Root', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'TVA Friends', hidden: true });
+  root = h('div', { id: 'f3Root', class: 'f3-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'TVA Friends', hidden: true });
   root.appendChild(h('div', { id: 'f3Sprite' })); D.body.appendChild(root);
   try { var sp = new DOMParser().parseFromString(W.tvaF3Icons || '', 'image/svg+xml').documentElement; if (sp && sp.nodeName === 'svg') root.querySelector('#f3Sprite').appendChild(D.importNode(sp, true)); } catch (e) {}
   root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !root.querySelector('.f3dlg')) close(); });

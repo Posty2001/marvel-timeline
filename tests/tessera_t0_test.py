@@ -262,7 +262,24 @@ try:
         t = _re.sub(r"  function sync\(\) \{.*?\n", '', t, count=1); t = _re.sub(r"  /\* dopo un riavvio, una revoca.*?\n  setTimeout\(.*?\n", '', t, count=1); return t.replace(' sync: sync,', '')
     ok('G5 loader Friends: solo sync() e ripresa delle revoche in attesa rispetto a %s' % REF11, f3base(f3loader(ni)) == f3loader(oi) and 'function sync()' in f3loader(ni))
     def fuori(t): return _re.sub(r'<meta name="tva-build" content="[^"]*">', '', t.replace(loader(t), '').replace(f3loader(t), ''))   # il numero di build cambia a ogni rilascio: unica differenza ammessa fuori dal loader
-    ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build)', fuori(oi) == fuori(ni))
+    # F1.3 (11/12/2026): modifiche autorizzate al guscio per rendere visibile e raggiungibile il nuovo Friends. Ogni coppia (nuovo -> originale) deve comparire il numero atteso di volte; dopo l'inversione il resto deve coincidere con il riferimento.
+    F13 = [
+      (':not(.friends-overlay):not(.f3-overlay)', ':not(.friends-overlay)', 11),
+      ("['varianti', '\U0001F9EC', 'Varianti'], ['nexus'", "['varianti', '\U0001F9EC', 'Varianti'], ['nexus'", 0),
+    ]
+    def f13rev(t):
+        t = t.replace(':not(.friends-overlay):not(.f3-overlay)', ':not(.friends-overlay)')
+        t = t.replace("['nexus', '\U0001F517', 'Nexus'], ['serate'", "['nexus', '\U0001F517', 'Nexus'], ['squadre', '\U0001F6E1\uFE0F', 'Squadre'], ['serate'")
+        t = t.replace("statChip(linkedList().length, 'collegate'), statChip(Object.keys(ST.evenings)", "statChip(linkedList().length, 'collegate'), statChip(Object.keys(ST.teams).length, 'squadre'), statChip(Object.keys(ST.evenings)")
+        t = t.replace("UI.tab = TABS.some(function (x) { return x[0] === n.ref.tab; }) ? n.ref.tab : 'com'; UI.game = null;", "UI.tab = n.ref.tab; UI.game = null;")
+        t = t.replace("if (window.tvaF3 && window.tvaF3.enabled()) { window.tvaF3.open().catch(function () { openUI('varianti'); }); return; } openUI('varianti'); });\nwindow.addEventListener('tva-friends-classic', function () { openUI('varianti'); });", "openUI('varianti'); });")
+        t = t.replace("btn('Nuovo Friends', function () { closeUI(); window.tvaF3.open(); }, '', { id: 'tfNexus', 'aria-label': 'Apri il nuovo Friends (Nexus privato, prova)' })", "btn('Nexus', function () { window.tvaF3.open(); }, '', { id: 'tfNexus', 'aria-label': 'Apri il Nexus privato (prova)' })")
+        t = _re.sub(r"        if \(!window\.__tvaClassicFriends && window\.tvaF3.*?\n        window\.__tvaClassicFriends = 0;\n", "", t, count=1, flags=_re.S)
+        t = t.replace("window.__tvaClassicFriends = 1; l.click(); return;", "l.click(); return;")
+        return t
+    ok('G6 index.html: le uniche differenze ammesse sono le modifiche F1.3 (cancelli del guscio, ingressi/navigazione Friends)', f13rev(ni).count('f3-overlay') == 0 and f13rev(ni).count('__tvaClassicFriends') == 0 and ni.count(':not(.f3-overlay)') == 11)
+    def fuori13(t): return fuori(f13rev(t))
+    ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche F1.3 dichiarate in G6)', fuori(oi) == fuori13(ni))
     for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:
         ok('G4 %s identico a %s' % (f, REF11), subprocess.run(['git', 'show', REF11 + ':' + f], cwd=ROOT, capture_output=True, text=True).stdout == open(os.path.join(ROOT, f)).read())
 except Exception as e:

@@ -1,0 +1,309 @@
+# TVA Archives — Audit generale (registro) — 11/12/2026
+
+Build di riferimento dell'audit: `20261211-1700-f12` (Netlify TEST `tva-archives-test-1110.netlify.app`, deploy `6b1c1ddecc0fa632a6a8af54`). Build di risposta: `20261211-2000-f13`.
+Stato generale: **registro di criticità; NON si implementa tutto ora.** Unico sviluppo autorizzato il 11/12: correzione F1.3 per il collaudo Friends e riordino dei suoi ingressi. Nessuna criticità è dichiarata risolta senza prova e approvazione dell'utente.
+
+## 1. Registro delle criticità
+
+| ID | Criticità | Evidenza | Priorità | Fase di destinazione | Stato | Criterio di accettazione |
+|---|---|---|---|---|---|---|
+| F01 | Friends 3.0 → Nexus privato: pannello generato ma invisibile (`display:none`, 0×0) | DOM dell'audit; riprodotto in locale dalla Home reale (`homeHubExited` non spuntato): `#f3Root` hidden:false, display:none. Causa radice: i «cancelli» CSS del guscio (`index.html`, regole su `#journeyStarted/#homeHubExited/*Toggle` con `~ *:not(.…)`) nascondono con `display:none !important` ogni figlio del `body` fuori da una lista bianca; `#f3Root` non vi compariva. I test precedenti spuntavano `homeHubExited` e mascheravano il difetto | P1 | F1.3 | **Corretto in TEST (f13), in attesa di collaudo reale e approvazione** | Pannello visibile (≥300×300, in primo piano, focus dentro) aperto da Friends, da Tessera e dal Friends classico, chiudibile e riapribile, su iPhone/iPad vert./orizz., tema scuro/chiaro/auto, con Service Worker; test `tests/f13_open_test.py` (97 controlli) sull'app intera; collaudo reale su iPhone/iPad dell'utente |
+| F02 | Due esperienze Friends (nuova + classica) e Squadre ancora visibile; due voci «Nexus» | Audit; D1 (Squadre fuori dalla UI) approvata | P2 | F1.3 (ingressi) / macro-fase Friends | **Ingressi riordinati in f13**: il nuovo Friends è l'ingresso principale (barra, Tessera); il classico resta come «Funzioni classiche» raggiungibile dal nuovo; tab Squadre rimosso dalla navigazione classica senza cancellare codice, dati, backup; pulsante «Nuovo Friends» distinto dal tab «Nexus». Migrazione completa delle funzioni classiche: F2–F4 (NON autorizzate) | Un solo ingresso principale; nessuna cancellazione di dati storici; tab «Squadre» assente; collaudo utente |
+| F03 | Dati degli adattamenti mescolati alla continuità fumettistica (Spider-Man Terra-616 con interpreti Garfield/Hammond/Holland, alias «L'Uomo Ragno Deluxe», sintesi generica) | Audit sul campione | P1 | Revisione mirata import Atlas / Database | Aperto (non avviato; Atlas e Database sono congelati: serve richiesta esplicita) | Continuità, adattamenti, interpreti, alias e fonti distinti almeno per il campione principale; regole riapplicate al resto; nessun ID cambiato |
+| F04 | Miss Minutes perde il soggetto della domanda contestuale (Loki Terra-199999 · MCU) | Audit | P2 | Intervento mirato Miss Minutes contesto locale (richiesta esplicita: congelata) | Aperto | Loki restituisce Loki; stessa prova su personaggio, universo, artefatto omonimi |
+| F05 | Ritorno dall'Arcade ripropone introduzione e «Registrazione completata» (stesso VAR-ID) | Audit | P2 | Rifinitura globale / Arcade | Aperto | Ritorno senza falsa nuova registrazione, nessun dato modificato |
+| F06 | Atlante classico (300 personaggi/27 universi) e nuovo Atlas (2.171 identità/79 universi/6.801 voci) con conteggi diversi | Audit | P2 | Rifinitura globale / Atlas | Aperto | Conteggi qualificati e coerenti, o spiegazione chiara nella UI |
+| F07 | Tessera → Collezione: «Gli emblemi sono tutti disponibili» con emblemi bloccati | Audit | P2 | Rifinitura Tessera (congelata: richiesta esplicita) | Aperto | Testo coerente con lo stato reale degli emblemi |
+| F08 | Atlas: risultati omonimi («Spider-Man») poco distinguibili; dossier disomogenei | Audit | P2/P3 | Atlas / qualità incrementale | Aperto | Risultati omonimi distinguibili per continuità/universo/media |
+| F09 | Quiz: fonte «indicata, da revisionare»; «Approfondimento nell'Atlante: in arrivo» | Audit | P2/P3 | Collegamento Quiz–Atlante e qualità editoriale incrementale | Aperto | Collegamenti e fonti presenti o dichiarati; nessun «in arrivo» fisso |
+| F10 | Coerenza visiva tra moduli | Audit | P3 | Rifinitura globale (fase 11) | Aperto | Componenti base uniformi, rubrica a 10 criteri |
+| F11 | Microtesti/navigazione secondaria (filtri Comunicazioni `nexus,team,ev,duel,share,sys`; «dieci modi» vs 13 categorie; WandaVision con «POSIZIONE CRONOLOGICA» duplicata; N°093/139 vs 138; speciali prima della stagione; etichette Osservatorio piccole) | Audit | P3 | Rifinitura globale | Aperto | Testi coerenti e verificati sui dati |
+| P-A | Prestazioni non misurate | Audit | P3 | Misurazione dedicata (macro-fase finale) | Aperto | Misure ripetibili su dispositivi reali |
+| P-B | Accessibilità non verificata sistematicamente | Audit | P3 | Final Release (`accessibility-wcag`) | Aperto | Audit WCAG 2.2 AA su flussi principali |
+
+## 2. Osservazioni aggiuntive dell'utente (11/12/2026)
+
+| ID | Osservazione | Priorità | Fase | Stato | Criterio di accettazione |
+|---|---|---|---|---|---|
+| U1 | Home su iPad troppo simile alla versione iPhone | P2 | Rifinitura globale / layout iPad dedicati | Aperto, da progettare | Layout dedicati per iPad verticale e orizzontale, approvati dall'utente su dispositivo reale |
+| U2 | Arcade con vecchia grafica blu | P2 | Fase 11: redesign Arcade (3 copertine, identità TVA) | Aperto | Identità TVA coerente; approvazione utente |
+| U3 | Time Crisis e Multiverse Escape ancora presenti nonostante D-ARC-1 (NON sono giochi da migliorare: rimosso/sospeso) | P2 | Fase 11 (D-ARC-1) | Aperto | Rimossi/sospesi dall'app distribuita; sorgenti conservati; fuori da pacchetto e precache; salvataggi, ricompense e backup preservati; nessuna revoca di XP/sigilli/titoli |
+| U4 | Redesign di TVA Rankings ancora da fare | P2 | Fase 11 | Aperto | Nuova UI/UX senza riscrivere il motore; Friends usa lo stesso sistema; approvazione utente |
+
+## 3. Decisioni e riserve storiche del Master Roadmap da preservare (non eliminare, non anticipare)
+- Tessera/Stile: livelli estetici indipendenti e combinazioni salvabili (revisione prioritaria, bug sovrapposizione slot da accertare; eventuale perdita dati = criticità prioritaria).
+- Redesign Arcade e Rankings (fase 11); Quiz–Atlante e qualità editoriale incrementale.
+- Qualità dati Atlas: distinguere continuità, adattamenti, interpreti, alias, fonti.
+- Miss Minutes: correzione del contesto locale (solo su richiesta esplicita; congelata).
+- Rifiniture di Centrale Operazioni, Evolution, Mandati, Archivio Sigillato, Road to Doomsday, Rete delle Ragnatele.
+- Friends 3.0: F2–F4 NON autorizzate; identità digitale unica con la Tessera; Squadre fuori dalla UI (D1) ma codice, dati, backup conservati.
+- Vincoli: solo `test/tva-archives`, produzione congelata, 0 € extra, nessun deploy autonomo.
+
+## 4. Piano di miglioramento dell'audit (ordine consigliato, non avviato salvo punti 1 e 3)
+1 Visibilità Friends (**f13**) · 2 Collaudo con due account TEST (utente) · 3 Ingresso Friends/Squadre (**f13, parziale**) · 4 Contesto Miss Minutes · 5 Import Atlas · 6 Ritorni e messaggi · 7 Armonizzazione stile · 8 Misure e collaudi residui.
+
+---
+
+# Appendice — Rapporto integrale acquisito (`TVA_Archives_Audit_F12_2026-12-11.md`)
+
+# TVA Archives — Audit della build F1.2
+
+Data: 11 dicembre 2026. Ambiente: esclusivamente TEST.
+
+## Esito
+
+**F1.2 pubblicata sul sito TEST. Valutazione complessiva indicativa: 7/10.**
+
+L'app offre già una buona esperienza visiva e diversi flussi funzionanti, soprattutto Tessera, Timeline e giochi Arcade. Non considero però Friends 3.0 collaudato: la nuova interfaccia viene creata ma rimane invisibile. Inoltre, l'espansione dell'Atlante necessita di una revisione dei dati e Miss Minutes sbaglia almeno una richiesta contestuale riproducibile.
+
+Questo è un audit operativo delle sezioni e dei flussi indicati sotto, con verifiche a campione dei contenuti. Non è una certificazione di ogni voce del database, di tutte le modalità di gioco o della sicurezza Firebase. Le limitazioni sono esplicite: una funzione non provata non è considerata superata.
+
+## Pubblicazione verificata
+
+| Voce | Riscontro |
+|---|---|
+| Progetto | `tva-archives-test-1110` |
+| Sito | https://tva-archives-test-1110.netlify.app/ |
+| Pacchetto | `NETLIFY_TEST_20261211-1700-f12.zip` |
+| Dimensione | 16.722.377 byte, corrispondenti alla dimensione dell'allegato identificato |
+| Deploy pubblicato | `6b1c1ddecc0fa632a6a8af54` |
+| Pannello del deploy | https://app.netlify.com/projects/tva-archives-test-1110/deploys/6b1c1ddecc0fa632a6a8af54 |
+| Conferma Netlify | “Currently published”, “All files already uploaded” |
+
+Il caricamento è stato effettuato dal browser nel progetto TEST. Netlify ha riutilizzato i file già presenti: il pacchetto pubblicato non richiedeva nuovi caricamenti di contenuto rispetto ai file già disponibili. La dicitura Netlify “Production” identifica il deploy principale **di questo progetto TEST**, non il sito di produzione di TVA Archives. Non sono stati aperti o modificati altri progetti Netlify.
+
+Non ho modificato codice, configurazioni, regole Firebase o produzione. Non ho cancellato dati, eseguito ripristini o acquisti, creato account, inviato messaggi o inviti.
+
+## Metodo e copertura
+
+Controlli attraverso Computer Use e browser: navigazione reale, schermate, accessibilità, interazioni e lettura mirata del DOM per diagnosticare Friends. Consultazione integrativa del contenuto dello ZIP e del report di confezionamento presente sul computer; i test descritti in quel report non sono stati ripetuti e non sono presentati come verifiche di questa sessione.
+
+Viste controllate: larghezza iniziale del pannello browser, 390×844, 430×932, 454×700, 768×1024 e 1440×900. La verifica a tutte le dimensioni riguarda soprattutto la Tessera; Friends è stato osservato in vista stretta e desktop, l'Atlante in vista stretta e desktop. Le dimensioni temporanee sono state ripristinate al termine.
+
+Il profilo locale dell'ambiente browser parte da zero titoli visti. Il VAR-ID osservato è rimasto coerente dopo i ritorni tra sezioni. Non ho importato né sostituito il profilo dell'utente.
+
+### Dati di prova aggiunti dalle interazioni
+
+Per provare i giochi sono stati prodotti progressi locali, conservati senza azzeramenti:
+
+- Quiz: una risposta corretta e partita rapida sospesa a 2/10 mediante “Esci e salva”; il menu mostrava 2 Punti Carriera.
+- Who Am I?: indagine risolta con Ultron, esito di 1.000 punti.
+- Draft: partita conclusa con vittoria, 415,24 contro 357,42.
+- Escape: primo episodio “Il Santuario Fratturato” completato, quattro enigmi su quattro.
+- Time Crisis: avvio, pausa e uscita confermata con avviso che il punteggio non sarebbe stato registrato.
+
+Questi risultati riguardano il browser di audit. Nessun titolo Timeline è stato segnato come visto, nessun voto o nota preesistente è stato rimosso.
+
+## Voti per sezione
+
+Voti editoriali su 10, basati sull'esperienza osservata. Misurano la qualità del percorso controllato, non la percentuale di funzioni testate. Il voto di Friends valuta l'accessibilità effettiva di Friends 3.0; quello di Time Crisis è provvisorio.
+
+| Sezione | Voto | Sintesi |
+|---|---:|---|
+| Home e introduzione | 8 | Gerarchia chiara; ritorno dall'Arcade ripropone introduzione e registrazione |
+| Timeline | 8 | Ricerca e scheda serie funzionanti; episodi ben integrati, dettagli editoriali da rifinire |
+| Tessera TVA | 8 | Buona struttura, cinque aree leggibili, fronte/retro funzionante |
+| Atlante / TVA Atlas | 7 | Ricerca e grafi utili; ingressi duplicati e qualità disomogenea dei dossier |
+| Miss Minutes | 6 | Risposta diretta pertinente; richiesta contestuale di Loki interpretata male |
+| Friends 3.0 | 3,5 | Nuovo pannello presente ma nascosto da CSS: flusso principale bloccato |
+| Friends precedente | 6,5 | Moduli navigabili, ma convivono con quelli nuovi e includono Squadre |
+| Rankings | 7,5 | Archivio, modelli e procedura iniziale funzionanti; stile visivo separato |
+| Arcade — hub | 7,5 | Accessi chiari, ritorni e riepilogo ultimo gioco; identità visiva diversa |
+| Quiz Marvel | 8 | Risposte, feedback, punti, avanzamento e pausa funzionanti |
+| Who Am I? | 8 | Indagine e risultato verificati fino alla conclusione |
+| Time Crisis | 7* | Avvio e pausa verificati; gesti rapidi e partita completa non collaudati |
+| Secret Wars Draft | 8 | Intero percorso fino al risultato verificato |
+| Multiverse Escape | 8 | Un episodio completo verificato, con salvataggi e navigazione |
+| Centrale TVA / Missioni | 7,5 | Panoramica e aree principali accessibili; premi e progressioni non collaudati |
+| TVA Live | 7,5 | Calendario aggiornato e provenienza dichiarata; date da armonizzare con Timeline |
+
+## Criticità ordinate per priorità
+
+P1: blocco funzionale o informazione sostanzialmente fuorviante. P2: problema di integrazione, navigazione o comprensione. P3: rifinitura visiva/editoriale. Nessuna evidenza di perdita dati rilevata nei percorsi eseguiti; ciò non equivale a una verifica completa della persistenza.
+
+### F01 — Friends 3.0 caricato ma invisibile — P1, confermato
+
+**Riproduzione:** Home → Friends → pulsante “Nexus” in alto, accessibile come “Apri il Nexus privato (prova)”. Ripetuto dopo un nuovo ingresso nell'app.
+
+**Atteso:** apertura del Nexus privato Friends 3.0, almeno con schermata di accesso.
+
+**Osservato:** rimane visibile Friends precedente. La nuova radice `#f3Root` esiste una sola volta e contiene già “Friends”, “Il tuo Nexus privato”, “Accedi”, “Registrati” e campi e-mail/password. Lettura DOM successiva all'apertura:
+
+```text
+elemento: DIV#f3Root
+hidden: false
+style inline: assente
+display calcolato: none
+visibility: visible
+z-index: 2147480000
+rettangolo: 0 × 0
+antenati body/html: display block
+```
+
+Il problema immediato è quindi la visibilità CSS della radice, non l'assenza del pannello. Non è stata identificata la regola specifica responsabile; non attribuire il difetto a Firebase senza ulteriore diagnosi. Non ho alterato il DOM o gli stili per forzare l'apertura.
+
+**Intervento suggerito:** individuare la regola che mantiene `display:none` e definire una sola convenzione per apertura/chiusura; introdurre uno stato di caricamento visibile e un messaggio di errore se il modulo non diventa utilizzabile.
+
+**Criterio di accettazione:** da un profilo senza account e da uno con account, Nexus deve apparire sopra Friends precedente, offrire accesso/chiusura e ricevere correttamente il focus. Verificare anche la riapertura e il ritorno alla Tessera.
+
+**Blocco conseguente:** chat realtime, coppia privata, identità Firebase, inviti, condivisione Tessera, duelli online, sincronizzazione e recupero non sono stati collaudati. L'esistenza dei relativi file non dimostra che questi flussi funzionino.
+
+### F02 — Due esperienze Friends e presenza di Squadre — P2, confermato
+
+Il pulsante principale Friends apre ancora l'interfaccia precedente: Varianti, Nexus, Squadre, Serate, Duelli, Archivio, Comunicazioni. Vi sono due ingressi denominati Nexus, con significato diverso: scheda del vecchio modulo e pulsante del nuovo pannello privato.
+
+“Squadre” è visibile sia come scheda sia come contatore, in contrasto con la direzione approvata per uno spazio utilizzato in due. Non ho aperto o eliminato squadre.
+
+**Intervento:** rendere Friends 3.0 l'ingresso riconoscibile principale quando pronto; collocare l'eventuale interfaccia storica in un accesso secondario chiaramente etichettato. Rimuovere Squadre dalla navigazione corrente preservando eventuali dati storici e backup.
+
+### F03 — Dati degli adattamenti mescolati alla continuità fumettistica — P1, confermato sul campione
+
+**Riproduzione:** Atlante → TVA Atlas → ricerca “Spider-Man” → “Spider-Man (Earth-616)”.
+
+La scheda dichiara Earth-616 ma indica Andrew Garfield, Nicholas Hammond e Tom Holland come interpreti, senza distinguere gli adattamenti. Tra gli alias compare “L'Uomo Ragno Deluxe”. La sintesi è quasi solo una ripetizione del nome e del tipo di entità. La stessa lista di interpreti ricompare sotto “Interpreti e apparizioni”.
+
+**Impatto:** l'etichetta di continuità suggerisce una precisione che i dati aggregati non mantengono. “Voce essenziale” comunica la limitata profondità, ma non risolve l'ambiguità dei fatti visualizzati.
+
+**Intervento:** distinguere proprietà dell'identità specifica da proprietà generali del personaggio, edizioni editoriali e adattamenti. Trattare gli alias importati con filtri e revisione, attribuire gli interpreti alle incarnazioni corrette e segnalare l'incertezza quando manca una fonte specifica. Non estendere automaticamente a tutto il catalogo i fatti riferiti al personaggio generale.
+
+**Accettazione:** la scheda Earth-616 non deve attribuire indistintamente gli attori delle versioni live action; adattamenti e varianti devono essere collegati e qualificati. Controllare almeno i personaggi principali prima di dichiarare affidabile l'intero import.
+
+### F04 — Miss Minutes perde il soggetto della domanda contestuale — P2, confermato
+
+**Riproduzione:** dossier Loki, Terra-199999 · MCU → “Chiedi a Miss Minutes di questa identità”.
+
+Domanda generata: “Parlami di Loki (Terra-199999 · MCU).” Risposta: “Per Earth-199999 — MCU nella guida non è indicato l'universo.” Segue avviso che l'AI online è disattiva.
+
+**Controllo positivo:** la domanda diretta “Chi è Spider-Man?” produce una sintesi pertinente su Peter Parker, poteri e Amazing Fantasy #15.
+
+**Intervento:** passare al motore locale l'ID dell'identità e il contesto strutturato, evitando che il nome dell'universo prevalga sul personaggio. Se i dati non bastano, mostrare una risposta esplicita sul personaggio richiesto. Non serve attivare servizi a pagamento per correggere questo errore locale.
+
+### F05 — Ritorno dall'Arcade ripropone introduzione e registrazione — P2, osservato
+
+**Riproduzione:** app principale → Arcade → giochi → collegamento “TVA Archives”. L'app mostra nuovamente la copertina; premendo “Inizia il viaggio” appare “Registrazione completata” con lo stesso VAR-ID già esistente, prima di poter rientrare.
+
+Non ho osservato un cambio di identità: il problema è il percorso ripetuto e il messaggio ambiguo, non una perdita d'identità dimostrata.
+
+**Intervento:** riconoscere il profilo già inizializzato al ritorno, aprire la Home o l'ultima sezione pertinente, consentire di rivedere l'introduzione tramite comando volontario.
+
+### F06 — Atlante classico e nuovo Atlas presentano conteggi diversi — P2, confermato
+
+L'ingresso classico mostra 300 personaggi e 27 universi. Il nuovo Atlas mostra 2.171 identità, 79 universi e 6.801 voci. La convivenza è dichiarata, ma l'utente deve attraversare una pagina con conteggi e linguaggio che sembrano descrivere l'archivio complessivo.
+
+**Intervento:** indicare che i numeri appartengono al catalogo classico, oppure usare il nuovo Atlas come ingresso principale con collegamento secondario all'archivio classico. Non eliminare la versione classica finché vi sono funzioni ancora necessarie.
+
+### F07 — Collezione: descrizione degli emblemi incoerente — P2, confermato
+
+In Tessera → Collezione il testo afferma “Gli emblemi sono tutti disponibili”, ma la stessa vista mostra emblemi disabilitati “Da sbloccare”, tra cui Rete di Ragnatele, Gene X e Infinito.
+
+**Intervento:** distinguere emblemi base disponibili da emblemi ottenibili come ricompensa; rendere immediatamente leggibile il requisito dello sblocco.
+
+### F08 — Risultati Atlas poco distinguibili e dossier disomogenei — P2/P3
+
+La ricerca “Spider-Man” funziona e raggruppa i risultati per tipo, ma sotto Opere compaiono più pulsanti con lo stesso titolo “Spider-Man” e la sola etichetta “voce essenziale”. Serve almeno anno, formato o editore per scegliere la voce giusta.
+
+Il dossier Loki ha sezioni e collegamenti narrativi utili; quello importato Earth-616 ha invece descrizioni generiche e ripetizioni. I ritratti mancanti sono gestiti con emblemi/iniziali e il testo spiega la disponibilità limitata: non classifico l'assenza di ritratti come guasto tecnico.
+
+**Intervento:** separare nel catalogo la completezza del dossier dalla disponibilità dell'immagine, rendere ricercabili qualità e fonte, migliorare i sottotitoli dei risultati duplicati.
+
+### F09 — Quiz: collegamenti editoriali e fonti incompleti — P2/P3, confermato
+
+La risposta verificata su Era di Apocalisse mostra “Fonte indicata, da revisionare”, un collegamento generico a X-Men e “Approfondimento nell'Atlante Marvel: in arrivo (non ancora collegato)”. Il sistema di gioco funziona, ma il circuito di approfondimento è incompleto.
+
+**Intervento:** collegare i concetti a dossier Atlas esistenti, sostituire le fonti generiche con riferimenti pertinenti e distinguere chiaramente contenuti verificati e da revisionare. Non attribuire una qualità editoriale uniforme a tutto il pool sulla base del suo numero.
+
+### F10 — Coerenza visiva tra moduli — P3, confermato
+
+Home, Tessera e Atlas condividono neri, bordeaux, oro e tipografia da archivio. Rankings vira al viola; Arcade e giochi usano blu e caratteri più marcati; Quiz usa forti accenti arancioni. Le singole viste restano leggibili, ma il passaggio comunica prodotti distinti.
+
+**Intervento:** mantenere l'identità di ciascun gioco usando una base comune per sfondi, bordi, pulsanti primari, tipografia dei testi e navigazione di ritorno. Usare l'accento specifico per stati e contenuti, senza rifare le funzioni già stabili.
+
+### F11 — Microtesti e navigazione secondaria — P3
+
+- Comunicazioni Friends espone filtri tecnici come `nexus`, `team`, `ev`, `duel`, `share`, `sys`: tradurli in etichette comprensibili.
+- Nel nuovo Atlas il testo “Un archivio, dieci modi di entrarci” precede 13 categorie visibili: allineare la frase al contenuto corrente.
+- La scheda WandaVision espone “POSIZIONE CRONOLOGICA” due volte con significati diversi: ordine Disney+ post-Endgame e numero del catalogo. Nominare distintamente i due campi.
+- La scheda WandaVision indica N°093 su 139, mentre il progresso globale è su 138 titoli. La variante Encore esclusa dal progresso rende plausibile la differenza, ma il contesto dovrebbe spiegarla meglio.
+- Gli speciali di WandaVision vengono mostrati prima della stagione principale e con nomi generici “Episodio 1/2”: dare priorità ai nove episodi principali e usare titoli descrittivi degli speciali.
+- Distanze e nodi dell'Osservatorio non rappresentano gerarchie: il testo lo spiega bene, ma le etichette in vista generale sono molto piccole. Affiancare un elenco ricercabile aiuta l'uso senza zoom.
+
+## Riscontri positivi e limiti per area
+
+### Home e navigazione
+
+Home leggibile: progresso, prossimo titolo, statistiche, missione attiva e due accessi chiari ad Arcade e Rankings. La barra principale mantiene le sezioni attese. Il menu laterale conserva accessi alle parti della Timeline. I pulsanti ridondanti Home Atlante/Tessera non sono presenti nel campione osservato.
+
+### Tessera
+
+Verificati apertura, fronte/retro e navigazione tra Tessera, Carriera, Atelier, Collezione e Identità. Carriera spiega correttamente la distinzione tra rango basato sulla guida e livello basato sugli XP. Atelier presenta salvataggio, annullamento, categorie e avviso sulla permanenza locale delle foto. Identità mostra selezioni di origine/preferiti e controlli di privacy.
+
+Non sono stati salvati nome, foto, preferiti, emblemi o impostazioni di privacy. Non sono stati provati export/condivisione o ripristino.
+
+Una prima schermata mostrava carta e comandi molto compressi. Il difetto non si è riprodotto dopo il caricamento alle dimensioni 390, 430, 454, 768 e 1440 px: rimane un'anomalia transitoria di caricamento da indagare, non un breakpoint difettoso confermato.
+
+### Timeline ed episodi
+
+Verificati ricerca “WandaVision”, risultato, apertura scheda, ritorno ed espansione episodi. Sono presenti nove episodi della miniserie con nomi e date e due speciali separati. Il testo chiarisce che, senza voti agli episodi, resta il voto originale.
+
+Non sono state alterate spunte o valutazioni: sincronizzazione bidirezionale visto/serie, media aritmetica, esclusione speciali, persistenza dopo riavvio e copertura di tutte le serie restano da collaudare con dati di prova dedicati.
+
+### Atlas
+
+Verificati ingresso classico/nuovo, ricerca, dossier Loki e Spider-Man Earth-616, grafo TVA Nexus, Osservatorio e selezione MCU con pannello e collegamenti. Nel grafo viene dichiarato che sono mostrati 20 collegamenti su 78 disponibili e sono distinti i tipi di relazione: buona trasparenza.
+
+La classificazione della mappa colloca Earth-616 tra le voci con indicazione “Separata dagli universi”: merita una verifica editoriale specifica, vista la natura della continuità fumettistica. È un riscontro di etichettatura, non la prova che tutte le associazioni siano sbagliate.
+
+Non sono stati verificati tutti i nodi, tutte le categorie, percorsi automatici, raccolte e importazione ritratti.
+
+### Rankings
+
+Archivio vuoto comprensibile, ricerca e filtri esposti, modelli per Personaggi/Villain/Film/Serie/Fumetti/Saghe/libera. La procedura guidata apre campi titolo/descrizione, Top o Tier List, categoria e scelta immagini/testo. Annullamento funzionante.
+
+Non sono stati creati ranking persistenti né provati riordino, esportazione immagini, import/export backup o condivisione Friends. Il voto non certifica questi percorsi.
+
+### Quiz e giochi
+
+Quiz: selezione rapida, opzione timer facoltativo da 30 secondi, protezione spoiler, formati e avvio. Il timer è apparso in partita; non è stato cronometrato con precisione. Feedback, punteggio, combo, domanda successiva, pausa e ripresa disponibile dal menu verificati. La mappa Campagna mostra nove mondi e regole delle Prove Supreme: tre atti, 0–100, soglia 70. Non sono stati completati campagna, daily, duelli CPU o tutte le tipologie.
+
+Who Am I?: indizio iniziale coerente, risposta Ultron accettata, risultato e immagine mostrati. Aiuti e tutte le difficoltà non verificati.
+
+Time Crisis: missione attiva, campo di gioco, integrità e pausa con conferma di uscita. Non collaudate durata completa, accuratezza dei gesti, difficoltà o bilanciamento.
+
+Draft: cinque offerte per turno, sequenza turni CPU, squadra, cinque ruoli distinti, auto ruoli, battaglia e risultato. I suggerimenti segnalano contromosse mentre i ruoli CPU sono etichettati come nascosti: verificare se questa anticipazione è intenzionale e comunicarla. Alcune carte mostrano aree illustrative molto vuote; migliorare la resa dei fallback senza promettere immagini non disponibili. Bilanciamento non valutabile da una sola vittoria.
+
+Escape: intero primo episodio verificato. Sequenza simboli, codice, scelta multipla reliquie, sequenza direzioni, salvataggi e finale funzionano. Gli altri due episodi sono presenti ma non sono stati completati.
+
+### Centrale TVA e Live
+
+Panoramica con identità, XP, prossimo titolo e missioni attive. Schede Missioni e Operazioni accessibili. Operazioni distingue account personale facoltativo, backup e collegamento cloud. Non ho attivato sincronizzazioni, importazioni o azioni di massa. Pagamento premi, tetti XP e stagioni non collaudati.
+
+Live mostra aggiornamento del 10 dicembre, provenienza e versione dei dati, filtri, calendario e date con etichette provvisorie. Positivo che le date TMDB non vengano automaticamente dichiarate ufficiali. Timeline usa in alcuni casi etichette “Confermato” mentre Live indica “Provvisorio”: riconciliare il significato fra annuncio dell'opera e conferma della data. Non ho verificato esternamente le date o seguito titoli, e non considero provato il sistema di avvisi/trailer.
+
+## Prestazioni e accessibilità
+
+Le sezioni sono risultate utilizzabili una volta caricate, ma diversi ingressi hanno mostrato stati intermedi: Quiz inizialmente quasi vuoto, Atlas in caricamento, vecchia Tessera prima dell'interfaccia aggiornata. Alcune letture del browser sono andate in timeout. Questi tempi includono lo strumento di controllo e non vanno trasformati in valori di caricamento dell'app.
+
+Il report del pacchetto indica circa 36,73 MB decompressi, 879 elementi e `index.html` da circa 4,87 MB. Sono indizi per un'analisi prestazionale mirata, non misure dei byte effettivamente trasferiti a ogni apertura. Raccomando misure su cache fredda/calda e rete mobile, distinguendo download, parsing ed esecuzione.
+
+Non ho misurato LCP, INP, CLS, memoria, CPU o comportamento su rete rallentata; non ho ripetuto i controlli offline descritti nel report di release. Nessun voto Lighthouse è stato inventato.
+
+Buoni elementi osservati: nomi accessibili per molti pulsanti, etichette delle schede, testi di stato, contrasto generale dei pulsanti principali. Restano da verificare sistematicamente tastiera, focus nei pannelli sovrapposti, lettore schermo, zoom 200%, contrasto numerico e interazione touch su dispositivo reale. Il fatto che un controllo sia raggiungibile da Computer Use non certifica la conformità WCAG.
+
+## Piano di miglioramento consigliato
+
+| Ordine | Lavoro | Prova concreta di completamento |
+|---|---|---|
+| 1 | Correggere visibilità Friends 3.0 | Nexus visibile, chiudibile e riapribile da accesso principale e Tessera |
+| 2 | Collaudare Friends con due account TEST | Accesso, invito/accettazione, chat, disconnessione/ritorno, identità unica e revoca delle condivisioni |
+| 3 | Chiarire ingresso Friends e rimuovere Squadre dalla UI corrente | Un solo percorso principale, nessuna cancellazione dei dati storici |
+| 4 | Correggere contesto Miss Minutes | Loki restituisce Loki; stessa prova su personaggio, universo e artefatto omonimi |
+| 5 | Revisione mirata import Atlas | Continuità, attori, alias e fonti corretti almeno per il campione principale; regole riapplicate al resto |
+| 6 | Rifinire ritorni e messaggi | Ritorno da Arcade senza falsa nuova registrazione; testi Collezione e filtri comprensibili |
+| 7 | Armonizzare navigazione e stile | Stessi componenti base, conteggi Atlas qualificati, opere omonime distinguibili |
+| 8 | Misurare e collaudare i flussi rimasti | Prestazioni ripetibili; episodi, ranking e backup verificati con dati dedicati |
+
+Le correzioni devono restare su TEST. Non suggerisco nuovi servizi a pagamento: questi interventi riguardano integrazione, CSS, qualità dei dati e verifiche dell'app esistente.
+
+## Decisione consigliata
+
+Mantenere F1.2 su TEST. Non promuovere Friends 3.0 come completato finché non è visibile e non supera il collaudo con due utenti. Conservare le parti già stabili e risolvere prima i blocchi di integrazione, poi la qualità editoriale e infine le rifiniture grafiche. Nessuna modifica applicativa è stata effettuata durante questo audit.
