@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T20:57:51+00:00",
+ "generated_at": "2026-12-11T22:03:06+00:00",
  "items": [
   {
    "category": "film",
@@ -21,7 +21,7 @@
    "officialDates": [],
    "poster": "/6uOkzW0gF1ANWz2flhwXfTUQuLY.jpg",
    "precision": "day",
-   "reason": "Data da TMDB, non confermata da una fonte ufficiale. In post-produzione",
+   "reason": "Data da TMDB, non confermata da una fonte ufficiale. Gia uscito",
    "signals": [
     "company",
     "keyword"
