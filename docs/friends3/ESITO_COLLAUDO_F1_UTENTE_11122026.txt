@@ -1,0 +1,361 @@
+PS C:\Users\Utente\Downloads\FRIENDS3_F11_KIT_FIREBASE_COLLAUDO_WINDOWS\friends3-kit-f11> powershell -ExecutionPolicy Bypass -File .\f1\collaudo-f1.ps1
+Node: v24.21.0   npm: 11.19.0   Java: openjdk version "21.0.13" 2026-10-20 LTS   Data: 2026-12-11T00:25:29
+
+===== 1/5 verifica baseline F0 =====
+
+> baseline
+> node scripts/verify-baseline.mjs
+
+baseline F0 integra (10 file)
+
+===== 2/5 generatore regole F1 (--check) =====
+F1 rules: coerenti col generatore
+
+===== 3/5 lint regole (baseline + F1) =====
+
+> lint:rules
+> node tests/rules-lint.mjs
+
+lint regole: 63 espressioni controllate, 0 problemi
+lint regole: 83 espressioni controllate, 0 problemi
+
+===== 4/5 8 test F1 su emulatore ufficiale =====
+!  emulators: You are not currently authenticated so some features may not work correctly. Please run firebase login to authenticate the CLI.
+i  emulators: Starting emulators: database
+i  emulators: Detected demo project ID "demo-tva-friends3", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  database: Database Emulator logging to database-debug.log
+i  Running script: node --test f1/f1.rules.test.mjs
+✔ F1-00 marcatore backend (2777.2885ms)
+✔ F1-01 join: il creatore elenca le richieste; l'invitato e gli estranei no (1468.7135ms)
+[2026-12-10T23:27:15.266Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/join/bob failed: permission_denied
+[2026-12-10T23:27:15.366Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/join/bob failed: permission_denied
+✔ F1-02 join: nessuna scrittura nuova concessa dalla lettura (314.3355ms)
+[2026-12-10T23:27:15.786Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:15.795Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/bob failed: permission_denied
+✔ F1-03 card: solo il proprietario scrive, solo i membri leggono (657.7048ms)
+[2026-12-10T23:27:16.240Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.253Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.262Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.276Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.291Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.310Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.338Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.359Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.378Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.391Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.412Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:16.443Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+✔ F1-04 card: whitelist e limiti (434.7681ms)
+✔ F1-05 card: ritirare un campo = riscrivere senza; ritirare tutto = rimuovere (313.2618ms)
+[2026-12-10T23:27:17.240Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+[2026-12-10T23:27:17.689Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+✔ F1-06 card: nessun accesso con legame chiuso, con blocco o senza e-mail verificata (985.09ms)
+[2026-12-10T23:27:17.974Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/carol failed: permission_denied
+[2026-12-10T23:27:18.032Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/card/alice failed: permission_denied
+✔ F1-07 card: un estraneo non può scrivere né sulla propria né su quelle altrui (273.6346ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12040.1205
++  Script exited successfully (code 0)
+i  emulators: Shutting down emulators.
+i  database: Stopping Database Emulator
+!  Database Emulator has exited upon receiving signal: SIGINT
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+===== 5/5 49 test F0 sulle regole F1 (emulatore) =====
+!  emulators: You are not currently authenticated so some features may not work correctly. Please run firebase login to authenticate the CLI.
+i  emulators: Starting emulators: database
+i  emulators: Detected demo project ID "demo-tva-friends3", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  database: Database Emulator logging to database-debug.log
+i  Running script: node f1/regress-baseline-on-f1.mjs
+✔ 00b integrità harness: letture privilegiate di scalare, oggetto e nodo inesistente (3767.2771ms)
+[2026-12-10T23:27:56.961Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 01 creazione: solo e-mail verificata, coppia atomica (861.8662ms)
+[2026-12-10T23:27:57.940Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/join/carol failed: permission_denied
+✔ 02 invito monouso: creazione, richiesta, conferma congiunta, riuso negato (806.4134ms)
+[2026-12-10T23:27:58.155Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/join/bob failed: permission_denied
+✔ 03 invito scaduto rifiutato alla richiesta (214.8814ms)
+[2026-12-10T23:27:58.468Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 04 concorrenza: due richiedenti, conferme simultanee → un solo membro entra (401.8928ms)
+[2026-12-10T23:27:58.820Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:27:58.910Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:27:58.970Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:27:58.993Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:27:59.012Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:27:59.128Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1/del failed: permission_denied
+[2026-12-10T23:27:59.141Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m3 failed: permission_denied
+✔ 05 messaggi: autore/ts immutabili, nessun altro modifica, nessuna cancellazione fisica, tombstone (583.141ms)
+[2026-12-10T23:27:59.359Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/alice failed: permission_denied
+[2026-12-10T23:27:59.370Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/bob failed: permission_denied
+[2026-12-10T23:27:59.409Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/read/alice failed: permission_denied
+✔ 06 reazioni e letture: solo la propria (267.6333ms)
+[2026-12-10T23:27:59.654Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:27:59.661Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/members/carol failed: permission_denied
+[2026-12-10T23:27:59.673Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/carol failed: permission_denied
+✔ 07 estranei: nessuna lettura né scrittura (263.546ms)
+[2026-12-10T23:27:59.984Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:00.002Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:00.073Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:00.120Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 08 uscita: revoca immediata; riattivazione solo con doppio consenso, nuova revisione, senza blocco (519.8315ms)
+[2026-12-10T23:28:00.332Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 09 blocco: impedisce la riattivazione anche con consensi validi (139.3081ms)
+[2026-12-10T23:28:00.525Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:00.622Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 10 nessun terzo membro (289.8957ms)
+[2026-12-10T23:28:00.975Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:00.991Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:01.011Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/reactivate/alice failed: permission_denied
+[2026-12-10T23:28:01.024Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/reactivate/alice failed: permission_denied
+[2026-12-10T23:28:01.075Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:01.100Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:01.157Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 11a due cicli consecutivi: i consensi di un ciclo non valgono per il successivo (587.9725ms)
+[2026-12-10T23:28:01.424Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:01.447Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:01.457Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/reactivate/alice failed: permission_denied
+[2026-12-10T23:28:01.488Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/reactivate/bob failed: permission_denied
+[2026-12-10T23:28:01.570Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/reactivate/carol failed: permission_denied
+[2026-12-10T23:28:01.660Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/reactivate/bob failed: permission_denied
+✔ 11b chiusura: la revisione deve aumentare di 1; consensi solo a coppia chiusa e per se stessi (448.8368ms)
+[2026-12-10T23:28:02.002Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:02.174Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 11c la riattivazione richiede un partner registrato e non lo cambia (610.163ms)
+[2026-12-10T23:28:02.495Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:02.508Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:02.520Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/alice failed: permission_denied
+[2026-12-10T23:28:02.527Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/read/alice failed: permission_denied
+[2026-12-10T23:28:02.707Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:02.717Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:02.723Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/bob failed: permission_denied
+[2026-12-10T23:28:02.740Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/read/bob failed: permission_denied
+✔ 12a blocco: taglia chat, reazioni, letture, contatore, archivio per ENTRAMBI; meta/block restano leggibili (495.6771ms)
+[2026-12-10T23:28:02.911Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:02.942Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/reactivate/alice failed: permission_denied
+[2026-12-10T23:28:02.956Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/block/bob failed: permission_denied
+[2026-12-10T23:28:03.043Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/block/carol failed: permission_denied
+✔ 12b blocco: niente archiviazione, consensi o conferme; chi blocca può sbloccare, l’altro no (376.4992ms)
+✔ 12c blocco: dopo sblocco con coppia ancora attiva l’accesso riprende (447.4272ms)
+[2026-12-10T23:28:03.937Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:04.007Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/join/carol failed: permission_denied
+✔ 12d blocco: nessuna nuova richiesta/conferma di membri (416.9627ms)
+[2026-12-10T23:28:04.236Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:04.245Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:04.269Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:04.287Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:04.295Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:04.307Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:04.319Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 13a nessun membro/partner/invito consumato con scritture separate o parziali (409.3916ms)
+[2026-12-10T23:28:04.637Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/join/carol failed: permission_denied
+[2026-12-10T23:28:04.705Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:04.810Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:04.905Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 13b richiedente errato: nessuna richiesta, conferma di uno sconosciuto o join di un altro (488.007ms)
+[2026-12-10T23:28:05.862Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 13c invito scaduto DOPO la richiesta: la conferma è rifiutata (959.3838ms)
+[2026-12-10T23:28:06.202Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/join/bob failed: permission_denied
+[2026-12-10T23:28:06.269Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:06.655Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:06.821Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/join/bob failed: permission_denied
+✔ 13d invito già usato / revocato / di un’altra coppia (957.1874ms)
+[2026-12-10T23:28:07.010Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:07.073Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:07.121Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:07.187Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:07.249Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:07.359Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:07.428Z]  @firebase/database: FIREBASE WARNING: set at /invites/invh1/used failed: permission_denied
+✔ 13e revoca: solo il creatore, mai su inviti usati; nessuna modifica di exp/pid/by (605.9906ms)
+[2026-12-10T23:28:07.578Z]  @firebase/database: FIREBASE WARNING: set at /invites/h1 failed: permission_denied
+[2026-12-10T23:28:07.588Z]  @firebase/database: FIREBASE WARNING: set at /invites/h2 failed: permission_denied
+[2026-12-10T23:28:07.593Z]  @firebase/database: FIREBASE WARNING: set at /invites/h3 failed: permission_denied
+[2026-12-10T23:28:07.605Z]  @firebase/database: FIREBASE WARNING: set at /invites/h4 failed: permission_denied
+[2026-12-10T23:28:07.611Z]  @firebase/database: FIREBASE WARNING: set at /invites/h5 failed: permission_denied
+[2026-12-10T23:28:07.674Z]  @firebase/database: FIREBASE WARNING: set at /invites/h6 failed: permission_denied
+[2026-12-10T23:28:07.728Z]  @firebase/database: FIREBASE WARNING: set at /invites/h7 failed: permission_denied
+[2026-12-10T23:28:07.755Z]  @firebase/database: FIREBASE WARNING: set at /invites/h8 failed: permission_denied
+✔ 13f durata massima 24 h effettiva e inviti solo per la propria coppia (349.0176ms)
+[2026-12-10T23:28:07.977Z]  @firebase/database: FIREBASE WARNING: set at /invites/h9 failed: permission_denied
+[2026-12-10T23:28:08.108Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/join/dave failed: permission_denied
+[2026-12-10T23:28:08.190Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 13g nessun invito per una coppia già completa; nessun nuovo partner (413.3206ms)
+[2026-12-10T23:28:08.428Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/members/bob failed: permission_denied
+[2026-12-10T23:28:08.504Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/members/alice failed: permission_denied
+[2026-12-10T23:28:08.509Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/members failed: permission_denied
+[2026-12-10T23:28:08.520Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/members failed: permission_denied
+[2026-12-10T23:28:08.528Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:08.539Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:08.545Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/meta/partner failed: permission_denied
+[2026-12-10T23:28:08.556Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/meta failed: permission_denied
+[2026-12-10T23:28:08.560Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1 failed: permission_denied
+[2026-12-10T23:28:08.572Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:08.591Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:08.611Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 13h membri immutabili: nessuna rimozione, sostituzione o riscrittura del nodo (420.8897ms)
+[2026-12-10T23:28:08.848Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:08.905Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:08.923Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 13j max 2 membri senza numChildren: solo creatore + partner, nessuna seconda conferma (375.163ms)
+[2026-12-10T23:28:09.089Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/members/alice failed: permission_denied
+[2026-12-10T23:28:09.136Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:09.201Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:09.245Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:09.368Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 13i creazione: nessun «squatting» di una coppia altrui o orfana (381.6368ms)
+[2026-12-10T23:28:09.542Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/bob failed: permission_denied
+[2026-12-10T23:28:09.547Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/bob failed: permission_denied
+[2026-12-10T23:28:09.553Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1 failed: permission_denied
+[2026-12-10T23:28:09.557Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1 failed: permission_denied
+[2026-12-10T23:28:09.560Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx failed: permission_denied
+[2026-12-10T23:28:09.595Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:09.624Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1/rx failed: permission_denied
+[2026-12-10T23:28:09.637Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+✔ 14a l’autore del messaggio non può toccare le reazioni altrui in nessun modo (397.1604ms)
+[2026-12-10T23:28:09.933Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/bob failed: permission_denied
+[2026-12-10T23:28:09.939Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/bob failed: permission_denied
+[2026-12-10T23:28:09.943Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/inesistente/bob failed: permission_denied
+[2026-12-10T23:28:09.951Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m3/bob failed: permission_denied
+[2026-12-10T23:28:10.004Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/rx/m1/bob failed: permission_denied
+✔ 14b reazioni: solo proprie, valori ammessi, solo su messaggi esistenti e non eliminati (238.222ms)
+[2026-12-10T23:28:10.176Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 14c risposte e reazioni restano coerenti con tombstone e modifiche (478.7527ms)
+[2026-12-10T23:28:10.619Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.633Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.644Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.657Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.666Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.689Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.706Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.711Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.724Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.741Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.748Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:10.754Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+✔ 15a modifica del testo: serve ed valido e crescente; ts/autore/risposta immutabili (386.8791ms)
+[2026-12-10T23:28:11.006Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.012Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.025Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.038Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.044Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.056Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+✔ 15b riscrittura dell’intero messaggio: stesso vincolo di autore, ts, ed, risposta (199.563ms)
+[2026-12-10T23:28:11.276Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.285Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.289Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.294Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.303Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.369Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+✔ 15c messaggio eliminato: congelato, non ripristinabile né modificabile (299.1927ms)
+[2026-12-10T23:28:11.525Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.544Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.641Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:11.657Z]  @firebase/database: FIREBASE WARNING: update at /pairs/p1/chat/m1 failed: permission_denied
+✔ 15d eliminazione logica: t deve diventare vuoto, del solo true, serve ed (321.7687ms)
+[2026-12-10T23:28:11.872Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:11.890Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:11.902Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:11.909Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:11.922Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:11.928Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:11.940Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:11.949Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:11.959Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 15e creazione: forma, id, ts, campi non ammessi, risposta esistente (267.9443ms)
+[2026-12-10T23:28:12.153Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/read/alice failed: permission_denied
+[2026-12-10T23:28:12.158Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/read/alice failed: permission_denied
+[2026-12-10T23:28:12.166Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/read/bob failed: permission_denied
+✔ 15f letture: solo il proprio indicatore, valore numerico non futuro (207.2378ms)
+[2026-12-10T23:28:12.339Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:12.348Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:12.355Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:12.362Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:12.372Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/cnt failed: permission_denied
+[2026-12-10T23:28:12.375Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/cnt failed: permission_denied
+[2026-12-10T23:28:12.382Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/cnt failed: permission_denied
+[2026-12-10T23:28:12.387Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/cnt/active failed: permission_denied
+[2026-12-10T23:28:12.391Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/cnt failed: permission_denied
+✔ 16a contatore accoppiato al messaggio: nessun incremento o decremento isolato (224.8902ms)
+[2026-12-10T23:28:12.573Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:12.583Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:12.589Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 16b soglia 20.000: nessuna scrittura oltre il limite (197.9625ms)
+[2026-12-10T23:28:12.791Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 16c concorrenza alla soglia: due invii simultanei sull’ultimo posto → uno solo riesce (264.9844ms)
+[2026-12-10T23:28:12.988Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:13.026Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:13.038Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:13.052Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:13.058Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:13.065Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:13.071Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:13.076Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:13.093Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+[2026-12-10T23:28:13.144Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending/n failed: permission_denied
+[2026-12-10T23:28:13.153Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending/hash failed: permission_denied
+✔ 16d ticket di archiviazione: solo membri, parametri validi, uno alla volta, non modificabile (298.4591ms)
+[2026-12-10T23:28:13.311Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending/ack/alice failed: permission_denied
+[2026-12-10T23:28:13.378Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending/ack/alice failed: permission_denied
+[2026-12-10T23:28:13.386Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending/ack/bob failed: permission_denied
+[2026-12-10T23:28:13.472Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending/ack/carol failed: permission_denied
+✔ 16e conferme: ciascun membro conferma solo per sé con l’hash del ticket (388.4515ms)
+[2026-12-10T23:28:13.693Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:13.762Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:13.858Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:13.919Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:13.978Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/chat/m1 failed: permission_denied
+[2026-12-10T23:28:13.990Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:14.000Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:14.008Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:14.022Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:14.110Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 16f cancellazione fisica: solo con ticket + doppia conferma, entro upTo e n, accoppiata al contatore (702.9862ms)
+[2026-12-10T23:28:14.557Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending/removed failed: permission_denied
+[2026-12-10T23:28:14.565Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending/removed failed: permission_denied
+[2026-12-10T23:28:14.626Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending failed: permission_denied
+✔ 16g «removed» non si azzera né si altera; il ticket si chiude senza perdere messaggi (462.8296ms)
+[2026-12-10T23:28:14.893Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+[2026-12-10T23:28:14.935Z]  @firebase/database: FIREBASE WARNING: update at / failed: permission_denied
+✔ 16h ripresa: dopo la liberazione controllata si può inviare di nuovo (227.2091ms)
+[2026-12-10T23:28:15.395Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/archive/pending/ack/bob failed: permission_denied
+✔ 16i archivio inaccessibile a estranei/non verificati e a coppia chiusa (462.8307ms)
+[2026-12-10T23:28:15.652Z]  @firebase/database: FIREBASE WARNING: set at /userPairs/alice/p1 failed: permission_denied
+[2026-12-10T23:28:15.695Z]  @firebase/database: FIREBASE WARNING: set at /userPairs/carol/p1 failed: permission_denied
+✔ 17 userPairs: solo il proprio indice e solo per coppie di cui si è membri (357.223ms)
+[2026-12-10T23:28:16.228Z]  @firebase/database: FIREBASE WARNING: set at /altro/x failed: permission_denied
+[2026-12-10T23:28:16.292Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1/altro failed: permission_denied
+[2026-12-10T23:28:16.360Z]  @firebase/database: FIREBASE WARNING: set at /pairs/p1 failed: permission_denied
+✔ 18 default negato: nessun percorso non previsto è scrivibile o leggibile (695.1938ms)
+backend dei test: emulatore
+✔ 00 backend dichiarato (66.5577ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26608.8299
+
+REGRESSIONE F0 SULLE REGOLE F1 (EMULATORE UFFICIALE): pass -1, fail -1
+ESITO NEGATIVO: attesi 49 pass e 0 fail.
+!  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  database: Stopping Database Emulator
+!  Database Emulator has exited upon receiving signal: SIGINT
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "node f1/regress-baseline-on-f1.mjs" exited with code 1
+
+==================================================
+COLLAUDO F1: NEGATIVO al passo 5/5 49 test F0 sulle regole F1 (emulatore)
+SHA-256 regole F1: 203675fcdc3352e533b79cd1594ed0bdf56bdf0dac56658924983595fc68c9be
+SHA-256 baseline:   23abe3c2d6df3ed761d1ff2b4230aa5942fbf40644cf8c361007e163ac36b4de
+PS C:\Users\Utente\Downloads\FRIENDS3_F11_KIT_FIREBASE_COLLAUDO_WINDOWS\friends3-kit-f11>

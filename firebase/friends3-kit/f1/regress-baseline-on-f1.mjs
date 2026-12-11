@@ -8,6 +8,7 @@ import { mkdtempSync, cpSync, writeFileSync, readFileSync, rmSync } from 'node:f
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { parseNodeTest } from './parse-node-test.mjs';
 const kit = fileURLToPath(new URL('..', import.meta.url));
 const sim = process.argv.includes('--sim');
 if (!sim && !process.env.FIREBASE_DATABASE_EMULATOR_HOST) { console.error('ERRORE: emulatore ufficiale non attivo. Esegui tramite: npx firebase emulators:exec --only database --project demo-tva-friends3 "node f1/regress-baseline-on-f1.mjs" (oppure usa f1/collaudo-f1.ps1). Il simulatore richiede --sim ed è NON ufficiale.'); process.exit(2); }
@@ -19,10 +20,10 @@ try {
   writeFileSync(join(tmp, 'package.json'), '{"type":"module"}');
   const r = spawnSync(process.execPath, ['--test', join(tmp, 'tests', 'pairs.rules.test.mjs')], { encoding: 'utf8', env: { ...process.env, RULES_BACKEND: sim ? 'sim' : 'emu' } });
   process.stdout.write(r.stdout || ''); process.stderr.write(r.stderr || '');
-  const g = k => { const m = new RegExp('^# ' + k + ' (\\d+)', 'm').exec(r.stdout || ''); return m ? +m[1] : -1; };
-  const pass = g('pass'), fail = g('fail');
-  console.log(`\nREGRESSIONE F0 SULLE REGOLE F1 (${sim ? 'SIMULATORE — NON ufficiale' : 'EMULATORE UFFICIALE'}): pass ${pass}, fail ${fail}`);
+  const res = parseNodeTest(r.stdout);                                              /* riconosce i riepiloghi di Node 18–24 (spec e TAP), anche con CRLF su Windows */
+  const pass = res ? res.pass : -1, fail = res ? res.fail : -1;
+  console.log(`\nREGRESSIONE F0 SULLE REGOLE F1 (${sim ? 'SIMULATORE — NON ufficiale' : 'EMULATORE UFFICIALE'}): pass ${pass}, fail ${fail}${res && res.via !== 'riepilogo' ? ' (' + res.via + ')' : ''}`);
   status = r.status === 0 && fail === 0 && pass === 49 ? 0 : 1;
-  if (status) console.error('ESITO NEGATIVO: attesi 49 pass e 0 fail.');
+  if (status) console.error(res ? 'ESITO NEGATIVO: attesi 49 pass e 0 fail.' : 'ESITO NON DETERMINABILE: riepilogo di node --test non riconosciuto (il collaudo non è considerato superato).');
 } finally { rmSync(tmp, { recursive: true, force: true }); }
 process.exit(status);

@@ -12,20 +12,31 @@ FAKE += r"""
 N.watchPairs=function(u,cb){setTimeout(function(){cb(mode.m==='none'?[]:[{pid:'n0123456789ab',ts:1}]);},0);return function(){};};
 N.watchNexus=function(pid,uid,cb){setTimeout(function(){var me=uid;var meta={createdBy:me,state:mode.m==='closed'?'closed':'active',rev:3,partner:mode.m==='solo'?'':'u2'};
  cb({uid:me,meta:meta,join:mode.m==='solo'?{u9:{h:'c'.repeat(64),ts:Date.now()-60000}}:{},block:{},reactivate:mode.m==='closed'?{u2:3}:{},
- cards:mode.m==='active'?{u2:{n:'Mara Vance',av:'x3',rev:1,ti:'Custode del Tempo',tid:'VAR-204117',mo:'Il tempo è una scelta.',rk:'Agente',lv:12,xp:2840,se:'Stagioni concluse 2 · 21 sigilli · Cronista del Tempo 3/3',ve:'Critico · Emblema Ragno · Esploratore',bd:'6/14 · Critico, Esploratore, Archivista',pe:'Tema Cosmic · Cornice Oro · Sfondo Orologio spezzato'},u1:{n:'Franco',av:'x1',rev:1}}:{},errors:[]});},0);return function(){};};
+ cards:(mode.m==='active'||mode.m.indexOf('rev-')===0)?{u2:{n:'Mara Vance',av:'x3',rev:1,ti:'Custode del Tempo',tid:'VAR-204117',mo:'Il tempo è una scelta.',rk:'Agente',lv:12,xp:2840,se:'Stagioni concluse 2 · 21 sigilli · Cronista del Tempo 3/3',ve:'Critico · Emblema Ragno · Esploratore',bd:'6/14 · Critico, Esploratore, Archivista',pe:'Tema Cosmic · Cornice Oro · Sfondo Orologio spezzato'},u1:{n:'Franco',av:'x1',rev:1,xp:2840}}:{},errors:[]});},0);return function(){};};
+N.publishCard=N.removeCard=function(){var m=mode.m;if(m==='rev-local')return new Promise(function(){});if(m==='rev-attesa')return Promise.reject(Object.assign(new Error('t'),{code:'f3/timeout'}));return Promise.resolve();};
 })(window);
 """
-def run(b, vp, theme, pre_mode, steps):
+def run(b, vp, theme, pre_mode, steps, consent=False):
     c = b.new_context(viewport={'width': vp[0], 'height': vp[1]}, service_workers='block'); p = c.new_page()
     c.add_init_script("window.__f3pre='%s';localStorage.setItem('marvel-ultimate-timeline-tessera-v2',JSON.stringify({v:1,privacy:{carta:'a',identita:'a',rango:'a',titolo:'a',preferiti:'a',statistiche:'a',emblemi:'a',vetrina:'a'}}));localStorage.setItem('marvel-ultimate-timeline-user-name','Franco')" % pre_mode)
     p.route('**/friends3/net.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=FAKE))
     p.goto(base + '/index.html'); p.wait_for_timeout(2200)
     p.evaluate("()=>{journeyStarted.checked=true;homeHubExited.checked=true;journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); p.wait_for_timeout(600)
-    p.evaluate("localStorage.setItem('marvel-ultimate-timeline-friends3-nexus-v1',JSON.stringify({v:1,theme:'%s'}))" % theme)
+    p.evaluate("localStorage.setItem('marvel-ultimate-timeline-friends3-nexus-v1',JSON.stringify({v:1,theme:'%s'%s}))" % (theme, ",consent:{n0123456789ab:{minimal:true,fields:{xp:true},rev:1}}" if consent else ""))
     p.evaluate("window.tvaF3.open()"); p.wait_for_selector('#f3Root .app'); p.wait_for_timeout(500)
     steps(p); c.close()
+HIDE = """()=>{Array.prototype.forEach.call(document.body.children,function(e){if(e.id!=='f3Root'&&e.tagName!=='SCRIPT'&&e.tagName!=='STYLE'){e.style.setProperty('display','none','important')}});window.scrollTo(0,0)}"""
+def nonblank(f):
+    from PIL import Image
+    px = Image.open(f).convert('L').resize((40, 40)).tobytes(); return max(px) - min(px) > 12
 def shot(p, n):
-    p.wait_for_timeout(600); p.evaluate("()=>{window.scrollTo(0,0);document.querySelectorAll('#f3Root *').forEach(function(e){if(e.scrollTop)e.scrollTop=0})}"); p.wait_for_timeout(200); p.screenshot(path=n)
+    # la pagina sotto è alta ~25.000 px: Chromium può restituire un frame vuoto; si nasconde il resto dell'app e si ripete se l'immagine è vuota
+    p.evaluate(HIDE); p.wait_for_timeout(600); p.evaluate("()=>{window.scrollTo(0,0);document.querySelectorAll('#f3Root *').forEach(function(e){if(e.scrollTop)e.scrollTop=0})}"); p.wait_for_timeout(200)
+    for i in range(4):
+        p.screenshot(path=n)
+        if nonblank(n): return
+        p.wait_for_timeout(500)
+    raise SystemExit('ANTEPRIMA VUOTA: ' + n)
 def login(p):
     p.fill('#f3e', 'ok@b.it'); p.fill('#f3p', 'password1'); p.click('#f3Root .btn.p.w'); p.wait_for_timeout(1200)
 with sync_playwright() as pw:
@@ -51,5 +62,10 @@ with sync_playwright() as pw:
                     except Exception: pass
                 shot(p, pre + '8_tessere_condivisione.png')
             run(b, vp, th, 'active', s7)
+            for md, nm in (('rev-local', '10_revoca_locale'), ('rev-attesa', '11_revoca_in_attesa'), ('rev-ok', '12_revoca_confermata')):
+                def sr(p, nm=nm):
+                    login(p); p.click('#f3Root .nav a:has-text("Tessere")'); p.wait_for_timeout(2200)
+                    p.click('#f3Root .fld:has(b:text-is("XP totali")) .tg'); p.wait_for_timeout(900); shot(p, pre + nm + '.png')
+                run(b, vp, th, md, sr, True)
             run(b, vp, th, 'closed', lambda p: (login(p), shot(p, pre + '9_chiuso_riattivazione.png')))
     b.close()

@@ -13,13 +13,14 @@ function lsSet(k, v) { try { W.localStorage.setItem(k, v); return true; } catch 
 function isObj(o) { return o !== null && typeof o === 'object' && !Array.isArray(o); }
 function loadStore() {
   var o = null; try { o = JSON.parse(lsGet(KEY) || 'null'); } catch (e) {}
-  var st = { v: 1, theme: 'dark', consent: {}, inv: {}, pend: null, link: null, cache: {} };
+  var st = { v: 1, theme: 'dark', consent: {}, inv: {}, pend: null, link: null, cache: {}, out: {} };
   if (!isObj(o)) return st;
   if (o.theme === 'light' || o.theme === 'auto' || o.theme === 'dark') st.theme = o.theme;
   if (isObj(o.consent)) Object.keys(o.consent).slice(0, 8).forEach(function (p) { if (/^n[0-9a-z]{12}$/.test(p)) st.consent[p] = C.sanitizeConsent(o.consent[p]); });
   if (isObj(o.inv)) Object.keys(o.inv).slice(0, 8).forEach(function (p) { var i = o.inv[p]; if (/^n[0-9a-z]{12}$/.test(p) && isObj(i) && typeof i.text === 'string' && /^[0-9a-f]{64}$/.test(i.h || '') && +i.exp > 0) st.inv[p] = { text: i.text.slice(0, 40), h: i.h, exp: +i.exp }; });
   if (isObj(o.pend) && /^n[0-9a-z]{12}$/.test(o.pend.pid || '') && /^[0-9a-f]{64}$/.test(o.pend.h || '')) st.pend = { pid: o.pend.pid, h: o.pend.h, ts: +o.pend.ts || 0 };
   if (isObj(o.link) && typeof o.link.uid === 'string' && /^v[a-z0-9]{8,12}$/.test(o.link.vid || '')) st.link = { uid: o.link.uid.slice(0, 128), vid: o.link.vid, tid: /^VAR-[0-9]{6}$/.test(o.link.tid || '') ? o.link.tid : '', at: +o.link.at || 0 };
+  if (isObj(o.out)) Object.keys(o.out).slice(0, 8).forEach(function (p) { var r = o.out[p]; if (/^n[0-9a-z]{12}$/.test(p) && isObj(r) && ['local', 'attesa', 'confermata'].indexOf(r.st) >= 0) st.out[p] = { kind: 'ritiro', st: r.st, at: +r.at || 0, cat: +r.cat || 0, n: Math.max(0, Math.min(99, r.n | 0)) }; });   /* revoche della card: locale / in attesa di connessione / confermata dal server */
   if (isObj(o.cache)) Object.keys(o.cache).slice(0, 8).forEach(function (p) { if (isObj(o.cache[p]) && typeof o.cache[p].pn === 'string') st.cache[p] = { pn: C.cut(o.cache[p].pn, 20) }; });
   return st;
 }
@@ -143,20 +144,58 @@ function afterNx() {
   if (v.kind === 'solo' && S.store.inv[pid] && !remain(S.store.inv[pid].exp)) { delete S.store.inv[pid]; saveStore(); }
 }
 function cardKey(c) { var o = {}, k; Object.keys(c || {}).sort().forEach(function (x) { if (x !== 'rev') o[x] = c[x]; }); return JSON.stringify(o); }
+/* ---------- revoca della card: tre stati distinti, persistenti ----------
+   locale = decisa su questo dispositivo, non ancora inviata o non ancora confermata; attesa = invio fallito o offline, si riprova da sola; confermata = il server ha accettato la scrittura. */
+var RETRY_S = [4, 10, 30, 60, 120, 300];
+function pendingOut() { var o = S && S.store.out || {}; return Object.keys(o).some(function (k) { return o[k].st !== 'confermata'; }); }
+function markOut(st) {
+  if (!S || !S.pid) return; var o = S.store.out[S.pid];
+  if (o && o.st === st && st !== 'attesa') return;
+  if (!o || (o.st === 'confermata' && st !== 'confermata')) o = { kind: 'ritiro', st: st, at: Date.now(), cat: 0, n: 0 };
+  o.st = st; if (st === 'confermata') { o.cat = Date.now(); o.n = 0; } S.store.out[S.pid] = o; saveStore();
+}
+function idleCheck() {                           /* sincronizzazione senza interfaccia: si ferma quando non c'è più nulla da inviare */
+  clearTimeout(S && S.idleT); if (!S || mounted || !S.syncOn) return;
+  S.idleT = setTimeout(function () { if (mounted || pendingOut() || S.pubBusy) return idleCheck(); stop(); clearInterval(pollT); pollT = 0; S.syncOn = false; S.dormant = true; S.pid = null; S.nx = null; S.view = null; if (unsubTess) { try { unsubTess(); } catch (e) {} unsubTess = null; } }, 30000);
+}
+function kick() { if (S && S.user && S.user.verified && S.pid && Net.online()) { S.nextTry = 0; reconcile(true); } }
 /* allinea la card nel cloud al consenso locale: pubblica solo ciò che è consentito; ritira il resto (anche una card rimasta da un legame precedente) */
 function reconcile(force) {
-  if (S.pubBusy || !S.user || !S.pid || !Net.online()) return;
+  if (S.pubBusy || !S.user || !S.pid) return;
   var lk = S.store.link, so = readSource(); if (lk && so.vid && lk.vid !== so.vid) return;                   /* identità locale cambiata: nessuna pubblicazione */
+  if (!so.src && myConsent().minimal) return;                                                                /* Tessera non ancora leggibile: mai ritirare per un dato mancante */
   var cur = S.nx && S.nx.cards ? S.nx.cards[S.user.uid] : null, want = so.src ? C.buildCard(so.src, myConsent(), ((cur && cur.rev) | 0) + 1) : null;
-  var key = want ? cardKey(want) : 'none:' + !!cur;
-  if (want && cur && cardKey(cur) === cardKey(want)) return;
-  if (!want && !cur) return;
+  var key = want ? cardKey(want) : 'none:' + !!cur, o = S.store.out[S.pid];
+  if ((want && cur && cardKey(cur) === cardKey(want)) || (!want && !cur)) { if (o && o.st !== 'confermata') { markOut('confermata'); idleCheck(); if (mounted) render(); } return; }
+  var shrink = !!cur && (!want || Object.keys(cur).some(function (k) { return k !== 'rev' && !(k in want); }));
+  if (shrink) { var cs = o && o.st; if (!Net.online()) markOut('attesa'); else if (!cs || cs === 'confermata') markOut('local'); if (mounted) render(); }       /* «in attesa» resta tale finché il server non conferma */
+  if (!Net.online()) { if (shrink || pendingOut()) schedRetry(); return; }                                   /* offline: nulla viene perso, si riprova alla riconnessione */
+  if (!force && S.nextTry && Date.now() < S.nextTry) return;
   if (S.lastPubKey === key + '|' + (cur ? cur.rev : 0)) return;
-  var shrink = want && cur && Object.keys(cur).some(function (k) { return k !== 'rev' && !(k in want); });
   if (!force && !shrink && want && cur && Date.now() - (S.lastPubAt || 0) < 8000) { clearTimeout(S.rT); S.rT = setTimeout(function () { reconcile(); }, 8200 - (Date.now() - (S.lastPubAt || 0))); return; }                     /* variazioni frequenti (es. XP): al massimo una scrittura ogni 8 s; il ritiro non è mai ritardato */
   S.lastPubKey = key + '|' + (cur ? cur.rev : 0); S.pubBusy = true; S.lastPubAt = Date.now();
   var p = want ? Net.nexus.publishCard(S.pid, S.user.uid, want) : Net.nexus.removeCard(S.pid, S.user.uid);
-  p.then(function () { S.pubBusy = false; }, function (e) { S.pubBusy = false; if (e && /PERMISSION_DENIED/.test(String(e.code))) { S.rulesOld = true; S.err = C.errText({ code: 'f3/rules-old' }); } render(); });
+  p.then(function () {
+    S.pubBusy = false; S.retryN = 0; S.nextTry = 0; clearTimeout(S.rT2);
+    if (shrink || pendingOut()) { markOut('confermata'); if (mounted) toast('Revoca confermata dal server.'); }
+    idleCheck(); if (mounted) render();
+  }, function (e) {
+    S.pubBusy = false; S.lastPubKey = '';
+    if (e && /PERMISSION_DENIED/.test(String(e.code))) { S.rulesOld = true; S.err = C.errText({ code: 'f3/rules-old' }); }
+    else { if (shrink || pendingOut()) markOut('attesa'); schedRetry(); }
+    if (mounted) render();
+  });
+}
+function schedRetry() {                           /* nuovo tentativo automatico con attesa crescente (4 s … 5 min); alla riconnessione parte subito */
+  if (!S || S.rT2Set) return; var n = Math.min(S.retryN | 0, RETRY_S.length - 1), d = RETRY_S[n] * 1000; S.retryN = (S.retryN | 0) + 1; S.nextTry = Date.now() + d;
+  var o = S.store.out[S.pid]; if (o && o.st === 'attesa') { o.n = Math.min(99, (o.n | 0) + 1); saveStore(); }
+  S.rT2Set = true; clearTimeout(S.rT2); S.rT2 = setTimeout(function () { S.rT2Set = false; S.nextTry = 0; reconcile(true); }, d);
+}
+function revokeLabel() {
+  var o = S && S.pid && S.store.out[S.pid]; if (!o) return null;
+  if (o.st === 'local') return { cls: 'am', icon: 'refresh', t: 'Revoca registrata su questo dispositivo', d: 'L’invio al server è in corso. Finché non è confermato, l’altra persona potrebbe ancora vedere il dato.' };
+  if (o.st === 'attesa') return { cls: 'bad', icon: 'alert', t: 'Revoca in attesa di connessione', d: 'Il server non l’ha ancora ricevuta' + (o.n ? ' (tentativo ' + o.n + ')' : '') + '. Riproverò da solo e appena torni online. Nulla va perso.' };
+  return { cls: 'ok', icon: 'check', t: 'Revoca confermata dal server', d: o.cat ? 'Il server ha accettato la modifica il ' + new Date(o.cat).toLocaleString('it-IT') + '.' : '' };
 }
 
 /* ---------- azioni ---------- */
@@ -206,8 +245,9 @@ var A = {
   block: function () { return confirmDlg('Bloccare ' + pname() + '?', 'Impedisce qualsiasi contatto e qualsiasi riattivazione finché il blocco è attivo.', 'Blocca', true, ['Puoi sbloccare in ogni momento', 'Non cancella nulla']).then(function (ok) { if (ok) return run(function () { return Net.nexus.block(S.pid, S.user.uid); }, 'Persona bloccata.'); }); },
   unblock: function () { return run(function () { return Net.nexus.unblock(S.pid, S.user.uid); }, 'Persona sbloccata.'); },
   toggle: function (id) {
-    var c = myConsent(); if (id === 'minimal') { c.minimal = !c.minimal; if (!c.minimal) c.fields = {}; } else { if (!c.minimal) return; if (c.fields[id]) delete c.fields[id]; else c.fields[id] = true; }
-    S.store.consent[S.pid] = c; saveStore(); S.lastPubKey = ''; render(); reconcile(true);
+    var c = myConsent(), ritiro = false; if (id === 'minimal') { ritiro = c.minimal; c.minimal = !c.minimal; if (!c.minimal) c.fields = {}; } else { if (!c.minimal) return; if (c.fields[id]) { delete c.fields[id]; ritiro = true; } else c.fields[id] = true; }
+    S.store.consent[S.pid] = c; if (ritiro) markOut(Net.online() ? 'local' : 'attesa'); else if (S.store.out[S.pid] && S.store.out[S.pid].st === 'confermata') delete S.store.out[S.pid];
+    saveStore(); S.lastPubKey = ''; S.nextTry = 0; render(); reconcile(true);
   }
 };
 function pname() { var c = S.nx && S.nx.cards && S.view && S.view.partner ? S.nx.cards[S.view.partner] : null; return (c && c.n) || (S.store.cache[S.pid] && S.store.cache[S.pid].pn) || 'l’altra persona'; }
@@ -343,6 +383,7 @@ function vTessere() {
     t.addEventListener('click', function () { if (!dis) A.toggle(id); });
     return h('div', { class: 'fld' + (dis ? ' dis' : '') }, [h('div', { class: 'sp' }, [h('b', { text: label }), hint ? h('div', { class: 'small mute', text: hint }) : null]), h('span', { class: 'tgw' }, [t])]);
   }
+  var rv = revokeLabel(), rvCard = rv ? h('div', { class: 'card small', role: 'status', 'aria-live': 'polite' }, [h('div', { class: 'row' }, [chip(rv.cls, rv.t, rv.icon)]), rv.d ? h('p', { class: 'small mute', style: 'margin:6px 0 0', text: rv.d }) : null]) : null;
   var mine = [h('div', { class: 'lbl', text: 'La tua Tessera' }), h('p', { class: 'small mute', style: 'margin:6px 0 4px', text: 'Fonte unica: la tua Tessera. Nulla è condiviso finché non lo decidi. Foto locale, diario e note non vengono mai condivisi.' }),
     sw('minimal', 'Nome agente e avatar', c.minimal, blocked || !so.src, c.minimal ? 'Condivisi con ' + pn : 'Identità minima del legame: non condivisa')];
   states.forEach(function (f) {
@@ -351,7 +392,7 @@ function vTessere() {
     mine.push(sw(f.id, f.label, f.on, blocked || !c.minimal || f.state !== 'ok', hint));
   });
   var theirs = [h('div', { class: 'lbl', text: 'La Tessera di ' + pn }), pc ? theirCard(pc) : h('p', { class: 'small mute', style: 'margin:8px 0 0', text: 'Non ha ancora condiviso nulla.' })];
-  return { t: 'Le Tessere', s: 'Visibilità, campo per campo', up: 'insieme', nav: 'tessere', b: [h('div', { class: 'dual d2' }, [h('div', { class: 'card' }, mine), h('div', { class: 'card' }, theirs)]), S.rulesOld ? h('div', { class: 'card small', text: C.errText({ code: 'f3/rules-old' }) }) : null, msgs()[0]] };
+  return { t: 'Le Tessere', s: 'Visibilità, campo per campo', up: 'insieme', nav: 'tessere', b: [rvCard, h('div', { class: 'dual d2' }, [h('div', { class: 'card' }, mine), h('div', { class: 'card' }, theirs)]), S.rulesOld ? h('div', { class: 'card small', text: C.errText({ code: 'f3/rules-old' }) }) : null, msgs()[0]] };
 }
 function theirCard(c) {
   var rows = [['Codice VAR-ID', c.tid], ['Motto', c.mo], ['Titolo', c.ti], ['Livello', c.lv != null ? 'Livello ' + c.lv + (c.rk ? ' · ' + c.rk : '') : c.rk], ['XP', c.xp != null ? String(c.xp) : ''], ['Emblema', c.em], ['Sigilli', c.se], ['Vetrina', c.ve], ['Badge', c.bd], ['Estetica', c.pe], ['Origine', c.or], ['Preferenze', c.pf]].filter(function (r) { return r[1]; });
@@ -426,7 +467,7 @@ function ensureRoot() {
   root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !root.querySelector('.f3dlg')) close(); });
 }
 function open() {
-  ensureRoot(); S = S || newState(); root.setAttribute('data-t', S.store.theme); root.hidden = false; mounted = true;
+  ensureRoot(); S = S || newState(); root.setAttribute('data-t', S.store.theme); root.hidden = false; mounted = true; clearTimeout(S.idleT); wakeData();
   lastFocus = D.activeElement; D.documentElement.style.overflow = 'hidden';
   W.addEventListener('online', onNet); W.addEventListener('offline', onNet); W.addEventListener('tva-f3-conn', onNet);
   ensureTessera(); render(true);
@@ -436,7 +477,18 @@ function open() {
   }
   var f = root.querySelector('.ibtn[aria-label="Chiudi Friends"]'); if (f) f.focus();
 }
+/* risveglia i dati dopo una pausa della sincronizzazione senza interfaccia */
+function wakeData() { if (S && S.dormant) { S.dormant = false; S.syncOn = true; if (S.user && S.user.verified) { ensureTessera(); startData(); } } }
+/* sincronizzazione SENZA interfaccia: serve a ritirare/aggiornare la card anche quando Friends è chiuso (es. dopo un cambio di privacy della Tessera) */
+function sync() {
+  S = S || newState(); S.syncOn = true; ensureTessera(); wakeData();
+  if (!S.booted) { S.booted = true; Net.init().then(function () { Net.auth.onChange(function (u) { onUser(u); }); }, function () { S.booted = false; }); }
+  else kick();
+  idleCheck();
+}
 function onNet() { if (mounted) render(true); }
-function close() { if (!root) return; if (unsubTess) { try { unsubTess(); } catch (e) {} unsubTess = null; } root.hidden = true; mounted = false; D.documentElement.style.overflow = ''; W.removeEventListener('online', onNet); W.removeEventListener('offline', onNet); W.removeEventListener('tva-f3-conn', onNet); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} }
-W.tvaF3UI = Object.freeze({ open: open, close: close, state: function () { return S ? { screen: S.screen, pid: S.pid, user: S.user ? { uid: S.user.uid, verified: S.user.verified } : null, view: S.view ? S.view.kind : null } : null } });
+function onNetKick() { kick(); }
+W.addEventListener('online', onNetKick); W.addEventListener('tva-f3-conn', onNetKick);
+function close() { if (!root) return; if (unsubTess) { try { unsubTess(); } catch (e) {} unsubTess = null; } root.hidden = true; mounted = false; D.documentElement.style.overflow = ''; W.removeEventListener('online', onNet); W.removeEventListener('offline', onNet); W.removeEventListener('tva-f3-conn', onNet); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} idleCheck(); }
+W.tvaF3UI = Object.freeze({ open: open, close: close, sync: sync, state: function () { return S ? { out: S.store.out, screen: S.screen, pid: S.pid, user: S.user ? { uid: S.user.uid, verified: S.user.verified } : null, view: S.view ? S.view.kind : null } : null } });
 })(window);

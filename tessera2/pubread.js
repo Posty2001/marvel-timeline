@@ -70,6 +70,29 @@
       W.addEventListener('storage', sched);
       var x = D.getElementById('tesseraXpTotale'); if (x && W.MutationObserver) new W.MutationObserver(sched).observe(x, { childList: true, characterData: true, subtree: true });
     }
+    /* F1.2: con Friends chiuso, un cambio di privacy della Tessera deve poter ritirare subito la card condivisa. Sola lettura della chiave locale di Friends:
+       se esiste un consenso attivo o una revoca non ancora confermata, si chiede a Friends una sincronizzazione senza interfaccia (solo host di TEST, mai in produzione). */
+    function wake() {
+      try {
+        var o = JSON.parse(W.localStorage.getItem('marvel-ultimate-timeline-friends3-nexus-v1') || 'null'); if (!o || typeof o !== 'object') return;
+        var need = false; Object.keys(o.consent || {}).forEach(function (p) { if (o.consent[p] && o.consent[p].minimal === true) need = true; });
+        Object.keys(o.out || {}).forEach(function (p) { if (o.out[p] && o.out[p].st !== 'confermata') need = true; });
+        if (need && W.tvaF3 && W.tvaF3.enabled && W.tvaF3.enabled() && W.tvaF3.sync) W.tvaF3.sync();
+      } catch (e) {}
+    }
+    var wakeT = 0; function wakeSoon() { W.clearTimeout(wakeT); wakeT = W.setTimeout(wake, 700); }
+    if (D.addEventListener) D.addEventListener('tva:tessera-privacy', wakeSoon); if (W.addEventListener) W.addEventListener('storage', function (ev) { if (!ev || !ev.key || /tessera|friends3/.test(ev.key)) wakeSoon(); });
+    /* la Tessera non emette un evento quando cambia la privacy (e `storage` non scatta nella stessa scheda): confronto leggero e periodico, attivo solo se Friends condivide qualcosa */
+    var lastPriv = null;
+    if (typeof W.setInterval === 'function') W.setInterval(function () {
+      try {
+        var f = JSON.parse(W.localStorage.getItem('marvel-ultimate-timeline-friends3-nexus-v1') || 'null'); if (!f || !f.consent) return;
+        var on = Object.keys(f.consent).some(function (p) { return f.consent[p] && f.consent[p].minimal === true; }); if (!on) { lastPriv = null; return; }
+        var t = JSON.parse(W.localStorage.getItem('marvel-ultimate-timeline-tessera-v2') || 'null'), k = JSON.stringify(t && t.privacy || {});
+        if (lastPriv !== null && k !== lastPriv) wakeSoon(); lastPriv = k;
+      } catch (e) {}
+    }, 3000);
+    if (typeof W.setTimeout === 'function') W.setTimeout(wake, 3000);                                                       /* riprende eventuali revoche rimaste in attesa dopo un riavvio */
     var api = Object.freeze({ v: 1, read: read, subscribe: function (f) { if (typeof f !== 'function') return function () {}; start(); subs.push(f); return function () { var i = subs.indexOf(f); if (i >= 0) subs.splice(i, 1); }; }, map: Object.freeze(Object.assign({}, MAP)) });
     W.tvaTesseraPublic = api; return api;
   }

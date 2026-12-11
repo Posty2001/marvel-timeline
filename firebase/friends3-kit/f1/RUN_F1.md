@@ -22,7 +22,7 @@ node f1/lint-f1.mjs
 npx firebase emulators:exec --only database --project demo-tva-friends3 "node --test f1/f1.rules.test.mjs"
 npx firebase emulators:exec --only database --project demo-tva-friends3 "node f1/regress-baseline-on-f1.mjs"
 ```
-Esito atteso: passo 4 = 8 pass / 0 fail; passo 5 = `pass 49, fail 0` con la dicitura «EMULATORE UFFICIALE». `regress-baseline-on-f1.mjs` rifiuta di partire fuori dall'emulatore (exit 2); il simulatore richiede il flag esplicito `--sim` ed è NON ufficiale.
+Esito atteso: passo 0 = 6 ok (lettore degli esiti; corretto in F1.2 per Node 24: «ℹ pass 49»); passo 4 = 8 pass / 0 fail; passo 5 = `pass 49, fail 0` con la dicitura «EMULATORE UFFICIALE». `regress-baseline-on-f1.mjs` rifiuta di partire fuori dall'emulatore (exit 2); il simulatore richiede il flag esplicito `--sim` ed è NON ufficiale.
 Note tecniche: lo script di regressione copia la suite F0 (intatta) in una cartella temporanea `.f1reg-*` **dentro il kit** (così `@firebase/rules-unit-testing` e `firebase/database` si risolvono dal `node_modules` del kit), usa `fileURLToPath` per i percorsi (ok con spazi/accenti) e la rimuove al termine.
 
 ## Dopo il collaudo

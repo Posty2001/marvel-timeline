@@ -255,7 +255,13 @@ try:
         a = t.index('<script id="tessera2-loader">'); return t[a:t.index('</script>', a)]
     exp = loader(oi).replace("files=['tessera2/core.js'", "files=['tessera2/pubread.js','tessera2/core.js'").replace("  if('IntersectionObserver' in window){ var io", "  window.tvaT2Ensure=load;   /* F1.1: Friends può chiedere il caricamento (idempotente) senza aprire la Tessera */\n  if('IntersectionObserver' in window){ var io")
     ok('G2 loader Tessera: solo pubread.js e tvaT2Ensure rispetto a %s' % REF11, loader(ni) == exp)
-    def fuori(t): return _re.sub(r'<meta name="tva-build" content="[^"]*">', '', t.replace(loader(t), ''))   # il numero di build cambia a ogni rilascio: unica differenza ammessa fuori dal loader
+    # F1.2: il caricatore di FRIENDS (non della Tessera) ammette SOLO la funzione `sync` (sincronizzazione senza interfaccia) e la ripresa all'avvio delle revoche in attesa.
+    def f3loader(t):
+        a = t.index('/* TVA Friends 3.0 \u2014 F1 (SOLO TEST): caricatore lazy'); return t[a:t.index('})();', a) + 5]
+    def f3base(t):   # toglie le due aggiunte autorizzate: il resto deve coincidere con il riferimento
+        t = _re.sub(r"  function sync\(\) \{.*?\n", '', t, count=1); t = _re.sub(r"  /\* dopo un riavvio, una revoca.*?\n  setTimeout\(.*?\n", '', t, count=1); return t.replace(' sync: sync,', '')
+    ok('G5 loader Friends: solo sync() e ripresa delle revoche in attesa rispetto a %s' % REF11, f3base(f3loader(ni)) == f3loader(oi) and 'function sync()' in f3loader(ni))
+    def fuori(t): return _re.sub(r'<meta name="tva-build" content="[^"]*">', '', t.replace(loader(t), '').replace(f3loader(t), ''))   # il numero di build cambia a ogni rilascio: unica differenza ammessa fuori dal loader
     ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build)', fuori(oi) == fuori(ni))
     for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:
         ok('G4 %s identico a %s' % (f, REF11), subprocess.run(['git', 'show', REF11 + ':' + f], cwd=ROOT, capture_output=True, text=True).stdout == open(os.path.join(ROOT, f)).read())
