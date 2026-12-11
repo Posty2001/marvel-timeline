@@ -14,7 +14,7 @@ function isObj(o) { return o !== null && typeof o === 'object' && !Array.isArray
 function loadStore() {
   var o = null; try { o = JSON.parse(lsGet(KEY) || 'null'); } catch (e) {}
   var st = { v: 1, theme: 'dark', consent: {}, inv: {}, pend: null, link: null, cache: {}, out: {} };
-  if (!isObj(o)) return st;
+  if (!isObj(o)) { try { var bk = JSON.parse(lsGet('marvel-ultimate-timeline-friends3-bk-v1') || 'null'); if (bk && (bk.th === 'light' || bk.th === 'auto' || bk.th === 'dark')) st.theme = bk.th; } catch (e) {} return st; }   /* dopo un ripristino D10 il tema torna quello salvato */
   if (o.theme === 'light' || o.theme === 'auto' || o.theme === 'dark') st.theme = o.theme;
   if (isObj(o.consent)) Object.keys(o.consent).slice(0, 8).forEach(function (p) { if (/^n[0-9a-z]{12}$/.test(p)) st.consent[p] = C.sanitizeConsent(o.consent[p]); });
   if (isObj(o.inv)) Object.keys(o.inv).slice(0, 8).forEach(function (p) { var i = o.inv[p]; if (/^n[0-9a-z]{12}$/.test(p) && isObj(i) && typeof i.text === 'string' && /^[0-9a-f]{64}$/.test(i.h || '') && +i.exp > 0) st.inv[p] = { text: i.text.slice(0, 40), h: i.h, exp: +i.exp }; });
@@ -64,6 +64,34 @@ function confirmDlg(title, text, ok, danger, bullets) {
   return dlg(title, kids, function (done) { return [btn('g', 'Annulla', function () { done(false); }), btn(danger ? 'd' : 'p', ok, function () { done(true); })]; });
 }
 
+/* ---------- F2: chat, Comunicazioni, Archivio (moduli caricati a richiesta; il loader di index.html resta invariato) ---------- */
+var chatP = null, chatOk = false;
+function loadScript(src) { return new Promise(function (res, rej) { var s = D.createElement('script'); s.src = src; s.async = false; s.onload = res; s.onerror = function () { rej(new Error('f3/chat-blocked')); }; D.head.appendChild(s); }); }
+function ensureChat() {
+  if (chatOk) return Promise.resolve(true);
+  if (!chatP) chatP = (W.tvaF3Chat ? Promise.resolve() : loadScript('friends3/chatcore.js')).then(function () { return W.tvaF3ChatUI ? null : loadScript('friends3/chat.js'); }).then(function () {
+    W.tvaF3ChatUI.init({ h: h, ic: ic, btn: btn, toast: toast, dlg: dlg, confirmDlg: confirmDlg, root: function () { return root; }, get: chatCtx, badge: badges, go: function (sc) { go(sc); } }); chatOk = true; return true;
+  }).catch(function () { chatP = null; return false; });
+  return chatP;
+}
+function chatCtx() {
+  var v = S && S.view, active = !!(v && v.kind === 'active');
+  return { uid: S && S.user ? S.user.uid : '', verified: !!(S && S.user && S.user.verified), pid: S ? S.pid : '', active: active, blocked: !!(v && (v.blockedByMe || v.blockedByPartner)), partner: v && v.partner || '', pname: S && S.pid && v ? pname() : '', myName: readSource().src ? readSource().src.nome : 'Tu' };
+}
+function badges() {
+  if (!root || !W.tvaF3ChatUI) return; var u = W.tvaF3ChatUI.unread();
+  [['chat', u.chat], ['notes', u.notes]].forEach(function (x) { var a = root.querySelector('.nav a[data-sc="' + x[0] + '"]'); if (!a) return; var b = a.querySelector('.nb'); if (!x[1]) { if (b) b.remove(); return; } if (!b) { b = h('span', { class: 'nb', 'aria-hidden': 'true' }); a.appendChild(b); } b.textContent = x[1] > 99 ? '99+' : String(x[1]); a.setAttribute('aria-label', a.getAttribute('data-lb') + ', ' + x[1] + (x[0] === 'chat' ? ' da leggere' : ' non lette')); });
+}
+function chatHost(kind, title, sub) {
+  var host = h('div', { class: 'chathost', 'data-k': kind });
+  if (!chatOk) { host.appendChild(h('div', { class: 'card flat ctr small mute', text: 'Caricamento…' })); ensureChat().then(function (ok) { if (!ok) { host.textContent = ''; host.appendChild(h('div', { class: 'card flat ctr small', text: 'Impossibile caricare questa sezione. Controlla la connessione e riapri Friends.' })); return; } if (S && S.screen === kind) render(true); }); }
+  return { t: title, s: sub, nav: kind, root: true, chat: kind, b: [host] };
+}
+function vChat() { var g = chatCtx(); if (S && S.view && (!g.active || g.blocked)) return noChat('chat'); return chatHost('chat', 'Chat', g.active && g.pname ? g.pname : 'Conversazione privata'); }
+function vNotes() { return chatHost('notes', 'Comunicazioni', 'Solo dentro l’app'); }
+function vArchivio() { return chatHost('archivio', 'Archivio', 'Capienza ed esportazioni della chat'); }
+function noChat(kind) { return { t: kind === 'chat' ? 'Chat' : 'Archivio', s: '', nav: kind, root: true, b: [h('div', { class: 'card flat ctr' }, [h('b', { text: 'Serve un legame attivo' }), h('p', { class: 'small mute', style: 'margin:6px 0 0', text: 'La chat privata è disponibile quando il Nexus è attivo e senza blocchi.' }), btn('w', 'Vai a Insieme', function () { S.screen = 'insieme'; render(true); })])] }; }
+
 /* ---------- sorgente: la Tessera è l'UNICA fonte (nessun secondo profilo) ---------- */
 function readSource() {
   var b = W.tvaFriends && W.tvaFriends.bridge, p = null, idt = null, pub = null;
@@ -97,7 +125,7 @@ function go(screen, push) { if (push !== false && S.screen && S.screen !== 'boot
 function back() { S.screen = S.stack.pop() || 'insieme'; S.err = ''; S.info = ''; render(true); }
 function home() { S.stack = []; S.screen = rootFor(); S.err = ''; render(true); }
 function rootFor() { if (!S.user) return 'auth'; if (!S.user.verified) return 'verify'; return 'insieme'; }
-function theme(t) { S.store.theme = t; saveStore(); root.setAttribute('data-t', t); render(); }
+function theme(t) { S.store.theme = t; saveStore(); root.setAttribute('data-t', t); if (W.tvaF3ChatUI) W.tvaF3ChatUI.theme(t); else { try { var b = JSON.parse(lsGet('marvel-ultimate-timeline-friends3-bk-v1') || 'null') || { v: 1, th: t, nt: [], ar: [] }; b.th = t; lsSet('marvel-ultimate-timeline-friends3-bk-v1', JSON.stringify(b)); } catch (e) {} } render(); }
 function run(fn, okMsg) {
   if (S.busy) return Promise.resolve(); S.busy = true; S.err = ''; S.info = ''; render();
   return Promise.resolve().then(fn).then(function (r) { S.busy = false; if (okMsg) S.info = okMsg; render(); return r; }, function (e) { S.busy = false; S.err = C.errText(e); if (e && e.code === 'f3/timeout') S.err = 'Nessuna conferma dal server. Controlla lo stato qui sotto prima di riprovare.'; render(); });
@@ -106,7 +134,7 @@ function run(fn, okMsg) {
 /* ---------- ciclo di vita: account → Nexus ---------- */
 function stop() { unsubs.forEach(function (f) { try { f(); } catch (e) {} }); unsubs = []; }
 function onUser(u) {
-  stop(); S.user = u; S.pairs = null; S.pid = null; S.nx = null; S.view = null;
+  stop(); S.user = u; S.pairs = null; S.pid = null; S.nx = null; S.view = null; if (W.tvaF3ChatUI) W.tvaF3ChatUI.reset();
   if (!u) { S.screen = 'auth'; S.stack = []; render(true); return; }
   if (!u.verified) { S.screen = 'verify'; S.stack = []; render(true); return; }
   if (S.screen === 'auth' || S.screen === 'verify' || S.screen === 'boot') S.screen = 'insieme';
@@ -132,14 +160,22 @@ function startPoll() {                          /* l'invitato scopre la conferma
   }, 5000);
 }
 function watchNx(pid) {
-  S.pid = pid; S.nx = null; S.view = null; if (!pid) return;
-  unsubs.push(Net.nexus.watchNexus(pid, S.user.uid, function (snap) { S.nx = snap; S.rulesOld = snap.errors && (snap.errors.join === 'PERMISSION_DENIED' && snap.meta && snap.meta.createdBy === S.user.uid && snap.meta.state === 'active' && !snap.meta.partner); S.view = C.nexusView(snap); afterNx(); render(); }));
+  S.pid = pid; S.nx = null; S.view = null; S.evSig = undefined; if (!pid) return;
+  unsubs.push(Net.nexus.watchNexus(pid, S.user.uid, function (snap) { S.nx = snap; S.rulesOld = snap.errors && (snap.errors.join === 'PERMISSION_DENIED' && snap.meta && snap.meta.createdBy === S.user.uid && snap.meta.state === 'active' && !snap.meta.partner); var ps = S.view ? S.view.kind + (S.view.blockedByMe ? 'm' : '') + (S.view.blockedByPartner ? 'p' : '') : ''; S.view = C.nexusView(snap); var ns = S.view ? S.view.kind + (S.view.blockedByMe ? 'm' : '') + (S.view.blockedByPartner ? 'p' : '') : ''; afterNx(); render(ps !== ns && ps !== ''); }));
 }
 function myConsent() { return C.sanitizeConsent(S.store.consent[S.pid]); }
 function afterNx() {
   var v = S.view, pid = S.pid; if (!v || !pid) return;
   if (v.partner && S.nx && S.nx.cards && S.nx.cards[v.partner] && S.nx.cards[v.partner].n) { var c = S.store.cache[pid]; if (!c || c.pn !== S.nx.cards[v.partner].n) { S.store.cache[pid] = { pn: C.cut(S.nx.cards[v.partner].n, 20) }; saveStore(); } }
   if (v.kind === 'closed' && myConsent().minimal) { S.store.consent[pid] = C.sanitizeConsent(null); saveStore(); }          /* nuova condivisione solo con nuovo consenso esplicito */
+  var sig = v.kind + '|' + (v.blockedByMe ? 1 : 0) + '|' + (v.blockedByPartner ? 1 : 0), prev = S.evSig;                 /* Comunicazioni: cambi del legame (solo dopo la prima lettura) */
+  if (prev !== undefined && prev !== sig && W.tvaF3ChatUI) {
+    var N = W.tvaF3ChatUI.note, id = 'lg:' + pid + ':' + sig + ':' + Math.floor(Date.now() / 60000), pk = prev.split('|');
+    if (v.kind !== pk[0]) { if (v.kind === 'active') N('conferma', id, 'Legame attivo', 'Il Nexus privato è attivo.', pid); else if (v.kind === 'closed') N('legame', id, 'Legame chiuso', 'Nessun dato viene più condiviso finché non lo riattivate entrambi.', pid); else N('legame', id, 'Il legame è cambiato', '', pid); }
+    if (v.blockedByPartner && pk[2] !== '1') N('sicurezza', id + 'b', 'Sei stato bloccato', 'Chat e condivisione sono sospese.', pid);
+    if (v.blockedByMe && pk[1] !== '1') N('sicurezza', id + 'm', 'Hai attivato un blocco', 'Chat e condivisione sono sospese.', pid);
+  }
+  S.evSig = sig; if (W.tvaF3ChatUI) W.tvaF3ChatUI.onNexus();
   if (v.kind === 'active' && !v.blockedByMe && !v.blockedByPartner) reconcile();
   if (v.kind === 'solo' && S.store.inv[pid] && !remain(S.store.inv[pid].exp)) { delete S.store.inv[pid]; saveStore(); }
 }
@@ -152,7 +188,7 @@ function markOut(st) {
   if (!S || !S.pid) return; var o = S.store.out[S.pid];
   if (o && o.st === st && st !== 'attesa') return;
   if (!o || (o.st === 'confermata' && st !== 'confermata')) o = { kind: 'ritiro', st: st, at: Date.now(), cat: 0, n: 0 };
-  o.st = st; if (st === 'confermata') { o.cat = Date.now(); o.n = 0; } S.store.out[S.pid] = o; saveStore();
+  o.st = st; if (st === 'confermata' && W.tvaF3ChatUI) W.tvaF3ChatUI.note('sync', 'sync:' + S.pid + ':' + Math.floor(Date.now() / 60000), 'Condivisione aggiornata', 'La modifica alla tua Tessera condivisa è stata confermata dal server.', S.pid); if (st === 'confermata') { o.cat = Date.now(); o.n = 0; } S.store.out[S.pid] = o; saveStore();
 }
 function idleCheck() {                           /* sincronizzazione senza interfaccia: si ferma quando non c'è più nulla da inviare */
   clearTimeout(S && S.idleT); if (!S || mounted || !S.syncOn) return;
@@ -358,8 +394,9 @@ function activeCard(v) {
     h('div', { class: 'idc' }, [av(pn, true, true), h('div', { class: 'name', text: pn }), h('div', { class: 'ttlz', text: pc && pc.ti ? pc.ti : (pc ? 'Partner' : 'In attesa della sua Tessera') })])]),
     h('div', { class: 'herofoot' }, [chip('ok', 'Legame attivo', 'check'), chip('', '2 membri', 'user'), v.blockedByMe ? chip('bad', 'Hai bloccato ' + pn, 'ban') : null, v.blockedByPartner ? chip('bad', 'Sei stato bloccato', 'ban') : null])]);
   var tiles = h('div', { class: 'dual' }, [tile('Le Tessere', 'Cosa condividi e cosa vedi', 'user', function () { go('tessere'); }), tile('Il legame', 'Uscita, blocco, riattivazione', 'link', function () { go('legame'); })]);
-  var note = h('div', { class: 'card flat small mute', text: 'Chat, Attività, Rankings e Archivio arriveranno nelle prossime fasi di Friends 3.0.' });
-  return h('div', { class: 'stack' }, [hero, v.blockedByMe || v.blockedByPartner ? h('div', { class: 'card small', text: v.blockedByMe ? 'Finché il blocco è attivo non si condivide nulla e il legame non si può riattivare.' : 'Il legame è sospeso: l’altra persona ha attivato un blocco.' }) : tiles, note, msgs()[0], msgs()[1]]);
+  var cu = W.tvaF3ChatUI ? W.tvaF3ChatUI.unread().chat : 0, note = h('div', { class: 'card flat small mute', text: 'Attività e Rankings arriveranno nelle prossime fasi di Friends 3.0.' });
+  var chatTile = tile('Chat privata', cu ? cu + ' messaggi da leggere' : 'Solo voi due, anche offline', 'chat', function () { go('chat'); });
+  return h('div', { class: 'stack' }, [hero, v.blockedByMe || v.blockedByPartner ? h('div', { class: 'card small', text: v.blockedByMe ? 'Finché il blocco è attivo non si condivide nulla e il legame non si può riattivare.' : 'Il legame è sospeso: l’altra persona ha attivato un blocco.' }) : h('div', { class: 'stack' }, [chatTile, tiles]), note, msgs()[0], msgs()[1]]);
 }
 function tile(t, d, icon, fn) { var b = h('button', { class: 'card', type: 'button', style: 'text-align:left;display:flex;gap:12px;align-items:center;width:100%' }, [h('span', { class: 'gold' }, [ic(icon)]), h('span', { class: 'sp' }, [h('b', { text: t, style: 'display:block' }), h('span', { class: 'small mute', text: d })])]); b.addEventListener('click', fn); return b; }
 function closedCard(v) {
@@ -425,7 +462,7 @@ function vAccount() {
     h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Identità' }), h('p', { class: 'small', style: 'margin:8px 0 0', text: id.st === 'ok' ? 'Account collegato alla tua Tessera' + (id.lk.tid ? ' (' + id.lk.tid + ')' : '') + '.' : 'Nessun collegamento attivo con la Tessera.' }), h('div', { class: 'stack', style: 'margin-top:10px' }, [id.st === 'ok' || id.st === 'foreign' ? btn('w', 'Scollega questo dispositivo', A.unlink) : btn('w', 'Collega alla Tessera', A.linkId, { disabled: !so.src })])]),
     h('div', { class: 'stack' }, [S.pid ? btn('w', 'Il legame Nexus', function () { go('legame'); }, { icon: 'link' }) : null, btn('w d', 'Disconnetti', A.logout, { icon: 'out' })]), msgs()[0], msgs()[1]] };
 }
-var VIEWS = { auth: vAuth, reset: vReset, verify: vVerify, insieme: vInsieme, tessere: vTessere, legame: vLegame, accetta: vAccetta, account: vAccount };
+var VIEWS = { auth: vAuth, reset: vReset, verify: vVerify, insieme: vInsieme, tessere: vTessere, legame: vLegame, accetta: vAccetta, account: vAccount, chat: function () { return chatCtx().active && !chatCtx().blocked ? vChat() : noChat('chat'); }, notes: vNotes, archivio: function () { return chatCtx().active && !chatCtx().blocked ? vArchivio() : noChat('archivio'); } };
 
 /* ---------- guscio ---------- */
 function render(force) {
@@ -440,7 +477,8 @@ function paint(v) {
   var st = root.scrollTop, fe = D.activeElement, fid = fe && fe.id && root.contains(fe) ? fe.id : '';
   var vals = {}; Array.prototype.forEach.call(root.querySelectorAll('input.f3in'), function (i) { vals[i.id] = i.value; });
   var online = Net.online(); root.setAttribute('data-st', !online ? 'offline' : '');
-  var navItems = S.user && S.user.verified ? [['insieme', 'Insieme', 'ins', 'insieme'], ['tessere', 'Tessere', 'user', 'tessere'], ['account', 'Impostazioni', 'gear', 'impost']] : [];
+  var navItems = S.user && S.user.verified ? [['insieme', 'Insieme', 'ins', 'insieme'], ['chat', 'Chat', 'chat', 'chat'], ['notes', 'Avvisi', 'bell', 'notes'], ['tessere', 'Tessere', 'user', 'tessere'], ['archivio', 'Archivio', 'archive', 'archivio']] : [];
+  if (W.tvaF3ChatUI) W.tvaF3ChatUI.before();
   var top = h('header', { class: 'top' }, [
     v.root || !v.up ? null : h('button', { class: 'ibtn', type: 'button', 'aria-label': 'Indietro', onclick: back }, [ic('back')]),
     h('div', { class: 'ttl' }, [h('b', { text: v.t }), h('small', { text: v.s || '' })]),
@@ -449,12 +487,15 @@ function paint(v) {
   var banners = [h('div', { class: 'banner off', role: 'status' }, [ic('alert'), 'Sei offline: le modifiche al Nexus sono sospese. Nulla viene perso.'])];
   var ribbon = h('div', { class: 'ribbon', text: 'Ambiente di PROVA (TEST) · dati separati dalla produzione' });
   var main = h('main', { id: 'f3main' }, [h('section', { class: 'v on' }, [h('div', { class: 'vg' }, v.b.filter(Boolean))])]);
-  var nav = navItems.length ? h('nav', { class: 'nav', 'aria-label': 'Sezioni Friends' }, navItems.map(function (n) { var a = h('a', { href: '#', role: 'link', 'aria-current': v.nav === n[3] ? 'page' : false }, [ic(n[2]), n[1]]); a.addEventListener('click', function (e) { e.preventDefault(); S.stack = []; S.screen = n[0]; S.err = ''; S.info = ''; render(true); }); return a; })) : null;
-  var classic = h('div', { class: 'ctr', style: 'padding:4px 12px' }, [h('button', { class: 'btn g sm', type: 'button', id: 'f3Classic', onclick: function () { close(); try { W.dispatchEvent(new Event('tva-friends-classic')); } catch (e) {} } }, ['Funzioni classiche: Varianti, Serate, Duelli, Archivio'])]);
+  var nav = navItems.length ? h('nav', { class: 'nav', 'aria-label': 'Sezioni Friends' }, navItems.map(function (n) { var a = h('a', { href: '#', role: 'link', 'data-sc': n[0], 'data-lb': n[0] === 'notes' ? 'Comunicazioni' : n[1], 'aria-current': v.nav === n[3] ? 'page' : false }, [ic(n[2]), n[1]]); a.addEventListener('click', function (e) { e.preventDefault(); S.stack = []; S.screen = n[0]; S.err = ''; S.info = ''; render(true); }); return a; })) : null;
+  var classic = h('div', { class: 'ctr clsrow', style: 'padding:4px 12px' }, [h('button', { class: 'btn g sm', type: 'button', id: 'f3Classic', onclick: function () { close(); try { W.dispatchEvent(new Event('tva-friends-classic')); } catch (e) {} } }, ['Funzioni classiche: Varianti, Serate, Duelli, Archivio'])]);
   var app = h('div', { class: 'app' }, [top].concat(banners).concat([ribbon, classic, nav, main]));
+  root.setAttribute('data-chat', v.chat === 'chat' ? '1' : '');
   var old = root.querySelector('.app'); if (old) old.remove(); var tt = root.querySelector('.toast'); root.insertBefore(app, tt || null);
   Object.keys(vals).forEach(function (k) { var i = root.querySelector('#' + k); if (i && vals[k]) i.value = vals[k]; });
-  root.scrollTop = st; if (fid) { var f = root.querySelector('#' + fid); if (f) { try { f.focus(); } catch (e) {} } }
+  if (v.chat && W.tvaF3ChatUI) { var hst = root.querySelector('.chathost'); if (hst) W.tvaF3ChatUI.attach(v.chat, hst); } else if (W.tvaF3ChatUI) W.tvaF3ChatUI.leave();
+  badges();
+  root.scrollTop = v.chat === 'chat' ? 0 : st; if (fid) { var f = root.querySelector('#' + fid); if (f) { try { f.focus(); } catch (e) {} } }
   if (!root.hidden && !root.contains(D.activeElement)) { var cf = root.querySelector('.ibtn[aria-label="Chiudi Friends"]'); if (cf) { try { cf.focus(); } catch (e) {} } }   /* finestra modale: il focus non deve restare fuori dal pannello dopo un ridisegno */
   D.title = D.title.replace(/ — Friends$/, '');
 }
@@ -463,6 +504,7 @@ function paint(v) {
 function ensureRoot() {
   if (root) return;
   if (!D.getElementById('f3Css')) { var l = D.createElement('link'); l.id = 'f3Css'; l.rel = 'stylesheet'; l.href = 'friends3/friends3.css'; D.head.appendChild(l); }
+  if (!D.getElementById('f3ChatCss')) { var l2 = D.createElement('link'); l2.id = 'f3ChatCss'; l2.rel = 'stylesheet'; l2.href = 'friends3/chat.css'; D.head.appendChild(l2); }
   root = h('div', { id: 'f3Root', class: 'f3-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'TVA Friends', hidden: true });
   root.appendChild(h('div', { id: 'f3Sprite' })); D.body.appendChild(root);
   try { var sp = new DOMParser().parseFromString(W.tvaF3Icons || '', 'image/svg+xml').documentElement; if (sp && sp.nodeName === 'svg') root.querySelector('#f3Sprite').appendChild(D.importNode(sp, true)); } catch (e) {}
@@ -472,7 +514,7 @@ function open() {
   ensureRoot(); S = S || newState(); root.setAttribute('data-t', S.store.theme); root.hidden = false; mounted = true; clearTimeout(S.idleT); wakeData();
   lastFocus = D.activeElement; D.documentElement.style.overflow = 'hidden';
   W.addEventListener('online', onNet); W.addEventListener('offline', onNet); W.addEventListener('tva-f3-conn', onNet);
-  ensureTessera(); render(true);
+  ensureTessera(); render(true); ensureChat().then(function (ok) { if (ok && S && S.user && S.user.verified) { W.tvaF3ChatUI.onNexus(); badges(); } });
   if (S.screen === 'boot' || !S.booted) {
     S.booted = true;
     Net.init().then(function () { Net.auth.onChange(function (u) { onUser(u); }); }, function (e) { S.screen = 'fatal'; VIEWS.fatal = function () { return { t: 'Friends', s: 'Non disponibile', root: true, b: [h('div', { class: 'card' }, [h('b', { text: 'Servizio non disponibile' }), h('p', { class: 'small mute', text: C.errText(e) + (e && e.code === 'f3/sdk-blocked' ? ' Controlla la connessione e riprova.' : '') }), btn('w', 'Riprova', function () { S.booted = false; S.screen = 'boot'; open(); })])] }; }; render(true); });
@@ -489,8 +531,9 @@ function sync() {
   idleCheck();
 }
 function onNet() { if (mounted) render(true); }
-function onNetKick() { kick(); }
+function netErr(nx) { var e = nx && nx.errors || {}; return Object.keys(e).some(function (k) { return e[k] && e[k] !== 'PERMISSION_DENIED'; }); }
+function onNetKick() { if (S && S.user && S.user.verified && Net.online() && (S.pairs === null || (S.pid && (!S.view || netErr(S.nx))))) { S.pairs = null; S.pid = null; S.nx = null; S.view = null; S.err = ''; stop(); startData(); } kick(); }
 W.addEventListener('online', onNetKick); W.addEventListener('tva-f3-conn', onNetKick);
-function close() { if (!root) return; if (unsubTess) { try { unsubTess(); } catch (e) {} unsubTess = null; } root.hidden = true; mounted = false; D.documentElement.style.overflow = ''; W.removeEventListener('online', onNet); W.removeEventListener('offline', onNet); W.removeEventListener('tva-f3-conn', onNet); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} idleCheck(); }
+function close() { if (!root) return; if (unsubTess) { try { unsubTess(); } catch (e) {} unsubTess = null; } root.hidden = true; mounted = false; if (W.tvaF3ChatUI) W.tvaF3ChatUI.hide(); D.documentElement.style.overflow = ''; W.removeEventListener('online', onNet); W.removeEventListener('offline', onNet); W.removeEventListener('tva-f3-conn', onNet); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} idleCheck(); }
 W.tvaF3UI = Object.freeze({ open: open, close: close, sync: sync, state: function () { return S ? { out: S.store.out, screen: S.screen, pid: S.pid, user: S.user ? { uid: S.user.uid, verified: S.user.verified } : null, view: S.view ? S.view.kind : null } : null } });
 })(window);

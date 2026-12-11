@@ -1,0 +1,85 @@
+/* TVA FRIENDS 3.0 — F2 — chat, Comunicazioni, Archivio. Stessi token di friends3.css (antracite, oro, ambra; scuro predefinito). */
+html:not(#f3a):not(#f3b) #f3Root[data-chat="1"]{overflow:hidden}
+html:not(#f3a):not(#f3b) #f3Root[data-chat="1"] .ribbon,html:not(#f3a):not(#f3b) #f3Root[data-chat="1"] .clsrow{display:none}
+html:not(#f3a):not(#f3b) #f3Root[data-chat="1"] main{padding:6px calc(10px + var(--sar)) 0 calc(10px + var(--sal))}
+html:not(#f3a):not(#f3b) #f3Root[data-chat="1"] .vg{max-width:880px;gap:0}
+html:not(#f3a):not(#f3b) #f3Root[data-ck="1"] .nav{display:none}
+html:not(#f3a):not(#f3b) #f3Root .f3chat{width:100%;box-sizing:border-box;display:flex;gap:14px;min-height:240px;min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .chmain{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+html:not(#f3a):not(#f3b) #f3Root .chside{display:none}
+html:not(#f3a):not(#f3b) #f3Root .chhead{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);background:var(--s2)}
+html:not(#f3a):not(#f3b) #f3Root .chwho{flex:1;min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .chwho b{display:block;font:700 1.02rem/1.15 var(--serif);color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#f3a):not(#f3b) #f3Root .chwho small{display:block;font-size:.72rem;color:var(--mute)}
+html:not(#f3a):not(#f3b) #f3Root .chsearch{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);background:var(--s2)}
+html:not(#f3a):not(#f3b) #f3Root .chsearch[hidden],html:not(#f3a):not(#f3b) #f3Root .chbar[hidden],html:not(#f3a):not(#f3b) #f3Root .chnew[hidden],html:not(#f3a):not(#f3b) #f3Root .chnote[hidden]{display:none}
+html:not(#f3a):not(#f3b) #f3Root .chsearch .f3in{min-height:42px;flex:1;min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .chsearch .chcount{white-space:nowrap}
+html:not(#f3a):not(#f3b) #f3Root .chsearch .ibtn:nth-of-type(2) svg{transform:rotate(180deg)}
+html:not(#f3a):not(#f3b) #f3Root .chnote{padding:8px 14px;font-size:.78rem;background:#3a2d12;color:#ffd99a;border-bottom:1px solid var(--line)}
+html:not(#f3a):not(#f3b) #f3Root[data-t="light"] .chnote{background:#f3e2b4;color:#5b3a06}
+html:not(#f3a):not(#f3b) #f3Root .chlist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 12px 8px;display:flex;flex-direction:column;gap:6px;scroll-padding:60px}
+html:not(#f3a):not(#f3b) #f3Root .chlist:focus-visible{outline:2px solid var(--amb);outline-offset:-2px}
+html:not(#f3a):not(#f3b) #f3Root .chempty{margin:auto;text-align:center;color:var(--mute);padding:24px 12px}
+html:not(#f3a):not(#f3b) #f3Root .chmore{text-align:center;padding:4px 0}
+html:not(#f3a):not(#f3b) #f3Root .chday{align-self:center;font-size:.7rem;color:var(--mute);background:var(--s3);border-radius:999px;padding:3px 12px;margin:8px 0 4px;text-transform:capitalize}
+html:not(#f3a):not(#f3b) #f3Root .chunread{align-self:stretch;text-align:center;font-size:.7rem;color:var(--amb);display:flex;align-items:center;gap:10px;margin:8px 0}
+html:not(#f3a):not(#f3b) #f3Root .chunread:before,html:not(#f3a):not(#f3b) #f3Root .chunread:after{content:"";flex:1;height:1px;background:var(--amb);opacity:.5}
+html:not(#f3a):not(#f3b) #f3Root .msg{display:flex;flex-direction:column;max-width:min(82%,560px);min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .msg.me{align-self:flex-end;align-items:flex-end}
+html:not(#f3a):not(#f3b) #f3Root .msg.th{align-self:flex-start;align-items:flex-start}
+html:not(#f3a):not(#f3b) #f3Root .bub{all:unset;box-sizing:border-box;display:block;text-align:left;cursor:pointer;border-radius:18px;padding:9px 13px;max-width:100%;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+html:not(#f3a):not(#f3b) #f3Root .bub.static{cursor:default}
+html:not(#f3a):not(#f3b) #f3Root .msg.th .bub{background:var(--s3);color:var(--ink);border-bottom-left-radius:6px}
+html:not(#f3a):not(#f3b) #f3Root .msg.me .bub{background:linear-gradient(180deg,#e9d3ad,#d2b184);color:var(--ongold);border-bottom-right-radius:6px}
+html:not(#f3a):not(#f3b) #f3Root[data-t="light"] .msg.me .bub{background:linear-gradient(180deg,#8a5a34,#6b4226);color:#fff7e6}
+html:not(#f3a):not(#f3b) #f3Root .bub:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+html:not(#f3a):not(#f3b) #f3Root .tx{white-space:pre-wrap;font-size:1rem;line-height:1.42}
+html:not(#f3a):not(#f3b) #f3Root .tx.del{font-style:italic;opacity:.75}
+html:not(#f3a):not(#f3b) #f3Root .mt{font-size:.66rem;opacity:.78;margin-top:3px}
+html:not(#f3a):not(#f3b) #f3Root .mt.bad{color:#ffb4a6;opacity:1}
+html:not(#f3a):not(#f3b) #f3Root .msg.me .mt:not(.bad){color:inherit}
+html:not(#f3a):not(#f3b) #f3Root .qt{border-left:3px solid var(--amb);padding:2px 8px;margin:0 0 6px;font-size:.78rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html:not(#f3a):not(#f3b) #f3Root .qt.big{white-space:pre-wrap;font-size:.92rem;max-height:30vh;overflow:auto;margin-bottom:10px}
+html:not(#f3a):not(#f3b) #f3Root .rx{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+html:not(#f3a):not(#f3b) #f3Root .rxc{font-size:.78rem;background:rgba(0,0,0,.28);border-radius:999px;padding:1px 7px}
+html:not(#f3a):not(#f3b) #f3Root .rxc.me{outline:1px solid var(--amb)}
+html:not(#f3a):not(#f3b) #f3Root .msg.hit .bub{outline:2px dashed var(--amb);outline-offset:2px}
+html:not(#f3a):not(#f3b) #f3Root .msg.cur .bub{outline:2px solid var(--amb);outline-offset:2px}
+html:not(#f3a):not(#f3b) #f3Root .msg.pend .bub{opacity:.78}
+html:not(#f3a):not(#f3b) #f3Root .msg.pend.fail .bub{outline:1px solid #ff8a76}
+html:not(#f3a):not(#f3b) #f3Root .rxrow{display:flex;gap:8px;justify-content:center;margin:0 0 10px}
+html:not(#f3a):not(#f3b) #f3Root .rxb{min-width:48px;min-height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--s2);font-size:1.4rem;cursor:pointer}
+html:not(#f3a):not(#f3b) #f3Root .rxb.me{border-color:var(--amb);background:var(--s3)}
+html:not(#f3a):not(#f3b) #f3Root .chnew{position:absolute;align-self:center;margin-top:-50px;display:inline-flex;gap:6px;align-items:center;border-radius:999px;border:1px solid var(--line2);background:var(--s3);color:var(--ink);padding:8px 14px;font-size:.8rem;cursor:pointer;z-index:2}
+html:not(#f3a):not(#f3b) #f3Root .chbar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-top:1px solid var(--line);background:var(--s2)}
+html:not(#f3a):not(#f3b) #f3Root .chbt{flex:1;min-width:0;display:flex;flex-direction:column}
+html:not(#f3a):not(#f3b) #f3Root .chbt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#f3a):not(#f3b) #f3Root .chcomp{display:flex;align-items:flex-end;gap:8px;padding:8px 8px calc(8px + var(--sab)) 10px;border-top:1px solid var(--line);background:var(--s2)}
+html:not(#f3a):not(#f3b) #f3Root[data-ck="1"] .chcomp{padding-bottom:8px}
+html:not(#f3a):not(#f3b) #f3Root .chcomp textarea.f3in{flex:1;min-height:46px;max-height:140px;padding:11px 14px;resize:none;font-size:16px;line-height:1.35;border-radius:22px}
+html:not(#f3a):not(#f3b) #f3Root .chsend{flex:none;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:linear-gradient(180deg,#e9d3ad,#d2b184);color:var(--ongold)}
+html:not(#f3a):not(#f3b) #f3Root[data-t="light"] .chsend{background:linear-gradient(180deg,#8a5a34,#6b4226);color:#fff7e6}
+html:not(#f3a):not(#f3b) #f3Root .chsend:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+html:not(#f3a):not(#f3b) #f3Root .meter{height:10px;border-radius:999px;background:var(--s3);overflow:hidden;margin-top:10px}
+html:not(#f3a):not(#f3b) #f3Root .meter i{display:block;height:100%;background:linear-gradient(90deg,#e9d3ad,#d2b184);border-radius:999px}
+html:not(#f3a):not(#f3b) #f3Root .nrow{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--s1);cursor:pointer}
+html:not(#f3a):not(#f3b) #f3Root .nrow.un{border-color:var(--amb);background:var(--s2)}
+html:not(#f3a):not(#f3b) #f3Root .nrow:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+html:not(#f3a):not(#f3b) #f3Root .f3notes>.nrow+.nrow{margin-top:0}
+html:not(#f3a):not(#f3b) #f3Root .f3notes.stack,html:not(#f3a):not(#f3b) #f3Root .f3arch.stack{display:grid;gap:12px}
+html:not(#f3a):not(#f3b) #f3Root .steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+html:not(#f3a):not(#f3b) #f3Root .steps li{display:flex;gap:8px;align-items:center;color:var(--mute)}
+html:not(#f3a):not(#f3b) #f3Root .steps li.ok{color:var(--ink)}
+html:not(#f3a):not(#f3b) #f3Root .arow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+html:not(#f3a):not(#f3b) #f3Root .arlist{display:grid;gap:8px;max-height:52vh;overflow:auto}
+html:not(#f3a):not(#f3b) #f3Root .arm{border:1px solid var(--line);border-radius:12px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+html:not(#f3a):not(#f3b) #f3Root .arm.me{border-color:var(--gbtn)}
+html:not(#f3a):not(#f3b) #f3Root .nav .nb[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){html:not(#f3a):not(#f3b) #f3Root .msg{animation:f3in .18s ease-out}@keyframes f3in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media (min-width:768px){html:not(#f3a):not(#f3b) #f3Root[data-chat="1"] main{padding:12px 20px 12px 20px}html:not(#f3a):not(#f3b) #f3Root .msg{max-width:min(72%,620px)}html:not(#f3a):not(#f3b) #f3Root .chlist{padding:16px 18px 10px}}
+@media (min-width:1000px) and (orientation:landscape){html:not(#f3a):not(#f3b) #f3Root[data-chat="1"] .vg{max-width:1100px}html:not(#f3a):not(#f3b) #f3Root .chside{display:grid;gap:12px;align-content:start;width:300px;flex:none;overflow:auto}html:not(#f3a):not(#f3b) #f3Root .msg{max-width:min(70%,560px)}}
+
+/* la linguetta di Miss Minutes sta sul bordo destro: i messaggi non ci passano sotto */
+html:not(#f3a):not(#f3b) #f3Root .chlist{padding-right:max(34px,env(safe-area-inset-right,0px))}
+html:not(#f3a):not(#f3b) #f3Root .chathost{grid-column:1/-1;width:100%;min-width:0}

@@ -267,7 +267,18 @@ try:
       (':not(.friends-overlay):not(.f3-overlay)', ':not(.friends-overlay)', 11),
       ("['varianti', '\U0001F9EC', 'Varianti'], ['nexus'", "['varianti', '\U0001F9EC', 'Varianti'], ['nexus'", 0),
     ]
+    # F2 (12/12/2026, D10): Friends nel backup generale. Ammesse SOLO queste sei modifiche additive (chiave `friendsV3`, validatore normF3, ramo «assente = resta il locale», sync cloud senza archivi, reset della coda); nessun'altra riga.
+    def f2rev(t):
+        t = _re.sub(r"      friendsV3: 'marvel-ultimate-timeline-friends3-bk-v1',.*?\n", '', t, count=1)
+        t = _re.sub(r"    /\* F2 \(D10\): validazione di \u00abfriendsV3\u00bb\..*?    function normalizzaProfilo\(data\) \{", "    function normalizzaProfilo(data) {", t, count=1, flags=_re.S)
+        t = t.replace("        friendsV3: function(v) { return normF3(v); },\n", '')
+        t = t.replace("campo === 'live' || campo === 'friendsV3' || M0_CAMPI[campo]", "campo === 'live' || M0_CAMPI[campo]")
+        t = _re.sub(r"      try \{ if \(profile\.friendsV3 && profile\.friendsV3\.ar\).*?\n", '', t, count=1)
+        t = t.replace("localStorage.removeItem('marvel-ultimate-timeline-friends3-chat-v1');   // F2: coda di invio della chat (solo locale)\n        ", '')
+        return t
+    ok('G7 index.html: le uniche differenze ammesse da F2 sono le sei modifiche del backup D10', f2rev(ni).count('friendsV3') == 0 and f2rev(ni).count('normF3') == 0 and ni.count('friendsV3') >= 8 and ni.count("friends3-chat-v1") == 1)
     def f13rev(t):
+        t = f2rev(t)
         t = t.replace(':not(.friends-overlay):not(.f3-overlay)', ':not(.friends-overlay)')
         t = t.replace("['nexus', '\U0001F517', 'Nexus'], ['serate'", "['nexus', '\U0001F517', 'Nexus'], ['squadre', '\U0001F6E1\uFE0F', 'Squadre'], ['serate'")
         t = t.replace("statChip(linkedList().length, 'collegate'), statChip(Object.keys(ST.evenings)", "statChip(linkedList().length, 'collegate'), statChip(Object.keys(ST.teams).length, 'squadre'), statChip(Object.keys(ST.evenings)")

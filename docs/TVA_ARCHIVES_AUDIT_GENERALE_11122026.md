@@ -307,3 +307,7 @@ Le correzioni devono restare su TEST. Non suggerisco nuovi servizi a pagamento: 
 ## Decisione consigliata
 
 Mantenere F1.2 su TEST. Non promuovere Friends 3.0 come completato finché non è visibile e non supera il collaudo con due utenti. Conservare le parti già stabili e risolvere prima i blocchi di integrazione, poi la qualità editoriale e infine le rifiniture grafiche. Nessuna modifica applicativa è stata effettuata durante questo audit.
+
+
+## Aggiornamento 12/12/2026 — F2 (build `20261212-0100-f2`)
+Difetti reali trovati dai test F2 e corretti (non erano nel registro): F20 ascoltatore dei legami non ripartiva dopo rete assente (coda mai consegnata al ricaricamento); F21 tema chiaro di Friends con testi quasi invisibili perché la modalità scura globale ridefinisce `--ink` su ogni elemento (coinvolgeva anche le schermate F1); F22 blocco non visualizzato con compositore a fuoco; F23 scorrimento verticale di 8 px su iPad; F24 timer di lettura con riferimento nullo. Tutti con test. Restano aperti: collaudo reale con due account, dispositivi Apple, emulatore ufficiale con regole F2.

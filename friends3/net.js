@@ -120,5 +120,85 @@ var N = {
   removeCard: function (pid, uid) { return setv('pairs/' + pid + '/card/' + uid, null); }
 };
 
-W.tvaF3Net = Object.freeze({ init: init, auth: A, nexus: N, state: STATE, serverNow: serverNow, online: online, stopAll: stopAll });
+/* ---------- Chat privata e archiviazione (F2) ----------
+   Tutte le scritture passano da tvaF3Chat.ops (le stesse collaudate sulle regole F2). Nessuna copia locale persistente dei messaggi del partner:
+   i dati vivono in memoria finché il legame è accessibile (nessun accesso a dati revocati tramite cache). */
+
+function pth(pid, s) { return 'pairs/' + pid + '/' + s; }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+var CHAT = {
+  /* ascolta gli ultimi `limit` messaggi + reazioni + letture + contatore + proposta di archiviazione. cb(stato) dopo ~40 ms di accorpamento */
+  watch: function (pid, uid, limit, cb) {
+    var S = { msgs: {}, rx: {}, read: {}, cnt: { active: 0, last: '' }, pending: null, errors: {}, hasMore: false, limit: limit, ready: false }, offs = [], t = 0, lim = limit, q = null, got = false, dead = false;
+    function push() { if (dead) return; clearTimeout(t); t = setTimeout(function () { if (!dead) cb(S); }, 40); }
+    function upsert(k, v) { var m = W.tvaF3Chat.normMsg(k, v); if (m) S.msgs[k] = m; }
+    function attach() {
+      if (q) { try { q.off(); } catch (e) {} } S.msgs = {}; got = false;
+      q = R(pth(pid, 'chat')).orderByChild('ts').limitToLast(lim);
+      q.on('child_added', function (x) { upsert(x.key, x.val()); push(); }, function (e) { S.errors.chat = (e && e.code) || 'error'; push(); });
+      q.on('child_changed', function (x) { upsert(x.key, x.val()); push(); });
+      q.on('child_removed', function (x) { delete S.msgs[x.key]; push(); });
+      q.once('value', function () { got = true; S.ready = true; S.hasMore = Object.keys(S.msgs).length >= lim && S.cnt.active > lim; push(); }, function (e) { S.errors.chat = (e && e.code) || 'error'; S.ready = true; push(); });
+    }
+    attach(); offs.push(function () { try { q.off(); } catch (e) {} });
+    function watch(key, path, store) { offs.push(on(R(pth(pid, path)), function (x) { store(x.val()); delete S.errors[key]; if (key === 'cnt') S.hasMore = got && Object.keys(S.msgs).length >= lim && S.cnt.active > Object.keys(S.msgs).length; push(); }, function (e) { S.errors[key] = (e && e.code) || 'error'; store(null); push(); })); }
+    watch('rx', 'rx', function (v) { S.rx = v || {}; });
+    watch('read', 'read', function (v) { S.read = v || {}; });
+    watch('cnt', 'cnt', function (v) { S.cnt = v && typeof v === 'object' ? { active: +v.active || 0, last: v.last || '' } : { active: 0, last: '' }; });
+    watch('pending', 'archive/pending', function (v) { S.pending = v || null; });
+    return { loadOlder: function (n) { lim += Math.max(W.tvaF3Chat.PAGE, n | 0); S.limit = lim; attach(); }, stop: function () { dead = true; clearTimeout(t); offs.forEach(function (o) { o(); }); } };
+  },
+  exists: function (pid, mid) { return R(pth(pid, 'chat/' + mid + '/ts')).once('value').then(function (s) { return s.exists(); }); },
+  /* invio idempotente: il messaggio ha un id scelto dal client; se esiste già non si reinvia (nessun doppione dopo un esito incerto).
+     In caso di contesa sul contatore (due invii simultanei) si rilegge e si riprova, senza mai perdere il messaggio. */
+  send: function (pid, uid, it) {
+    needOnline(); var tries = 0;
+    function attempt() {
+      return CHAT.exists(pid, it.mid).then(function (ex) {
+        if (ex) return { dup: true };
+        return R(pth(pid, 'cnt/active')).once('value').then(function (c) {
+          var prev = +c.val() || 0; if (prev >= W.tvaF3Chat.LIMIT) throw err('f3/chat-full');
+          return withTimeout(db.ref().update(W.tvaF3Chat.ops.send(pid, uid, it.mid, it.t, serverNow(), prev, it.reply || null))).then(function () { return { ok: true }; });
+        });
+      }).catch(function (e) {
+        var code = (e && e.code) || ''; if (code === 'f3/chat-full') throw e;
+        if (/PERMISSION_DENIED|permission/i.test(code) && ++tries < 6) return sleep(120 + Math.random() * 380 * tries).then(function () { return CHAT.exists(pid, it.mid); }).then(function (ex) { if (ex) return { dup: true }; return attempt(); });
+        throw e;
+      });
+    }
+    return attempt();
+  },
+  edit: function (pid, mid, text) { return upd(W.tvaF3Chat.ops.edit(pid, mid, text, serverNow())); },
+  remove: function (pid, mid) { return upd(W.tvaF3Chat.ops.tombstone(pid, mid, serverNow())); },
+  react: function (pid, mid, uid, kind) { return upd(W.tvaF3Chat.ops.react(pid, mid, uid, kind)); },
+  markRead: function (pid, uid, ts) { return upd(W.tvaF3Chat.ops.read(pid, uid, Math.min(ts, serverNow() + 1000))); },
+  /* ---- archiviazione ---- */
+  /* legge dal server l'INTERO intervallo da archiviare (non dalla finestra in memoria): l'impronta si calcola sempre sul dato vivo */
+  readRange: function (pid, upTo) { needOnline(); return R(pth(pid, 'chat')).orderByChild('ts').endAt(upTo).once('value').then(function (s) { var out = []; s.forEach(function (x) { var m = W.tvaF3Chat.normMsg(x.key, x.val()); if (m) out.push(m); }); return out; }); },
+  readOldest: function (pid, n) { needOnline(); return R(pth(pid, 'chat')).orderByChild('ts').limitToFirst(n).once('value').then(function (s) { var out = []; s.forEach(function (x) { var m = W.tvaF3Chat.normMsg(x.key, x.val()); if (m) out.push(m); }); return out; }); },
+  propose: function (pid, uid, upTo, n, hash) { return upd(W.tvaF3Chat.ops.archPropose(pid, uid, upTo, n, hash)); },
+  ack: function (pid, uid, hash) { return upd(W.tvaF3Chat.ops.archAck(pid, uid, hash)); },
+  cancel: function (pid) { return upd(W.tvaF3Chat.ops.archClose(pid)); },
+  /* rimozione controllata di una serie di messaggi (già confermata da entrambi): un messaggio alla volta, contatori accoppiati; in caso di contesa
+     (l'altra persona sta scrivendo) si rileggono i contatori e si riprova; un messaggio già sparito viene saltato. Riprendibile: si richiama con i messaggi rimasti. */
+  archiveRun: function (pid, mids, onProg, stopFn) {
+    needOnline(); var i = 0, done = 0, tries = 0, act = 0, rem = 0;
+    return Promise.all([R(pth(pid, 'cnt/active')).once('value'), R(pth(pid, 'archive/pending/removed')).once('value')]).then(function (v) {
+      act = +v[0].val() || 0; rem = +v[1].val() || 0;
+      function step() {
+        if (stopFn && stopFn()) return { stopped: true, done: done }; if (i >= mids.length) return { done: done };
+        var mid = mids[i];
+        return withTimeout(db.ref().update(W.tvaF3Chat.ops.archRemoveOne(pid, mid, act, rem))).then(function () { act--; rem++; i++; done++; tries = 0; if (onProg) onProg(done); return step(); }, function (e) {
+          var code = (e && e.code) || ''; if (!/PERMISSION_DENIED|permission/i.test(code) || ++tries > 6) throw e;
+          return sleep(100 + Math.random() * 300 * tries).then(function () { return Promise.all([R(pth(pid, 'chat/' + mid + '/ts')).once('value'), R(pth(pid, 'cnt/active')).once('value'), R(pth(pid, 'archive/pending/removed')).once('value')]); }).then(function (w) {
+            if (!w[0].exists()) { i++; tries = 0; return step(); } act = +w[1].val() || 0; rem = +w[2].val() || 0; return step();
+          });
+        });
+      }
+      return step();
+    });
+  }
+};
+
+W.tvaF3Net = Object.freeze({ init: init, auth: A, nexus: N, chat: CHAT, state: STATE, serverNow: serverNow, online: online, stopAll: stopAll });
 })(window);
