@@ -74,13 +74,36 @@ function ensureChat() {
   }).catch(function () { chatP = null; return false; });
   return chatP;
 }
+/* ---------- F3: attività condivise (modulo caricato a richiesta, come la chat) ---------- */
+var actP = null, actOk = false;
+function ensureAct() {
+  if (actOk) return Promise.resolve(true);
+  if (!actP) actP = (W.tvaF3Act ? Promise.resolve() : loadScript('friends3/actcore.js')).then(function () { return W.tvaF3ActUI ? null : loadScript('friends3/act.js'); }).then(function () {
+    if (!D.getElementById('f3ActCss')) { var l = D.createElement('link'); l.id = 'f3ActCss'; l.rel = 'stylesheet'; l.href = 'friends3/act.css'; D.head.appendChild(l); }
+    W.tvaF3ActUI.init({ h: h, ic: ic, btn: btn, toast: toast, dlg: dlg, confirmDlg: confirmDlg, get: chatCtx, go: function (sc) { S.stack = []; S.screen = sc; S.err = ''; S.info = ''; render(true); }, rerender: function () { render(true); } }); actOk = true; return true;
+  }).catch(function () { actP = null; return false; });
+  return actP;
+}
+function actHost(kind, title, sub, nav) {
+  var host = h('div', { class: 'acthost', 'data-k': kind });
+  if (!actOk) { host.appendChild(h('div', { class: 'card flat ctr small mute', text: 'Caricamento…' })); ensureAct().then(function (ok) { if (!ok) { host.textContent = ''; host.appendChild(h('div', { class: 'card flat ctr small', text: 'Impossibile caricare questa sezione. Controlla la connessione e riapri Friends.' })); return; } if (S && S.screen === nav) render(true); }); }
+  return { t: title, s: sub, nav: nav, root: true, act: kind, b: [host] };
+}
+function vAttivita() { var g = chatCtx(); return actHost('attivita', 'Attività', g.active && g.pname ? 'Insieme a ' + g.pname : 'Match, Serate, Duelli, Live', 'attivita'); }
+function vRankings() { var g = chatCtx(); return actHost('rankings', 'Rankings', g.active && g.pname ? 'Classifiche con ' + g.pname : 'Classifiche e affinità', 'rankings'); }
+function vArchivio() {
+  var tab = S.arTab === 'chat' ? 'chat' : 'cron', g = chatCtx();
+  var sg = h('div', { class: 'acseg', role: 'tablist' }, [['cron', 'Cronologia e raccolte'], ['chat', 'Chat']].map(function (t) { return h('button', { type: 'button', role: 'tab', class: 'acs' + (tab === t[0] ? ' on' : ''), 'aria-selected': tab === t[0] ? 'true' : 'false', 'data-ar': t[0], onclick: function () { S.arTab = t[0]; render(true); } }, [t[1]]); }));
+  var v = tab === 'chat' ? chatHost('archivio', 'Archivio', 'Capienza ed esportazioni della chat') : actHost('archivio2', 'Archivio', 'Cronologia, raccolte e chat', 'archivio');
+  v.nav = 'archivio'; v.b.unshift(sg); return v;
+}
 function chatCtx() {
   var v = S && S.view, active = !!(v && v.kind === 'active');
   return { uid: S && S.user ? S.user.uid : '', verified: !!(S && S.user && S.user.verified), pid: S ? S.pid : '', active: active, blocked: !!(v && (v.blockedByMe || v.blockedByPartner)), partner: v && v.partner || '', pname: S && S.pid && v ? pname() : '', myName: readSource().src ? readSource().src.nome : 'Tu' };
 }
 function badges() {
   if (!root || !W.tvaF3ChatUI) return; var u = W.tvaF3ChatUI.unread();
-  [['chat', u.chat], ['notes', u.notes]].forEach(function (x) { var a = root.querySelector('.nav a[data-sc="' + x[0] + '"]'); if (!a) return; var b = a.querySelector('.nb'); if (!x[1]) { if (b) b.remove(); return; } if (!b) { b = h('span', { class: 'nb', 'aria-hidden': 'true' }); a.appendChild(b); } b.textContent = x[1] > 99 ? '99+' : String(x[1]); a.setAttribute('aria-label', a.getAttribute('data-lb') + ', ' + x[1] + (x[0] === 'chat' ? ' da leggere' : ' non lette')); });
+  [['chat', u.chat], ['notes', u.notes]].forEach(function (x) { var a = root.querySelector('[data-sc="' + x[0] + '"]'); if (!a) return; var b = a.querySelector('.nb'); if (!x[1]) { if (b) b.remove(); return; } if (!b) { b = h('span', { class: 'nb', 'aria-hidden': 'true' }); a.appendChild(b); } b.textContent = x[1] > 99 ? '99+' : String(x[1]); a.setAttribute('aria-label', a.getAttribute('data-lb') + ', ' + x[1] + (x[0] === 'chat' ? ' da leggere' : ' non lette')); });
 }
 function chatHost(kind, title, sub) {
   var host = h('div', { class: 'chathost', 'data-k': kind });
@@ -89,7 +112,6 @@ function chatHost(kind, title, sub) {
 }
 function vChat() { var g = chatCtx(); if (S && S.view && (!g.active || g.blocked)) return noChat('chat'); return chatHost('chat', 'Chat', g.active && g.pname ? g.pname : 'Conversazione privata'); }
 function vNotes() { return chatHost('notes', 'Comunicazioni', 'Solo dentro l’app'); }
-function vArchivio() { return chatHost('archivio', 'Archivio', 'Capienza ed esportazioni della chat'); }
 function noChat(kind) { return { t: kind === 'chat' ? 'Chat' : 'Archivio', s: '', nav: kind, root: true, b: [h('div', { class: 'card flat ctr' }, [h('b', { text: 'Serve un legame attivo' }), h('p', { class: 'small mute', style: 'margin:6px 0 0', text: 'La chat privata è disponibile quando il Nexus è attivo e senza blocchi.' }), btn('w', 'Vai a Insieme', function () { S.screen = 'insieme'; render(true); })])] }; }
 
 /* ---------- sorgente: la Tessera è l'UNICA fonte (nessun secondo profilo) ---------- */
@@ -134,7 +156,7 @@ function run(fn, okMsg) {
 /* ---------- ciclo di vita: account → Nexus ---------- */
 function stop() { unsubs.forEach(function (f) { try { f(); } catch (e) {} }); unsubs = []; }
 function onUser(u) {
-  stop(); S.user = u; S.pairs = null; S.pid = null; S.nx = null; S.view = null; if (W.tvaF3ChatUI) W.tvaF3ChatUI.reset();
+  stop(); S.user = u; S.pairs = null; S.pid = null; S.nx = null; S.view = null; if (W.tvaF3ChatUI) W.tvaF3ChatUI.reset(); if (W.tvaF3ActUI) W.tvaF3ActUI.reset();
   if (!u) { S.screen = 'auth'; S.stack = []; render(true); return; }
   if (!u.verified) { S.screen = 'verify'; S.stack = []; render(true); return; }
   if (S.screen === 'auth' || S.screen === 'verify' || S.screen === 'boot') S.screen = 'insieme';
@@ -156,7 +178,7 @@ function startPoll() {                          /* l'invitato scopre la conferma
     ensureTessera(); if (S.view && S.view.kind === 'active') reconcile();      /* la privacy della Tessera può cambiare senza evento: rilettura periodica */
     S.tick++; if (S.screen === 'insieme' && S.view && S.view.kind === 'solo' && S.store.inv[S.pid]) render();
     var p = S.store.pend; if (!p || !S.user || !S.user.verified || !Net.online()) return;
-    Net.nexus.probeMember(p.pid).then(function (ok) { if (!ok) return; return Net.nexus.linkUserPair(S.user.uid, p.pid).then(function () { S.store.pend = null; saveStore(); toast('Legame creato.'); }, function () {}); });
+    Net.nexus.probeMember(p.pid).then(function (ok) { if (!ok) return Net.nexus.probeJoin(p.pid, S.user.uid).then(function (r) { if (r.exists === false && S.store.pend && S.store.pend.pid === p.pid) { S.store.pend = null; saveStore(); S.info = 'La richiesta non è più valida: è stata rifiutata o il Nexus è stato annullato. Puoi inserire un altro codice.'; render(true); } }); return Net.nexus.linkUserPair(S.user.uid, p.pid).then(function () { S.store.pend = null; saveStore(); toast('Legame creato.'); }, function () {}); });
   }, 5000);
 }
 function watchNx(pid) {
@@ -259,7 +281,34 @@ var A = {
     var f = root.querySelector('#f3t'); var txt = f.value;
     return run(function () { return Net.nexus.accept(S.user.uid, txt).then(function (r) { S.store.pend = { pid: r.pid, h: r.h, ts: r.ts }; saveStore(); S.screen = 'insieme'; S.stack = []; }); }, 'Richiesta inviata. Il creatore del Nexus deve ora confermare: lo scoprirai qui.');
   },
-  cancelPend: function () { S.store.pend = null; saveStore(); render(); },
+  /* F2-01: ritirare la richiesta significa togliere DAVVERO il nodo `join` dal server (prima si dimenticava solo la copia locale e il creatore poteva ancora confermarla) */
+  cancelPend: function () {
+    var p = S.store.pend; if (!p) return;
+    return confirmDlg('Ritirare la richiesta?', 'La richiesta viene tolta anche dal server: il creatore non potrà più confermarla. Potrai inserire un altro codice.', 'Ritira la richiesta', true).then(function (ok) {
+      if (!ok) return;
+      return run(function () {
+        return Net.nexus.dropJoin(p.pid, S.user.uid).then(function () { S.store.pend = null; saveStore(); }, function (e) {
+          if (e && e.code === 'f3/offline') throw e;
+          return Net.nexus.probeJoin(p.pid, S.user.uid).then(function (r) { if (r.exists === false) { S.store.pend = null; saveStore(); return; } throw e; });   /* già sparita (rifiutata o Nexus annullato): nulla da ritirare */
+        });
+      }, 'Richiesta ritirata. Puoi inserire un altro codice.');
+    });
+  },
+  rejectJoin: function (p) { return confirmDlg('Rifiutare la richiesta?', 'La richiesta viene tolta. Il codice, se ancora valido, resta utilizzabile da chi lo ha ricevuto.', 'Rifiuta', true).then(function (ok) { if (ok) return run(function () { return Net.nexus.dropJoin(S.pid, p.uid); }, 'Richiesta rifiutata.'); }); },
+  /* F2-01: annullamento di un Nexus SENZA partner (una scrittura atomica: Nexus, richieste, tua card, indice, invito); torna alla scelta iniziale */
+  cancelNexus: function () {
+    var v = S.view, pid = S.pid; if (!v || v.kind !== 'solo' || !pid) return;
+    return confirmDlg('Annullare questo Nexus?', 'Il Nexus senza partner viene eliminato e torni alla scelta iniziale. Chi aveva già inviato una richiesta non potrà più entrare.', 'Annulla il Nexus', true, ['Disponibile solo finché non c’è una seconda persona', 'Account, Tessera, XP, progressi e ricompense restano intatti', 'Potrai creare un nuovo Nexus o accettare un invito']).then(function (ok) {
+      if (!ok) return;
+      return run(function () {
+        var inv = S.store.inv[pid], joins = Object.keys(S.nx && S.nx.join || {}).filter(function (k) { return k !== S.user.uid; }), card = !!(S.nx && S.nx.cards && S.nx.cards[S.user.uid]);
+        return Net.nexus.cancel(S.user.uid, pid, { joins: joins, card: card, h: inv ? inv.h : null }).catch(function (e) {
+          if (inv && /PERMISSION|permission/i.test((e && e.code) || '')) return Net.nexus.cancel(S.user.uid, pid, { joins: joins, card: card });          /* invito già revocato/usato: si riprova senza toccarlo */
+          throw e;
+        }).catch(function (e) { if (/PERMISSION|permission/i.test((e && e.code) || '')) { var x = new Error('f3/cancel-denied'); x.code = 'f3/cancel-denied'; throw x; } throw e; }).then(function () { delete S.store.inv[pid]; delete S.store.consent[pid]; delete S.store.out[pid]; delete S.store.cache[pid]; saveStore(); S.stack = []; S.screen = 'insieme'; });
+      }, 'Nexus annullato. Puoi crearne uno nuovo o inserire un invito.');
+    });
+  },
   confirmJoin: function (p) {
     return confirmDlg('Creare il legame?', 'Confermi che questa richiesta arriva dalla persona che hai invitato. Il legame avrà due soli membri e il codice non potrà più essere usato.', 'Conferma e crea il legame', false, ['Richiesta ricevuta ' + new Date(p.ts).toLocaleString('it-IT'), 'Non è possibile aggiungere un terzo membro']).then(function (ok) {
       if (!ok) return; return run(function () { return Net.nexus.confirm(S.pid, p.uid, p.h).then(function () { delete S.store.inv[S.pid]; saveStore(); }); }, 'Legame creato.');
@@ -334,8 +383,9 @@ function vInsieme() {
   if (id.st === 'none') body.push(linkCard(id)); else if (id.st !== 'ok') body.push(linkCard(id));
   if (S.pairs === null) return { t: 'Insieme', s: 'Caricamento…', nav: 'insieme', root: true, b: [h('div', { class: 'card flat ctr small mute', text: 'Caricamento del Nexus…' })] };
   var pend = S.store.pend;
-  if (!v && pend) body.push(pendCard(pend));
-  else if (!v) body.push(noNexus());
+  var none = !v || v.kind === 'none';        /* F2-01: dopo l'annullamento il Nexus non esiste più (kind 'none') → di nuovo la scelta iniziale */
+  if (none && pend) body.push(pendCard(pend));
+  else if (none) body.push(noNexus());
   else if (v.kind === 'solo') body.push(soloCard(v));
   else if (v.kind === 'active') body.push(activeCard(v));
   else if (v.kind === 'closed') body.push(closedCard(v));
@@ -373,8 +423,9 @@ function soloCard(v) {
     h('p', { class: 'small mute', style: 'margin:10px 0 0', text: 'Invia il codice con un canale privato. Chi lo riceve lo inserisce in «Ho un invito»; tu confermi la richiesta qui sotto.' })]));
   kids.push(h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Richieste' })].concat(
     S.rulesOld ? [h('p', { class: 'small', style: 'margin:8px 0 0', text: C.errText({ code: 'f3/rules-old' }) })] :
-    v.pending.length ? v.pending.map(function (p, n) { return h('div', { class: 'fld' }, [h('span', { class: 'f3av', 'aria-hidden': 'true', text: '?' }), h('div', { class: 'sp' }, [h('b', { text: 'Richiesta ' + (n + 1) }), h('div', { class: 'small mute', text: 'Ricevuta il ' + new Date(p.ts).toLocaleString('it-IT') })]), btn('p sm', 'Conferma', function () { A.confirmJoin(p); }, { disabled: S.busy })]); })
+    v.pending.length ? v.pending.map(function (p, n) { return h('div', { class: 'fld' }, [h('span', { class: 'f3av', 'aria-hidden': 'true', text: '?' }), h('div', { class: 'sp' }, [h('b', { text: 'Richiesta ' + (n + 1) }), h('div', { class: 'small mute', text: 'Ricevuta il ' + new Date(p.ts).toLocaleString('it-IT') })]), btn('g sm', 'Rifiuta', function () { A.rejectJoin(p); }, { disabled: S.busy }), btn('p sm', 'Conferma', function () { A.confirmJoin(p); }, { disabled: S.busy })]); })
       : [h('p', { class: 'small mute', style: 'margin:8px 0 0', text: 'Nessuna richiesta. Quando la persona inserisce il codice, la vedrai qui.' })])));
+  kids.push(h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Cambiare idea?' }), h('p', { class: 'small mute', style: 'margin:6px 0 10px', text: 'Puoi annullare questo Nexus finché non c’è una seconda persona: torni alla scelta iniziale (crea un Nexus o inserisci un invito ricevuto). Account, Tessera, XP, progressi e ricompense non vengono toccati.' }), btn('w d', 'Annulla il Nexus e torna alla scelta iniziale', A.cancelNexus, { disabled: S.busy, icon: 'out' })]));
   kids.push(msgs()[0], msgs()[1]);
   return h('div', { class: 'stack' }, kids);
 }
@@ -394,7 +445,7 @@ function activeCard(v) {
     h('div', { class: 'idc' }, [av(pn, true, true), h('div', { class: 'name', text: pn }), h('div', { class: 'ttlz', text: pc && pc.ti ? pc.ti : (pc ? 'Partner' : 'In attesa della sua Tessera') })])]),
     h('div', { class: 'herofoot' }, [chip('ok', 'Legame attivo', 'check'), chip('', '2 membri', 'user'), v.blockedByMe ? chip('bad', 'Hai bloccato ' + pn, 'ban') : null, v.blockedByPartner ? chip('bad', 'Sei stato bloccato', 'ban') : null])]);
   var tiles = h('div', { class: 'dual' }, [tile('Le Tessere', 'Cosa condividi e cosa vedi', 'user', function () { go('tessere'); }), tile('Il legame', 'Uscita, blocco, riattivazione', 'link', function () { go('legame'); })]);
-  var cu = W.tvaF3ChatUI ? W.tvaF3ChatUI.unread().chat : 0, note = h('div', { class: 'card flat small mute', text: 'Attività e Rankings arriveranno nelle prossime fasi di Friends 3.0.' });
+  var cu = W.tvaF3ChatUI ? W.tvaF3ChatUI.unread().chat : 0, note = h('div', { class: 'stack' }, [tile('Attività', 'Match Film, Serate, Duelli, Live Room', 'bolt', function () { go('attivita'); }), tile('Rankings', 'Classifiche condivise e affinità', 'star', function () { go('rankings'); })]);
   var chatTile = tile('Chat privata', cu ? cu + ' messaggi da leggere' : 'Solo voi due, anche offline', 'chat', function () { go('chat'); });
   return h('div', { class: 'stack' }, [hero, v.blockedByMe || v.blockedByPartner ? h('div', { class: 'card small', text: v.blockedByMe ? 'Finché il blocco è attivo non si condivide nulla e il legame non si può riattivare.' : 'Il legame è sospeso: l’altra persona ha attivato un blocco.' }) : h('div', { class: 'stack' }, [chatTile, tiles]), note, msgs()[0], msgs()[1]]);
 }
@@ -462,7 +513,7 @@ function vAccount() {
     h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Identità' }), h('p', { class: 'small', style: 'margin:8px 0 0', text: id.st === 'ok' ? 'Account collegato alla tua Tessera' + (id.lk.tid ? ' (' + id.lk.tid + ')' : '') + '.' : 'Nessun collegamento attivo con la Tessera.' }), h('div', { class: 'stack', style: 'margin-top:10px' }, [id.st === 'ok' || id.st === 'foreign' ? btn('w', 'Scollega questo dispositivo', A.unlink) : btn('w', 'Collega alla Tessera', A.linkId, { disabled: !so.src })])]),
     h('div', { class: 'stack' }, [S.pid ? btn('w', 'Il legame Nexus', function () { go('legame'); }, { icon: 'link' }) : null, btn('w d', 'Disconnetti', A.logout, { icon: 'out' })]), msgs()[0], msgs()[1]] };
 }
-var VIEWS = { auth: vAuth, reset: vReset, verify: vVerify, insieme: vInsieme, tessere: vTessere, legame: vLegame, accetta: vAccetta, account: vAccount, chat: function () { return chatCtx().active && !chatCtx().blocked ? vChat() : noChat('chat'); }, notes: vNotes, archivio: function () { return chatCtx().active && !chatCtx().blocked ? vArchivio() : noChat('archivio'); } };
+var VIEWS = { auth: vAuth, reset: vReset, verify: vVerify, insieme: vInsieme, tessere: vTessere, legame: vLegame, accetta: vAccetta, account: vAccount, chat: function () { return chatCtx().active && !chatCtx().blocked ? vChat() : noChat('chat'); }, notes: vNotes, archivio: vArchivio, attivita: vAttivita, rankings: vRankings };
 
 /* ---------- guscio ---------- */
 function render(force) {
@@ -477,11 +528,13 @@ function paint(v) {
   var st = root.scrollTop, fe = D.activeElement, fid = fe && fe.id && root.contains(fe) ? fe.id : '';
   var vals = {}; Array.prototype.forEach.call(root.querySelectorAll('input.f3in'), function (i) { vals[i.id] = i.value; });
   var online = Net.online(); root.setAttribute('data-st', !online ? 'offline' : '');
-  var navItems = S.user && S.user.verified ? [['insieme', 'Insieme', 'ins', 'insieme'], ['chat', 'Chat', 'chat', 'chat'], ['notes', 'Avvisi', 'bell', 'notes'], ['tessere', 'Tessere', 'user', 'tessere'], ['archivio', 'Archivio', 'archive', 'archivio']] : [];
+  var navItems = S.user && S.user.verified ? [['insieme', 'Insieme', 'ins', 'insieme'], ['chat', 'Chat', 'chat', 'chat'], ['attivita', 'Attività', 'bolt', 'attivita'], ['rankings', 'Rankings', 'star', 'rankings'], ['archivio', 'Archivio', 'archive', 'archivio']] : [];
   if (W.tvaF3ChatUI) W.tvaF3ChatUI.before();
   var top = h('header', { class: 'top' }, [
     v.root || !v.up ? null : h('button', { class: 'ibtn', type: 'button', 'aria-label': 'Indietro', onclick: back }, [ic('back')]),
     h('div', { class: 'ttl' }, [h('b', { text: v.t }), h('small', { text: v.s || '' })]),
+    S.user && S.user.verified ? h('button', { class: 'ibtn', type: 'button', 'data-sc': 'notes', 'data-lb': 'Comunicazioni', 'aria-label': 'Comunicazioni', 'aria-current': v.nav === 'notes' ? 'page' : false, onclick: function () { S.stack = []; S.screen = 'notes'; S.err = ''; S.info = ''; render(true); } }, [ic('bell')]) : null,
+    S.user && S.user.verified ? h('button', { class: 'ibtn', type: 'button', 'data-sc': 'tessere', 'aria-label': 'La mia Tessera e privacy', 'aria-current': v.nav === 'tessere' ? 'page' : false, onclick: function () { S.stack = []; S.screen = 'tessere'; S.err = ''; S.info = ''; render(true); } }, [ic('user')]) : null,
     S.user && S.user.verified ? h('button', { class: 'ibtn', type: 'button', 'aria-label': 'Account e impostazioni', onclick: function () { go('account'); } }, [ic('gear')]) : null,
     h('button', { class: 'ibtn', type: 'button', 'aria-label': 'Chiudi Friends', onclick: close }, [h('span', { 'aria-hidden': 'true', text: '✕' })])]);
   var banners = [h('div', { class: 'banner off', role: 'status' }, [ic('alert'), 'Sei offline: le modifiche al Nexus sono sospese. Nulla viene perso.'])];
@@ -494,6 +547,7 @@ function paint(v) {
   var old = root.querySelector('.app'); if (old) old.remove(); var tt = root.querySelector('.toast'); root.insertBefore(app, tt || null);
   Object.keys(vals).forEach(function (k) { var i = root.querySelector('#' + k); if (i && vals[k]) i.value = vals[k]; });
   if (v.chat && W.tvaF3ChatUI) { var hst = root.querySelector('.chathost'); if (hst) W.tvaF3ChatUI.attach(v.chat, hst); } else if (W.tvaF3ChatUI) W.tvaF3ChatUI.leave();
+  if (v.act && W.tvaF3ActUI) { var ah = root.querySelector('.acthost'); if (ah) W.tvaF3ActUI.attach(v.act, ah); } else if (W.tvaF3ActUI) W.tvaF3ActUI.leave();
   badges();
   root.scrollTop = v.chat === 'chat' ? 0 : st; if (fid) { var f = root.querySelector('#' + fid); if (f) { try { f.focus(); } catch (e) {} } }
   if (!root.hidden && !root.contains(D.activeElement)) { var cf = root.querySelector('.ibtn[aria-label="Chiudi Friends"]'); if (cf) { try { cf.focus(); } catch (e) {} } }   /* finestra modale: il focus non deve restare fuori dal pannello dopo un ridisegno */
@@ -534,6 +588,6 @@ function onNet() { if (mounted) render(true); }
 function netErr(nx) { var e = nx && nx.errors || {}; return Object.keys(e).some(function (k) { return e[k] && e[k] !== 'PERMISSION_DENIED'; }); }
 function onNetKick() { if (S && S.user && S.user.verified && Net.online() && (S.pairs === null || (S.pid && (!S.view || netErr(S.nx))))) { S.pairs = null; S.pid = null; S.nx = null; S.view = null; S.err = ''; stop(); startData(); } kick(); }
 W.addEventListener('online', onNetKick); W.addEventListener('tva-f3-conn', onNetKick);
-function close() { if (!root) return; if (unsubTess) { try { unsubTess(); } catch (e) {} unsubTess = null; } root.hidden = true; mounted = false; if (W.tvaF3ChatUI) W.tvaF3ChatUI.hide(); D.documentElement.style.overflow = ''; W.removeEventListener('online', onNet); W.removeEventListener('offline', onNet); W.removeEventListener('tva-f3-conn', onNet); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} idleCheck(); }
+function close() { if (!root) return; if (unsubTess) { try { unsubTess(); } catch (e) {} unsubTess = null; } root.hidden = true; mounted = false; if (W.tvaF3ChatUI) W.tvaF3ChatUI.hide(); if (W.tvaF3ActUI) W.tvaF3ActUI.hide(); D.documentElement.style.overflow = ''; W.removeEventListener('online', onNet); W.removeEventListener('offline', onNet); W.removeEventListener('tva-f3-conn', onNet); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} idleCheck(); }
 W.tvaF3UI = Object.freeze({ open: open, close: close, sync: sync, state: function () { return S ? { out: S.store.out, screen: S.screen, pid: S.pid, user: S.user ? { uid: S.user.uid, verified: S.user.verified } : null, view: S.view ? S.view.kind : null } : null } });
 })(window);

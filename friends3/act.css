@@ -1,0 +1,23 @@
+/* TVA Friends 3.0 — F3 — attività condivise. Ogni selettore è prefissato per vincere sulle regole globali della modalità scura (come friends3.css). */
+html:not(#f3a):not(#f3b) #f3Root .acseg{display:flex;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:4px;overflow-x:auto;scrollbar-width:none}
+html:not(#f3a):not(#f3b) #f3Root .acseg::-webkit-scrollbar{display:none}
+html:not(#f3a):not(#f3b) #f3Root .acs{flex:1 0 auto;padding:8px 14px;border-radius:12px;color:var(--mute);font-size:.82rem;min-height:44px;white-space:nowrap}
+html:not(#f3a):not(#f3b) #f3Root .acs.on{background:linear-gradient(180deg,#e9d3ad,#d2b184);color:var(--ongold);font-weight:700}
+html:not(#f3a):not(#f3b) #f3Root .acthost{display:grid;gap:12px;min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .card.tone{border-color:var(--amb);background:color-mix(in srgb,var(--amb) 10%,var(--s1))}
+html:not(#f3a):not(#f3b) #f3Root .acrow,html:not(#f3a):not(#f3b) #f3Root .acrow2{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+html:not(#f3a):not(#f3b) #f3Root .acrow2{flex-direction:column;align-items:stretch;gap:6px}
+html:not(#f3a):not(#f3b) #f3Root .acf{min-width:0;overflow-wrap:anywhere}
+html:not(#f3a):not(#f3b) #f3Root .acopt{display:flex;gap:6px;flex-wrap:wrap}
+html:not(#f3a):not(#f3b) #f3Root .acop{flex:1 1 90px;padding:8px 10px;border-radius:12px;border:1px solid var(--line2);font-size:.78rem;color:var(--mute);min-height:44px}
+html:not(#f3a):not(#f3b) #f3Root .acop.on{background:var(--c-match);color:#1a120c;border-color:transparent;font-weight:700}
+html:not(#f3a):not(#f3b) #f3Root .aclist{display:grid;gap:4px;max-height:180px;overflow:auto;margin:6px 0}
+html:not(#f3a):not(#f3b) #f3Root .acpick{text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:.85rem;min-height:44px}
+html:not(#f3a):not(#f3b) #f3Root .acpick.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+html:not(#f3a):not(#f3b) #f3Root .acans{display:block;width:100%;text-align:left;padding:12px 14px;margin:6px 0;border-radius:14px;border:1px solid var(--line2);background:var(--s2)}
+html:not(#f3a):not(#f3b) #f3Root .acans.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--s2))}
+html:not(#f3a):not(#f3b) #f3Root .acstat{flex-wrap:wrap;gap:8px}
+html:not(#f3a):not(#f3b) #f3Root .acev,html:not(#f3a):not(#f3b) #f3Root .acduel,html:not(#f3a):not(#f3b) #f3Root .accol{display:grid;gap:4px}
+html:not(#f3a):not(#f3b) #f3Root .acaffrow{padding:10px 0;border-top:1px solid var(--line)}
+html:not(#f3a):not(#f3b) #f3Root .acroom{border-color:var(--c-live)}
+@media (min-width:900px){html:not(#f3a):not(#f3b) #f3Root .acthost{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}html:not(#f3a):not(#f3b) #f3Root .acthost>.acseg,.acthost>.card.flat,.acthost>.card[role=alert]{grid-column:1/-1}}

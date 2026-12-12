@@ -69,6 +69,10 @@ var ops = {
   reopen: function (pid, rev) { var o = {}; o[P(pid, 'meta/state')] = 'active'; o[P(pid, 'meta/rev')] = rev + 1; return o; },
   block: function (pid, uid) { var o = {}; o[P(pid, 'block/' + uid)] = true; return o; },
   unblock: function (pid, uid) { var o = {}; o[P(pid, 'block/' + uid)] = null; return o; },
+  /* F3 — F2-01: annulla un Nexus SENZA partner (una sola scrittura atomica); `o`: joins = uid delle richieste da rimuovere, card = true se esiste la card, h = hash dell'invito ancora valido */
+  cancelPair: function (uid, pid, o) { o = o || {}; var m = {}; m[P(pid, 'meta')] = null; m[P(pid, 'members/' + uid)] = null; m['userPairs/' + uid + '/' + pid] = null;
+    (o.joins || []).forEach(function (j) { m[P(pid, 'join/' + j)] = null; }); if (o.card) m[P(pid, 'card/' + uid)] = null; if (o.h) m['invites/' + o.h + '/revoked'] = true; return m; },
+  dropJoin: function (pid, uid) { var o = {}; o[P(pid, 'join/' + uid)] = null; return o; },
   card: function (pid, uid, card) { var o = {}; o[P(pid, 'card/' + uid)] = card; return o; }
 };
 
@@ -169,7 +173,8 @@ function errText(e) {
     'f3/config-non-test': 'Configurazione Friends non valida: servizio disattivato per sicurezza.',
     'f3/offline': 'Sei offline. Nulla è stato modificato.',
     'f3/token': 'Il codice invito non è valido. Controlla di averlo copiato per intero.',
-    'f3/rules-old': 'Le regole del database TEST non sono ancora aggiornate alla revisione F1: questa funzione sarà disponibile dopo la pubblicazione.'
+    'f3/rules-old': 'Le regole del database TEST non sono ancora aggiornate alla revisione F1: questa funzione sarà disponibile dopo la pubblicazione.',
+    'f3/cancel-denied': 'Il server non ha accettato l’operazione. Può darsi che una seconda persona sia appena entrata nel Nexus (in tal caso non si può più annullare: usa «Esci dal Nexus») oppure che le regole F3 non siano ancora pubblicate sul database TEST. Nulla è stato modificato.'
   };
   if (T[c]) return T[c];
   if (c.indexOf('PERMISSION_DENIED') >= 0 || c.indexOf('permission') >= 0) return 'Operazione non consentita (invito scaduto, già usato o non valido, oppure legame non attivo). Nulla è stato modificato.';

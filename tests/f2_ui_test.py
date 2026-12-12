@@ -72,7 +72,10 @@ def user(b, uid, vp, errs, scheme='dark'):
     p.evaluate("()=>{try{journeyStarted.checked=true;homeHubExited.checked=true;journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}"); p.wait_for_timeout(500)
     p.evaluate("window.tvaF3.open()"); p.wait_for_selector('#f3Root:not([hidden]) .app', timeout=15000); p.wait_for_timeout(1200)
     return c, p
-def nav(p, sc): p.click('#f3Root .nav a[data-sc="%s"]' % sc, timeout=8000); p.wait_for_timeout(700)
+def nav(p, sc):
+    p.click('#f3Root [data-sc="%s"]' % sc, timeout=8000); p.wait_for_timeout(700)
+    if sc == 'archivio' and p.locator('#f3Root [data-ar="chat"]').count():          # F3: l'Archivio si apre su «Cronologia e raccolte»; questi test riguardano la scheda Chat
+        p.click('#f3Root [data-ar="chat"]'); p.wait_for_timeout(700)
 def msgs(p): return p.evaluate("Array.prototype.map.call(document.querySelectorAll('#f3Root .chlist .msg:not(.pend) .tx'),e=>e.textContent)")
 def dbchat(): return getv('pairs/%s/chat' % PID) or {}
 def send(p, text):
@@ -92,7 +95,7 @@ with sync_playwright() as pw:
     seed(); ca, A = user(b, 'alice', (390, 844), errs); cb, B = user(b, 'bob', (390, 844), errs)
     chk('Chat privata' in A.inner_text('#f3Root'), 'Insieme: tessera «Chat privata» presente')
     chk(A.evaluate("document.querySelectorAll('#f3Root .nav a').length") == 5, 'nav a 5 voci')
-    chk(A.evaluate("!!document.querySelector('#f3Root .nav a[data-sc=\"archivio\"]')") and A.evaluate("!document.querySelector('#f3Root .nav a[data-sc=\"squadre\"]')"), 'nessuna voce Squadre / Attività / Rankings')
+    chk(A.evaluate("!!document.querySelector('#f3Root .nav a[data-sc=\"archivio\"]')") and A.evaluate("!document.querySelector('#f3Root .nav a[data-sc=\"squadre\"]')"), 'nessuna voce Squadre (D1)')
     nav(A, 'chat'); chk('Ancora nessun messaggio' in A.inner_text('#f3Root'), 'chat vuota: stato vuoto')
     send(A, 'Ciao Bob\nsecondo rigo'); chk(wait_for(lambda: len(dbchat()) == 1), 'invio: messaggio nel DB')
     m1 = list(dbchat())[0]; chk(getv('pairs/%s/cnt' % PID) == {'active': 1, 'last': m1}, 'contatore accoppiato all\'invio')

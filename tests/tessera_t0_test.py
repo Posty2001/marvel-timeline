@@ -269,6 +269,7 @@ try:
     ]
     # F2 (12/12/2026, D10): Friends nel backup generale. Ammesse SOLO queste sei modifiche additive (chiave `friendsV3`, validatore normF3, ramo «assente = resta il locale», sync cloud senza archivi, reset della coda); nessun'altra riga.
     def f2rev(t):
+        t = t.replace("window.tvaFriendsQuiz = { gen: genQuiz, hash: quizHash };   /* F3 (D4): il generatore dei duelli del Friends classico, riusato senza copie dal nuovo Friends; nessuna modifica al motore */\n", '')   # F3 (D4): unica riga additiva
         t = _re.sub(r"      friendsV3: 'marvel-ultimate-timeline-friends3-bk-v1',.*?\n", '', t, count=1)
         t = _re.sub(r"    /\* F2 \(D10\): validazione di \u00abfriendsV3\u00bb\..*?    function normalizzaProfilo\(data\) \{", "    function normalizzaProfilo(data) {", t, count=1, flags=_re.S)
         t = t.replace("        friendsV3: function(v) { return normF3(v); },\n", '')
@@ -276,7 +277,7 @@ try:
         t = _re.sub(r"      try \{ if \(profile\.friendsV3 && profile\.friendsV3\.ar\).*?\n", '', t, count=1)
         t = t.replace("localStorage.removeItem('marvel-ultimate-timeline-friends3-chat-v1');   // F2: coda di invio della chat (solo locale)\n        ", '')
         return t
-    ok('G7 index.html: le uniche differenze ammesse da F2 sono le sei modifiche del backup D10', f2rev(ni).count('friendsV3') == 0 and f2rev(ni).count('normF3') == 0 and ni.count('friendsV3') >= 8 and ni.count("friends3-chat-v1") == 1)
+    ok('G7 index.html: le uniche differenze ammesse da F2 sono le sei modifiche del backup D10', f2rev(ni).count('friendsV3') == 0 and f2rev(ni).count('normF3') == 0 and ni.count('friendsV3') >= 8 and ni.count("friends3-chat-v1") == 1 and ni.count('window.tvaFriendsQuiz = ') == 1)
     def f13rev(t):
         t = f2rev(t)
         t = t.replace(':not(.friends-overlay):not(.f3-overlay)', ':not(.friends-overlay)')

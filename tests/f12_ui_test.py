@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     # ---- B. ripetizione automatica + tre stati (Friends aperto) ----
     c, p, errs = sess(b, (390, 844), STORE.replace('"xp": true', '"xp": true'), card={'n': 'Agente Test', 'av': 'variante', 'rev': 1, 'xp': 123, 'bd': 'x'})
     p.evaluate("window.tvaF3.open()"); p.wait_for_selector('#f3Root .app', timeout=15000); login(p)
-    p.click('#f3Root .nav a:has-text("Tessere")'); p.wait_for_timeout(2500)
+    p.click('#f3Root [data-sc="tessere"]'); p.wait_for_timeout(2500)
     p.evaluate("window.__st.fail=2")                                 # le prime due scritture falliscono
     p.click('#f3Root .fld:has(b:text-is("XP totali")) .tg'); p.wait_for_timeout(700)
     t = p.inner_text('#f3Root'); o = outs(p).get('n0123456789ab')

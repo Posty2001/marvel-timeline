@@ -311,3 +311,9 @@ Mantenere F1.2 su TEST. Non promuovere Friends 3.0 come completato finché non �
 
 ## Aggiornamento 12/12/2026 — F2 (build `20261212-0100-f2`)
 Difetti reali trovati dai test F2 e corretti (non erano nel registro): F20 ascoltatore dei legami non ripartiva dopo rete assente (coda mai consegnata al ricaricamento); F21 tema chiaro di Friends con testi quasi invisibili perché la modalità scura globale ridefinisce `--ink` su ogni elemento (coinvolgeva anche le schermate F1); F22 blocco non visualizzato con compositore a fuoco; F23 scorrimento verticale di 8 px su iPad; F24 timer di lettura con riferimento nullo. Tutti con test. Restano aperti: collaudo reale con due account, dispositivi Apple, emulatore ufficiale con regole F2.
+
+
+## Aggiornamento 12/12/2026 — F3 (build `20261212-0600-f3`)
+**F2-01** (collaudo reale, bloccante): Nexus senza partner + codice revocato → impossibile tornare a «Ho un invito». Causa radice: vista `solo` persistente e assenza di comandi/regole di cancellazione (vedi roadmap). Correzione in F3, prove: `tests/f3_ui_test.py` sezione F2-01 (riproduzione del percorso, annullamento negato con partner, ritiro reale della richiesta, rifiuto, conferma) e `f3.rules.test.mjs` (simulatore; ufficiale da eseguire). Stato: **corretto in TEST, in attesa di collaudo reale**. Scoperto anche un difetto di vista: dopo l'annullamento `nexusView` restituisce `kind:'none'` e la Home non mostrava la scelta iniziale (corretto: `none` ≡ nessun Nexus).
+**F3-D** (nuovo, P2): desktop di Friends — spazio vuoto eccessivo, pulsanti sproporzionati, tipografia disomogenea, impatto inferiore alle anteprime → intervento obbligatorio in F4 (non risolto).
+**F3-R** (nuovo, P3): nessuna garanzia anti-replay sui punteggi dei duelli (innocuo: nessun XP/PC); nodi `join` orfani sotto Nexus annullati; preferenze Match locali fuori dal backup (da decidere).

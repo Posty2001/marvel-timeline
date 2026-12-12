@@ -33,7 +33,7 @@ def sess(b, vp):
 def to_tessere(p):
     p.evaluate("window.tvaF3.open()"); p.wait_for_selector('#f3Root .app', timeout=15000)
     p.fill('#f3e', 'ok@b.it'); p.fill('#f3p', 'password1'); p.click('#f3Root .btn.p.w'); p.wait_for_timeout(1500)
-    p.click('#f3Root .nav a:has-text("Tessere")'); p.wait_for_timeout(600)
+    p.click('#f3Root [data-sc="tessere"]'); p.wait_for_timeout(600)
 def sw(p, label): p.click('#f3Root .fld:has(b:text-is("%s")) .tg' % label); p.wait_for_timeout(500)
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -88,7 +88,7 @@ with sync_playwright() as pw:
         else: chk(False, name + ': interruttore privacy Tessera non trovato')
         # ritiro dell'identità minima: la card viene rimossa del tutto
         p.evaluate("window.tvaF3.open()"); p.wait_for_timeout(500)
-        p.click('#f3Root .nav a:has-text("Tessere")'); p.wait_for_timeout(500); sw(p, 'Nome agente e avatar')
+        p.click('#f3Root [data-sc="tessere"]'); p.wait_for_timeout(500); sw(p, 'Nome agente e avatar')
         chk(p.evaluate("window.__st.rem.length") >= 1 and p.evaluate("!window.__st.cards.u1"), name + ': ritiro del consenso: card rimossa dal cloud')
         chk(p.evaluate("typeof window.tvaTesseraPublic.read==='function'"), name + ': contratto ancora integro')
         chk(not [e for e in errs if 'f3' in e.lower() or 'friends' in e.lower() or 'pubread' in e.lower()], name + ': nessun errore di pagina (%s)' % errs[:2])

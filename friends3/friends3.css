@@ -213,3 +213,5 @@ html:not(#f3a):not(#f3b) #f3Root .nav a[aria-current="page"]{color:var(--ongold)
 @media (max-width:767px){html:not(#f3a):not(#f3b) #f3Root .vg>.aside{display:none}}
 @media (prefers-reduced-motion:reduce){html:not(#f3a):not(#f3b) #f3Root *{animation:none!important;transition:none!important}}
 @media (min-width:768px) and (max-width:1099px){html:not(#f3a):not(#f3b) #f3Root .nav a{font-size:.68rem;padding-left:2px;padding-right:2px;letter-spacing:0;overflow-wrap:anywhere;text-align:center}}
+
+html:not(#f3a):not(#f3b) #f3Root .ibtn .nb{position:absolute;top:3px;right:3px;min-width:15px;height:15px;border-radius:8px;background:var(--amb);color:#1a120c;font:700 .58rem/15px var(--sans);text-align:center;padding:0 4px}

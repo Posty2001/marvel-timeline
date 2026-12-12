@@ -108,6 +108,11 @@ var N = {
   },
   /* l'invitato scopre la conferma provando a leggere meta: negato finché non è membro */
   probeMember: function (pid) { return R('pairs/' + pid + '/meta').once('value').then(function (s) { return s.val() ? true : false; }, function () { return false; }); },
+  /* F3 — F2-01: annulla il Nexus senza partner / ritira o rifiuta una richiesta. Le regole F3 lo ammettono solo se attivo e senza partner. */
+  cancel: function (uid, pid, o) { return upd(C.ops.cancelPair(uid, pid, o)); },
+  dropJoin: function (pid, uid) { return upd(C.ops.dropJoin(pid, uid)); },
+  /* l'invitato legge SOLO la propria richiesta (permesso dalle regole): {exists} se letta, {err} se non raggiungibile — mai interpretare un errore come «annullata» */
+  probeJoin: function (pid, uid) { return R('pairs/' + pid + '/join/' + uid).once('value').then(function (s) { return { exists: s.exists() }; }, function () { return { err: true }; }); },
   linkUserPair: function (uid, pid) { return upd(C.ops.linkUserPair(uid, pid, serverNow())); },
   confirm: function (pid, joiner, h) { return upd(C.ops.confirm(pid, joiner, h)); },
   close: function (pid, rev) { return upd(C.ops.close(pid, rev)); },
@@ -200,5 +205,46 @@ var CHAT = {
   }
 };
 
-W.tvaF3Net = Object.freeze({ init: init, auth: A, nexus: N, chat: CHAT, state: STATE, serverNow: serverNow, online: online, stopAll: stopAll });
+/* ---------- Attività condivise (F3) ----------
+   Le scritture passano da tvaF3Act.ops (le stesse collaudate sulle regole F3). Letture: solo nodi che le regole consentono; i nodi privati (preferenze del partner
+   non reciproche, punteggio del duello non ancora giocato) non vengono mai richiesti prima del momento in cui diventano leggibili. */
+function nodeOn(path, store, errs, key, push) { return on(R(path), function (s) { store(s.val()); if (errs) delete errs[key]; push(); }, function (e) { store(null); if (errs) errs[key] = (e && e.code) || 'error'; push(); }); }
+var ACT = {
+  watch: function (pid, uid, partner, cb) {
+    var S = { ev: {}, duel: {}, dsc: {}, rk: {}, lr: null, col: {}, errors: {}, ready: false }, offs = [], t = 0, dead = false, duelOffs = {};
+    function push() { if (dead) return; clearTimeout(t); t = setTimeout(function () { if (!dead) cb(S); }, 40); }
+    offs.push(nodeOn(pth(pid, 'ev'), function (v) { S.ev = v || {}; S.ready = true; }, S.errors, 'ev', push));
+    offs.push(nodeOn(pth(pid, 'rk'), function (v) { S.rk = v || {}; }, S.errors, 'rk', push));
+    offs.push(nodeOn(pth(pid, 'lr'), function (v) { S.lr = v || null; }, S.errors, 'lr', push));
+    offs.push(nodeOn(pth(pid, 'col'), function (v) { S.col = v || {}; }, S.errors, 'col', push));
+    function attachDuel(did) {
+      if (duelOffs[did]) return; var mine = null, theirsOff = null, o = [];
+      function theirs() { if (theirsOff || !partner || !mine) return; theirsOff = on(R(pth(pid, 'dsc/' + did + '/' + partner)), function (s) { (S.dsc[did] = S.dsc[did] || {})[partner] = s.val(); push(); }, function () { /* non ancora leggibile: normale finché non ho giocato */ }); }
+      o.push(on(R(pth(pid, 'dsc/' + did + '/' + uid)), function (s) { mine = s.val(); (S.dsc[did] = S.dsc[did] || {})[uid] = mine; if (mine) theirs(); push(); }, function () {}));
+      duelOffs[did] = function () { o.forEach(function (f) { f(); }); if (theirsOff) theirsOff(); };
+    }
+    offs.push(on(R(pth(pid, 'duel')), function (s) { S.duel = s.val() || {}; Object.keys(S.duel).forEach(attachDuel); S.ready = true; delete S.errors.duel; push(); }, function (e) { S.errors.duel = (e && e.code) || 'error'; push(); }));
+    return { stop: function () { dead = true; clearTimeout(t); offs.forEach(function (o) { o(); }); Object.keys(duelOffs).forEach(function (k) { duelOffs[k](); }); } };
+  },
+  /* Match: ascolta il nodo del partner SOLO per i film in cui ho già detto «Sì» (altrimenti le regole lo negano). fids = elenco aggiornabile con setFids. */
+  matchWatch: function (pid, partner, fids, cb) {
+    var cur = {}, theirs = {}, dead = false, t = 0;
+    function push() { clearTimeout(t); t = setTimeout(function () { if (!dead) cb(JSON.parse(JSON.stringify(theirs))); }, 30); }
+    function set(list) {
+      var want = {}; (list || []).forEach(function (f) { want[f] = 1; });
+      Object.keys(cur).forEach(function (f) { if (!want[f]) { try { cur[f](); } catch (e) {} delete cur[f]; delete theirs[f]; } });
+      Object.keys(want).forEach(function (f) { if (cur[f] || !partner) return; cur[f] = on(R(pth(pid, 'pm/' + f + '/' + partner)), function (s) { if (s.exists()) theirs[f] = s.val(); else delete theirs[f]; push(); }, function () { delete theirs[f]; push(); }); });
+      push();
+    }
+    set(fids);
+    return { setFids: set, stop: function () { dead = true; clearTimeout(t); Object.keys(cur).forEach(function (f) { try { cur[f](); } catch (e) {} }); cur = {}; } };
+  },
+  /* le mie «Sì» nel cloud (per ripristinare lo stato su un altro dispositivo) */
+  mine: function (pid, fid, uid) { return R(pth(pid, 'pm/' + fid + '/' + uid)).once('value').then(function (s) { return s.val(); }); },
+  run: function (map) { return upd(map); },
+  /* «Sì» di una serie di film in un colpo solo (un solo update atomico) */
+  wantMany: function (pid, uid, list) { var m = {}; list.forEach(function (it) { Object.assign(m, W.tvaF3Act.ops[it.on ? 'want' : 'unwant'](pid, uid, it.fid, serverNow())); }); return upd(m); }
+};
+
+W.tvaF3Net = Object.freeze({ init: init, auth: A, nexus: N, chat: CHAT, act: ACT, state: STATE, serverNow: serverNow, online: online, stopAll: stopAll });
 })(window);
