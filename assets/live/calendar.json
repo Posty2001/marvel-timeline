@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T22:03:06+00:00",
+ "generated_at": "2026-12-12T20:50:53+00:00",
  "items": [
   {
    "category": "film",
@@ -47,12 +47,18 @@
   {
    "category": "animazione",
    "confidence": "provisional",
-   "date": "2027-01-13",
+   "date": "2027-01-11",
    "dateBasis": "GLOBAL",
    "dateIT": null,
-   "dateTMDB": "2027-01-13",
+   "dateTMDB": "2027-01-11",
    "firstSeen": "2026-11-21",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-12",
+     "from": "2027-01-13",
+     "to": "2027-01-11"
+    }
+   ],
    "key": "tmdb:tv:138503:S02",
    "kind": "season",
    "missing": [],
@@ -78,7 +84,7 @@
     "season": 2,
     "type": "tv"
    },
-   "updatedAt": "2026-11-21",
+   "updatedAt": "2026-12-12",
    "warnings": [],
    "window": null
   },
