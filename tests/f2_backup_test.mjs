@@ -31,4 +31,16 @@ LOCAL = JSON.stringify({ v: 1, th: 'dark', nt: [], ar: [A('a', 3000), A('b', 290
 // 7. il sorgente: friendsV3 è nelle chiavi del profilo, nel ramo «assente = resta il locale», la sincronizzazione cloud toglie gli archivi, il reset cancella la coda
 ok(/friendsV3: 'marvel-ultimate-timeline-friends3-bk-v1'/.test(html), 'chiave nel profilo'); ok(/campo === 'friendsV3' \|\| M0_CAMPI\[campo\]/.test(html), 'assente nel file = resta il locale');
 ok(/profile\.friendsV3 = \{ v: 1, th: profile\.friendsV3\.th, nt: profile\.friendsV3\.nt \|\| \[\], ar: \[\] \}/.test(html), 'sync cloud: niente testo di chat'); ok(html.includes("localStorage.removeItem('marvel-ultimate-timeline-friends3-chat-v1')"), 'azzeramento: coda rimossa');
+// 8. A05: preferenze Match nel backup — solo Sì/Forse/Non ora per film; niente autorizzazioni; locale prevale; stessa uscita di chatcore
+{
+  const MP = { p1abc: { '012': { v: 's', ts: 5 }, '013': { v: 'f', ts: 6 }, '014': { v: 'n', ts: 7 } } };
+  LOCAL = null; r = JSON.parse(norm({ mp: MP, consent: { x: 1 } })); ok(JSON.stringify(r.mp) === JSON.stringify(MP) && !('consent' in r), 'mp entra, i consensi no');
+  r = JSON.parse(norm({ mp: { p1abc: { '012': { v: 'x', ts: 1 }, 'ab': { v: 's', ts: 1 }, '015': { v: 's', ts: 'no' }, '016': { v: 's', ts: 3, auth: true } }, 'a b': { '012': { v: 's', ts: 1 } } } })); ok(JSON.stringify(r.mp) === JSON.stringify({ p1abc: { '016': { v: 's', ts: 3 } } }), 'campi non ammessi scartati');
+  assert.throws(() => norm({ mp: 'x' }), e => e.erroreProfilo === true); n++; assert.throws(() => norm({ mp: [] }), e => e.erroreProfilo === true); n++;
+  LOCAL = JSON.stringify({ v: 1, th: 'dark', nt: [], ar: [], mp: { p1abc: { '012': { v: 'n', ts: 9 } } } }); r = JSON.parse(norm({ mp: MP }));
+  ok(r.mp.p1abc['012'].v === 'n' && r.mp.p1abc['013'].v === 'f', 'la scelta locale prevale, le altre si uniscono');
+  const b = C.mergeBackup(JSON.parse(LOCAL), { v: 1, mp: MP }); assert.deepEqual(r.mp, b.mp); n++;
+  assert.equal(C.sanitizeBackup({ v: 1, ar: [] }).mp, undefined); n++;
+  const sync = 'profile.friendsV3 = { v: 1, th: profile.friendsV3.th, nt: profile.friendsV3.nt || [], ar: [] }'; ok(html.includes(sync), 'sincronizzazione account: nessuna preferenza Match (Forse/Non ora restano privati)');
+}
 console.log('f2_backup_test: ' + n + ' verifiche superate');

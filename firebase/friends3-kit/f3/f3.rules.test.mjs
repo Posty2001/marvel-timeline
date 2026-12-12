@@ -135,3 +135,104 @@ test('F3-10 Rankings condivisi, Live Room, raccolte: solo membri, solo proprio n
   await adm(db => set(ref(db, P('block/bob')), null)); await adm(db => set(ref(db, P('meta/state')), 'closed'));
   await assertFails(upd('alice', A.ops.want(PID, 'alice', '021', NOW())));
 });
+
+/* ======== Correzioni dell'audit F3 (A01–A04) ======== */
+const SEED = { pm: { '012': { alice: { v: 's', ts: 1 }, bob: { v: 's', ts: 1 } } }, pmi: { alice: { '012': true }, bob: { '012': true } },
+  ev: { ev001: { by: 'alice', t: 'x', d: NOW() + 1e6, st: 'p', ts: 1, ok: { alice: NOW() + 1e6 } } }, duel: { d0001: { by: 'alice', seed: 5, n: 10, qh: 'a', st: 'o', ts: 1 } },
+  dsc: { d0001: { alice: { s: 5, tot: 10, ms: 1000, ts: 1 }, bob: { s: 4, tot: 10, ms: 1000, ts: 1 } } }, rk: { alice: { r1abc: { t: 'F', k: 'top', it: 'a|b|c', ts: 1 } } },
+  lr: { st: 'on', fid: '012', by: 'alice', ts: 1, p: { alice: { ts: 1 } } }, col: { c1abc: { n: 'X', by: 'alice', ts: 1, it: { '012': true } } } };
+const READS = ['pm/012/alice', 'pm/012/bob', 'pmi/alice/012', 'ev/ev001', 'duel/d0001', 'dsc/d0001/alice', 'dsc/d0001/bob', 'rk/alice/r1abc', 'lr', 'col/c1abc'];
+test('F3-11 A01 letture delle attività: consentite a Nexus attivo; negate a Nexus chiuso, con blocco, a estranei e con e-mail non verificata (pm, ev, duel, dsc, rk, lr, col)', async () => {
+  await duo(SEED);
+  for (const p of READS.filter(x => x !== 'pmi/alice/012')) await assertSucceeds(get(ref(ctx('alice'), P(p))));
+  await assertFails(get(ref(ctx('bob'), P('pmi/alice/012'))));                                      // l'indice è privato
+  for (const p of READS) { await assertFails(get(ref(ctx('carol'), P(p)))); await assertFails(get(ref(ctx('alice', false), P(p)))); }
+  await adm(db => set(ref(db, P('block/bob')), true));                                                   // blocco
+  for (const p of READS) { await assertFails(get(ref(ctx('alice'), P(p)))); await assertFails(get(ref(ctx('bob'), P(p)))); }
+  await adm(db => set(ref(db, P('block/bob')), null)); await adm(db => set(ref(db, P('meta/state')), 'closed'));   // revoca / chiusura
+  for (const p of READS) { await assertFails(get(ref(ctx('alice'), P(p)))); await assertFails(get(ref(ctx('bob'), P(p)))); }
+  await adm(db => set(ref(db, P('meta/state')), 'active'));                                              // riattivato: tornano leggibili
+  await assertSucceeds(get(ref(ctx('alice'), P('dsc/d0001/bob'))));
+});
+test('F3-12 A01 ritiro: il proprio «Sì» e la propria classifica si possono ritirare anche a Nexus chiuso/bloccato (privacy), mai quelli altrui', async () => {
+  await duo(SEED); await adm(db => set(ref(db, P('meta/state')), 'closed'));
+  await assertFails(upd('bob', A.ops.unwant(PID, 'alice', '012')));
+  await assertSucceeds(upd('alice', A.ops.unwant(PID, 'alice', '012')));
+  await assertSucceeds(upd('alice', A.ops.rkUnshare(PID, 'alice', 'r1abc')));
+  await assertFails(upd('bob', A.ops.rkUnshare(PID, 'alice', 'r1abc')));
+  await assertFails(upd('alice', A.ops.want(PID, 'alice', '013', NOW())));                              // ma non si scrive nulla di nuovo
+});
+test('F3-13 A02 annullamento atomico: nessuna cancellazione parziale di meta / membro / indice userPairs; richieste orfane; contesa con invito e conferma', async () => {
+  await solo({ join: { carol: { h: H, ts: 5 } } });
+  await assertFails(update(ref(ctx('alice')), { [P('meta')]: null }));                                          // solo meta
+  await assertFails(update(ref(ctx('alice')), { [P('meta')]: null, [P('members')]: null, ['userPairs/alice/' + PID]: null }));      // con la richiesta join ancora presente
+  await assertFails(update(ref(ctx('alice')), { ['userPairs/alice/' + PID]: null }));                           // solo indice
+  await assertFails(update(ref(ctx('alice')), { [P('members/alice')]: null }));                               // solo membro
+  await assertFails(update(ref(ctx('alice')), { [P('meta')]: null, [P('members')]: null, [P('join')]: null }));        // indice dimenticato
+  await assertFails(update(ref(ctx('alice')), { [P('meta')]: null, ['userPairs/alice/' + PID]: null, [P('join')]: null }));   // membro dimenticato
+  assert.equal(await exists(P('meta')), true);
+  await assertSucceeds(upd('alice', C.ops.cancelPair('alice', PID, { joins: ['carol'], h: H })));
+  assert.equal(await exists(P('meta')) || await exists(P('members')) || await exists(P('join')) || await exists('userPairs/alice/' + PID), false);
+  // contesa: una richiesta arriva mentre il creatore annulla con l'elenco vecchio → rifiutato (poi si riprova con l'elenco aggiornato)
+  await solo({ join: { carol: { h: H, ts: 5 } } });
+  await adm(db => set(ref(db, P('join/dan')), { h: H, ts: 6 }));
+  await assertFails(upd('alice', C.ops.cancelPair('alice', PID, { joins: ['carol'], h: H })));
+  await assertSucceeds(upd('alice', C.ops.cancelPair('alice', PID, { joins: ['carol', 'dan'], h: H })));
+  // contesa inversa: conferma avvenuta → annullamento rifiutato
+  await solo({ join: { bob: { h: H, ts: 5 } } });
+  await assertSucceeds(upd('alice', C.ops.confirm(PID, 'bob', H)));
+  await assertFails(upd('alice', C.ops.cancelPair('alice', PID, { joins: ['bob'], h: H })));
+  assert.equal(await exists(P('meta')), true);
+});
+test('F3-14 A02 cancellazione dell\'indice userPairs: solo insieme a meta; il partner non può togliere il proprio indice da solo (Nexus a due intatto)', async () => {
+  await duo();
+  await assertFails(update(ref(ctx('alice')), { ['userPairs/alice/' + PID]: null }));
+  await assertFails(update(ref(ctx('bob')), { ['userPairs/bob/' + PID]: null }));
+  assert.equal(await exists('userPairs/bob/' + PID), true);
+});
+const RT0 = () => A.ops.rtNew(PID, 'alice', 'r0001', 777, 10, 'qh', NOW());
+test('F3-15 A03 duelli in tempo reale: sessione condivisa, presenza, avvio sincronizzato SOLO con entrambi pronti e SOLO dal creatore, avanzamento, abbandono, risultato in dsc', async () => {
+  await duo();
+  await assertFails(upd('bob', A.ops.rtNew(PID, 'alice', 'r0002', 1, 10, 'q', NOW())));                 // non a nome altrui
+  await assertFails(upd('alice', { [P('rt/r0003')]: { by: 'alice', seed: 1, n: 10, qh: 'q', st: 'l', ts: NOW() } }));   // rt senza duel m:'r' accoppiato
+  await assertSucceeds(upd('alice', RT0()));
+  await assertSucceeds(get(ref(ctx('bob'), P('rt/r0001'))));
+  await assertFails(get(ref(ctx('carol'), P('rt/r0001'))));
+  await assertFails(upd('alice', A.ops.rtStart(PID, 'r0001', NOW() + 3000)));                             // bob non è ancora pronto
+  await assertFails(upd('bob', A.ops.rtPresence(PID, 'alice', 'r0001', NOW(), true)));                    // presenza solo propria
+  await assertSucceeds(upd('bob', A.ops.rtPresence(PID, 'bob', 'r0001', NOW(), false)));
+  await assertFails(upd('alice', A.ops.rtStart(PID, 'r0001', NOW() + 3000)));                             // presente ma non «pronto»
+  await assertSucceeds(upd('bob', A.ops.rtPresence(PID, 'bob', 'r0001', NOW(), true)));
+  await assertFails(upd('bob', A.ops.rtStart(PID, 'r0001', NOW() + 3000)));                              // l'avvio lo scrive solo il creatore
+  await assertFails(upd('alice', A.ops.rtStart(PID, 'r0001', NOW() + 900000)));                           // istante di avvio implausibile
+  await assertSucceeds(upd('alice', A.ops.rtStart(PID, 'r0001', NOW() + 3000)));
+  await assertFails(upd('alice', A.ops.rtStart(PID, 'r0001', NOW() + 4000)));                             // t0 immutabile
+  await assertSucceeds(upd('alice', A.ops.rtProgress(PID, 'alice', 'r0001', 3, 2, false)));
+  await assertFails(upd('alice', A.ops.rtProgress(PID, 'alice', 'r0001', 3, 5, false)));                  // punti > domande risposte
+  await assertFails(upd('alice', A.ops.rtProgress(PID, 'bob', 'r0001', 3, 2, false)));                    // avanzamento solo proprio
+  await assertSucceeds(upd('bob', A.ops.rtProgress(PID, 'bob', 'r0001', 10, 8, true)));
+  await assertSucceeds(upd('alice', A.ops.duelScore(PID, 'alice', 'r0001', 7, 10, 30000, NOW())));        // risultato = stessa regola write-once del duello asincrono
+  await assertFails(upd('alice', A.ops.duelScore(PID, 'alice', 'r0001', 9, 10, 30000, NOW())));
+  await assertSucceeds(upd('bob', A.ops.duelScore(PID, 'bob', 'r0001', 8, 10, 31000, NOW())));
+  await assertSucceeds(upd('alice', A.ops.rtState(PID, 'r0001', 'd')));
+  // abbandono / disconnessione: un solo update annulla duello e sessione; poi niente più avanzamento
+  await assertSucceeds(upd('alice', A.ops.rtNew(PID, 'alice', 'r0004', 5, 10, 'q', NOW())));
+  await assertSucceeds(upd('bob', A.ops.duelAbandon(PID, 'r0004', true)));
+  await assertFails(upd('bob', A.ops.rtPresence(PID, 'bob', 'r0004', NOW(), true)));
+  await assertFails(upd('alice', A.ops.duelScore(PID, 'alice', 'r0004', 3, 10, 100, NOW())));
+  // Nexus chiuso: nessuna scrittura né lettura della sessione
+  await adm(db => set(ref(db, P('meta/state')), 'closed'));
+  await assertFails(get(ref(ctx('bob'), P('rt/r0001')))); await assertFails(upd('alice', A.ops.rtProgress(PID, 'alice', 'r0001', 4, 2, false)));
+});
+test('F3-16 A04 indice pmi: «Sì» e indice nascono e muoiono insieme; il nodo pmi è leggibile solo dal proprietario', async () => {
+  await duo();
+  await assertFails(upd('alice', { [P('pm/012/alice')]: { v: 's', ts: NOW() } }));                       // senza indice
+  await assertFails(upd('alice', { [P('pmi/alice/012')]: true }));                                         // indice senza «Sì»
+  await assertSucceeds(upd('alice', A.ops.want(PID, 'alice', '012', NOW())));
+  await assertFails(upd('alice', { [P('pm/012/alice')]: null }));                                          // ritiro senza togliere l'indice
+  await assertFails(upd('bob', { [P('pmi/alice/012')]: null }));
+  await assertSucceeds(get(ref(ctx('alice'), P('pmi/alice/012'))));
+  await assertFails(get(ref(ctx('bob'), P('pmi/alice/012'))));
+  await assertFails(get(ref(ctx('alice'), P('pmi'))));                                                      // nessun elenco generale
+  await assertSucceeds(upd('alice', A.ops.unwant(PID, 'alice', '012')));
+});

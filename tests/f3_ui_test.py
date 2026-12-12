@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 src = open(os.path.join(HERE, 'f2_ui_test.py'), encoding='utf-8').read().split("with sync_playwright() as pw:")[0]
 __file__ = os.path.join(HERE, 'f2_ui_test.py'); exec(src)
 _rpc0 = rpc
-FLAGS['deny_cancel'] = 0
+FLAGS['deny_cancel'] = 0; FLAGS['pm_err'] = ''
 def rpc(s):
     r = json.loads(s); uid = r.get('uid')
     if r['op'] == 'get':
@@ -23,9 +23,14 @@ def rpc(s):
         if m and m.group(2) != uid and getv('pairs/%s/dsc/%s/%s' % (PID, m.group(1), uid)) is None: return json.dumps({'err': 'PERMISSION_DENIED'})
     else:
         mp = r['map']
+        if FLAGS['pm_err'] and any('/pm/' in k for k in mp): return json.dumps({'err': FLAGS['pm_err']})
         for k, v in mp.items():
             mm = re.match(r'pairs/(\w+)/meta$', k)
             if mm and v is None and (FLAGS['deny_cancel'] or (getv('pairs/%s/meta' % mm.group(1)) or {}).get('partner')): return json.dumps({'err': 'PERMISSION_DENIED'})
+            if mm and v is None:                                                  # A02: come le regole — nessuna richiesta `join` può restare orfana
+                px = mm.group(1)
+                if FLAGS.get('inject_join'): FLAGS['inject_join'] = 0; DB['pairs'][px]['join'] = {'carol': {'h': 'x' * 64, 'ts': 1}}
+                if any(mp.get('pairs/%s/join/%s' % (px, j), 'x') is not None for j in (getv('pairs/%s/join' % px) or {})): return json.dumps({'err': 'PERMISSION_DENIED'})
     return _rpc0(s)
 def pid_now():
     ps = getv('pairs') or {}; return list(ps)[0] if ps else None
@@ -177,6 +182,64 @@ with sync_playwright() as pw:
     seed(); ca, A = user(b, 'alice', (390, 844), errs); navb(A, 'attivita'); chk(has(A, 'Match'), 'attività visibili con legame attivo')
     DB['pairs'][PID]['block'] = {'bob': True}; A.wait_for_timeout(1500); chk(has(A, 'Serve un legame attivo'), 'con un blocco le attività non sono disponibili')
     del DB['pairs'][PID]['block']; DB['pairs'][PID]['meta']['state'] = 'closed'; A.wait_for_timeout(1500); chk(has(A, 'Serve un legame attivo'), 'con il Nexus chiuso le attività non sono disponibili'); navb(A, 'rankings'); chk(has(A, 'Serve un legame attivo'), 'idem Rankings')
+    ca.close()
+
+    # ============ 8. Audit F3: Match (errori/coda/sincronizzazione/ascoltatori), duelli dal vivo, annullamento con richiesta in arrivo ============
+    print('== Audit A03/A04', flush=True)
+    ACTK = 'marvel-ultimate-timeline-friends3-act-v1'
+    def actst(p): return p.evaluate("(k)=>JSON.parse(localStorage.getItem(k)||'{}')", ACTK)
+    seed(); ca, A = user(b, 'alice', (390, 844), errs); navb(A, 'attivita'); A.wait_for_timeout(800)
+    ids = A.evaluate("Array.prototype.map.call(document.querySelectorAll('li.card-wrap[id^=\"item-\"]'),e=>e.id.slice(5)).filter(x=>/^[0-9]{3}$/.test(x)).slice(0,4)"); g1, g2 = ids[0], ids[1]
+    def prefA(p, fid, label): p.locator('#f3Root .acrow2:has(b)').filter(has_text=A.evaluate("(i)=>{var e=document.getElementById('item-'+i);return e?e.querySelector('.title').textContent.trim().slice(0,12):''}", fid)).first.locator('button:has-text("%s")' % label).first.click(); p.wait_for_timeout(700)
+    # A04-1: errore di rete → lo stato locale NON cambia, resta «in attesa», poi si completa da solo
+    FLAGS['pm_err'] = 'NETWORK_ERROR'; prefA(A, g1, 'Lo voglio vedere'); st = actst(A)
+    chk(g1 not in (st.get('pf', {}).get(PID, {})), 'A04: scrittura fallita → nessun «Sì» locale'); chk(g1 in (st.get('mq', {}).get(PID, {})), 'A04: intenzione in coda'); chk(has(A, 'In attesa di conferma'), 'A04: segnalato «in attesa di conferma»'); chk((getv('pairs/%s/pm' % PID) or {}) == {}, 'A04: nulla nel cloud')
+    FLAGS['pm_err'] = ''; A.wait_for_timeout(7000); st = actst(A)
+    chk(getv('pairs/%s/pm/%s/alice' % (PID, g1)) is not None and getv('pairs/%s/pmi/alice/%s' % (PID, g1)) is True, 'A04: ripetizione automatica riuscita (pm + indice pmi insieme)'); chk(st['pf'][PID][g1].get('cs') == 1 and not st.get('mq', {}).get(PID), 'A04: confermato dal server, coda vuota'); chk(not has(A, 'In attesa di conferma'), 'A04: indicatore rimosso')
+    # A04-2: rifiuto delle regole → scartato con messaggio, nessuna ripetizione infinita
+    FLAGS['pm_err'] = 'PERMISSION_DENIED'; prefA(A, g2, 'Lo voglio vedere'); A.wait_for_timeout(800); st = actst(A)
+    chk(g2 not in st.get('pf', {}).get(PID, {}) and g2 not in st.get('mq', {}).get(PID, {}), 'A04: rifiutato dal server → né stato locale né coda'); FLAGS['pm_err'] = ''
+    # A04-3: togliere il Sì richiede il cloud; se fallisce lo stato locale resta «Sì»
+    FLAGS['pm_err'] = 'NETWORK_ERROR'; prefA(A, g1, 'Forse'); st = actst(A); chk(st['pf'][PID][g1]['v'] == 's' and getv('pairs/%s/pm/%s/alice' % (PID, g1)) is not None, 'A04: ritiro non riuscito → il «Sì» resta (cloud e locale coerenti)')
+    FLAGS['pm_err'] = ''; A.wait_for_timeout(7000); st = actst(A); chk(st['pf'][PID][g1]['v'] == 'f' and getv('pairs/%s/pm/%s/alice' % (PID, g1)) is None and getv('pairs/%s/pmi/alice/%s' % (PID, g1)) is None, 'A04: ritiro completato (pm e pmi tolti insieme), «Forse» solo locale')
+    # A04-4: ascoltatori e copie: con il Nexus chiuso si staccano e si butta la cache
+    prefA(A, g2, 'Lo voglio vedere'); A.wait_for_timeout(1200); DB['pairs'][PID]['pm'][g2]['bob'] = {'v': 's', 'ts': 1}; A.wait_for_timeout(1500); chk(g2 in A.evaluate("window.tvaF3ActUI.state().theirs"), 'A04: ascolto il partner sul film dove ho detto Sì')
+    DB['pairs'][PID]['meta']['state'] = 'closed'; A.wait_for_timeout(6500); chk(A.evaluate("window.tvaF3ActUI.state().pid") == '' and A.evaluate("window.tvaF3ActUI.state().theirs").__len__() == 0, 'A01: Nexus chiuso → ascoltatori staccati e copia del partner eliminata'); ca.close()
+    # A04-5: sincronizzazione tra dispositivi (pmi) e ripristino da backup
+    seed(); DB['pairs'][PID]['pm'] = {g2: {'alice': {'v': 's', 'ts': 5}}}; DB['pairs'][PID]['pmi'] = {'alice': {g2: True}}
+    ca, A2 = user(b, 'alice', (390, 844), errs); navb(A2, 'attivita'); A2.wait_for_timeout(2500); st = actst(A2)
+    chk(st['pf'][PID][g2]['v'] == 's' and st['pf'][PID][g2].get('cs') == 1, 'A04: un secondo dispositivo adotta il «Sì» dal cloud (indice pmi)')
+    del DB['pairs'][PID]['pm'][g2]['alice']; del DB['pairs'][PID]['pmi']['alice'][g2]; A2.wait_for_timeout(2000); chk(g2 not in actst(A2)['pf'].get(PID, {}), 'A04: il ritiro fatto altrove si propaga')
+    ca.close(); ca, A2 = user(b, 'alice', (390, 844), errs)      # «nuovo dispositivo»: il modulo Attività non è ancora caricato, quindi legge il backup al primo ingresso
+    bk = {'v': 1, 'th': 'dark', 'nt': [], 'ar': [], 'mp': {PID: {g1: {'v': 's', 'ts': 5}, g2: {'v': 'n', 'ts': 6}}}}
+    A2.evaluate("(o)=>localStorage.setItem('marvel-ultimate-timeline-friends3-bk-v1',JSON.stringify(o))", bk); navb(A2, 'attivita'); A2.wait_for_timeout(2500); st = actst(A2)
+    chk(st['pf'][PID][g1].get('rs') == 1 and st['pf'][PID][g2]['v'] == 'n', 'A05: ripristino: «Sì» da riconfermare, «Non ora» locale'); chk(getv('pairs/%s/pm/%s/alice' % (PID, g1)) is None and getv('pairs/%s/pmi/alice/%s' % (PID, g1)) is None, 'A05: il ripristino NON riscrive nulla nel cloud'); chk(has(A2, 'Da riconfermare'), 'A05: indicatore «da riconfermare»')
+    ca.close()
+    # A03: duello in tempo reale tra due persone
+    seed(); ca, A = user(b, 'alice', (390, 844), errs); cb, B = user(b, 'bob', (390, 844), errs); navb(A, 'attivita'); navb(B, 'attivita')
+    A.locator('#f3Root .acs:has-text("Duelli")').click(); B.locator('#f3Root .acs:has-text("Duelli")').click(); A.wait_for_timeout(500)
+    click_text(A, 'Duello dal vivo'); A.wait_for_timeout(2000); did = list(getv('pairs/%s/rt' % PID))[0]; r = getv('pairs/%s/rt/%s' % (PID, did)); d = getv('pairs/%s/duel/%s' % (PID, did))
+    chk(r['st'] == 'l' and d.get('m') == 'r' and r['p']['alice']['rd'] is True, 'A03: sessione creata (sala d\'attesa) e accoppiata al duello'); chk(has(A, 'In attesa di') or has(A, 'è nella sala'), 'A03: sala d\'attesa')
+    B.wait_for_timeout(1500); click_text(B, 'Entra nella sala', '#f3Root .acduel button'); B.wait_for_timeout(1500); chk(has(B, 'Sono pronto'), 'A03: Bob nella sala'); chk(has(A, 'è nella sala'), 'A03: Alice vede la presenza di Bob')
+    click_text(B, 'Sono pronto'); A.wait_for_timeout(7000); r = getv('pairs/%s/rt/%s' % (PID, did)); chk(r['st'] == 'g' and r.get('t0'), 'A03: avvio sincronizzato scritto dal creatore con entrambi pronti (t0 comune): %s' % r.get('t0'))
+    A.wait_for_timeout(6000); B.wait_for_timeout(1000); chk(has(A, 'Domanda 1 di 10') and has(B, 'Domanda 1 di 10'), 'A03: stessa partita su entrambi dopo il conto alla rovescia'); chk(has(A, 'Bob') or has(A, 'sta per iniziare') or has(A, '0 / 10'), 'A03: avanzamento dell\'altra persona visibile')
+    for i in range(10):
+        A.locator('#f3Root .acans').first.click(); A.wait_for_timeout(150); click_text(A, 'Concludi' if i == 9 else 'Avanti', '#f3Root .card button.btn')
+        if i == 4: chk((getv('pairs/%s/rt/%s/pg/alice' % (PID, did)) or {}).get('i') == 5, 'A03: avanzamento dal vivo scritto (5/10)')
+    for i in range(10): B.locator('#f3Root .acans').first.click(); B.wait_for_timeout(150); click_text(B, 'Concludi' if i == 9 else 'Avanti', '#f3Root .card button.btn')
+    B.wait_for_timeout(2500); A.wait_for_timeout(2500); chk(getv('pairs/%s/dsc/%s/alice' % (PID, did)) and getv('pairs/%s/dsc/%s/bob' % (PID, did)), 'A03: risultati finali in dsc (stessa regola write-once)'); chk(getv('pairs/%s/rt/%s/st' % (PID, did)) == 'd', 'A03: sessione conclusa')
+    click_text(A, 'Torna ai duelli'); A.wait_for_timeout(1500); chk(re.search(r'(Hai vinto|Ha vinto|Pari)', txt(A)) is not None and has(A, 'dal vivo'), 'A03: esito nella lista dei duelli (dal vivo)')
+    # disconnessione: Bob sparisce durante la partita
+    click_text(A, 'Duello dal vivo'); A.wait_for_timeout(1500); did2 = [k for k in getv('pairs/%s/rt' % PID) if k != did][0]; click_text(B, 'Torna ai duelli'); B.wait_for_timeout(1500); click_text(B, 'Entra nella sala', '#f3Root .acduel button'); B.wait_for_timeout(1000); click_text(B, 'Sono pronto'); A.wait_for_timeout(13000)
+    cb.close(); DB['pairs'][PID]['rt'][did2]['p']['bob']['ts'] = int(time.time() * 1000) - 70000; A.wait_for_timeout(6000)
+    chk(has(A, 'Connessione persa') or has(A, 'non risponde'), 'A03: disconnessione del partner segnalata (nessun annullamento automatico)'); chk(getv('pairs/%s/rt/%s/st' % (PID, did2)) == 'g', 'A03: la sessione resta aperta')
+    click_text(A, 'Esci dalla partita'); dialog_ok(A, 'Annulla il duello'); A.wait_for_timeout(1500); chk(getv('pairs/%s/rt/%s/st' % (PID, did2)) == 'x' and getv('pairs/%s/duel/%s/st' % (PID, did2)) == 'a', 'A03: abbandono = un solo aggiornamento (duello «a», sessione «x»)')
+    ca.close()
+    # A02: richiesta arrivata mentre il creatore annulla → si riprova con l'elenco aggiornato
+    clear_all(); ca, A = user(b, 'alice', (390, 844), errs); click_text(A, 'Crea il tuo Nexus'); A.wait_for_timeout(1500); pidx = pid_now()
+    FLAGS['inject_join'] = 1
+    click_text(A, 'Annulla il Nexus e torna'); dialog_ok(A, 'Annulla il Nexus'); A.wait_for_timeout(2500)
+    chk(A.locator('#f3Root button:has-text("Ho un invito")').count() == 1 and getv('pairs') is None, 'A02: richiesta arrivata durante l\'annullamento → rifiuto delle regole → riprova con l\'elenco aggiornato → nessun orfano')
     ca.close()
     chk(not errs, 'nessun errore JS di pagina: %s' % errs[:3]); b.close()
 print('F3 UI: ok %d, fail %d' % (ok, fail)); sys.exit(1 if fail else 0)

@@ -9,9 +9,22 @@ var ctx = null, h, ic, btn, X = { pid: '', uid: '', partner: '', S: null, W: nul
 function lsGet(k) { try { return W.localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { W.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 function isObj(o) { return o !== null && typeof o === 'object' && !Array.isArray(o); }
-function load() { var o = null; try { o = JSON.parse(lsGet(KS) || 'null'); } catch (e) {} return { v: 1, pf: isObj(o && o.pf) ? o.pf : {}, rem: isObj(o && o.rem) ? o.rem : {}, ps: isObj(o && o.ps) ? o.ps : {} }; }
+function load() { var o = null; try { o = JSON.parse(lsGet(KS) || 'null'); } catch (e) {} return { v: 1, pf: isObj(o && o.pf) ? o.pf : {}, rem: isObj(o && o.rem) ? o.rem : {}, ps: isObj(o && o.ps) ? o.ps : {}, mq: isObj(o && o.mq) ? o.mq : {} }; }
 var ST = null;
-function save() { lsSet(KS, JSON.stringify(ST)); }
+function save() { lsSet(KS, JSON.stringify(ST)); mirrorBk(); }
+/* A05 – backup personale (D10): le preferenze Match (Sì/Forse/Non ora) vengono rispecchiate nella chiave di backup di Friends, che entra nel backup generale.
+   Forse/Non ora restano privati (mai nel cloud né nella sincronizzazione account); il ripristino NON riattiva alcuna autorizzazione: i «Sì» tornano «da riconfermare». */
+var KBK = 'marvel-ultimate-timeline-friends3-bk-v1';
+function mirrorBk() {
+  try { var g = G(); if (!g.pid) return; var o = JSON.parse(lsGet(KBK) || 'null'); if (!isObj(o)) o = { v: 1, th: 'dark', nt: [], ar: [] };
+    var mp = isObj(o.mp) ? o.mp : {}, p = ST.pf[g.pid] || {}, m = {}; Object.keys(p).forEach(function (f) { if (/^[0-9]{3}$/.test(f) && p[f] && p[f].v) m[f] = { v: p[f].v, ts: +p[f].ts || 0 }; });
+    if (Object.keys(m).length) mp[g.pid] = m; else delete mp[g.pid]; if (Object.keys(mp).length) o.mp = mp; else delete o.mp; lsSet(KBK, JSON.stringify(o)); } catch (e) {}
+}
+function adoptBk() {   /* solo per il Nexus ATTIVO corrente; non sovrascrive mai una scelta locale; un «Sì» ripristinato non va nel cloud da solo */
+  var g = G(); if (!g.pid || !g.active || g.blocked) return; var o = null; try { o = JSON.parse(lsGet(KBK) || 'null'); } catch (e) {} var m = o && isObj(o.mp) && o.mp[g.pid]; if (!isObj(m)) return;
+  var p = myPrefs(), ch = false; Object.keys(m).forEach(function (f) { var e = m[f]; if (p[f] || !/^[0-9]{3}$/.test(f) || !isObj(e) || (e.v !== 's' && e.v !== 'f' && e.v !== 'n')) return; p[f] = e.v === 's' ? { v: 's', ts: +e.ts || 0, rs: 1 } : { v: e.v, ts: +e.ts || 0 }; ch = true; });
+  if (ch) lsSet(KS, JSON.stringify(ST));
+}
 function G() { return ctx.get(); }
 function now() { return Net.serverNow(); }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -32,18 +45,21 @@ function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace
 
 /* ---------- sincronizzazione ---------- */
 function myPrefs() { var g = G(); return (ST.pf[g.pid] = ST.pf[g.pid] || {}); }
-function wantList() { var p = myPrefs(); return Object.keys(p).filter(function (f) { return p[f] && p[f].v === 's'; }); }
-function stopWatch() { if (X.W) { X.W.stop(); X.W = null; } if (X.MW) { X.MW.stop(); X.MW = null; } clearInterval(X.hb); X.hb = 0; clearInterval(X.rt); X.rt = 0; X.S = null; X.theirs = {}; X.pid = ''; X.rkMine = null; }
+function wantList() { var p = myPrefs(); return Object.keys(p).filter(function (f) { return p[f] && p[f].v === 's' && !p[f].rs; }); }
+function stopWatch() { if (X.W) { X.W.stop(); X.W = null; } if (X.MW) { X.MW.stop(); X.MW = null; } if (X.MI) { try { X.MI(); } catch (e) {} X.MI = null; } clearInterval(X.hb); X.hb = 0; clearInterval(X.rt); X.rt = 0; if (X.rtT) { clearTimeout(X.rtT); X.rtT = 0; } X.rtg = null; X.S = null; X.theirs = {}; X.pid = ''; X.rtv = null; X.mbusy = false; X.rkMine = null; }
 function ensure() {
   var g = G(); if (!g.verified || !g.pid || !g.active || g.blocked || !Net.state) { if (X.pid) stopWatch(); return false; }
   if (X.pid === g.pid && X.uid === g.uid && X.partner === g.partner && X.W) return true;
-  stopWatch(); X.pid = g.pid; X.uid = g.uid; X.partner = g.partner;
-  X.W = Net.act.watch(g.pid, g.uid, g.partner, function (s) { X.S = s; draw(); retryPending(); });
-  clearInterval(X.rt); X.rt = setInterval(retryPending, 5000);          /* il punteggio rimasto in coda riparte anche senza nuove modifiche nel database */
+  stopWatch(); X.pid = g.pid; X.uid = g.uid; X.partner = g.partner; adoptBk();
+  X.W = Net.act.watch(g.pid, g.uid, g.partner, function (s) { X.S = s; draw(); retryPending(); flushMq(); rtTick(); });
+  clearInterval(X.rt); X.rt = setInterval(function () { guard(); retryPending(); flushMq(); rtTick(); }, 5000);          /* il punteggio rimasto in coda riparte anche senza nuove modifiche nel database */
   X.MW = Net.act.matchWatch(g.pid, g.partner, wantList(), function (t) { X.theirs = t; draw(); });
+  X.MI = Net.act.mineIdx(g.pid, g.uid, reconcileMine);
   /* ripristino delle mie «Sì» dal cloud (altro dispositivo): un solo passaggio per film sulle preferenze locali assenti non è necessario: il cloud è la fonte per «Sì» */
   return true;
 }
+/* Nexus non più attivo / bloccato / revocato / uscita: si staccano TUTTI gli ascoltatori e si butta la copia in memoria (le regole nuove negano anche i nuovi accessi) */
+function guard() { var g = G(); if (X.pid && (!g.verified || g.pid !== X.pid || !g.active || g.blocked)) { stopWatch(); X.game = null; X.rtg = null; if (X.host) draw(true); } }
 function retryPending() {
   var g = G(), k = Object.keys(ST.ps).filter(function (x) { return x.indexOf(g.pid + '|') === 0; }); if (!k.length || !Net.online() || X.busy) return;
   X.busy = true; var key = k[0], did = key.split('|')[1], p = ST.ps[key];
@@ -59,7 +75,11 @@ function draw(force) {
 function seg(items, cur, fn) { return h('div', { class: 'acseg', role: 'tablist' }, items.map(function (it) { return h('button', { type: 'button', role: 'tab', class: 'acs' + (cur === it[0] ? ' on' : ''), 'aria-selected': cur === it[0] ? 'true' : 'false', onclick: function () { fn(it[0]); } }, [it[1]]); })); }
 function need(text) { return h('div', { class: 'card flat ctr' }, [h('b', { text: 'Serve un legame attivo' }), h('p', { class: 'small mute', style: 'margin:6px 0 0', text: text || 'Le attività condivise sono disponibili quando il Nexus è attivo e senza blocchi.' }), btn('w', 'Vai a Insieme', function () { ctx.go('insieme'); })]); }
 function errBox() { var e = X.S && X.S.errors || {}, bad = Object.keys(e).filter(function (k) { return e[k] === 'PERMISSION_DENIED'; }); if (!bad.length) return null; return h('div', { class: 'card flat small', role: 'alert' }, [ic('alert'), ' Il server non ha ancora le regole F3: le attività condivise non sono disponibili finché non vengono pubblicate (le pubblica l’utente). Nessun dato è stato modificato.']); }
-function run(p, ok) { return p.then(function () { if (ok) ctx.toast(ok); }, function (e) { ctx.toast(/PERMISSION|permission/i.test((e && e.code) || '') ? 'Operazione non consentita dal server (regole F3 non pubblicate o stato cambiato).' : (e && e.code === 'f3/offline' ? 'Sei offline: riprova tra poco.' : 'Operazione non riuscita. Riprova.')); }); }
+function errMsg(e) { return /PERMISSION|permission/i.test((e && e.code) || '') ? 'Operazione non consentita dal server (regole F3 non pubblicate o stato cambiato).' : (e && e.code === 'f3/offline' ? 'Sei offline: riprova tra poco.' : 'Operazione non riuscita. Riprova.'); }
+/* run: mostra l'esito E PROPAGA il rifiuto (chi dipende dall'esito concatena .then; nessuno stato locale cambia se la scrittura fallisce) */
+function run(p, ok) { return p.then(function (r) { if (ok) ctx.toast(ok); return r; }, function (e) { ctx.toast(errMsg(e)); throw e; }); }
+/* fire: scrittura "a sé stante" (nessuno stato locale da proteggere): l'errore è già mostrato, non resta un rifiuto non gestito */
+function fire(p, ok) { return run(p, ok).catch(function () { return null; }); }
 function film(fid, extra) { return h('div', { class: 'acf' }, [h('b', { text: tname(fid) }), CATM[fid] && CATM[fid].year ? h('span', { class: 'small mute', text: ' · ' + CATM[fid].year }) : null, extra || null]); }
 function titlePicker(onPick, selected) {
   catalog(); var q = h('input', { class: 'f3in', type: 'search', placeholder: 'Cerca un titolo della Timeline', 'aria-label': 'Cerca titolo', autocomplete: 'off' }), list = h('div', { class: 'aclist', role: 'listbox' });
@@ -75,17 +95,42 @@ function matchView() {
   if (due.length) kids.push(h('div', { class: 'card tone' }, [h('b', { text: 'Da pianificare' }), h('p', { class: 'small mute', style: 'margin:4px 0 8px', text: 'Questi match non hanno ancora una serata da oltre 60 giorni. Nessuna scadenza: è solo un promemoria.' })].concat(due.map(function (m) { return h('div', { class: 'row' }, [film(m.fid), h('span', { class: 'sp' }), btn('p sm', 'Pianifica', function () { newEvening(m.fid); }), btn('g sm', 'Più tardi', function () { (ST.rem[g.pid] = ST.rem[g.pid] || {})[m.fid] = now(); save(); draw(true); })]); }))));
   kids.push(h('div', { class: 'card' }, [h('h3', { text: 'I vostri match' + (ms.length ? ' · ' + ms.length : '') })].concat(ms.length ? ms.map(function (m) { return h('div', { class: 'row acrow' }, [ic('star'), film(m.fid), h('span', { class: 'sp' }), m.evenings ? h('span', { class: 'chip ok', text: m.evenings === 1 ? '1 serata' : m.evenings + ' serate' }) : null, btn('p sm', 'Serata', function () { newEvening(m.fid); })]); }) : [h('p', { class: 'small mute', style: 'margin:8px 0 0', text: 'Nessun match ancora. Quando entrambi dite «Lo voglio vedere» sullo stesso titolo, compare qui.' })])));
   var q = X.q, k = norm(q), shown = 0, rows = [];
-  catalog().forEach(function (t) { if (shown >= 25 || (k && norm(t.name).indexOf(k) < 0)) return; shown++; var cur = mine[t.id] ? mine[t.id].v : '';
-    rows.push(h('div', { class: 'acrow2' }, [film(t.id), h('div', { class: 'acopt', role: 'group', 'aria-label': 'La tua preferenza per ' + t.name }, [['s', 'Lo voglio vedere'], ['f', 'Forse'], ['n', 'Non ora']].map(function (o) { return h('button', { type: 'button', class: 'acop' + (cur === o[0] ? ' on' : ''), 'aria-pressed': cur === o[0] ? 'true' : 'false', onclick: function () { setPref(t.id, cur === o[0] ? '' : o[0]); } }, [o[1]]); }))])); });
+  catalog().forEach(function (t) { if (shown >= 25 || (k && norm(t.name).indexOf(k) < 0)) return; shown++; var cur = mine[t.id] ? (mine[t.id].rs ? 'rs' : mine[t.id].v) : '';
+    rows.push(h('div', { class: 'acrow2' }, [film(t.id, pendingFid(t.id) ? h('span', { class: 'chip am', text: ' In attesa di conferma' }) : (cur === 'rs' ? h('span', { class: 'chip am', text: ' Da riconfermare dopo il ripristino' }) : null)), h('div', { class: 'acopt', role: 'group', 'aria-label': 'La tua preferenza per ' + t.name }, [['s', 'Lo voglio vedere'], ['f', 'Forse'], ['n', 'Non ora']].map(function (o) { return h('button', { type: 'button', class: 'acop' + (cur === o[0] ? ' on' : ''), 'aria-pressed': cur === o[0] ? 'true' : 'false', onclick: function () { setPref(t.id, cur === o[0] ? '' : o[0]); } }, [o[1]]); }))])); });
   var search = h('input', { class: 'f3in', id: 'acq', type: 'search', placeholder: 'Cerca un titolo', 'aria-label': 'Cerca un titolo', autocomplete: 'off', value: q }); search.addEventListener('input', function () { X.q = search.value; draw(true); var s2 = X.host.querySelector('#acq'); if (s2) { s2.focus(); try { s2.setSelectionRange(s2.value.length, s2.value.length); } catch (e) {} } });
   kids.push(h('div', { class: 'card' }, [h('h3', { text: 'Titoli' }), search].concat(rows).concat([!shown ? h('p', { class: 'small mute', text: 'Nessun titolo trovato.' }) : null, shown >= 25 ? h('p', { class: 'small mute', text: 'Mostrati i primi 25: affina la ricerca.' }) : null])));
   return kids;
 }
+/* Match Film (A04). Il cloud è la fonte per i «Sì»: lo stato locale cambia SOLO dopo l'esito positivo del server.
+   Le intenzioni (`ST.mq[pid][fid] = {v, ts}`) restano in coda finché non vanno a buon fine (errore di rete → riprova, idempotente);
+   un rifiuto delle regole (PERMISSION_DENIED) le scarta con un messaggio. «Forse»/«Non ora» restano solo locali, ma togliere un «Sì» richiede prima il ritiro nel cloud. */
+function mq() { var g = G(); return (ST.mq[g.pid] = ST.mq[g.pid] || {}); }
+function pendingFid(fid) { return !!mq()[fid]; }
+function applyLocal(fid, v, ts, cs) { var p = myPrefs(); if (!v) delete p[fid]; else { p[fid] = { v: v, ts: ts }; if (cs) p[fid].cs = 1; } save(); X.MW && X.MW.setFids(wantList()); }
+function flushMq() {
+  var g = G(), q = mq(), ids = Object.keys(q); if (!ids.length || X.mbusy || !Net.online() || !g.pid || !g.active || g.blocked) return;
+  var fid = ids[0], it = q[fid]; X.mbusy = true;
+  var op = it.v === 's' ? A.ops.want(g.pid, g.uid, fid, it.ts) : A.ops.unwant(g.pid, g.uid, fid);
+  Net.act.run(op).then(function () { delete q[fid]; applyLocal(fid, it.v, it.ts, it.v === 's'); X.mbusy = false; save(); draw(true); flushMq(); }, function (e) {
+    X.mbusy = false;
+    if (/PERMISSION|permission/i.test((e && e.code) || '')) { delete q[fid]; save(); ctx.toast('Preferenza non salvata: ' + errMsg(e)); draw(true); flushMq(); }   /* rifiutata: non si riprova all'infinito */
+    else draw(true);                                                                                                                                     /* rete/altro: resta in coda e riparte da sola */
+  });
+}
 function setPref(fid, v) {
-  var g = G(), p = myPrefs(), prev = p[fid] ? p[fid].v : '';
-  if (v === 's') { run(Net.act.run(A.ops.want(g.pid, g.uid, fid, now())), null).then(function () { p[fid] = { v: 's', ts: now() }; save(); X.MW && X.MW.setFids(wantList()); draw(true); }); return; }
-  if (!v) delete p[fid]; else p[fid] = { v: v, ts: now() };
-  save(); if (prev === 's') { run(Net.act.run(A.ops.unwant(g.pid, g.uid, fid)), null); X.MW && X.MW.setFids(wantList()); } draw(true);
+  var g = G(), p = myPrefs(), q = mq(), prev = p[fid] ? p[fid].v : '', ts = now(), inCloud = (prev === 's' && !p[fid].rs) || (q[fid] && q[fid].v === 's');
+  if (v === 's' || inCloud) { q[fid] = { v: v || '', ts: ts }; save(); draw(true); flushMq(); return; }       /* tocca il cloud: lo stato locale cambia dopo il server */
+  delete q[fid]; applyLocal(fid, v, ts, false); draw(true);
+}
+/* riallineamento con l'indice privato `pmi` del mio account (altro dispositivo / ripristino): per i «Sì» il cloud prevale, tranne dove ho una modifica in coda */
+function reconcileMine(list) {
+  if (!list) return; var q = mq(), p = myPrefs(), cloud = {}, ch = false; list.forEach(function (f) { cloud[f] = 1; });
+  Object.keys(cloud).forEach(function (f) { if (q[f]) return; if (!p[f] || p[f].v !== 's') { p[f] = { v: 's', ts: now(), cs: 1 }; ch = true; } else if (!p[f].cs || p[f].rs) { p[f].cs = 1; delete p[f].rs; ch = true; } });
+  Object.keys(p).forEach(function (f) { if (p[f].v !== 's' || cloud[f] || q[f]) return;
+    if (p[f].rs) return;                                                                 /* ripristinato dal backup: resta «da riconfermare», mai riscritto da solo */
+    if (p[f].cs) { delete p[f]; ch = true; }                                            /* tolto da un altro dispositivo */
+    else { q[f] = { v: 's', ts: p[f].ts || now() }; ch = true; } });                    /* «Sì» locale mai confermato (versione precedente o ripristino): si riprova a scriverlo */
+  if (ch) { save(); X.MW && X.MW.setFids(wantList()); draw(); flushMq(); }
 }
 
 /* ---------- Serate ---------- */
@@ -97,19 +142,19 @@ function newEvening(fid, existing) {
   ctx.dlg(v ? 'Cambia la serata' : 'Nuova serata Marvel', [h('label', { class: 'f3l', for: 'evt', text: 'Titolo' }), ti, h('label', { class: 'f3l', for: 'evd', text: 'Quando' }), di, h('label', { class: 'f3l', text: 'Film o serie (facoltativo)' }), pk, picked ? h('p', { class: 'small', text: 'Selezionato: ' + tname(picked) }) : null, pl, nt, v ? h('p', { class: 'small mute', text: 'Cambiando la data, ' + (g.pname || 'l’altra persona') + ' dovrà accettare di nuovo.' }) : null], function (done) {
     return [btn('g', 'Annulla', function () { done(false); }), btn('p', v ? 'Proponi la nuova data' : 'Proponi la serata', function () {
       var d = Date.parse(di.value), t = ti.value.trim(); if (!t || isNaN(d)) { ctx.toast('Titolo e data sono obbligatori.'); return; } done(true);
-      if (v) run(Net.act.run(A.ops.evEdit(g.pid, g.uid, v.id, { t: t, d: d, fid: picked || null, pl: pl.value.trim() || null, nt: nt.value.trim() || null })), 'Nuova proposta inviata.');
-      else run(Net.act.run(A.ops.evNew(g.pid, g.uid, A.rid(function (n) { var b = new Uint8Array(n); W.crypto.getRandomValues(b); return b; }, 10), { t: t, d: d, fid: picked, pl: pl.value.trim(), nt: nt.value.trim() }, now())), 'Serata proposta.');
+      if (v) fire(Net.act.run(A.ops.evEdit(g.pid, g.uid, v.id, { t: t, d: d, fid: picked || null, pl: pl.value.trim() || null, nt: nt.value.trim() || null })), 'Nuova proposta inviata.');
+      else fire(Net.act.run(A.ops.evNew(g.pid, g.uid, A.rid(function (n) { var b = new Uint8Array(n); W.crypto.getRandomValues(b); return b; }, 10), { t: t, d: d, fid: picked, pl: pl.value.trim(), nt: nt.value.trim() }, now())), 'Serata proposta.');
     })]; });
 }
 function eveningCard(v) {
   var g = G(), st = { p: ['am', 'Da confermare'], c: ['ok', 'Confermata'], x: ['bad', 'Annullata'], f: ['', 'Fatta'] }[v.st];
   var acts = [];
-  if (v.st === 'p' && v.canAccept) acts.push(btn('p sm', 'Accetta', function () { run(Net.act.run(A.ops.evAccept(g.pid, g.uid, v.id, v.d)), 'Accettata.'); }));
+  if (v.st === 'p' && v.canAccept) acts.push(btn('p sm', 'Accetta', function () { fire(Net.act.run(A.ops.evAccept(g.pid, g.uid, v.id, v.d)), 'Accettata.'); }));
   if (v.st === 'p' && v.byMe) acts.push(btn('sm', 'Cambia data', function () { newEvening(null, v); }));
   if (v.st === 'c') acts.push(btn('sm', 'Calendario', function () { exportIcs(v); }));
-  if ((v.st === 'c' || v.st === 'p') && v.past) acts.push(btn('sm', 'Segna come fatta', function () { run(Net.act.run(A.ops.evState(g.pid, v.id, 'f')), 'Serata completata.'); }));
-  if (v.st === 'p' || v.st === 'c') acts.push(btn('g sm', 'Annulla', function () { ctx.confirmDlg('Annullare la serata?', 'La serata resta nella cronologia come annullata.', 'Annulla la serata', true).then(function (ok) { if (ok) run(Net.act.run(A.ops.evState(g.pid, v.id, 'x')), 'Serata annullata.'); }); }));
-  if (v.byMe && v.st !== 'f') acts.push(btn('g sm', 'Elimina', function () { ctx.confirmDlg('Eliminare la serata?', 'Viene tolta per entrambi. Non si può annullare.', 'Elimina', true).then(function (ok) { if (ok) run(Net.act.run(A.ops.evDel(g.pid, v.id)), 'Serata eliminata.'); }); }));
+  if ((v.st === 'c' || v.st === 'p') && v.past) acts.push(btn('sm', 'Segna come fatta', function () { fire(Net.act.run(A.ops.evState(g.pid, v.id, 'f')), 'Serata completata.'); }));
+  if (v.st === 'p' || v.st === 'c') acts.push(btn('g sm', 'Annulla', function () { ctx.confirmDlg('Annullare la serata?', 'La serata resta nella cronologia come annullata.', 'Annulla la serata', true).then(function (ok) { if (ok) fire(Net.act.run(A.ops.evState(g.pid, v.id, 'x')), 'Serata annullata.'); }); }));
+  if (v.byMe && v.st !== 'f') acts.push(btn('g sm', 'Elimina', function () { ctx.confirmDlg('Eliminare la serata?', 'Viene tolta per entrambi. Non si può annullare.', 'Elimina', true).then(function (ok) { if (ok) fire(Net.act.run(A.ops.evDel(g.pid, v.id)), 'Serata eliminata.'); }); }));
   return h('div', { class: 'card acev', 'data-ev': v.id }, [h('div', { class: 'row' }, [h('b', { text: v.t }), h('span', { class: 'sp' }), h('span', { class: 'chip ' + st[0], text: st[1] })]), h('div', { class: 'small', text: fmt(v.d) + (v.pl ? ' · ' + v.pl : '') }), v.fid ? film(v.fid) : null, v.nt ? h('p', { class: 'small mute', style: 'margin:4px 0 0', text: v.nt }) : null,
     v.st === 'p' ? h('p', { class: 'small mute', style: 'margin:4px 0 0', text: v.mine ? 'Hai accettato. Attendi ' + (g.pname || 'l’altra persona') + '.' : 'Proposta di ' + (g.pname || 'l’altra persona') + '.' }) : null, h('div', { class: 'row wrap', style: 'margin-top:8px' }, acts)]);
 }
@@ -125,11 +170,52 @@ function evDueNotes(vs) { return A.evDue(vs, now()); }
 /* ---------- Duelli ---------- */
 function quizApi() { return W.tvaFriendsQuiz && typeof W.tvaFriendsQuiz.gen === 'function' ? W.tvaFriendsQuiz : null; }
 function duelViews() { var g = G(), S = X.S || {}; return Object.keys(S.duel || {}).map(function (k) { var d = Object.assign({ id: k, sc: (S.dsc || {})[k] || {} }, S.duel[k]); return A.duelView(d, g.uid, g.partner); }).filter(Boolean).sort(function (a, b) { return b.ts - a.ts; }); }
-function newDuel(n) {
+function newDuel(n, live) {
   var g = G(), Q = quizApi(); if (!Q) { ctx.toast('Il motore delle domande non è disponibile.'); return; }
   var seed = (W.crypto.getRandomValues(new Uint32Array(1))[0] >>> 0) || 1, qs = Q.gen(seed, n); if (qs.length < n) { ctx.toast('Dati del catalogo insufficienti per questo duello.'); return; }
-  var did = A.rid(function (k) { var b = new Uint8Array(k); W.crypto.getRandomValues(b); return b; }, 10);
-  run(Net.act.run(A.ops.duelNew(g.pid, g.uid, did, seed, n, Q.hash(qs), now())), 'Sfida lanciata: gioca la tua partita.').then(function () { setTimeout(function () { playDuel({ id: did, seed: seed, n: n, qh: String(Q.hash(qs)) }); }, 300); });
+  var did = A.rid(function (k) { var b = new Uint8Array(k); W.crypto.getRandomValues(b); return b; }, 10), qh = Q.hash(qs);
+  var op = live ? A.ops.rtNew(g.pid, g.uid, did, seed, n, qh, now()) : A.ops.duelNew(g.pid, g.uid, did, seed, n, qh, now());
+  /* il duello parte SOLO se il server ha accettato la creazione (mai una partita su un duello inesistente) */
+  run(Net.act.run(op), live ? 'Sala d’attesa aperta: aspetta ' + (g.pname || 'l’altra persona') + '.' : 'Sfida lanciata: gioca la tua partita.').then(function () {
+    if (live) { X.rtg = { id: did, rd: true }; X.tab = 'duelli'; draw(true); }
+    else setTimeout(function () { playDuel({ id: did, seed: seed, n: n, qh: String(qh) }); }, 300);
+  }, function () {});
+}
+/* ---- Duelli in TEMPO REALE (D4): sala d'attesa → entrambi pronti → conto alla rovescia comune (t0 del server) → partita → risultato in dsc/ ---- */
+function skew() { return Net.serverNow() - Date.now(); }
+function rtOf(id) { var g = G(), r = X.S && X.S.rt && X.S.rt[id]; return r ? A.rtView(Object.assign({ id: id }, r), g.uid, g.partner, Date.now(), skew()) : null; }
+function rtTick() {
+  var g = G(), id = X.rtg && X.rtg.id, r = id && X.S && X.S.rt && X.S.rt[id]; if (!id || !r || !g.active || g.blocked) return;
+  var v = rtOf(id), t = Net.serverNow();
+  if ((r.st === 'l' || r.st === 'g') && Net.online() && (!X.rtg.hb || t - X.rtg.hb > 10000)) { X.rtg.hb = t; Net.act.run(A.ops.rtPresence(g.pid, g.uid, id, t, !!X.rtg.rd || !!(v.me && v.me.rd))).catch(function () {}); }   /* battito: la disconnessione si vede dall'assenza */
+  if (v.canStart && !X.rtg.starting) { X.rtg.starting = true; Net.act.run(A.ops.rtStart(g.pid, id, t + 4000)).catch(function () { X.rtg && (X.rtg.starting = false); }); }                         /* solo il creatore, solo con entrambi pronti */
+  if ((v.ph === 'countdown' || v.ph === 'play') && !X.game && !(X.S.dsc && X.S.dsc[id] && X.S.dsc[id][g.uid])) startRtGame(r, v);
+  var pg = r.pg || {}; if (r.st === 'g' && pg[g.uid] && pg[g.uid].fin && g.partner && pg[g.partner] && pg[g.partner].fin && !X.rtg.closed) { X.rtg.closed = true; Net.act.run(A.ops.rtState(g.pid, id, 'd')).catch(function () {}); }
+  if ((v.ph === 'wait' || v.ph === 'lobby' || v.ph === 'ready' || v.ph === 'countdown') && X.host && !X.rtT) X.rtT = setTimeout(function () { X.rtT = 0; if (X.rtg && X.host) draw(true); }, 500);   /* ridisegno per il conto alla rovescia */
+}
+function startRtGame(r, v) {
+  var Q = quizApi(), qs = Q && Q.gen(r.seed | 0, r.n); if (!qs || String(Q.hash(qs)) !== String(r.qh)) { ctx.toast('Questo duello è stato creato con una versione diversa dell’app: aggiorna entrambi i dispositivi.'); return; }
+  X.game = { d: { id: v.id, seed: r.seed, n: r.n, qh: r.qh }, qs: qs, i: 0, ans: [], t0: 0, picked: -1, rt: v.id, playAt: v.playAt };
+}
+function rtJoin(id) { X.rtg = { id: id, rd: false }; X.tab = 'duelli'; rtTick(); draw(true); }
+function rtReady() { var g = G(); X.rtg.rd = true; X.rtg.hb = 0; fire(Net.act.run(A.ops.rtPresence(g.pid, g.uid, X.rtg.id, now(), true)), null).then(function () { draw(true); }); }
+function rtLeave(abandon) {
+  var g = G(), id = X.rtg && X.rtg.id; X.game = null; X.rtg = null; if (X.rtT) { clearTimeout(X.rtT); X.rtT = 0; }
+  if (abandon && id) fire(Net.act.run(A.ops.duelAbandon(g.pid, id, true)), 'Duello annullato.'); draw(true);
+}
+function rtLobbyView() {
+  var g = G(), id = X.rtg.id, v = rtOf(id), who = g.pname || 'l’altra persona', kids = [], body;
+  if (!v) return [h('div', { class: 'card ctr' }, [h('h3', { text: 'Duello dal vivo' }), h('p', { class: 'small mute', text: 'Caricamento della sala…' }), btn('g w', 'Indietro', function () { rtLeave(false); })])];
+  var back = btn('g w', v.st === 'l' ? 'Annulla il duello' : 'Torna ai duelli', function () { rtLeave(v.st === 'l'); });
+  if (v.ph === 'x') body = [h('b', { text: 'Duello annullato' }), h('p', { class: 'small mute', text: 'La sessione è stata chiusa. Nessun punteggio registrato.' })];
+  else if (v.ph === 'expired') body = [h('b', { text: 'Sala scaduta' }), h('p', { class: 'small mute', text: 'Nessuno è entrato entro 10 minuti. Puoi aprirne una nuova.' })];
+  else if (v.ph === 'wait') body = [h('b', { text: 'In attesa di ' + who }), h('p', { class: 'small mute', text: v.byMe ? 'Appena entra nella sala potete partire insieme. Il duello resta visibile nella lista.' : 'Entra nella sala per iniziare.' })];
+  else if (v.ph === 'lobby') body = [h('b', { text: who + ' è nella sala' }), v.me && v.me.rd ? h('p', { class: 'small mute', text: 'Sei pronto/a. Aspetto che lo sia anche ' + who + '.' }) : btn('p w', 'Sono pronto/a', rtReady)];
+  else if (v.ph === 'ready') body = [h('b', { text: 'Siete pronti' }), h('p', { class: 'small mute', text: v.byMe ? (v.partnerHere ? 'Avvio in corso…' : who + ' non risponde: attendi che torni online.') : 'Avvio in corso…' })];
+  else if (v.ph === 'countdown') body = [h('b', { text: 'Si parte' }), h('p', { style: 'font:700 2.4rem var(--serif);margin:8px 0', text: String(Math.max(1, Math.ceil((v.playAt - (Date.now() + skew())) / 1000))) })];
+  else body = [h('b', { text: v.ph === 'done' ? 'Partita conclusa' : 'Partita in corso' }), h('p', { class: 'small mute', text: 'Il risultato compare nella lista dei duelli.' })];
+  kids.push(h('div', { class: 'card ctr acrt', 'data-rt': v.ph }, [h('h3', { text: 'Duello dal vivo · ' + v.n + ' domande' })].concat(body).concat([h('div', { class: 'stack', style: 'margin-top:10px' }, [back])])));
+  return kids;
 }
 function playDuel(d) {
   var Q = quizApi(), qs = Q && Q.gen(d.seed | 0, d.n); if (!qs || String(Q.hash(qs)) !== String(d.qh)) { ctx.toast('Questo duello è stato creato con una versione diversa dell’app: aggiorna entrambi i dispositivi.'); return; }
@@ -138,28 +224,36 @@ function playDuel(d) {
 function finishGame() {
   var g = G(), gm = X.game, s = A.scoreOf(gm.qs, gm.ans), ms = Math.max(0, Date.now() - gm.t0), key = g.pid + '|' + gm.d.id;
   ST.ps[key] = { s: s, tot: gm.qs.length, ms: ms }; save(); gm.done = { s: s, tot: gm.qs.length, ms: ms };
+  if (gm.rt) Net.act.run(A.ops.rtProgress(g.pid, g.uid, gm.rt, gm.qs.length, s, true)).catch(function () {});
   Net.act.run(A.ops.duelScore(g.pid, g.uid, gm.d.id, s, gm.qs.length, ms, now())).then(function () { delete ST.ps[key]; save(); draw(true); }, function () { ctx.toast('Risultato salvato su questo dispositivo: lo invierò appena possibile.'); draw(true); });
   draw(true);
 }
 function gameView() {
   var gm = X.game, kids = [];
-  if (gm.done) { var pend = !!ST.ps[G().pid + '|' + gm.d.id]; return [h('div', { class: 'card ctr' }, [h('h3', { text: 'Partita conclusa' }), h('p', { style: 'font:700 2rem var(--serif);margin:8px 0', text: gm.done.s + ' / ' + gm.done.tot }), h('p', { class: 'small mute', text: 'Tempo ' + Math.round(gm.done.ms / 1000) + ' s' + (pend ? ' · invio del risultato in corso…' : ' · risultato inviato') }), h('div', { class: 'stack' }, [btn('p w', 'Torna ai duelli', function () { X.game = null; draw(true); })])])]; }
+  if (gm.done) { var pend = !!ST.ps[G().pid + '|' + gm.d.id]; return [h('div', { class: 'card ctr' }, [h('h3', { text: 'Partita conclusa' }), h('p', { style: 'font:700 2rem var(--serif);margin:8px 0', text: gm.done.s + ' / ' + gm.done.tot }), h('p', { class: 'small mute', text: 'Tempo ' + Math.round(gm.done.ms / 1000) + ' s' + (pend ? ' · invio del risultato in corso…' : ' · risultato inviato') }), h('div', { class: 'stack' }, [btn('p w', 'Torna ai duelli', function () { X.game = null; X.rtg = null; if (X.rtT) { clearTimeout(X.rtT); X.rtT = 0; } draw(true); })])])]; }
+  if (gm.rt) { var rv = rtOf(gm.rt), left = gm.playAt - (Date.now() + skew());
+    if (rv && (rv.ph === 'x')) { return [h('div', { class: 'card ctr' }, [h('h3', { text: 'Duello annullato' }), h('p', { class: 'small mute', text: 'La sessione è stata chiusa.' }), btn('p w', 'Torna ai duelli', function () { rtLeave(false); })])]; }
+    if (left > 0) { if (!X.rtT) X.rtT = setTimeout(function () { X.rtT = 0; if (X.game && X.host) draw(true); }, 250); return [h('div', { class: 'card ctr acrt', 'data-rt': 'countdown' }, [h('h3', { text: 'Si parte' }), h('p', { style: 'font:700 2.4rem var(--serif);margin:8px 0', text: String(Math.max(1, Math.ceil(left / 1000))) })])]; }
+    if (!gm.t0) gm.t0 = Date.now(); }
   var q = gm.qs[gm.i], last = gm.i === gm.qs.length - 1;
-  kids.push(h('div', { class: 'card' }, [h('div', { class: 'small mute', text: 'Domanda ' + (gm.i + 1) + ' di ' + gm.qs.length }), h('h3', { style: 'margin:6px 0 10px', text: q.text })].concat(q.opts.map(function (o, k) { return h('button', { type: 'button', class: 'acans' + (gm.picked === k ? ' on' : ''), onclick: function () { gm.picked = k; draw(true); } }, [String(o)]); })).concat([h('div', { class: 'row', style: 'margin-top:10px' }, [btn('g sm', 'Esci dalla partita', function () { ctx.confirmDlg('Uscire dalla partita?', 'Il punteggio non viene registrato: potrai rigiocarla finché non la termini.', 'Esci', true).then(function (ok) { if (ok) { X.game = null; draw(true); } }); }), h('span', { class: 'sp' }), btn('p', last ? 'Concludi' : 'Avanti', function () { if (gm.picked < 0) { ctx.toast('Scegli una risposta.'); return; } gm.ans[gm.i] = gm.picked; gm.picked = -1; if (last) finishGame(); else { gm.i++; draw(true); } })])])));
+  if (gm.rt) { var pv = rtOf(gm.rt), pgp = pv && pv.theirProg; kids.push(h('div', { class: 'card flat small acrt', 'data-rt': 'play', role: 'status' }, [ic('user'), ' ' + (G().pname || 'L’altra persona') + ': ' + (pgp ? pgp.i + ' / ' + gm.qs.length + (pgp.fin ? ' · ha finito' : '') : 'sta per iniziare'), pv && pv.partnerGone ? h('b', { style: 'display:block;margin-top:4px', text: 'Connessione persa: ' + (G().pname || 'l’altra persona') + ' non risponde da oltre 45 secondi. Puoi continuare: il tuo risultato resta valido. Oppure annulla il duello.' }) : null])); }
+  kids.push(h('div', { class: 'card' }, [h('div', { class: 'small mute', text: 'Domanda ' + (gm.i + 1) + ' di ' + gm.qs.length }), h('h3', { style: 'margin:6px 0 10px', text: q.text })].concat(q.opts.map(function (o, k) { return h('button', { type: 'button', class: 'acans' + (gm.picked === k ? ' on' : ''), onclick: function () { gm.picked = k; draw(true); } }, [String(o)]); })).concat([h('div', { class: 'row', style: 'margin-top:10px' }, [btn('g sm', 'Esci dalla partita', function () { (gm.rt ? ctx.confirmDlg('Annullare il duello dal vivo?', 'Uscendo il duello si chiude per entrambi, senza vincitore.', 'Annulla il duello', true).then(function (ok) { if (ok) rtLeave(true); }) : ctx.confirmDlg('Uscire dalla partita?', 'Il punteggio non viene registrato: potrai rigiocarla finché non la termini.', 'Esci', true).then(function (ok) { if (ok) { X.game = null; draw(true); } })); }), h('span', { class: 'sp' }), btn('p', last ? 'Concludi' : 'Avanti', function () { if (gm.picked < 0) { ctx.toast('Scegli una risposta.'); return; } gm.ans[gm.i] = gm.picked; gm.picked = -1; if (last) finishGame(); else { gm.i++; if (gm.rt) Net.act.run(A.ops.rtProgress(G().pid, G().uid, gm.rt, gm.i, A.scoreOf(gm.qs.slice(0, gm.i), gm.ans), false)).catch(function () {}); draw(true); } })])])));
   return kids;
 }
 function duelliView() {
   if (X.game) return gameView();
-  var g = G(), vs = duelViews(), st = A.duelStats(vs), kids = [h('div', { class: 'card' }, [h('h3', { text: 'Duelli Marvel' }), h('p', { class: 'small mute', style: 'margin:6px 0 8px', text: 'Stesse domande per entrambi, anche in momenti diversi. Vince chi fa più punti; a parità, chi è più veloce. Il risultato dell’altra persona si vede solo dopo aver giocato. Nessun XP o ricompensa.' }), h('div', { class: 'row wrap' }, [5, 10, 15].map(function (n) { return btn(n === 10 ? 'p' : '', n + ' domande', function () { newDuel(n); }); }))])];
+  if (X.rtg) return rtLobbyView();
+  var g = G(), vs = duelViews(), st = A.duelStats(vs), kids = [h('div', { class: 'card' }, [h('h3', { text: 'Duelli Marvel' }), h('p', { class: 'small mute', style: 'margin:6px 0 8px', text: 'Stesse domande per entrambi, anche in momenti diversi. Vince chi fa più punti; a parità, chi è più veloce. Il risultato dell’altra persona si vede solo dopo aver giocato. Nessun XP o ricompensa.' }), h('div', { class: 'row wrap' }, [5, 10, 15].map(function (n) { return btn(n === 10 ? 'p' : '', n + ' domande', function () { newDuel(n); }); })), h('p', { class: 'small mute', style: 'margin:10px 0 6px', text: 'Dal vivo: entrate insieme in una sala, partite nello stesso istante e vedete l’avanzamento dell’altra persona.' }), h('div', { class: 'row wrap' }, [btn('', 'Duello dal vivo · 10 domande', function () { newDuel(10, true); }, { icon: 'bolt' })])])];
   if (st.played || st.aband) kids.push(h('div', { class: 'card row acstat' }, [chipN(st.win, 'vinti', 'ok'), chipN(st.lose, 'persi', 'bad'), chipN(st.tie, 'pari', ''), chipN(st.aband, 'abbandonati', 'am')]));
   if (!vs.length) kids.push(h('div', { class: 'card flat ctr small mute', text: 'Nessun duello ancora.' }));
   vs.forEach(function (v) {
     var res = { win: ['ok', 'Hai vinto'], lose: ['bad', 'Ha vinto ' + (g.pname || 'l’altra persona')], tie: ['', 'Pari'], ab: ['am', 'Abbandonato'] }[v.result] || null, acts = [];
     if (v.canPlay) acts.push(btn('p sm', 'Gioca', function () { playDuel(v); }));
-    if (v.st === 'o') acts.push(btn('g sm', 'Abbandona', function () { ctx.confirmDlg('Abbandonare il duello?', 'Il duello si chiude per entrambi senza vincitore.', 'Abbandona', true).then(function (ok) { if (ok) run(Net.act.run(A.ops.duelAbandon(g.pid, v.id)), 'Duello abbandonato.'); }); }));
-    if (v.result && v.result !== 'ab') acts.push(btn('sm', 'Rivincita', function () { newDuel(v.n); }));
+    if (v.rt && v.st === 'o' && !v.mine) acts.push(btn('p sm', 'Entra nella sala', function () { rtJoin(v.id); }));
+    if (v.st === 'o') acts.push(btn('g sm', 'Abbandona', function () { ctx.confirmDlg('Abbandonare il duello?', 'Il duello si chiude per entrambi senza vincitore.', 'Abbandona', true).then(function (ok) { if (ok) fire(Net.act.run(A.ops.duelAbandon(g.pid, v.id)), 'Duello abbandonato.'); }); }));
+    if (v.result && v.result !== 'ab') acts.push(btn('sm', 'Rivincita', function () { newDuel(v.n, v.rt); }));
     var pend = ST.ps[g.pid + '|' + v.id];
-    kids.push(h('div', { class: 'card acduel', 'data-duel': v.id }, [h('div', { class: 'row' }, [h('b', { text: v.n + ' domande' }), h('span', { class: 'small mute', text: ' · ' + fmtD(v.ts) }), h('span', { class: 'sp' }), res ? h('span', { class: 'chip ' + res[0], text: res[1] }) : (v.waiting ? h('span', { class: 'chip am', text: 'In attesa di ' + (g.pname || 'l’altra persona') }) : h('span', { class: 'chip', text: 'Aperto' }))]),
+    kids.push(h('div', { class: 'card acduel', 'data-duel': v.id }, [h('div', { class: 'row' }, [h('b', { text: v.n + ' domande' + (v.rt ? ' · dal vivo' : '') }), h('span', { class: 'small mute', text: ' · ' + fmtD(v.ts) }), h('span', { class: 'sp' }), res ? h('span', { class: 'chip ' + res[0], text: res[1] }) : (v.waiting ? h('span', { class: 'chip am', text: 'In attesa di ' + (g.pname || 'l’altra persona') }) : h('span', { class: 'chip', text: 'Aperto' }))]),
       h('div', { class: 'small', text: 'Tu: ' + (v.mine ? v.mine.s + '/' + v.mine.tot + ' · ' + Math.round(v.mine.ms / 1000) + ' s' : (pend ? pend.s + '/' + pend.tot + ' · da inviare' : 'non ancora giocato')) + (v.theirs ? ' · ' + (g.pname || 'Altro') + ': ' + v.theirs.s + '/' + v.theirs.tot + ' · ' + Math.round(v.theirs.ms / 1000) + ' s' : '') }), h('div', { class: 'row wrap', style: 'margin-top:8px' }, acts)]));
   });
   return kids;
@@ -170,15 +264,15 @@ function chipN(n, l, c) { return h('span', { class: 'chip ' + c, text: n + ' ' +
 function liveView() {
   var g = G(), S = X.S || {}, v = A.lrView(S.lr, g.uid, g.partner, now()), kids = [];
   if (!v.on) {
-    var pick = ''; kids.push(h('div', { class: 'card' }, [h('h3', { text: 'Live Room' }), h('p', { class: 'small mute', style: 'margin:6px 0 8px', text: 'Una stanza privata per guardare insieme a distanza. Solo voi due: nessuna stanza pubblica, nessun gruppo.' }), titlePicker(function (id) { pick = id; var s = X.host.querySelector('#lrsel'); if (s) s.textContent = 'Titolo scelto: ' + tname(id); }, function () { return pick; }), h('p', { class: 'small', id: 'lrsel', text: 'Scegli un titolo per iniziare.' }), btn('p w', 'Apri la stanza', function () { if (!pick) { ctx.toast('Scegli un titolo.'); return; } run(Net.act.run(A.ops.lrStart(g.pid, g.uid, pick, now())), 'Stanza aperta.').then(heartbeat); })]));
+    var pick = ''; kids.push(h('div', { class: 'card' }, [h('h3', { text: 'Live Room' }), h('p', { class: 'small mute', style: 'margin:6px 0 8px', text: 'Una stanza privata per guardare insieme a distanza. Solo voi due: nessuna stanza pubblica, nessun gruppo.' }), titlePicker(function (id) { pick = id; var s = X.host.querySelector('#lrsel'); if (s) s.textContent = 'Titolo scelto: ' + tname(id); }, function () { return pick; }), h('p', { class: 'small', id: 'lrsel', text: 'Scegli un titolo per iniziare.' }), btn('p w', 'Apri la stanza', function () { if (!pick) { ctx.toast('Scegli un titolo.'); return; } fire(Net.act.run(A.ops.lrStart(g.pid, g.uid, pick, now())), 'Stanza aperta.').then(heartbeat); })]));
     return kids;
   }
   heartbeatSoon();
   kids.push(h('div', { class: 'card acroom' }, [h('div', { class: 'row' }, [ic('ins'), h('b', { text: 'In sala: ' + tname(v.fid) }), h('span', { class: 'sp' }), h('span', { class: 'chip ' + (v.both ? 'ok' : 'am'), text: v.both ? 'Siete insieme' : 'Ti aspetta' })]),
     h('div', { class: 'row', style: 'margin-top:8px' }, [h('span', { class: 'chip ' + (v.me ? 'ok' : ''), text: 'Tu' + (v.me ? ' · presente' : ' · assente') }), h('span', { class: 'chip ' + (v.partner ? 'ok' : ''), text: (g.pname || 'Partner') + (v.partner ? ' · presente' : ' · assente') })]),
     v.emoji ? h('p', { style: 'font-size:1.6rem;margin:8px 0', text: v.emoji }) : null,
-    h('div', { class: 'row wrap', style: 'margin-top:8px' }, ['🍿', '🔥', '😱', '😂', '👏'].map(function (e) { return btn('sm', e, function () { run(Net.act.run(A.ops.lrPresence(g.pid, g.uid, now(), e)), null); }, { aria: 'Invia ' + e }); })),
-    h('div', { class: 'stack', style: 'margin-top:10px' }, [btn('g w', 'Chiudi la stanza', function () { run(Net.act.run(A.ops.lrEnd(g.pid, now())), 'Stanza chiusa.'); })])]));
+    h('div', { class: 'row wrap', style: 'margin-top:8px' }, ['🍿', '🔥', '😱', '😂', '👏'].map(function (e) { return btn('sm', e, function () { fire(Net.act.run(A.ops.lrPresence(g.pid, g.uid, now(), e)), null); }, { aria: 'Invia ' + e }); })),
+    h('div', { class: 'stack', style: 'margin-top:10px' }, [btn('g w', 'Chiudi la stanza', function () { fire(Net.act.run(A.ops.lrEnd(g.pid, now())), 'Stanza chiusa.'); })])]));
   return kids;
 }
 function heartbeat() { var g = G(); if (!g.active || g.blocked || !Net.online()) return; Net.act.run(A.ops.lrPresence(g.pid, g.uid, now())).catch(function () {}); }
@@ -190,13 +284,13 @@ function raccolteView() {
   var cols = Object.keys(S.col || {}).map(function (k) { return A.colView(S.col[k], k); }).filter(Boolean).sort(function (a, b) { return b.ts - a.ts; });
   if (!cols.length) kids.push(h('div', { class: 'card flat ctr small mute', text: 'Nessuna raccolta.' }));
   cols.forEach(function (c) {
-    var sel = ''; kids.push(h('div', { class: 'card accol', 'data-col': c.id }, [h('div', { class: 'row' }, [h('b', { text: c.n }), h('span', { class: 'small mute', text: ' · ' + c.items.length + ' titoli' }), h('span', { class: 'sp' }), c.by === g.uid ? btn('g sm', 'Elimina', function () { ctx.confirmDlg('Eliminare la raccolta?', 'Viene tolta per entrambi.', 'Elimina', true).then(function (ok) { if (ok) run(Net.act.run(A.ops.colDel(g.pid, c.id)), 'Raccolta eliminata.'); }); }) : null])]
-      .concat(c.items.map(function (f) { return h('div', { class: 'row acrow' }, [film(f), h('span', { class: 'sp' }), btn('g sm', 'Togli', function () { run(Net.act.run(A.ops.colRemove(g.pid, c.id, f)), null); })]); }))
-      .concat([btn('sm', 'Aggiungi un titolo', function () { var pick = ''; ctx.dlg('Aggiungi a «' + c.n + '»', [titlePicker(function (id) { pick = id; }, function () { return pick; })], function (done) { return [btn('g', 'Chiudi', function () { done(false); }), btn('p', 'Aggiungi', function () { if (!pick) { ctx.toast('Scegli un titolo.'); return; } done(true); run(Net.act.run(A.ops.colAdd(g.pid, c.id, pick)), 'Aggiunto.'); })]; }); })])));
+    var sel = ''; kids.push(h('div', { class: 'card accol', 'data-col': c.id }, [h('div', { class: 'row' }, [h('b', { text: c.n }), h('span', { class: 'small mute', text: ' · ' + c.items.length + ' titoli' }), h('span', { class: 'sp' }), c.by === g.uid ? btn('g sm', 'Elimina', function () { ctx.confirmDlg('Eliminare la raccolta?', 'Viene tolta per entrambi.', 'Elimina', true).then(function (ok) { if (ok) fire(Net.act.run(A.ops.colDel(g.pid, c.id)), 'Raccolta eliminata.'); }); }) : null])]
+      .concat(c.items.map(function (f) { return h('div', { class: 'row acrow' }, [film(f), h('span', { class: 'sp' }), btn('g sm', 'Togli', function () { fire(Net.act.run(A.ops.colRemove(g.pid, c.id, f)), null); })]); }))
+      .concat([btn('sm', 'Aggiungi un titolo', function () { var pick = ''; ctx.dlg('Aggiungi a «' + c.n + '»', [titlePicker(function (id) { pick = id; }, function () { return pick; })], function (done) { return [btn('g', 'Chiudi', function () { done(false); }), btn('p', 'Aggiungi', function () { if (!pick) { ctx.toast('Scegli un titolo.'); return; } done(true); fire(Net.act.run(A.ops.colAdd(g.pid, c.id, pick)), 'Aggiunto.'); })]; }); })])));
   });
   return kids;
 }
-function newCol() { var g = G(), i = h('input', { class: 'f3in', maxlength: '40', 'aria-label': 'Nome della raccolta', placeholder: 'Es. Da rivedere insieme' }); ctx.dlg('Nuova raccolta', [i], function (done) { return [btn('g', 'Annulla', function () { done(false); }), btn('p', 'Crea', function () { var n = i.value.trim(); if (!n) { ctx.toast('Dai un nome alla raccolta.'); return; } done(true); run(Net.act.run(A.ops.colNew(g.pid, g.uid, A.rid(function (k) { var b = new Uint8Array(k); W.crypto.getRandomValues(b); return b; }, 10), n, now())), 'Raccolta creata.'); })]; }); }
+function newCol() { var g = G(), i = h('input', { class: 'f3in', maxlength: '40', 'aria-label': 'Nome della raccolta', placeholder: 'Es. Da rivedere insieme' }); ctx.dlg('Nuova raccolta', [i], function (done) { return [btn('g', 'Annulla', function () { done(false); }), btn('p', 'Crea', function () { var n = i.value.trim(); if (!n) { ctx.toast('Dai un nome alla raccolta.'); return; } done(true); fire(Net.act.run(A.ops.colNew(g.pid, g.uid, A.rid(function (k) { var b = new Uint8Array(k); W.crypto.getRandomValues(b); return b; }, 10), n, now())), 'Raccolta creata.'); })]; }); }
 
 /* ---------- Attività (hub) ---------- */
 function attivitaView(host) {
@@ -223,7 +317,7 @@ function rankingsView(host) {
       var cl = mineCloud[r.id], shared = !!cl, stale = shared && (r.updatedAt || 0) > (cl.ts || 0) + 1000;
       box.appendChild(h('div', { class: 'row acrow', 'data-rk': r.id }, [h('div', { class: 'sp' }, [h('b', { text: r.title }), h('div', { class: 'small mute', text: (r.kind === 'tier' ? 'Tier List' : 'Top') + ' · ' + (r.items || []).length + ' elementi' + (shared ? ' · condivisa' + (stale ? ' (modificata dopo)' : '') : '') })]),
         shared && stale ? btn('sm', 'Aggiorna', function () { shareRk(r); }) : null,
-        btn(shared ? 'g sm' : 'p sm', shared ? 'Non condividere' : 'Condividi', function () { if (shared) run(Net.act.run(A.ops.rkUnshare(g.pid, g.uid, r.id)), 'Condivisione ritirata.'); else shareRk(r); })]));
+        btn(shared ? 'g sm' : 'p sm', shared ? 'Non condividere' : 'Condividi', function () { if (shared) fire(Net.act.run(A.ops.rkUnshare(g.pid, g.uid, r.id)), 'Condivisione ritirata.'); else shareRk(r); })]));
     });
   }
   var mine = Object.keys(mineCloud).map(function (k) { return mineCloud[k]; }), theirs = Object.keys(theirCloud).map(function (k) { return theirCloud[k]; });
@@ -245,7 +339,7 @@ function rankingsView(host) {
   if (oth.length) host.appendChild(h('div', { class: 'card' }, [h('h3', { text: 'Condivise da ' + (g.pname || 'lui/lei') })].concat(oth.map(function (t) { var p = A.podium(t); return h('div', { class: 'acrow' }, [h('b', { text: t.t }), h('div', { class: 'small mute', text: (t.k === 'tier' ? 'Tier List' : 'Top') + (p.length ? ' · podio: ' + p.map(labelKey).join(' · ') : '') })]); }))));
 }
 function labelKey(k) { var m = /^([a-z]+):(.+)$/.exec(k); if (!m) return k; if (m[1] === 'n') return m[2]; var c = W.tvaRankings && W.tvaRankings.catalog && W.tvaRankings.catalog.get ? null : null; if (m[1] === 'film' || m[1] === 'titolo' || /^[0-9]{3}$/.test(m[2])) return tname(m[2]); return m[2]; }
-function shareRk(r) { var g = G(), p = A.packRanking(r); run(Net.act.run(A.ops.rkShare(g.pid, g.uid, r.id, p, now())), 'Classifica condivisa.'); }
+function shareRk(r) { var g = G(), p = A.packRanking(r); fire(Net.act.run(A.ops.rkShare(g.pid, g.uid, r.id, p, now())), 'Classifica condivisa.'); }
 
 /* ---------- Archivio condiviso ---------- */
 function archivioView(host) {
@@ -266,10 +360,11 @@ function build(host) {
 W.tvaF3ActUI = Object.freeze({
   init: function (c) { ctx = c; h = c.h; ic = c.ic; btn = c.btn; ST = ST || load(); },
   attach: function (kind, host) { if (kind === 'rankings' && X.kind !== 'rankings') X.rkMine = null; X.kind = kind; X.host = host; ST = ST || load(); draw(true); },
-  leave: function () { X.host = null; X.kind = ''; },
+  leave: function () { X.host = null; X.kind = ''; guard(); },
   hide: function () { X.host = null; X.kind = ''; },
   reset: function () { stopWatch(); X.game = null; X.kind = ''; X.host = null; },
-  rerender: function () { draw(true); },
+  rerender: function () { guard(); draw(true); },
+  guard: guard,
   state: function () { return { pid: X.pid, tab: X.tab, theirs: Object.keys(X.theirs || {}), game: !!X.game }; }
 });
 })(window);

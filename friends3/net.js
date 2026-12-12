@@ -111,6 +111,8 @@ var N = {
   /* F3 — F2-01: annulla il Nexus senza partner / ritira o rifiuta una richiesta. Le regole F3 lo ammettono solo se attivo e senza partner. */
   cancel: function (uid, pid, o) { return upd(C.ops.cancelPair(uid, pid, o)); },
   dropJoin: function (pid, uid) { return upd(C.ops.dropJoin(pid, uid)); },
+  /* elenco FRESCO delle richieste di ingresso (il creatore le legge): serve a riprovare l'annullamento se ne è arrivata una nel frattempo */
+  joinList: function (pid) { return R('pairs/' + pid + '/join').once('value').then(function (s) { var v = s.val(); return v && typeof v === 'object' ? Object.keys(v) : []; }); },
   /* l'invitato legge SOLO la propria richiesta (permesso dalle regole): {exists} se letta, {err} se non raggiungibile — mai interpretare un errore come «annullata» */
   probeJoin: function (pid, uid) { return R('pairs/' + pid + '/join/' + uid).once('value').then(function (s) { return { exists: s.exists() }; }, function () { return { err: true }; }); },
   linkUserPair: function (uid, pid) { return upd(C.ops.linkUserPair(uid, pid, serverNow())); },
@@ -223,8 +225,14 @@ var ACT = {
       o.push(on(R(pth(pid, 'dsc/' + did + '/' + uid)), function (s) { mine = s.val(); (S.dsc[did] = S.dsc[did] || {})[uid] = mine; if (mine) theirs(); push(); }, function () {}));
       duelOffs[did] = function () { o.forEach(function (f) { f(); }); if (theirsOff) theirsOff(); };
     }
-    offs.push(on(R(pth(pid, 'duel')), function (s) { S.duel = s.val() || {}; Object.keys(S.duel).forEach(attachDuel); S.ready = true; delete S.errors.duel; push(); }, function (e) { S.errors.duel = (e && e.code) || 'error'; push(); }));
-    return { stop: function () { dead = true; clearTimeout(t); offs.forEach(function (o) { o(); }); Object.keys(duelOffs).forEach(function (k) { duelOffs[k](); }); } };
+    /* Duelli in tempo reale (D4): si ascolta la sessione `rt/<id>` SOLO finché il duello è aperto; poi si stacca e il risultato vive in `dsc/` */
+    var rtOffs = {}, rtDone = {}; S.rt = {};
+    function syncRt() {
+      Object.keys(S.duel).forEach(function (did) { var d = S.duel[did]; if (d && d.m === 'r' && d.st === 'o' && !rtOffs[did] && !rtDone[did]) rtOffs[did] = on(R(pth(pid, 'rt/' + did)), function (s) { if (s.exists()) S.rt[did] = s.val(); else delete S.rt[did]; if (S.rt[did] && (S.rt[did].st === 'd' || S.rt[did].st === 'x')) { rtDone[did] = 1; setTimeout(function () { if (rtOffs[did]) { try { rtOffs[did](); } catch (e) {} delete rtOffs[did]; } }, 0); } push(); }, function () { delete S.rt[did]; push(); }); });
+      Object.keys(rtOffs).forEach(function (did) { var d = S.duel[did]; if (!d || d.m !== 'r' || d.st !== 'o') { try { rtOffs[did](); } catch (e) {} delete rtOffs[did]; } });
+    }
+    offs.push(on(R(pth(pid, 'duel')), function (s) { S.duel = s.val() || {}; Object.keys(S.duel).forEach(attachDuel); syncRt(); S.ready = true; delete S.errors.duel; push(); }, function (e) { S.errors.duel = (e && e.code) || 'error'; push(); }));
+    return { stop: function () { dead = true; clearTimeout(t); offs.forEach(function (o) { o(); }); Object.keys(duelOffs).forEach(function (k) { duelOffs[k](); }); Object.keys(rtOffs).forEach(function (k) { try { rtOffs[k](); } catch (e) {} }); } };
   },
   /* Match: ascolta il nodo del partner SOLO per i film in cui ho già detto «Sì» (altrimenti le regole lo negano). fids = elenco aggiornabile con setFids. */
   matchWatch: function (pid, partner, fids, cb) {
@@ -239,8 +247,8 @@ var ACT = {
     set(fids);
     return { setFids: set, stop: function () { dead = true; clearTimeout(t); Object.keys(cur).forEach(function (f) { try { cur[f](); } catch (e) {} }); cur = {}; } };
   },
-  /* le mie «Sì» nel cloud (per ripristinare lo stato su un altro dispositivo) */
-  mine: function (pid, fid, uid) { return R(pth(pid, 'pm/' + fid + '/' + uid)).once('value').then(function (s) { return s.val(); }); },
+  /* indice PRIVATO delle mie «Sì» (pmi): serve a riallineare più dispositivi dello stesso account; fids = elenco, null se non leggibile (regole non pubblicate / Nexus non attivo) */
+  mineIdx: function (pid, uid, cb) { return on(R(pth(pid, 'pmi/' + uid)), function (s) { var v = s.val(); cb(v && typeof v === 'object' ? Object.keys(v).filter(function (k) { return v[k] === true; }) : []); }, function () { cb(null); }); },
   run: function (map) { return upd(map); },
   /* «Sì» di una serie di film in un colpo solo (un solo update atomico) */
   wantMany: function (pid, uid, list) { var m = {}; list.forEach(function (it) { Object.assign(m, W.tvaF3Act.ops[it.on ? 'want' : 'unwant'](pid, uid, it.fid, serverNow())); }); return upd(m); }

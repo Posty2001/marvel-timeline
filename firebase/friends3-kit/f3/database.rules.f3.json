@@ -31,7 +31,7 @@
    "$uid": {
     ".read": "auth!=null&&auth.uid===$uid",
     "$pid": {
-     ".write": "auth!=null&&auth.token.email_verified===true&&auth.uid===$uid&&root.child('pairs/'+$pid+'/members/'+auth.uid).exists()",
+     ".write": "(auth!=null&&auth.token.email_verified===true&&auth.uid===$uid&&root.child('pairs/'+$pid+'/members/'+auth.uid).exists())&&(newData.exists()||!newData.parent().parent().parent().child('pairs/'+$pid+'/meta').exists())",
      ".validate": "newData.isNumber()||newData.val()===null"
     }
    }
@@ -41,7 +41,7 @@
     ".read": false,
     "meta": {
      ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true",
-     ".write": "auth!=null&&auth.token.email_verified===true&&((((!data.exists()&&newData.child('createdBy').val()===auth.uid&&newData.child('state').val()==='active'&&newData.child('rev').val()===1&&!newData.child('partner').exists()&&!root.child('pairs/'+$pid+'/members').exists())||(data.exists()&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&data.child('state').val()==='active'&&newData.child('state').val()==='closed'&&newData.child('rev').val()===data.child('rev').val()+1&&newData.child('partner').val()===data.child('partner').val())||(data.exists()&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&!root.child('pairs/'+$pid+'/block').exists()&&data.child('state').val()==='closed'&&newData.child('state').val()==='active'&&newData.child('rev').val()===data.child('rev').val()+1&&data.child('partner').exists()&&newData.child('partner').val()===data.child('partner').val()&&root.child('pairs/'+$pid+'/reactivate/'+data.child('createdBy').val()).val()===data.child('rev').val()&&root.child('pairs/'+$pid+'/reactivate/'+data.child('partner').val()).val()===data.child('rev').val())||(data.exists()&&auth.uid===data.child('createdBy').val()&&!root.child('pairs/'+$pid+'/block').exists()&&data.child('state').val()==='active'&&!data.child('partner').exists()&&newData.child('partner').isString()&&newData.child('state').val()==='active'&&newData.child('rev').val()===data.child('rev').val())))||(data.exists()&&!newData.exists()&&auth.uid===data.child('createdBy').val()&&data.child('state').val()==='active'&&!data.child('partner').exists()))",
+     ".write": "auth!=null&&auth.token.email_verified===true&&((((!data.exists()&&newData.child('createdBy').val()===auth.uid&&newData.child('state').val()==='active'&&newData.child('rev').val()===1&&!newData.child('partner').exists()&&!root.child('pairs/'+$pid+'/members').exists())||(data.exists()&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&data.child('state').val()==='active'&&newData.child('state').val()==='closed'&&newData.child('rev').val()===data.child('rev').val()+1&&newData.child('partner').val()===data.child('partner').val())||(data.exists()&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&!root.child('pairs/'+$pid+'/block').exists()&&data.child('state').val()==='closed'&&newData.child('state').val()==='active'&&newData.child('rev').val()===data.child('rev').val()+1&&data.child('partner').exists()&&newData.child('partner').val()===data.child('partner').val()&&root.child('pairs/'+$pid+'/reactivate/'+data.child('createdBy').val()).val()===data.child('rev').val()&&root.child('pairs/'+$pid+'/reactivate/'+data.child('partner').val()).val()===data.child('rev').val())||(data.exists()&&auth.uid===data.child('createdBy').val()&&!root.child('pairs/'+$pid+'/block').exists()&&data.child('state').val()==='active'&&!data.child('partner').exists()&&newData.child('partner').isString()&&newData.child('state').val()==='active'&&newData.child('rev').val()===data.child('rev').val())))||(data.exists()&&!newData.exists()&&auth.uid===data.child('createdBy').val()&&data.child('state').val()==='active'&&!data.child('partner').exists()&&!newData.parent().child('members').hasChildren()&&!newData.parent().child('join').hasChildren()&&!newData.parent().parent().parent().child('userPairs/'+auth.uid+'/'+$pid).exists()))",
      ".validate": "newData.hasChildren(['state','createdBy','createdAt','rev'])",
      "state": {
       ".validate": "newData.val()==='active'||newData.val()==='closed'"
@@ -256,8 +256,8 @@
      "$fid": {
       ".validate": "$fid.matches(/^[0-9]{3}$/)",
       "$uid": {
-       ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&(auth.uid===$uid||root.child('pairs/'+$pid+'/pm/'+$fid+'/'+auth.uid+'/v').val()==='s')",
-       ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&auth.uid===$uid",
+       ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&(auth.uid===$uid||root.child('pairs/'+$pid+'/pm/'+$fid+'/'+auth.uid+'/v').val()==='s')",
+       ".write": "auth.uid===$uid&&((auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&newData.exists()===newData.parent().parent().parent().child('pmi/'+auth.uid+'/'+$fid).exists())||(auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&data.exists()&&!newData.exists()&&!newData.parent().parent().parent().child('pmi/'+auth.uid+'/'+$fid).exists()))",
        ".validate": "newData.hasChildren(['v','ts'])",
        "v": {
         ".validate": "newData.val()==='s'"
@@ -271,8 +271,18 @@
       }
      }
     },
+    "pmi": {
+     ".read": false,
+     "$uid": {
+      ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&auth.uid===$uid",
+      "$fid": {
+       ".write": "auth.uid===$uid&&((auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&newData.exists()===newData.parent().parent().parent().child('pm/'+$fid+'/'+auth.uid).exists())||(auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&data.exists()&&!newData.exists()&&!newData.parent().parent().parent().child('pm/'+$fid+'/'+auth.uid).exists()))",
+       ".validate": "$fid.matches(/^[0-9]{3}$/)&&newData.val()===true"
+      }
+     }
+    },
     "ev": {
-     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true",
+     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()",
      "$eid": {
       ".validate": "$eid.matches(/^[A-Za-z0-9_-]{4,24}$/)&&newData.hasChildren(['by','t','d','st','ts'])",
       ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&((!data.exists()&&newData.child('by').val()===auth.uid&&newData.child('st').val()==='p')||(data.exists()&&!newData.exists()&&data.child('by').val()===auth.uid&&data.child('st').val()!=='f'))",
@@ -318,10 +328,13 @@
      }
     },
     "duel": {
-     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true",
+     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()",
      "$did": {
       ".validate": "$did.matches(/^[A-Za-z0-9_-]{4,24}$/)&&newData.hasChildren(['by','seed','n','qh','st','ts'])",
       ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&!data.exists()&&newData.child('by').val()===auth.uid&&newData.child('st').val()==='o'",
+      "m": {
+       ".validate": "newData.val()==='r'"
+      },
       "by": {
        ".validate": "newData.isString()"
       },
@@ -346,10 +359,76 @@
       }
      }
     },
+    "rt": {
+     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()",
+     "$did": {
+      ".validate": "$did.matches(/^[A-Za-z0-9_-]{4,24}$/)&&newData.hasChildren(['by','seed','n','qh','st','ts'])",
+      ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&!data.exists()&&newData.child('by').val()===auth.uid&&newData.child('st').val()==='l'&&newData.parent().parent().child('duel').child($did).child('m').val()==='r'&&newData.parent().parent().child('duel').child($did).child('seed').val()===newData.child('seed').val()&&newData.parent().parent().child('duel').child($did).child('n').val()===newData.child('n').val()",
+      "by": {
+       ".validate": "newData.isString()"
+      },
+      "seed": {
+       ".validate": "newData.isNumber()&&newData.val()>=1&&newData.val()<=4294967295"
+      },
+      "n": {
+       ".validate": "newData.isNumber()&&newData.val()>=3&&newData.val()<=30"
+      },
+      "qh": {
+       ".validate": "newData.isString()&&newData.val().length<=40||newData.isNumber()"
+      },
+      "ts": {
+       ".validate": "newData.isNumber()"
+      },
+      "st": {
+       ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&data.exists()&&((data.val()==='l'&&newData.val()==='g'&&data.parent().child('by').val()===auth.uid&&root.child('pairs/'+$pid+'/rt/'+$did+'/p/'+root.child('pairs/'+$pid+'/meta/createdBy').val()+'/rd').val()===true&&root.child('pairs/'+$pid+'/rt/'+$did+'/p/'+root.child('pairs/'+$pid+'/meta/partner').val()+'/rd').val()===true)||((data.val()==='l'||data.val()==='g')&&newData.val()==='x')||(data.val()==='g'&&newData.val()==='d'))",
+       ".validate": "newData.val()==='l'||newData.val()==='g'||newData.val()==='d'||newData.val()==='x'"
+      },
+      "t0": {
+       ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&!data.exists()&&data.parent().child('by').val()===auth.uid&&newData.parent().child('st').val()==='g'",
+       ".validate": "newData.isNumber()&&newData.val()>=1&&newData.val()<=9e15&&newData.val()<=now+120000&&newData.val()>=now-120000"
+      },
+      "p": {
+       "$uid": {
+        ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&auth.uid===$uid&&root.child('pairs/'+$pid+'/rt/'+$did+'/st').val()!=='x'",
+        ".validate": "newData.hasChildren(['ts'])",
+        "ts": {
+         ".validate": "newData.isNumber()&&newData.val()<=now+300000"
+        },
+        "rd": {
+         ".validate": "newData.isBoolean()"
+        },
+        "$o": {
+         ".validate": false
+        }
+       }
+      },
+      "pg": {
+       "$uid": {
+        ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&auth.uid===$uid&&root.child('pairs/'+$pid+'/rt/'+$did+'/st').val()==='g'",
+        ".validate": "newData.hasChildren(['i','s'])&&newData.child('s').val()<=newData.child('i').val()",
+        "i": {
+         ".validate": "newData.isNumber()&&newData.val()>=0&&newData.val()<=30"
+        },
+        "s": {
+         ".validate": "newData.isNumber()&&newData.val()>=0&&newData.val()<=30"
+        },
+        "fin": {
+         ".validate": "newData.isBoolean()"
+        },
+        "$o": {
+         ".validate": false
+        }
+       }
+      },
+      "$o": {
+       ".validate": false
+      }
+     }
+    },
     "dsc": {
      "$did": {
       "$uid": {
-       ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&(auth.uid===$uid||root.child('pairs/'+$pid+'/dsc/'+$did+'/'+auth.uid).exists())",
+       ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&(auth.uid===$uid||root.child('pairs/'+$pid+'/dsc/'+$did+'/'+auth.uid).exists())",
        ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&auth.uid===$uid&&!data.exists()&&newData.exists()&&root.child('pairs/'+$pid+'/duel/'+$did+'/st').val()==='o'",
        ".validate": "newData.hasChildren(['s','tot','ms','ts'])&&newData.child('tot').val()===root.child('pairs/'+$pid+'/duel/'+$did+'/n').val()&&newData.child('s').val()<=newData.child('tot').val()",
        "s": {
@@ -371,10 +450,10 @@
      }
     },
     "rk": {
-     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true",
+     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()",
      "$uid": {
       "$rid": {
-       ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&auth.uid===$uid",
+       ".write": "auth.uid===$uid&&((auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists())||(auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&data.exists()&&!newData.exists()))",
        ".validate": "$rid.matches(/^[A-Za-z0-9_-]{4,40}$/)&&newData.hasChildren(['t','k','it','ts'])",
        "t": {
         ".validate": "newData.isString()&&newData.val().length>=1&&newData.val().length<=60"
@@ -398,7 +477,7 @@
      }
     },
     "lr": {
-     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true",
+     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()",
      "fid": {
       ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()",
       ".validate": "newData.isString()&&newData.val().matches(/^[0-9]{3}$/)"
@@ -435,7 +514,7 @@
      }
     },
     "col": {
-     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true",
+     ".read": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()",
      "$cid": {
       ".validate": "$cid.matches(/^[A-Za-z0-9_-]{4,24}$/)&&newData.hasChildren(['n','by','ts'])",
       ".write": "auth!=null&&auth.token.email_verified===true&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&root.child('pairs/'+$pid+'/meta/state').val()==='active'&&!root.child('pairs/'+$pid+'/block').exists()&&((!data.exists()&&newData.child('by').val()===auth.uid)||(data.exists()&&!newData.exists()&&data.child('by').val()===auth.uid))",

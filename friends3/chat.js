@@ -15,7 +15,7 @@ function lsSet(k, v) { try { W.localStorage.setItem(k, v); return true; } catch 
 function loadQ() { var o = null; try { o = JSON.parse(lsGet(KQ) || 'null'); } catch (e) {} return CH.qSane(o && o.q); }
 function saveQ() { lsSet(KQ, JSON.stringify({ v: 1, q: X.q })); }
 function loadBk() { var o = null; try { o = JSON.parse(lsGet(KBK) || 'null'); } catch (e) {} return CH.sanitizeBackup(o) || { v: 1, th: 'dark', nt: [], ar: [] }; }
-function saveBk() { var s = CH.sanitizeBackup(X.bk) || { v: 1, th: 'dark', nt: [], ar: [] }; var fit = s.ar.length === X.bk.ar.length; X.bk = s; lsSet(KBK, JSON.stringify(s)); return fit; }
+function saveBk() { var s = CH.sanitizeBackup(X.bk) || { v: 1, th: 'dark', nt: [], ar: [] }; try { var cur = JSON.parse(lsGet(KBK) || 'null'), mp = CH.sanitizeMp(cur && cur.mp); if (Object.keys(mp).length) s.mp = mp; else delete s.mp; } catch (e) {}   /* le preferenze Match le scrive act.js: qui si conservano */ var fit = s.ar.length === X.bk.ar.length; X.bk = s; lsSet(KBK, JSON.stringify(s)); return fit; }
 
 /* ---------- utilità DOM ---------- */
 var h, ic, btn;

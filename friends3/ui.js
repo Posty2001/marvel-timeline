@@ -302,10 +302,15 @@ var A = {
       if (!ok) return;
       return run(function () {
         var inv = S.store.inv[pid], joins = Object.keys(S.nx && S.nx.join || {}).filter(function (k) { return k !== S.user.uid; }), card = !!(S.nx && S.nx.cards && S.nx.cards[S.user.uid]);
-        return Net.nexus.cancel(S.user.uid, pid, { joins: joins, card: card, h: inv ? inv.h : null }).catch(function (e) {
-          if (inv && /PERMISSION|permission/i.test((e && e.code) || '')) return Net.nexus.cancel(S.user.uid, pid, { joins: joins, card: card });          /* invito già revocato/usato: si riprova senza toccarlo */
-          throw e;
-        }).catch(function (e) { if (/PERMISSION|permission/i.test((e && e.code) || '')) { var x = new Error('f3/cancel-denied'); x.code = 'f3/cancel-denied'; throw x; } throw e; }).then(function () { delete S.store.inv[pid]; delete S.store.consent[pid]; delete S.store.out[pid]; delete S.store.cache[pid]; saveStore(); S.stack = []; S.screen = 'insieme'; });
+        /* le regole accettano l'annullamento solo se la scrittura toglie TUTTO (meta, membro, indice, richieste, scheda): se nel frattempo è arrivata
+           una nuova richiesta (o l'invito era già revocato) si rilegge l'elenco aggiornato e si riprova, fino a 4 volte; un Nexus a due non si annulla mai. */
+        function attempt(n, jl, useH) {
+          return Net.nexus.cancel(S.user.uid, pid, { joins: jl, card: card, h: useH && inv ? inv.h : null }).catch(function (e) {
+            if (!/PERMISSION|permission/i.test((e && e.code) || '') || n >= 4) throw e;
+            return Net.nexus.joinList(pid).then(function (fresh) { return attempt(n + 1, fresh.filter(function (k) { return k !== S.user.uid; }), n === 0 ? false : useH); });
+          });
+        }
+        return attempt(0, joins, true).catch(function (e) { if (/PERMISSION|permission/i.test((e && e.code) || '')) { var x = new Error('f3/cancel-denied'); x.code = 'f3/cancel-denied'; throw x; } throw e; }).then(function () { delete S.store.inv[pid]; delete S.store.consent[pid]; delete S.store.out[pid]; delete S.store.cache[pid]; saveStore(); S.stack = []; S.screen = 'insieme'; });
       }, 'Nexus annullato. Puoi crearne uno nuovo o inserire un invito.');
     });
   },

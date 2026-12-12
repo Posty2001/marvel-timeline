@@ -81,7 +81,25 @@ t('Costruttori: ogni scrittura è confinata a pairs/<pid>/… e non tocca mai XP
   const all = [A.ops.want('p', 'u', '012', 1), A.ops.evNew('p', 'u', 'e1', { t: 'x', d: 5, fid: '012' }, 1), A.ops.evAccept('p', 'u', 'e1', 5), A.ops.duelNew('p', 'u', 'd1', 1, 10, 'h', 1), A.ops.duelScore('p', 'u', 'd1', 5, 10, 1e4, 1), A.ops.rkShare('p', 'u', 'r1', { t: 'a', k: 'top', it: 'x' }, 1), A.ops.lrStart('p', 'u', '012', 1), A.ops.colNew('p', 'u', 'c1', 'n', 1), A.ops.colAdd('p', 'c1', '012')];
   all.forEach(m => Object.keys(m).forEach(k => assert.ok(k.startsWith('pairs/p/'), k)));
   assert.equal(A.ops.duelScore('p', 'u', 'd1', 5, 10, 9e9, 1)['pairs/p/dsc/d1/u'].ms, 36000000);
-  assert.deepEqual(Object.keys(A.ops.want('p', 'u', '012', 1)), ['pairs/p/pm/012/u']); assert.equal(A.ops.want('p', 'u', '012', 1)['pairs/p/pm/012/u'].v, 's');
+  assert.deepEqual(Object.keys(A.ops.want('p', 'u', '012', 1)).sort(), ['pairs/p/pm/012/u', 'pairs/p/pmi/u/012']); assert.deepEqual(Object.keys(A.ops.unwant('p', 'u', '012')).sort(), ['pairs/p/pm/012/u', 'pairs/p/pmi/u/012']); assert.equal(A.ops.want('p', 'u', '012', 1)['pairs/p/pm/012/u'].v, 's');
 });
 t('Archivio: cronologia derivata, più recente prima', () => { const h = A.history([{ id: 'e', st: 'f', d: 5, past: true, t: 'T' }], [{ id: 'd', ts: 9, result: 'win' }], [{ fid: '001', since: 7 }]); assert.deepEqual(h.map(x => x.k), ['duel', 'match', 'ev']); });
+t('Duelli dal vivo (A03): fasi della sessione, avvio sincronizzato, disconnessione, scadenza; scritture confinate', () => {
+  const T = 1e12, mk = o => Object.assign({ id: 'r1', by: 'a', seed: 5, n: 10, qh: 'h', st: 'l', ts: T, p: {}, pg: {} }, o);
+  assert.equal(A.rtView(mk({ p: { a: { ts: T, rd: true } } }), 'a', 'b', T + 1000, 0).ph, 'wait');
+  assert.equal(A.rtView(mk({ p: { a: { ts: T, rd: true }, b: { ts: T, rd: false } } }), 'a', 'b', T + 1000, 0).ph, 'lobby');
+  let v = A.rtView(mk({ p: { a: { ts: T, rd: true }, b: { ts: T, rd: true } } }), 'a', 'b', T + 1000, 0); assert.equal(v.ph, 'ready'); assert.equal(v.canStart, true);
+  assert.equal(A.rtView(mk({ p: { a: { ts: T, rd: true }, b: { ts: T, rd: true } } }), 'b', 'a', T + 1000, 0).canStart, false, 'solo il creatore avvia');
+  assert.equal(A.rtView(mk({ p: { a: { ts: T, rd: true }, b: { ts: T - 90000, rd: true } } }), 'a', 'b', T + 1000, 0).canStart, false, 'partner non presente: nessun avvio');
+  const g = mk({ st: 'g', t0: T + 5000, p: { a: { ts: T + 4000, rd: true }, b: { ts: T + 4000, rd: true } } });
+  assert.equal(A.rtView(g, 'a', 'b', T + 6000, 0).ph, 'countdown'); assert.equal(A.rtView(g, 'a', 'b', T + 9000, 0).ph, 'play');
+  assert.equal(A.rtView(g, 'a', 'b', T + 6000 + 3000, 0).playAt, T + 8000, 'stesso istante di partenza per entrambi');
+  assert.equal(A.rtView(g, 'b', 'a', T + 9000, 3000).ph, 'play', 'lo scarto orologio-server sposta la fase, non l\'istante');
+  v = A.rtView(Object.assign({}, g, { p: { a: { ts: T + 9000, rd: true }, b: { ts: T + 4000, rd: true } } }), 'a', 'b', T + 9000 + 50000, 0); assert.equal(v.partnerGone, true);
+  v = A.rtView(Object.assign({}, g, { pg: { b: { i: 10, s: 8, fin: true } }, p: { a: { ts: T + 9000, rd: true }, b: { ts: T + 4000, rd: true } } }), 'a', 'b', T + 9000 + 50000, 0); assert.equal(v.partnerGone, false, 'chi ha finito non è «disconnesso»');
+  assert.equal(A.rtView(mk({ ts: T - 700000, p: { a: { ts: T, rd: true } } }), 'a', 'b', T + 1000, 0).ph, 'expired'); assert.equal(A.rtView(mk({ st: 'x' }), 'a', 'b', T, 0).ph, 'x');
+  [A.ops.rtNew('p', 'u', 'r1', 1, 10, 'q', 1), A.ops.rtPresence('p', 'u', 'r1', 1, true), A.ops.rtStart('p', 'r1', 5), A.ops.rtProgress('p', 'u', 'r1', 3, 2, false), A.ops.rtState('p', 'r1', 'd'), A.ops.duelAbandon('p', 'r1', true)].forEach(m => Object.keys(m).forEach(k => assert.ok(k.startsWith('pairs/p/'), k)));
+  assert.deepEqual(Object.keys(A.ops.rtNew('p', 'u', 'r1', 1, 10, 'q', 1)).sort(), ['pairs/p/duel/r1', 'pairs/p/rt/r1']); assert.equal(A.ops.rtNew('p', 'u', 'r1', 1, 10, 'q', 1)['pairs/p/duel/r1'].m, 'r');
+  assert.equal(A.duelView({ id: 'r1', m: 'r', st: 'o', sc: {} }, 'a', 'b').canPlay, false, 'il duello dal vivo si gioca dalla sala, non come sfida differita');
+});
 console.log('\nTOTALE: ' + n + ' gruppi superati');

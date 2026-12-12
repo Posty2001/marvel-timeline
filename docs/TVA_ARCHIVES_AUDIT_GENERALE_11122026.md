@@ -317,3 +317,11 @@ Difetti reali trovati dai test F2 e corretti (non erano nel registro): F20 ascol
 **F2-01** (collaudo reale, bloccante): Nexus senza partner + codice revocato → impossibile tornare a «Ho un invito». Causa radice: vista `solo` persistente e assenza di comandi/regole di cancellazione (vedi roadmap). Correzione in F3, prove: `tests/f3_ui_test.py` sezione F2-01 (riproduzione del percorso, annullamento negato con partner, ritiro reale della richiesta, rifiuto, conferma) e `f3.rules.test.mjs` (simulatore; ufficiale da eseguire). Stato: **corretto in TEST, in attesa di collaudo reale**. Scoperto anche un difetto di vista: dopo l'annullamento `nexusView` restituisce `kind:'none'` e la Home non mostrava la scelta iniziale (corretto: `none` ≡ nessun Nexus).
 **F3-D** (nuovo, P2): desktop di Friends — spazio vuoto eccessivo, pulsanti sproporzionati, tipografia disomogenea, impatto inferiore alle anteprime → intervento obbligatorio in F4 (non risolto).
 **F3-R** (nuovo, P3): nessuna garanzia anti-replay sui punteggi dei duelli (innocuo: nessun XP/PC); nodi `join` orfani sotto Nexus annullati; preferenze Match locali fuori dal backup (da decidere).
+
+## Aggiornamento 12/12/2026 (16:04, audit indipendente di F3) — build `20261212-1700-f3b`
+**F3-A01** (P1, privacy): letture di `pm/ev/duel/dsc/rk/lr/col` senza stato Nexus/blocco → corretto in TEST (regole + `guard()` client); riserva: ascoltatori già agganciati non revocati in modo garantito dal server.
+**F3-A02** (P1): cancellazioni parziali di meta/membro/indice e orfani → corretto in TEST (scrittura atomica obbligatoria + retry); riserva: `join` scritta con codice non revocato dopo l'annullamento (non attivabile).
+**F3-A03** (P1, copertura D4): duelli in tempo reale mancanti → implementati in TEST (`rt/`); riserve: disconnessione euristica, sessioni non cancellabili, punteggi fidati lato client.
+**F3-A04** (P1): errori ingoiati/stato locale dopo scrittura fallita, niente sincronizzazione, ascoltatori non staccati → corretto in TEST (coda, `pmi`, `setFids`).
+**F3-A05** (P2): backup personale Match + riserve → `friendsV3.mp` (ripristino «da riconfermare»); **F3-R** aggiornato (anti-replay punteggi resta riserva P3).
+Nessuna voce dichiarata risolta senza collaudo ufficiale delle regole (`f3\collaudo-f3.ps1`, dell'utente) e prova reale a due account.

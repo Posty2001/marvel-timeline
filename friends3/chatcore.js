@@ -163,6 +163,17 @@ function noteUnread(list) { return list.filter(function (x) { return !x.r; }).le
    Un ripristino non può quindi riattivare accessi revocati, cambiare partner o aggirare blocchi e consensi. */
 var BK_MAX_MSG = 6000, BK_MAX_CHARS = 1500000;
 function bkMsg(o) { if (!isObj(o) || !validMid(o.i) || !str(o.f) || o.f.length > 128 || !num(o.s) || !str(o.t) || o.t.length > MAX_TEXT) return null; var r = { i: o.i, f: o.f, s: o.s, t: o.t }; if (validMid(o.r)) r.r = o.r; if (num(o.e)) r.e = o.e; if (o.d) r.d = 1; return r; }
+/* A05: preferenze Match nel backup personale. SOLO preferenze (Sì/Forse/Non ora) per film, per Nexus: nessun consenso, legame, partner o autorizzazione.
+   Al ripristino un «Sì» non riattiva nulla nel cloud: resta «da riconfermare» finché l'utente non lo ripete (act.js). */
+function sanitizeMp(v) {
+  var out = {}, np = 0; if (!isObj(v)) return out;
+  Object.keys(v).forEach(function (pid) {
+    if (np >= 5 || !/^[A-Za-z0-9_-]{4,40}$/.test(pid) || !isObj(v[pid])) return; var m = {}, k = 0;
+    Object.keys(v[pid]).forEach(function (fid) { var e = v[pid][fid]; if (k >= 1500 || !/^[0-9]{3}$/.test(fid) || !isObj(e) || (e.v !== 's' && e.v !== 'f' && e.v !== 'n') || !num(e.ts)) return; m[fid] = { v: e.v, ts: e.ts }; k++; });
+    if (k) { out[pid] = m; np++; }
+  });
+  return out;
+}
 function sanitizeBackup(v) {
   var out = { v: 1, th: 'dark', nt: [], ar: [] }; if (!isObj(v)) return null;
   if (v.th === 'dark' || v.th === 'light' || v.th === 'auto') out.th = v.th; out.nt = notesSane(v.nt); var total = 0, tot = 0;
@@ -172,6 +183,7 @@ function sanitizeBackup(v) {
     if (ms.length !== a.m.length || ms.length < 1) return; tot += ms.length; if (tot > BK_MAX_MSG) return;
     var item = { id: a.id, h: a.h, pid: a.pid, up: a.up, at: a.at, n: ms.length, m: ms }; total += JSON.stringify(item).length; if (total > BK_MAX_CHARS) return; out.ar.push(item);
   });
+  var mp = sanitizeMp(v.mp); if (Object.keys(mp).length) out.mp = mp;
   return out;
 }
 function mergeBackup(local, inc) {                               /* gli archivi locali non si perdono mai: unione per id; comunicazioni: unione per id con «letto» che prevale */
@@ -179,12 +191,13 @@ function mergeBackup(local, inc) {                               /* gli archivi 
   var ids = {}, ar = a.ar.slice(); a.ar.forEach(function (x) { ids[x.id] = 1; }); b.ar.forEach(function (x) { if (!ids[x.id]) ar.push(x); });
   var nm = {}; a.nt.forEach(function (n) { nm[n.id] = n; }); b.nt.forEach(function (n) { if (!nm[n.id]) nm[n.id] = n; else if (n.r) nm[n.id].r = 1; });
   var nt = Object.keys(nm).map(function (k) { return nm[k]; }).sort(function (x, y) { return y.at - x.at; }).slice(0, 100);
-  return sanitizeBackup({ v: 1, th: b.th, nt: nt, ar: ar }) || a;
+  var mp = {}, am = a.mp || {}, bm = b.mp || {}; Object.keys(bm).forEach(function (pid) { mp[pid] = Object.assign({}, bm[pid]); }); Object.keys(am).forEach(function (pid) { mp[pid] = Object.assign(mp[pid] || {}, am[pid]); });   /* le scelte locali prevalgono su quelle del file */
+  return sanitizeBackup({ v: 1, th: b.th, nt: nt, ar: ar, mp: mp }) || a;
 }
 
 return { LIMIT: LIMIT, WARN: WARN, MAX_TEXT: MAX_TEXT, ARCH_MAX: ARCH_MAX, PAGE: PAGE, FUTURE: FUTURE, KINDS: KINDS, NOTE_K: NOTE_K,
   newMid: newMid, validMid: validMid, cleanText: cleanText, ops: ops, normMsg: normMsg, cmp: cmp, sorted: sorted, dayKey: dayKey, groupDays: groupDays, unread: unread, lastOf: lastOf, search: search, meter: meter,
   qNew: qNew, qSane: qSane, qAdd: qAdd, qDue: qDue, qFail: qFail, qRetry: qRetry, qDone: qDone, qPurge: qPurge, qFor: qFor, backoff: backoff, classify: classify,
   exportMsgs: exportMsgs, canonical: canonical, digest: digest, buildExport: buildExport, checkExport: checkExport, planArchive: planArchive, archView: archView,
-  notesSane: notesSane, noteAdd: noteAdd, noteUnread: noteUnread, sanitizeBackup: sanitizeBackup, mergeBackup: mergeBackup };
+  notesSane: notesSane, noteAdd: noteAdd, noteUnread: noteUnread, sanitizeBackup: sanitizeBackup, sanitizeMp: sanitizeMp, mergeBackup: mergeBackup };
 });

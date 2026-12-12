@@ -11,8 +11,8 @@ function rid(rnd, n) { var A = 'abcdefghijklmnopqrstuvwxyz0123456789', b = rnd(n
 
 var ops = {
   /* Match Film: nel cloud va SOLO «Lo voglio vedere» (v:'s'); Forse e Non ora restano locali (D5). */
-  want: function (pid, uid, fid, ts) { var o = {}; o[P(pid, 'pm/' + fid + '/' + uid)] = { v: 's', ts: ts }; return o; },
-  unwant: function (pid, uid, fid) { var o = {}; o[P(pid, 'pm/' + fid + '/' + uid)] = null; return o; },
+  want: function (pid, uid, fid, ts) { var o = {}; o[P(pid, 'pm/' + fid + '/' + uid)] = { v: 's', ts: ts }; o[P(pid, 'pmi/' + uid + '/' + fid)] = true; return o; },   /* pm + indice privato pmi: sempre insieme */
+  unwant: function (pid, uid, fid) { var o = {}; o[P(pid, 'pm/' + fid + '/' + uid)] = null; o[P(pid, 'pmi/' + uid + '/' + fid)] = null; return o; },
   evNew: function (pid, uid, eid, e, ts) { var v = { by: uid, t: cut(e.t, 60), d: e.d, st: 'p', ts: ts, ok: {} }; v.ok[uid] = e.d; if (isFid(e.fid)) v.fid = e.fid; if (e.pl) v.pl = cut(e.pl, 60); if (e.nt) v.nt = cut(e.nt, 200); var o = {}; o[P(pid, 'ev/' + eid)] = v; return o; },
   evAccept: function (pid, uid, eid, d) { var o = {}; o[P(pid, 'ev/' + eid + '/ok/' + uid)] = d; return o; },
   evState: function (pid, eid, st) { var o = {}; o[P(pid, 'ev/' + eid + '/st')] = st; return o; },
@@ -20,7 +20,14 @@ var ops = {
   evDel: function (pid, eid) { var o = {}; o[P(pid, 'ev/' + eid)] = null; return o; },
   duelNew: function (pid, uid, did, seed, n, qh, ts) { var o = {}; o[P(pid, 'duel/' + did)] = { by: uid, seed: seed, n: n, qh: String(qh), st: 'o', ts: ts }; return o; },
   duelScore: function (pid, uid, did, s, tot, ms, ts) { var o = {}; o[P(pid, 'dsc/' + did + '/' + uid)] = { s: s, tot: tot, ms: Math.max(0, Math.min(36000000, Math.floor(ms))), ts: ts }; return o; },
-  duelAbandon: function (pid, did) { var o = {}; o[P(pid, 'duel/' + did + '/st')] = 'a'; return o; },
+  duelAbandon: function (pid, did, realtime) { var o = {}; o[P(pid, 'duel/' + did + '/st')] = 'a'; if (realtime) o[P(pid, 'rt/' + did + '/st')] = 'x'; return o; },
+  /* Duelli in TEMPO REALE (D4): sala d'attesa → entrambi «pronti» → avvio sincronizzato (t0 comune) → avanzamento dal vivo → risultato in dsc/ (write-once, come l'asincrono) */
+  rtNew: function (pid, uid, did, seed, n, qh, ts) { var o = {}; o[P(pid, 'duel/' + did)] = { by: uid, seed: seed, n: n, qh: String(qh), st: 'o', ts: ts, m: 'r' };
+    o[P(pid, 'rt/' + did)] = { by: uid, seed: seed, n: n, qh: String(qh), st: 'l', ts: ts, p: (function () { var p = {}; p[uid] = { ts: ts, rd: true }; return p; })() }; return o; },
+  rtPresence: function (pid, uid, did, ts, rd) { var o = {}; o[P(pid, 'rt/' + did + '/p/' + uid)] = { ts: ts, rd: !!rd }; return o; },
+  rtStart: function (pid, did, t0) { var o = {}; o[P(pid, 'rt/' + did + '/st')] = 'g'; o[P(pid, 'rt/' + did + '/t0')] = t0; return o; },
+  rtProgress: function (pid, uid, did, i, sc, fin) { var o = {}; o[P(pid, 'rt/' + did + '/pg/' + uid)] = { i: i, s: sc, fin: !!fin }; return o; },
+  rtState: function (pid, did, st) { var o = {}; o[P(pid, 'rt/' + did + '/st')] = st; return o; },
   rkShare: function (pid, uid, rid_, r, ts) { var o = {}; o[P(pid, 'rk/' + uid + '/' + rid_)] = { t: cut(r.t, 60), k: r.k, it: r.it, ts: ts }; if (r.p) o[P(pid, 'rk/' + uid + '/' + rid_)].p = cut(r.p, 30); return o; },
   rkUnshare: function (pid, uid, rid_) { var o = {}; o[P(pid, 'rk/' + uid + '/' + rid_)] = null; return o; },
   lrStart: function (pid, uid, fid, ts) { var o = {}; o[P(pid, 'lr/fid')] = fid; o[P(pid, 'lr/st')] = 'on'; o[P(pid, 'lr/by')] = uid; o[P(pid, 'lr/ts')] = ts; return o; },
@@ -63,7 +70,20 @@ function evDue(views, now) { return views.filter(function (v) { return v.st === 
 function duelView(d, uid, partner) {
   if (!d) return null; var sc = d.sc || {}, mine = sc[uid] || null, theirs = partner ? (sc[partner] || null) : null, res = null;
   if (d.st === 'a') res = 'ab'; else if (mine && theirs) res = mine.s !== theirs.s ? (mine.s > theirs.s ? 'win' : 'lose') : (mine.ms !== theirs.ms ? (mine.ms < theirs.ms ? 'win' : 'lose') : 'tie');
-  return { id: d.id, n: d.n, seed: d.seed, qh: d.qh, by: d.by, ts: d.ts, st: d.st, mine: mine, theirs: theirs, result: res, canPlay: d.st === 'o' && !mine, waiting: d.st === 'o' && !!mine && !theirs };
+  return { id: d.id, n: d.n, seed: d.seed, qh: d.qh, by: d.by, ts: d.ts, st: d.st, mine: mine, theirs: theirs, result: res, rt: d.m === 'r', canPlay: d.st === 'o' && !mine && d.m !== 'r', waiting: d.st === 'o' && !!mine && !theirs };
+}
+/* Vista di una sessione in tempo reale. `skew` = scarto stimato orologio-server meno orologio-locale. Fasi: lobby · attesa-partner · conto alla rovescia · partita · conclusa · annullata · scaduta.
+   «Disconnesso» = nessun battito del partner da più di STALE ms mentre la partita è in corso e il partner non ha finito. */
+var STALE = 45000, LOBBY_TTL = 600000, COUNTDOWN = 3000;
+function rtView(r, uid, partner, now, skew) {
+  if (!r) return null; var p = r.p || {}, pg = r.pg || {}, me = p[uid] || null, th = partner ? (p[partner] || null) : null, t = now + (skew || 0), ph;
+  var bothReady = !!(me && me.rd && th && th.rd), fresh = function (x) { return !!x && t - x.ts <= STALE; }, t0 = r.t0 || 0;
+  if (r.st === 'x') ph = 'x'; else if (r.st === 'd') ph = 'done';
+  else if (r.st === 'l') ph = (t - r.ts > LOBBY_TTL) ? 'expired' : (bothReady ? 'ready' : (th ? 'lobby' : 'wait'));
+  else ph = t < t0 + COUNTDOWN ? 'countdown' : 'play';
+  return { id: r.id, st: r.st, ph: ph, by: r.by, byMe: r.by === uid, n: r.n, seed: r.seed, qh: r.qh, t0: t0, playAt: t0 + COUNTDOWN, me: me, them: th, bothReady: bothReady,
+    partnerHere: fresh(th), partnerGone: ph === 'play' && !fresh(th) && !(pg[partner] && pg[partner].fin), myProg: pg[uid] || null, theirProg: partner ? (pg[partner] || null) : null,
+    canStart: r.st === 'l' && r.by === uid && bothReady && fresh(th) };
 }
 function duelStats(list) { var w = 0, l = 0, t = 0, a = 0; list.forEach(function (v) { if (v.result === 'win') w++; else if (v.result === 'lose') l++; else if (v.result === 'tie') t++; else if (v.result === 'ab') a++; }); return { win: w, lose: l, tie: t, aband: a, played: w + l + t }; }
 /* esito di una partita locale: punteggio = risposte corrette, tempo totale; nessun XP/PC */
@@ -131,5 +151,5 @@ function history(evs, duels, matchesList) {
 }
 
 return { DAY: DAY, REMIND_MS: REMIND_MS, ops: ops, isFid: isFid, cut: cut, rid: rid, matches: matches, dueReminders: dueReminders, evView: evView, evOrder: evOrder, evIcs: evIcs, evDue: evDue,
-  duelView: duelView, duelStats: duelStats, scoreOf: scoreOf, packRanking: packRanking, unpack: unpack, affinity: affinity, compareAll: compareAll, podium: podium, groupKey: groupKey, lrView: lrView, colView: colView, history: history };
+  duelView: duelView, rtView: rtView, duelStats: duelStats, scoreOf: scoreOf, packRanking: packRanking, unpack: unpack, affinity: affinity, compareAll: compareAll, podium: podium, groupKey: groupKey, lrView: lrView, colView: colView, history: history };
 });
