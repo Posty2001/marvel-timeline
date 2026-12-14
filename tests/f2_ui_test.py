@@ -70,7 +70,7 @@ def user(b, uid, vp, errs, scheme='dark'):
     global PUMP; p = c.new_page(); PUMP = p; p.on('pageerror', lambda e: errs.append(uid + ': ' + str(e))); p.on('dialog', lambda d: d.dismiss())
     p.goto(base + '/index.html'); p.wait_for_timeout(2200)
     p.evaluate("()=>{try{journeyStarted.checked=true;homeHubExited.checked=true;journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}"); p.wait_for_timeout(500)
-    p.evaluate("window.tvaF3.open()"); p.wait_for_selector('#f3Root:not([hidden]) .app', timeout=15000); p.wait_for_timeout(1200)
+    p.wait_for_function("!!window.tvaF3", timeout=20000); p.evaluate("window.tvaF3.open()"); p.wait_for_selector('#f3Root:not([hidden]) .app', timeout=15000); p.wait_for_timeout(1200)
     return c, p
 def nav(p, sc):
     p.click('#f3Root [data-sc="%s"]' % sc, timeout=8000); p.wait_for_timeout(700)
@@ -93,7 +93,7 @@ with sync_playwright() as pw:
     # ---------------- 1. flusso base a due utenti (iPhone) ----------------
     print('== sezione 1', flush=True)
     seed(); ca, A = user(b, 'alice', (390, 844), errs); cb, B = user(b, 'bob', (390, 844), errs)
-    chk('Chat privata' in A.inner_text('#f3Root'), 'Insieme: tessera «Chat privata» presente')
+    chk('Chat' in A.inner_text('#f3Root .nav') and A.evaluate("!!document.querySelector('#f3Root .hero2')"), 'Insieme: cruscotto di coppia e navigazione Chat presenti (F4)')
     chk(A.evaluate("document.querySelectorAll('#f3Root .nav a').length") == 5, 'nav a 5 voci')
     chk(A.evaluate("!!document.querySelector('#f3Root .nav a[data-sc=\"archivio\"]')") and A.evaluate("!document.querySelector('#f3Root .nav a[data-sc=\"squadre\"]')"), 'nessuna voce Squadre (D1)')
     nav(A, 'chat'); chk('Ancora nessun messaggio' in A.inner_text('#f3Root'), 'chat vuota: stato vuoto')

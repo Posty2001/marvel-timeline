@@ -50,7 +50,7 @@ with sync_playwright() as pw:
             p.keyboard.press('Escape'); p.wait_for_timeout(400); i = p.evaluate(INFO); chk(i and i['hidden'], tag + ': Esc chiude')
             if name == 'iPhone' and scheme == 'dark':
                 # 3) funzioni classiche raggiungibili dal nuovo Friends; Squadre non più in navigazione
-                p.click('#appTabFriends'); wait_open(p); p.click('#f3Classic'); p.wait_for_timeout(800)
+                p.click('#appTabFriends'); wait_open(p); chk(p.evaluate("!document.getElementById('f3Classic')"), tag + ': nessuna voce «Funzioni classiche» nel nuovo Friends (F4-05)'); p.click('#f3Root .ibtn[aria-label="Chiudi Friends"]'); p.evaluate("window.dispatchEvent(new Event('tva-friends-classic'))"); p.wait_for_timeout(800)
                 chk(p.evaluate("!!document.getElementById('tfRoot') && !document.getElementById('tfRoot').hidden"), tag + ': «Funzioni classiche» apre il Friends classico')
                 tabs = p.evaluate("[...document.querySelectorAll('#tfRoot .tf-tab')].map(e=>e.getAttribute('data-tab'))")
                 chk('squadre' not in tabs and 'varianti' in tabs and 'serate' in tabs and 'sfide' in tabs, tag + ': tab classici senza Squadre %s' % tabs)

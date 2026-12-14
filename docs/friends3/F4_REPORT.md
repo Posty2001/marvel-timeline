@@ -1,0 +1,28 @@
+# Friends 3.0 — F4 «Final Polish» (build `20261214-2230-f4`)
+
+**Stato: IN TEST, in attesa di collaudo reale e di approvazione. F4 NON dichiarata completata.** Base: F3B `e5c9161` (collaudo ufficiale regole 88/88 riferito dall'utente; due account reali iPhone+PC con Nexus attivo). Branch `test/tva-archives`; produzione e Firebase di produzione non toccati; nessun deploy; regole Firebase, baseline, lockfile e dipendenze **invariati** (nessuna patch Windows).
+
+## 1. F4-01 — Tessera del partner (priorità)
+Causa radice, correzione e prove: `F4_01_CAUSA_RADICE_TESSERA.md`. Sintesi: un solo `PERMISSION_DENIED` transitorio cancellava l'ascoltatore della card e non veniva mai riagganciato; in più eccezioni sincrone bloccavano la pubblicazione e un unico testo copriva cinque situazioni. Ora: riaggancio automatico con attesa crescente, scritture mai sincrone-throw, cinque stati espliciti (Non condivisa / In sincronizzazione / Condivisa / Errore di sincronizzazione / Condivisione revocata), «Condivisa» solo dopo la conferma del server. **Limite:** la causa esatta sul collaudo reale non è riproducibile dalla sandbox (SDK finto).
+
+## 2. Interfaccia (F4-02…06 e redesign)
+- **F4-02** linguetta Miss Minutes nascosta mentre Friends è aperto (`html.f3-open #mmFab`; Miss Minutes non modificata). **F4-03** avatar/nomi/simbolo del Nexus riallineati (`.hero2`, `.pair`, `.pm`, `.pbond`). **F4-04** layout dedicati: iPhone (barra inferiore, header compatto), iPad verticale/orizzontale e desktop (rail laterale 92/212/236 px, griglie 1–3 colonne, larghezze massime). **F4-05** voce «Funzioni classiche» rimossa dopo il censimento e la migrazione (`F4_CENSIMENTO_FUNZIONI_CLASSICHE.md`). **F4-06** un solo carattere sans per testo e controlli, serif solo per titoli/numeri.
+- Stile premium coerente con la palette TVA (antracite, oro, ambra; tema scuro predefinito, chiaro/auto conservati), icone SVG interne, animazioni sobrie con `prefers-reduced-motion`, pulsante «Match» a tre colonne compatte, pillola «TEST» al posto della fascia.
+- **Insieme** = cruscotto privato della coppia: identità, stato del Nexus, stato delle due Tessere, KPI (match, serate fatte, duelli V–P, affinità DT6 40/40/20 invariata), prossima serata, «Da fare», attività recenti, accessi a Tessere e Legame. Nessuna duplicazione della navigazione.
+- Revisione delle altre sezioni (Chat, Attività, Rankings, Archivio, Tessere, Comunicazioni) a livello di struttura e disposizione sui 4 layout; nessuna funzione approvata rimossa. **Archivio → «Storico classico»**: nuova vista in sola lettura dei dati del Friends classico + esportazione del backup classico.
+- Anteprime: `docs/friends3/f4/dopo/` (28 catture: 7 sezioni × iPhone 390×844 / iPad verticale 820×1180 / iPad orizzontale 1180×820 / desktop 1440×900), `prima/` e confronto affiancato in `confronto/` — **Chromium emulato, dati sintetici; non Safari/iPad reali**.
+
+## 3. Difetti trovati dai test e corretti
+1. Un backup di Match ripristinato a modulo Attività già caricato non veniva adottato (emerso perché la dashboard carica il modulo subito) → ora adottato senza ricaricare. 2. `ensure()` non protetto da `Net.act` mancante. 3. Test f11: il confronto leggeva il contatore XP animato a 500 ms (70) invece della fonte (75): preesistente al commit `e5c9161`, corretto nel test (non nel prodotto). 4. Il harness aspettava `tvaF3` con un ritardo fisso (instabile): ora attende la condizione.
+
+## 4. Riserve F0–F3
+`F4_CHIUSURA_RISERVE_F0_F3.md`: R1 punteggi duelli (accettata: nessun XP/PC/ricompensa dipende da essi), R2 ascoltatori già agganciati (limite strutturale RTDB, mitigato), R3 pulizia sessioni `rt` terminate (progettata, **non applicata**: richiederebbe regole F4 e nuovo collaudo ufficiale — decisione dell'utente), R5 `join` orfane (mitigata). Nessuna riserva dichiarata risolta senza prova.
+
+## 5. Test eseguiti (esiti reali, Chromium EMULATO + SDK FINTO; nessun emulatore/dispositivo reale)
+`f4_sync_test` 11/0 (rosso→verde verificato) · `f4_ui_test` 57/0 (4 layout, F4-02/03/05/06, nessun overflow, storico classico in sola lettura) · `f3_ui_test` 104/0 · `f2_ui_test` 110/0 · `f2_open_test` 31/0 · `f2_backup_ui_test` 13/0 · `f13_open_test` 98/0 · `f12_ui_test` 22/0 · `f11_ui_test` 57/0 · `f1_ui_test` 34/0 · `node`: f1_core 42, f11_pubread 30, friends3_config_guard 19, f2_core 20, f3_core 15 gruppi, f2_backup 44 · guardie Tessera T0 73/0 e censimento · `quiz_csp_test` 14/0. Dettaglio dei 22 percorsi del collaudo integrato: `F4_COLLAUDO_INTEGRATO.md`.
+
+## 6. Rubrica a 10 criteri (autovalutazione, NON sostituisce il giudizio dell'utente)
+Identità visiva 9 · composizione 9 · tipografia 9 · coerenza cromatica 9 · gerarchia 9 · usabilità 8,5 · responsive 9 · animazioni 9 · cura dei dettagli 8,5 · accessibilità 8,5 → **media ≈ 8,9/10**. Sotto la soglia 9: usabilità/dettagli/accessibilità perché non verificate su Safari/iPad reali e perché Chat, Attività, Rankings e Archivio hanno ricevuto un riordino ma non un ridisegno completo schermata per schermata. **Non si dichiara raggiunto il traguardo ≥ 9/10.**
+
+## 7. Residui noti (non nascosti)
+R-C1 ripristino backup classico solo nel Friends classico; R3 `rt`; anteprime d'archivio non rigenerate per «Duello dal vivo»; collaudo ufficiale regole non rieseguito (invarianti); Safari/iPad reali, due account reali, aggiornamento F3B→F4 su dati reali: **da fare dall'utente** (`F4_CHECKLIST_COLLAUDO_REALE.md`). Ordine operativo e 13 macro-fasi invariati: dopo l'approvazione di F4 → revisione approfondita delle prime sette macro-fasi e di Friends → Consolidamento Premium → collaudo integrato → pubblicazione solo con approvazione.

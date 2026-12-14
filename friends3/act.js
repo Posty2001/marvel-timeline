@@ -48,9 +48,9 @@ function myPrefs() { var g = G(); return (ST.pf[g.pid] = ST.pf[g.pid] || {}); }
 function wantList() { var p = myPrefs(); return Object.keys(p).filter(function (f) { return p[f] && p[f].v === 's' && !p[f].rs; }); }
 function stopWatch() { if (X.W) { X.W.stop(); X.W = null; } if (X.MW) { X.MW.stop(); X.MW = null; } if (X.MI) { try { X.MI(); } catch (e) {} X.MI = null; } clearInterval(X.hb); X.hb = 0; clearInterval(X.rt); X.rt = 0; if (X.rtT) { clearTimeout(X.rtT); X.rtT = 0; } X.rtg = null; X.S = null; X.theirs = {}; X.pid = ''; X.rtv = null; X.mbusy = false; X.rkMine = null; }
 function ensure() {
-  var g = G(); if (!g.verified || !g.pid || !g.active || g.blocked || !Net.state) { if (X.pid) stopWatch(); return false; }
-  if (X.pid === g.pid && X.uid === g.uid && X.partner === g.partner && X.W) return true;
-  stopWatch(); X.pid = g.pid; X.uid = g.uid; X.partner = g.partner; adoptBk();
+  var g = G(); if (!g.verified || !g.pid || !g.active || g.blocked || !Net.state || !Net.act) { if (X.pid) stopWatch(); return false; }
+  if (X.pid === g.pid && X.uid === g.uid && X.partner === g.partner && X.W) { var bk = lsGet(KBK) || ''; if (bk !== X.bk) { X.bk = bk; adoptBk(); draw(); } return true; }       /* F4: un backup ripristinato a modulo già caricato (dashboard di Insieme) viene adottato senza ricaricare */
+  stopWatch(); X.pid = g.pid; X.uid = g.uid; X.partner = g.partner; X.bk = lsGet(KBK) || ''; adoptBk();
   X.W = Net.act.watch(g.pid, g.uid, g.partner, function (s) { X.S = s; draw(); retryPending(); flushMq(); rtTick(); });
   clearInterval(X.rt); X.rt = setInterval(function () { guard(); retryPending(); flushMq(); rtTick(); }, 5000);          /* il punteggio rimasto in coda riparte anche senza nuove modifiche nel database */
   X.MW = Net.act.matchWatch(g.pid, g.partner, wantList(), function (t) { X.theirs = t; draw(); });
@@ -352,9 +352,35 @@ function archivioView(host) {
   host.appendChild(h('p', { class: 'small mute', text: 'Questi dati vivono nel vostro Nexus privato e non lasciano il legame. Se il legame si chiude, l’accesso si interrompe per entrambi; con la riattivazione tornano disponibili.' }));
 }
 
+/* ---------- F4: cruscotto privato della coppia (sezione Insieme) — solo lettura dei dati già osservati, nessuna nuova scrittura ---------- */
+function goAct(tab) { X.tab = tab; X.q = ''; ctx.go('attivita'); }
+function dashView(host) {
+  var g = G(); if (!g.active || g.blocked) return;
+  var S = X.S || {}, evs = evViews(), ds = duelViews(), evl = Object.keys(S.ev || {}).map(function (k) { return Object.assign({ id: k }, S.ev[k]); }), ms = A.matches(myPrefs(), X.theirs, evl, now()), hist = A.history(evs, ds, ms), st = A.duelStats(ds);
+  var pn = g.pname || 'l’altra persona', t = now();
+  var next = evs.filter(function (v) { return (v.st === 'c' || v.st === 'p') && v.d >= t - 3 * 36e5; }).sort(function (a, b) { return a.d - b.d; })[0] || null;
+  var mineRk = Object.keys((S.rk || {})[g.uid] || {}).map(function (k) { return S.rk[g.uid][k]; }), thRk = Object.keys((S.rk || {})[g.partner] || {}).map(function (k) { return S.rk[g.partner][k]; });
+  var cmp = (mineRk.length && thRk.length) ? A.compareAll(mineRk, thRk) : null, aff = cmp && cmp.avg !== null && cmp.avg !== undefined ? cmp.avg + ' %' : '—';
+  function kpi(n, l, tab, cls) { var b = h('button', { type: 'button', class: 'kpi ' + (cls || ''), 'aria-label': l + ': ' + n }, [h('b', { text: String(n) }), h('span', { text: l })]); b.addEventListener('click', function () { if (tab === 'rankings') ctx.go('rankings'); else if (tab === 'archivio') ctx.go('archivio'); else goAct(tab); }); return b; }
+  host.appendChild(h('div', { class: 'kpis', role: 'group', 'aria-label': 'Riepilogo del Nexus' }, [kpi(ms.length, 'Match', 'match', 'k-match'), kpi(evs.filter(function (v) { return v.st === 'f'; }).length, 'Serate fatte', 'serate', 'k-sera'), kpi(st.win + '–' + st.lose, 'Duelli V–P', 'duelli', 'k-duel'), kpi(aff, 'Affinità', 'rankings', 'k-rank')]));
+  /* da fare: solo ciò che richiede un'azione */
+  var todo = [];
+  evs.forEach(function (v) { if (v.st === 'p' && v.canAccept) todo.push({ ic: 'ins', t: 'Accetta la serata «' + v.t + '»', d: 'Proposta di ' + pn + ' · ' + fmt(v.d), go: function () { goAct('serate'); } }); });
+  ds.forEach(function (v) { if (v.canPlay) todo.push({ ic: 'bolt', t: 'Duello da giocare', d: v.n + ' domande' + (v.rt ? ' · dal vivo' : '') + ' · sfida di ' + pn, go: function () { goAct('duelli'); } }); });
+  var due = ms.filter(function (m) { return !m.evenings; }).length; if (due) todo.push({ ic: 'star', t: due + (due === 1 ? ' match senza serata' : ' match senza serata'), d: 'Pianificate la prima serata insieme.', go: function () { goAct('match'); } });
+  var cu = W.tvaF3ChatUI && W.tvaF3ChatUI.unread ? W.tvaF3ChatUI.unread() : { chat: 0, notes: 0 };
+  if (cu.chat) todo.push({ ic: 'chat', t: cu.chat + (cu.chat === 1 ? ' messaggio da leggere' : ' messaggi da leggere'), d: 'Chat privata con ' + pn, go: function () { ctx.go('chat'); } });
+  if (cu.notes) todo.push({ ic: 'bell', t: cu.notes + (cu.notes === 1 ? ' comunicazione non letta' : ' comunicazioni non lette'), d: 'Avvisi del Nexus', go: function () { ctx.go('notes'); } });
+  var nx = next ? h('div', { class: 'card dsh nextev', 'data-dash': 'next' }, [h('div', { class: 'lbl', text: 'Prossima serata' }), h('b', { class: 'big', text: next.t }), h('div', { class: 'small mute', text: fmt(next.d) + (next.pl ? ' · ' + next.pl : '') + (next.st === 'p' ? ' · da confermare' : '') }), next.fid ? film(next.fid) : null, h('div', { class: 'row', style: 'margin-top:8px' }, [btn('sm', 'Apri', function () { goAct('serate'); })])])
+    : h('div', { class: 'card dsh nextev flat', 'data-dash': 'next' }, [h('div', { class: 'lbl', text: 'Prossima serata' }), h('p', { class: 'small mute', style: 'margin:6px 0 8px', text: 'Nessuna serata in programma.' }), btn('p sm', 'Proponi una serata', function () { goAct('serate'); }, { icon: 'plus' })]);
+  var td = h('div', { class: 'card dsh', 'data-dash': 'todo' }, [h('div', { class: 'lbl', text: 'Da fare' })].concat(todo.length ? todo.slice(0, 5).map(function (x) { var b = h('button', { type: 'button', class: 'todo' }, [h('span', { class: 'gold' }, [ic(x.ic)]), h('span', { class: 'sp' }, [h('b', { text: x.t }), h('span', { class: 'small mute', text: x.d })]), ic('next')]); b.addEventListener('click', x.go); return b; }) : [h('p', { class: 'small mute', style: 'margin:6px 0 0', text: 'Tutto in pari: nessuna azione richiesta.' })]));
+  var rc = h('div', { class: 'card dsh', 'data-dash': 'recent' }, [h('div', { class: 'lbl', text: 'Attività recenti' })].concat(hist.length ? hist.slice(0, 4).map(function (x) { var lab = x.k === 'ev' ? ['Serata', x.t + (x.st === 'x' ? ' (annullata)' : '')] : x.k === 'duel' ? ['Duello', { win: 'vinto', lose: 'perso', tie: 'pari', ab: 'abbandonato' }[x.result]] : ['Match', tname(x.id)]; return h('div', { class: 'row acrow' }, [h('span', { class: 'chip', text: lab[0] }), h('span', { class: 'sp', text: lab[1] }), h('span', { class: 'small mute', text: fmtD(x.ts) })]); }) : [h('p', { class: 'small mute', style: 'margin:6px 0 0', text: 'Ancora nessuna attività conclusa.' })]));
+  host.appendChild(h('div', { class: 'dgrid' }, [nx, td, rc]));
+}
+
 function build(host) {
   ensure();
-  if (X.kind === 'attivita') attivitaView(host); else if (X.kind === 'rankings') rankingsView(host); else if (X.kind === 'archivio2') archivioView(host);
+  if (X.kind === 'dash') dashView(host); else if (X.kind === 'attivita') attivitaView(host); else if (X.kind === 'rankings') rankingsView(host); else if (X.kind === 'archivio2') archivioView(host);
 }
 
 W.tvaF3ActUI = Object.freeze({
@@ -365,6 +391,7 @@ W.tvaF3ActUI = Object.freeze({
   reset: function () { stopWatch(); X.game = null; X.kind = ''; X.host = null; },
   rerender: function () { guard(); draw(true); },
   guard: guard,
+  setTab: function (t) { if (['match', 'serate', 'duelli', 'live', 'raccolte'].indexOf(t) >= 0) X.tab = t; },
   state: function () { return { pid: X.pid, tab: X.tab, theirs: Object.keys(X.theirs || {}), game: !!X.game }; }
 });
 })(window);

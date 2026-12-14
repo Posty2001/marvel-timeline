@@ -75,7 +75,7 @@ with sync_playwright() as pw:
     wait_for(lambda: has(B, 'non è più valida') or has(B, 'Nessun Nexus'), 9000); chk(has(B, 'non è più valida') or has(B, 'Nessun Nexus'), 'Bob scopre il rifiuto e torna alla scelta iniziale')
     click_text(B, 'Ho un invito'); B.fill('#f3t', code); click_text(B, 'Invia la richiesta'); B.wait_for_timeout(1200); A.wait_for_timeout(900)
     click_text(A, 'Conferma'); dialog_ok(A, 'Conferma e crea il legame'); A.wait_for_timeout(1500)
-    wait_for(lambda: has(B, 'Chat privata'), 9000); chk(not has(A, 'Annulla il Nexus') and has(A, 'Chat privata'), 'con il partner il Nexus non è più annullabile (resta «Esci dal Nexus»)')
+    wait_for(lambda: B.evaluate("!!document.querySelector('#f3Root .hero2')"), 9000); chk(not has(A, 'Annulla il Nexus') and A.evaluate("!!document.querySelector('#f3Root .hero2')"), 'con il partner il Nexus non è più annullabile (resta «Esci dal Nexus»)')
     chk(getv('pairs/%s/meta/partner' % pid_now()) == 'bob', 'legame creato: due soli membri')
     ca.close(); cb.close()
 

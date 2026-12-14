@@ -53,8 +53,8 @@ function online() { return (typeof navigator === 'undefined' || navigator.onLine
 function needOnline() { if (!online()) throw err('f3/offline'); }
 function withTimeout(p, ms) { return new Promise(function (res, rej) { var t = setTimeout(function () { rej(err('f3/timeout')); }, ms || 15000); p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); }); }
 function R(path) { must(); return db.ref(path); }
-function upd(map) { needOnline(); return withTimeout(db.ref().update(map)); }
-function setv(path, v) { needOnline(); return withTimeout(db.ref(path).set(v)); }
+function upd(map) { try { needOnline(); return withTimeout(db.ref().update(map)); } catch (e) { return Promise.reject(e); } }      /* F4-01: mai eccezioni sincrone */
+function setv(path, v) { try { needOnline(); return withTimeout(db.ref(path).set(v)); } catch (e) { return Promise.reject(e); } }
 function rnd(n) { var b = new Uint8Array(n); W.crypto.getRandomValues(b); return b; }
 
 /* ---------- account (D9) ---------- */
@@ -75,7 +75,21 @@ var A = {
 
 /* ---------- Nexus ---------- */
 function stopAll() { listeners.forEach(function (f) { try { f(); } catch (e) {} }); listeners = []; }
-function on(ref, cb, ecb) { var h = ref.on('value', cb, ecb); var off = function () { try { ref.off('value', h); } catch (e) {} }; listeners.push(off); return off; }
+/* F4-01: l'SDK CANCELLA un ascoltatore rifiutato dal server (token non ancora aggiornato, legame in transizione) e non lo riattacca mai: prima di F4 il dato restava `null`
+   per sempre («In attesa della sua Tessera»). `on` riaggancia da solo con attesa crescente (1,5 s … 60 s) finché non viene chiamato `off`; l'errore è comunque notificato a ogni rifiuto
+   (i dati non più autorizzati vengono azzerati dal chiamante: nessuna lettura non autorizzata resta in memoria). */
+var RE_DELAYS = [1500, 4000, 10000, 30000, 60000];
+function on(ref, cb, ecb) {
+  var h = null, dead = false, tm = 0, n = 0;
+  function att() {
+    if (dead) return;
+    function retry() { if (!dead) { clearTimeout(tm); tm = setTimeout(att, RE_DELAYS[Math.min(n++, RE_DELAYS.length - 1)]); } }
+    try { h = ref.on('value', function (s) { n = 0; cb(s); }, function (e) { h = null; try { if (ecb) ecb(e); } catch (x) {} retry(); }); } catch (e) { retry(); }
+  }
+  att();
+  var off = function () { dead = true; clearTimeout(tm); var i = listeners.indexOf(off); if (i >= 0) listeners.splice(i, 1); try { if (h) ref.off('value', h); } catch (e) {} };
+  listeners.push(off); return off;
+}
 
 var N = {
   /* elenco dei Nexus dell'utente (più recente per primo) */

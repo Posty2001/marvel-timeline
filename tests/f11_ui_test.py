@@ -66,8 +66,8 @@ with sync_playwright() as pw:
         chk(card and set(card) <= {'n', 'av', 'rev', 'xp', 'bd', 'pe', 'ti', 'tid', 'mo', 'em', 'lv', 'rk', 'se', 've', 'or', 'pf'}, name + ': solo chiavi della whitelist (nessuna foto)')
         # coerenza: cambia l'XP in Tessera -> la card si aggiorna al ciclo successivo
         p.evaluate("()=>{const c=document.querySelector('.watch-check:not(:checked)'); if(c){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}}"); p.wait_for_timeout(500)
-        xp2 = p.evaluate("parseInt(document.getElementById('tesseraXpTotale').textContent,10)")
         p.wait_for_timeout(10500)
+        xp2 = p.evaluate("window.marvelXpInfo.xp")      # F4: il contatore a schermo è animato (a 500 ms mostrava 70 mentre il valore reale era già 75): si legge la fonte unica dopo il ciclo
         card2 = p.evaluate("window.__st.pub[window.__st.pub.length-1]")
         chk(xp2 != xpdom and card2.get('xp') == xp2, name + ': aggiornamento coerente al cambiamento della Tessera (%s -> %s, card %s)' % (xpdom, xp2, card2.get('xp')))
         # ritiro del consenso su un campo: rimozione effettiva dal cloud
