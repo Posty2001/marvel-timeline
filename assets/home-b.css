@@ -6,11 +6,11 @@ html:not(#rs):not(#rs2) body #homeHub .home-hub-summary { display: contents; }
 html:not(#rs):not(#rs2) body #homeHub .home-hub-inner > * { order: 0 !important; min-width: 0; }
 /* ordine iPhone */
 html:not(#rs):not(#rs2) body #homeHub .home-hub-greeting { grid-row: 1; }
-html:not(#rs):not(#rs2) body #homeHub .m34-next { grid-row: 2; }
-html:not(#rs):not(#rs2) body #homeHub .m34-mis { grid-row: 3; }
-html:not(#rs):not(#rs2) body #homeHub .m34-stats { grid-row: 4; }
-html:not(#rs):not(#rs2) body #homeHub .hb-rtd { grid-row: 5; }
-html:not(#rs):not(#rs2) body #homeHub .home-hub-play { grid-row: 6; }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-play { grid-row: 2; }
+html:not(#rs):not(#rs2) body #homeHub .m34-next { grid-row: 3; }
+html:not(#rs):not(#rs2) body #homeHub .m34-mis { grid-row: 4; }
+html:not(#rs):not(#rs2) body #homeHub .m34-stats { grid-row: 5; }
+html:not(#rs):not(#rs2) body #homeHub .hb-rtd { grid-row: 6; }
 html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-row: 7; }
 /* identità dell'agente */
 .hb-agent { display: flex; align-items: center; gap: .8rem; margin: 0 0 .6rem; }
@@ -53,12 +53,23 @@ html:not(#rs):not(#rs2) body #homeHub .m34-stat > span { color: var(--tva-text-d
 .hb-rtd-tr i.now { outline: 2px solid var(--tva-amber); outline-offset: 1px; }
 .hb-rtd-t { font: 400 .74rem/1.4 var(--tva-font-ui, Inter, sans-serif); color: var(--tva-text-dim); }
 .hb-rtd.hb-done .hb-rtd-n::after { content: " — completata"; color: var(--tva-gold); }
-/* accessi rapidi: Arcade / Rankings con carattere proprio */
+/* accessi prioritari TVA Arcade / TVA Rankings (decisione 15/12): subito sotto l'intestazione dell'agente, prima di «Prossimo titolo»; Quiz Marvel 2.0 è dentro Arcade (nessun pulsante separato) */
 html:not(#rs):not(#rs2) body #homeHub .home-hub-play { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0; }
-html:not(#rs):not(#rs2) body #homeHub .hh-play { position: relative; min-height: 5.6rem; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: .85rem; border-radius: 16px; border: 1px solid var(--tva-line-soft); background: var(--tva-surface-2); color: var(--tva-text); text-align: left; gap: .6rem; }
-html:not(#rs):not(#rs2) body #homeHub #hhPlayArcade { background: linear-gradient(150deg, color-mix(in srgb, var(--tva-bordeaux) 55%, var(--tva-surface-2)), var(--tva-surface-2) 72%); border-color: color-mix(in srgb, var(--tva-bordeaux-bright) 45%, var(--tva-line-soft)); }
-html:not(#rs):not(#rs2) body #homeHub #hhPlayRank { background: linear-gradient(150deg, color-mix(in srgb, var(--tva-amber) 20%, var(--tva-surface-2)), var(--tva-surface-2) 72%); border-color: color-mix(in srgb, var(--tva-amber) 35%, var(--tva-line-soft)); }
-html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-ic { color: var(--tva-gold); }
+html:not(#rs):not(#rs2) body #homeHub .hh-play { position: relative; overflow: hidden; isolation: isolate; min-height: 6.6rem; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: .9rem .85rem; border-radius: 18px; border: 1px solid var(--tva-line); background: var(--tva-surface-2); color: var(--tva-text); text-align: left; gap: .5rem; box-shadow: var(--tva-shadow-1, 0 6px 18px rgba(0,0,0,.28)); transition: transform .18s ease, box-shadow .18s ease; }
+html:not(#rs):not(#rs2) body #homeHub .hh-play::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+html:not(#rs):not(#rs2) body #homeHub .hh-play::after { content: "\203A"; position: absolute; right: .8rem; bottom: .55rem; font: 600 1.5rem/1 var(--tva-font-display, Spectral, serif); color: var(--tva-gold); opacity: .85; }
+/* Arcade: bordeaux con ruota segmentata (richiamo alla Ruota del Multiverso del Quiz) */
+html:not(#rs):not(#rs2) body #homeHub #hhPlayArcade { background: linear-gradient(150deg, color-mix(in srgb, var(--tva-bordeaux) 62%, var(--tva-surface-2)), var(--tva-surface-2) 78%); border-color: color-mix(in srgb, var(--tva-bordeaux-bright) 55%, var(--tva-line-soft)); }
+html:not(#rs):not(#rs2) body #homeHub #hhPlayArcade::before { right: -1.6rem; top: -1.6rem; width: 6.2rem; height: 6.2rem; border-radius: 50%; background: conic-gradient(from 20deg, var(--tva-gold-strong) 0 12%, transparent 12% 25%, var(--tva-gold) 25% 37%, transparent 37% 50%, var(--tva-amber) 50% 62%, transparent 62% 75%, var(--tva-gold-deep) 75% 87%, transparent 87%); opacity: .38; -webkit-mask: radial-gradient(circle, transparent 38%, #000 40% 100%); mask: radial-gradient(circle, transparent 38%, #000 40% 100%); }
+/* Rankings: ambra con podio a tre gradini */
+html:not(#rs):not(#rs2) body #homeHub #hhPlayRank { background: linear-gradient(150deg, color-mix(in srgb, var(--tva-amber) 26%, var(--tva-surface-2)), var(--tva-surface-2) 78%); border-color: color-mix(in srgb, var(--tva-amber) 50%, var(--tva-line-soft)); }
+html:not(#rs):not(#rs2) body #homeHub #hhPlayRank::before { right: .9rem; top: .75rem; width: 3.6rem; height: 3rem; opacity: .5; background: linear-gradient(var(--tva-gold), var(--tva-gold)) 0 100% / 1.1rem 55% no-repeat, linear-gradient(var(--tva-gold-strong), var(--tva-gold-strong)) 50% 100% / 1.1rem 100% no-repeat, linear-gradient(var(--tva-gold-deep), var(--tva-gold-deep)) 100% 100% / 1.1rem 38% no-repeat; border-radius: 3px 3px 0 0; }
+html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-ic { width: 2.6rem; height: 2.6rem; border-radius: 13px; background: color-mix(in srgb, var(--tva-gold) 16%, transparent); border: 1px solid color-mix(in srgb, var(--tva-gold) 35%, transparent); }
+html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-ic svg { width: 1.5rem; height: 1.5rem; }
+html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-tx b { font: 600 1.12rem/1.15 var(--tva-font-display, Spectral, serif); color: var(--tva-text); }
+html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-tx small { font-size: .74rem; color: var(--tva-text-dim); }
+@media (hover: hover) { html:not(#rs):not(#rs2) body #homeHub .hh-play:hover { transform: translateY(-2px); box-shadow: var(--tva-shadow-2, 0 12px 30px rgba(0,0,0,.45)); } }
+html:not(#rs):not(#rs2) body #homeHub .hh-play:focus-visible { outline: 3px solid var(--tva-focus); outline-offset: 2px; }
 html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0; }
 html:not(#rs):not(#rs2) body #homeHub .home-hub-nav .home-hub-btn, html:not(#rs):not(#rs2) body #homeHub .m34-acc { min-height: 2.75rem; border-radius: 14px; background: var(--tva-surface-2); border: 1px solid var(--tva-line-soft); color: var(--tva-text); }
 /* Miss Minutes: maniglia agganciata sopra la barra, non più linguetta sul bordo che copre i contenuti (B3). La posizione scelta dall'utente (trascinamento) resta valida. */
@@ -74,11 +85,19 @@ html:not(#rs):has(#journeyStarted:not(:checked)) #mmFab:not([style*="top"]) { bo
   html:not(#rs):not(#rs2) body #homeHub .m34-next { grid-column: 1 / -1; min-height: 19rem; padding: 1.6rem; }
   html:not(#rs):not(#rs2) body #homeHub .m34-poster { width: 9.5rem; }
   html:not(#rs):not(#rs2) body #homeHub .m34-ntitle { font-size: 2.6rem; }
-  html:not(#rs):not(#rs2) body #homeHub .m34-mis { grid-column: 1; grid-row: 3; }
-  html:not(#rs):not(#rs2) body #homeHub .m34-stats { grid-column: 2; grid-row: 3; align-self: stretch; }
-  html:not(#rs):not(#rs2) body #homeHub .hb-rtd { grid-column: 1 / -1; }
-  html:not(#rs):not(#rs2) body #homeHub .home-hub-play { grid-column: 1 / -1; }
-  html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-play { grid-column: 1 / -1; grid-row: 2; gap: .9rem; }
+  html:not(#rs):not(#rs2) body #homeHub .hh-play { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 7.4rem; padding: 1.1rem 3rem 1.1rem 1.2rem; gap: 1rem; }
+  html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-ic { width: 3.4rem; height: 3.4rem; border-radius: 16px; }
+  html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-ic svg { width: 1.9rem; height: 1.9rem; }
+  html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-tx b { font-size: 1.4rem; }
+  html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-tx small { font-size: .85rem; }
+  html:not(#rs):not(#rs2) body #homeHub .hh-play::after { right: 1.1rem; top: 50%; bottom: auto; transform: translateY(-50%); font-size: 2rem; }
+  html:not(#rs):not(#rs2) body #homeHub #hhPlayArcade::before { right: 1.8rem; top: -1.2rem; width: 8rem; height: 8rem; }
+  html:not(#rs):not(#rs2) body #homeHub #hhPlayRank::before { right: 3.2rem; top: auto; bottom: 0; width: 4.6rem; height: 4rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-mis { grid-column: 1; grid-row: 4; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-stats { grid-column: 2; grid-row: 4; align-self: stretch; }
+  html:not(#rs):not(#rs2) body #homeHub .hb-rtd { grid-column: 1 / -1; grid-row: 5; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-column: 1 / -1; grid-row: 6; grid-template-columns: repeat(4, 1fr); }
 }
 /* iPad orizzontale e desktop: niente doppia navigazione (indice capitoli) nella Home, 12 colonne */
 @media (min-width: 1024px) and (min-height: 600px) {
@@ -87,12 +106,12 @@ html:not(#rs):has(#journeyStarted:not(:checked)) #mmFab:not([style*="top"]) { bo
   html:not(#rs):not(#rs2) body #homeHub { padding-inline: 2rem; }
   html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
   html:not(#rs):not(#rs2) body #homeHub .home-hub-greeting { grid-column: 1 / -1; grid-row: 1; }
-  html:not(#rs):not(#rs2) body #homeHub .m34-next { grid-column: 1 / 9; grid-row: 2 / 5; min-height: 26rem; }
-  html:not(#rs):not(#rs2) body #homeHub .m34-mis { grid-column: 9 / 13; grid-row: 2; }
-  html:not(#rs):not(#rs2) body #homeHub .m34-stats { grid-column: 9 / 13; grid-row: 3; }
-  html:not(#rs):not(#rs2) body #homeHub .hb-rtd { grid-column: 9 / 13; grid-row: 4; align-self: stretch; }
-  html:not(#rs):not(#rs2) body #homeHub .home-hub-play { grid-column: 1 / 9; grid-row: 5; }
-  html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-column: 9 / 13; grid-row: 5; align-self: stretch; grid-template-columns: repeat(4, 1fr); }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-play { grid-column: 1 / -1; grid-row: 2; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-next { grid-column: 1 / 9; grid-row: 3 / 6; min-height: 26rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-mis { grid-column: 9 / 13; grid-row: 3; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-stats { grid-column: 9 / 13; grid-row: 4; }
+  html:not(#rs):not(#rs2) body #homeHub .hb-rtd { grid-column: 9 / 13; grid-row: 5; align-self: stretch; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-column: 1 / -1; grid-row: 6; grid-template-columns: repeat(4, 1fr); }
   html:not(#rs):not(#rs2) body #homeHub .m34-poster { width: 11rem; }
   html:not(#rs):not(#rs2) body #homeHub .m34-ntitle { font-size: 3rem; }
 }
@@ -105,4 +124,4 @@ html:not(#rs):has(#journeyStarted:not(:checked)) #mmFab:not([style*="top"]) { bo
 
 html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); }
 html:not(#rs):not(#rs2) body #homeHub .m34-mis, html:not(#rs):not(#rs2) body #homeHub .m34-stats { align-self: start; }
-@media (min-width: 1024px) and (min-height: 600px) { html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) and (min-height: 600px) { html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-template-columns: repeat(4, 1fr); } }

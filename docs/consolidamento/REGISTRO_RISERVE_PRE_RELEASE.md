@@ -51,3 +51,5 @@ Consegna A approvata come fondazione tecnica con riserve. Palette del DS affinat
 | R-032 | Qualità | Rankings: revisione completa delle 11 viste (non solo palette) e confronto con le anteprime approvate (RES-B2/B3) | A | Consegna E (Confronto Friends: C) |
 | R-033 | Qualità | Obiettivo estetico 9,5/10 non raggiunto (autovalutazione B ≈ 8,8, non autorevole); non abbassato | A | Consegne C–E |
 | R-005/R-023 | Collaudo | Collaudo Apple reale e Friends F4 NON dichiarati superati | A | CP10/CP13 |
+
+| R-034 | Home | Accessi prioritari Arcade/Rankings riordinati in alto (solo CSS, nel branch, non nello ZIP consegnato); da collaudare su iPhone/iPad reali (Chromium emulato) | N | Collaudo B / prossima build |
