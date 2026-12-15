@@ -31,7 +31,7 @@ ck('sw_check: segnala file di precache assenti', any('sw-mancante' in x for x in
 swsrc = open(os.path.join(ROOT, 'sw.js'), encoding='utf8').read()
 ck('sw.js: uguaglianza tva-build == SW_BUILD solo nella shell principale (1 occorrenza)', swsrc.count('m[1] === SW_BUILD') == 1, swsrc.count('m[1] === SW_BUILD'))
 import re as _re
-_shells = ['quiz/index.html'] + ['arcade/' + x + 'index.html' for x in ('', 'who-am-i/', 'time-crisis/', 'draft/', 'escape/')]
+_shells = ['quiz/index.html'] + ['arcade/' + x + 'index.html' for x in ('', 'who-am-i/', 'draft/')]
 ck('Quiz/Arcade: ogni shell precaricata dichiara un meta tva-build', all(_re.search(r'name="tva-build"\s+content="[^"]+"', open(os.path.join(ROOT, f), encoding='utf8').read(8192)) for f in _shells))
 ck('build index.html == SW_BUILD == CACHE_NAME', (lambda a, b, c: a and a == b == c)(*[(_re.search(p, t) or [None, None])[1] for p, t in ((r'name="tva-build"\s+content="([^"]+)"', open(os.path.join(ROOT, 'index.html'), encoding='utf8').read(8192)), (r"SW_BUILD = '([^']+)'", swsrc), (r"marvel-timeline-cache-([0-9a-z-]+)'", swsrc))]))
 # Guardia 29/11: precache immagini operative di Arcade (manifest generato, completo, entro budget, sw.js lo usa in modo non bloccante)

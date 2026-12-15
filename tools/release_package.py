@@ -158,7 +158,7 @@ def essential_files(pkg_dir):
     need = ['index.html', 'sw.js', 'tessera2/tessera2.js', 'tessera2/core.js', 'tessera2/pubread.js', 'tessera2/scene5.js', 'tessera2/tessera2.css', 'tessera2/data/regole.json', 'atlante2/a3.js', 'atlante2/a4.js', 'atlante2/a5.js',
             'atlante2/data/index.json', 'atlante2/data/nexus/g.json', 'atlante2/data/db/stub.json', 'atlante2/data/db/rel.json', 'miss-minutes/index.html', 'miss-minutes/app.js', 'miss-minutes/engine.js',
             'miss-minutes/knowledge/core.json', 'miss-minutes/eval/domande.json', 'assets/episodes/index.json', 'assets/avatars/agente.webp', 'quiz/index.html', 'arcade/index.html', 'arcade/who-am-i/index.html',
-            'arcade/time-crisis/index.html', 'arcade/draft/index.html', 'arcade/escape/index.html', 'arcade/shared/arcade-nav.js']
+            'arcade/draft/index.html', 'arcade/hub-b.css', 'arcade/shared/arcade-nav.js']
     return ['file essenziale assente: ' + f for f in need if not os.path.exists(os.path.join(pkg_dir, f))]
 
 
@@ -222,7 +222,7 @@ def crawl(base, p):
     for sec in ('Carriera', 'Atelier', 'Collezione', 'Identit'):
         step('tessera-' + sec, lambda s=sec: pg.evaluate("s=>{const b=[...document.querySelectorAll('button,[role=tab],[data-sec]')].find(x=>new RegExp(s,'i').test(x.textContent));b&&b.click()}", s), 1500)
     step('miss-minutes', lambda: pg.evaluate("()=>window.tvaMissMinutesHost&&window.tvaMissMinutesHost.show()"), 2500)
-    for sub in ('quiz/', 'arcade/', 'arcade/who-am-i/', 'arcade/time-crisis/', 'arcade/draft/', 'arcade/escape/'):
+    for sub in ('quiz/', 'arcade/', 'arcade/who-am-i/', 'arcade/draft/'):   # D-ARC-1: Time Crisis/Escape fuori distribuzione
         step(sub, lambda s=sub: pg.goto(base + s), 2200)
     ctx.browser.close()
     return st, perr, fails
@@ -254,14 +254,14 @@ def offline_check(base, p):
     b.close(); return out
 
 
-COLD_PAGES = ['quiz/', 'quiz/index.html', 'arcade/', 'arcade/who-am-i/', 'arcade/time-crisis/', 'arcade/draft/', 'arcade/escape/']
+COLD_PAGES = ['quiz/', 'quiz/index.html', 'arcade/', 'arcade/who-am-i/', 'arcade/draft/']   # D-ARC-1
 
 
 def arcade_needed(root):
     """Risorse grafiche necessarie al gameplay di Arcade, ricavate dalle pagine e dal manifest dei ritratti (non da un elenco a mano)."""
     need = set(); missing = set()
-    pages = [os.path.join(root, 'arcade', 'index.html')] + [os.path.join(root, 'arcade', g, 'index.html') for g in ('who-am-i', 'time-crisis', 'draft', 'escape')]
-    rx_a = re.compile(r'assets/((?:who_am_i_identikit|who_am_i_reveal_cards|draft_identity_cards|escape_scenes|draft_portraits)/[\w.-]+\.(?:webp|svg|png|jpe?g)|who_am_i_hub\.webp)')
+    pages = [os.path.join(root, 'arcade', 'index.html')] + [os.path.join(root, 'arcade', g, 'index.html') for g in ('who-am-i', 'draft')]
+    rx_a = re.compile(r'assets/((?:who_am_i_identikit|who_am_i_reveal_cards|draft_identity_cards|draft_portraits)/[\w.-]+\.(?:webp|svg|png|jpe?g)|who_am_i_hub\.webp)')
     for pg in pages:
         if os.path.exists(pg):
             for m in rx_a.finditer(open(pg, encoding='utf8').read()): need.add('arcade/assets/' + m.group(1))

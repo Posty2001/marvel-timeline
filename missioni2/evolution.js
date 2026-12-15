@@ -28,7 +28,7 @@
       sig: [[R('quiz', 1), R('mon', 1)], [R('quiz', 5), R('mon', 3)], [R('quiz', 12), R('mon', 5)]],
       titolo: { id: 'titolo-evo-analista', n: 'Analista Certificato' } },
     { id: 'agente', n: 'Agente sul Campo', sez: 'Arcade', col: '#ff5c5f', emb: 63, xp: [0, 0, 0],
-      sig: [[R('arc', 1), R('gio', 1)], [R('arc', 3), R('gio', 3)], [R('arc', 5), R('gio', 4)]],
+      sig: [[R('arc', 1), R('gio', 1)], [R('arc', 3), R('gio', 2)], [R('arc', 5), R('gio', 3)]],   /* B4 (D-ARC-1 + CP0.1 n.1): 1/2/3 giochi DIVERSI, Quiz Marvel 2.0 incluso; completamenti invariati; i sigilli già ottenuti non si revocano */
       titolo: { id: 'titolo-evo-agente', n: 'Agente Certificato' } }
   ];
   var SEAL_NAME = ['Provvisorio', 'Autorizzato', 'Certificato'];
@@ -76,7 +76,7 @@
       tit: num(ev.tit), sag: num(ev.sag), nota: num(ev.nota), note: num(ev.nota), voto: num(ev.voto), ep: num(ev.ep), dos: num(ev.dos), uni: num(ev.uni), rel: num(ev.rel),
       quiz: countPrefix(st, 'evq:'), mon: countPrefix(st, 'evm:'), arc: countPrefix(st, 'eva:'), gest: countPrefix(st, 'evg:'), att: activeDays(st)
     };
-    var g = {}; Object.keys(st.cons).forEach(function (k) { if (k.indexOf('eva:') === 0) g[k.split(':')[1]] = 1; }); c.gio = Object.keys(g).length;
+    var g = {}; Object.keys(st.cons).forEach(function (k) { if (k.indexOf('eva:') === 0) g[k.split(':')[1]] = 1; }); if (c.quiz > 0) g.quiz = 1; c.gio = Object.keys(g).length;   /* B4: il Quiz Marvel conta come gioco diverso (segnale evq:); i giochi storici già registrati restano contati */
     var cd = 0; CAMP_IDS.forEach(function (id) { if (own(st.ric, 'camp-' + id)) cd++; }); c.camp = cd;
     c.sigilli = sealsDone(st); c.stag = stagFatte(st);
     var m2 = 0; VOLUME.forEach(function (m) { if (c[m.c] >= m.st[1]) m2++; }); c.mand2 = m2;

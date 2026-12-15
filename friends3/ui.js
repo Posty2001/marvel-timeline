@@ -169,7 +169,7 @@ function go(screen, push) { if (push !== false && S.screen && S.screen !== 'boot
 function back() { S.screen = S.stack.pop() || 'insieme'; S.err = ''; S.info = ''; render(true); }
 function home() { S.stack = []; S.screen = rootFor(); S.err = ''; render(true); }
 function rootFor() { if (!S.user) return 'auth'; if (!S.user.verified) return 'verify'; return 'insieme'; }
-function theme(t) { S.store.theme = t; saveStore(); root.setAttribute('data-t', t); if (W.tvaF3ChatUI) W.tvaF3ChatUI.theme(t); else { try { var b = JSON.parse(lsGet('marvel-ultimate-timeline-friends3-bk-v1') || 'null') || { v: 1, th: t, nt: [], ar: [] }; b.th = t; lsSet('marvel-ultimate-timeline-friends3-bk-v1', JSON.stringify(b)); } catch (e) {} } render(); }
+function theme(t) { if (W.tvaDS && W.tvaDS.theme) W.tvaDS.theme.set(t); S.store.theme = t; saveStore(); root.setAttribute('data-t', t); if (W.tvaF3ChatUI) W.tvaF3ChatUI.theme(t); else { try { var b = JSON.parse(lsGet('marvel-ultimate-timeline-friends3-bk-v1') || 'null') || { v: 1, th: t, nt: [], ar: [] }; b.th = t; lsSet('marvel-ultimate-timeline-friends3-bk-v1', JSON.stringify(b)); } catch (e) {} } render(); }
 function run(fn, okMsg) {
   if (S.busy) return Promise.resolve(); S.busy = true; S.err = ''; S.info = ''; render();
   return Promise.resolve().then(fn).then(function (r) { S.busy = false; if (okMsg) S.info = okMsg; render(); return r; }, function (e) { S.busy = false; S.err = C.errText(e); if (e && e.code === 'f3/timeout') S.err = 'Nessuna conferma dal server. Controlla lo stato qui sotto prima di riprovare.'; render(); });
@@ -618,7 +618,7 @@ function ensureRoot() {
   root.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !root.querySelector('.f3dlg')) close(); });
 }
 function open() {
-  ensureRoot(); S = S || newState(); root.setAttribute('data-t', S.store.theme); root.hidden = false; mounted = true; clearTimeout(S.idleT); wakeData();
+  ensureRoot(); S = S || newState(); if (W.tvaDS && W.tvaDS.theme) S.store.theme = W.tvaDS.theme.get(); root.setAttribute('data-t', S.store.theme); root.hidden = false; mounted = true; clearTimeout(S.idleT); wakeData();
   lastFocus = D.activeElement; D.documentElement.style.overflow = 'hidden'; D.documentElement.classList.add('f3-open');
   W.addEventListener('online', onNet); W.addEventListener('offline', onNet); W.addEventListener('tva-f3-conn', onNet);
   ensureTessera(); render(true); ensureChat().then(function (ok) { if (ok && S && S.user && S.user.verified) { W.tvaF3ChatUI.onNexus(); badges(); } });

@@ -70,7 +70,7 @@ with sync_playwright() as pw:
     reg = p.evaluate("navigator.serviceWorker && navigator.serviceWorker.getRegistration().then(r=>!!r)")
     p.click('journeyStartBtn' if False else '#journeyStartBtn') if p.query_selector('#journeyStartBtn') and p.evaluate("!journeyStarted.checked") else None
     p.wait_for_timeout(1500)
-    if p.query_selector('text=Inizia la timeline'): p.get_by_text('Inizia la timeline').click(); p.wait_for_timeout(2000)
+    if p.get_by_text('Inizia la timeline').first.is_visible(): p.get_by_text('Inizia la timeline').click(); p.wait_for_timeout(2000)   # B3: l'utente già registrato salta la registrazione (pulsante presente ma nascosto)
     chk(p.evaluate("!homeHubExited.checked"), 'SW: Home reale (hub non uscito)')
     p.click('#appTabFriends'); i = wait_open(p); chk(visible(i), 'Service Worker attivo (registrato=%s): Friends VISIBILE %s' % (reg, i)); c.close()
 print('f13: %d ok, %d fail' % (ok, fail)); sys.exit(1 if fail else 0)

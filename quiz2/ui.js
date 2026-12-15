@@ -7,8 +7,8 @@
   var KEY = 'tva-quiz-theme', X = null, I = root.tvaQuizIcons, mq = null;
   /* Final Device Polish — DECISIONE DEFINITIVA: la prima apertura è SCURA, indipendentemente dal tema del dispositivo. Una scelta esplicita (auto|light|dark) già salvata non viene mai
      cancellata né riscritta; un valore assente o non valido vale «dark» ma NON viene scritto (così «nessuna scelta» resta distinguibile da «Automatico scelto»). */
-  function lsGet() { try { var v = root.localStorage.getItem(KEY); return v === 'auto' || v === 'light' || v === 'dark' ? v : 'dark'; } catch (e) { return 'dark'; } }
-  function lsSet(v) { try { root.localStorage.setItem(KEY, v); } catch (e) { } }
+  function lsGet() { try { var d = root.localStorage.getItem('tva-ds-theme'); var v = (d === 'auto' || d === 'light' || d === 'dark') ? d : root.localStorage.getItem(KEY); return v === 'auto' || v === 'light' || v === 'dark' ? v : 'dark'; } catch (e) { return 'dark'; } }
+  function lsSet(v) { try { root.localStorage.setItem(KEY, v); root.localStorage.setItem('tva-ds-theme', v); } catch (e) { } }
   function resolved(pref) { return pref === 'light' || pref === 'dark' ? pref : (root.matchMedia && root.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
   function applyTheme(pref) {
     var r = resolved(pref || lsGet()), d = document.documentElement;

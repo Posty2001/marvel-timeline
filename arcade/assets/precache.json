@@ -222,20 +222,7 @@
   "./arcade/assets/draft_identity_cards/war-machine.webp",
   "./arcade/assets/draft_identity_cards/wasp.webp",
   "./arcade/assets/draft_identity_cards/wolverine.webp",
-  "./arcade/assets/escape_scenes/santuario_biblioteca-arcana.webp",
-  "./arcade/assets/escape_scenes/santuario_camera-dei-sigilli.webp",
-  "./arcade/assets/escape_scenes/santuario_ingresso.webp",
-  "./arcade/assets/escape_scenes/santuario_portale.webp",
-  "./arcade/assets/escape_scenes/simbionte_camera-organica.webp",
-  "./arcade/assets/escape_scenes/simbionte_contenimento.webp",
-  "./arcade/assets/escape_scenes/simbionte_ricerca.webp",
-  "./arcade/assets/escape_scenes/simbionte_trasmettitore.webp",
-  "./arcade/assets/escape_scenes/simbionte_tunnel-contaminato.webp",
-  "./arcade/assets/escape_scenes/ultron_accesso.webp",
-  "./arcade/assets/escape_scenes/ultron_archivio.webp",
-  "./arcade/assets/escape_scenes/ultron_laboratorio.webp",
-  "./arcade/assets/escape_scenes/ultron_nucleo-di-sicurezza.webp",
   "./arcade/assets/who_am_i_hub.webp"
  ],
- "bytes": 3719048
+ "bytes": 1753320
 }

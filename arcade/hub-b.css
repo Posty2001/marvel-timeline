@@ -1,0 +1,61 @@
+/* Consegna B (B4) — hub TVA Arcade: tre archivi con identità distinte. Solo presentazione: link, ID dei pannelli di progressi/backup e script condivisi invariati.
+   Token: ../assets/tva-tokens.css (tema unico). Specificità alzata (html:not(#rs)) per prevalere sulle regole inline storiche. */
+html:not(#rs) body { background: radial-gradient(120% 55% at 50% -12%, color-mix(in srgb, var(--tva-bordeaux) 30%, transparent), transparent 62%), var(--tva-bg); color: var(--tva-text); font-family: var(--tva-font-ui, Inter, system-ui, sans-serif); }
+html:not(#rs) body header .brand { color: var(--tva-gold); }
+html:not(#rs) body header .status { color: var(--tva-text-dim); border-color: var(--tva-line); }
+html:not(#rs) body #arcade-to-app { color: var(--tva-text) !important; border-color: var(--tva-gold-deep) !important; background: var(--tva-surface-1); }
+html:not(#rs) body .ab-title { font: 600 clamp(2rem, 6vw, 3.4rem)/1.05 var(--tva-font-display, Spectral, serif); letter-spacing: -.01em; margin: 0 0 .4rem; color: var(--tva-text); }
+html:not(#rs) body .ab-lead { max-width: 38rem; color: var(--tva-text-dim); line-height: 1.5; margin: 0 0 1.4rem; font-size: .95rem; }
+html:not(#rs) body #tva-resume { background: var(--tva-surface-1) !important; border-color: var(--tva-line) !important; }
+html:not(#rs) body #tva-resume small { color: var(--tva-text-dim) !important; }
+html:not(#rs) body #tva-resume a { color: var(--tva-gold) !important; }
+/* tre schede */
+html:not(#rs) body .ab-games { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: .9rem; overflow: visible; padding: 0; margin: 0 0 1.2rem; scroll-snap-type: none; }
+.ab-g { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 15.5rem; padding: 1.1rem; border-radius: 22px; overflow: hidden; isolation: isolate; border: 1px solid var(--ab-line); background: var(--ab-bg); color: #f6efe3; transition: transform .2s, border-color .2s; }
+.ab-g:hover, .ab-g:focus-visible { transform: translateY(-3px); border-color: var(--ab-acc); outline: none; }
+.ab-g:focus-visible { box-shadow: 0 0 0 3px var(--tva-focus); }
+.ab-art { position: absolute; inset: 0; z-index: -2; }
+.ab-g::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 22%, rgba(8,6,6,.55) 62%, rgba(8,6,6,.9) 100%); }
+.ab-tags { font: 600 .66rem/1.2 var(--tva-font-mono, 'IBM Plex Mono', monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--ab-acc); margin: 0 0 .35rem; }
+.ab-name { font: 600 clamp(1.7rem, 4.4vw, 2.2rem)/1.05 var(--tva-font-display, Spectral, serif); margin: 0; }
+.ab-desc { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; color: #e6dccb; max-width: 24rem; }
+.ab-go { margin-top: .8rem; display: inline-flex; align-items: center; align-self: flex-start; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; background: var(--ab-acc); color: #1a1208; font-weight: 700; font-size: .85rem; }
+/* 1 Quiz: conoscenza — ruota segmentata, bordeaux e oro */
+.ab-quiz { --ab-acc: #e0b66a; --ab-line: color-mix(in srgb, #e0b66a 40%, #2a1214); --ab-bg: linear-gradient(150deg, #3a1319, #130b0e 70%); }
+.ab-quiz .ab-art svg { position: absolute; right: -4.5rem; top: -3.2rem; width: 17rem; height: 17rem; animation: ab-spin 90s linear infinite; }
+/* 2 Who Am I?: mistero — fascicolo e silhouette (immagine già approvata) */
+.ab-who { --ab-acc: #f0b34c; --ab-line: color-mix(in srgb, #4cc3d9 35%, #1b1608); --ab-bg: #0d1418; }
+.ab-who .ab-art { background: url("assets/who_am_i_hub.webp") center 22% / cover no-repeat; }
+.ab-who .ab-stamp { position: absolute; top: .9rem; right: .9rem; padding: .25rem .6rem; border: 1.5px solid #f0b34c; border-radius: 4px; transform: rotate(6deg); font: 700 .62rem/1 var(--tva-font-mono, monospace); letter-spacing: .2em; color: #f0b34c; background: rgba(10,8,4,.55); }
+/* 3 Draft: strategia — ventaglio di carte (ritratti già approvati) */
+.ab-draft { --ab-acc: #b98bff; --ab-line: color-mix(in srgb, #b98bff 38%, #150f24); --ab-bg: linear-gradient(160deg, #1d1236, #0c0b17 72%); }
+.ab-draft .ab-art .c { position: absolute; width: 6.3rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 10px 24px rgba(0,0,0,.55); top: 1.1rem; }
+.ab-draft .ab-art .c1 { right: 8.2rem; transform: rotate(-13deg); }
+.ab-draft .ab-art .c2 { right: 4.2rem; transform: rotate(-2deg); top: .6rem; }
+.ab-draft .ab-art .c3 { right: .4rem; transform: rotate(10deg); }
+@keyframes ab-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ab-quiz .ab-art svg { animation: none; } .ab-g { transition: none; } }
+@media (min-width: 640px) {
+  html:not(#rs) body .ab-games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab-quiz { grid-column: 1 / -1; min-height: 17rem; }
+  .ab-quiz .ab-art svg { width: 24rem; height: 24rem; right: -3rem; top: -5rem; }
+  .ab-draft .ab-art .c { width: 8rem; }
+  .ab-draft .ab-art .c1 { right: 10rem; } .ab-draft .ab-art .c2 { right: 5.2rem; } .ab-draft .ab-art .c3 { right: .5rem; }
+}
+@media (min-width: 1024px) {
+  html:not(#rs) body .ab-games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  .ab-quiz { grid-column: auto; }
+  .ab-g { min-height: 25rem; padding: 1.5rem; }
+  .ab-quiz .ab-art svg { width: 21rem; height: 21rem; right: -5rem; top: -2rem; }
+  .ab-draft .ab-art .c { width: 7rem; }
+  .ab-draft .ab-art .c1 { right: 8.6rem; } .ab-draft .ab-art .c2 { right: 4.4rem; } .ab-draft .ab-art .c3 { right: .4rem; }
+}
+/* pannelli storici (progressi, backup): stessi ID e funzioni, ricolorati con i token */
+html:not(#rs) body .progress-panel, html:not(#rs) body .sec2, html:not(#rs) body .backup-panel { background: var(--tva-surface-1); border-color: var(--tva-line); color: var(--tva-text); }
+html:not(#rs) body .progress-tile { background: var(--tva-surface-2); }
+html:not(#rs) body .progress-tile span, html:not(#rs) body .sec2 > summary { color: var(--tva-gold); }
+html:not(#rs) body .progress-explain, html:not(#rs) body .progress-notice, html:not(#rs) body .progress-tile small, html:not(#rs) body .backup-panel p, html:not(#rs) body footer, html:not(#rs) body .sub { color: var(--tva-text-dim); }
+html:not(#rs) body .progress-head button, html:not(#rs) body .backup-actions button, html:not(#rs) body .backup-import { background: var(--tva-surface-3); border-color: var(--tva-gold-deep); color: var(--tva-text); }
+html:not(#rs) body .ab-hist { font-size: .68rem; color: var(--tva-text-dim); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--tva-focus); outline-offset: 3px; }
+.ab-who::after, .ab-draft::after { background: linear-gradient(180deg, transparent 14%, rgba(8,6,6,.72) 52%, rgba(8,6,6,.94) 100%); }

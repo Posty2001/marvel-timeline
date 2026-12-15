@@ -1,0 +1,106 @@
+/* Consegna B — Home «Centrale operativa TVA». Solo presentazione additiva sopra il markup esistente (id, JS e dati invariati).
+   Layout dedicati: iPhone <640 · iPad verticale 640–1023 · iPad orizzontale 1024–1279 · desktop ≥1280. Token: assets/tva-tokens.css. */
+html:not(#rs):not(#rs2) body #homeHub { background: radial-gradient(110% 50% at 50% -10%, color-mix(in srgb, var(--tva-bordeaux) 34%, transparent), transparent 62%), var(--tva-bg); color: var(--tva-text); }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tva-sp-3, .75rem); width: 100%; max-width: 430px; margin-inline: auto; padding-top: calc(1rem + var(--sat, 0px)); align-content: start; }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-summary { display: contents; }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-inner > * { order: 0 !important; min-width: 0; }
+/* ordine iPhone */
+html:not(#rs):not(#rs2) body #homeHub .home-hub-greeting { grid-row: 1; }
+html:not(#rs):not(#rs2) body #homeHub .m34-next { grid-row: 2; }
+html:not(#rs):not(#rs2) body #homeHub .m34-mis { grid-row: 3; }
+html:not(#rs):not(#rs2) body #homeHub .m34-stats { grid-row: 4; }
+html:not(#rs):not(#rs2) body #homeHub .hb-rtd { grid-row: 5; }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-play { grid-row: 6; }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-row: 7; }
+/* identità dell'agente */
+.hb-agent { display: flex; align-items: center; gap: .8rem; margin: 0 0 .6rem; }
+.hb-av { flex: 0 0 auto; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; font: 700 1.1rem/1 var(--tva-font-display, Spectral, serif); color: var(--tva-on-gold); background: linear-gradient(140deg, var(--tva-gold-strong), var(--tva-gold-deep)); box-shadow: 0 0 0 2px var(--tva-bg), 0 0 0 3px var(--tva-gold-deep); }
+.hb-ag-t { min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.hb-ag-n { font: 600 1.35rem/1.1 var(--tva-font-display, Spectral, serif); color: var(--tva-text); overflow-wrap: anywhere; }
+.hb-ag-m { font: 500 .66rem/1.3 var(--tva-font-mono, 'IBM Plex Mono', monospace); letter-spacing: .12em; text-transform: uppercase; color: var(--tva-text-dim); }
+.hb-ag-q { font: italic 400 .82rem/1.3 var(--tva-font-display, Spectral, serif); color: var(--tva-gold); overflow-wrap: anywhere; }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-hello { display: none; }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-pct-line { font-size: .78rem; color: var(--tva-text-dim); }
+/* hero prossimo titolo */
+html:not(#rs):not(#rs2) body #homeHub .m34-next { position: relative; overflow: hidden; isolation: isolate; min-height: 15rem; padding: 1.1rem; gap: 1rem; align-items: flex-end; border-radius: 22px; border: 1px solid var(--tva-line); background: var(--tva-surface-1); }
+html:not(#rs):not(#rs2) body #homeHub .m34-next::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--hb-bd, none) center 22% / cover no-repeat; filter: blur(18px) saturate(1.1); transform: scale(1.25); opacity: .55; }
+html:not(#rs):not(#rs2) body #homeHub .m34-next::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--tva-bg) 10%, transparent) 0%, color-mix(in srgb, var(--tva-bg) 82%, transparent) 70%, var(--tva-bg) 130%), radial-gradient(70% 90% at 90% 0%, color-mix(in srgb, var(--tva-bordeaux) 40%, transparent), transparent 70%); }
+html:not(#rs):not(#rs2) body #homeHub .m34-poster { width: 6.2rem; border-radius: 10px; border: 1px solid var(--tva-gold-deep); box-shadow: var(--tva-shadow-2, 0 12px 30px rgba(0,0,0,.5)); }
+html:not(#rs):not(#rs2) body #homeHub .m34-ntitle { font: 600 clamp(1.7rem, 7vw, 2.4rem)/1.05 var(--tva-font-display, Spectral, serif); -webkit-line-clamp: 3; color: var(--tva-text); }
+html:not(#rs):not(#rs2) body #homeHub .m34-eyebrow { color: var(--tva-gold); }
+html:not(#rs):not(#rs2) body #homeHub .m34-nmeta { font-size: .8rem; color: var(--tva-text-dim); }
+html:not(#rs):not(#rs2) body #homeHub .m34-cta { min-height: 2.75rem; padding: 0 1.4rem; background: var(--tva-gold); color: var(--tva-on-gold); font-weight: 700; }
+/* pannelli */
+html:not(#rs):not(#rs2) body #homeHub .m34-mis, html:not(#rs):not(#rs2) body #homeHub .m34-stats, html:not(#rs):not(#rs2) body #homeHub .hb-rtd { border-radius: 18px; border: 1px solid var(--tva-line-soft); background: var(--tva-surface-1); }
+html:not(#rs):not(#rs2) body #homeHub .m34-mis { padding: 1rem; gap: .5rem; }
+html:not(#rs):not(#rs2) body #homeHub .m34-mname { font: 600 1.1rem/1.25 var(--tva-font-display, Spectral, serif); color: var(--tva-text); }
+html:not(#rs):not(#rs2) body #homeHub .m34-mbar { height: 6px; background: var(--tva-surface-3); }
+html:not(#rs):not(#rs2) body #homeHub .m34-mbar i { background: linear-gradient(90deg, var(--tva-gold-deep), var(--tva-gold)); }
+html:not(#rs):not(#rs2) body #homeHub .m34-mgo { min-height: 2.75rem; border-color: var(--tva-gold-deep); color: var(--tva-gold); }
+html:not(#rs):not(#rs2) body #homeHub .m34-stats { background: var(--tva-surface-1); }
+html:not(#rs):not(#rs2) body #homeHub .m34-stat b { font: 600 1.4rem/1.1 var(--tva-font-display, Spectral, serif); color: var(--tva-text); }
+html:not(#rs):not(#rs2) body #homeHub .m34-stat > span { color: var(--tva-text-dim); font-size: .6rem; }
+/* Road to Doomsday */
+.hb-rtd { padding: 1rem; display: flex; flex-direction: column; gap: .55rem; text-align: left; cursor: pointer; font: inherit; color: inherit; width: 100%; }
+.hb-rtd:focus-visible { outline: 2px solid var(--tva-focus); outline-offset: 2px; }
+.hb-rtd-h { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.hb-rtd-k { font: 700 .62rem/1.2 var(--tva-font-mono, 'IBM Plex Mono', monospace); letter-spacing: .16em; text-transform: uppercase; color: var(--tva-gold); }
+.hb-rtd-f { font: 500 .78rem/1 var(--tva-font-mono, 'IBM Plex Mono', monospace); color: var(--tva-text-dim); }
+.hb-rtd-n { font: 600 1.05rem/1.25 var(--tva-font-display, Spectral, serif); color: var(--tva-text); overflow-wrap: anywhere; }
+.hb-rtd-tr { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; margin-top: .2rem; }
+.hb-rtd-tr i { height: 1.4rem; border-radius: 4px; background: var(--tva-surface-3); border: 1px solid var(--tva-line-soft); }
+.hb-rtd-tr i.on { background: linear-gradient(180deg, var(--tva-gold), var(--tva-gold-deep)); border-color: var(--tva-gold-strong); }
+.hb-rtd-tr i.now { outline: 2px solid var(--tva-amber); outline-offset: 1px; }
+.hb-rtd-t { font: 400 .74rem/1.4 var(--tva-font-ui, Inter, sans-serif); color: var(--tva-text-dim); }
+.hb-rtd.hb-done .hb-rtd-n::after { content: " — completata"; color: var(--tva-gold); }
+/* accessi rapidi: Arcade / Rankings con carattere proprio */
+html:not(#rs):not(#rs2) body #homeHub .home-hub-play { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0; }
+html:not(#rs):not(#rs2) body #homeHub .hh-play { position: relative; min-height: 5.6rem; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: .85rem; border-radius: 16px; border: 1px solid var(--tva-line-soft); background: var(--tva-surface-2); color: var(--tva-text); text-align: left; gap: .6rem; }
+html:not(#rs):not(#rs2) body #homeHub #hhPlayArcade { background: linear-gradient(150deg, color-mix(in srgb, var(--tva-bordeaux) 55%, var(--tva-surface-2)), var(--tva-surface-2) 72%); border-color: color-mix(in srgb, var(--tva-bordeaux-bright) 45%, var(--tva-line-soft)); }
+html:not(#rs):not(#rs2) body #homeHub #hhPlayRank { background: linear-gradient(150deg, color-mix(in srgb, var(--tva-amber) 20%, var(--tva-surface-2)), var(--tva-surface-2) 72%); border-color: color-mix(in srgb, var(--tva-amber) 35%, var(--tva-line-soft)); }
+html:not(#rs):not(#rs2) body #homeHub .hh-play .hh-ic { color: var(--tva-gold); }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0; }
+html:not(#rs):not(#rs2) body #homeHub .home-hub-nav .home-hub-btn, html:not(#rs):not(#rs2) body #homeHub .m34-acc { min-height: 2.75rem; border-radius: 14px; background: var(--tva-surface-2); border: 1px solid var(--tva-line-soft); color: var(--tva-text); }
+/* Miss Minutes: maniglia agganciata sopra la barra, non più linguetta sul bordo che copre i contenuti (B3). La posizione scelta dall'utente (trascinamento) resta valida. */
+html:not(#rs) #mmFab { right: max(.75rem, env(safe-area-inset-right, 0px)); top: auto; bottom: calc(var(--tabbar-h, 4.4rem) + .9rem + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; border-radius: 14px; border: 2px solid var(--tva-gold-deep, #a98b58); padding: 3px; opacity: 1; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+html:not(#rs) #mmFab[style*="top"] { bottom: auto; }
+/* iPad verticale */
+@media (min-width: 640px) and (min-height: 600px) {
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { max-width: 1240px; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-greeting { grid-column: 1 / -1; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-next { grid-column: 1 / -1; min-height: 19rem; padding: 1.6rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-poster { width: 9.5rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-ntitle { font-size: 2.6rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-mis { grid-column: 1; grid-row: 3; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-stats { grid-column: 2; grid-row: 3; align-self: stretch; }
+  html:not(#rs):not(#rs2) body #homeHub .hb-rtd { grid-column: 1 / -1; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-play { grid-column: 1 / -1; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+}
+/* iPad orizzontale e desktop: niente doppia navigazione (indice capitoli) nella Home, 12 colonne */
+@media (min-width: 1024px) and (min-height: 600px) {
+  html:has(#journeyStarted:checked):has(#homeHubExited:not(:checked)) .sidebar { display: none !important; }
+  html:has(#journeyStarted:checked):has(#homeHubExited:not(:checked)) body { padding-left: 0 !important; }
+  html:not(#rs):not(#rs2) body #homeHub { padding-inline: 2rem; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-greeting { grid-column: 1 / -1; grid-row: 1; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-next { grid-column: 1 / 9; grid-row: 2 / 5; min-height: 26rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-mis { grid-column: 9 / 13; grid-row: 2; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-stats { grid-column: 9 / 13; grid-row: 3; }
+  html:not(#rs):not(#rs2) body #homeHub .hb-rtd { grid-column: 9 / 13; grid-row: 4; align-self: stretch; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-play { grid-column: 1 / 9; grid-row: 5; }
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-column: 9 / 13; grid-row: 5; align-self: stretch; grid-template-columns: repeat(4, 1fr); }
+  html:not(#rs):not(#rs2) body #homeHub .m34-poster { width: 11rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-ntitle { font-size: 3rem; }
+}
+@media (min-width: 1280px) and (min-height: 600px) {
+  html:not(#rs):not(#rs2) body #homeHub { padding-inline: 3rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-next { min-height: 24rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-ntitle { font-size: 3.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { html:not(#rs):not(#rs2) body #homeHub .m34-next::before { filter: none; } }
+
+html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); }
+html:not(#rs):not(#rs2) body #homeHub .m34-mis, html:not(#rs):not(#rs2) body #homeHub .m34-stats { align-self: start; }
+@media (min-width: 1024px) and (min-height: 600px) { html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-template-columns: 1fr 1fr; } }

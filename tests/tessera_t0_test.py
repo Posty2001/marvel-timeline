@@ -302,8 +302,22 @@ try:
         t = _re.sub(r"var _ca2e = function\(v\).*?\n        utInfoPanel\.innerHTML = '<strong>' \+ _ca2e\(label\) \+ '</strong><p class=\"mg-info-conn-title\">' \+ _ca2e\(ref\)", "utInfoPanel.innerHTML = '<strong>' + label + '</strong><p class=\"mg-info-conn-title\">' + ref", t, count=1)
         return t
     ok('G8 index.html: le uniche differenze ammesse da Consegna A (SDK locali+SRI, CSP, DS, 2 escaping)', carev(ni).count('tva-ds.js') == 0 and carev(ni).count('_ca2e') == 0 and carev(ni).count('CA2:') == 0 and carev(ni).count('vendor/firebase/10.13.0/firebase-app-compat.js') == 0 and "script-src 'self' 'unsafe-inline' https://www.gstatic.com;" in carev(ni))
-    def fuori13(t): return fuori(f13rev(carev(t)))
-    ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche F1.3 dichiarate in G6)', fuori(oi) == fuori13(ni))
+    # Consegna B (15/12/2026): ammesse SOLO queste modifiche al guscio — tema unico pre-paint e relativo selettore, collegamento dei fogli/script della Home e di Rankings, onboarding unico, etichetta Arcade (3 giochi).
+    def cbrev(t):
+        t = _re.sub(r'<script id="rs-early">.*?</script>', '<script id="rs-early">try{var __v=localStorage.getItem("marvel-skin-v2-dark");if(__v!=="0")document.documentElement.classList.add("marvel-dark-mode");}catch(e){document.documentElement.classList.add("marvel-dark-mode");}</script>', t, count=1, flags=_re.S)
+        for ln in ('<link rel="stylesheet" href="assets/home-b.css">\n', '<link rel="stylesheet" href="assets/rankings-b.css">\n', '<script src="assets/home-b.js" defer></script>\n'): t = t.replace(ln, '')
+        t = t.replace('Quiz e 2 giochi', 'Quiz e 4 giochi')
+        t = _re.sub(r'^.*id="dsThemeSeg".*\n', '', t, count=1, flags=_re.M)
+        t = _re.sub(r'<script id="ds-theme-ui">.*?</script>\n?', '', t, count=1, flags=_re.S)
+        t = _re.sub(r"  /\* B3: onboarding unico\..*?    return false;\n  \}\n", '', t, count=1, flags=_re.S)
+        t = _re.sub(r"      if \(utenteGiaRegistrato\(\)\) \{.*?        return;\n      \}\n", '', t, count=1, flags=_re.S)
+        t = t.replace("        try { localStorage.setItem('tva-onb-v1', '1'); } catch (eF1) {}\n", '')
+        t = t.replace("      var __dsRes = (window.tvaDS && window.tvaDS.theme) ? window.tvaDS.theme.resolved() : null; /* B1: il tema unico prevale sulle chiavi storiche */\n      if ((__dsRes ? __dsRes === 'dark' : (savedV2 === null ? true : savedV2 === '1')) && darkModeToggleEl) darkModeToggleEl.checked = true;", "      if ((savedV2 === null ? true : savedV2 === '1') && darkModeToggleEl) darkModeToggleEl.checked = true;")
+        t = _re.sub(r"        if \(window\.tvaDS && window\.tvaDS\.theme\) \{ window\.tvaDS\.theme\.set\(darkModeToggleEl\.checked \? 'dark' : 'light'\); return; \}\n", '', t, count=1)
+        return t
+    ok('G9 index.html: le uniche differenze ammesse da Consegna B (tema unico, collegamenti Home/Rankings, onboarding unico, etichetta Arcade)', cbrev(ni).count('tva-ds-theme') == 0 and cbrev(ni).count('utenteGiaRegistrato') == 0 and cbrev(ni).count('dsThemeSeg') == 0 and cbrev(ni).count('home-b.') == 0 and ni.count('tva-ds-theme') >= 2 and ni.count('utenteGiaRegistrato') >= 2)
+    def fuori13(t): return fuori(f13rev(carev(cbrev(t))))
+    ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche dichiarate in G6/G8/G9)', fuori(oi) == fuori13(ni))
     for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:
         ok('G4 %s identico a %s' % (f, REF11), subprocess.run(['git', 'show', REF11 + ':' + f], cwd=ROOT, capture_output=True, text=True).stdout == open(os.path.join(ROOT, f)).read())
 except Exception as e:

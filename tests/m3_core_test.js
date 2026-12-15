@@ -9,7 +9,7 @@ t('catalogo: soglie approvate (12 sigilli, 11 mandati, 4 leggendari)', () => {
   const th = s => V.SPEC.find(x => x.id === s).sig.map(l => l.map(r => r.c + r.n).join(','));
   assert.deepStrictEqual(th('cronista'), ['tit3,sag2,nota1', 'tit14,sag5,nota4,voto4', 'tit30,sag8,nota8,voto8,ep8']);
   assert.deepStrictEqual(th('cartografo'), ['dos6,uni2,rel2', 'dos30,uni7,rel10,gest1', 'dos70,uni13,rel25,gest3']);
-  assert.deepStrictEqual(th('analista'), ['quiz1,mon1', 'quiz5,mon3', 'quiz12,mon5']); assert.deepStrictEqual(th('agente'), ['arc1,gio1', 'arc3,gio3', 'arc5,gio4']);
+  assert.deepStrictEqual(th('analista'), ['quiz1,mon1', 'quiz5,mon3', 'quiz12,mon5']); assert.deepStrictEqual(th('agente'), ['arc1,gio1', 'arc3,gio2', 'arc5,gio3']);
   assert.strictEqual(V.SPEC.length, 4); assert.strictEqual(V.MAND.length, 11); assert.strictEqual(V.LEG.length, 4); assert.strictEqual(V.VOLUME.length, 10);
   assert.deepStrictEqual(V.MAND.map(m => m.st.join('/')), ['6/16/32', '3/6/12', '4/9/16', '4/9/18', '10/40/90', '5/15/32', '3/8/14', '3/8/16', '2/3/4', '2/4/8', '5/14/30']);
   assert.deepStrictEqual(V.SPEC.map(s => s.xp.join('/')), ['0/25/50', '0/25/50', '0/0/0', '0/0/0']);
@@ -117,5 +117,11 @@ t('Stagioni (M4, fonte canonica): Variante Prima e Due Stagioni leggono il regis
   assert.strictEqual(rq('due-stagioni').have, 2); assert.ok(rq('variante-prima').have >= 1, 'stessa fonte canonica');
   assert.ok(!M.has(st, 'evo-leg-due-stagioni') && !M.has(st, 'evo-leg-variante-prima'), 'la sola Stagione non assegna alcun mandato senza gli altri requisiti');
   const tot = st.ric['stg-1'].xp; assert.strictEqual(tot, 500);
+});
+t('B4 Agente sul Campo: Quiz incluso come gioco diverso, giochi storici preservati', () => {
+  const c = V.conta(M, { cons: { 'evq:1': 1, 'eva:who:a': 1, 'eva:draft:b': 1 }, ric: {} }, {});
+  assert.strictEqual(c.gio, 3, 'Quiz + Who Am I? + Draft = 3 giochi diversi');
+  const c0 = V.conta(M, { cons: { 'eva:time-crisis:x': 1, 'eva:escape:y': 1 }, ric: {} }, {});
+  assert.strictEqual(c0.gio, 2, 'i giochi storici già registrati restano contati');
 });
 console.log(ok + ' PASS, ' + bad + ' FAIL'); process.exit(bad ? 1 : 0);

@@ -20,12 +20,15 @@
     "**/*.md",
     "**/*.map",
     "**/.DS_Store",
-    "miss-minutes/gateway/**"
+    "miss-minutes/gateway/**",
+    "arcade/escape/**",
+    "arcade/time-crisis/**",
+    "arcade/assets/escape_scenes/**"
   ],
   "esclusioni_file": [
     {
       "path": "arcade/assets/arcade_hub.webp",
-      "motivo": "immagine non referenziata da alcuna pagina, script, CSS o dal Service Worker (verificato 29/11/2026); il file resta nel repository"
+      "motivo": "immagine non referenziata da alcuna pagina (hub B4 usa who_am_i_hub.webp e ritratti Draft); resta nel repository"
     }
   ],
   "escluse_dal_deploy_per_categoria": {
@@ -55,5 +58,6 @@
       "**/__pycache__/**",
       "**/*.zip"
     ]
-  }
+  },
+  "esclusioni_d_arc_1": "D-ARC-1 (09/12/2026, applicata in B4): Time Crisis (rimosso) e Multiverse Escape (sospeso) restano integralmente nel repository con salvataggi, chiavi, statistiche e compatibilità backup, ma non entrano nel pacchetto Netlify né nel precache del Service Worker."
 }
