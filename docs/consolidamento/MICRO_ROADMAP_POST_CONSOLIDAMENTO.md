@@ -70,3 +70,7 @@ Fonte: skill `tva-design-system` (`references/update-protocol.md`), CLAUDE.md. M
 
 ## 10. Altri requisiti futuri già nei registri (non persi)
 Rifinitura globale (elenco 09/12): redesign Arcade e Rankings, revisione prioritaria Tessera/Stile (slot sovrapposti), Home/Centrale · quiz «da dove inizio», `preferredMode`, locandine per titolo (PUNTI DA CHIARIRE 8) · Miss Minutes: valutazione reale ≥50 domande, quota Gemini, archivio 077/125 · Atlas: verifiche Apple, 34 link ambigui risolti, ritratti in compilazione · Missioni: Obiettivi personali (CP6), soglie «Agente sul Campo» (proposta in `PROPOSTE_TECNICHE_CP0_REV.md`), integrità dati reali M0–M2 · Friends: R-C1, Match/Serate/Rankings revisione grafica per schermata, backup D10.
+
+
+## Aggiornamento 15/12/2026 01:37 (decisioni CP0.1; nulla rimosso)
+§8 Image Resolver: D-IR-14 = pilota di 10 personaggi; D-IR-15 = hardware da accertare; D-IR-16 = indicazione discreta «AI»; nessuna produzione massiva; riconciliazione 2.147 = 1.976 identità + 171 varianti (le 24 entità cosmiche del catalogo 2.171 non sono nel modello: decisione in CP4). §4 CS-SDK: vendoring locale degli SDK Firebase classici (verifica provenienza/licenza/integrità/compatibilità, isolamento da Friends). Nuova voce **Atlante/Osservatorio — revisione progettuale in CP4** (v. `DECISIONI_CP0_1.md`). Agente sul Campo: equivalenza 1/2/3 approvata, implementazione nella fase Arcade.
