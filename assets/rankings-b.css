@@ -60,7 +60,7 @@ html:not(#rs) .rk-root .rk-imgs { grid-template-columns: repeat(auto-fill, minma
 html:not(#rs) .rk-root .rk-help, html:not(#rs) .rk-root .rk-sub, html:not(#rs) .rk-root .rk-empty { color: var(--tva-text-dim); }
 html:not(#rs) .rk-root .rk-ghost { background: var(--tva-surface-3); border: 1px solid var(--rk-acc); border-radius: 10px; }
 /* Miss Minutes: nelle schermate a tutto schermo di Rankings la maniglia copriva i comandi delle righe (frecce, azioni): resta nascosta finché la sezione è aperta (B3/B5) */
-html:has(.rk-root) #mmFab { display: none !important; }
+html:has(.rk-root:not([hidden])) #mmFab { display: none !important; }
 /* carte del bacino e miniature segnaposto: leggibili in entrambi i temi */
 html:not(#rs) .rk-root .rk-chip.rk-tcard { background: var(--rk-card-2); border-color: var(--tva-line); }
 html:not(#rs) .rk-root .rk-tcard .rk-t { background: var(--tva-surface-3); color: var(--tva-text); }

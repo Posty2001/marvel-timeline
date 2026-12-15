@@ -64,6 +64,8 @@ html:not(#rs):not(#rs2) body #homeHub .home-hub-nav .home-hub-btn, html:not(#rs)
 /* Miss Minutes: maniglia agganciata sopra la barra, non più linguetta sul bordo che copre i contenuti (B3). La posizione scelta dall'utente (trascinamento) resta valida. */
 html:not(#rs) #mmFab { right: max(.75rem, env(safe-area-inset-right, 0px)); top: auto; bottom: calc(var(--tabbar-h, 4.4rem) + .9rem + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; border-radius: 14px; border: 2px solid var(--tva-gold-deep, #a98b58); padding: 3px; opacity: 1; box-shadow: 0 6px 18px rgba(0,0,0,.45); }
 html:not(#rs) #mmFab[style*="top"] { bottom: auto; }
+/* Chiusura riserve B (R-029): nella schermata introduttiva (viaggio non ancora iniziato) la maniglia non si aggancia in basso, dove coprirebbe il bordo del pulsante «Inizia il viaggio» (iPhone 390×844). */
+html:not(#rs):has(#journeyStarted:not(:checked)) #mmFab:not([style*="top"]) { bottom: auto; top: 42%; }
 /* iPad verticale */
 @media (min-width: 640px) and (min-height: 600px) {
   html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { max-width: 1240px; }

@@ -38,3 +38,16 @@ Consegna A approvata come fondazione tecnica con riserve. Palette del DS affinat
 | R-027 | Funzionale | Hub Arcade senza HUD «Agente sul Campo» (serve contratto di lettura Missioni→Arcade); Who Am I?/Draft non tematizzati | N | Consegna successiva |
 | R-028 | Test | A7 «long task > 700 ms dopo catalogo iPhone»: intermittente anche sul commit precedente (705 ms) | N | Manutenzione prestazioni |
 | R-029 | UX | Maniglia Miss Minutes nascosta dentro Rankings per non coprire i comandi: da confermare | N | Collaudo B |
+
+
+### Aggiornamento 15/12/2026 20:25 (chiusura riserve Consegna B; dettaglio in `CONSEGNA_B_CHIUSURA_RISERVE.md`). Nessuna riserva rimossa.
+| ID | Area | Riserva | Sev | CP |
+|---|---|---|---|---|
+| R-026 | Funzionale | Decisione presa: «Rete Ragnatele» (anteprima sfondo Tessera) → Consegna C, preservando ricompensa/emblema/sblocchi; resta aperta fino all'implementazione | N | Consegna C |
+| R-027 | Funzionale | Decisione presa: HUD «Agente sul Campo» via contratto di sola lettura (nessun doppio calcolo/XP) + tema unico per Who Am I?/Draft → Consegna E (RES-B6/B7); aperta fino all'implementazione | N | Consegna E |
+| R-029 | UX | Maniglia nascosta in Rankings: approvata; verifica automatica eseguita (Chromium emulato); resta il collaudo su dispositivo reale | N | Collaudo B |
+| R-030 | UX/Difetto | Dopo l'uscita da Rankings la maniglia restava nascosta fino al ricaricamento: **corretto nel branch, presente nello ZIP B consegnato** | A | Prima build successiva |
+| R-031 | UX/Difetto | In intro la maniglia agganciata in basso copriva il bordo del pulsante «Inizia il viaggio» (iPhone 390×844): **corretto nel branch, presente nello ZIP B consegnato** | M | Prima build successiva |
+| R-032 | Qualità | Rankings: revisione completa delle 11 viste (non solo palette) e confronto con le anteprime approvate (RES-B2/B3) | A | Consegna E (Confronto Friends: C) |
+| R-033 | Qualità | Obiettivo estetico 9,5/10 non raggiunto (autovalutazione B ≈ 8,8, non autorevole); non abbassato | A | Consegne C–E |
+| R-005/R-023 | Collaudo | Collaudo Apple reale e Friends F4 NON dichiarati superati | A | CP10/CP13 |
