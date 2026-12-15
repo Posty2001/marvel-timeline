@@ -15,7 +15,7 @@ def chk(c, m):
 def real_home(b, uid, vp, errs, scheme='dark'):
     global PUMP
     c = b.new_context(viewport={'width': vp[0], 'height': vp[1]}, color_scheme=scheme, service_workers='block')
-    c.expose_function('f3db', rpc); c.add_init_script('window.__uid=%s;' % json.dumps(uid)); c.add_init_script(FAKE)
+    c.expose_function('f3db', rpc); c.add_init_script('window.__uid=%s;' % json.dumps(uid)); c.add_init_script(FAKE); c.route('**/friends3/vendor/firebase/**', lambda r: r.abort())   # CA: l'SDK classico ora è locale e sovrascriverebbe l'SDK finto (prima gstatic era bloccato dal proxy)
     p = c.new_page(); PUMP = p; p.on('pageerror', lambda e: errs.append(uid + ': ' + str(e)))
     p.goto(base + '/index.html'); p.wait_for_timeout(2200)
     p.click('#journeyStartBtn'); p.wait_for_timeout(2200)

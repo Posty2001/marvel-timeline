@@ -66,7 +66,7 @@ def seed(n_msgs=0, base_ts=None, extra=None):
         DB['pairs'][PID]['chat'] = chat; DB['pairs'][PID]['cnt'] = {'active': n_msgs, 'last': 'm%05d' % (n_msgs - 1)}
 def user(b, uid, vp, errs, scheme='dark'):
     c = b.new_context(viewport={'width': vp[0], 'height': vp[1]}, color_scheme=scheme, service_workers='block', accept_downloads=True)
-    c.expose_function('f3db', rpc); c.add_init_script('window.__uid=%s;' % json.dumps(uid)); c.add_init_script(FAKE)
+    c.expose_function('f3db', rpc); c.add_init_script('window.__uid=%s;' % json.dumps(uid)); c.add_init_script(FAKE); c.route('**/friends3/vendor/firebase/**', lambda r: r.abort())   # CA: l'SDK classico ora è locale e sovrascriverebbe l'SDK finto (prima gstatic era bloccato dal proxy)
     global PUMP; p = c.new_page(); PUMP = p; p.on('pageerror', lambda e: errs.append(uid + ': ' + str(e))); p.on('dialog', lambda d: d.dismiss())
     p.goto(base + '/index.html'); p.wait_for_timeout(2200)
     p.evaluate("()=>{try{journeyStarted.checked=true;homeHubExited.checked=true;journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}"); p.wait_for_timeout(500)

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it" data-tva-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TVA Design System — Anteprima Consegna A</title>
+<link rel="stylesheet" href="../../../assets/tva-tokens.css">
+<link rel="stylesheet" href="../../../assets/tva-ui.css">
+<style>
+body{margin:0;background:var(--tva-bg)}
+.pv{padding-block:var(--tva-sp-5) var(--tva-sp-7);display:flex;flex-direction:column;gap:var(--tva-sp-6)}
+.pv section{display:flex;flex-direction:column;gap:var(--tva-sp-3)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:var(--tva-sp-2)}
+.sw div{border-radius:var(--tva-r-md);padding:var(--tva-sp-3) var(--tva-sp-2);font:500 var(--tva-fs-2xs)/1.3 var(--tva-font-mono);border:1px solid var(--tva-line-soft);min-height:64px;display:flex;flex-direction:column;justify-content:flex-end}
+.themebar{position:sticky;top:0;z-index:40;display:flex;gap:var(--tva-sp-2);padding:var(--tva-sp-2) var(--tva-gutter);background:var(--tva-surface-1);border-bottom:1px solid var(--tva-line)}
+.modalwrap{position:relative;min-height:260px;border:1px dashed var(--tva-line);border-radius:var(--tva-r-lg);overflow:hidden}
+.modalwrap .ds-scrim{position:absolute;align-items:center}
+.modalwrap .ds-modal{border-radius:var(--tva-r-xl);border-bottom:1px solid var(--tva-line);padding-bottom:var(--tva-sp-4)}
+</style>
+</head>
+<body class="ds-scope">
+<div class="themebar" role="toolbar" aria-label="Tema">
+  <button class="ds-btn ds-btn--sm" data-t="dark">Scuro</button><button class="ds-btn ds-btn--sm" data-t="light">Chiaro</button><button class="ds-btn ds-btn--sm" data-t="auto">Auto</button>
+</div>
+<main class="ds-container pv">
+<header><span class="ds-label">Time Variance Authority · Archivio Centrale</span><h1 class="ds-display ds-h1">TVA Design System</h1><p class="ds-text ds-dim">Antracite, oro, ambra e bordeaux: l'identità cinematografica dell'archivio, un solo set di token per ogni sezione.</p></header>
+
+<section><h2 class="ds-display ds-h3">Palette</h2>
+<div class="sw">
+<div style="background:var(--tva-bg);color:var(--tva-text)">bg</div><div style="background:var(--tva-surface-1);color:var(--tva-text)">surface-1</div><div style="background:var(--tva-surface-2);color:var(--tva-text)">surface-2</div><div style="background:var(--tva-surface-3);color:var(--tva-text)">surface-3</div>
+<div style="background:var(--tva-gold);color:var(--tva-on-gold)">gold</div><div style="background:var(--tva-gold-deep);color:var(--tva-on-gold)">gold-deep</div><div style="background:var(--tva-amber);color:var(--tva-on-gold)">amber</div><div style="background:var(--tva-bordeaux);color:var(--tva-on-bordeaux)">bordeaux</div>
+<div style="background:var(--tva-surface-2);color:var(--tva-ok)">ok</div><div style="background:var(--tva-surface-2);color:var(--tva-warn)">warn</div><div style="background:var(--tva-surface-2);color:var(--tva-err)">err</div><div style="background:var(--tva-surface-2);color:var(--tva-info)">info</div>
+</div></section>
+
+<section><h2 class="ds-display ds-h3">Tipografia</h2>
+<div class="ds-card ds-stack">
+<span class="ds-label">Display · Spectral</span><p class="ds-display ds-h2">Ogni universo. Ogni identità.</p>
+<span class="ds-label">Titolo di scheda</span><p class="ds-display ds-h4">Dossier di Wanda Maximoff</p>
+<span class="ds-label">Corpo · sistema</span><p class="ds-text">Il Nexus raccoglie le relazioni narrative documentate tra identità di universi diversi, con la fonte sempre dichiarata.</p>
+<span class="ds-label">Etichetta tecnica · IBM Plex Mono</span><span class="ds-code">VAR-ID 0042-7A · 1.250 XP</span>
+</div></section>
+
+<section><h2 class="ds-display ds-h3">Pulsanti</h2>
+<div class="ds-row"><button class="ds-btn ds-btn--primary">Apri dossier</button><button class="ds-btn">Secondario</button><button class="ds-btn ds-btn--ghost">Ghost</button><button class="ds-btn ds-btn--danger">Elimina</button><button class="ds-btn" disabled>Disabilitato</button><button class="ds-btn ds-btn--icon" aria-label="Preferito">★</button></div></section>
+
+<section><h2 class="ds-display ds-h3">Carte e distintivi</h2>
+<div class="ds-grid">
+<article class="ds-card"><h3 class="ds-card__title">Scheda standard</h3><p class="ds-dim">Superficie antracite con riflesso dorato appena accennato.</p><div class="ds-row"><span class="ds-badge ds-badge--ok">Verificata</span><span class="ds-badge ds-badge--warn">Da verificare</span></div></article>
+<article class="ds-card ds-card--gold ds-card--link" tabindex="0"><h3 class="ds-card__title">Scheda in evidenza</h3><p class="ds-dim">Bordo oro e bagliore per stati attivi.</p><div class="ds-progress" style="--p:68%"><span></span></div></article>
+<article class="ds-card ds-card--raised"><h3 class="ds-card__title">Scheda in rilievo</h3><p class="ds-dim">Per pannelli sopra altri contenuti.</p><span class="ds-badge ds-badge--gold">Leggendario</span></article>
+</div></section>
+
+<section><h2 class="ds-display ds-h3">Navigazione</h2>
+<div class="ds-tabs" role="tablist"><button class="ds-tab" role="tab" aria-selected="true">Oggi</button><button class="ds-tab" role="tab" aria-selected="false">Campagne</button><button class="ds-tab" role="tab" aria-selected="false">Stagione</button><button class="ds-tab" role="tab" aria-selected="false">Evoluzione</button></div>
+<nav class="ds-navbar" aria-label="Esempio barra inferiore"><button class="ds-navbar__item" aria-current="page"><span aria-hidden="true">◈</span>Home</button><button class="ds-navbar__item"><span aria-hidden="true">✦</span>Atlante</button><button class="ds-navbar__item"><span aria-hidden="true">☰</span>Quiz</button><button class="ds-navbar__item"><span aria-hidden="true">☺</span>Friends</button></nav>
+<div class="ds-menu" role="menu" style="max-width:260px"><button class="ds-menu__item" role="menuitem">Condividi</button><button class="ds-menu__item" role="menuitem">Aggiungi a raccolta</button><hr class="ds-menu__sep"><button class="ds-menu__item" role="menuitem">Segnala errore</button></div>
+</section>
+
+<section><h2 class="ds-display ds-h3">Filtri, ricerca e moduli</h2>
+<label class="ds-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Cerca personaggi, universi, relazioni" aria-label="Cerca"></label>
+<div class="ds-chips"><button class="ds-chip" aria-pressed="true">Tutti</button><button class="ds-chip" aria-pressed="false">MCU</button><button class="ds-chip" aria-pressed="false">Sony</button><button class="ds-chip" aria-pressed="false">Fox</button><button class="ds-chip" aria-pressed="false">Animazione</button></div>
+<div class="ds-field"><label class="ds-label" for="n">Nome agente</label><input id="n" class="ds-input" value="Agente Variante"><label class="ds-label" for="n2">Titolo</label><input id="n2" class="ds-input" aria-invalid="true" value=""><span class="ds-error">Il titolo non può superare 40 caratteri.</span></div>
+</section>
+
+<section><h2 class="ds-display ds-h3">Tabella</h2>
+<div class="ds-table-wrap"><table class="ds-table"><thead><tr><th>Posizione</th><th>Agente</th><th>XP</th></tr></thead><tbody><tr><td>1</td><td>Agente Variante</td><td>4.210</td></tr><tr><td>2</td><td>Cronista TVA</td><td>3.870</td></tr><tr><td>3</td><td>Sentinella</td><td>2.995</td></tr></tbody></table></div></section>
+
+<section><h2 class="ds-display ds-h3">Modale e notifiche</h2>
+<div class="modalwrap"><div class="ds-scrim"><div class="ds-modal" role="dialog" aria-label="Esempio"><div class="ds-modal__head"><h3 class="ds-display ds-h4">Conferma</h3><button class="ds-btn ds-btn--icon ds-btn--ghost" aria-label="Chiudi">✕</button></div><p class="ds-dim">Il ripristino non riattiva nessun consenso Friends: dovrai riconfermarli.</p><div class="ds-modal__actions"><button class="ds-btn ds-btn--ghost">Annulla</button><button class="ds-btn ds-btn--primary">Ripristina</button></div></div></div></div>
+<div class="ds-stack"><div class="ds-toast ds-toast--ok">Backup salvato.</div><div class="ds-toast ds-toast--warn">Connessione assente: le modifiche restano in coda.</div><div class="ds-toast ds-toast--err">Impossibile inviare il messaggio.</div></div></section>
+
+<section><h2 class="ds-display ds-h3">Stati di sistema</h2>
+<div class="ds-grid">
+<div class="ds-state"><p class="ds-state__title">Nessun dossier ancora</p><span>Apri una scheda dall'Atlante per iniziare la raccolta.</span><button class="ds-btn ds-btn--sm ds-btn--primary">Vai all'Atlante</button></div>
+<div class="ds-state"><div class="ds-spinner" role="status" aria-label="Caricamento"></div><p class="ds-state__title">Apro l'archivio</p><div class="ds-skeleton" style="width:70%;height:12px"></div></div>
+<div class="ds-state ds-state--error"><p class="ds-state__title">Archivio non raggiungibile</p><span>Controlla la connessione e riprova.</span><button class="ds-btn ds-btn--sm">Riprova</button></div>
+<div class="ds-state ds-state--locked"><p class="ds-state__title">Non ancora ottenibile</p><span>Completa la Stagione 1 per sbloccare questo sfondo.</span></div>
+</div></section>
+</main>
+<script>
+(function(){var h=document.documentElement;var q=new URLSearchParams(location.search);var t=q.get('t');if(t)h.setAttribute('data-tva-theme',t);
+document.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){h.setAttribute('data-tva-theme',b.getAttribute('data-t'));});});})();
+</script>
+</body></html>

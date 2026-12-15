@@ -9,7 +9,7 @@ Nessuna riserva è dichiarata risolta in CP0. Severità: **B** = bloccante per l
 | R-003 | Friends | Punteggi duelli fidati lato client; sessioni `rt` non cancellabili | M | CP10 |
 | R-004 | Friends | R-C1 ripristino classico; F3B→F4 su dati reali non verificato | A | CP10 |
 | R-005 | Friends | F4: collaudo reale (Safari/iPad/due account) non eseguito; redesign non al livello 9,5 | A | CP10 |
-| R-006 | Sicurezza | SRI assente sugli script Firebase/gstatic; CSP con `unsafe-inline`; Firestore compat residuo nel guscio | **B** | CP12 |
+| R-006 | Sicurezza | SRI assente sugli script Firebase/gstatic; CSP con `unsafe-inline`; Firestore compat residuo nel guscio — **PARZIALE 15/12 (Consegna A): SDK locali con SRI, gstatic/firestore fuori dalla CSP; restano `unsafe-inline` e ramo Firestore dormiente** | **B** | CP12 |
 | R-007 | Sicurezza | 118+16+5+6 `innerHTML` da audit puntuale | A | CP12 |
 | R-008 | Arcade | D-ARC-1 non implementata (5 giochi in UI/SW/pacchetto) | **B** | CP8 |
 | R-009 | Missioni | «Agente sul Campo» dipende da Time Crisis/Escape | A | CP6/CP8 |

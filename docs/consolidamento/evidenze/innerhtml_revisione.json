@@ -1,0 +1,371 @@
+{
+ "_nota": "Revisione manuale Consegna A (15/12/2026) dei sink HTML dinamici (classe D). Chiave = sha1(file|rhs normalizzato): resiste allo spostamento di riga. Un nuovo sink D non presente qui fa fallire tests/ca_innerhtml_guard.py. Limite: revisione dei punti rischiosi nel contesto (ricerca globale, classifiche/gruppi Friends classici, Live Room, pannello Unified Timeline); gli altri sono costruttori SVG/etichette statiche e valori numerici.",
+ "voci": [
+  {
+   "id": "013fb1326405",
+   "file": "index.html",
+   "riga_al_15122026": 23391,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "475dd668a130",
+   "file": "index.html",
+   "riga_al_15122026": 23598,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "3c9ef885227e",
+   "file": "index.html",
+   "riga_al_15122026": 23611,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "883862d29988",
+   "file": "index.html",
+   "riga_al_15122026": 23706,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "0075973e0b49",
+   "file": "index.html",
+   "riga_al_15122026": 23713,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "b55fdb3bb37a",
+   "file": "index.html",
+   "riga_al_15122026": 23850,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "bdd0943d9dfa",
+   "file": "index.html",
+   "riga_al_15122026": 23879,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "8a676b02fc59",
+   "file": "index.html",
+   "riga_al_15122026": 23947,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "69883f4a93b2",
+   "file": "index.html",
+   "riga_al_15122026": 24352,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "be330a99c8bd",
+   "file": "index.html",
+   "riga_al_15122026": 25001,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "a11e46067ac6",
+   "file": "index.html",
+   "riga_al_15122026": 25031,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "b6c1636422ef",
+   "file": "index.html",
+   "riga_al_15122026": 26312,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "7dbd06c2ba2c",
+   "file": "index.html",
+   "riga_al_15122026": 26993,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "6fdce41f70a1",
+   "file": "index.html",
+   "riga_al_15122026": 27042,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "dec89842bec8",
+   "file": "index.html",
+   "riga_al_15122026": 27111,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "23b432c1a582",
+   "file": "index.html",
+   "riga_al_15122026": 27172,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "ac96ab449b0f",
+   "file": "index.html",
+   "riga_al_15122026": 29074,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "b583b45fa3e6",
+   "file": "index.html",
+   "riga_al_15122026": 29743,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "07c98e9267da",
+   "file": "index.html",
+   "riga_al_15122026": 30698,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "887099538bb2",
+   "file": "index.html",
+   "riga_al_15122026": 31002,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "cf1bbcab0590",
+   "file": "index.html",
+   "riga_al_15122026": 31007,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "f40c35a8840f",
+   "file": "index.html",
+   "riga_al_15122026": 31311,
+   "esito": "CORRETTO: label/ref escapati"
+  },
+  {
+   "id": "3dcc18632f00",
+   "file": "index.html",
+   "riga_al_15122026": 32958,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "76af3f4977a6",
+   "file": "index.html",
+   "riga_al_15122026": 32983,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "7e298e8ae7e3",
+   "file": "index.html",
+   "riga_al_15122026": 33254,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "563711403f4e",
+   "file": "index.html",
+   "riga_al_15122026": 33501,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "f3ae6ac14512",
+   "file": "index.html",
+   "riga_al_15122026": 33505,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "35d121bce9c5",
+   "file": "index.html",
+   "riga_al_15122026": 33570,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "ee3ceb6cb9d0",
+   "file": "index.html",
+   "riga_al_15122026": 33776,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "ee3ceb6cb9d0",
+   "file": "index.html",
+   "riga_al_15122026": 33909,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "1ea03b709988",
+   "file": "index.html",
+   "riga_al_15122026": 34497,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "43cd72a9f1f6",
+   "file": "index.html",
+   "riga_al_15122026": 34584,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "43cd72a9f1f6",
+   "file": "index.html",
+   "riga_al_15122026": 34585,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "b1f1e0250be1",
+   "file": "index.html",
+   "riga_al_15122026": 34594,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "5795d4a5cc39",
+   "file": "index.html",
+   "riga_al_15122026": 35465,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "dd31e3c853ea",
+   "file": "index.html",
+   "riga_al_15122026": 36588,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "8375292e30fb",
+   "file": "index.html",
+   "riga_al_15122026": 37079,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "6c430a9aeed7",
+   "file": "index.html",
+   "riga_al_15122026": 37088,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "ca3846d72f81",
+   "file": "index.html",
+   "riga_al_15122026": 37108,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "e3d54580b269",
+   "file": "index.html",
+   "riga_al_15122026": 37252,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "968179b3f33c",
+   "file": "index.html",
+   "riga_al_15122026": 39573,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "4bf9c3bc0bb0",
+   "file": "index.html",
+   "riga_al_15122026": 39731,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "232a24a5c48c",
+   "file": "index.html",
+   "riga_al_15122026": 39805,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "f7a88762d7e0",
+   "file": "index.html",
+   "riga_al_15122026": 39855,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "60424ab78aa9",
+   "file": "index.html",
+   "riga_al_15122026": 39971,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "59103e56523c",
+   "file": "index.html",
+   "riga_al_15122026": 40012,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "ac328a4101ae",
+   "file": "index.html",
+   "riga_al_15122026": 40060,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "25384b74c31d",
+   "file": "index.html",
+   "riga_al_15122026": 40130,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "4b88096ebfd9",
+   "file": "arcade/time-crisis/index.html",
+   "riga_al_15122026": 67,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "9f3a1df6ca58",
+   "file": "arcade/time-crisis/index.html",
+   "riga_al_15122026": 73,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "aaaa985013c9",
+   "file": "arcade/draft/index.html",
+   "riga_al_15122026": 460,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "71d268c6d926",
+   "file": "arcade/draft/index.html",
+   "riga_al_15122026": 460,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "beb5731be189",
+   "file": "arcade/draft/index.html",
+   "riga_al_15122026": 613,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "e4d03223c375",
+   "file": "arcade/draft/index.html",
+   "riga_al_15122026": 620,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "3e52c05d7968",
+   "file": "tessera2/tessera2.js",
+   "riga_al_15122026": 121,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "d6bc8c852b2d",
+   "file": "tessera2/tessera2.js",
+   "riga_al_15122026": 123,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "bafaac63a2e2",
+   "file": "tessera2/tessera2.js",
+   "riga_al_15122026": 265,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "1599d130121e",
+   "file": "tessera2/tessera2.js",
+   "riga_al_15122026": 484,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "a6602f8347dc",
+   "file": "tessera2/tessera2.js",
+   "riga_al_15122026": 539,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "c2f8c8a868f3",
+   "file": "tessera2/tessera2.js",
+   "riga_al_15122026": 548,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  },
+  {
+   "id": "c3e759ae0061",
+   "file": "tessera2/tessera2.js",
+   "riga_al_15122026": 599,
+   "esito": "verificato: dati statici/numerici o già passati da escaper (rgEscAttr*) — origine accertata"
+  }
+ ]
+}

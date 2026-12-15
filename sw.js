@@ -13,15 +13,21 @@
 // URL dei file .woff2 referenziati, e li mette in cache esplicitamente — indipendentemente da
 // quando/come la pagina stessa li carica.
 
-const SW_BUILD = '20261214-2230-f4';
+const SW_BUILD = '20261215-1200-ca1';
 const CACHE_PREFIX = 'marvel-timeline-cache-';   // C26: si cancellano solo le cache di questa app
-const CACHE_NAME = 'marvel-timeline-cache-20261214-2230-f4';
+const CACHE_NAME = 'marvel-timeline-cache-20261215-1200-ca1';
 const FONT_CSS_URL = 'https://fonts.googleapis.com/css2?family=Special+Elite&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
 
 /* 3.2.4: ritratti avatar approvati, precaricati per l'uso offline (Tessera, editor, esportazione PNG). */
 const AVATAR_ASSETS = ['agente', 'variante', 'esploratore', 'tecnologico', 'mistico', 'astratto', 'cronista', 'sentinella'].map(function (n) { return 'assets/avatars/' + n + '.webp'; });
 function precacheAvatars(cache) {
   return Promise.all(AVATAR_ASSETS.map(function (u) { return cache.add(u).catch(function () { /* un asset mancante non blocca l'installazione */ }); }));
+}
+
+/* Consegna A (15/12/2026): SDK Firebase classici ora locali (friends3/vendor/firebase/10.13.0, verificati byte-identici al pacchetto npm ufficiale) + Design System runtime: precaricati per l'uso offline. */
+const CA_ASSETS = ['friends3/vendor/firebase/10.13.0/firebase-app-compat.js', 'friends3/vendor/firebase/10.13.0/firebase-database-compat.js', 'friends3/vendor/firebase/10.13.0/firebase-auth-compat.js', 'assets/tva-tokens.css', 'assets/tva-ui.css', 'assets/tva-ds.js'];
+function precacheCA(cache) {
+  return Promise.all(CA_ASSETS.map(function (u) { return cache.add(u).catch(function () { /* un asset mancante non blocca l'installazione */ }); }));
 }
 
 /* C26: la pagina della build corrente entra subito in cache: dopo un aggiornamento la guida resta apribile offline anche prima della prima navigazione. */
@@ -134,7 +140,7 @@ function precacheFonts(cache) {
 self.addEventListener('install', function (event) {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) { return Promise.all([precacheFonts(cache), precacheAvatars(cache), precacheShell(cache), precacheQuiz(cache), precacheQuizData(cache), precacheArcade(cache), precacheArcadeImages(cache), precacheMissMinutes(cache), precacheA3(cache)]); })
+    caches.open(CACHE_NAME).then(function (cache) { return Promise.all([precacheFonts(cache), precacheAvatars(cache), precacheCA(cache), precacheShell(cache), precacheQuiz(cache), precacheQuizData(cache), precacheArcade(cache), precacheArcadeImages(cache), precacheMissMinutes(cache), precacheA3(cache)]); })
   );
 });
 

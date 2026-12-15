@@ -290,7 +290,19 @@ try:
         t = t.replace("window.__tvaClassicFriends = 1; l.click(); return;", "l.click(); return;")
         return t
     ok('G6 index.html: le uniche differenze ammesse sono le modifiche F1.3 (cancelli del guscio, ingressi/navigazione Friends)', f13rev(ni).count('f3-overlay') == 0 and f13rev(ni).count('__tvaClassicFriends') == 0 and ni.count(':not(.f3-overlay)') == 11)
-    def fuori13(t): return fuori(f13rev(t))
+    # Consegna A (15/12/2026): ammesse SOLO queste modifiche al guscio — SDK Firebase classici locali con SRI, CSP senza gstatic/firestore, collegamento del Design System, due sink HTML con escaping.
+    SRI_CA = {'app': 'sha384-1hBNr0agKHNFwbheHcAJzeLri4PPLTLbaXUH5d9CauwS3A/PrkIt2tzxBJK3bHjY', 'database': 'sha384-fXPb0uemoXlFCqQMtM0MOAv7FM0LsMegbR6x22q7lfnohaCNmTQzgA8BTrR8WqGx', 'auth': 'sha384-QCZO5nLB2oUUv0yv01wZHylPt2CPzKdo0YnmSYCTIOo8XPPIlsIP3f1cikv2oiJ1'}
+    def carev(t):
+        for n_, h_ in SRI_CA.items():
+            t = t.replace('<script src="friends3/vendor/firebase/10.13.0/firebase-%s-compat.js" integrity="%s" crossorigin="anonymous"></script>' % (n_, h_), '<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-%s-compat.js"></script>' % n_)
+        t = t.replace('<link rel="stylesheet" href="assets/tva-tokens.css">\n<link rel="stylesheet" href="assets/tva-ui.css">\n<script src="assets/tva-ds.js"></script>\n', '')
+        t = t.replace("script-src 'self' 'unsafe-inline';", "script-src 'self' 'unsafe-inline' https://www.gstatic.com;")
+        t = t.replace(' https://fonts.googleapis.com https://fonts.gstatic.com https://image.tmdb.org; manifest-src', ' https://firestore.googleapis.com https://fonts.googleapis.com https://fonts.gstatic.com https://image.tmdb.org; manifest-src')
+        t = _re.sub(r"String\(q\)\.replace\(/&/g, '&amp;'\)\.replace\(/</g, '&lt;'\)\.replace\(/>/g, '&gt;'\)\.replace\(/\"/g, '&quot;'\) \+ '&raquo;\.</p>'; /\* CA2: la query dell'utente non è mai HTML \*/", "q + '&raquo;.</p>';", t, count=1)
+        t = _re.sub(r"var _ca2e = function\(v\).*?\n        utInfoPanel\.innerHTML = '<strong>' \+ _ca2e\(label\) \+ '</strong><p class=\"mg-info-conn-title\">' \+ _ca2e\(ref\)", "utInfoPanel.innerHTML = '<strong>' + label + '</strong><p class=\"mg-info-conn-title\">' + ref", t, count=1)
+        return t
+    ok('G8 index.html: le uniche differenze ammesse da Consegna A (SDK locali+SRI, CSP, DS, 2 escaping)', carev(ni).count('tva-ds.js') == 0 and carev(ni).count('_ca2e') == 0 and carev(ni).count('CA2:') == 0 and carev(ni).count('vendor/firebase/10.13.0/firebase-app-compat.js') == 0 and "script-src 'self' 'unsafe-inline' https://www.gstatic.com;" in carev(ni))
+    def fuori13(t): return fuori(f13rev(carev(t)))
     ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche F1.3 dichiarate in G6)', fuori(oi) == fuori13(ni))
     for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:
         ok('G4 %s identico a %s' % (f, REF11), subprocess.run(['git', 'show', REF11 + ':' + f], cwd=ROOT, capture_output=True, text=True).stdout == open(os.path.join(ROOT, f)).read())

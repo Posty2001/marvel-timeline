@@ -1,0 +1,127 @@
+/* TVA Design System — token condivisi a runtime (Consegna A1, 15/12/2026).
+   Additivo: variabili con prefisso --tva-*; nessun selettore di elemento. Non altera lo stile esistente finché i moduli non li adottano.
+   Tema: scuro predefinito; <html data-tva-theme="dark|light|auto">. Fonte dei valori: .claude/skills/tva-design-system/references/palette.json (mondo scuro) + coerenza cromatica M5.2.
+   Contrasto: tests/ca_ds_test.py verifica tutte le coppie testo/sfondo dichiarate in DS_CONTRAST_PAIRS (WCAG AA 4,5:1 testo, 3:1 componenti). */
+
+:root, :root[data-tva-theme="dark"] {
+  color-scheme: dark;
+  /* Antracite (superfici) */
+  --tva-bg: #0f0d0a;            /* sfondo app */
+  --tva-surface-1: #161310;     /* pannelli */
+  --tva-surface-2: #1e1a15;     /* carte */
+  --tva-surface-3: #28231c;     /* carte in rilievo, hover */
+  --tva-line: #4a3f2f;          /* bordi */
+  --tva-line-soft: #2f2820;
+  /* Testo */
+  --tva-text: #f1e8d8;
+  --tva-text-dim: #b3a58b;
+  --tva-text-faint: #8d8068;    /* solo testo decorativo/≥18px */
+  /* Oro / ambra / bordeaux */
+  --tva-gold: #e3c79b;
+  --tva-gold-strong: #f0d9b0;
+  --tva-gold-deep: #b89560;
+  --tva-amber: #f59a23;
+  --tva-bordeaux: #7a1f2b;      /* riempimenti */
+  --tva-bordeaux-bright: #b8323f;
+  --tva-bordeaux-text: #f08a93; /* testo/icone bordeaux su scuro */
+  /* Semantici */
+  --tva-ok: #7cc79a; --tva-warn: #f5b04a; --tva-err: #f08a93; --tva-info: #7ab8dc;
+  /* Su pulsanti */
+  --tva-on-gold: #1a1208;
+  --tva-on-bordeaux: #fff3ee;
+  /* Effetti */
+  --tva-scrim: rgba(6, 5, 4, .72);
+  --tva-glow: 0 0 0 1px rgba(227, 199, 155, .28), 0 10px 34px rgba(245, 154, 35, .14);
+  --tva-shadow-1: 0 2px 8px rgba(0, 0, 0, .35);
+  --tva-shadow-2: 0 14px 40px rgba(0, 0, 0, .55);
+  --tva-sheen: linear-gradient(160deg, rgba(227, 199, 155, .07), rgba(227, 199, 155, 0) 42%);
+  --tva-focus: #f6dc9c;
+}
+
+:root[data-tva-theme="light"] {
+  color-scheme: light;
+  --tva-bg: #f3ead6;
+  --tva-surface-1: #f8f1e1;
+  --tva-surface-2: #fdf8ec;
+  --tva-surface-3: #ece1c8;
+  --tva-line: #bfa97c;
+  --tva-line-soft: #dccfae;
+  --tva-text: #241d14;
+  --tva-text-dim: #5b4e3a;
+  --tva-text-faint: #7a6b52;
+  --tva-gold: #7a5714;          /* oro leggibile su carta */
+  --tva-gold-strong: #5e4209;
+  --tva-gold-deep: #a07a2c;
+  --tva-amber: #8a4a00;
+  --tva-bordeaux: #8e2433;
+  --tva-bordeaux-bright: #a82d3d;
+  --tva-bordeaux-text: #8e2433;
+  --tva-ok: #2e6b47; --tva-warn: #8a5a00; --tva-err: #9c2433; --tva-info: #1f5c80;
+  --tva-on-gold: #fdf8ec;
+  --tva-on-bordeaux: #fff6f0;
+  --tva-scrim: rgba(36, 29, 20, .55);
+  --tva-glow: 0 0 0 1px rgba(122, 87, 20, .3), 0 10px 30px rgba(122, 87, 20, .12);
+  --tva-shadow-1: 0 2px 8px rgba(36, 29, 20, .14);
+  --tva-shadow-2: 0 14px 36px rgba(36, 29, 20, .25);
+  --tva-sheen: linear-gradient(160deg, rgba(122, 87, 20, .06), rgba(122, 87, 20, 0) 42%);
+  --tva-focus: #8e2433;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-tva-theme="auto"] {
+    color-scheme: light;
+    --tva-bg: #f3ead6; --tva-surface-1: #f8f1e1; --tva-surface-2: #fdf8ec; --tva-surface-3: #ece1c8;
+    --tva-line: #bfa97c; --tva-line-soft: #dccfae;
+    --tva-text: #241d14; --tva-text-dim: #5b4e3a; --tva-text-faint: #7a6b52;
+    --tva-gold: #7a5714; --tva-gold-strong: #5e4209; --tva-gold-deep: #a07a2c; --tva-amber: #8a4a00;
+    --tva-bordeaux: #8e2433; --tva-bordeaux-bright: #a82d3d; --tva-bordeaux-text: #8e2433;
+    --tva-ok: #2e6b47; --tva-warn: #8a5a00; --tva-err: #9c2433; --tva-info: #1f5c80;
+    --tva-on-gold: #fdf8ec; --tva-on-bordeaux: #fff6f0;
+    --tva-scrim: rgba(36, 29, 20, .55);
+    --tva-glow: 0 0 0 1px rgba(122, 87, 20, .3), 0 10px 30px rgba(122, 87, 20, .12);
+    --tva-shadow-1: 0 2px 8px rgba(36, 29, 20, .14); --tva-shadow-2: 0 14px 36px rgba(36, 29, 20, .25);
+    --tva-sheen: linear-gradient(160deg, rgba(122, 87, 20, .06), rgba(122, 87, 20, 0) 42%);
+    --tva-focus: #8e2433;
+  }
+}
+
+/* Invarianti di tema (non cambiano tra scuro/chiaro) */
+:root {
+  /* Tipografia: Spectral = titoli e voci d'archivio; IBM Plex Mono = etichette tecniche, codici, XP; UI = sans di sistema (nessun font nuovo) */
+  --tva-font-display: 'Spectral', 'Iowan Old Style', Georgia, serif;
+  --tva-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --tva-font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --tva-fs-2xs: .68rem; --tva-fs-xs: .76rem; --tva-fs-sm: .875rem; --tva-fs-md: 1rem; --tva-fs-lg: 1.18rem;
+  --tva-fs-xl: 1.5rem; --tva-fs-2xl: 2rem; --tva-fs-3xl: clamp(2.2rem, 6vw, 3.4rem);
+  --tva-lh-tight: 1.15; --tva-lh-base: 1.5; --tva-lh-loose: 1.7;
+  --tva-track-label: .14em; --tva-track-display: .04em;
+  /* Spaziature (base 4px) */
+  --tva-sp-1: .25rem; --tva-sp-2: .5rem; --tva-sp-3: .75rem; --tva-sp-4: 1rem; --tva-sp-5: 1.5rem; --tva-sp-6: 2rem; --tva-sp-7: 3rem; --tva-sp-8: 4.5rem;
+  /* Forme */
+  --tva-r-sm: 8px; --tva-r-md: 12px; --tva-r-lg: 16px; --tva-r-xl: 22px; --tva-r-pill: 999px;
+  --tva-bw: 1px;
+  /* Movimento */
+  --tva-dur-1: 120ms; --tva-dur-2: 200ms; --tva-dur-3: 360ms; --tva-ease: cubic-bezier(.2, .7, .2, 1); --tva-ease-out: cubic-bezier(.1, .8, .2, 1);
+  /* Livelli (sopra: barra inferiore e overlay Miss Minutes restano oltre 9000) */
+  --tva-z-sticky: 30; --tva-z-menu: 60; --tva-z-modal: 80; --tva-z-toast: 90;
+  /* Safe area e layout */
+  --tva-safe-t: env(safe-area-inset-top, 0px); --tva-safe-b: env(safe-area-inset-bottom, 0px);
+  --tva-safe-l: env(safe-area-inset-left, 0px); --tva-safe-r: env(safe-area-inset-right, 0px);
+  --tva-gutter: max(16px, var(--tva-safe-l));
+  --tva-gutter-r: max(16px, var(--tva-safe-r));
+  --tva-tap: 44px;               /* bersaglio minimo */
+  --tva-content-max: 1180px;     /* desktop */
+  --tva-reading-max: 68ch;
+  /* Breakpoint di riferimento (le media query non leggono le variabili): iPhone <640 · iPad verticale 640–1023 · iPad orizzontale/desktop piccolo 1024–1279 · desktop ≥1280 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --tva-dur-1: 1ms; --tva-dur-2: 1ms; --tva-dur-3: 1ms; }
+}
+
+/* Coppie testo/sfondo verificate da tests/ca_ds_test.py (selettore: nome token testo / nome token sfondo / soglia) — fonte unica per l'audit di contrasto.
+DS_CONTRAST_PAIRS
+ text/bg 4.5 · text/surface-1 4.5 · text/surface-2 4.5 · text/surface-3 4.5 · text-dim/bg 4.5 · text-dim/surface-2 4.5 · text-dim/surface-3 4.5 ·
+ gold/bg 4.5 · gold/surface-2 4.5 · amber/bg 4.5 · bordeaux-text/bg 4.5 · bordeaux-text/surface-2 4.5 · ok/surface-2 4.5 · warn/surface-2 4.5 · err/surface-2 4.5 · info/surface-2 4.5 ·
+ on-gold/gold-btn 4.5 · on-bordeaux/bordeaux 4.5 · focus/bg 3 · line/bg 1.5 (decorativo)
+*/

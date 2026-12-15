@@ -25,3 +25,7 @@
 
 ## CP4 — REQUISITO OBBLIGATORIO «Revisione Atlante e Mappa del Multiverso» (15/12/2026, decisione utente)
 Revisione progettuale **prima** dell'implementazione (struttura funzionale + anteprime da approvare; l'utente rivede con ChatGPT): gerarchia dati; universi vs dimensioni vs realtà alternative vs raggruppamenti editoriali; navigazione per livelli; scalabilità oltre 79 universi; ricerca/filtri/collegamenti narrativi (nessun collegamento canonico inventato); schede universo; confronto; integrazione personaggi/varianti/opere/Timeline; layout iPhone/iPad/desktop; direzione artistica premium. Include la riconciliazione 2.147 (modello ritratti) ↔ 2.171 (24 entità cosmiche) e le Δ2 canon/runtime. Dettaglio in `DECISIONI_CP0_1.md`. Si esegue in Consegna D, non prima.
+
+
+## Aggiornamento 15/12/2026 — Consegna A (build `20261215-1200-ca1`)
+Eseguita la Consegna A del Consolidamento Premium (Design System runtime additivo, sicurezza essenziale SDK/CSP/sink HTML, anteprime, regressioni): vedi `docs/consolidamento/CONSEGNA_A_REPORT.md`. In attesa di collaudo e approvazione; B–F non avviate.

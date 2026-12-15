@@ -336,3 +336,7 @@ Il registro generale è superseduto operativamente da `docs/consolidamento/` (MA
 
 ## Aggiornamento 15/12/2026 (CP0.1)
 Conteggi DB reali (build f4) e discrepanze spiegate in `docs/consolidamento/CENSIMENTO_DATABASE_F4.md`; F06 (contatori Atlas classico 27/300/138 vs v2 79/2.171/6.801) ancora aperta.
+
+
+## Aggiornamento 15/12/2026 — Consegna A (build `20261215-1200-ca1`)
+Eseguita la Consegna A del Consolidamento Premium (Design System runtime additivo, sicurezza essenziale SDK/CSP/sink HTML, anteprime, regressioni): vedi `docs/consolidamento/CONSEGNA_A_REPORT.md`. In attesa di collaudo e approvazione; B–F non avviate.
