@@ -329,3 +329,6 @@ Nessuna voce dichiarata risolta senza collaudo ufficiale delle regole (`f3\colla
 
 ## Aggiornamento 14/12/2026 (Friends 3.0 F4) — build `20261214-2230-f4`
 **F4-01** (P1): Tessera del partner «In attesa» → causa radice nel riaggancio degli ascoltatori (`on()`), corretta e testata (SDK finto); da riconfermare su due dispositivi reali. **F4-02…06** (P2): sovrapposizione Miss Minutes, allineamento, layout desktop, voce classica, tipografia → corretti in TEST. **F4-07** (P2, trovato dai test): backup Match ripristinato a modulo già caricato non adottato → corretto. **F4-08** (P3): `f11_ui_test` leggeva un contatore XP animato (preesistente al commit `e5c9161`) → test corretto. **Aperti:** R-C1 (ripristino backup classico solo nel classico), F3-R3 (pulizia `rt`: regole F4 + collaudo ufficiale, decisione utente), ridisegno schermata-per-schermata di Chat/Attività/Rankings/Archivio, verifiche Safari/iPad reali, aggiornamento F3B→F4 su dati reali. Nessuna criticità dichiarata risolta senza approvazione.
+
+## Aggiornamento 15/12/2026 — CP0 Master Audit
+Il registro generale è superseduto operativamente da `docs/consolidamento/` (MASTER_AUDIT_PREMIUM, REGISTRO_RISERVE_PRE_RELEASE, REGISTRO_REQUISITI_STORICI); nessuna voce di questo registro è stata eliminata né dichiarata risolta.

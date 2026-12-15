@@ -1,0 +1,30 @@
+# REGISTRO RISERVE PRE-RELEASE — CP0 (15/12/2026)
+
+Nessuna riserva è dichiarata risolta in CP0. Severità: **B** = bloccante per la release consolidata, **A** alta, **M** media, **N** nota/limite dichiarato. Colonna «CP» = fase che la tratta.
+
+| ID | Area | Riserva | Sev | CP |
+|---|---|---|---|---|
+| R-001 | Friends | Privacy degli ascoltatori dopo blocco/revoca (nessun dato dell'altro membro deve restare visibile/aggiornarsi) | **B** | CP10 |
+| R-002 | Friends | F3-R3 pulizia sessioni `rt` (richiede modifica regole + nuovo collaudo ufficiale) | A | CP10 |
+| R-003 | Friends | Punteggi duelli fidati lato client; sessioni `rt` non cancellabili | M | CP10 |
+| R-004 | Friends | R-C1 ripristino classico; F3B→F4 su dati reali non verificato | A | CP10 |
+| R-005 | Friends | F4: collaudo reale (Safari/iPad/due account) non eseguito; redesign non al livello 9,5 | A | CP10 |
+| R-006 | Sicurezza | SRI assente sugli script Firebase/gstatic; CSP con `unsafe-inline`; Firestore compat residuo nel guscio | **B** | CP12 |
+| R-007 | Sicurezza | 118+16+5+6 `innerHTML` da audit puntuale | A | CP12 |
+| R-008 | Arcade | D-ARC-1 non implementata (5 giochi in UI/SW/pacchetto) | **B** | CP8 |
+| R-009 | Missioni | «Agente sul Campo» dipende da Time Crisis/Escape | A | CP6/CP8 |
+| R-010 | Missioni | Integrità dati reali non confermata → M0/M1/M2 non congelate; `m2_ui_test` #13/#15, Veterani #9 intermittenti | M | CP6 |
+| R-011 | Tessera | Bug slot sovrapposti Tessera/Stile, causa non accertata | A | CP5 |
+| R-012 | Quiz | Collaudo Apple reale Q3–Q7 non eseguito; `q4_core_test` A6 FAIL preesistente; 7 avvisi crawl | A | CP7 |
+| R-013 | Quiz | Manutenzione Q2/Q3 (A1–A5, M1–M5); 0/10.000+ fatti verificati; «indicata» 350 | M | CP7 |
+| R-014 | Quiz | `qp:` in crescita; `er:/qa:` non monotoni; compattazione storico tra dispositivi; capacità 3 MiB | M | CP7/CP12 |
+| R-015 | Atlas | Verifiche Apple reali (`ATLANTE_2_0_VERIFICHE_IN_SOSPESO.md`) | M | CP4 |
+| R-016 | Database | Varianti 0 verificate (D12), universi 43/100+, relazioni 8.372/10.000+ | M | CP4 |
+| R-017 | Immagini | 0/120 ritratti con diritti verificati; D-IR-14…16 aperte; ritratti nuove identità assenti | A | CP4 |
+| R-018 | Miss Minutes | Valutazione reale non raccolta; quota Gemini; gateway da ridistribuire; 077/125 mancanti | A | CP3 |
+| R-019 | Timeline | 7 locandine TMDB e logo mancanti; target tattili <36 px (9–18) | M | CP11 |
+| R-020 | Design | Palette/font divergenti (Rankings viola, Friends marrone, Quiz/Arcade) | A | CP1 |
+| R-021 | Test | KNOWN_FAILS: 19 suite/30 controlli; 8 BLOCKED + 10 NOT RUN legacy | M | CP12 |
+| R-022 | Packaging | Avviso crawl `index.html` preesistente; verifica Apple del precache | N | CP12 |
+| R-023 | Piattaforma | Chromium emulato ≠ Safari/iPad reali per tutte le aree | A | CP13 |
+| R-024 | Processo | Tag Git di rilascio: push rifiutato dal server (403) per più aree | N | CP13 |

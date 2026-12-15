@@ -1,0 +1,402 @@
+{
+ "iphone/home": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9132,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "iphone/atlante": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9146,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "Iowan Old Style",
+   "ui-monospace"
+  ]
+ },
+ "iphone/tessera": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9138,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace",
+   "Georgia"
+  ]
+ },
+ "iphone/missioni": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9132,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "iphone/timeline": {
+  "overflowX": 0,
+  "tapSotto36": 9,
+  "testoSotto11px": 9157,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "iphone/friends": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9139,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace",
+   "Georgia",
+   "Iowan Old Style"
+  ]
+ },
+ "iphone/rankings": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9133,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "iphone/quiz": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 6,
+  "famiglie": [
+   "ui-monospace",
+   "Georgia",
+   "system-ui"
+  ]
+ },
+ "iphone/arcade": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 8,
+  "famiglie": [
+   "system-ui",
+   "Arial"
+  ]
+ },
+ "ipad_v/home": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9131,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "ipad_v/atlante": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9145,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "Iowan Old Style",
+   "ui-monospace"
+  ]
+ },
+ "ipad_v/tessera": {
+  "overflowX": 0,
+  "tapSotto36": 1,
+  "testoSotto11px": 9132,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace",
+   "Georgia"
+  ]
+ },
+ "ipad_v/missioni": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9131,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "ipad_v/timeline": {
+  "overflowX": 0,
+  "tapSotto36": 17,
+  "testoSotto11px": 9171,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "ipad_v/friends": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9133,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace",
+   "Georgia",
+   "Iowan Old Style"
+  ]
+ },
+ "ipad_v/rankings": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9132,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "ipad_v/quiz": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 6,
+  "famiglie": [
+   "ui-monospace",
+   "Georgia",
+   "system-ui"
+  ]
+ },
+ "ipad_v/arcade": {
+  "overflowX": 0,
+  "tapSotto36": 1,
+  "testoSotto11px": 13,
+  "famiglie": [
+   "system-ui",
+   "Arial"
+  ]
+ },
+ "ipad_o/home": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9130,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "ipad_o/atlante": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9145,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "Iowan Old Style",
+   "ui-monospace"
+  ]
+ },
+ "ipad_o/tessera": {
+  "overflowX": 0,
+  "tapSotto36": 1,
+  "testoSotto11px": 9131,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace",
+   "Georgia"
+  ]
+ },
+ "ipad_o/missioni": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9130,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "ipad_o/timeline": {
+  "overflowX": 0,
+  "tapSotto36": 18,
+  "testoSotto11px": 9167,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "ipad_o/friends": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9132,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace",
+   "Georgia",
+   "Iowan Old Style"
+  ]
+ },
+ "ipad_o/rankings": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9131,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "ipad_o/quiz": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 6,
+  "famiglie": [
+   "ui-monospace",
+   "Georgia",
+   "system-ui"
+  ]
+ },
+ "ipad_o/arcade": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 13,
+  "famiglie": [
+   "system-ui",
+   "Arial"
+  ]
+ },
+ "desktop/home": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9130,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "desktop/atlante": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9145,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "Iowan Old Style",
+   "ui-monospace"
+  ]
+ },
+ "desktop/tessera": {
+  "overflowX": 0,
+  "tapSotto36": 1,
+  "testoSotto11px": 9131,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace",
+   "Georgia"
+  ]
+ },
+ "desktop/missioni": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9130,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "desktop/timeline": {
+  "overflowX": 0,
+  "tapSotto36": 18,
+  "testoSotto11px": 9169,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "desktop/friends": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9132,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace",
+   "Georgia",
+   "Iowan Old Style"
+  ]
+ },
+ "desktop/rankings": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 9131,
+  "famiglie": [
+   "IBM Plex Mono",
+   "-apple-system",
+   "Spectral",
+   "ui-monospace"
+  ]
+ },
+ "desktop/quiz": {
+  "overflowX": 0,
+  "tapSotto36": 0,
+  "testoSotto11px": 6,
+  "famiglie": [
+   "ui-monospace",
+   "Georgia",
+   "system-ui"
+  ]
+ },
+ "desktop/arcade": {
+  "overflowX": 0,
+  "tapSotto36": 1,
+  "testoSotto11px": 13,
+  "famiglie": [
+   "system-ui",
+   "Arial"
+  ]
+ }
+}
