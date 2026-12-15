@@ -6,82 +6,82 @@
 :root, :root[data-tva-theme="dark"] {
   color-scheme: dark;
   /* Antracite (superfici) */
-  --tva-bg: #0f0d0a;            /* sfondo app */
-  --tva-surface-1: #161310;     /* pannelli */
-  --tva-surface-2: #1e1a15;     /* carte */
-  --tva-surface-3: #28231c;     /* carte in rilievo, hover */
-  --tva-line: #4a3f2f;          /* bordi */
-  --tva-line-soft: #2f2820;
+  --tva-bg: #101114;            /* sfondo app */
+  --tva-surface-1: #191a1e;     /* pannelli */
+  --tva-surface-2: #24252a;     /* carte */
+  --tva-surface-3: #2f3137;     /* carte in rilievo, hover */
+  --tva-line: #44464e;          /* bordi */
+  --tva-line-soft: #2e3036;
   /* Testo */
-  --tva-text: #f1e8d8;
-  --tva-text-dim: #b3a58b;
-  --tva-text-faint: #8d8068;    /* solo testo decorativo/≥18px */
+  --tva-text: #eceae5;
+  --tva-text-dim: #adada8;
+  --tva-text-faint: #8a8b88;    /* solo testo decorativo/≥18px */
   /* Oro / ambra / bordeaux */
-  --tva-gold: #e3c79b;
-  --tva-gold-strong: #f0d9b0;
-  --tva-gold-deep: #b89560;
+  --tva-gold: #ddbb82;
+  --tva-gold-strong: #ecd2a2;
+  --tva-gold-deep: #a98b58;
   --tva-amber: #f59a23;
-  --tva-bordeaux: #7a1f2b;      /* riempimenti */
-  --tva-bordeaux-bright: #b8323f;
-  --tva-bordeaux-text: #f08a93; /* testo/icone bordeaux su scuro */
+  --tva-bordeaux: #781f32;      /* riempimenti */
+  --tva-bordeaux-bright: #a8324a;
+  --tva-bordeaux-text: #f08fa2; /* testo/icone bordeaux su scuro */
   /* Semantici */
   --tva-ok: #7cc79a; --tva-warn: #f5b04a; --tva-err: #f08a93; --tva-info: #7ab8dc;
   /* Su pulsanti */
-  --tva-on-gold: #1a1208;
+  --tva-on-gold: #14120d;
   --tva-on-bordeaux: #fff3ee;
   /* Effetti */
-  --tva-scrim: rgba(6, 5, 4, .72);
-  --tva-glow: 0 0 0 1px rgba(227, 199, 155, .28), 0 10px 34px rgba(245, 154, 35, .14);
+  --tva-scrim: rgba(8, 9, 11, .74);
+  --tva-glow: 0 0 0 1px rgba(221, 187, 130, .28), 0 10px 34px rgba(245, 154, 35, .12);
   --tva-shadow-1: 0 2px 8px rgba(0, 0, 0, .35);
   --tva-shadow-2: 0 14px 40px rgba(0, 0, 0, .55);
-  --tva-sheen: linear-gradient(160deg, rgba(227, 199, 155, .07), rgba(227, 199, 155, 0) 42%);
-  --tva-focus: #f6dc9c;
+  --tva-sheen: linear-gradient(160deg, rgba(221, 187, 130, .06), rgba(221, 187, 130, 0) 42%);
+  --tva-focus: #f3dba8;
 }
 
 :root[data-tva-theme="light"] {
   color-scheme: light;
-  --tva-bg: #f3ead6;
-  --tva-surface-1: #f8f1e1;
-  --tva-surface-2: #fdf8ec;
-  --tva-surface-3: #ece1c8;
-  --tva-line: #bfa97c;
-  --tva-line-soft: #dccfae;
-  --tva-text: #241d14;
-  --tva-text-dim: #5b4e3a;
-  --tva-text-faint: #7a6b52;
-  --tva-gold: #7a5714;          /* oro leggibile su carta */
-  --tva-gold-strong: #5e4209;
-  --tva-gold-deep: #a07a2c;
+  --tva-bg: #f1f0ec;
+  --tva-surface-1: #f7f6f2;
+  --tva-surface-2: #fdfcf9;
+  --tva-surface-3: #e7e5df;
+  --tva-line: #b9b6ac;
+  --tva-line-soft: #d9d6cc;
+  --tva-text: #1c1d21;
+  --tva-text-dim: #55565c;
+  --tva-text-faint: #73747a;
+  --tva-gold: #6f5410;          /* oro leggibile su carta */
+  --tva-gold-strong: #54400d;
+  --tva-gold-deep: #9a7a35;
   --tva-amber: #8a4a00;
-  --tva-bordeaux: #8e2433;
-  --tva-bordeaux-bright: #a82d3d;
-  --tva-bordeaux-text: #8e2433;
+  --tva-bordeaux: #781f32;
+  --tva-bordeaux-bright: #8e2640;
+  --tva-bordeaux-text: #781f32;
   --tva-ok: #2e6b47; --tva-warn: #8a5a00; --tva-err: #9c2433; --tva-info: #1f5c80;
-  --tva-on-gold: #fdf8ec;
-  --tva-on-bordeaux: #fff6f0;
-  --tva-scrim: rgba(36, 29, 20, .55);
-  --tva-glow: 0 0 0 1px rgba(122, 87, 20, .3), 0 10px 30px rgba(122, 87, 20, .12);
-  --tva-shadow-1: 0 2px 8px rgba(36, 29, 20, .14);
-  --tva-shadow-2: 0 14px 36px rgba(36, 29, 20, .25);
-  --tva-sheen: linear-gradient(160deg, rgba(122, 87, 20, .06), rgba(122, 87, 20, 0) 42%);
-  --tva-focus: #8e2433;
+  --tva-on-gold: #fdfcf9;
+  --tva-on-bordeaux: #fff7f8;
+  --tva-scrim: rgba(28, 29, 33, .55);
+  --tva-glow: 0 0 0 1px rgba(111, 84, 16, .3), 0 10px 30px rgba(111, 84, 16, .12);
+  --tva-shadow-1: 0 2px 8px rgba(28, 29, 33, .14);
+  --tva-shadow-2: 0 14px 36px rgba(28, 29, 33, .25);
+  --tva-sheen: linear-gradient(160deg, rgba(111, 84, 16, .06), rgba(111, 84, 16, 0) 42%);
+  --tva-focus: #781f32;
 }
 
 @media (prefers-color-scheme: light) {
   :root[data-tva-theme="auto"] {
     color-scheme: light;
-    --tva-bg: #f3ead6; --tva-surface-1: #f8f1e1; --tva-surface-2: #fdf8ec; --tva-surface-3: #ece1c8;
-    --tva-line: #bfa97c; --tva-line-soft: #dccfae;
-    --tva-text: #241d14; --tva-text-dim: #5b4e3a; --tva-text-faint: #7a6b52;
-    --tva-gold: #7a5714; --tva-gold-strong: #5e4209; --tva-gold-deep: #a07a2c; --tva-amber: #8a4a00;
-    --tva-bordeaux: #8e2433; --tva-bordeaux-bright: #a82d3d; --tva-bordeaux-text: #8e2433;
+    --tva-bg: #f1f0ec; --tva-surface-1: #f7f6f2; --tva-surface-2: #fdfcf9; --tva-surface-3: #e7e5df;
+    --tva-line: #b9b6ac; --tva-line-soft: #d9d6cc;
+    --tva-text: #1c1d21; --tva-text-dim: #55565c; --tva-text-faint: #73747a;
+    --tva-gold: #6f5410; --tva-gold-strong: #54400d; --tva-gold-deep: #9a7a35; --tva-amber: #8a4a00;
+    --tva-bordeaux: #781f32; --tva-bordeaux-bright: #8e2640; --tva-bordeaux-text: #781f32;
     --tva-ok: #2e6b47; --tva-warn: #8a5a00; --tva-err: #9c2433; --tva-info: #1f5c80;
-    --tva-on-gold: #fdf8ec; --tva-on-bordeaux: #fff6f0;
-    --tva-scrim: rgba(36, 29, 20, .55);
-    --tva-glow: 0 0 0 1px rgba(122, 87, 20, .3), 0 10px 30px rgba(122, 87, 20, .12);
-    --tva-shadow-1: 0 2px 8px rgba(36, 29, 20, .14); --tva-shadow-2: 0 14px 36px rgba(36, 29, 20, .25);
-    --tva-sheen: linear-gradient(160deg, rgba(122, 87, 20, .06), rgba(122, 87, 20, 0) 42%);
-    --tva-focus: #8e2433;
+    --tva-on-gold: #fdfcf9; --tva-on-bordeaux: #fff7f8;
+    --tva-scrim: rgba(28, 29, 33, .55);
+    --tva-glow: 0 0 0 1px rgba(111, 84, 16, .3), 0 10px 30px rgba(111, 84, 16, .12);
+    --tva-shadow-1: 0 2px 8px rgba(28, 29, 33, .14); --tva-shadow-2: 0 14px 36px rgba(28, 29, 33, .25);
+    --tva-sheen: linear-gradient(160deg, rgba(111, 84, 16, .06), rgba(111, 84, 16, 0) 42%);
+    --tva-focus: #781f32;
   }
 }
 

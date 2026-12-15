@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="it" data-tva-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TVA — Anteprima Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/tva-tokens.css">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tva-bg);color:var(--tva-text);font:400 var(--tva-fs-md)/var(--tva-lh-base) var(--tva-font-ui);min-height:100dvh}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+.ic{flex:0 0 auto}
+:focus-visible{outline:2px solid var(--tva-focus);outline-offset:2px;border-radius:8px}
+.mono{font-family:var(--tva-font-mono)}
+.eyebrow{font:500 .66rem/1.2 var(--tva-font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tva-text-dim)}
+.sh{min-height:100dvh;display:block}
+.main{min-width:0;padding:0 var(--tva-gutter) calc(96px + var(--tva-safe-b)) var(--tva-gutter-r)}
+.rail{display:none}
+/* barra inferiore (iPhone / iPad verticale) */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-around;gap:2px;padding:8px max(10px,var(--tva-safe-l)) calc(8px + var(--tva-safe-b)) max(10px,var(--tva-safe-r));background:color-mix(in srgb,var(--tva-surface-1) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--tva-line-soft)}
+.bar-i{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;padding:4px 2px;color:var(--tva-text-dim);font:500 .58rem/1.1 var(--tva-font-mono);letter-spacing:.05em;text-transform:uppercase;text-align:center;border-radius:12px}
+.bar-i[aria-current=page]{color:var(--tva-gold)}
+.bar-i[aria-current=page]::after{content:"";width:18px;height:2px;border-radius:2px;background:var(--tva-gold);margin-top:1px}
+.mm{position:fixed;right:max(12px,var(--tva-safe-r));bottom:calc(84px + var(--tva-safe-b));z-index:41;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--tva-gold-deep);background:var(--tva-surface-2);color:var(--tva-gold);box-shadow:var(--tva-shadow-2)}
+@media(min-width:640px){.bar{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:min(640px,calc(100% - 48px));border:1px solid var(--tva-line);border-radius:22px;box-shadow:var(--tva-shadow-2)}.bar-i{font-size:.62rem;min-height:54px}.mm{bottom:92px}.main{padding-inline:32px;padding-bottom:120px}}
+/* rail laterale (iPad orizzontale / desktop) */
+@media(min-width:1024px){
+ .sh{display:grid;grid-template-columns:96px minmax(0,1fr)}
+ .bar{display:none}
+ .rail{display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100dvh;padding:20px 10px;background:var(--tva-surface-1);border-right:1px solid var(--tva-line-soft)}
+ .rail-brand{display:flex;flex-direction:column;align-items:center;gap:2px;font:600 1.05rem/1 var(--tva-font-display);color:var(--tva-gold);letter-spacing:.2em}.rail-brand small{display:none;font:500 .58rem/1 var(--tva-font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tva-text-dim)}
+ .rail-grp{display:flex;flex-direction:column;gap:4px}.rail-h{display:none;padding:0 12px 6px;font:500 .6rem/1 var(--tva-font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--tva-text-faint)}
+ .rail-i{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px;border-radius:14px;color:var(--tva-text-dim);font:500 .58rem/1.1 var(--tva-font-mono);letter-spacing:.05em;text-transform:uppercase;text-align:center;border:1px solid transparent}
+ .rail-i:hover{background:var(--tva-surface-2);color:var(--tva-text)}
+ .rail-i[aria-current=page]{background:var(--tva-surface-2);color:var(--tva-gold);border-color:var(--tva-line)}
+ .rail-foot{margin-top:auto;display:none}
+ .main{padding:0 36px 48px;max-width:none}.mm{bottom:24px;right:20px}
+}
+@media(min-width:1280px){
+ .sh{grid-template-columns:248px minmax(0,1fr)}
+ .rail{padding:26px 16px;gap:22px}.rail-brand{align-items:flex-start;padding:0 8px;font-size:1.35rem}.rail-brand small{display:block;margin-top:6px}
+ .rail-h{display:block}.rail-i{flex-direction:row;gap:12px;padding:11px 12px;font-size:.7rem;text-align:left}
+ .rail-foot{display:flex;padding:10px 8px;border-top:1px solid var(--tva-line-soft)}.rail-agent{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem}.rail-agent i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--tva-gold),var(--tva-bordeaux))}.rail-agent small{display:block;font:500 .6rem/1.2 var(--tva-font-mono);color:var(--tva-text-dim);letter-spacing:.1em}
+ .main{padding:0 56px 56px}
+}
+/* tipografia condivisa */
+.disp{font-family:var(--tva-font-display);font-weight:600;letter-spacing:.01em;line-height:1.08;color:var(--tva-text)}
+.gold{color:var(--tva-gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--tva-line);background:var(--tva-surface-3);font:600 .88rem/1 var(--tva-font-ui);cursor:pointer}
+.btn.pri{background:var(--tva-gold);color:var(--tva-on-gold);border-color:var(--tva-gold-strong)}
+.btn.ghost{background:transparent}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--tva-line);background:var(--tva-surface-1);color:var(--tva-text-dim);font:500 .8rem/1 var(--tva-font-ui)}
+.chip[aria-pressed=true]{color:var(--tva-on-gold);background:var(--tva-gold);border-color:var(--tva-gold-strong)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+body{background:radial-gradient(1200px 700px at 50% -10%,color-mix(in srgb,var(--tva-bordeaux) 30%,transparent),transparent 60%),var(--tva-bg)}
+.ac{max-width:1280px;margin:0 auto}
+.ac-top{display:flex;align-items:center;gap:12px;padding:calc(14px + var(--tva-safe-t)) 0 10px}
+.ac-back{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--tva-line);background:var(--tva-surface-2)}
+.ac-logo{font:600 .78rem/1 var(--tva-font-mono);letter-spacing:.32em;color:var(--tva-amber);text-transform:uppercase}
+.ac-title{font:700 clamp(1.7rem,6vw,3rem)/1.02 var(--tva-font-display);letter-spacing:.01em;margin:6px 0 2px}
+.ac-sub{color:var(--tva-text-dim);max-width:46ch}
+/* HUD giocatore */
+.hud{display:grid;gap:10px;margin:14px 0 18px;padding:14px;border-radius:14px;background:var(--tva-surface-1);border:1px solid var(--tva-line);position:relative}
+.hud::before,.hud::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--tva-amber);opacity:.9}
+.hud::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}.hud::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.hud-r{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.hud b{font:600 .95rem/1.1 var(--tva-font-ui)}.hud small{display:block;font:500 .62rem/1.3 var(--tva-font-mono);letter-spacing:.14em;color:var(--tva-text-dim);text-transform:uppercase}
+.pips{display:flex;gap:6px}.pips i{width:26px;height:10px;transform:skewX(-20deg);background:var(--tva-surface-3);border:1px solid var(--tva-line)}.pips i.on{background:var(--tva-amber);border-color:var(--tva-amber);box-shadow:0 0 12px color-mix(in srgb,var(--tva-amber) 60%,transparent)}
+/* poster giochi */
+.games{display:grid;gap:14px}
+.gm{--ac:var(--tva-gold);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;border-radius:20px;border:1px solid color-mix(in srgb,var(--ac) 55%,var(--tva-line));background:linear-gradient(180deg,var(--tva-surface-2),var(--tva-bg));isolation:isolate;box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 12%,transparent),0 18px 40px -18px color-mix(in srgb,var(--ac) 55%,transparent)}
+.gm .art{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.gm::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.gm::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--tva-bg) 88%,transparent) 78%)}
+.gm-in{padding:18px;display:flex;flex-direction:column;gap:8px}
+.gm-n{font:600 .66rem/1 var(--tva-font-mono);letter-spacing:.24em;color:var(--ac)}
+.gm h2{font:700 1.7rem/1.05 var(--tva-font-display);color:var(--tva-text)}
+.gm p{font-size:.86rem;color:var(--tva-text-dim)}
+.gm-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.gm-st{font:500 .66rem/1.3 var(--tva-font-mono);letter-spacing:.1em;color:var(--tva-text-dim);text-transform:uppercase}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--ac);color:#101114;font:700 .84rem/1 var(--tva-font-ui);letter-spacing:.04em;text-transform:uppercase;border:0}
+.gm.q{--ac:var(--tva-gold)}.gm.w{--ac:var(--tva-bordeaux-text)}.gm.d{--ac:var(--tva-amber)}
+.gm .emb{position:absolute;right:14px;top:14px;width:72px;height:72px;color:var(--ac);opacity:.9}
+.gm.feat{min-height:330px}.gm.feat h2{font-size:2.1rem}
+.drawers{display:grid;gap:10px;margin-top:18px}
+.dr{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--tva-line-soft);background:var(--tva-surface-1);font-weight:600}
+.dr span{color:var(--tva-gold)}
+.foot{margin-top:18px;color:var(--tva-text-faint);font:500 .72rem/1.5 var(--tva-font-mono);letter-spacing:.04em}
+@media(min-width:640px){.games{grid-template-columns:1fr 1fr}.gm.feat{grid-column:1/-1;min-height:360px}.hud-r{justify-content:flex-start;gap:28px}.drawers{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.games{grid-template-columns:1.25fr 1fr 1fr}.gm,.gm.feat{grid-column:auto;min-height:520px}.gm h2,.gm.feat h2{font-size:2rem}.gm .emb{width:96px;height:96px}.gm-in{padding:22px}}
+@media(min-width:1280px){.ac-wrap{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}.hud{margin-top:0;position:sticky;top:24px;grid-template-columns:1fr}.hud-r{flex-direction:column;align-items:flex-start;gap:12px}.drawers{grid-template-columns:1fr}.gm,.gm.feat{min-height:600px}}
+</style></head>
+<body class="ds-scope"><div class="sh">
+<aside class="rail" aria-label="Navigazione principale"><div class="rail-brand"><b>TVA</b><small>Archivio Centrale</small></div>
+<div class="rail-grp"><span class="rail-h">Archivio</span><a class="rail-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Home</span></a><a class="rail-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 7h6M12 12h6M6 17h6"/><circle cx="12" cy="7" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="17" r="1.2"/></svg><span>Timeline</span></a><a class="rail-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Atlante</span></a><a class="rail-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg><span>Centrale TVA</span></a><a class="rail-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2M14.5 10h4M14.5 13h3"/></svg><span>Tessera</span></a><a class="rail-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 0 0 7c2.5 0 3.5-3.5 7-3.5a3.5 3.5 0 1 1 0 7c-3.5 0-4.5-3.5-7-3.5"/></svg><span>Friends</span></a></div><div class="rail-grp"><span class="rail-h">Gioca</span><a class="rail-i" href="#" aria-current=page><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10.5" rx="5"/><path d="M7.5 10.5v3.5M5.8 12.2h3.4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="18" cy="13.2" r=".9"/></svg><span>TVA Arcade</span></a><a class="rail-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/><path d="M3 20h18"/></svg><span>TVA Rankings</span></a></div>
+<div class="rail-foot"><span class="rail-agent"><i></i>Variante<small>VAR-761224</small></span></div></aside>
+<div class="main"><div class="ac"><header class="ac-top"><a class="ac-back" href="#" aria-label="Torna a TVA Archives"><svg class="ic " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><span class="ac-logo">TVA / Arcade</span></header>
+<h1 class="ac-title">Ogni universo.<br>Una nuova sfida.</h1><p class="ac-sub">Tre esperienze Marvel in un solo punto di accesso. Scegli un archivio per iniziare.</p>
+<div class="ac-wrap"><aside class="hud" aria-label="Giocatore"><div class="hud-r"><div><small>Giocatore</small><b>Variante</b></div><div><small>Agente sul Campo</small><b>2 di 3 giochi</b></div></div><div class="pips" aria-label="2 giochi diversi su 3"><i class="on"></i><i class="on"></i><i></i></div>
+<div class="hud-r"><small>Dati di esempio · i progressi restano su questo dispositivo</small></div></aside>
+<div><div class="games"><article class="gm q feat"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<radialGradient id="gq" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="var(--tva-gold)" stop-opacity=".55"/><stop offset=".45" stop-color="var(--tva-bordeaux-bright)" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="300" fill="url(#gq)"/>
+<g fill="none" stroke="var(--tva-gold)" stroke-opacity=".45" stroke-width="1"><ellipse cx="200" cy="165" rx="150" ry="52" transform="rotate(-14 200 165)"/><ellipse cx="200" cy="165" rx="112" ry="38" transform="rotate(-14 200 165)"/><ellipse cx="200" cy="165" rx="170" ry="70" transform="rotate(18 200 165)" stroke-opacity=".25"/></g>
+<path d="M196 -10 L206 60 L190 110 L210 175 L196 240 L204 310" stroke="var(--tva-gold)" stroke-width="2.2" fill="none" stroke-opacity=".9"/>
+<path d="M196 -10 L206 60 L190 110 L210 175 L196 240 L204 310" stroke="var(--tva-gold)" stroke-width="9" fill="none" stroke-opacity=".12"/>
+<circle cx="200" cy="165" r="5" fill="var(--tva-gold)"/><circle cx="92" cy="92" r="2" fill="var(--tva-gold)" fill-opacity=".7"/><circle cx="318" cy="70" r="1.6" fill="var(--tva-gold)" fill-opacity=".7"/><circle cx="330" cy="215" r="2.4" fill="var(--tva-bordeaux-bright)"/></svg><svg class="emb" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="36" cy="36" r="30"/><circle cx="36" cy="36" r="8"/><path d="M36 36 L66.0 36.0"/><path d="M36 36 L57.2 57.2"/><path d="M36 36 L36.0 66.0"/><path d="M36 36 L14.8 57.2"/><path d="M36 36 L6.0 36.0"/><path d="M36 36 L14.8 14.8"/><path d="M36 36 L36.0 6.0"/><path d="M36 36 L57.2 14.8"/></svg><div class="gm-in"><span class="gm-n">01</span><h2>Quiz Marvel 2.0</h2><p>La conoscenza del multiverso</p><div class="gm-ft"><span class="gm-st">Ruota · Campagna · Prove Supreme</span><a class="go" href="#"><svg class="ic " viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg> Gioca</a></div></div></article><article class="gm w"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<radialGradient id="gw" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="var(--tva-bordeaux-text)" stop-opacity=".55"/><stop offset=".45" stop-color="var(--tva-bordeaux)" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="300" fill="url(#gw)"/>
+<g fill="none" stroke="var(--tva-bordeaux-text)" stroke-opacity=".45" stroke-width="1"><ellipse cx="200" cy="165" rx="150" ry="52" transform="rotate(-14 200 165)"/><ellipse cx="200" cy="165" rx="112" ry="38" transform="rotate(-14 200 165)"/><ellipse cx="200" cy="165" rx="170" ry="70" transform="rotate(18 200 165)" stroke-opacity=".25"/></g>
+<path d="M196 -10 L206 60 L190 110 L210 175 L196 240 L204 310" stroke="var(--tva-bordeaux-text)" stroke-width="2.2" fill="none" stroke-opacity=".9"/>
+<path d="M196 -10 L206 60 L190 110 L210 175 L196 240 L204 310" stroke="var(--tva-bordeaux-text)" stroke-width="9" fill="none" stroke-opacity=".12"/>
+<circle cx="200" cy="165" r="5" fill="var(--tva-bordeaux-text)"/><circle cx="92" cy="92" r="2" fill="var(--tva-bordeaux-text)" fill-opacity=".7"/><circle cx="318" cy="70" r="1.6" fill="var(--tva-bordeaux-text)" fill-opacity=".7"/><circle cx="330" cy="215" r="2.4" fill="var(--tva-bordeaux)"/></svg><svg class="emb" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M36 10c-12 0-18 8-18 18 0 8 4 12 4 18h28c0-6 4-10 4-18 0-10-6-18-18-18z"/><path d="M30 28c0-4 3-6 6-6s6 2 6 6c0 4-6 4-6 9"/><circle cx="36" cy="44" r="1.2" fill="currentColor"/><path d="M26 58h20"/></svg><div class="gm-in"><span class="gm-n">02</span><h2>Who Am I?</h2><p>Scopri l'identità nascosta</p><div class="gm-ft"><span class="gm-st">Indizi · Silhouette</span><a class="go" href="#"><svg class="ic " viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg> Gioca</a></div></div></article><article class="gm d"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<radialGradient id="gd" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="var(--tva-amber)" stop-opacity=".55"/><stop offset=".45" stop-color="var(--tva-bordeaux)" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="300" fill="url(#gd)"/>
+<g fill="none" stroke="var(--tva-amber)" stroke-opacity=".45" stroke-width="1"><ellipse cx="200" cy="165" rx="150" ry="52" transform="rotate(-14 200 165)"/><ellipse cx="200" cy="165" rx="112" ry="38" transform="rotate(-14 200 165)"/><ellipse cx="200" cy="165" rx="170" ry="70" transform="rotate(18 200 165)" stroke-opacity=".25"/></g>
+<path d="M196 -10 L206 60 L190 110 L210 175 L196 240 L204 310" stroke="var(--tva-amber)" stroke-width="2.2" fill="none" stroke-opacity=".9"/>
+<path d="M196 -10 L206 60 L190 110 L210 175 L196 240 L204 310" stroke="var(--tva-amber)" stroke-width="9" fill="none" stroke-opacity=".12"/>
+<circle cx="200" cy="165" r="5" fill="var(--tva-amber)"/><circle cx="92" cy="92" r="2" fill="var(--tva-amber)" fill-opacity=".7"/><circle cx="318" cy="70" r="1.6" fill="var(--tva-amber)" fill-opacity=".7"/><circle cx="330" cy="215" r="2.4" fill="var(--tva-bordeaux)"/></svg><svg class="emb" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="12" y="20" width="26" height="38" rx="3" transform="rotate(-14 25 39)"/><rect x="24" y="16" width="26" height="38" rx="3"/><rect x="36" y="20" width="26" height="38" rx="3" transform="rotate(14 49 39)"/><path d="M37 30l2.5 5 5.5.8-4 3.8 1 5.4-5-2.7-5 2.7 1-5.4-4-3.8 5.5-.8z"/></svg><div class="gm-in"><span class="gm-n">03</span><h2>Secret Wars Draft</h2><p>Costruisci la squadra definitiva</p><div class="gm-ft"><span class="gm-st">Draft · Carte</span><a class="go" href="#"><svg class="ic " viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg> Gioca</a></div></div></article></div>
+<div class="drawers"><a class="dr" href="#">I miei progressi <span>+</span></a><a class="dr" href="#">Backup locale <span>+</span></a></div>
+<p class="foot">TVA ARCADE · funziona anche offline. I progressi dei giochi non modificano XP, missioni o rank di TVA Archives.</p></div></div></div></div>
+<nav class="bar" aria-label="Navigazione principale"><a class="bar-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Home</span></a><a class="bar-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 7h6M12 12h6M6 17h6"/><circle cx="12" cy="7" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="17" r="1.2"/></svg><span>Timeline</span></a><a class="bar-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><span>Atlante</span></a><a class="bar-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="m9 13 2 2 4-4"/></svg><span>Centrale TVA</span></a><a class="bar-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.8-1.6 2-2.2 3-2.2s2.2.6 3 2.2M14.5 10h4M14.5 13h3"/></svg><span>Tessera</span></a><a class="bar-i" href="#" ><svg class="ic " viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 0 0 7c2.5 0 3.5-3.5 7-3.5a3.5 3.5 0 1 1 0 7c-3.5 0-4.5-3.5-7-3.5"/></svg><span>Friends</span></a></nav>
+<button class="mm" aria-label="Miss Minutes"><svg class="ic " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg></button>
+</div>
+<script>(function(){var q=new URLSearchParams(location.search).get("t");if(q)document.documentElement.setAttribute("data-tva-theme",q);})();</script>
+</body></html>
