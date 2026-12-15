@@ -135,3 +135,10 @@ Legenda priorità: P0 = blocca la release consolidata; P1 = alta; P2 = media; P3
 
 ## 6. Cosa NON è stato fatto in CP0 (onestà)
 Nessuna esecuzione di Gemini, Firebase reale, Safari/iPad reali, misura del tempo di avvio, audit puntuale dei 118 `innerHTML`, né ricontrollo di tutte le suite (codice invariato dall'ultimo run F4). Tutto ciò è pianificato in CP12/CP13.
+
+
+## ERRATA CP0.1 (15/12/2026, dopo segnalazione dell'utente e censimento sui dati distribuiti)
+1. **Conteggi Database**: §3.4 citava «varianti 0 verificate/171», «universi 43/100+», «relazioni 8.372/10.000+» (conteggi DB9 per stato). I conteggi consultabili nell'app sono **2.171 personaggi (identità+varianti+cosmiche), 79 universi, 6.801 voci, 8.372 relazioni narrative documentate (993 verificate), 13.456 righe in staging, 77 universi canon (43 verificati + 34 fonte singola)**. Dettaglio, fonte e metodo: `CENSIMENTO_DATABASE_F4.md`. Valore «43 universi» **da considerare errato** come totale consultabile.
+2. **Firestore (R-006)**: l'affermazione «`index.html` referenzia ancora `firebase-firestore-compat.js` nel guscio classico» era imprecisa. Fatti verificati: gli `<script>` statici sono **tre** (`firebase-app-compat`, `firebase-database-compat`, `firebase-auth-compat` 10.13.0 da `www.gstatic.com`, **senza SRI**) caricati all'avvio benché `CLOUD_ENABLED=false`; Firestore compare solo nel ramo F1 neutralizzato che caricherebbe `firebase-firestore-compat.js` **a richiesta** (`SDK_URL`, righe ≈41686–41757) e nella CSP (`connect-src` include `firestore.googleapis.com`). Friends 3.0 usa un SDK locale (`friends3/vendor/firebase/10.13.0`).
+3. **`innerHTML`**: il conteggio «118» era una stima per occorrenze; il censimento strutturato (`tools/cp_innerhtml_census.py`) dà 144 sink in 4 file: 74 letterali, 8 con escaper, **62 da revisionare** (49 in `index.html`, 7 in `tessera2.js`, 6 Arcade). Nessuna vulnerabilità accertata; origine dei dati ancora da verificare.
+4. **Numerazione macro-fasi**: vedi `MATRICE_CORRISPONDENZA_MACROFASI.md` (il registro CP0 usava la numerazione storica 01–12 della tabella con un «13» improprio).

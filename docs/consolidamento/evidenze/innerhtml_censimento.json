@@ -1,0 +1,403 @@
+{
+ "totali": {
+  "S": 74,
+  "X": 8,
+  "D": 62
+ },
+ "per_file": {
+  "index.html": {
+   "S": 65,
+   "X": 6,
+   "D": 49
+  },
+  "arcade/time-crisis/index.html": {
+   "S": 0,
+   "X": 0,
+   "D": 2
+  },
+  "arcade/draft/index.html": {
+   "S": 2,
+   "X": 0,
+   "D": 4
+  },
+  "tessera2/tessera2.js": {
+   "S": 7,
+   "X": 2,
+   "D": 7
+  }
+ },
+ "da_revisionare": [
+  {
+   "file": "index.html",
+   "line": 23391,
+   "sink": ".innerHTML =",
+   "rhs": "'<span class=\"next-watch-tag\">' + (TAG_EMOJI[item.tag] || '') + '</span>' +         '<span class=\"next-watch-text\">' +           '<span clas"
+  },
+  {
+   "file": "index.html",
+   "line": 23598,
+   "sink": ".innerHTML =",
+   "rhs": "'<span class=\"next-watch-tag\">' + (TAG_EMOJI[it.tag] || '') + '</span>' +           '<span class=\"next-watch-text\"><span class=\"next-watch-t"
+  },
+  {
+   "file": "index.html",
+   "line": 23611,
+   "sink": ".innerHTML =",
+   "rhs": "motivi.map(function(m) { return '<li>' + m + '</li>'; }).join('')"
+  },
+  {
+   "file": "index.html",
+   "line": 23706,
+   "sink": ".innerHTML =",
+   "rhs": "ordinatePerBarra.map(function(label) {           var pct = dati.percentuali[label];           return '<div class=\"tessera-dna-reveal-row\"><s"
+  },
+  {
+   "file": "index.html",
+   "line": 23713,
+   "sink": ".innerHTML =",
+   "rhs": "infoTop.ic + ' ' + infoTop.nome"
+  },
+  {
+   "file": "index.html",
+   "line": 23850,
+   "sink": ".innerHTML =",
+   "rhs": "f.ic + ' ' + f.nome.toUpperCase()"
+  },
+  {
+   "file": "index.html",
+   "line": 23879,
+   "sink": ".innerHTML =",
+   "rhs": "'\\uD83C\\uDF0C ' + u.nome.toUpperCase()"
+  },
+  {
+   "file": "index.html",
+   "line": 23947,
+   "sink": ".innerHTML =",
+   "rhs": "'<div class=\"mv-map-stats-card\">' + percHtml +       '<div class=\"mv-map-stats-grid\">' +       '<div class=\"mv-map-stat\"><span class=\"mv-map"
+  },
+  {
+   "file": "index.html",
+   "line": 24352,
+   "sink": ".innerHTML =",
+   "rhs": "'<span class=\"next-watch-tag\">' + (TAG_EMOJI[next.tag] || '') + '</span>' +         '<span class=\"next-watch-text\">' +           '<span clas"
+  },
+  {
+   "file": "index.html",
+   "line": 25001,
+   "sink": ".innerHTML =",
+   "rhs": "ordinateMini.slice(0, 3).map(function(label) {             var arch = ARCHETIPI_SINGOLI[label];             return '<div class=\"tessera-dna-"
+  },
+  {
+   "file": "index.html",
+   "line": 25031,
+   "sink": ".innerHTML =",
+   "rhs": "'La tua Variante appartiene prevalentemente alla classe:<b>' + archetipo + '</b>'"
+  },
+  {
+   "file": "index.html",
+   "line": 26312,
+   "sink": ".innerHTML =",
+   "rhs": "'<strong>' + name + '</strong> &mdash; ' + stato + '<br>' + desc"
+  },
+  {
+   "file": "index.html",
+   "line": 26993,
+   "sink": ".innerHTML =",
+   "rhs": "ordinate.map(function(p, idx) {         return '<div class=\"friends-lb-row' + (p.isMe ? ' friends-lb-me' : '') + '\">' +           '<span cla"
+  },
+  {
+   "file": "index.html",
+   "line": 27042,
+   "sink": ".innerHTML =",
+   "rhs": "'<p class=\"friends-compare-summary\">' + rgEscAttrLocal(pa.name) + ' &middot; ' + pa.stats.pct + '% &nbsp;&mdash;&nbsp; ' + rgEscAttrLocal(pb"
+  },
+  {
+   "file": "index.html",
+   "line": 27111,
+   "sink": ".innerHTML =",
+   "rhs": "groups.map(function(g, idx) {         return '<div class=\"friends-mini-card friends-group-card\" data-group-idx=\"' + idx + '\">' +           '"
+  },
+  {
+   "file": "index.html",
+   "line": 27172,
+   "sink": ".innerHTML =",
+   "rhs": "g.members.map(function(m, i) {         var stats = calcolaStatistichePersona(m.watchedIds, m.watchedAnimIds);         var isMe = m.tesseraId"
+  },
+  {
+   "file": "index.html",
+   "line": 27840,
+   "sink": ".innerHTML =",
+   "rhs": "'<p class=\"gsr-empty\">Nessun risultato per &laquo;' + q + '&raquo;.</p>'"
+  },
+  {
+   "file": "index.html",
+   "line": 29074,
+   "sink": ".innerHTML =",
+   "rhs": "'<p class=\"sync-conflict-msg\" id=\"syncConflictMsg\"></p>' +         '<pre class=\"sync-conflict-diff\" id=\"syncConflictDiff\" hidden></pre>' +  "
+  },
+  {
+   "file": "index.html",
+   "line": 29743,
+   "sink": ".innerHTML =",
+   "rhs": "ordinate.map(function(p, idx) {           var presenza = p.online             ? '<span class=\"live-room-presence live-room-online\" title=\"Va"
+  },
+  {
+   "file": "index.html",
+   "line": 30698,
+   "sink": ".innerHTML =",
+   "rhs": "'<p class=\"cmp-scroll-hint\">&#8596; scorri lateralmente per vedere tutta la tabella</p>' +           '<table class=\"cmp-table\"><thead><tr><t"
+  },
+  {
+   "file": "index.html",
+   "line": 31002,
+   "sink": ".innerHTML =",
+   "rhs": "P.join('')"
+  },
+  {
+   "file": "index.html",
+   "line": 31007,
+   "sink": ".innerHTML =",
+   "rhs": "'<strong>' + rgEscAttr(node.name) + '</strong><p role=\"status\" aria-live=\"polite\">' + shown.length + (shown.length === 1 ? ' collegamento mo"
+  },
+  {
+   "file": "index.html",
+   "line": 31310,
+   "sink": ".innerHTML =",
+   "rhs": "'<strong>' + label + '</strong><p class=\"mg-info-conn-title\">' + ref + '</p>'"
+  },
+  {
+   "file": "index.html",
+   "line": 32957,
+   "sink": "insertAdjacentHTML(",
+   "rhs": "'afterbegin', hmScene(p.scene))"
+  },
+  {
+   "file": "index.html",
+   "line": 32982,
+   "sink": ".innerHTML =",
+   "rhs": "hmScene('luoghi')"
+  },
+  {
+   "file": "index.html",
+   "line": 33253,
+   "sink": ".innerHTML =",
+   "rhs": "udScene(uid, fk)"
+  },
+  {
+   "file": "index.html",
+   "line": 33500,
+   "sink": ".innerHTML =",
+   "rhs": "'<svg width=\"' + size + '\" height=\"' + size + '\" viewBox=\"-17 -17 34 34\" focusable=\"false\"><g>' + mpShape(nk, nk === 'principale' ? 6.5 : 8,"
+  },
+  {
+   "file": "index.html",
+   "line": 33504,
+   "sink": ".innerHTML =",
+   "rhs": "'<svg width=\"38\" height=\"12\" viewBox=\"0 0 38 12\" focusable=\"false\"><line x1=\"2\" y1=\"6\" x2=\"36\" y2=\"6\" stroke=\"' + c.col + '\" stroke-width=\"'"
+  },
+  {
+   "file": "index.html",
+   "line": 33569,
+   "sink": ".innerHTML =",
+   "rhs": "defs + '<g class=\"mp-world\"><g class=\"mp-bgl\"></g><g class=\"mp-dyn\"></g></g>'"
+  },
+  {
+   "file": "index.html",
+   "line": 33775,
+   "sink": ".innerHTML =",
+   "rhs": "'<span aria-hidden=\"true\">◌</span> Fuori mappa · ' + UM.special().length"
+  },
+  {
+   "file": "index.html",
+   "line": 33908,
+   "sink": ".innerHTML =",
+   "rhs": "'<span aria-hidden=\"true\">◌</span> Fuori mappa · ' + UM.special().length"
+  },
+  {
+   "file": "index.html",
+   "line": 34496,
+   "sink": ".innerHTML =",
+   "rhs": "COVER.replace(/a2cg/g, 'a2cgE')"
+  },
+  {
+   "file": "index.html",
+   "line": 34583,
+   "sink": ".innerHTML =",
+   "rhs": "emblem(kind, id, name, n)"
+  },
+  {
+   "file": "index.html",
+   "line": 34584,
+   "sink": ".innerHTML =",
+   "rhs": "emblem(kind, id, name, n)"
+  },
+  {
+   "file": "index.html",
+   "line": 34593,
+   "sink": ".innerHTML =",
+   "rhs": "'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 80\" focusable=\"false\">' + (DECOR[key] || '') + '</svg>'"
+  },
+  {
+   "file": "index.html",
+   "line": 35464,
+   "sink": ".innerHTML =",
+   "rhs": "'<button type=\"button\" class=\"ts-back\" aria-label=\"Indietro\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" str"
+  },
+  {
+   "file": "index.html",
+   "line": 36587,
+   "sink": ".innerHTML =",
+   "rhs": "'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><defs><linearGradient id=\"d4og\" x1=\"0\" y1="
+  },
+  {
+   "file": "index.html",
+   "line": 37078,
+   "sink": ".innerHTML =",
+   "rhs": "'<span class=\"cen-tab-ic\" aria-hidden=\"true\">' + s[1] + '</span><span class=\"cen-tab-l\">' + s[2] + '</span>'"
+  },
+  {
+   "file": "index.html",
+   "line": 37087,
+   "sink": ".innerHTML =",
+   "rhs": "'<div class=\"cen-ag-top\"><div class=\"cen-ag-id\"><span class=\"cen-ag-kick\">AGENTE TVA</span><span class=\"cen-ag-name\" data-f=\"name\">Variante<"
+  },
+  {
+   "file": "index.html",
+   "line": 37107,
+   "sink": ".innerHTML =",
+   "rhs": "'<button type=\"button\" class=\"cen-sbtn\" data-go-sec=\"missioni\">🎯<span>Missioni</span></button><button type=\"button\" class=\"cen-sbtn\" data-go"
+  },
+  {
+   "file": "index.html",
+   "line": 37251,
+   "sink": ".innerHTML =",
+   "rhs": "'<span>Missioni concluse: <b>' + bank.ricompensate.length + '</b></span><span>XP da missioni: <b>' + (bank.totale || 0) + '</b></span>'"
+  },
+  {
+   "file": "index.html",
+   "line": 39572,
+   "sink": ".innerHTML =",
+   "rhs": "E.svg(idx, { p: P.pc, s: P.sc, fin: P.fin, size: 48 })"
+  },
+  {
+   "file": "index.html",
+   "line": 39730,
+   "sink": ".innerHTML =",
+   "rhs": "'<div class=\"tc-3d\" id=\"tcCard3d\"><div class=\"tc-face tc-front\">' + pr_[0] + '</div><div class=\"tc-face tc-back\">' + pr_[1] + '</div></div>'"
+  },
+  {
+   "file": "index.html",
+   "line": 39804,
+   "sink": ".innerHTML =",
+   "rhs": "'<svg viewBox=\"-24 -24 48 48\" aria-hidden=\"true\" focusable=\"false\"><circle r=\"21\" fill=\"rgba(0,0,0,.3)\" stroke=\"currentColor\" stroke-width=\""
+  },
+  {
+   "file": "index.html",
+   "line": 39854,
+   "sink": ".innerHTML =",
+   "rhs": "'<div class=\"tc-ed-top\"><button type=\"button\" class=\"tc-btn tc-btn-ghost\" id=\"tcEdCancel\">Annulla</button><h3>Personalizza<small class=\"tc-e"
+  },
+  {
+   "file": "index.html",
+   "line": 39970,
+   "sink": ".innerHTML =",
+   "rhs": "A.thumb('tema', q.id, 'tt' + q.n, { theme: ed.draft.tema, frame: ed.draft.cornice, model: tmodel })"
+  },
+  {
+   "file": "index.html",
+   "line": 40011,
+   "sink": ".innerHTML =",
+   "rhs": "'<svg viewBox=\"-24 -24 48 48\" aria-hidden=\"true\" focusable=\"false\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"r"
+  },
+  {
+   "file": "index.html",
+   "line": 40059,
+   "sink": ".innerHTML =",
+   "rhs": "'<div class=\"tc-ph-box\"><h3>La tua foto</h3><div class=\"tc-ph-view\" id=\"tcPhView\" style=\"width:' + S + 'px;height:' + S + 'px\"><canvas id=\"t"
+  },
+  {
+   "file": "index.html",
+   "line": 40129,
+   "sink": ".innerHTML =",
+   "rhs": "'<div class=\"tc-ed-top\"><button type=\"button\" class=\"tc-btn tc-btn-ghost\" id=\"tcShClose\">Chiudi</button><h3>Condividi</h3><span class=\"tc-sp"
+  },
+  {
+   "file": "arcade/time-crisis/index.html",
+   "line": 67,
+   "sink": ".innerHTML=",
+   "rhs": "'<defs><linearGradient id=\"sg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"'+s.g[0]+'\"/><stop offset=\"1\" stop-color=\"'+s.g[1]+'"
+  },
+  {
+   "file": "arcade/time-crisis/index.html",
+   "line": 73,
+   "sink": ".innerHTML=",
+   "rhs": "'<i></i><span></span><div class=\"life\"></div>'+(e.kind==='hold'?'<div class=\"hold\"></div>':'')"
+  },
+  {
+   "file": "arcade/draft/index.html",
+   "line": 460,
+   "sink": ".innerHTML=",
+   "rhs": "artSvg(c)}"
+  },
+  {
+   "file": "arcade/draft/index.html",
+   "line": 460,
+   "sink": ".innerHTML=",
+   "rhs": "artSvg(c)"
+  },
+  {
+   "file": "arcade/draft/index.html",
+   "line": 613,
+   "sink": ".innerHTML=",
+   "rhs": "sceneSvg(k,'0 215 360 160')"
+  },
+  {
+   "file": "arcade/draft/index.html",
+   "line": 620,
+   "sink": ".innerHTML=",
+   "rhs": "sceneSvg(k)"
+  },
+  {
+   "file": "tessera2/tessera2.js",
+   "line": 121,
+   "sink": ".innerHTML =",
+   "rhs": "SC.scene(bg, 'a')"
+  },
+  {
+   "file": "tessera2/tessera2.js",
+   "line": 123,
+   "sink": ".innerHTML =",
+   "rhs": "fxHtml(fx, 'sx')"
+  },
+  {
+   "file": "tessera2/tessera2.js",
+   "line": 265,
+   "sink": ".innerHTML =",
+   "rhs": "'<svg viewBox=\"0 0 124 124\" aria-hidden=\"true\"><circle cx=\"62\" cy=\"62\" r=\"' + R + '\" fill=\"none\" stroke=\"rgba(227,199,155,.16)\" stroke-width"
+  },
+  {
+   "file": "tessera2/tessera2.js",
+   "line": 484,
+   "sink": ".innerHTML =",
+   "rhs": "'<svg viewBox=\"0 0 90 90\" aria-hidden=\"true\"><circle cx=\"45\" cy=\"45\" r=\"' + R_ + '\" fill=\"none\" stroke=\"rgba(227,199,155,.16)\" stroke-width="
+  },
+  {
+   "file": "tessera2/tessera2.js",
+   "line": 539,
+   "sink": ".innerHTML =",
+   "rhs": "EM.svg(kind === 'uni' ? 1 : kind === 'luogo' ? 9 : 17, { p: '#2a1519', s: '#e3c79b' })"
+  },
+  {
+   "file": "tessera2/tessera2.js",
+   "line": 548,
+   "sink": ".innerHTML =",
+   "rhs": "'<svg viewBox=\"0 0 48 48\"><defs><radialGradient id=\"' + u + 'a\" cx=\".35\" cy=\".3\" r=\".85\"><stop offset=\"0\" stop-color=\"' + g1 + '\"/><stop off"
+  },
+  {
+   "file": "tessera2/tessera2.js",
+   "line": 599,
+   "sink": ".innerHTML =",
+   "rhs": "EM.svg(typeof idt.emx === 'number' ? idt.emx : 0, { p: '#2a1519', s: '#e3c79b' })"
+  }
+ ]
+}

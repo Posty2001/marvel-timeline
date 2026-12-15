@@ -1,0 +1,126 @@
+{
+ "build": "20261214-2230-f4",
+ "metodo": "lettura diretta dei file distribuiti (atlante2/data, miss-minutes/knowledge, quiz2/data/q2) + tools/db_conteggi.py (canon) + conteggio righe staging (solo repository)",
+ "runtime": {
+  "voci_totali": 6801,
+  "storiche_index": 452,
+  "nuove_db": 6349,
+  "arricchite": 357,
+  "storiche_per_tipo_kind": {
+   "pi": 311,
+   "pc": 1,
+   "pv": 3,
+   "hh": 3,
+   "mm": 2,
+   "Ug": 27,
+   "og": 17,
+   "ag": 16,
+   "lg": 9,
+   "Pg": 7,
+   "eg": 7,
+   "tg": 49
+  },
+  "db_per_tipo": {
+   "artefatto": 380,
+   "attore": 979,
+   "battaglia": 20,
+   "entita-cosmica": 24,
+   "identita": 1661,
+   "creatore": 458,
+   "evento": 50,
+   "organizzazione": 556,
+   "luogo": 379,
+   "opera": 1579,
+   "pianeta": 11,
+   "specie": 29,
+   "universo": 52,
+   "variante": 171
+  },
+  "persone_ui": 2171,
+  "universi_ui": 79,
+  "universi_storici": 27,
+  "universi_db": 52
+ },
+ "canonico": {
+  "voci": 6801,
+  "per_categoria": {
+   "identita": 1976,
+   "hub": 3,
+   "mantello": 2,
+   "universo": 77,
+   "organizzazione": 573,
+   "artefatto": 392,
+   "luogo": 395,
+   "evento": 57,
+   "titolo": 49,
+   "creatore": 458,
+   "attore": 979,
+   "opera": 1579,
+   "specie": 29,
+   "battaglia": 20,
+   "pianeta": 11,
+   "entita-cosmica": 22,
+   "variante": 171
+  },
+  "per_livello": {
+   "A": 449,
+   "B": 469,
+   "C": 5875
+  },
+  "stati": {
+   "voci_canoniche_per_stato": {
+    "verificata": 6588,
+    "documentata-fonte-singola": 205
+   },
+   "documentate_fonte_singola_per_tipo": {
+    "universo": 34,
+    "variante": 171
+   },
+   "staging_da_verificare_per_tipo": {
+    "variante": 2520,
+    "universo": 4088
+   },
+   "nota": "documentata-fonte-singola NON e' verificata: nessuna progressione/XP; i totali per categoria includono entrambi gli stati, qui separati"
+  }
+ },
+ "staging": {
+  "righe_totali_non_deduplicate": 13456,
+  "per_tipo": {
+   "universo": 4089,
+   "variante": 2520,
+   "artefatto": 1568,
+   "specie": 1534,
+   "evento": 1391,
+   "identita": 662,
+   "organizzazione": 626,
+   "opera": 488,
+   "entita-cosmica": 218,
+   "n/d": 159,
+   "attore": 117,
+   "luogo": 40,
+   "creatore": 33,
+   "episodio": 5,
+   "pianeta": 4,
+   "battaglia": 2
+  }
+ },
+ "relazioni": {
+  "narrative_db": 8127,
+  "verificate_db": 786,
+  "narrative_storiche": 245,
+  "verificate_storiche_narrative": 207,
+  "documentate_totali": 8372,
+  "verificate_totali": 993,
+  "editoriali_escluse": 1027,
+  "controparti": 5
+ },
+ "miss_minutes": {
+  "core": 62,
+  "atlas_db": 6349,
+  "schede_totali": 6411
+ },
+ "quiz": {
+  "domande": 4791,
+  "profili": 557
+ }
+}

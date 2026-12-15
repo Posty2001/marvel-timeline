@@ -332,3 +332,7 @@ Nessuna voce dichiarata risolta senza collaudo ufficiale delle regole (`f3\colla
 
 ## Aggiornamento 15/12/2026 — CP0 Master Audit
 Il registro generale è superseduto operativamente da `docs/consolidamento/` (MASTER_AUDIT_PREMIUM, REGISTRO_RISERVE_PRE_RELEASE, REGISTRO_REQUISITI_STORICI); nessuna voce di questo registro è stata eliminata né dichiarata risolta.
+
+
+## Aggiornamento 15/12/2026 (CP0.1)
+Conteggi DB reali (build f4) e discrepanze spiegate in `docs/consolidamento/CENSIMENTO_DATABASE_F4.md`; F06 (contatori Atlas classico 27/300/138 vs v2 79/2.171/6.801) ancora aperta.

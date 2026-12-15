@@ -15,3 +15,9 @@
 **CP12**: dimensioni · peso index · avvio · lazy · immagini · memoria · SW/cache · fluidità · Safari · accessibilità/contrasto/tastiera · backup/restore · sicurezza · privacy · migrazioni (misure etichettate emulate/reali).
 **CP13**: pacchetto consolidato · collaudo Apple reale · checklist · rollback · approvazione · tag.
 **Macro-fasi future (preservate)**: TVA Comics Library · Timeline Immersive · TVA Live completamento · Cloud & Data Security residuo · Final Release.
+
+
+## ERRATA CP0.1 — CP4 e CP3 con conteggi effettivi
+**CP4 (aggiunte)**: riconciliare per ID canon↔runtime le Δ2 (entità cosmiche 22/24, universi 77/79) · riconciliare livelli A/B/C (6.793 vs 6.801) · decidere come contare dimensioni/realtà alternative (oggi solo categoria `universo`) · rendere coerenti i contatori Atlas classico (27/300/138) e Atlas v2 (79/2.171/6.801) (F06) · mostrare nell'UI «verificata / documentata fonte singola» · progredire verso 100+ universi e 300+ varianti **solo** con la verifica incrementale D12 (vedi `PROPOSTE_TECNICHE_CP0_REV.md`).
+**CP3 (aggiunte)**: verificare con domande reali la copertura delle 315 identità storiche (solo 53 trovate per nome nell'archivio statico `core+atlas_db`) e delle 357 voci arricchite; test di coerenza MM↔Atlas.
+**CP7 (aggiunta)**: controllo referenziale profili/domande Q2 ↔ alias Atlas (nessun legame ID oggi).

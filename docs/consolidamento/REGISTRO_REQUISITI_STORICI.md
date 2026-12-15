@@ -82,3 +82,17 @@ Fonte: MASTER_ROADMAP (13 macro-fasi), CLAUDE.md, registri di fase, decisioni ap
 
 ## Requisiti trasversali storici (sempre validi)
 Branch solo `test/tva-archives`; `main` congelato; costo ≤ 1 €/mese; nessuna perdita dati personali; niente dati personali all'AI online; ID/chiavi immutabili; «Funzionalità cancellate» non reinserite; documentata ≠ verificata; nessun «completata» senza approvazione.
+
+
+## ERRATA CP0.1 — conteggi effettivi (build `20261214-2230-f4`; fonte `CENSIMENTO_DATABASE_F4.md`; metodo: lettura dei file distribuiti + `tools/db_conteggi.py`)
+| Obiettivo storico | Consultabile oggi (UI) | Canon | Verificato | Stato |
+|---|---|---|---|---|
+| Personaggi 1.000+ | **2.171** (identità+varianti+cosmiche) | 1.976 identità (2.147 con varianti) | 6.588 voci canon verificate (non per sola categoria) | IMP (raggiunto, soglia superata) |
+| Varianti 300+ | 171 (+3 storiche) | 171 | **0** (tutte «fonte singola»); 2.520 in staging | PAR |
+| Artefatti/armi 200+ | 396 | 392 | verificati (livello B/C) | IMP |
+| Universi/dimensioni 100+ | **79** (27 storici + 52 db) | 77 (43 verif. + 34 fonte singola) | 43 | PAR (79/100+; dimensioni/realtà alternative non contate a parte); 4.088 universi in staging |
+| Relazioni narrative 10.000+ | — | **8.372 documentate** | **993** | PAR |
+La riga «Universi 100+ → 43» del registro CP0 è sostituita dai valori sopra (non cancellata: vedi errata).
+
+## Mappa numerazione (vedi `MATRICE_CORRISPONDENZA_MACROFASI.md`)
+Le sezioni «Macro-fase NN» di questo registro seguono la **tabella storica 01–12**; la corrispondenza con le 13 macro-fasi ufficiali è nella matrice. Nessun requisito è stato rinumerato o perso.
