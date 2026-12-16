@@ -366,25 +366,25 @@
   var atF = { rar: 'tutte', st: 'tutti' };
   function chipsRow(label, opts, val, fn) { var r = el('div', 't2-fchips'); r.setAttribute('role', 'group'); r.setAttribute('aria-label', label); opts.forEach(function (o) { var c = el('button', 't2-fchip' + (val === o[0] ? ' on' : ''), o[1]); c.type = 'button'; c.setAttribute('aria-pressed', val === o[0] ? 'true' : 'false'); c.addEventListener('click', function () { fn(o[0]); }); r.appendChild(c); }); return r; }
   function filterBar(withRar) {
-    var f = el('div', 't2-fbar'); f.appendChild(chipsRow('Disponibilità', [['tutti', 'Tutti'], ['disp', 'Disponibili'], ['bloc', 'Bloccati']], atF.st, function (v) { atF.st = v; renderPanel(); }));
+    var f = el('div', 't2-fbar'); f.appendChild(chipsRow('Disponibilità', [['tutti', 'Tutti'], ['disp', 'Disponibili'], ['equip', 'Equipaggiati'], ['bloc', 'Bloccati']], atF.st, function (v) { atF.st = v; renderPanel(); }));
     if (withRar) f.appendChild(chipsRow('Rarità', [['tutte', 'Ogni rarità']].concat(Object.keys(RW.rarities).map(function (k) { return [k, RW.rarities[k]]; })), atF.rar, function (v) { atF.rar = v; renderPanel(); }));
     return f;
   }
-  function passF(un, rar) { return !((atF.st === 'disp' && !un) || (atF.st === 'bloc' && un) || (atF.rar !== 'tutte' && rar && rar !== atF.rar)); }
+  function passF(un, rar, sel) { return !((atF.st === 'disp' && !un) || (atF.st === 'bloc' && un) || (atF.st === 'equip' && !sel) || (atF.rar !== 'tutte' && rar && rar !== atF.rar)); }
   function rewardTiles(cat, wrap, msg) {
     if (cat === 'titolo') {
       wrap.appendChild(filterBar(true)); var g0 = el('div', 't2-grid');
       RW.catalog.filter(function (r) { return r.cat === cat; }).forEach(function (r) {
-        if (!passF(RW.isUnlocked(r.id), r.rar)) return; var un = RW.isUnlocked(r.id), pg = RW.progress(r.id), sub = un ? RW.rarities[r.rar] : RW.rarities[r.rar] + ' · ' + r.desc + (pg && !pg.ok && pg.tot > 1 ? ' (' + pg.cur + '/' + pg.tot + ')' : '');
+        if (!passF(RW.isUnlocked(r.id), r.rar, draft[cat] === r.id)) return; var un = RW.isUnlocked(r.id), pg = RW.progress(r.id), sub = un ? RW.rarities[r.rar] : RW.rarities[r.rar] + ' · ' + r.desc + (pg && !pg.ok && pg.tot > 1 ? ' (' + pg.cur + '/' + pg.tot + ')' : '');
         g0.appendChild(tile(draft[cat] === r.id, !un, r.nome, '', sub, function () { if (!un) { msg.textContent = 'Ancora bloccato: ' + r.desc; return; } msg.textContent = ''; draft[cat] = r.id; draft.tmodo = 'ufficiale'; dchg(); renderPanel(); }));
       });
       wrap.appendChild(g0); return;
     }
     wrap.appendChild(filterBar(true));
     var grid = el('div', 't2-grid t2-grid-ct');
-    if (cat === 'effetto' && passF(true, '')) grid.appendChild(ctile({ id: '__none', n: 'Nessun effetto', rar: '', tag: 'Carta pulita' }, cat, true, !draft.effetto, cardSvg({ effetto: null }, 'fxn'), function () { tryOn = null; draft.effetto = null; if (draft.st && draft.st.fx && draft.st.fx !== 'tema') draft.st.fx = 'tema'; dchg(); renderPanel(); }));
+    if (cat === 'effetto' && passF(true, '', !draft.effetto)) grid.appendChild(ctile({ id: '__none', n: 'Nessun effetto', rar: '', tag: 'Carta pulita' }, cat, true, !draft.effetto, cardSvg({ effetto: null }, 'fxn'), function () { tryOn = null; draft.effetto = null; if (draft.st && draft.st.fx && draft.st.fx !== 'tema') draft.st.fx = 'tema'; dchg(); renderPanel(); }));
     RW.catalog.filter(function (r) { return r.cat === cat; }).forEach(function (r, i) {
-      var un = RW.isUnlocked(r.id), pg = RW.progress(r.id), over = {}; over[cat] = r.id; if (!passF(un, r.rar)) return;
+      var un = RW.isUnlocked(r.id), pg = RW.progress(r.id), over = {}; over[cat] = r.id; if (!passF(un, r.rar, draft[cat] === r.id)) return;
       var pct = pg && pg.tot ? Math.max(0, Math.min(100, Math.round(100 * pg.cur / pg.tot))) : 0;
       var info = { id: r.id, n: r.nome, rar: r.rar, tag: RW.rarities[r.rar] + (un && draft[cat] === r.id ? ' · In uso' : ''), req: un ? '' : r.desc, prog: un || !pg || pg.tot <= 1 ? null : { pct: pct, txt: pg.cur + ' / ' + pg.tot } };
       var tryFn = function () { tryOn = { cat: cat, id: r.id, name: r.nome, req: r.desc, prog: pg && pg.tot > 1 ? pg.cur + ' / ' + pg.tot : '', pct: pct }; renderPanel(); reStage(); };
@@ -457,7 +457,7 @@
       body.appendChild(el('h4', 't2-h4', 'Titoli ufficiali (ottenuti con la progressione)')); rewardTiles('titolo', body, msg);
     } else if (atTab === 'sfondo') {
       var sn = snap(); body.appendChild(el('h4', 't2-h4 t2-h4n', 'Sfondi animati (' + C.BGS.length + ')')); body.appendChild(filterBar(false)); var ag = el('div', 't2-grid t2-grid-ct t2-grid-bgs'); C.BGS.forEach(function (bg, bi) {
-        if (!passF(C.isUnlocked(S2, bg.id), '')) return; var un = C.isUnlocked(S2, bg.id), r = C.evalCond(bg.cond, sn), pct = r.need ? Math.max(0, Math.min(100, Math.round((Number(r.have) || 0) * 100 / r.need))) : 100;
+        if (!passF(C.isUnlocked(S2, bg.id), '', draft.bg === bg.id)) return; var un = C.isUnlocked(S2, bg.id), r = C.evalCond(bg.cond, sn), pct = r.need ? Math.max(0, Math.min(100, Math.round((Number(r.have) || 0) * 100 / r.need))) : 100;
         var art = cardSvg({}, 'bg' + bi, bg.id), tag = un ? (C.isFree(bg) ? 'Disponibile' : 'Sbloccato') : 'Da sbloccare';
         ag.appendChild(ctile({ id: bg.id, n: bg.n, rar: '', tag: tag, req: un ? '' : C.reqText(bg.cond), prog: un ? null : { pct: pct, txt: C.progText(bg.cond, r) } }, 'sfondo', un, draft.bg === bg.id, art, function () {
           if (!un) { tryOn = { cat: 'sfondo', id: bg.id, name: bg.n, req: C.reqText(bg.cond), prog: C.progText(bg.cond, r), pct: pct }; if (r.pend) loadAtlas(function () { refreshUnlocks(); renderPanel(); }); renderPanel(); reStage(); return; }
