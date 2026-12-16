@@ -39231,12 +39231,13 @@ try {
     } else {   // vertical: carta da collezione, composizione autonoma (arco ritratto, targa nome, pannello progressione)
       a = { cx: 360, cy: 400, r: 170 };
       g += th.draw(Wd, Ht, u) + (o.under ? o.under(Wd, Ht, u, th) : '') + (legF ? legBg(Wd, Ht, u) : '');
+      /* C1b: effetti e veli di leggibilità DIETRO emblema e testi della testata (prima venivano disegnati sopra e li oscuravano) */
+      if (fxId && FX[fxId]) g += FX[fxId](Wd, Ht, { cx: 360, cy: 420, r: 200 }, u);
+      g += scrim(u, 0, 215, th.bg, 0.72) + scrim(u, 628, 200, th.bg, 0.88, 1);
       // stelo decorativo e dettagli narrativi in testata
       g += '<g stroke="' + acc + '" stroke-opacity=".5" fill="none"><path d="M80 98H300M420 98H640"/><path d="M80 98l8-6v12zM640 98l-8-6v12z" fill="' + acc + '" fill-opacity=".5" stroke="none"/><path d="M110 108H290M430 108H610" stroke-opacity=".2"/></g>';
       g += emblem(360, 92, 34, acc, 2.8);
       g += T(360, 168, 'TIME VARIANCE AUTHORITY', { size: 28, fill: inkO, mono: 1, ls: 4, weight: 700, anchor: 'middle' }) + T(360, 196, 'ARCHIVI TEMPORALI · SEZIONE VARIANTI', { size: 20, fill: sub, mono: 1, ls: 2, anchor: 'middle' });
-      if (fxId && FX[fxId]) g += FX[fxId](Wd, Ht, { cx: 360, cy: 420, r: 200 }, u);
-      g += scrim(u, 0, 215, th.bg, 0.72) + scrim(u, 628, 200, th.bg, 0.88, 1);
       g += portrait(m, 120, 214, 480, 432, 'arch', u, th, { leg: leg, rays: 1, fade: 1, bw: 6 });
       // targa identita': nome, titolo, Variant ID
       var nw3 = 560, fs3 = fit(nm, 700, '', SERIF, nw3, 84, 36), nmW3 = clip(nm, 700, '', SERIF, fs3, nw3), nby = 734;   /* 3.2.5: ritratto -12, nome +10: respiro ritratto/nome/titolo */

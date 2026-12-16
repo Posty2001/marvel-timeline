@@ -316,7 +316,16 @@ try:
         t = _re.sub(r"        if \(window\.tvaDS && window\.tvaDS\.theme\) \{ window\.tvaDS\.theme\.set\(darkModeToggleEl\.checked \? 'dark' : 'light'\); return; \}\n", '', t, count=1)
         return t
     ok('G9 index.html: le uniche differenze ammesse da Consegna B (tema unico, collegamenti Home/Rankings, onboarding unico, etichetta Arcade)', cbrev(ni).count('tva-ds-theme') == 0 and cbrev(ni).count('utenteGiaRegistrato') == 0 and cbrev(ni).count('dsThemeSeg') == 0 and cbrev(ni).count('home-b.') == 0 and ni.count('tva-ds-theme') >= 2 and ni.count('utenteGiaRegistrato') >= 2)
-    def fuori13(t): return fuori(f13rev(carev(cbrev(t))))
+    # Consegna C / C1b (16/12/2026): ammessa SOLO la riga di ordine «effetti e veli di leggibilità dietro emblema e testi della testata» (layout verticale della carta).
+    _FXL = "      if (fxId && FX[fxId]) g += FX[fxId](Wd, Ht, { cx: 360, cy: 420, r: 200 }, u);\n      g += scrim(u, 0, 215, th.bg, 0.72) + scrim(u, 628, 200, th.bg, 0.88, 1);\n"
+    _CMT = "      /* C1b: effetti e veli di leggibilità DIETRO emblema e testi della testata (prima venivano disegnati sopra e li oscuravano) */\n"
+    def ccrev(t):
+        if _CMT + _FXL not in t: return t
+        t = t.replace(_CMT + _FXL, '', 1)
+        marker = "ARCHIVI TEMPORALI · SEZIONE VARIANTI', { size: 20, fill: sub, mono: 1, ls: 2, anchor: 'middle' });\n"
+        return t.replace(marker, marker + _FXL, 1)
+    ok('G10 index.html: unica differenza ammessa da Consegna C/C1b = ordine di effetti e veli nel layout verticale', (_CMT + _FXL) in ni and ccrev(ni).count(_CMT) == 0 and ccrev(ni).count(_FXL) == 1)
+    def fuori13(t): return fuori(f13rev(carev(cbrev(ccrev(t)))))
     ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche dichiarate in G6/G8/G9)', fuori(oi) == fuori13(ni))
     for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:
         ok('G4 %s identico a %s' % (f, REF11), subprocess.run(['git', 'show', REF11 + ':' + f], cwd=ROOT, capture_output=True, text=True).stdout == open(os.path.join(ROOT, f)).read())
