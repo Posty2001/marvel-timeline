@@ -49,8 +49,8 @@ function wantList() { var p = myPrefs(); return Object.keys(p).filter(function (
 function stopWatch() { if (X.W) { X.W.stop(); X.W = null; } if (X.MW) { X.MW.stop(); X.MW = null; } if (X.MI) { try { X.MI(); } catch (e) {} X.MI = null; } clearInterval(X.hb); X.hb = 0; clearInterval(X.rt); X.rt = 0; if (X.rtT) { clearTimeout(X.rtT); X.rtT = 0; } X.rtg = null; X.S = null; X.theirs = {}; X.pid = ''; X.rtv = null; X.mbusy = false; X.rkMine = null; }
 function ensure() {
   var g = G(); if (!g.verified || !g.pid || !g.active || g.blocked || !Net.state || !Net.act) { if (X.pid) stopWatch(); return false; }
-  if (X.pid === g.pid && X.uid === g.uid && X.partner === g.partner && X.W) { var bk = lsGet(KBK) || ''; if (bk !== X.bk) { X.bk = bk; adoptBk(); draw(); } return true; }       /* F4: un backup ripristinato a modulo già caricato (dashboard di Insieme) viene adottato senza ricaricare */
-  stopWatch(); X.pid = g.pid; X.uid = g.uid; X.partner = g.partner; X.bk = lsGet(KBK) || ''; adoptBk();
+  if (X.pid === g.pid && X.uid === g.uid && X.partner === g.partner && X.ep === (g.ep || '') && X.W) { var bk = lsGet(KBK) || ''; if (bk !== X.bk) { X.bk = bk; adoptBk(); draw(); } return true; }       /* F4: un backup ripristinato a modulo già caricato (dashboard di Insieme) viene adottato senza ricaricare */
+  stopWatch(); X.ep = g.ep || ''; X.pid = g.pid; X.uid = g.uid; X.partner = g.partner; X.bk = lsGet(KBK) || ''; adoptBk();
   X.W = Net.act.watch(g.pid, g.uid, g.partner, function (s) { X.S = s; draw(); retryPending(); flushMq(); rtTick(); });
   clearInterval(X.rt); X.rt = setInterval(function () { guard(); retryPending(); flushMq(); rtTick(); }, 5000);          /* il punteggio rimasto in coda riparte anche senza nuove modifiche nel database */
   X.MW = Net.act.matchWatch(g.pid, g.partner, wantList(), function (t) { X.theirs = t; draw(); });

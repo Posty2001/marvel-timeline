@@ -96,20 +96,23 @@ var N = {
   watchPairs: function (uid, cb) { return on(R('userPairs/' + uid), function (s) { var v = s.val() || {}; cb(Object.keys(v).map(function (k) { return { pid: k, ts: +v[k] || 0 }; }).sort(function (a, b) { return b.ts - a.ts; })); }, function (e) { cb(null, e); }); },
   /* stato completo di un Nexus; `errors` dice quali parti non sono leggibili (es. regole non aggiornate) */
   watchNexus: function (pid, uid, cb) {
-    var S = { uid: uid, meta: null, members: null, join: null, reactivate: null, block: null, cards: {}, errors: {} }, offs = [], t = 0;
+    var S = { uid: uid, meta: null, members: null, join: null, reactivate: null, block: null, cards: {}, errors: {} }, offs = [], t = 0, cardsOff = null, lastEp = null;
     function push() { clearTimeout(t); t = setTimeout(function () { cb(JSON.parse(JSON.stringify(S))); }, 30); }
     function watch(key, path, store) { offs.push(on(R('pairs/' + pid + '/' + path), function (s) { store(s.val()); delete S.errors[key]; push(); }, function (e) { S.errors[key] = (e && e.code) || 'error'; store(null); push(); })); }
-    watch('meta', 'meta', function (v) { S.meta = v; });
+    watch('meta', 'meta', function (v) { S.meta = v; var ep = v && typeof v.ep === 'string' ? v.ep : ''; if (C.epoch.get(pid) !== ep) { C.epoch.set(pid, ep); attachCards(); if (ep !== lastEp) { lastEp = ep; try { W.dispatchEvent(new W.CustomEvent('tva-f3-epoch', { detail: { pid: pid, ep: ep } })); } catch (e) {} } } });
     watch('members', 'members', function (v) { S.members = v; });
     watch('reactivate', 'reactivate', function (v) { S.reactivate = v; });
     watch('block', 'block', function (v) { S.block = v; });
     watch('join', 'join', function (v) { S.join = v; });                               /* elenco leggibile solo dai membri con le regole F1 */
-    watch('cards', 'card', function (v) { S.cards = v || {}; });
+    /* R-001: le card vivono nell'epoca corrente del canale; si riagganciano quando l'epoca ruota (un ascoltatore sul canale vecchio non riceve più nulla) */
+    function attachCards() { if (cardsOff) { cardsOff(); var i = offs.indexOf(cardsOff); if (i >= 0) offs.splice(i, 1); cardsOff = null; } S.cards = {}; cardsOff = on(R(C.path(pid, 'card')), function (s) { S.cards = s.val() || {}; delete S.errors.cards; push(); }, function (e) { S.errors.cards = (e && e.code) || 'error'; S.cards = {}; push(); }); offs.push(cardsOff); }
+    attachCards();
     return function () { clearTimeout(t); offs.forEach(function (o) { o(); }); };
   },
   create: function (uid) {
     var now = serverNow(), pid = C.newToken(rnd).pid;
-    return upd(C.ops.createPair(uid, pid, now)).then(function () { return upd(C.ops.linkUserPair(uid, pid, now)); }).then(function () { return pid; });
+    var ep0 = C.newEp(rnd); C.epoch.set(pid, ep0);
+    return upd(C.ops.createPair(uid, pid, now, ep0)).then(function () { return upd(C.ops.linkUserPair(uid, pid, now)); }).then(function () { return pid; });
   },
   invite: function (uid, pid) {
     var tk = C.tokenFor(pid, rnd), now = serverNow(), exp = C.inviteExp(now);
@@ -131,21 +134,22 @@ var N = {
   probeJoin: function (pid, uid) { return R('pairs/' + pid + '/join/' + uid).once('value').then(function (s) { return { exists: s.exists() }; }, function () { return { err: true }; }); },
   linkUserPair: function (uid, pid) { return upd(C.ops.linkUserPair(uid, pid, serverNow())); },
   confirm: function (pid, joiner, h) { return upd(C.ops.confirm(pid, joiner, h)); },
-  close: function (pid, rev) { return upd(C.ops.close(pid, rev)); },
+  close: function (pid, rev) { return upd(C.ops.close(pid, rev, C.newEp(rnd))); },                                  /* R-001: la revoca ruota l'epoca nella stessa scrittura */
   consent: function (pid, uid, rev) { return upd(C.ops.consent(pid, uid, rev)); },
   withdraw: function (pid, uid) { return upd(C.ops.withdraw(pid, uid)); },
-  reopen: function (pid, rev) { return upd(C.ops.reopen(pid, rev)); },
-  block: function (pid, uid) { return upd(C.ops.block(pid, uid)); },
+  reopen: function (pid, rev) { return upd(C.ops.reopen(pid, rev, C.newEp(rnd))); },                               /* R-001: la riattivazione (doppio consenso) apre una NUOVA epoca */
+  block: function (pid, uid) {   /* R-001: il PRIMO blocco ruota l'epoca; i successivi no (il canale è già chiuso) */
+    return Promise.all([R('pairs/' + pid + '/meta').once('value'), R('pairs/' + pid + '/block').once('value')]).then(function (r) { var m = r[0].val() || {}, has = r[1].exists(); return upd(C.ops.block(pid, uid, has ? null : { ep: C.newEp(rnd), rev: m.rev | 0 })); }); },
   unblock: function (pid, uid) { return upd(C.ops.unblock(pid, uid)); },
-  publishCard: function (pid, uid, card) { return setv('pairs/' + pid + '/card/' + uid, card); },
-  removeCard: function (pid, uid) { return setv('pairs/' + pid + '/card/' + uid, null); }
+  publishCard: function (pid, uid, card) { return upd(C.ops.card(pid, uid, card)); },
+  removeCard: function (pid, uid) { return upd(C.ops.card(pid, uid, null)); }
 };
 
 /* ---------- Chat privata e archiviazione (F2) ----------
    Tutte le scritture passano da tvaF3Chat.ops (le stesse collaudate sulle regole F2). Nessuna copia locale persistente dei messaggi del partner:
    i dati vivono in memoria finché il legame è accessibile (nessun accesso a dati revocati tramite cache). */
 
-function pth(pid, s) { return 'pairs/' + pid + '/' + s; }
+function pth(pid, s) { return C.path(pid, s); }   /* R-001: epoca del canale */
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 var CHAT = {
   /* ascolta gli ultimi `limit` messaggi + reazioni + letture + contatore + proposta di archiviazione. cb(stato) dopo ~40 ms di accorpamento */

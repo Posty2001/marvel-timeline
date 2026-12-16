@@ -29,7 +29,7 @@ function cleanText(t) {                                      /* niente caratteri
 }
 
 /* ---------- scritture (multi-percorso) ---------- */
-var P = function (pid, s) { return 'pairs/' + pid + '/' + s; };
+var P = function (pid, s) { var G = typeof globalThis !== 'undefined' ? globalThis : self, e = (G.__tvaF3Ep || {})[pid]; return 'pairs/' + pid + '/' + (e && /^(chat|rx|read|cnt|archive|card|pm|pmi|ev|duel|rt|dsc|rk|lr|col)$/.test(String(s).split('/')[0]) ? 'c/' + e + '/' : '') + s; };   /* R-001: contenuti sotto l'epoca del canale (meta.ep); senza ep = percorso storico */
 var ops = {
   /* il contatore dei messaggi attivi viaggia nella STESSA scrittura atomica: active = precedente + 1, last = id */
   send: function (pid, uid, mid, text, ts, prevActive, reply) {
@@ -84,14 +84,14 @@ function qSane(q) {
     if (['coda', 'invio', 'fallito'].indexOf(it.st) < 0) return;
     var k = it.k === 'edit' ? 'edit' : it.k === 'del' ? 'del' : 'msg', t = cleanText(it.t);
     if (k !== 'del' && !t) return;
-    out.items.push({ mid: it.mid, pid: cut(it.pid, 40), uid: cut(it.uid, 128), k: k, t: t, reply: validMid(it.reply) ? it.reply : '', at: it.at, st: it.st === 'invio' ? 'coda' : it.st, n: Math.max(0, Math.min(99, it.n | 0)), next: num(it.next) ? it.next : 0, err: cut(it.err, 40) });
+    out.items.push({ mid: it.mid, pid: cut(it.pid, 40), uid: cut(it.uid, 128), ep: cut(it.ep, 24), k: k, t: t, reply: validMid(it.reply) ? it.reply : '', at: it.at, st: it.st === 'invio' ? 'coda' : it.st, n: Math.max(0, Math.min(99, it.n | 0)), next: num(it.next) ? it.next : 0, err: cut(it.err, 40) });
   });
   return out;
 }
 function qAdd(q, it) {
   var open = q.items.filter(function (x) { return x.st !== 'fallito'; }).length; if (open >= OUT_MAX) return { ok: false, why: 'piena' };
   var kk = it.k || 'msg'; if (q.items.some(function (x) { return x.mid === it.mid && x.k === kk; })) return { ok: true, dup: true };
-  q.items.push({ mid: it.mid, pid: it.pid, uid: it.uid, k: kk, t: it.t || '', reply: it.reply || '', at: it.at, st: 'coda', n: 0, next: 0, err: '' }); return { ok: true };
+  q.items.push({ mid: it.mid, pid: it.pid, uid: it.uid, ep: it.ep || '', k: kk, t: it.t || '', reply: it.reply || '', at: it.at, st: 'coda', n: 0, next: 0, err: '' }); return { ok: true };
 }
 function backoff(n) { return RETRY_S[Math.min(Math.max(0, n | 0), RETRY_S.length - 1)] * 1000; }
 function qDue(q, now, uid, pid) {                              /* il prossimo elemento da inviare, in ordine di creazione; i messaggi della stessa chat NON si scavalcano */
@@ -106,6 +106,9 @@ function qFail(q, mid, k, code, now) {
 function qRetry(q, mid, k, now) { var it = q.items.filter(function (x) { return x.mid === mid && x.k === k; })[0]; if (!it) return null; it.n = (it.n | 0) + 1; it.st = 'coda'; it.next = now + backoff(it.n - 1); return it; }
 function qDone(q, mid, k) { q.items = q.items.filter(function (x) { return !(x.mid === mid && x.k === k); }); }
 function qPurge(q, pid) { var n = q.items.filter(function (x) { return x.pid === pid; }).length; q.items = q.items.filter(function (x) { return x.pid !== pid; }); return n; }   /* revoca: nulla resta in coda per un legame non più accessibile */
+/* R-001: un'operazione scritta in un'epoca del canale NON passa mai a un'epoca successiva (revoca/riattivazione/blocco su un altro dispositivo): diventa «fallito: epoca»,
+   resta visibile all'utente che decide se riscriverla; mai ripristinata né inviata in automatico. Restituisce quanti elementi sono stati scartati. */
+function qExpire(q, pid, uid, ep) { var n = 0; q.items.forEach(function (x) { if (x.pid === pid && x.uid === uid && x.st !== 'fallito' && (x.ep || '') !== (ep || '')) { x.st = 'fallito'; x.err = 'epoca'; x.next = 0; n++; } }); return n; }
 function qFor(q, pid, uid) { return q.items.filter(function (x) { return x.pid === pid && x.uid === uid; }); }
 /* classifica un errore di rete: 'ripeti' (offline/timeout/contesa), 'rifiuto' (il server ha detto no), 'sessione' (account da riaccedere) */
 function classify(e, ctx) {
@@ -197,7 +200,7 @@ function mergeBackup(local, inc) {                               /* gli archivi 
 
 return { LIMIT: LIMIT, WARN: WARN, MAX_TEXT: MAX_TEXT, ARCH_MAX: ARCH_MAX, PAGE: PAGE, FUTURE: FUTURE, KINDS: KINDS, NOTE_K: NOTE_K,
   newMid: newMid, validMid: validMid, cleanText: cleanText, ops: ops, normMsg: normMsg, cmp: cmp, sorted: sorted, dayKey: dayKey, groupDays: groupDays, unread: unread, lastOf: lastOf, search: search, meter: meter,
-  qNew: qNew, qSane: qSane, qAdd: qAdd, qDue: qDue, qFail: qFail, qRetry: qRetry, qDone: qDone, qPurge: qPurge, qFor: qFor, backoff: backoff, classify: classify,
+  qNew: qNew, qSane: qSane, qAdd: qAdd, qDue: qDue, qFail: qFail, qRetry: qRetry, qDone: qDone, qPurge: qPurge, qExpire: qExpire, qFor: qFor, backoff: backoff, classify: classify,
   exportMsgs: exportMsgs, canonical: canonical, digest: digest, buildExport: buildExport, checkExport: checkExport, planArchive: planArchive, archView: archView,
   notesSane: notesSane, noteAdd: noteAdd, noteUnread: noteUnread, sanitizeBackup: sanitizeBackup, sanitizeMp: sanitizeMp, mergeBackup: mergeBackup };
 });

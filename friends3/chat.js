@@ -51,8 +51,8 @@ function ensure() {
     if (X.pid && X.q) { var n = CH.qPurge(X.q, X.pid); if (n) { saveQ(); note('sicurezza', 'purge:' + X.pid + ':' + Date.now().toString(36), 'Messaggi non inviati rimossi', 'Il legame non è più attivo: i messaggi in coda non vengono inviati.', X.pid); } }
     if (X.pid) stopWatch(); return;
   }
-  if (X.pid === g.pid && X.uid === g.uid && X.watcher) return;
-  stopWatch(); X.pid = g.pid; X.uid = g.uid; X.seen = null; X.fresh = true; X.lastRead = 0; X.firstUnread = 0;
+  if (X.pid === g.pid && X.uid === g.uid && X.ep === (g.ep || '') && X.watcher) return;   /* R-001: se l'epoca del canale ruota, ci si riaggancia al canale nuovo */
+  stopWatch(); X.ep = g.ep || ''; X.pid = g.pid; X.uid = g.uid; X.seen = null; X.fresh = true; X.lastRead = 0; X.firstUnread = 0;
   X.watcher = Net.chat.watch(g.pid, g.uid, CH.PAGE, onData); schedPump(0);
 }
 function onData(S) {
@@ -81,7 +81,7 @@ function enqueue(text, reply) {
   if (!g.active || g.blocked) { ctx.toast('Il legame non è attivo: messaggio non inviato.'); return false; }
   if (X.S && CH.meter(X.S.cnt.active).full) { ctx.toast('Chat piena: archivia i messaggi più vecchi per continuare.'); return false; }
   if (!X.q) X.q = loadQ(); var mid = CH.newMid(function (n) { var b = new Uint8Array(n); W.crypto.getRandomValues(b); return b; }, now());
-  var r = CH.qAdd(X.q, { mid: mid, pid: g.pid, uid: g.uid, t: text, reply: reply && CH.validMid(reply) ? reply : '', at: now() });
+  var r = CH.qAdd(X.q, { mid: mid, pid: g.pid, uid: g.uid, ep: g.ep || '', t: text, reply: reply && CH.validMid(reply) ? reply : '', at: now() });
   if (!r.ok) { ctx.toast('Troppi messaggi in attesa: attendi la connessione.'); return false; }
   saveQ(); schedPump(0); return true;
 }
@@ -89,6 +89,7 @@ function schedPump(ms) { clearTimeout(X.pt); X.pt = setTimeout(pump, Math.max(0,
 function pump() {
   if (X.pumping || !ctx || !X.q || !Net || !Net.chat) return; var g = G();
   if (!g.uid || !g.pid || !g.active || g.blocked || !g.verified) return;
+  if (CH.qExpire(X.q, g.pid, g.uid, g.ep || '')) { saveQ(); note('sicurezza', 'epoca:' + g.pid + ':' + (g.ep || ''), 'Messaggi non inviati scartati', 'Il legame è stato chiuso o riattivato: i messaggi in coda scritti prima non vengono inviati. Riscrivili se vuoi.', ''); }
   var mine = CH.qFor(X.q, g.pid, g.uid).filter(function (x) { return x.st === 'coda'; }); if (!mine.length) { paintPending(); return; }
   if (!Net.online()) { paintPending(); return; }
   var it = CH.qDue(X.q, Date.now(), g.uid, g.pid);

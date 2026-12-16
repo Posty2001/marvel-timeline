@@ -4,7 +4,7 @@
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.tvaF3Act = factory(); })(typeof self !== 'undefined' ? self : this, function () {
 'use strict';
 var DAY = 86400000, REMIND_MS = 60 * DAY;
-function P(pid, s) { return 'pairs/' + pid + '/' + s; }
+function P(pid, s) { var G = typeof globalThis !== 'undefined' ? globalThis : self, e = (G.__tvaF3Ep || {})[pid]; return 'pairs/' + pid + '/' + (e && /^(chat|rx|read|cnt|archive|card|pm|pmi|ev|duel|rt|dsc|rk|lr|col)$/.test(String(s).split('/')[0]) ? 'c/' + e + '/' : '') + s; }   /* R-001: contenuti sotto l'epoca del canale (meta.ep); senza ep = percorso storico */
 function cut(s, n) { s = String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').trim(); return s.length > n ? s.slice(0, n) : s; }
 function isFid(x) { return typeof x === 'string' && /^[0-9]{3}$/.test(x); }
 function rid(rnd, n) { var A = 'abcdefghijklmnopqrstuvwxyz0123456789', b = rnd(n || 10), s = '', i; for (i = 0; i < (n || 10); i++) s += A.charAt(b[i] % 36); return s; }

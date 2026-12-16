@@ -121,7 +121,7 @@ function vArchivio() {
 }
 function chatCtx() {
   var v = S && S.view, active = !!(v && v.kind === 'active');
-  return { uid: S && S.user ? S.user.uid : '', verified: !!(S && S.user && S.user.verified), pid: S ? S.pid : '', active: active, blocked: !!(v && (v.blockedByMe || v.blockedByPartner)), partner: v && v.partner || '', pname: S && S.pid && v ? pname() : '', myName: readSource().src ? readSource().src.nome : 'Tu' };
+  return { uid: S && S.user ? S.user.uid : '', verified: !!(S && S.user && S.user.verified), pid: S ? S.pid : '', ep: S && S.nx && S.nx.meta && typeof S.nx.meta.ep === 'string' ? S.nx.meta.ep : '', active: active, blocked: !!(v && (v.blockedByMe || v.blockedByPartner)), partner: v && v.partner || '', pname: S && S.pid && v ? pname() : '', myName: readSource().src ? readSource().src.nome : 'Tu' };
 }
 function badges() {
   if (!root || !W.tvaF3ChatUI) return; var u = W.tvaF3ChatUI.unread();
