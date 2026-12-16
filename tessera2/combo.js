@@ -7,12 +7,12 @@
   var CSS = [
     '/* ===== C2 Atelier: livelli indipendenti, carte combinazione, contatore (16/12/2026, additivo; solo token esistenti) ===== */',
     '.t2-layers { border: 1px solid var(--t2-line); background: var(--t2-pan); border-radius: var(--t2-r, 14px); padding: .7rem .8rem; margin: .4rem 0 .9rem; }',
-    '.t2-lv-list { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: 2px; grid-template-columns: 1fr; }',
-    '.t2-lv { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) auto; gap: .5rem; align-items: center; min-height: 44px; border-top: 1px solid var(--t2-line); }',
-    '.t2-lv:first-child { border-top: 0; }',
-    '.t2-lv-n { font-size: .78rem; color: var(--t2-dim); }',
-    '.t2-lv-v { font-size: .86rem; color: var(--t2-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }',
-    '.t2-lv-b { min-height: 44px; min-width: 44px; padding: 0 .7rem; }',
+    '.t2-ly-list { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: 2px; grid-template-columns: 1fr; }',
+    '.t2-ly { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) auto; gap: .5rem; align-items: center; min-height: 44px; border-top: 1px solid var(--t2-line); }',
+    '.t2-ly:first-child { border-top: 0; }',
+    '.t2-ly-n { font-size: .78rem; color: var(--t2-dim); }',
+    '.t2-ly-v { font-size: .86rem; color: var(--t2-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }',
+    '.t2-ly-b { min-height: 44px; min-width: 44px; padding: 0 .7rem; }',
     '.t2-count { margin-left: .5rem; font-size: .72rem; padding: .08rem .5rem; border: 1px solid var(--t2-line); border-radius: 99px; color: var(--t2-gold); font-weight: 600; letter-spacing: .02em; }',
     '.t2-combos { grid-template-columns: 1fr; }',
     '.t2-combo { position: relative; border: 1px solid var(--t2-line); background: var(--t2-pan); border-radius: var(--t2-r, 14px); padding: .7rem .8rem; display: grid; gap: .35rem; }',
@@ -22,8 +22,8 @@
     '.t2-dots i.on { background: var(--t2-gold); border-color: var(--t2-gold); }',
     '.t2-badge-on { position: absolute; top: .6rem; right: .7rem; font-size: .7rem; color: var(--t2-gold); border: 1px solid var(--t2-gold); border-radius: 99px; padding: 0 .5rem; }',
     '.t2-combo .t2-in { min-height: 40px; }',
-    '@media (min-width: 768px) and (min-height: 600px) { .t2-combos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t2-lv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; } .t2-lv:nth-child(2) { border-top: 0; } }',
-    '@media (min-width: 1180px) and (min-height: 600px) { .t2-combos { grid-template-columns: 1fr; } .t2-lv-list { grid-template-columns: 1fr; } }'
+    '@media (min-width: 768px) and (min-height: 600px) { .t2-combos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t2-ly-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; } .t2-ly:nth-child(2) { border-top: 0; } }',
+    '@media (min-width: 1180px) and (min-height: 600px) { .t2-combos { grid-template-columns: 1fr; } .t2-ly-list { grid-template-columns: 1fr; } }'
   ].join('\n');
   function ensureCss() { if (document.getElementById('t2-c2-css')) return; var st = document.createElement('style'); st.id = 't2-c2-css'; st.textContent = CSS; document.head.appendChild(st); }
    /* last: livelli prima dell'ultima applicazione (solo in memoria: «Ripristina») */
@@ -38,7 +38,11 @@
   }
   /* Livelli indipendenti (rev.3): ogni livello della composizione con il suo valore e il salto alla scheda che lo modifica. Sola lettura della composizione salvata. */
   var LV = [['sfondo', 'Sfondo', 'sfondo'], ['cornice', 'Cornice', 'cornice'], ['colori', 'Colori', 'tema'], ['titolo', 'Titolo', 'titolo'], ['emblema', 'Emblema', 'stile'], ['effetti', 'Effetti', 'effetto'], ['animazioni', 'Animazioni', 'sfondo'], ['vetrina', 'Vetrina', 'stile']];
+  function nice(t) { t = String(t || '').replace(/^(titolo|cornice|sfondo|effetto|tema)-/, '').replace(/[-_]+/g, ' ').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
   function lvText(L, k) {
+    var r = lvRaw(L, k); return /^Predefinit|^Nessun|^Automatic|^Ufficiale|^Personalizzat|slot$|^«/.test(r) ? r : nice(r);
+  }
+  function lvRaw(L, k) {
     var v = L && L[k]; if (!v) return 'Predefinito';
     if (k === 'sfondo') return v.a || v.b || 'Predefinito'; if (k === 'cornice') return v.r || v.f || 'Predefinita';
     if (k === 'titolo') return v.modo === 'personale' && v.testo ? '«' + v.testo + '»' : (v.r || 'Ufficiale');
@@ -50,9 +54,9 @@
   function layersPanel(body, x, comp) {
     var el = x.el, box = el('section', 't2-layers'); box.setAttribute('aria-label', 'Livelli della composizione');
     box.appendChild(el('h4', 't2-h4 t2-h4n', 'Livelli attivi'));
-    var ul = el('ul', 't2-lv-list'); LV.forEach(function (l) {
-      var li = el('li', 't2-lv'), t = el('span', 't2-lv-n', l[1]), v = el('span', 't2-lv-v', lvText(comp.layers, l[0]));
-      var b = x.button('Modifica', 't2-ghost t2-lv-b', function () { if (x.go) x.go(l[2]); }); b.setAttribute('aria-label', 'Modifica ' + l[1].toLowerCase());
+    var ul = el('ul', 't2-ly-list'); LV.forEach(function (l) {
+      var li = el('li', 't2-ly'), t = el('span', 't2-ly-n', l[1]), v = el('span', 't2-ly-v', lvText(comp.layers, l[0]));
+      var b = x.button('Modifica', 't2-ghost t2-ly-b', function () { if (x.go) x.go(l[2]); }); b.setAttribute('aria-label', 'Modifica ' + l[1].toLowerCase());
       li.appendChild(t); li.appendChild(v); li.appendChild(b); ul.appendChild(li); });
     box.appendChild(ul); body.appendChild(box);
   }
