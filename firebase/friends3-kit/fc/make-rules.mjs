@@ -48,12 +48,17 @@ for (const n of CONT) { if (!pair[n]) fail(n); nested[n] = xform(clone(pair[n]),
 pair.c = { '.read': false, $e: Object.assign({ '.validate': "$e.matches(/^[A-Za-z0-9]{8,24}$/)" }, nested) };
 pair.hist = { '.read': false, $e: { '.validate': "$e==='0'||$e.matches(/^[A-Za-z0-9]{8,24}$/)",
   $uid: { '.read': memOnly, '.write': memOnly + "&&auth.uid===$uid&&!" + PIDN('block') + ".exists()", '.validate': "newData.val()===true", } } };
+// registro permanente e immutabile delle epoche (FC-A01)
+pair.eps = { '.read': false, $e: { '.write': AUTH + "&&newData.parent().parent().child('members/'+auth.uid).val()===true&&!data.exists()&&newData.val()===true&&newData.parent().parent().child('meta/ep').val()===$e", '.validate': "$e.matches(/^[A-Za-z0-9]{8,24}$/)&&newData.val()===true" } };
 // meta: campo ep + rotazione atomica
 pair.meta.ep = { '.validate': "newData.isString()&&newData.val().matches(/^[A-Za-z0-9]{8,24}$/)" };
 { const w = pair.meta['.write']; if (!w.startsWith(AUTH + "&&")) fail('meta.write');
   const G = AUTH + "&&data.exists()&&newData.exists()&&root.child('pairs/'+$pid+'/members/'+auth.uid).val()===true&&data.child('state').val()===newData.child('state').val()&&newData.child('rev').val()===data.child('rev').val()+1&&newData.child('partner').val()===data.child('partner').val()&&newData.child('createdBy').val()===data.child('createdBy').val()&&newData.parent().child('block').hasChildren()&&!data.parent().child('block').exists()";
-  const ROT = "newData.child('ep').isString()&&newData.child('ep').val()!==data.child('ep').val()&&(data.child('state').val()!==newData.child('state').val()||(newData.parent().child('block').hasChildren()&&!data.parent().child('block').exists()))";
-  const EPOK = "(!data.exists()||!newData.exists()||(newData.child('ep').val()===data.child('ep').val()&&data.child('state').val()===newData.child('state').val())||(" + ROT + "))";
+  // FC-A01: UNICITÀ PERMANENTE. Ogni epoca che diventa corrente deve essere registrata in pairs/$pid/eps/$ep (scrivibile una sola volta, mai cancellabile, solo se coincide con meta/ep dopo la scrittura)
+  // e NON deve già esistere nel registro PRIMA della scrittura: un'epoca usata non può tornare corrente (E1→E2→E1, E1→E2→E3→E1), nemmeno da un client alterato. Vale anche alla creazione del Nexus.
+  const FRESH = "!root.child('pairs/'+$pid+'/eps/'+newData.child('ep').val()).exists()&&newData.parent().child('eps/'+newData.child('ep').val()).val()===true";
+  const ROT = "newData.child('ep').isString()&&newData.child('ep').val()!==data.child('ep').val()&&" + FRESH + "&&(data.child('state').val()!==newData.child('state').val()||(newData.parent().child('block').hasChildren()&&!data.parent().child('block').exists()))";
+  const EPOK = "((!data.exists()&&(!newData.child('ep').exists()||(" + FRESH + ")))||!newData.exists()||(newData.child('ep').val()===data.child('ep').val()&&data.child('state').val()===newData.child('state').val())||(" + ROT + "))";
   pair.meta['.write'] = "((" + w + ")||(" + G + "))&&" + EPOK; }
 // block: il PRIMO blocco richiede la rotazione dell'epoca nella stessa scrittura atomica (condizione 2)
 { const b = pair.block.$uid; if (typeof b['.write'] !== 'string') fail('block');

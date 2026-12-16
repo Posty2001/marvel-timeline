@@ -61,18 +61,18 @@ function inviteExp(serverNow) { return serverNow + DAY - INVITE_MARGIN; }
 /* ---------- scritture (percorso → valore); ogni mappa è una singola update() atomica ---------- */
 function P(pid, s) { var G = typeof globalThis !== 'undefined' ? globalThis : self, e = (G.__tvaF3Ep || {})[pid]; return 'pairs/' + pid + '/' + (e && /^(chat|rx|read|cnt|archive|card|pm|pmi|ev|duel|rt|dsc|rk|lr|col)$/.test(String(s).split('/')[0]) ? 'c/' + e + '/' : '') + s; }   /* R-001: contenuti sotto l'epoca del canale (meta.ep); senza ep = percorso storico */
 var ops = {
-  createPair: function (uid, pid, now, ep) { var o = {}; o[P(pid, 'meta')] = { state: 'active', createdBy: uid, createdAt: now, rev: 1 }; if (ep) o[P(pid, 'meta')].ep = ep; o[P(pid, 'members/' + uid)] = true; return o; },
+  createPair: function (uid, pid, now, ep) { var o = {}; o[P(pid, 'meta')] = { state: 'active', createdBy: uid, createdAt: now, rev: 1 }; if (ep) { o[P(pid, 'meta')].ep = ep; o[P(pid, 'eps/' + ep)] = true; } o[P(pid, 'members/' + uid)] = true; return o; },
   linkUserPair: function (uid, pid, now) { var o = {}; o['userPairs/' + uid + '/' + pid] = now; return o; },
   createInvite: function (uid, pid, h, exp) { var o = {}; o['invites/' + h] = { by: uid, pid: pid, exp: exp }; return o; },
   revokeInvite: function (h) { var o = {}; o['invites/' + h + '/revoked'] = true; return o; },
   join: function (uid, pid, h, ts) { var o = {}; o[P(pid, 'join/' + uid)] = { h: h, ts: ts }; return o; },
   confirm: function (pid, joinerUid, h) { var o = {}; o[P(pid, 'members/' + joinerUid)] = true; o['invites/' + h + '/used'] = joinerUid; o[P(pid, 'meta/partner')] = joinerUid; return o; },
   /* R-001: revoca / riattivazione / primo blocco ruotano l'epoca del canale (meta.ep) nella STESSA scrittura atomica; senza `ep` = comportamento F3 (regole non aggiornate) */
-  close: function (pid, rev, ep) { var o = {}; o[P(pid, 'meta/state')] = 'closed'; o[P(pid, 'meta/rev')] = rev + 1; if (ep) o[P(pid, 'meta/ep')] = ep; return o; },
+  close: function (pid, rev, ep) { var o = {}; o[P(pid, 'meta/state')] = 'closed'; o[P(pid, 'meta/rev')] = rev + 1; if (ep) { o[P(pid, 'meta/ep')] = ep; o[P(pid, 'eps/' + ep)] = true; } return o; },
   consent: function (pid, uid, rev) { var o = {}; o[P(pid, 'reactivate/' + uid)] = rev; return o; },
   withdraw: function (pid, uid) { var o = {}; o[P(pid, 'reactivate/' + uid)] = null; return o; },
-  reopen: function (pid, rev, ep) { var o = {}; o[P(pid, 'meta/state')] = 'active'; o[P(pid, 'meta/rev')] = rev + 1; if (ep) o[P(pid, 'meta/ep')] = ep; return o; },
-  block: function (pid, uid, rot) { var o = {}; o[P(pid, 'block/' + uid)] = true; if (rot && rot.ep) { o[P(pid, 'meta/ep')] = rot.ep; o[P(pid, 'meta/rev')] = (rot.rev | 0) + 1; } return o; },   /* rot = { ep, rev }: obbligatoria se è il PRIMO blocco */
+  reopen: function (pid, rev, ep) { var o = {}; o[P(pid, 'meta/state')] = 'active'; o[P(pid, 'meta/rev')] = rev + 1; if (ep) { o[P(pid, 'meta/ep')] = ep; o[P(pid, 'eps/' + ep)] = true; } return o; },
+  block: function (pid, uid, rot) { var o = {}; o[P(pid, 'block/' + uid)] = true; if (rot && rot.ep) { o[P(pid, 'meta/ep')] = rot.ep; o[P(pid, 'eps/' + rot.ep)] = true; o[P(pid, 'meta/rev')] = (rot.rev | 0) + 1; } return o; },   /* rot = { ep, rev }: obbligatoria se è il PRIMO blocco */
   unblock: function (pid, uid) { var o = {}; o[P(pid, 'block/' + uid)] = null; return o; },
   /* F3 — F2-01: annulla un Nexus SENZA partner (una sola scrittura atomica); `o`: joins = uid delle richieste da rimuovere, card = true se esiste la card, h = hash dell'invito ancora valido */
   cancelPair: function (uid, pid, o) { o = o || {}; var m = {}; m[P(pid, 'meta')] = null; m[P(pid, 'members/' + uid)] = null; m['userPairs/' + uid + '/' + pid] = null;

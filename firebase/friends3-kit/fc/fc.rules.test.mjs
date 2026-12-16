@@ -18,7 +18,7 @@ const ctx = (uid, v = true, e = env) => e.authenticatedContext(uid, { email_veri
 const adm = async (fn, e = env) => { let out; await e.withSecurityRulesDisabled(async c => { out = await fn(c.database()); }); return out; };
 const R = (uid, p, e = env) => ref(ctx(uid, true, e), p);
 const META = (o = {}) => ({ state: 'active', createdBy: 'alice', createdAt: 1, rev: 1, partner: 'bob', ep: E1, ...o });
-const seed = async (extra = {}, meta = {}, e = env) => adm(db => set(ref(db), { pairs: { [PID]: { meta: META(meta), members: { alice: true, bob: true }, ...extra } }, userPairs: { alice: { [PID]: 1 }, bob: { [PID]: 1 } } }), e);
+const seed = async (extra = {}, meta = {}, e = env) => adm(db => set(ref(db), { pairs: { [PID]: { meta: META(meta), members: { alice: true, bob: true }, eps: { [META(meta).ep]: true }, ...extra } }, userPairs: { alice: { [PID]: 1 }, bob: { [PID]: 1 } } }), e);
 const msg = (id, uid, t = 'ciao') => CH.ops.send ? null : null;
 const exists = async path => (await adm(db => get(ref(db, path)))).exists();
 const FC_RULES = () => rulesFile('./database.rules.fc.json');
@@ -128,37 +128,58 @@ test('FC-11 pulizia rt (F3-R3): il creatore elimina una sessione conclusa/annull
   await env.clearDatabase(); await seed({ c: rt('g') });
   await assertFails(update(ref(ctx('alice')), { [P]: null }));
 });
-// PROVA DECISIVA: un ascoltatore tenuto agganciato sul vecchio canale non riceve nulla di quanto pubblicato dopo revoca e dopo la riattivazione autorizzata.
-const drive = async (e, label) => {
-  const epath = (ep, n) => ep ? `pairs/${PID}/c/${ep}/${n}` : `pairs/${PID}/${n}`;
-  const old = ep => ep ? ep : '';
-  return { epath, old };
-};
-test('FC-12 PROVA UFFICIALE: ascoltatore mantenuto sul vecchio canale — 0 eventi con le nuove epoche (revoca E riattivazione); controllo negativo sulle regole F3 = l\'ascoltatore riceve', async () => {
-  // --- regole fc
+// PROVA DECISIVA (FC-A02): ascoltatori mantenuti agganciati, con conferme OSSERVABILI e timeout espliciti. Si distinguono: evento iniziale, dati ricevuti, errore di autorizzazione, cancellazione dell'ascoltatore, timeout.
+// L'ASSENZA di eventi non è osservabile direttamente: è provata (a) mostrando che nello stesso istante un ascoltatore AUTORIZZATO sul nuovo canale ha ricevuto il contenuto nuovo (la pubblicazione è avvenuta ed è propagata),
+// (b) con una finestra di quiete esplicita (QUIET_MS) successiva a quella conferma, (c) con i controlli positivo (nuovo canale) e negativo (regole F3, misurate sull'emulatore senza presumere l'esito).
+// Una scrittura rifiutata NON è prova sufficiente e non viene usata come tale.
+const T_EVT = 8000, QUIET_MS = 1500;
+const watch = (db, path, label) => { const w = { label, init: false, events: [], errors: [], cancelled: false, vals: [] };
+  w.un = onValue(ref(db, path), s => { const v = s.val(); if (!w.init) { w.init = true; w.initial = v; } else { w.events.push(Date.now()); w.vals.push(v); } }, e => w.errors.push(String(e && e.code || e)));
+  w.stop = () => { if (!w.cancelled) { w.cancelled = true; w.un(); } }; return w; };
+const until = async (cond, ms, what) => { const t0 = Date.now(); while (!cond()) { if (Date.now() - t0 > ms) return { timeout: true, what }; await new Promise(r => setTimeout(r, 25)); } return { timeout: false }; };
+const quiet = ms => new Promise(r => setTimeout(r, ms));
+const has = (w, id) => w.vals.some(v => v && Object.prototype.hasOwnProperty.call(v, id));
+test('FC-12 PROVA UFFICIALE: revoca→riattivazione con ascoltatore mantenuto sul vecchio canale', async () => {
   await seed({ c: { [E1]: { chat: { m1: MSG('alice') }, cnt: { active: 1, last: 'm1' } } } });
-  const seen = []; const un = onValue(R('bob', `pairs/${PID}/c/${E1}/chat`), s => seen.push(JSON.stringify(s.val())), () => seen.push('ERR'));
-  await new Promise(r => setTimeout(r, 400)); const base = seen.length; assert.ok(base >= 1, 'ascoltatore agganciato (evento iniziale)');
-  await update(ref(ctx('alice')), C.ops.close(PID, 1, E2));
-  await assertFails(sendMsg('bob', E1, 'x1'));                                           // la scrittura rifiutata NON è la prova...
-  await adm(db => update(ref(db), { [`pairs/${PID}/reactivate/alice`]: 2, [`pairs/${PID}/reactivate/bob`]: 2 }));
-  await update(ref(ctx('alice')), C.ops.reopen(PID, 2, E3));
-  await assertSucceeds(sendMsg('bob', E3, 'n1')); await assertSucceeds(sendMsg('alice', E3, 'n2'));
-  await new Promise(r => setTimeout(r, 600));
-  assert.equal(seen.length, base, '...la prova è che l\'ascoltatore sul VECCHIO canale non ha ricevuto alcun evento: ' + seen.slice(base).join(' | '));
-  un();
-  // --- controllo negativo: stesse azioni sulle regole F3 (percorso fisso) → l'ascoltatore RICEVE i contenuti nuovi
-  envF3 = await mk(rulesFile('../f3/database.rules.f3.json'), 'demo-tva-friends3-ctl'); C.epoch.clear();   /* progetto diverso: sull'emulatore ufficiale ogni progetto ha le proprie regole */
+  const old = watch(ctx('bob'), `pairs/${PID}/c/${E1}/chat`, 'vecchio canale E1');
+  let r = await until(() => old.init, T_EVT, 'evento iniziale vecchio'); assert.ok(!r.timeout, 'EVENTO INIZIALE non ricevuto entro ' + T_EVT + ' ms'); assert.ok(old.initial && old.initial.m1, 'dati iniziali del vecchio canale ricevuti'); assert.deepEqual(old.errors, [], 'nessun errore di autorizzazione all\'aggancio');
+  await rot('alice', 'closed', 1, E2);
+  await assertFails(sendMsg('bob', E1, 'x1'));                                           // (non è la prova: serve solo a escludere la scrittura sul vecchio canale)
+  await reactiv(2); await rot('alice', 'active', 2, E3);
+  assert.equal((await adm(db => get(ref(db, `pairs/${PID}/meta/ep`)))).val(), E3);
+  const nuovo = watch(ctx('bob'), `pairs/${PID}/c/${E3}/chat`, 'nuovo canale E3');          // controllo POSITIVO: ascoltatore autorizzato sul nuovo canale
+  r = await until(() => nuovo.init, T_EVT, 'evento iniziale nuovo'); assert.ok(!r.timeout, 'EVENTO INIZIALE del nuovo canale non ricevuto'); assert.deepEqual(nuovo.errors, [], 'nuovo canale: nessun errore di autorizzazione');
+  await assertSucceeds(sendMsg('alice', E3, 'n1')); await assertSucceeds(sendMsg('bob', E3, 'n2'));
+  r = await until(() => has(nuovo, 'n1') && has(nuovo, 'n2'), T_EVT, 'dati nuovi ricevuti'); assert.ok(!r.timeout, 'DATI NUOVI non ricevuti dall\'ascoltatore autorizzato del nuovo canale (timeout ' + T_EVT + ' ms): la pubblicazione non è provata');
+  await quiet(QUIET_MS);                                                                   // finestra di quiete esplicita DOPO la conferma di propagazione
+  assert.equal(old.events.length, 0, 'il VECCHIO canale non deve ricevere alcun evento; ricevuti: ' + JSON.stringify(old.vals));
+  assert.ok(!has(old, 'n1') && !has(old, 'n2'), 'nessun contenuto del nuovo canale visibile sul vecchio');
+  // cancellazione dell'ascoltatore: dopo stop() il nuovo canale non lo raggiunge più
+  const nPrima = nuovo.events.length; nuovo.stop(); await assertSucceeds(sendMsg('alice', E3, 'n3')); await quiet(400); assert.equal(nuovo.events.length, nPrima, 'ascoltatore cancellato: nessun evento dopo stop()');
+  old.stop(); });
+test('FC-12b PROVA: rotazione al PRIMO BLOCCO e tentativo di riuso dell\'epoca precedente', async () => {
+  await seed({ c: { [E1]: { chat: { m1: MSG('alice') }, cnt: { active: 1, last: 'm1' } } } });
+  const old = watch(ctx('bob'), `pairs/${PID}/c/${E1}/chat`, 'E1'); let r = await until(() => old.init, T_EVT, 'iniziale'); assert.ok(!r.timeout, 'evento iniziale E1');
+  await assertSucceeds(update(ref(ctx('alice')), C.ops.block(PID, 'alice', { ep: E2, rev: 1 })));           // primo blocco: rotazione atomica
+  assert.equal((await adm(db => get(ref(db, `pairs/${PID}/meta/ep`)))).val(), E2);
+  await adm(db => update(ref(db), { [`pairs/${PID}/block/alice`]: null }));                                  // sblocco (amministrativo): il Nexus torna operativo
+  await assertFails(update(ref(ctx('alice')), { [`pairs/${PID}/meta/ep`]: E1, [`pairs/${PID}/meta/state`]: 'closed', [`pairs/${PID}/meta/rev`]: 3, [`pairs/${PID}/eps/${E1}`]: true }));   // tentativo di tornare a E1
+  const cur = watch(ctx('bob'), `pairs/${PID}/c/${E2}/chat`, 'E2'); r = await until(() => cur.init, T_EVT, 'iniziale E2'); assert.ok(!r.timeout, 'evento iniziale E2');
+  await assertSucceeds(sendMsg('alice', E2, 'k1')); r = await until(() => has(cur, 'k1'), T_EVT, 'k1 su E2'); assert.ok(!r.timeout, 'k1 non ricevuto dal canale corrente');
+  await quiet(QUIET_MS); assert.equal(old.events.length, 0, 'vecchio canale E1 senza eventi dopo il primo blocco'); assert.deepEqual(old.errors.filter(e => !/permission|PERMISSION/.test(e)), [], 'solo errori di autorizzazione ammessi');
+  old.stop(); cur.stop(); });
+test('FC-12c CONTROLLO NEGATIVO MISURATO sulle regole F3 (nessun esito presunto): lo stesso scenario con percorso fisso', async () => {
+  await env.cleanup(); envF3 = await mk(rulesFile('../f3/database.rules.f3.json'), 'demo-tva-friends3-ctl'); C.epoch.clear();
   await adm(db => set(ref(db), { pairs: { [PID]: { meta: { state: 'active', createdBy: 'alice', createdAt: 1, rev: 1, partner: 'bob' }, members: { alice: true, bob: true }, chat: { m1: MSG('alice') }, cnt: { active: 1, last: 'm1' } } } }), envF3);
-  const seen2 = []; const un2 = onValue(R('bob', `pairs/${PID}/chat`, envF3), s => seen2.push(1)); await new Promise(r => setTimeout(r, 400)); const b2 = seen2.length;
+  const w = watch(ctx('bob', true, envF3), `pairs/${PID}/chat`, 'F3 percorso fisso'); let r = await until(() => w.init, T_EVT, 'iniziale F3'); assert.ok(!r.timeout, 'evento iniziale (F3)');
   await update(ref(ctx('alice', true, envF3)), C.ops.close(PID, 1));
   await adm(db => update(ref(db), { [`pairs/${PID}/reactivate/alice`]: 2, [`pairs/${PID}/reactivate/bob`]: 2 }), envF3);
   await update(ref(ctx('alice', true, envF3)), C.ops.reopen(PID, 2));
   await update(ref(ctx('bob', true, envF3)), { [`pairs/${PID}/chat/n1`]: MSG('bob'), [`pairs/${PID}/cnt`]: { active: 2, last: 'n1' } });
-  await new Promise(r => setTimeout(r, 600)); un2();
-  assert.ok(seen2.length > b2, 'controllo negativo: con le regole F3 l\'ascoltatore agganciato RICEVE il contenuto della nuova sessione (è il difetto R-001)');
-  await envF3.cleanup(); env = await mk(FC_RULES());
-});
+  r = await until(() => has(w, 'n1') || w.errors.length > 0, 3000, 'esito misurato');
+  const leak = has(w, 'n1'); console.log('  [controllo F3 misurato] ascoltatore agganciato prima della revoca riceve il contenuto della nuova sessione:', leak, '| errori:', JSON.stringify(w.errors));
+  assert.ok(leak, 'IL CONTROLLO NON È DISCRIMINANTE: con le regole F3 il difetto R-001 non si è manifestato in questo ambiente, quindi FC-12/FC-12b non provano nulla qui');
+  w.stop(); await envF3.cleanup(); env = await mk(FC_RULES()); });
 test('FC-13 concorrenza: due rotazioni dallo stesso stato — la seconda fallisce; nessun cambio di epoca senza cambio di stato', async () => {
   await seed();
   await assertSucceeds(update(ref(ctx('alice')), C.ops.close(PID, 1, E2)));
@@ -182,3 +203,49 @@ test('FC-16 nuovo Nexus con epoca: creazione e primi contenuti nell\'epoca di pa
   await assertSucceeds(update(ref(ctx('alice')), C.ops.createPair('alice', PID, Date.now(), E1)));
   assert.equal((await adm(db => get(ref(db, `pairs/${PID}/meta/ep`)))).val(), E1);
 });
+
+// ---- FC-A01: unicità permanente delle epoche (registro immutabile pairs/$pid/eps) ----
+const rot = (uid, state, rev, ep) => update(ref(ctx(uid)), state === 'closed' ? C.ops.close(PID, rev, ep) : C.ops.reopen(PID, rev, ep));
+const reactiv = (rev) => adm(db => update(ref(db), { [`pairs/${PID}/reactivate/alice`]: rev, [`pairs/${PID}/reactivate/bob`]: rev }));
+test('FC-17 E1→E2→E1: il ritorno a un\'epoca già usata è rifiutato dal server', async () => {
+  await seed(); await assertSucceeds(rot('alice', 'closed', 1, E2)); await reactiv(2);
+  await assertFails(rot('alice', 'active', 2, E1));
+  assert.equal((await adm(db => get(ref(db, `pairs/${PID}/meta/ep`)))).val(), E2);
+  await assertSucceeds(rot('alice', 'active', 2, E3)); });
+test('FC-18 E1→E2→E3→E1 e riuso di E2: rifiutati; epoche prive di contenuti comprese', async () => {
+  await seed(); await assertSucceeds(rot('alice', 'closed', 1, E2)); await reactiv(2); await assertSucceeds(rot('alice', 'active', 2, E3));
+  await assertSucceeds(rot('bob', 'closed', 3, 'EPOCHddd4'));       // nessun contenuto scritto in E2/E3: restano comunque irriutilizzabili
+  await reactiv(4);
+  await assertFails(rot('alice', 'active', 4, E1)); await assertFails(rot('alice', 'active', 4, E2)); await assertFails(rot('alice', 'active', 4, E3));
+  await assertSucceeds(rot('alice', 'active', 4, 'EPOCHeee5')); });
+test('FC-19 registro: non si cancella, non si sovrascrive, non si precompila, non si falsifica', async () => {
+  await seed(); await assertSucceeds(rot('alice', 'closed', 1, E2));
+  const W = (uid, p, v) => update(ref(ctx(uid)), { [`pairs/${PID}/eps/${p}`]: v });
+  await assertFails(W('alice', E1, null)); await assertFails(W('bob', E2, null)); await assertFails(W('alice', E1, false)); await assertFails(W('alice', E2, true));   // sovrascrittura anche con lo stesso valore
+  await assertFails(W('alice', E3, true));                                               // pre-registrazione di un\'epoca futura (non coincide con meta/ep)
+  await assertFails(update(ref(ctx('carol')), { [`pairs/${PID}/eps/EPOCHzzz9`]: true, [`pairs/${PID}/meta/ep`]: 'EPOCHzzz9' }));   // non membro
+  await assertFails(update(ref(ctx('alice')), { [`pairs/${PID}/eps`]: null }));
+  await assertFails(get(R('alice', `pairs/${PID}/eps`)));                                  // il registro non è leggibile dai client
+  for (const e of [E1, E2]) assert.equal(await exists(`pairs/${PID}/eps/${e}`), true); });
+test('FC-20 rotazione senza registrazione dell\'epoca nella stessa scrittura: rifiutata (client alterato)', async () => {
+  await seed();
+  await assertFails(update(ref(ctx('alice')), { [`pairs/${PID}/meta/state`]: 'closed', [`pairs/${PID}/meta/rev`]: 2, [`pairs/${PID}/meta/ep`]: E2 }));   // eps/E2 mancante
+  await assertFails(update(ref(ctx('alice')), { [`pairs/${PID}/meta/state`]: 'closed', [`pairs/${PID}/meta/rev`]: 2, [`pairs/${PID}/meta/ep`]: E2, [`pairs/${PID}/eps/${E2}`]: false })); });
+test('FC-21 concorrenza: due client ruotano verso la STESSA epoca o verso epoche diverse — solo una scrittura vince, mai un ritorno indietro', async () => {
+  await seed();
+  const a = rot('alice', 'closed', 1, E2).then(() => 'ok', () => 'no'), b = rot('bob', 'closed', 1, E2).then(() => 'ok', () => 'no');
+  const r = await Promise.all([a, b]); assert.equal(r.filter(x => x === 'ok').length, 1, 'esattamente una vince: ' + r);
+  assert.equal((await adm(db => get(ref(db, `pairs/${PID}/meta/ep`)))).val(), E2);
+  await assertFails(rot('bob', 'closed', 1, E3)); });
+test('FC-22 Nexus legacy: prima rotazione registra l\'epoca; dopo, nessun ritorno; la nuova creazione registra l\'epoca iniziale', async () => {
+  await adm(db => set(ref(db), { pairs: { [PID]: { meta: { state: 'active', createdBy: 'alice', createdAt: 1, rev: 1, partner: 'bob' }, members: { alice: true, bob: true } } } }));
+  await assertSucceeds(rot('alice', 'closed', 1, E1)); await reactiv(2); await assertFails(rot('alice', 'active', 2, E1)); await assertSucceeds(rot('alice', 'active', 2, E2));
+  await env.clearDatabase();
+  await adm(db => set(ref(db, 'pairs/p9'), { meta: { state: 'active', createdBy: 'alice', createdAt: 1, rev: 1, partner: 'bob', ep: E1 }, members: { alice: true, bob: true } }));   // simulato: nessun eps
+  await assertFails(update(ref(ctx('alice')), { 'pairs/p8/meta': { state: 'active', createdBy: 'alice', createdAt: 1, rev: 1, ep: E1 }, 'pairs/p8/members/alice': true }));   // senza eps/E1
+  await assertSucceeds(update(ref(ctx('alice')), C.ops.createPair('alice', 'p7', 1000, E1)));
+  assert.equal(await exists('pairs/p7/eps/' + E1), true); });
+test('FC-23 primo blocco: la rotazione imposta richiede epoca nuova e registrata; un\'epoca già usata è rifiutata', async () => {
+  await seed({}, { state: 'closed', rev: 2, ep: E2 }); await adm(db => set(ref(db, `pairs/${PID}/eps/${E1}`), true));
+  await assertFails(update(ref(ctx('bob')), C.ops.block(PID, 'bob', { ep: E1, rev: 2 })));
+  await assertSucceeds(update(ref(ctx('bob')), C.ops.block(PID, 'bob', { ep: E3, rev: 2 }))); });

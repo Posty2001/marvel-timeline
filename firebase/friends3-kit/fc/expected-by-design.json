@@ -1,10 +1,1 @@
-{
- "f0": {
-  "08 ": "dopo revoca+riattivazione il test rilegge il VECCHIO percorso pairs/$pid/chat: con fc e' proprio il comportamento da vietare (epoca nuova, storico solo con doppio consenso su hist/0); tutte le asserzioni precedenti del test (revoca, consensi, nuova revisione) passano; il caso e' coperto da FC-07/FC-08/FC-10/FC-12"
- },
- "f1": {
-  "F1-06": "il primo blocco richiede la rotazione di epoca nella stessa scrittura (R-001, coperto da FC-05); il resto del test (revoca della lettura, chiusura) non e' alterato"
- },
- "f2": {},
- "f3": {}
-}
+{"f0":{},"f1":{},"f2":{},"f3":{}}

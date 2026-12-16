@@ -17,16 +17,27 @@ try {
   let entry;
   /* Deviazioni DOCUMENTATE e uniche (le asserzioni dei test restano intatte):
      F0: gli helper close/reopen aggiungono la rotazione di epoca (obbligatoria con fc, R-001); F1-02: come nella regressione F1 su F3, il creatore può rifiutare una richiesta. */
-  const ROT = "let __ep = 0; const __e = () => 'EPR' + String(++__ep).padStart(9, '0');\n";
+  const ROT = "let __ep = 0; const __e = () => 'EPR' + String(++__ep).padStart(9, '0'); const __r = P => { const e = __e(); return { [P('meta/ep')]: e, [P('eps/' + e)]: true }; };\n";
   if (which === 'f0') { cpSync(join(kit, 'tests'), join(tmp, 'tests'), { recursive: true }); writeFileSync(join(tmp, 'database.rules.json'), fc); entry = join(tmp, 'tests', 'pairs.rules.test.mjs');
     let t = readFileSync(entry, 'utf8'); const o1 = "[P('meta/state')]: 'closed', [P('meta/rev')]: rev });", o2 = "[P('meta/state')]: 'active', [P('meta/rev')]: rev });";
     if (!t.includes(o1) || !t.includes(o2)) throw new Error('helper close/reopen F0 non trovati');
-    t = t.replace(o1, "[P('meta/state')]: 'closed', [P('meta/rev')]: rev, [P('meta/ep')]: __e() });").replace(o2, "[P('meta/state')]: 'active', [P('meta/rev')]: rev, [P('meta/ep')]: __e() });");
-    const k = t.indexOf('const close ='); t = t.slice(0, k) + ROT + t.slice(k); writeFileSync(entry, t); }
+    t = t.replace(o1, "[P('meta/state')]: 'closed', [P('meta/rev')]: rev, ...__r(P) });").replace(o2, "[P('meta/state')]: 'active', [P('meta/rev')]: rev, ...__r(P) });");
+    const k = t.indexOf('const close ='); t = t.slice(0, k) + ROT + t.slice(k);
+    // F0-08: tutte le asserzioni storiche restano; l'ULTIMA (rilettura del vecchio percorso dopo la riattivazione) è sostituita dal suo equivalente NEGATIVO per le regole fc (storico solo con doppio consenso: FC-07/08/10)
+    const L8 = "await assertSucceeds(reopen(a, 3));\n  await assertSucceeds(get(ref(b, P('chat'))));"; if (!t.includes(L8)) throw new Error('F0-08: riga finale non trovata');
+    t = t.replace(L8, "await assertSucceeds(reopen(a, 3));\n  await assertFails(get(ref(b, P('chat'))));   /* fc: epoca storica, serve il doppio consenso hist/0 */\n  await assertSucceeds(set(ref(a, P('hist/0/alice')), true)); await assertFails(get(ref(b, P('chat'))));\n  await assertSucceeds(set(ref(b, P('hist/0/bob')), true)); await assertSucceeds(get(ref(b, P('chat'))));   /* fc: con entrambi i consensi lo storico è leggibile */");
+    writeFileSync(entry, t); }
   else {
     const name = { f1: 'f1.rules.test.mjs', f2: 'f2.rules.test.mjs', f3: 'f3.rules.test.mjs' }[which], rf = 'database.rules.' + which + '.json';
     let src = readFileSync(join(kit, which, name), 'utf8'); if (!src.includes(rf)) throw new Error('la suite ' + which + ' non cita ' + rf);
     if (which === 'f1') { const OLD = "await assertFails(remove(ref(ctx('alice'), P('join/bob'))));"; if (!src.includes(OLD)) throw new Error('riga F1-02 non trovata'); src = src.split(OLD).join('/* fc: rifiuto della richiesta consentito al creatore (come F3) */'); }
+    if (which === 'f1') {   // F1-06: tutte le asserzioni restano; il primo blocco e la chiusura portano la rotazione dell'epoca (obbligatoria con fc)
+      const B1 = "await assertSucceeds(set(ref(ctx('alice'), P('block/alice')), true));", C2 = "{ [P('meta/state')]: 'closed', [P('meta/rev')]: 2 }));";
+      if (!src.includes(B1) || src.split(C2).length !== 2) throw new Error('F1-06: righe non trovate');
+      src = src.replace(B1, "await assertFails(set(ref(ctx('alice'), P('block/alice')), true));   /* fc: primo blocco senza rotazione = vietato */\n  await assertSucceeds(update(ref(ctx('alice')), { [P('block/alice')]: true, [P('meta/ep')]: 'EPBLOCK001', [P('eps/EPBLOCK001')]: true, [P('meta/rev')]: 2 }));");
+      const U = "await assertSucceeds(remove(ref(ctx('alice'), P('block/alice'))));\n  await assertSucceeds(get(ref(ctx('bob'), P('card/alice'))));"; if (!src.includes(U)) throw new Error('F1-06: sblocco non trovato');
+      src = src.replace(U, "await assertSucceeds(remove(ref(ctx('alice'), P('block/alice'))));\n  await assertFails(get(ref(ctx('bob'), P('card/alice'))));   /* fc: la card storica è nel vecchio canale */\n  const NC = P('card/alice').replace('/card/', '/c/EPBLOCK001/card/'); await assertSucceeds(set(ref(ctx('alice'), NC), CARD({ rev: 2 }))); await assertSucceeds(get(ref(ctx('bob'), NC)));   /* fc: nel canale corrente sì */");
+      src = src.replace(C2, "{ [P('meta/state')]: 'closed', [P('meta/rev')]: 3, [P('meta/ep')]: 'EPBLOCK002', [P('eps/EPBLOCK002')]: true }));\n  await assertFails(get(ref(ctx('bob'), NC)));   /* fc: chiuso = revoca immediata anche del canale corrente */"); }
     src = src.split('./' + rf).join('./database.rules.fc.json'); entry = join(tmp, which + '.on.fc.test.mjs'); writeFileSync(entry, src);
     writeFileSync(join(tmp, 'database.rules.fc.json'), fc); copyFileSync(join(kit, 'database.rules.json'), join(tmp, 'database.rules.json'));
     for (const f of readdirSync(join(kit, which))) if (f.endsWith('.json') && f !== rf) copyFileSync(join(kit, which, f), join(tmp, f));
