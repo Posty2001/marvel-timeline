@@ -254,6 +254,7 @@ try:
     def loader(t):
         a = t.index('<script id="tessera2-loader">'); return t[a:t.index('</script>', a)]
     exp = loader(oi).replace("files=['tessera2/core.js'", "files=['tessera2/pubread.js','tessera2/core.js'").replace("  if('IntersectionObserver' in window){ var io", "  window.tvaT2Ensure=load;   /* F1.1: Friends può chiedere il caricamento (idempotente) senza aprire la Tessera */\n  if('IntersectionObserver' in window){ var io")
+    exp = exp.replace("'tessera2/core.js',", "'tessera2/core.js','tessera2/svc.js',", 1)   # Consegna C / C1a: servizio di composizione (scrittore unico), dopo core.js
     ok('G2 loader Tessera: solo pubread.js e tvaT2Ensure rispetto a %s' % REF11, loader(ni) == exp)
     # F1.2: il caricatore di FRIENDS (non della Tessera) ammette SOLO la funzione `sync` (sincronizzazione senza interfaccia) e la ripresa all'avvio delle revoche in attesa.
     def f3loader(t):
@@ -320,11 +321,14 @@ try:
     _FXL = "      if (fxId && FX[fxId]) g += FX[fxId](Wd, Ht, { cx: 360, cy: 420, r: 200 }, u);\n      g += scrim(u, 0, 215, th.bg, 0.72) + scrim(u, 628, 200, th.bg, 0.88, 1);\n"
     _CMT = "      /* C1b: effetti e veli di leggibilità DIETRO emblema e testi della testata (prima venivano disegnati sopra e li oscuravano) */\n"
     def ccrev(t):
+        t = _re.sub(r"      tesseraComp: 'marvel-ultimate-timeline-tessera-comp-v1',.*?\n", '', t, count=1)
+        t = _re.sub(r"        tesseraComp: function\(v\) \{ /\* C1:.*?\n          return JSON\.stringify\(C\.sane\(v\)\);\n        \},\n", '', t, count=1, flags=_re.S)
+        t = t.replace(" || campo === 'tesseraComp') {", ") {").replace('<script src="tessera2/comp.js" defer></script>\n', '')
         if _CMT + _FXL not in t: return t
         t = t.replace(_CMT + _FXL, '', 1)
         marker = "ARCHIVI TEMPORALI · SEZIONE VARIANTI', { size: 20, fill: sub, mono: 1, ls: 2, anchor: 'middle' });\n"
         return t.replace(marker, marker + _FXL, 1)
-    ok('G10 index.html: unica differenza ammessa da Consegna C/C1b = ordine di effetti e veli nel layout verticale', (_CMT + _FXL) in ni and ccrev(ni).count(_CMT) == 0 and ccrev(ni).count(_FXL) == 1)
+    ok('G10 index.html: differenze ammesse da Consegna C = ordine effetti/veli (C1b) + chiave profilo tesseraComp, validatore e script comp.js (C1a)', (_CMT + _FXL) in ni and ccrev(ni).count(_CMT) == 0 and ccrev(ni).count(_FXL) == 1 and ccrev(ni).count('tesseraComp') == 0 and ccrev(ni).count('tessera2/comp.js') == 0 and ni.count('tesseraComp') >= 3)
     def fuori13(t): return fuori(f13rev(carev(cbrev(ccrev(t)))))
     ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche dichiarate in G6/G8/G9)', fuori(oi) == fuori13(ni))
     for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:

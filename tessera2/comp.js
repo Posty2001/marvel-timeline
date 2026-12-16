@@ -42,6 +42,7 @@
     s.rev = typeof o.rev === 'number' && isFinite(o.rev) && o.rev >= 0 ? Math.floor(o.rev) : 0;
     s.ts = typeof o.ts === 'number' && isFinite(o.ts) && o.ts > 0 ? Math.floor(o.ts) : 0;
     s.layers = saneLayers(o.layers);
+    if (typeof o.lp === 'string' && /^[0-9a-f]{8}$/.test(o.lp)) s.lp = o.lp;   /* impronta dei livelli all'ultima riconciliazione con le chiavi storiche (decide chi è più recente) */
     if (typeof o.migratedFrom === 'string' && /^[0-9a-f]{8}$/.test(o.migratedFrom)) s.migratedFrom = o.migratedFrom;
     if (Array.isArray(o.combos)) { var seen = {}; o.combos.forEach(function (c) { if (s.combos.length >= MAXC || !isObj(c) || !sid(c.id) || seen[c.id]) return; seen[c.id] = 1; s.combos.push({ id: c.id, nome: name(c.nome) || 'Combinazione', layers: saneLayers(c.layers), ts: typeof c.ts === 'number' && isFinite(c.ts) ? Math.floor(c.ts) : 0 }); }); }
     return s;
@@ -80,6 +81,7 @@
     var c = e || empty(); c.layers = fromLegacy(src); c.rev = 1; c.ts = c.ts || 0; c.migratedFrom = fnv(JSON.stringify(src || {}));
     return { comp: c, migrated: true };
   }
+  function hash(layers) { return fnv(JSON.stringify(saneLayers(layers))); }
   function layersEqual(a, b) { return JSON.stringify(saneLayers(a)) === JSON.stringify(saneLayers(b)); }
 
   /* ---- combinazioni salvate (max 12) ---- */
@@ -107,6 +109,6 @@
     L.sfondo.a = chk('sfondo', 'a', L.sfondo.a); L.sfondo.t = chk('sfondo', 't', L.sfondo.t); L.cornice.r = chk('cornice', 'r', L.cornice.r); L.titolo.r = chk('titolo', 'r', L.titolo.r); L.effetti.r = chk('effetti', 'r', L.effetti.r);
     return { layers: L, dropped: dropped };
   }
-  var Comp = { KEY: KEY, MAX_COMBOS: MAXC, LAYERS: LAYERS, sane: sane, saneLayers: saneLayers, empty: empty, fromLegacy: fromLegacy, toLegacy: toLegacy, migrate: migrate, layersEqual: layersEqual, saveCombo: saveCombo, renameCombo: renameCombo, removeCombo: removeCombo, comboLayers: comboLayers, merge: merge, constrain: constrain, fnv: fnv };
+  var Comp = { hash: hash, KEY: KEY, MAX_COMBOS: MAXC, LAYERS: LAYERS, sane: sane, saneLayers: saneLayers, empty: empty, fromLegacy: fromLegacy, toLegacy: toLegacy, migrate: migrate, layersEqual: layersEqual, saveCombo: saveCombo, renameCombo: renameCombo, removeCombo: removeCombo, comboLayers: comboLayers, merge: merge, constrain: constrain, fnv: fnv };
   if (typeof module !== 'undefined' && module.exports) module.exports = Comp; else root.tvaT2Comp = Comp;
 })(typeof window !== 'undefined' ? window : this);

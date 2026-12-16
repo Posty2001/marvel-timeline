@@ -4783,6 +4783,7 @@ html:not(#rs) #homeHub .m34-mgo { margin-left: auto; min-height: 2.25rem; paddin
 <link rel="stylesheet" href="assets/tva-tokens.css">
 <link rel="stylesheet" href="assets/tva-ui.css">
 <script src="assets/tva-ds.js"></script>
+<script src="tessera2/comp.js" defer></script>
 <link rel="stylesheet" href="assets/home-b.css">
 <link rel="stylesheet" href="assets/rankings-b.css">
 <script src="assets/home-b.js" defer></script>
@@ -27978,6 +27979,7 @@ function marvelInit() {
       missioniV2: 'marvel-ultimate-timeline-missioni-v2',
       atlanteV2: 'tva-atlante-v2',
       tesseraV2: 'marvel-ultimate-timeline-tessera-v2',
+      tesseraComp: 'marvel-ultimate-timeline-tessera-comp-v1',   /* C1 (16/12): composizione unica della Tessera + 12 combinazioni salvate; le chiavi storiche restano proiezioni */
       quiz: 'tvaquiz-lab-v1',
       friendsV3: 'marvel-ultimate-timeline-friends3-bk-v1',   /* F2 (D10): Friends nel backup generale — SOLO tema, comunicazioni e archivi di chat esportati; mai consensi, legami, inviti o coda di invio (v. normF3) */
       quizV2: 'tvaquiz-v2'   /* Q1 (04/12): progressi NUOVI del Quiz 2.0 (archivio storico + registro); v1 resta la fonte dei dati legacy. Validato da quiz2/core.js */
@@ -28347,6 +28349,12 @@ function marvelInit() {
         missioniV2: function(v) { return normM0('missioni', v); },
         atlanteV2: function(v) { return normM0('atlante', v); },
         tesseraV2: function(v) { return normM0('tessera', v); },
+        tesseraComp: function(v) { /* C1: rifiuta ciò che non è un oggetto v1; il resto passa dalla lista bianca del nucleo tessera2/comp.js */
+          if (oggettoVuoto(v)) return null;
+          if (!profiloOggettoSemplice(v) || v.v !== 1) throw erroreProfilo('“tesseraComp” non e’ valido.');
+          var C = window.tvaT2Comp; if (!C) throw erroreProfilo('il modulo della composizione Tessera non e’ ancora pronto: riprova tra un istante.');
+          return JSON.stringify(C.sane(v));
+        },
         quiz: function(v) { return normM0('quiz', v); },
         quizV2: function(v) { return normM0('quiz2', v); },
         friendsV3: function(v) { return normF3(v); },
@@ -28390,7 +28398,7 @@ function marvelInit() {
         campi.forEach(function(campo) {
           var chiaveStorage = PROFILE_OBJ_KEYS[campo] || PROFILE_STR_KEYS[campo];
           if (data[campo] === undefined) {
-            if (campo === 'customOrder' || campo === 'episodes' || campo === 'live' || campo === 'friendsV3' || M0_CAMPI[campo]) { /* M1: profili precedenti non contengono l'ordine personalizzato: quello locale resta com'e' */
+            if (campo === 'customOrder' || campo === 'episodes' || campo === 'live' || campo === 'friendsV3' || M0_CAMPI[campo] || campo === 'tesseraComp') { /* M1: profili precedenti non contengono l'ordine personalizzato: quello locale resta com'e' */
               try { scritture[chiaveStorage] = localStorage.getItem(chiaveStorage); } catch(eCo) { scritture[chiaveStorage] = null; }
               return;
             }
@@ -43763,7 +43771,7 @@ if (b) b.addEventListener('click', function () { try { if (window.tvaRankingsUI 
 /* Tessera TVA 3.0 («La mia Tessera»): caricamento LAZY al primo apertura della Tessera. Se un file non è disponibile resta la vista classica. */
 (function(){
   var OV=document.getElementById('tesseraOverlayEl'); if(!OV||window.__t2Loading) return;
-  var B=(document.querySelector('meta[name="tva-build"]')||{}).content||'x', files=['tessera2/pubread.js','tessera2/core.js','tessera2/sfondi.js','tessera2/scene5.js','tessera2/tessera2.js'];
+  var B=(document.querySelector('meta[name="tva-build"]')||{}).content||'x', files=['tessera2/pubread.js','tessera2/core.js','tessera2/svc.js','tessera2/sfondi.js','tessera2/scene5.js','tessera2/tessera2.js'];
   function load(){
     if(window.__t2Loading) return; window.__t2Loading=true;
     var l=document.createElement('link'); l.rel='stylesheet'; l.href='tessera2/tessera2.css'; document.head.appendChild(l);
