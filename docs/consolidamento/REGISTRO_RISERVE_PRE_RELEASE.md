@@ -61,3 +61,9 @@ Consegna A approvata come fondazione tecnica con riserve. Palette del DS affinat
 **Consegna C rev.2 (16/12/2026): SOLO PROGETTAZIONE, in attesa di approvazione grafica (utente + ChatGPT).** Architettura funzionale C1/C4 favorevole; anteprime rev.1 NON approvate (6,6/10) e sostituite da `docs/consolidamento/consegna-c2/` (palette antracite, render reali della Tessera, 9 schermate × 4 formati). Specifiche: `docs/consolidamento/CONSEGNA_C_PROGETTO_REV2.md` (contratto di migrazione a scrittore unico con chiavi storiche come proiezioni; combinazioni nel profilo/backup; epoca di canale R-001 con 12 punti + F3-R3 + kit unico `fc/` da produrre dopo l'approvazione). DT6 40/40/20 mantenuta. Nessun codice/build/deploy; schermate mancanti (Nexus, Match, Serate, Duelli, Live Room, Raccolte, Comunicazioni) in rev.3 se richiesto; Atlante/Mappa prima della Consegna D. Non dichiarare «completata».
 
 - 16/12/2026 — Consegna C rev.3 (solo progettazione): direzione rev.2 approvata (8,5/10); anteprime mancanti e perfezionamenti in `docs/consolidamento/consegna-c3/`, specifica `CONSEGNA_C_PROGETTO_REV3.md` (R-001: 10 condizioni obbligatorie, prova con ascoltatore agganciato; z-order e 30 profili con conservazione separata dalla correzione). In attesa di approvazione finale; nessun requisito, riserva o microfase rimossi; D–F non anticipate.
+
+
+### Aggiornamento 16/12/2026 (build c1)
+- **R-001**: soluzione implementata (epoche del canale, regole `fc`); verificata SOLO su simulatore; collaudo ufficiale `fc/collaudo-fc.ps1` e prova FC-12 da eseguire dall'utente — NON superata.
+- **C2 Friends visual redesign**: aperta (non eseguita in c1).
+- **Nuova**: UI Friends non provata con Nexus dotato di epoca (mock senza `ep`); dati di vecchie epoche non cancellabili.

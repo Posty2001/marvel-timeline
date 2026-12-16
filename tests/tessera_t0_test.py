@@ -248,6 +248,10 @@ try:
     def _c1c(txt):   # Consegna C / C1c: ammesse SOLO la scheda «Combinazioni» dell'Atelier (voce di elenco, ramo di rendering, contesto) — tolte per confrontare col riferimento F1.1
         txt = txt.replace("['combo', 'Combinazioni'], ", '')
         txt = _re.sub(r"^.*/\* C1c \*/\n", '', txt, flags=_re.M)
+        # C1c: filtro «Equipaggiati» (autorizzato, Consegna C): si ripristina la forma originale per il confronto
+        txt = txt.replace("['disp', 'Disponibili'], ['equip', 'Equipaggiati'], ['bloc', 'Bloccati']", "['disp', 'Disponibili'], ['bloc', 'Bloccati']")
+        txt = txt.replace("function passF(un, rar, sel) { return !((atF.st === 'disp' && !un) || (atF.st === 'bloc' && un) || (atF.st === 'equip' && !sel) ||", "function passF(un, rar) { return !((atF.st === 'disp' && !un) || (atF.st === 'bloc' && un) ||")
+        txt = _re.sub(r"passF\(([^()]*(?:\([^()]*\))?[^()]*?), (draft\.[a-z]+ === [a-z.]+|!draft\.effetto|draft\[cat\] === r\.id)\)", r"passF(\1)", txt)
         txt = _re.sub(r"  /\* C1c: contesto per la scheda Combinazioni.*?\n  \}\n(?=  function secAtelier)", '', txt, count=1, flags=_re.S)
         return txt
     n11 = _c1c(open(os.path.join(ROOT, 'tessera2/tessera2.js')).read()).splitlines(True)
