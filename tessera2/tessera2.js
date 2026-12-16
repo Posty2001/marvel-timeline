@@ -413,7 +413,14 @@
     }
     c.appendChild(el('p', 't2-dim', 'La foto personale resta solo su questo dispositivo e non è inclusa nelle copie.'));
   }
-  var AT_CATS = [['avatar', 'Avatar'], ['stile', 'Stile'], ['titolo', 'Titoli'], ['cornice', 'Cornici'], ['tema', 'Temi'], ['effetto', 'Effetti'], ['sfondo', 'Sfondi'], ['dati', 'Copie']];
+  var AT_CATS = [['avatar', 'Avatar'], ['stile', 'Stile'], ['titolo', 'Titoli'], ['cornice', 'Cornici'], ['tema', 'Temi'], ['effetto', 'Effetti'], ['sfondo', 'Sfondi'], ['combo', 'Combinazioni'], ['dati', 'Copie']];
+  /* C1c: contesto per la scheda Combinazioni (tessera2/combo.js): anteprima nella bozza, ricarico dopo l'applicazione */
+  function comboCtx(msg) {
+    return { el: el, button: button, toast: toast, rerender: function () { renderPanel(); }, reload: function () { S2 = loadS2(); tryOn = null; draft = null; draftBase = null; shim = null; try { T.render(); } catch (e) {} reStage(); renderPanel(); },
+      preview: function (layers) { ensureDraft(); var L = W.tvaT2Comp.constrain(layers, W.tvaT2Svc.load().layers, function (l, k, v) { return W.tvaT2Svc.realOk(l, k, v); }).layers, g = W.tvaT2Comp.toLegacy(L, { style: draft.st });
+        ['titolo', 'cornice', 'tema', 'effetto'].forEach(function (k) { if (g.rwE[k]) draft[k] = g.rwE[k]; }); draft.st = Object.assign({ v: 1 }, g.style); draft.bg = g.v2.sfondoAnim || null; draft.anim = g.v2.anim || draft.anim;
+        draft.tmodo = (g.v2.titolo && g.v2.titolo.modo) || draft.tmodo; draft.ttesto = (g.v2.titolo && g.v2.titolo.testo) || ''; if (g.id.emx !== null && g.id.emx !== undefined) draft.id.emx = g.id.emx; dchg(); renderPanel(); } };
+  }
   function secAtelier(b) {
     ensureDraft(); var msg = el('p', 't2-note t2-dim', ''); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
     var sent = el('div', 't2-sent'); sent.setAttribute('aria-hidden', 'true'); b.appendChild(sent);
@@ -460,6 +467,7 @@
       body.appendChild(el('h4', 't2-h4', 'Animazioni')); var ar = el('div', 't2-chips'); [['auto', 'Automatiche'], ['statico', 'Statico'], ['off', 'Nessuno sfondo animato']].forEach(function (m) { var c = el('button', 't2-chip' + (draft.anim === m[0] ? ' on' : ''), m[1]); c.type = 'button'; c.setAttribute('aria-pressed', draft.anim === m[0] ? 'true' : 'false'); c.addEventListener('click', function () { draft.anim = m[0]; dchg(); renderPanel(); }); ar.appendChild(c); }); body.appendChild(ar);
       body.appendChild(el('p', 't2-dim t2-note', 'Lo sfondo scelto vive dentro la Tessera, dietro ai dati, e si estende attorno alla carta. Gli sfondi da sbloccare si possono provare sulla tua Tessera senza poterli salvare. Le animazioni sono leggere e si fermano con «Statico» o con la riduzione del movimento.'));
       if (sn.dossier === null || sn.uni === null) loadAtlas(function (ok) { if (ok) { var n0 = Object.keys(S2.sbloccati).length; refreshUnlocks(); if (Object.keys(S2.sbloccati).length !== n0 && atTab === 'sfondo' && sec === 'atelier') renderPanel(); } });
+    } else if (atTab === 'combo') { if (W.tvaT2Combo) W.tvaT2Combo.render(body, comboCtx(msg));   /* C1c */
     } else if (atTab === 'dati') { backupCard(body, msg); }
     else rewardTiles(atTab, body, msg);
     b.appendChild(body); b.appendChild(msg);

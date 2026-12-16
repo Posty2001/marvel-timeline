@@ -51,7 +51,7 @@
   function restore(id) { var cur = load(), L = C.comboLayers(cur, id); return L ? apply(L) : { ok: false, reason: 'assente' }; }
   function mut(fn) { reconcile(); var r = fn(load()); if (r.ok) { r.comp.lp = C.hash(r.comp.layers); save(r.comp); } return r; }
   W.tvaT2Svc = {
-    reconcile: reconcile, apply: apply, load: load, restore: restore, legacyLayers: legacyLayers, project: project, KEY_BAK: BAK,
+    reconcile: reconcile, apply: apply, realOk: realOk, load: load, restore: restore, legacyLayers: legacyLayers, project: project, KEY_BAK: BAK,
     saveCombo: function (nome, layers) { return mut(function (c) { return C.saveCombo(c, nome, layers || c.layers, Date.now()); }); },
     renameCombo: function (id, nome) { return mut(function (c) { return C.renameCombo(c, id, nome); }); },
     removeCombo: function (id) { return mut(function (c) { return C.removeCombo(c, id); }); }

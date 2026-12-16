@@ -245,7 +245,12 @@ REF11 = '6ed96e4'
 try:
     import re as _re
     o11 = subprocess.run(['git', 'show', REF11 + ':tessera2/tessera2.js'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines(True)
-    n11 = open(os.path.join(ROOT, 'tessera2/tessera2.js')).read().splitlines(True)
+    def _c1c(txt):   # Consegna C / C1c: ammesse SOLO la scheda «Combinazioni» dell'Atelier (voce di elenco, ramo di rendering, contesto) — tolte per confrontare col riferimento F1.1
+        txt = txt.replace("['combo', 'Combinazioni'], ", '')
+        txt = _re.sub(r"^.*/\* C1c \*/\n", '', txt, flags=_re.M)
+        txt = _re.sub(r"  /\* C1c: contesto per la scheda Combinazioni.*?\n  \}\n(?=  function secAtelier)", '', txt, count=1, flags=_re.S)
+        return txt
+    n11 = _c1c(open(os.path.join(ROOT, 'tessera2/tessera2.js')).read()).splitlines(True)
     extra = [l for l in n11 if l not in o11]; gone = [l for l in o11 if l not in n11]
     ok('G1 tessera2.js: nessuna riga rimossa o modificata rispetto a %s' % REF11, not gone, gone[:2])
     ok('G1 tessera2.js: unica riga aggiunta = aggancio del contratto di lettura', len(extra) == 1 and 'tvaTesseraPubRead.attach' in extra[0] and len(n11) == len(o11) + 1, [e[:80] for e in extra])
@@ -254,7 +259,7 @@ try:
     def loader(t):
         a = t.index('<script id="tessera2-loader">'); return t[a:t.index('</script>', a)]
     exp = loader(oi).replace("files=['tessera2/core.js'", "files=['tessera2/pubread.js','tessera2/core.js'").replace("  if('IntersectionObserver' in window){ var io", "  window.tvaT2Ensure=load;   /* F1.1: Friends può chiedere il caricamento (idempotente) senza aprire la Tessera */\n  if('IntersectionObserver' in window){ var io")
-    exp = exp.replace("'tessera2/core.js',", "'tessera2/core.js','tessera2/svc.js',", 1)   # Consegna C / C1a: servizio di composizione (scrittore unico), dopo core.js
+    exp = exp.replace("'tessera2/core.js',", "'tessera2/core.js','tessera2/svc.js','tessera2/combo.js',", 1)   # Consegna C / C1a: servizio di composizione (scrittore unico), dopo core.js
     ok('G2 loader Tessera: solo pubread.js e tvaT2Ensure rispetto a %s' % REF11, loader(ni) == exp)
     # F1.2: il caricatore di FRIENDS (non della Tessera) ammette SOLO la funzione `sync` (sincronizzazione senza interfaccia) e la ripresa all'avvio delle revoche in attesa.
     def f3loader(t):

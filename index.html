@@ -43771,7 +43771,7 @@ if (b) b.addEventListener('click', function () { try { if (window.tvaRankingsUI 
 /* Tessera TVA 3.0 («La mia Tessera»): caricamento LAZY al primo apertura della Tessera. Se un file non è disponibile resta la vista classica. */
 (function(){
   var OV=document.getElementById('tesseraOverlayEl'); if(!OV||window.__t2Loading) return;
-  var B=(document.querySelector('meta[name="tva-build"]')||{}).content||'x', files=['tessera2/pubread.js','tessera2/core.js','tessera2/svc.js','tessera2/sfondi.js','tessera2/scene5.js','tessera2/tessera2.js'];
+  var B=(document.querySelector('meta[name="tva-build"]')||{}).content||'x', files=['tessera2/pubread.js','tessera2/core.js','tessera2/svc.js','tessera2/combo.js','tessera2/sfondi.js','tessera2/scene5.js','tessera2/tessera2.js'];
   function load(){
     if(window.__t2Loading) return; window.__t2Loading=true;
     var l=document.createElement('link'); l.rel='stylesheet'; l.href='tessera2/tessera2.css'; document.head.appendChild(l);
