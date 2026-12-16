@@ -33,7 +33,8 @@ def rpc(s):
                 if any(mp.get('pairs/%s/join/%s' % (px, j), 'x') is not None for j in (getv('pairs/%s/join' % px) or {})): return json.dumps({'err': 'PERMISSION_DENIED'})
     return _rpc0(s)
 def pid_now():
-    ps = getv('pairs') or {}; return list(ps)[0] if ps else None
+    ps = {k: v for k, v in (getv('pairs') or {}).items() if isinstance(v, dict) and 'meta' in v}   # i Nexus annullati lasciano solo il registro immutabile `eps`
+    return list(ps)[0] if ps else None
 def clear_all(): DB.clear()
 def txt(p): return p.inner_text('#f3Root')
 def has(p, t): return t.lower() in txt(p).lower()
@@ -58,7 +59,7 @@ with sync_playwright() as pw:
     chk(has(A, 'Il server non ha accettato') or A.locator('#f3Root .f3err').count() > 0, 'annullamento negato dal server: messaggio chiaro e Nexus invariato'); chk(pid_now() is not None, 'nulla è stato cancellato dopo il rifiuto')
     FLAGS['deny_cancel'] = 0; click_text(A, 'Annulla il Nexus e torna'); dialog_ok(A, 'Annulla il Nexus'); A.wait_for_timeout(1500)
     chk(A.locator('#f3Root button:has-text("Ho un invito")').count() == 1 and has(A, 'Crea il tuo Nexus'), 'dopo l\'annullamento: di nuovo la scelta iniziale')
-    chk(getv('pairs') is None and not (getv('userPairs') or {}).get('alice'), 'DB: Nexus, membro e indice rimossi (una scrittura atomica)')
+    chk(all(set(v or {}) <= {'eps'} for v in (getv('pairs') or {}).values()) and not (getv('userPairs') or {}).get('alice'), 'DB: Nexus, membro e indice rimossi (una scrittura atomica); resta solo il registro immutabile delle epoche')
     # account/Tessera/XP intatti
     chk(A.evaluate("!!window.tvaF3UI.state().user"), 'account ancora collegato'); click_text(A, 'Ho un invito'); chk(has(A, 'Accetta un invito'), '«Ho un invito» raggiungibile')
     A.evaluate("history.back&&0"); A.click('#f3Root .ibtn[aria-label="Indietro"]'); A.wait_for_timeout(500)
@@ -239,7 +240,7 @@ with sync_playwright() as pw:
     clear_all(); ca, A = user(b, 'alice', (390, 844), errs); click_text(A, 'Crea il tuo Nexus'); A.wait_for_timeout(1500); pidx = pid_now()
     FLAGS['inject_join'] = 1
     click_text(A, 'Annulla il Nexus e torna'); dialog_ok(A, 'Annulla il Nexus'); A.wait_for_timeout(2500)
-    chk(A.locator('#f3Root button:has-text("Ho un invito")').count() == 1 and getv('pairs') is None, 'A02: richiesta arrivata durante l\'annullamento → rifiuto delle regole → riprova con l\'elenco aggiornato → nessun orfano')
+    chk(A.locator('#f3Root button:has-text("Ho un invito")').count() == 1 and all(set(v or {}) <= {'eps'} for v in (getv('pairs') or {}).values()), 'A02: richiesta arrivata durante l\'annullamento → rifiuto delle regole → riprova con l\'elenco aggiornato → nessun orfano')
     ca.close()
     chk(not errs, 'nessun errore JS di pagina: %s' % errs[:3]); b.close()
 print('F3 UI: ok %d, fail %d' % (ok, fail)); sys.exit(1 if fail else 0)

@@ -205,7 +205,8 @@ function startPoll() {                          /* l'invitato scopre la conferma
 }
 function watchNx(pid) {
   S.pid = pid; S.nx = null; S.view = null; S.evSig = undefined; if (!pid) return;
-  unsubs.push(Net.nexus.watchNexus(pid, S.user.uid, function (snap) { S.nx = snap; S.rulesOld = snap.errors && (snap.errors.join === 'PERMISSION_DENIED' && snap.meta && snap.meta.createdBy === S.user.uid && snap.meta.state === 'active' && !snap.meta.partner); var ps = S.view ? S.view.kind + (S.view.blockedByMe ? 'm' : '') + (S.view.blockedByPartner ? 'p' : '') : ''; S.view = C.nexusView(snap); var ns = S.view ? S.view.kind + (S.view.blockedByMe ? 'm' : '') + (S.view.blockedByPartner ? 'p' : '') : ''; afterNx(); render(ps !== ns && ps !== ''); }));
+  unsubs.push(Net.nexus.watchNexus(pid, S.user.uid, function (snap) { if (S.pid !== pid) return;   /* ascoltatore di un Nexus non più corrente: mai sovrascrivere lo stato del Nexus attuale */
+    S.nx = snap; S.rulesOld = snap.errors && (snap.errors.join === 'PERMISSION_DENIED' && snap.meta && snap.meta.createdBy === S.user.uid && snap.meta.state === 'active' && !snap.meta.partner); var ps = S.view ? S.view.kind + (S.view.blockedByMe ? 'm' : '') + (S.view.blockedByPartner ? 'p' : '') : ''; S.view = C.nexusView(snap); var ns = S.view ? S.view.kind + (S.view.blockedByMe ? 'm' : '') + (S.view.blockedByPartner ? 'p' : '') : ''; afterNx(); render(ps !== ns && ps !== ''); }));
 }
 function myConsent() { return C.sanitizeConsent(S.store.consent[S.pid]); }
 function afterNx() {

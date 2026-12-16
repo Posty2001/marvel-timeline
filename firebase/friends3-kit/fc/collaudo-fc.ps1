@@ -1,6 +1,6 @@
 # Collaudo ufficiale FC (R-001, epoche del canale) - PowerShell (Windows PowerShell 5.1). Esegue, in ordine e fermandosi al primo errore:
 #  0) lettore esiti  1) baseline F0 invariata  2) regole F2 e F3 invariate (SHA-256)  3) generatore fc (--check)  4) lint (baseline, fc, sospensione)
-#  5) 26 test fc (FC-A01 registro epoche + FC-A02 prove con conferme osservabili)  6) regressione F0 (49)  7) regressione F1 (8)  8) regressione F2 (14)  9) regressione F3 (17)   (5-9 su EMULATORE UFFICIALE)
+#  5) 27 test fc (FC-A01 registro epoche + FC-A02 prove con conferme osservabili)  6) regressione F0 (49)  7) regressione F1 (8)  8) regressione F2 (14)  9) regressione F3 (17)   (5-9 su EMULATORE UFFICIALE)
 # PATCH AUTONOMA: si copia la cartella fc\ dentro il kit gia' installato (friends3-kit-f11, che contiene gia' le patch F1.2/F2/F3B). NON serve `npm ci`, non tocca lockfile, baseline, package.json, regole F0-F3.
 #  Sorgenti necessarie ai test = copie locali fc\lib\*.cjs (verificate con SHA-256 al passo 0b); il repository NON serve.
 # Uso (dalla cartella del kit):   powershell -ExecutionPolicy Bypass -File .\fc\collaudo-fc.ps1
@@ -22,7 +22,7 @@ $steps = @(
   @{ n = '2/9 regole F2 e F3 invariate (SHA-256)';      c = { $x = (Get-FileHash f2\database.rules.f2.json -Algorithm SHA256).Hash.ToLower(); $y = (Get-FileHash f3\database.rules.f3.json -Algorithm SHA256).Hash.ToLower(); "SHA-256 F2: $x"; "SHA-256 F3: $y"; if ($x -ne $h2 -or $y -ne $h3) { Write-Host 'REGOLE F2/F3 MODIFICATE: collaudo interrotto'; exit 1 } } },
   @{ n = '3/9 generatore regole fc (--check)';          c = { node fc/make-rules.mjs --check } },
   @{ n = '4/9 lint regole (baseline + fc + sospensione)'; c = { npm run lint:rules; if ($LASTEXITCODE -eq 0) { node fc/lint-fc.mjs } } },
-  @{ n = '5/9 26 test fc su emulatore ufficiale';       c = { npx firebase emulators:exec --only database --project demo-tva-friends3 "node --test fc/fc.rules.test.mjs" } },
+  @{ n = '5/9 27 test fc su emulatore ufficiale';       c = { npx firebase emulators:exec --only database --project demo-tva-friends3 "node --test fc/fc.rules.test.mjs" } },
   @{ n = '6/9 49 test F0 sulle regole fc (emulatore)';  c = { npx firebase emulators:exec --only database --project demo-tva-friends3 "node fc/regress-on-fc.mjs f0" } },
   @{ n = '7/9 8 test F1 sulle regole fc (emulatore)';   c = { npx firebase emulators:exec --only database --project demo-tva-friends3 "node fc/regress-on-fc.mjs f1" } },
   @{ n = '8/9 14 test F2 sulle regole fc (emulatore)';  c = { npx firebase emulators:exec --only database --project demo-tva-friends3 "node fc/regress-on-fc.mjs f2" } },

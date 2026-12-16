@@ -249,3 +249,10 @@ test('FC-23 primo blocco: la rotazione imposta richiede epoca nuova e registrata
   await seed({}, { state: 'closed', rev: 2, ep: E2 }); await adm(db => set(ref(db, `pairs/${PID}/eps/${E1}`), true));
   await assertFails(update(ref(ctx('bob')), C.ops.block(PID, 'bob', { ep: E1, rev: 2 })));
   await assertSucceeds(update(ref(ctx('bob')), C.ops.block(PID, 'bob', { ep: E3, rev: 2 }))); });
+test('FC-24 Nexus creato con epoca → annullamento (F2-01) riuscito; il registro eps resta e l\'epoca non è riutilizzabile', async () => {
+  await assertSucceeds(update(ref(ctx('alice')), C.ops.createPair('alice', 'p9', 1000, E1)));
+  await assertSucceeds(update(ref(ctx('alice')), C.ops.cancelPair('alice', 'p9', {})));                  // il creatore senza partner può annullare anche con eps presente
+  assert.equal((await adm(db => get(ref(db, 'pairs/p9/meta')))).exists(), false, 'meta rimossa');
+  assert.equal((await adm(db => get(ref(db, 'pairs/p9/eps/' + E1)))).val(), true, 'il registro delle epoche resta (immutabile: mai riutilizzabile)');
+  await assertFails(update(ref(ctx('alice')), C.ops.createPair('alice', 'p9', 2000, E1)));                // stesso pid ed epoca già registrata: rifiutato
+  await assertSucceeds(update(ref(ctx('alice')), C.ops.createPair('alice', 'p10', 2000, E2))); });

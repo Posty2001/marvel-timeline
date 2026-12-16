@@ -99,7 +99,7 @@ var N = {
     var S = { uid: uid, meta: null, members: null, join: null, reactivate: null, block: null, cards: {}, errors: {} }, offs = [], t = 0, cardsOff = null, lastEp = null;
     function push() { clearTimeout(t); t = setTimeout(function () { cb(JSON.parse(JSON.stringify(S))); }, 30); }
     function watch(key, path, store) { offs.push(on(R('pairs/' + pid + '/' + path), function (s) { store(s.val()); delete S.errors[key]; push(); }, function (e) { S.errors[key] = (e && e.code) || 'error'; store(null); push(); })); }
-    watch('meta', 'meta', function (v) { S.meta = v; var ep = v && typeof v.ep === 'string' ? v.ep : ''; if (C.epoch.get(pid) !== ep) { C.epoch.set(pid, ep); attachCards(); if (ep !== lastEp) { lastEp = ep; try { W.dispatchEvent(new W.CustomEvent('tva-f3-epoch', { detail: { pid: pid, ep: ep } })); } catch (e) {} } } });
+    watch('meta', 'meta', function (v) { S.meta = v; var ep = v && typeof v.ep === 'string' ? v.ep : ''; if (C.epoch.get(pid) !== ep) { if (lastEp !== null || C.epoch.get(pid) !== '') HIST.note(pid, C.epoch.get(pid)); C.epoch.set(pid, ep); attachCards(); if (ep !== lastEp) { lastEp = ep; try { W.dispatchEvent(new W.CustomEvent('tva-f3-epoch', { detail: { pid: pid, ep: ep } })); } catch (e) {} } } });
     watch('members', 'members', function (v) { S.members = v; });
     watch('reactivate', 'reactivate', function (v) { S.reactivate = v; });
     watch('block', 'block', function (v) { S.block = v; });
@@ -272,5 +272,21 @@ var ACT = {
   wantMany: function (pid, uid, list) { var m = {}; list.forEach(function (it) { Object.assign(m, W.tvaF3Act.ops[it.on ? 'want' : 'unwant'](pid, uid, it.fid, serverNow())); }); return upd(m); }
 };
 
-W.tvaF3Net = Object.freeze({ init: init, auth: A, nexus: N, chat: CHAT, act: ACT, state: STATE, serverNow: serverNow, online: online, stopAll: stopAll });
+
+/* ---------- R-001: recupero dello storico delle epoche precedenti (doppio consenso hist/$e/$uid, mai con un blocco attivo) ----------
+   Le epoche precedenti note a questo dispositivo sono ricordate in locale (il registro `eps` del server non è leggibile dai client); '0' = percorso storico senza epoca. */
+var PASTK = 'marvel-ultimate-timeline-friends3-ep-past-v1';
+function pastAll() { try { var o = JSON.parse(W.localStorage.getItem(PASTK) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function pastSave(o) { try { W.localStorage.setItem(PASTK, JSON.stringify(o)); } catch (e) {} }
+function epPath(pid, ep, sub) { return 'pairs/' + pid + (ep === '0' ? '/' : '/c/' + ep + '/') + sub; }
+var HIST = {
+  note: function (pid, oldEp) { var e = oldEp || '0', o = pastAll(), l = Array.isArray(o[pid]) ? o[pid] : []; if (/^(0|[A-Za-z0-9]{8,24})$/.test(e) && l.indexOf(e) < 0) { l.push(e); o[pid] = l.slice(-20); pastSave(o); } },
+  past: function (pid) { var l = pastAll()[pid]; return Array.isArray(l) ? l.slice() : []; },
+  clear: function (pid) { var o = pastAll(); delete o[pid]; pastSave(o); },
+  consent: function (pid, uid, ep, on) { var m = {}; m['pairs/' + pid + '/hist/' + ep + '/' + uid] = on ? true : null; return upd(m); },
+  watch: function (pid, ep, cb) { return on(R('pairs/' + pid + '/hist/' + ep), function (s) { cb(s.val() || {}, null); }, function (e) { cb({}, (e && e.code) || 'error'); }); },
+  read: function (pid, ep, n) { needOnline(); return R(epPath(pid, ep, 'chat')).orderByChild('ts').limitToLast(n || 50).once('value').then(function (s) { var v = s.val() || {}; return Object.keys(v).map(function (k) { return Object.assign({ id: k }, v[k]); }).sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); }); }); }
+};
+
+W.tvaF3Net = Object.freeze({ hist: HIST, init: init, auth: A, nexus: N, chat: CHAT, act: ACT, state: STATE, serverNow: serverNow, online: online, stopAll: stopAll });
 })(window);

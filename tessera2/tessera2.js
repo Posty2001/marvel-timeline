@@ -416,7 +416,7 @@
   var AT_CATS = [['avatar', 'Avatar'], ['stile', 'Stile'], ['titolo', 'Titoli'], ['cornice', 'Cornici'], ['tema', 'Temi'], ['effetto', 'Effetti'], ['sfondo', 'Sfondi'], ['combo', 'Combinazioni'], ['dati', 'Copie']];
   /* C1c: contesto per la scheda Combinazioni (tessera2/combo.js): anteprima nella bozza, ricarico dopo l'applicazione */
   function comboCtx(msg) {
-    return { el: el, button: button, toast: toast, rerender: function () { renderPanel(); }, reload: function () { S2 = loadS2(); tryOn = null; draft = null; draftBase = null; shim = null; try { T.render(); } catch (e) {} reStage(); renderPanel(); },
+    return { el: el, button: button, toast: toast, go: function (t) { atTab = t; tryOn = null; renderPanel(); reStage(); }, rerender: function () { renderPanel(); }, reload: function () { S2 = loadS2(); tryOn = null; draft = null; draftBase = null; shim = null; try { T.render(); } catch (e) {} reStage(); renderPanel(); },
       preview: function (layers) { ensureDraft(); var L = W.tvaT2Comp.constrain(layers, W.tvaT2Svc.load().layers, function (l, k, v) { return W.tvaT2Svc.realOk(l, k, v); }).layers, g = W.tvaT2Comp.toLegacy(L, { style: draft.st });
         ['titolo', 'cornice', 'tema', 'effetto'].forEach(function (k) { if (g.rwE[k]) draft[k] = g.rwE[k]; }); draft.st = Object.assign({ v: 1 }, g.style); draft.bg = g.v2.sfondoAnim || null; draft.anim = g.v2.anim || draft.anim;
         draft.tmodo = (g.v2.titolo && g.v2.titolo.modo) || draft.tmodo; draft.ttesto = (g.v2.titolo && g.v2.titolo.testo) || ''; if (g.id.emx !== null && g.id.emx !== undefined) draft.id.emx = g.id.emx; dchg(); renderPanel(); } };

@@ -1,7 +1,7 @@
 # R-001 — Epoche del canale (regole `fc`) — collaudo ufficiale e pubblicazione (Windows)
 
 **Stato: regole e client PRONTI, collaudo ufficiale NON ESEGUITO. R-001 NON è dichiarata superata** finché non invii `fc\ESITO_COLLAUDO_FC.txt` con «COLLAUDO FC: POSITIVO».
-La suite `fc/fc.rules.test.mjs` è stata eseguita da Claude solo sul **simulatore (NON ufficiale)**: 26/26 (più regressioni F0 49, F1 8, F2 14, F3 17, tutte senza eccezioni «attese»). L'emulatore ufficiale non è eseguibile dalla sandbox (download del JAR bloccato, 403).
+La suite `fc/fc.rules.test.mjs` è stata eseguita da Claude solo sul **simulatore (NON ufficiale)**: 27/27 (più regressioni F0 49, F1 8, F2 14, F3 17, tutte senza eccezioni «attese»). L'emulatore ufficiale non è eseguibile dalla sandbox (download del JAR bloccato, 403).
 
 ## Il difetto (R-001) e il modello
 Con le regole F3 i contenuti stanno in `pairs/$pid/<nodo>` (percorso fisso). In Realtime Database il permesso di lettura è valutato **solo al momento dell'aggancio** dell'ascoltatore: un ascoltatore già agganciato, dopo revoca→riattivazione, continua a ricevere i contenuti della nuova sessione. Con fc i contenuti stanno in `pairs/$pid/c/$ep/<nodo>`, dove `meta/ep` è un'**epoca** casuale che **ruota in modo atomico** a ogni revoca, a ogni riattivazione e al primo blocco; il vecchio ascoltatore resta sul vecchio percorso e non riceve nulla di nuovo.
@@ -27,7 +27,7 @@ Conferme osservabili con timeout espliciti (evento iniziale, dati ricevuti, erro
 ```
 powershell -ExecutionPolicy Bypass -File .\fc\collaudo-fc.ps1
 ```
-Passi 0-9: lettore esiti · baseline F0 · SHA-256 F2/F3 invariati · generatore · lint · **26 test fc** · **49 test F0**, **8 F1**, **14 F2**, **17 F3** sulle regole fc (emulatore ufficiale). Atteso: `COLLAUDO FC: POSITIVO`. Rimanda `fc\ESITO_COLLAUDO_FC.txt`.
+Passi 0-9: lettore esiti · baseline F0 · SHA-256 F2/F3 invariati · generatore · lint · **27 test fc** · **49 test F0**, **8 F1**, **14 F2**, **17 F3** sulle regole fc (emulatore ufficiale). Atteso: `COLLAUDO FC: POSITIVO`. Rimanda `fc\ESITO_COLLAUDO_FC.txt`.
 Deviazioni documentate e uniche della regressione (le asserzioni restano intatte): F0 — gli helper `close/reopen` aggiungono la rotazione dell'epoca; F1-02 — come per F3, il creatore può rifiutare una richiesta; nessuna voce è più «attesa in fallimento»: F0-08 e F1-06 mantengono tutte le asserzioni storiche e sostituiscono SOLO le righe che per costruzione contraddicono R-001 (rilettura del percorso storico dopo riattivazione; primo blocco/chiusura senza rotazione) con i loro equivalenti positivi/negativi per le regole fc (doppio consenso `hist/0`, canale corrente). I totali storici (49/8/14/17) sono verificati dal runner.
 
 ## Pubblicazione e ordine obbligatorio (la fai tu, non Claude)

@@ -349,7 +349,32 @@ function archivioView(host) {
   host.appendChild(h('div', { class: 'card row acstat' }, [chipN(ms.length, 'match', ''), chipN(evs.filter(function (v) { return v.st === 'f'; }).length, 'serate fatte', 'ok'), chipN(st.win + st.lose + st.tie, 'duelli giocati', ''), chipN(Object.keys(S.col || {}).length, 'raccolte', '')]));
   host.appendChild(h('div', { class: 'card' }, [h('h3', { text: 'Cronologia' })].concat(hist.length ? hist.slice(0, 60).map(function (x) { var lab = x.k === 'ev' ? ['Serata', x.t + (x.st === 'x' ? ' (annullata)' : '')] : x.k === 'duel' ? ['Duello', { win: 'vinto', lose: 'perso', tie: 'pari', ab: 'abbandonato' }[x.result]] : ['Match', tname(x.id)]; return h('div', { class: 'row acrow' }, [h('span', { class: 'chip', text: lab[0] }), h('span', { class: 'sp', text: lab[1] }), h('span', { class: 'small mute', text: fmtD(x.ts) })]); }) : [h('p', { class: 'small mute', text: 'Ancora nessuna attività conclusa.' })])));
   host.appendChild(h('div', { class: 'card' }, [h('h3', { text: 'Raccolte' })].concat(Object.keys(S.col || {}).length ? Object.keys(S.col).map(function (k) { var c = A.colView(S.col[k], k); return h('div', { class: 'row acrow' }, [h('b', { text: c.n }), h('span', { class: 'sp small mute', text: c.items.length + ' titoli' })]); }) : [h('p', { class: 'small mute', text: 'Nessuna raccolta.' })])));
+  histView(host, g);
   host.appendChild(h('p', { class: 'small mute', text: 'Questi dati vivono nel vostro Nexus privato e non lasciano il legame. Se il legame si chiude, l’accesso si interrompe per entrambi; con la riattivazione tornano disponibili.' }));
+}
+
+
+/* ---------- R-001: storico delle sessioni precedenti (doppio consenso, sola lettura) ---------- */
+var HOFF = [];
+function histView(host, g) {
+  HOFF.forEach(function (o) { try { o(); } catch (e) {} }); HOFF = [];
+  var H = Net && Net.hist; if (!H || !g.pid) return; var eps = H.past(g.pid); if (!eps.length) return;
+  var box = h('div', { class: 'card', 'data-hist': 'box' }, [h('h3', { text: 'Sessioni precedenti' }), h('p', { class: 'small mute', text: 'Dopo una chiusura o una riattivazione il Nexus passa a un nuovo canale: i messaggi delle sessioni precedenti si rileggono solo se ENTRAMBI lo consentite (sola lettura, revocabile).' })]);
+  eps.forEach(function (ep, i) {
+    var row = h('div', { class: 'row acrow', 'data-hist-ep': ep }), st = h('span', { class: 'sp small mute', text: 'Verifica dei consensi…' }), act = h('span', { class: 'row' }), out = h('div', { class: 'small' });
+    row.appendChild(h('b', { text: 'Sessione ' + (i + 1) })); row.appendChild(st); row.appendChild(act); box.appendChild(row); box.appendChild(out);
+    HOFF.push(H.watch(g.pid, ep, function (v, e) {
+      act.textContent = ''; out.textContent = '';
+      if (e) { st.textContent = 'Storico non disponibile ora (' + (e === 'PERMISSION_DENIED' ? 'accesso non consentito' : 'errore di rete') + ').'; return; }
+      var me = v[g.uid] === true, other = Object.keys(v).some(function (k) { return k !== g.uid && v[k] === true; });
+      st.textContent = me && other ? 'Consentito da entrambi' : me ? 'Hai consentito: in attesa del partner' : other ? 'Il partner ha consentito: tocca a te' : 'Nessun consenso';
+      act.appendChild(h('button', { type: 'button', class: 'btn ghost', text: me ? 'Ritira il consenso' : 'Consenti il recupero', onclick: function () { fire(H.consent(g.pid, g.uid, ep, !me), me ? 'Consenso ritirato.' : 'Consenso registrato.'); } }));
+      if (me && other) act.appendChild(h('button', { type: 'button', class: 'btn', text: 'Mostra i messaggi', onclick: function () {
+        out.textContent = 'Lettura…'; H.read(g.pid, ep, 50).then(function (list) { out.textContent = ''; if (!list.length) out.appendChild(h('p', { class: 'mute', text: 'Nessun messaggio in questa sessione.' })); list.forEach(function (m) { if (m.del) return; out.appendChild(h('p', { class: 'small', text: (m.from === g.uid ? 'Tu' : 'Partner') + ': ' + String(m.t || '') })); }); })
+          .catch(function () { out.textContent = 'Non è stato possibile leggere lo storico (consenso ritirato o legame chiuso).'; }); } }));
+    }));
+  });
+  host.appendChild(box);
 }
 
 /* ---------- F4: cruscotto privato della coppia (sezione Insieme) — solo lettura dei dati già osservati, nessuna nuova scrittura ---------- */
