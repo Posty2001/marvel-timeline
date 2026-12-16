@@ -53,3 +53,6 @@ Consegna A approvata come fondazione tecnica con riserve. Palette del DS affinat
 | R-005/R-023 | Collaudo | Collaudo Apple reale e Friends F4 NON dichiarati superati | A | CP10/CP13 |
 
 | R-034 | Home | Accessi prioritari Arcade/Rankings riordinati in alto (solo CSS, nel branch, non nello ZIP consegnato); da collaudare su iPhone/iPad reali (Chromium emulato) | N | Collaudo B / prossima build |
+
+
+**Consegna C (16/12/2026): SOLO PROGETTAZIONE, in attesa di valutazione dell'utente (e di ChatGPT); nessun codice runtime, nessuna build, nessun deploy.** Progetto `docs/consolidamento/CONSEGNA_C_PROGETTO.md`, 80 anteprime in `docs/consolidamento/consegna-c/` (`tools/cc_build_anteprime.py`, dati sintetici, Chromium emulato). Causa strutturale della sovrapposizione Tessera: tre sistemi di personalizzazione paralleli con categorie duplicate (ricompense RW, `tessera-style-v1`, `tessera-v2`) e precedenze implicite nel renderer (pixel da misurare in C1). R-001: proposta «epoca di canale» + pulizia `rt` (F3-R3) con un solo collaudo ufficiale a cura dell'utente; basi F0–F3 e lockfile invariati. RES-B1…B9 e Consegne D/E/F preservate. Non dichiarare «completata».
