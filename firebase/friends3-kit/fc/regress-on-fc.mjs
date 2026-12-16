@@ -4,7 +4,7 @@
 // Uso: node fc/regress-on-fc.mjs <f0|f1|f2|f3> [--sim] [--list]   (emulatore ufficiale: tramite firebase emulators:exec)
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, copyFileSync, cpSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 const kit = fileURLToPath(new URL('..', import.meta.url));
 const which = process.argv[2], sim = process.argv.includes('--sim'), list = process.argv.includes('--list');
@@ -38,6 +38,10 @@ try {
       const U = "await assertSucceeds(remove(ref(ctx('alice'), P('block/alice'))));\n  await assertSucceeds(get(ref(ctx('bob'), P('card/alice'))));"; if (!src.includes(U)) throw new Error('F1-06: sblocco non trovato');
       src = src.replace(U, "await assertSucceeds(remove(ref(ctx('alice'), P('block/alice'))));\n  await assertFails(get(ref(ctx('bob'), P('card/alice'))));   /* fc: la card storica è nel vecchio canale */\n  const NC = P('card/alice').replace('/card/', '/c/EPBLOCK001/card/'); await assertSucceeds(set(ref(ctx('alice'), NC), CARD({ rev: 2 }))); await assertSucceeds(get(ref(ctx('bob'), NC)));   /* fc: nel canale corrente sì */");
       src = src.replace(C2, "{ [P('meta/state')]: 'closed', [P('meta/rev')]: 3, [P('meta/ep')]: 'EPBLOCK002', [P('eps/EPBLOCK002')]: true }));\n  await assertFails(get(ref(ctx('bob'), NC)));   /* fc: chiuso = revoca immediata anche del canale corrente */"); }
+    // Le suite F2/F3 importano le sorgenti con un percorso relativo al repository (../../../friends3/*.js): sul PC dell'utente il repository non c'è.
+    // Il percorso viene riscritto verso le copie locali CJS del kit (fc/lib, verificate da sync-lib.mjs); nessun'altra riga delle suite cambia.
+    src = src.replace(/new URL\('\.\.\/\.\.\/\.\.\/friends3\/(core|chatcore|actcore)\.js', import\.meta\.url\)/g, (m, n) => "new URL('" + pathToFileURL(join(kit, 'fc', 'lib', n + '.cjs')).href + "')");
+    if (/\.\.\/friends3\/\w+\.js/.test(src)) throw new Error('import verso friends3/ non riscritto');
     src = src.split('./' + rf).join('./database.rules.fc.json'); entry = join(tmp, which + '.on.fc.test.mjs'); writeFileSync(entry, src);
     writeFileSync(join(tmp, 'database.rules.fc.json'), fc); copyFileSync(join(kit, 'database.rules.json'), join(tmp, 'database.rules.json'));
     for (const f of readdirSync(join(kit, which))) if (f.endsWith('.json') && f !== rf) copyFileSync(join(kit, which, f), join(tmp, f));

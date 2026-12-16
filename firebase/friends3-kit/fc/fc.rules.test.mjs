@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { initializeTestEnvironment, assertFails, assertSucceeds, ref, set, get, update, onValue, BACKEND } from './backend.mjs';
 const req = createRequire(import.meta.url);
-const C = req(fileURLToPath(new URL('../../../friends3/core.js', import.meta.url))), CH = req(fileURLToPath(new URL('../../../friends3/chatcore.js', import.meta.url)));
+const C = req(fileURLToPath(new URL('./lib/core.cjs', import.meta.url))), CH = req(fileURLToPath(new URL('./lib/chatcore.cjs', import.meta.url)));
 const rulesFile = n => readFileSync(new URL(n, import.meta.url), 'utf8');
 const PID = 'p1', E1 = 'EPOCHaaa1', E2 = 'EPOCHbbb2', E3 = 'EPOCHccc3';
 let env, envF3;

@@ -1,7 +1,7 @@
 # R-001 — Epoche del canale (regole `fc`) — collaudo ufficiale e pubblicazione (Windows)
 
 **Stato: regole e client PRONTI, collaudo ufficiale NON ESEGUITO. R-001 NON è dichiarata superata** finché non invii `fc\ESITO_COLLAUDO_FC.txt` con «COLLAUDO FC: POSITIVO».
-La suite `fc/fc.rules.test.mjs` è stata eseguita da Claude solo sul **simulatore (NON ufficiale)**: 17/17. L'emulatore ufficiale non è eseguibile dalla sandbox (download del JAR bloccato, 403).
+La suite `fc/fc.rules.test.mjs` è stata eseguita da Claude solo sul **simulatore (NON ufficiale)**: 26/26 (più regressioni F0 49, F1 8, F2 14, F3 17, tutte senza eccezioni «attese»). L'emulatore ufficiale non è eseguibile dalla sandbox (download del JAR bloccato, 403).
 
 ## Il difetto (R-001) e il modello
 Con le regole F3 i contenuti stanno in `pairs/$pid/<nodo>` (percorso fisso). In Realtime Database il permesso di lettura è valutato **solo al momento dell'aggancio** dell'ascoltatore: un ascoltatore già agganciato, dopo revoca→riattivazione, continua a ricevere i contenuti della nuova sessione. Con fc i contenuti stanno in `pairs/$pid/c/$ep/<nodo>`, dove `meta/ep` è un'**epoca** casuale che **ruota in modo atomico** a ogni revoca, a ogni riattivazione e al primo blocco; il vecchio ascoltatore resta sul vecchio percorso e non riceve nulla di nuovo.
@@ -11,12 +11,24 @@ Le dieci condizioni (rev.3) e dove sono provate:
 
 F3-R3 (pulizia `rt`): il creatore può cancellare le sessioni concluse/annullate (`st` = d|x) → FC-11.
 
-## Come eseguirlo (dopo `npm ci`, come per F0–F3; stessi pacchetti e lockfile, nulla da aggiornare)
+## Patch autonoma per il kit già installato (`friends3-kit-f11`)
+1. Copia la cartella **`fc\`** della patch dentro `friends3-kit-f11\` (nessun altro file del kit viene toccato o sostituito; `package.json`, lockfile, baseline, regole F0–F3 restano quelli collaudati).
+2. **Non serve `npm ci`**: le dipendenze installate per il collaudo F3 sono le stesse. Il repository NON serve: le sorgenti usate dai test sono le copie `fc\lib\*.cjs` (SHA-256 verificati al passo 0b).
+3. Il kit deve già contenere le patch F1.2/F2/F3B (il passo 0b elenca i file attesi e si ferma se ne manca uno).
+4. Script compatibile con Windows PowerShell 5.1.
+
+## Registro permanente delle epoche (FC-A01)
+Un'epoca già usata non può più tornare corrente: `pairs/$pid/eps/$ep` è un registro immutabile (scrivibile una sola volta, solo da un membro, solo insieme alla rotazione `meta/ep`; mai leggibile dai client). Ogni rotazione (chiusura, riattivazione, primo blocco) e ogni creazione di Nexus con epoca deve registrare la nuova epoca e la regola verifica che non esista già. Test: FC-17…FC-23 (E1→E2→E1, E1→E2→E3→E1, epoche vuote, manomissione/cancellazione/sovrascrittura/pre-registrazione/non-membro del registro, rotazione senza registrazione, concorrenza, Nexus legacy e creazione, primo blocco con riuso). Due difese indipendenti (verificate con rosso-verde): esistenza di `eps/$ep` nel documento radice e `!data.exists()` sul registro.
+
+## Prova decisiva FC-12 (FC-A02)
+Conferme osservabili con timeout espliciti (evento iniziale, dati ricevuti, errori di autorizzazione, cancellazione dell'ascoltatore, finestra di quiete dopo la conferma di propagazione sul nuovo canale); FC-12b = rotazione al primo blocco + tentativo di tornare all'epoca precedente; FC-12c = controllo negativo MISURATO con le regole F3 (il test fallisce se il difetto non si manifesta, quindi non presume la semantica del server).
+
+## Come eseguirlo
 ```
 powershell -ExecutionPolicy Bypass -File .\fc\collaudo-fc.ps1
 ```
-Passi 0-9: lettore esiti · baseline F0 · SHA-256 F2/F3 invariati · generatore · lint · **17 test fc** · **49 test F0**, **8 F1**, **14 F2**, **17 F3** sulle regole fc (emulatore ufficiale). Atteso: `COLLAUDO FC: POSITIVO`. Rimanda `fc\ESITO_COLLAUDO_FC.txt`.
-Deviazioni documentate e uniche della regressione (le asserzioni restano intatte): F0 — gli helper `close/reopen` aggiungono la rotazione dell'epoca; F1-02 — come per F3, il creatore può rifiutare una richiesta; due voci sono **attese per costruzione** (F0-08: rilegge il percorso storico dopo la rotazione; F1-06: il primo blocco senza rotazione) e sono elencate con il motivo in `fc/expected-by-design.json`. Qualunque altro fallimento = negativo.
+Passi 0-9: lettore esiti · baseline F0 · SHA-256 F2/F3 invariati · generatore · lint · **26 test fc** · **49 test F0**, **8 F1**, **14 F2**, **17 F3** sulle regole fc (emulatore ufficiale). Atteso: `COLLAUDO FC: POSITIVO`. Rimanda `fc\ESITO_COLLAUDO_FC.txt`.
+Deviazioni documentate e uniche della regressione (le asserzioni restano intatte): F0 — gli helper `close/reopen` aggiungono la rotazione dell'epoca; F1-02 — come per F3, il creatore può rifiutare una richiesta; nessuna voce è più «attesa in fallimento»: F0-08 e F1-06 mantengono tutte le asserzioni storiche e sostituiscono SOLO le righe che per costruzione contraddicono R-001 (rilettura del percorso storico dopo riattivazione; primo blocco/chiusura senza rotazione) con i loro equivalenti positivi/negativi per le regole fc (doppio consenso `hist/0`, canale corrente). I totali storici (49/8/14/17) sono verificati dal runner.
 
 ## Pubblicazione e ordine obbligatorio (la fai tu, non Claude)
 1. Collaudo ufficiale POSITIVO. 2. Console Firebase → progetto **TEST** `tva-friends-test` → Realtime Database → Regole → incolla `fc/database.rules.fc.json` → Pubblica. 3. Solo dopo, usa l'app (build `c`): i Nexus esistenti passano all'epoca alla **prima** revoca/riattivazione/blocco (la chat storica resta leggibile solo con doppio consenso, `hist/0`).
