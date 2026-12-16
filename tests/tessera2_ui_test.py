@@ -162,7 +162,7 @@ with sync_playwright() as p:
     go(pg, 'tessera'); ok('t4 iPhone: carta intera in Tessera', pg.evaluate("()=>document.getElementById('t2Stage').getBoundingClientRect().height>150"))
     go(pg, 'atelier'); ok('t4 iPhone: carta (anteprima) visibile in Atelier', pg.evaluate("()=>document.getElementById('t2Mini')&&document.getElementById('t2Mini').getBoundingClientRect().height>20"))
     cats = pg.evaluate("()=>[...document.querySelectorAll('.t2-cat')].map(x=>x.textContent).join()")
-    ok('t4: Atelier con categorie complete e categoria selezionata evidente', cats == 'Avatar,Stile,Titoli,Cornici,Temi,Effetti,Sfondi,Copie' and 'Stai modificando: Avatar' in pg.locator('.t2-curcat').inner_text() and pg.locator('.t2-cat.on').count() == 1, cats)
+    ok('t4: Atelier con categorie complete e categoria selezionata evidente', cats == 'Avatar,Stile,Titoli,Cornici,Temi,Effetti,Sfondi,Combinazioni,Copie' and 'Stai modificando: Avatar' in pg.locator('.t2-curcat').inner_text() and pg.locator('.t2-cat.on').count() == 1, cats)
     ok('t4: foto personale gestibile in Atelier (carica/cambia)', pg.get_by_role('button', name=re.compile('Carica foto|Cambia foto')).count() == 1)
     pg.get_by_role('tab', name='Stile').click(); pg.wait_for_timeout(500)
     ok('t4: pannello Stile riusa i controlli dell\'editor classico', pg.locator('#t2Panel .tc-ed-grp, #t2Panel .tc-seg, #t2Panel select, #t2Panel input[type=range], #t2Panel button').count() > 8)
