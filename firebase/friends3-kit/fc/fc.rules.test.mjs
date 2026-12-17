@@ -23,8 +23,9 @@ const msg = (id, uid, t = 'ciao') => CH.ops.send ? null : null;
 const exists = async path => (await adm(db => get(ref(db, path)))).exists();
 const FC_RULES = () => rulesFile('./database.rules.fc.json');
 before(async () => { env = await mk(FC_RULES()); });   /* il simulatore ammette un solo ambiente alla volta: l'ambiente F3 del controllo negativo si crea dentro FC-12 */
-after(async () => { await env.cleanup(); });
-beforeEach(async () => { await env.clearDatabase(); C.epoch.clear(); });
+/* Se initializeTestEnvironment fallisce (es. regole rifiutate dal compilatore ufficiale) `env` resta undefined: nessun errore secondario, resta visibile solo la causa vera. */
+after(async () => { if (env && typeof env.cleanup === 'function') await env.cleanup(); });
+beforeEach(async () => { if (!env) throw new Error('ambiente di test non inizializzato: initializeTestEnvironment è fallito (vedi l\'errore del passo before: di norma le regole sono state rifiutate dal compilatore)'); await env.clearDatabase(); C.epoch.clear(); });
 const chatPath = (ep, id = 'm1') => ep ? `pairs/${PID}/c/${ep}/chat/${id}` : `pairs/${PID}/chat/${id}`;
 const MSG = (uid, ts = Date.now()) => ({ from: uid, t: 'ciao', ts });
 // scrittura di un messaggio col contatore (stessa forma delle regole F2: cnt aggiornato nella stessa scrittura)

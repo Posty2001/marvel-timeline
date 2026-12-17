@@ -11,6 +11,14 @@ const which = process.argv[2], sim = process.argv.includes('--sim'), list = proc
 const EXPECTED_BY_DESIGN = JSON.parse(readFileSync(join(kit, 'fc', 'expected-by-design.json'), 'utf8'));
 if (!['f0', 'f1', 'f2', 'f3'].includes(which)) { console.error('uso: regress-on-fc.mjs <f0|f1|f2|f3> [--sim]'); process.exit(2); }
 if (!sim && !process.env.FIREBASE_DATABASE_EMULATOR_HOST) { console.error('ERRORE: emulatore ufficiale non attivo (usa firebase emulators:exec) oppure --sim (NON ufficiale)'); process.exit(2); }
+// Irrobustimento del CLEANUP nelle sole COPIE temporanee delle suite F0–F3 (i file baseline non cambiano): se initializeTestEnvironment fallisce `env` è undefined e
+// `await env.cleanup()` produceva un errore secondario («Cannot read properties of undefined (reading 'cleanup')») che nascondeva la causa vera.
+const hardenCleanup = t => {
+  const A = "after(async () => { await env.cleanup(); });", B = "beforeEach(async () => { await env.clearDatabase(); });";
+  if (!t.includes(A) || !t.includes(B)) throw new Error('cleanup della suite non trovato (struttura diversa dall\'attesa)');
+  return t.replace(A, "after(async () => { if (env && typeof env.cleanup === 'function') await env.cleanup(); });")
+          .replace(B, "beforeEach(async () => { if (!env) throw new Error('ambiente di test non inizializzato: initializeTestEnvironment è fallito (regole rifiutate?)'); await env.clearDatabase(); });");
+};
 const tmp = mkdtempSync(join(kit, '.fcreg-')); let status = 1;
 try {
   const fc = readFileSync(join(kit, 'fc', 'database.rules.fc.json'));
@@ -26,7 +34,7 @@ try {
     // F0-08: tutte le asserzioni storiche restano; l'ULTIMA (rilettura del vecchio percorso dopo la riattivazione) è sostituita dal suo equivalente NEGATIVO per le regole fc (storico solo con doppio consenso: FC-07/08/10)
     const L8 = "await assertSucceeds(reopen(a, 3));\n  await assertSucceeds(get(ref(b, P('chat'))));"; if (!t.includes(L8)) throw new Error('F0-08: riga finale non trovata');
     t = t.replace(L8, "await assertSucceeds(reopen(a, 3));\n  await assertFails(get(ref(b, P('chat'))));   /* fc: epoca storica, serve il doppio consenso hist/0 */\n  await assertSucceeds(set(ref(a, P('hist/0/alice')), true)); await assertFails(get(ref(b, P('chat'))));\n  await assertSucceeds(set(ref(b, P('hist/0/bob')), true)); await assertSucceeds(get(ref(b, P('chat'))));   /* fc: con entrambi i consensi lo storico è leggibile */");
-    writeFileSync(entry, t); }
+    writeFileSync(entry, hardenCleanup(t)); }
   else {
     const name = { f1: 'f1.rules.test.mjs', f2: 'f2.rules.test.mjs', f3: 'f3.rules.test.mjs' }[which], rf = 'database.rules.' + which + '.json';
     let src = readFileSync(join(kit, which, name), 'utf8'); if (!src.includes(rf)) throw new Error('la suite ' + which + ' non cita ' + rf);
@@ -42,7 +50,7 @@ try {
     // Il percorso viene riscritto verso le copie locali CJS del kit (fc/lib, verificate da sync-lib.mjs); nessun'altra riga delle suite cambia.
     src = src.replace(/new URL\('\.\.\/\.\.\/\.\.\/friends3\/(core|chatcore|actcore)\.js', import\.meta\.url\)/g, (m, n) => "new URL('" + pathToFileURL(join(kit, 'fc', 'lib', n + '.cjs')).href + "')");
     if (/\.\.\/friends3\/\w+\.js/.test(src)) throw new Error('import verso friends3/ non riscritto');
-    src = src.split('./' + rf).join('./database.rules.fc.json'); entry = join(tmp, which + '.on.fc.test.mjs'); writeFileSync(entry, src);
+    src = src.split('./' + rf).join('./database.rules.fc.json'); entry = join(tmp, which + '.on.fc.test.mjs'); writeFileSync(entry, hardenCleanup(src));
     writeFileSync(join(tmp, 'database.rules.fc.json'), fc); copyFileSync(join(kit, 'database.rules.json'), join(tmp, 'database.rules.json'));
     for (const f of readdirSync(join(kit, which))) if (f.endsWith('.json') && f !== rf) copyFileSync(join(kit, which, f), join(tmp, f));
   }

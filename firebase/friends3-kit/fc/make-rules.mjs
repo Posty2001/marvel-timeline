@@ -7,6 +7,7 @@
 // Uso: node fc/make-rules.mjs [--check]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { structureProblems, indexOnMap } from './rules-structure.mjs';
 const here = p => new URL(p, import.meta.url);
 const r = JSON.parse(readFileSync(here('../f3/database.rules.f3.json'), 'utf8'));
 const root = r.rules, pair = root.pairs.$pid;
@@ -39,7 +40,11 @@ function xform(node, name, mode) {   // mode 'ep' = copia annidata sotto c/$e ; 
       }
       out[k] = s;
     } else if (typeof v === 'boolean') out[k] = v;
+    // CAUSA RADICE del collaudo ufficiale negativo (Invalid indexOn expression, 108:18): un array è typeof 'object' e, passando dal ramo ricorsivo,
+    // Object.entries lo trasformava in {"0":"ts"}. Gli array (solo .indexOn) si copiano come array; qualunque altro tipo è un errore esplicito.
+    else if (Array.isArray(v)) { if (k !== '.indexOn') fail('array inatteso in ' + name + '/' + k); out[k] = v.slice(); }
     else if (v && typeof v === 'object') out[k] = xform(v, name, mode);
+    else fail('valore non gestito in ' + name + '/' + k);
   }
   return out;
 }
@@ -63,6 +68,15 @@ pair.meta.ep = { '.validate': "newData.isString()&&newData.val().matches(/^[A-Za
 // block: il PRIMO blocco richiede la rotazione dell'epoca nella stessa scrittura atomica (condizione 2)
 { const b = pair.block.$uid; if (typeof b['.write'] !== 'string') fail('block');
   b['.write'] = "(" + b['.write'] + ")&&(" + PIDN('block') + ".exists()||!newData.exists()||newData.parent().parent().child('meta/ep').val()!==" + EPV + ".val())"; }
+// Autocontrollo prima di scrivere: forma delle regole (ricorsiva, anche nei canali a epoche) e fedeltà di ogni .indexOn della base F3 (legacy + c/$e).
+{ const probl = structureProblems(r); if (probl.length) { console.error('REGOLE FC NON VALIDE NELLA FORMA:\n - ' + probl.join('\n - ')); process.exit(1); }
+  const base = indexOnMap(JSON.parse(readFileSync(here('../f3/database.rules.f3.json'), 'utf8'))), got = indexOnMap(r);
+  for (const [p, v] of base) {
+    const leg = p, ep = p.replace('/pairs/$pid/', '/pairs/$pid/c/$e/');
+    if (got.get(leg) !== v) { console.error('.indexOn legacy alterato o mancante: ' + leg); process.exit(1); }
+    if (got.get(ep) !== v) { console.error('.indexOn del canale a epoche alterato o mancante: ' + ep); process.exit(1); }
+  }
+  if (got.size !== base.size * 2) { console.error('numero di .indexOn inatteso: base ' + base.size + ' (attesi ' + base.size * 2 + '), generate ' + got.size); process.exit(1); } }
 const out = JSON.stringify(r, null, 1) + '\n', file = here('./database.rules.fc.json');
 const susp = JSON.stringify({ rules: { '.read': false, '.write': false } }, null, 1) + '\n', sfile = here('./database.rules.suspend.json');
 if (process.argv.includes('--check')) { if (readFileSync(file, 'utf8') !== out || readFileSync(sfile, 'utf8') !== susp) { console.error('regole fc non coincidono con il generatore'); process.exit(1); } console.log('fc rules: coerenti con il generatore'); }

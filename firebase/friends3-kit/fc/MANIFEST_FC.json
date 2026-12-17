@@ -1,0 +1,25 @@
+{
+  "patch": "FC c2.1 (correzione .indexOn, collaudo ufficiale del 17/12/2026)",
+  "rulesFcSha256": "0602328cca79811b321a05f9880a72ca06f09b5829403a040fc74f7a5325eef1",
+  "inputs": {
+    "f3/database.rules.f3.json": "970493fb04c13a7e4d1e743ab64c1d48d0944c9407cc72c853ff15f88994af41",
+    "f2/database.rules.f2.json": "5dbb09ed54ea0847aba14344b6186888af427d5a998c7a6334c48d4d448f45ab"
+  },
+  "files": {
+    "database.rules.fc.json": "0602328cca79811b321a05f9880a72ca06f09b5829403a040fc74f7a5325eef1",
+    "database.rules.suspend.json": "9d4a5bae80e8ef0763b73f4a4bda062bf91134a3681ef3901d79f2aa116605aa",
+    "make-rules.mjs": "259c3c8ec0c294ea346fb8781e335f9aa0f0434a73ee55a5c6cfd4278e1f1a02",
+    "rules-structure.mjs": "911cd0db686426e8dcd06a6d234cbbe2a4b6379e75c9a2e90fc63a9874ef8836",
+    "lint-fc.mjs": "47ba01a2574e685aad6b9f876a78921ccacd251e501f69d0db9821d9e113aa2e",
+    "fc.rules.test.mjs": "4cf88bebb0ef93ad29a541218c196146efd7603e03d582ea7b1fb781bcf7db7e",
+    "regress-on-fc.mjs": "106bb0ffb27f6d543efb06baf06279882c1520b51f3b2123c14aa3eddb6f62aa",
+    "backend.mjs": "0708cd38f4b0f4c3157f55627b8d6d5b753061b0f76a25f7b097d18d110012f7",
+    "sync-lib.mjs": "27a7ddd1a072792f14c38e0a8365c1b5ee480fd26a9df2abc4ac17b1da5289dd",
+    "manifest-fc.mjs": "656587aaff28b69879f25743a60d7ed61129a02914134e8498afc5fc39739795",
+    "expected-by-design.json": "245a1d058c3d94d5960dcefc2e6556aac81c19f82190223829720bd287e77559",
+    "lib/core.cjs": "78fd963dede6471fb25ebd369335f8f144c302966c1fe329773f77cbbe2dc29e",
+    "lib/chatcore.cjs": "f991ff8e77a757e94fc0425805ca874a398ba1f79ed7357b064c6e4acc3f82ff",
+    "lib/actcore.cjs": "d669e7ff765551c21b09087668786f4c44da7afa5e7140f416a97424be7c6f35",
+    "lib/MANIFEST.json": "a6b02de141e9dae31a65cec09596cf4aeef4a6cf0da4414745eb13431fd09112"
+  }
+}
