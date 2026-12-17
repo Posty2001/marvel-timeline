@@ -80,3 +80,5 @@ Consegna A approvata come fondazione tecnica con riserve. Palette del DS affinat
 
 ### R-036 — Collaudo FC: fragilità dell'harness (17/12/2026) — corretta in c2.2, in attesa di nuovo collaudo ufficiale
 FC-12c presupponeva l'esito; l'asserzione fallita lasciava l'ambiente ripulito (cascata FC-13…24) e handle aperti (blocco > 3 h). Corretto con osservazione + controlli positivo/negativo, isolamento ambienti, timeout e kill dell'albero. Non chiude R-001 (APERTA). Dettaglio in `CONSEGNA_C_FC_C22_REPORT.md`.
+
+**R-036 aggiornamento (18/12/2026):** collaudo ufficiale c2.2 = 26/26 PASS; falso «NEGATIVO» dovuto alla lettura degli esiti in PowerShell 5.1 → corretto in c2.3 (verdetto TAP + exit code in Node). R-001 resta aperta.
