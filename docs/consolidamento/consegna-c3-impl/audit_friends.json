@@ -1,0 +1,434 @@
+{
+ "friends/insieme/iphone/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/chat/iphone/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/attivita/iphone/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/rankings/iphone/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/archivio/iphone/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/notes/iphone/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/insieme/iphone/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/chat/iphone/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/attivita/iphone/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/rankings/iphone/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/archivio/iphone/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/notes/iphone/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/insieme/iphone/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/chat/iphone/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/attivita/iphone/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/rankings/iphone/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/archivio/iphone/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/notes/iphone/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/insieme/ipad-v/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/chat/ipad-v/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/attivita/ipad-v/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/rankings/ipad-v/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/archivio/ipad-v/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/notes/ipad-v/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/insieme/ipad-v/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/chat/ipad-v/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/attivita/ipad-v/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/rankings/ipad-v/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/archivio/ipad-v/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/notes/ipad-v/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/insieme/ipad-v/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/chat/ipad-v/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/attivita/ipad-v/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/rankings/ipad-v/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/archivio/ipad-v/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/notes/ipad-v/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/insieme/ipad-o/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/chat/ipad-o/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/attivita/ipad-o/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/rankings/ipad-o/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/archivio/ipad-o/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/notes/ipad-o/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/insieme/ipad-o/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/chat/ipad-o/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/attivita/ipad-o/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/rankings/ipad-o/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/archivio/ipad-o/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/notes/ipad-o/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/insieme/ipad-o/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/chat/ipad-o/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/attivita/ipad-o/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/rankings/ipad-o/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/archivio/ipad-o/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/notes/ipad-o/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/insieme/desktop/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/chat/desktop/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/attivita/desktop/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/rankings/desktop/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/archivio/desktop/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/notes/desktop/dark": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "dark"
+ },
+ "friends/insieme/desktop/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/chat/desktop/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/attivita/desktop/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/rankings/desktop/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/archivio/desktop/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/notes/desktop/light": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "light"
+ },
+ "friends/insieme/desktop/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/chat/desktop/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/attivita/desktop/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/rankings/desktop/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/archivio/desktop/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ },
+ "friends/notes/desktop/auto": {
+  "overflowX": false,
+  "tap": 0,
+  "fuori": 0,
+  "dataT": "auto"
+ }
+}

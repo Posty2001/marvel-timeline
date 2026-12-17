@@ -196,7 +196,7 @@ with sync_playwright() as pw:
         g = A.evaluate("""()=>{var r=function(s){var e=document.querySelector(s);return e?e.getBoundingClientRect():null};var c=r('#f3Root .chcomp'),l=r('#f3Root .chlist'),n=r('#f3Root .nav'),f=r('#mmFab'),s=r('#f3Root .chsend');
           return {c:c&&[c.top,c.bottom,c.left,c.right],l:l&&[l.top,l.bottom],n:n&&[n.top,n.bottom,n.left,n.right],f:f&&[f.top,f.bottom,f.left,f.right],s:s&&[s.top,s.bottom,s.left,s.right],iw:innerWidth,ih:innerHeight,sw:document.documentElement.scrollWidth,side:!!document.querySelector('#f3Root .chside')&&getComputedStyle(document.querySelector('#f3Root .chside')).display!=='none',rs:document.querySelector('#f3Root').scrollHeight-document.querySelector('#f3Root').clientHeight}}""")
         chk(g['sw'] <= g['iw'] + 1, name + ': nessuno scorrimento orizzontale'); chk(g['c'] and g['c'][1] <= g['ih'] + 1, name + ': composer dentro lo schermo (%s)' % (g['c'],))
-        chk(g['n'] is None or g['c'][1] <= g['n'][0] + 2 or g['n'][3] <= g['c'][2] + 2, name + ': composer non coperto dalla barra di navigazione')
+        chk(g['n'] is None or g['c'][1] <= g['n'][0] + 2 or g['n'][3] <= g['c'][2] + 2 or g['n'][1] <= g['c'][0] + 2, name + ': composer non coperto dalla barra di navigazione')
         chk(g['rs'] <= 2, name + ': la pagina non scorre (la chat riempie lo schermo) (%s)' % g['rs'])
         if g['f'] and g['s']:
             ix = min(g['s'][3], g['f'][3]) - max(g['s'][2], g['f'][2]); iy = min(g['s'][1], g['f'][1]) - max(g['s'][0], g['f'][0]); chk(not (ix > 0 and iy > 0), name + ': pulsante Invia non sovrapposto alla linguetta Miss Minutes')

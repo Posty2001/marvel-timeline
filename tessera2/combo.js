@@ -23,7 +23,30 @@
     '.t2-badge-on { position: absolute; top: .6rem; right: .7rem; font-size: .7rem; color: var(--t2-gold); border: 1px solid var(--t2-gold); border-radius: 99px; padding: 0 .5rem; }',
     '.t2-combo .t2-in { min-height: 40px; }',
     '@media (min-width: 768px) and (min-height: 600px) { .t2-combos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .t2-ly-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; } .t2-ly:nth-child(2) { border-top: 0; } }',
-    '@media (min-width: 1180px) and (min-height: 600px) { .t2-combos { grid-template-columns: 1fr; } .t2-ly-list { grid-template-columns: 1fr; } }'
+    '@media (min-width: 1180px) and (min-height: 600px) { .t2-combos { grid-template-columns: 1fr; } .t2-ly-list { grid-template-columns: 1fr; } }',
+    '/* ===== C3 Atelier a tre colonne (≥1180×600): carta + livelli | catalogo | combinazioni + compatibilità. Solo CSS iniettato: tessera2.css resta identico alla baseline (guardia T0 G4) ===== */',
+    '.t2-cthumb { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--t2-line); background: #0b0b0e; line-height: 0; } .t2-cthumb svg { display: block; width: 100%; height: auto; }',
+    '.t2-combo-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; }',
+    '.t2-st { display: inline-flex; align-items: center; gap: .3rem; font-size: .74rem; border: 1px solid var(--t2-line); border-radius: 99px; padding: .1rem .55rem; color: var(--t2-fg); white-space: nowrap; }',
+    '.t2-st b { font-weight: 700; font-size: .85rem; } .t2-st-ok b { color: #7fd6a0; } .t2-st-part b { color: var(--t2-gold); } .t2-st-no b { color: #ef8a8a; }',
+    '.t2-mx { border: 1px solid var(--t2-line); background: var(--t2-pan); border-radius: var(--t2-r, 14px); padding: .6rem .7rem; margin: .8rem 0; }',
+    '.t2-mx > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: .5rem; }',
+    '.t2-mx-w { overflow-x: auto; } .t2-mx table { border-collapse: collapse; width: 100%; font-size: .76rem; min-width: 300px; }',
+    '.t2-mx th, .t2-mx td { text-align: center; padding: .35rem .25rem; border-top: 1px solid var(--t2-line); } .t2-mx th { color: var(--t2-dim); font-weight: 500; } .t2-mx td:first-child, .t2-mx th:first-child { text-align: left; max-width: 7.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
+    '.t2-mx .g-ok { color: #7fd6a0; } .t2-mx .g-no { color: #ef8a8a; } .t2-mx .g-na { color: var(--t2-dim); }',
+    '.t2-mx-leg { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .74rem; color: var(--t2-dim); }',
+    '@media (min-width: 1180px) and (min-height: 600px) {',
+    '  .t2:has(.t2-body[data-sec="atelier"]) { max-width: 1400px; }',
+    '  .t2:has(.t2-body[data-sec="atelier"]) .t2-tabs { max-width: none; }',
+    '  .t2-body[data-sec="atelier"] { grid-template-columns: minmax(290px, 26%) minmax(0, 1fr) minmax(300px, 28%); gap: 1.4rem; }',
+    '  .t2-body[data-sec="atelier"] .t2-stage { align-self: start; max-height: calc(100vh - 90px); overflow-y: auto; scrollbar-width: thin; }',
+    '  .t2-body[data-sec="atelier"] .t2-card { max-width: 100%; }',
+    '  #t2Aside { align-self: start; position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow-y: auto; scrollbar-width: thin; border: 1px solid var(--t2-line); border-radius: var(--t2-r, 14px); padding: .8rem .9rem; background: var(--t2-pan); }',
+    '  .t2-cat[data-k="combo"] { display: none; }',
+    '  #t2Aside .t2-badge-on { top: .55rem; right: .55rem; background: var(--t2-bg); }',
+    '  .t2-body[data-sec="atelier"] .t2-cats { flex-wrap: wrap; overflow: visible; }',
+    '  .t2-body[data-sec="atelier"] .t2-cat { flex: 0 1 auto; }',
+    '}'
   ].join('\n');
   function ensureCss() { if (document.getElementById('t2-c2-css')) return; var st = document.createElement('style'); st.id = 't2-c2-css'; st.textContent = CSS; document.head.appendChild(st); }
    /* last: livelli prima dell'ultima applicazione (solo in memoria: «Ripristina») */
@@ -60,11 +83,45 @@
       li.appendChild(t); li.appendChild(v); li.appendChild(b); ul.appendChild(li); });
     box.appendChild(ul); body.appendChild(box);
   }
-  function render(body, x) {
+  /* Compatibilità REALE di una combinazione con ciò che l'utente ha sbloccato oggi (dry-run di constrain/realOk, nessuna scrittura):
+     ✓ = tutti gli elementi usabili · ◐ = applicabile in parte (gli elementi non sbloccati restano come prima, mai equipaggiati) · ✕ = nessun elemento impostato è applicabile. */
+  var MX = [['sfondo.a', 'Sfondo'], ['sfondo.t', 'Tema'], ['cornice.r', 'Cornice'], ['titolo.r', 'Titolo'], ['effetti.r', 'Effetto']];
+  function pick(L, k) { var p = k.split('.'); return L[p[0]] ? L[p[0]][p[1]] : null; }
+  function compat(layers) {
+    var cur = S.load().layers, k = C.constrain(layers, cur, S.realOk), L = C.saneLayers(layers), set = 0, ok = 0, cells = [];
+    MX.forEach(function (m) { var v = pick(L, m[0]); if (v === null || v === undefined) { cells.push('na'); return; } set++; if (k.dropped.indexOf(m[0]) >= 0) cells.push('no'); else { ok++; cells.push('ok'); } });
+    var st = !set || ok === set ? 'ok' : ok ? 'part' : 'no';
+    return { st: st, cells: cells, set: set, ok: ok, txt: st === 'ok' ? 'Applicabile per intero' : st === 'part' ? 'Applicabile in parte: gli elementi non ancora sbloccati restano come prima' : 'Nessun elemento della combinazione è ancora sbloccato' };
+  }
+  var GL = { ok: '✓', part: '◐', no: '✕', na: '–' };
+  function chip(x, cp) { var c = x.el('span', 't2-st t2-st-' + cp.st), g = x.el('b', '', GL[cp.st]); g.setAttribute('aria-hidden', 'true'); c.appendChild(g); c.appendChild(document.createTextNode(cp.st === 'ok' ? 'Completa' : cp.st === 'part' ? 'Parziale' : 'Bloccata')); c.title = cp.txt; c.setAttribute('aria-label', cp.txt); return c; }
+  function matrix(body, x, combos) {
+    if (!combos.length) return; var el = x.el, d = el('details', 't2-mx'); d.open = true; var sm = el('summary', '', 'Matrice di compatibilità'); d.appendChild(sm);
+    var w = el('div', 't2-mx-w'), t = document.createElement('table'), cap = document.createElement('caption'); cap.className = 't2-dim'; cap.style.cssText = 'text-align:left;font-size:.74rem;padding:.2rem 0'; cap.textContent = 'Ogni combinazione confrontata con gli elementi che hai sbloccato adesso'; t.appendChild(cap);
+    var hr = document.createElement('tr'); ['Combinazione'].concat(MX.map(function (m) { return m[1]; })).forEach(function (h) { var th = document.createElement('th'); th.scope = 'col'; th.textContent = h; hr.appendChild(th); }); var th0 = document.createElement('thead'); th0.appendChild(hr); t.appendChild(th0);
+    var tb = document.createElement('tbody'); combos.forEach(function (c) { var cp = compat(c.layers), tr = document.createElement('tr'), n = document.createElement('th'); n.scope = 'row'; n.textContent = c.nome; n.title = c.nome; tr.appendChild(n);
+      cp.cells.forEach(function (k, i) { var td = document.createElement('td'); td.className = 'g-' + k; td.textContent = GL[k]; td.setAttribute('aria-label', MX[i][1] + ': ' + (k === 'ok' ? 'usabile' : k === 'no' ? 'non ancora sbloccato, resta come prima' : 'non impostato')); tr.appendChild(td); }); tb.appendChild(tr); }); t.appendChild(tb); w.appendChild(t); d.appendChild(w);
+    var lg = document.createElement('ul'); lg.className = 't2-mx-leg'; [['✓', 'usabile'], ['◐', 'applicabile in parte (gli elementi bloccati restano come prima)'], ['✕', 'non ancora sbloccato'], ['–', 'non impostato']].forEach(function (a) { var li = document.createElement('li'); li.textContent = a[0] + ' ' + a[1]; lg.appendChild(li); }); d.appendChild(lg);
+    var nt = el('p', 't2-dim t2-note', 'La leggibilità del testo è garantita dal pannello della carta: nessuna combinazione la peggiora. Qui conta solo ciò che hai già ottenuto.'); d.appendChild(nt); body.appendChild(d);
+  }
+  function wide() { try { return W.matchMedia('(min-width:1180px) and (min-height:600px)').matches; } catch (e) { return false; } }
+  /* Colonna destra dell'Atelier su iPad orizzontale e desktop: livelli sotto la carta, combinazioni e matrice a destra. Altrove resta la scheda «Combinazioni». */
+  var mqL = null, lastX = null;
+  function side(on, stage, body, x) {
+    lastX = x; if (!mqL) { try { var mq = W.matchMedia('(min-width:1180px) and (min-height:600px)'); mqL = function () { if (document.getElementById('t2Body') && document.getElementById('t2Body').getAttribute('data-sec') === 'atelier' && lastX) lastX.rerender(); }; if (mq.addEventListener) mq.addEventListener('change', mqL); } catch (e) {} }
+    var lay = document.getElementById('t2Lay'), as = document.getElementById('t2Aside');
+    if (!on || !wide() || !C || !S || !stage || !body) { if (lay) lay.remove(); if (as) as.remove(); return; }
+    ensureCss(); S.reconcile();
+    Array.prototype.forEach.call(document.querySelectorAll('.t2-cat'), function (b) { if (b.textContent === 'Combinazioni') { b.setAttribute('data-k', 'combo'); if (b.classList.contains('on')) { x.go('avatar'); } } });   /* in 3 colonne le combinazioni stanno a destra: la scheda omonima non serve */
+    if (!lay) { lay = document.createElement('div'); lay.id = 't2Lay'; stage.appendChild(lay); } lay.textContent = '';
+    if (!as) { as = document.createElement('aside'); as.id = 't2Aside'; as.setAttribute('aria-label', 'Combinazioni e compatibilità'); body.appendChild(as); } as.textContent = '';
+    layersPanel(lay, x, S.load()); render(as, x, { noLayers: true });
+  }
+  function render(body, x, opts) {
     ensureCss();
     if (!C || !S) { body.appendChild(x.el('p', 't2-dim', 'Il servizio delle combinazioni non è ancora pronto: riprova tra un istante.')); return; }
     S.reconcile(); var comp = S.load(), el = x.el;
-    layersPanel(body, x, comp);
+    if (!(opts && opts.noLayers)) layersPanel(body, x, comp);
     var hh = el('h4', 't2-h4 t2-h4n', 'Combinazioni salvate'); var cn = el('span', 't2-count', comp.combos.length + '/' + C.MAX_COMBOS); cn.setAttribute('aria-label', comp.combos.length + ' combinazioni su ' + C.MAX_COMBOS); hh.appendChild(cn); body.appendChild(hh);
     body.appendChild(el('p', 't2-dim t2-note', 'Una combinazione conserva sfondo, cornice, colori, titolo, emblema, effetti, animazioni e vetrina. L’anteprima non salva nulla; gli elementi non ancora sbloccati non vengono mai applicati.'));
     var row = el('div', 't2-row'), nm = el('input', 't2-in'); nm.type = 'text'; nm.maxLength = 60; nm.placeholder = 'Nome (facoltativo)'; nm.setAttribute('aria-label', 'Nome della combinazione');
@@ -75,7 +132,8 @@
     if (!comp.combos.length) { body.appendChild(el('p', 't2-dim', 'Nessuna combinazione salvata: personalizza la Tessera e salvala qui per ritrovarla.')); return; }
     var list = el('ul', 't2-combos'); list.style.cssText = 'list-style:none;padding:0;margin:8px 0;display:grid;gap:10px';
     comp.combos.forEach(function (c) {
-      var act = W.tvaT2Comp.hash(c.layers) === W.tvaT2Comp.hash(comp.layers), li = el('li', 't2-combo' + (act ? ' on' : '')), t = el('strong', '', c.nome); li.appendChild(dots(c.layers)); li.appendChild(t); if (act) li.appendChild(el('span', 't2-badge-on', 'Attiva')); li.appendChild(el('small', 't2-dim', summary(c.layers)));
+      var act = W.tvaT2Comp.hash(c.layers) === W.tvaT2Comp.hash(comp.layers), li = el('li', 't2-combo' + (act ? ' on' : '')), t = el('strong', '', c.nome); var th = x.thumb ? x.thumb(c.layers, 'cb' + c.id) : ''; if (th) { var tw = x.el('span', 't2-cthumb'); tw.innerHTML = th; tw.setAttribute('aria-hidden', 'true'); li.appendChild(tw); }   /* SVG generato dall'app dalla carta dell'utente, mai markup da dati */
+      var hd = x.el('div', 't2-combo-h'); hd.appendChild(t); hd.appendChild(chip(x, compat(c.layers))); li.appendChild(hd); li.appendChild(dots(c.layers)); if (act) li.appendChild(el('span', 't2-badge-on', 'Attiva')); li.appendChild(el('small', 't2-dim', summary(c.layers)));
       var acts = el('div', 't2-row');
       acts.appendChild(x.button('Anteprima', 't2-ghost', function () { x.preview(c.layers); x.toast('Anteprima sulla Tessera: nulla è stato salvato'); }));
       acts.appendChild(x.button('Applica', 't2-primary', function () { last = S.load().layers; var r = S.apply(c.layers); x.toast(r.ok ? (r.dropped.length || r.skipped.length ? 'Applicata: alcuni elementi non sbloccati sono stati lasciati come prima' : 'Combinazione applicata') : 'Applicazione non riuscita'); x.reload(); }));
@@ -84,7 +142,7 @@
       acts.appendChild(x.button('Elimina', 't2-ghost', function () { S.removeCombo(c.id); x.toast('Combinazione eliminata'); x.rerender(); }));
       li.appendChild(ren); li.appendChild(acts); list.appendChild(li);
     });
-    body.appendChild(list);
+    body.appendChild(list); matrix(body, x, comp.combos);
   }
-  W.tvaT2Combo = { render: render, summary: summary };
+  W.tvaT2Combo = { render: render, summary: summary, side: side, compat: compat };
 })(window);

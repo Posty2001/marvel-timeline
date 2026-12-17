@@ -132,3 +132,58 @@ html:not(#f3a):not(#f3b) #f3Root .hero2>*{width:100%;max-width:640px;margin-inli
 html:not(#f3a):not(#f3b) #f3Root .acopt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 html:not(#f3a):not(#f3b) #f3Root .acop{min-height:40px;height:40px;padding:0 6px;font-size:.78rem;border-radius:10px;line-height:1.1}
 html:not(#f3a):not(#f3b) #f3Root .acrow2{gap:8px}
+
+/* ======== C3 (rev.3): testata + barra a schede orizzontale su tutti i formati (al posto della rail laterale F4) ========
+   Solo presentazione: stessi elementi `.nav a`, stessi data-sc, stessi gestori. Il layout F4 a rail resta nel file sopra come storia, qui è superato. */
+html:not(#f3a):not(#f3b) #f3Root{--toph:58px;--navh:0px}
+html:not(#f3a):not(#f3b) #f3Root .app{display:flex;flex-direction:column;grid-template-columns:none;grid-template-rows:none;min-height:100dvh}
+html:not(#f3a):not(#f3b) #f3Root .app>main{flex:1 1 auto;min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .nav{position:sticky;top:calc(var(--sat) + var(--toph));bottom:auto;left:auto;right:auto;z-index:29;height:auto;display:flex;flex-direction:row;align-items:stretch;gap:4px;margin:8px calc(var(--gut,14px) + var(--sar)) 4px calc(var(--gut,14px) + var(--sal));padding:4px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--bg2) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);grid-column:auto;grid-row:auto;overflow:hidden}
+html:not(#f3a):not(#f3b) #f3Root .nav a{flex:1 1 0;min-width:0;min-height:46px;height:auto;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:4px 2px;border-radius:14px;font-size:.66rem;line-height:1.1;white-space:nowrap}
+html:not(#f3a):not(#f3b) #f3Root .nav a svg{width:20px;height:20px;flex:none}
+html:not(#f3a):not(#f3b) #f3Root .nav .nb{top:2px;right:calc(50% - 24px)}
+html:not(#f3a):not(#f3b) #f3Root .top{padding-right:calc(12px + var(--sar))}
+@media (min-width:768px){
+  html:not(#f3a):not(#f3b) #f3Root{--gut:24px}
+  html:not(#f3a):not(#f3b) #f3Root .nav{width:min(640px,calc(100% - 2*var(--gut)));margin:10px auto 6px;padding:5px;grid-template-columns:none;grid-auto-rows:auto;align-content:normal}
+  html:not(#f3a):not(#f3b) #f3Root .nav a{flex-direction:row;gap:8px;min-height:44px;font-size:.88rem;padding:0 10px}
+  html:not(#f3a):not(#f3b) #f3Root .nav .nb{position:static;margin-left:2px}
+  html:not(#f3a):not(#f3b) #f3Root main{padding:14px calc(var(--gut) + var(--sar)) 32px calc(var(--gut) + var(--sal))}
+  html:not(#f3a):not(#f3b) #f3Root .top{padding-left:calc(var(--gut) + var(--sal));padding-right:calc(var(--gut) + var(--sar))}
+}
+@media (min-width:1100px){
+  html:not(#f3a):not(#f3b) #f3Root .nav{width:min(720px,100% - 2*var(--gut));padding:5px}
+  html:not(#f3a):not(#f3b) #f3Root .nav a{font-size:.92rem;min-height:46px;padding:0 14px}
+}
+html:not(#f3a):not(#f3b) #f3Root.kb .nav{display:none}
+/* ---- C3 rev.3: Insieme = due carte affiancate con il simbolo del Nexus al centro ---- */
+html:not(#f3a):not(#f3b) #f3Root .hero2{border:1px solid var(--line2);border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--gold) 9%,var(--s1)),var(--s1) 70%)}
+html:not(#f3a):not(#f3b) #f3Root .hero2 .pair{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:stretch;gap:8px}
+html:not(#f3a):not(#f3b) #f3Root .hero2 .pm{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:14px 10px 12px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--bg) 40%,var(--s1));min-width:0;text-align:center}
+html:not(#f3a):not(#f3b) #f3Root .hero2 .pm.b{border-color:color-mix(in srgb,#8fcdf0 45%,var(--line))}
+html:not(#f3a):not(#f3b) #f3Root .hero2 .pm:not(.b){border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+html:not(#f3a):not(#f3b) #f3Root .hero2 .pm .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not(#f3a):not(#f3b) #f3Root .hero2 .pm .chip.lvl{color:var(--gold2);border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+html:not(#f3a):not(#f3b) #f3Root .hero2 .pm .btn{margin-top:auto;min-height:40px;font-size:.78rem;width:100%;justify-content:center}
+html:not(#f3a):not(#f3b) #f3Root .hero2 .pbond{display:flex;align-items:center;justify-content:center;width:auto}
+html:not(#f3a):not(#f3b) #f3Root .hero2 .pbond svg{width:64px;height:auto}
+html:not(#f3a):not(#f3b) #f3Root .hero2>*{max-width:none}
+html:not(#f3a):not(#f3b) #f3Root .hero2{padding:14px}
+@media (min-width:768px){
+  html:not(#f3a):not(#f3b) #f3Root .hero2{padding:18px 22px}
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pair{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);max-width:760px;margin-inline:auto}
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pbond svg{width:100px}
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pm{padding:18px 14px 14px;gap:8px}
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pstat,html:not(#f3a):not(#f3b) #f3Root .hero2 .tstat{max-width:760px;margin-inline:auto}
+}
+@media (min-width:1100px){
+  html:not(#f3a):not(#f3b) #f3Root .vg{max-width:1240px}
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pair{max-width:880px}
+}
+@media not all and (min-width:768px){
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pair{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:4px}
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pbond svg{width:44px}
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pm .nm{white-space:normal;overflow-wrap:anywhere;font-size:.95rem;line-height:1.15}
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pm .btn{font-size:.72rem;padding:4px 6px;white-space:normal;line-height:1.15;min-height:44px}
+  html:not(#f3a):not(#f3b) #f3Root .hero2 .pm .btn svg{display:none}
+}

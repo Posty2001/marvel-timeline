@@ -248,6 +248,7 @@ try:
     def _c1c(txt):   # Consegna C / C1c: ammesse SOLO la scheda «Combinazioni» dell'Atelier (voce di elenco, ramo di rendering, contesto) — tolte per confrontare col riferimento F1.1
         txt = txt.replace("['combo', 'Combinazioni'], ", '')
         txt = _re.sub(r"^.*/\* C1c \*/\n", '', txt, flags=_re.M)
+        txt = _re.sub(r"^.*/\* C3 \*/\n", '', txt, flags=_re.M)   # Consegna C / C3 (autorizzata 17/12): unica riga marcata = aggancio della colonna destra dell'Atelier (combo.js `side`)
         # C1c: filtro «Equipaggiati» (autorizzato, Consegna C): si ripristina la forma originale per il confronto
         txt = txt.replace("['disp', 'Disponibili'], ['equip', 'Equipaggiati'], ['bloc', 'Bloccati']", "['disp', 'Disponibili'], ['bloc', 'Bloccati']")
         txt = txt.replace("function passF(un, rar, sel) { return !((atF.st === 'disp' && !un) || (atF.st === 'bloc' && un) || (atF.st === 'equip' && !sel) ||", "function passF(un, rar) { return !((atF.st === 'disp' && !un) || (atF.st === 'bloc' && un) ||")
