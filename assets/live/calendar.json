@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-16T16:03:30+00:00",
+ "generated_at": "2026-12-17T11:44:49+00:00",
  "items": [
   {
    "category": "film",
-   "confidence": "provisional",
+   "confidence": null,
    "date": "2026-12-16",
    "dateBasis": "IT",
    "dateIT": "2026-12-16",
@@ -21,7 +21,7 @@
    "officialDates": [],
    "poster": "/6uOkzW0gF1ANWz2flhwXfTUQuLY.jpg",
    "precision": "day",
-   "reason": "Data da TMDB, non confermata da una fonte ufficiale. Gia uscito",
+   "reason": "Gia uscito",
    "signals": [
     "company",
     "keyword"
@@ -33,14 +33,14 @@
      "url": "https://www.themoviedb.org/movie/1003596"
     }
    ],
-   "state": "upcoming",
+   "state": "released",
    "timelineId": "136",
    "title": "Avengers: Doomsday",
    "tmdb": {
     "id": 1003596,
     "type": "movie"
    },
-   "updatedAt": "2026-11-24",
+   "updatedAt": "2026-12-17",
    "warnings": [],
    "window": null
   },
@@ -63,7 +63,7 @@
    "kind": "season",
    "missing": [],
    "officialDates": [],
-   "poster": "/udK1DahUs0tVKZBTtOdquw7cqGS.jpg",
+   "poster": "/x59Wpuh4AqZ9mMPUiotQzYmFUl4.jpg",
    "precision": "day",
    "reason": "Data da TMDB, non confermata da una fonte ufficiale. Serie in corso",
    "signals": [
