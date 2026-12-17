@@ -55,8 +55,10 @@ try {
     for (const f of readdirSync(join(kit, which))) if (f.endsWith('.json') && f !== rf) copyFileSync(join(kit, which, f), join(tmp, f));
   }
   writeFileSync(join(tmp, 'package.json'), '{"type":"module"}');
-  const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', entry], { encoding: 'utf8', env: { ...process.env, RULES_BACKEND: sim ? 'sim' : 'emu' }, cwd: kit });
-  const out = r.stdout || ''; const ok = [], bad = [];
+  // c2.2: timeout per test (120 s) e per l'intero processo (15 min, poi SIGKILL); --test-force-exit evita che socket/ascoltatori aperti tengano vivo il processo (collaudo del 17/12 rimasto attivo per ore).
+  const r = spawnSync(process.execPath, ['--test', '--test-timeout=120000', '--test-force-exit', '--test-reporter=tap', entry], { encoding: 'utf8', env: { ...process.env, RULES_BACKEND: sim ? 'sim' : 'emu' }, cwd: kit, timeout: 900000, killSignal: 'SIGKILL', maxBuffer: 64 * 1024 * 1024 });
+  const out = r.stdout || '';
+  const interrotto = !!(r.error || r.signal); if (interrotto) console.log(`  PROCESSO INTERROTTO (${r.error ? r.error.code || r.error.message : r.signal}): timeout complessivo di 15 minuti superato o processo terminato; si riporta l'output parziale`); const ok = [], bad = [];
   for (const m of out.matchAll(/^(not ok|ok) \d+ - (.+)$/gm)) (m[1] === 'ok' ? ok : bad).push(m[2].trim());
   const exp = EXPECTED_BY_DESIGN[which] || {}, unexpected = bad.filter(n => !Object.keys(exp).some(k => n.startsWith(k)));
   const missing = Object.keys(exp).filter(k => !bad.some(n => n.startsWith(k)));
@@ -65,6 +67,7 @@ try {
   unexpected.forEach(n => console.log('  REGRESSIONE:', n));
   missing.forEach(k => console.log('  ATTESO ma passato (verificare la voce di EXPECTED_BY_DESIGN):', k));
   const TOT = { f0: 49, f1: 8, f2: 14, f3: 17 }[which]; if (ok.length + bad.length !== TOT) console.log(`  NUMERO DI TEST INATTESO: ${ok.length + bad.length} invece di ${TOT}`);
-  status = unexpected.length === 0 && ok.length + bad.length === TOT ? 0 : 1;
+  status = unexpected.length === 0 && ok.length + bad.length === TOT && !interrotto ? 0 : 1;
+  if (status !== 0) { console.log('--- OUTPUT COMPLETO della suite (stdout) ---'); console.log(out); console.log('--- stderr ---'); console.log(r.stderr || ''); }   // il report contiene sempre l'output integrale in caso di esito negativo o interruzione
 } finally { rmSync(tmp, { recursive: true, force: true }); }
 process.exit(status);

@@ -2,18 +2,19 @@
 // Provano: rotazione atomica, isolamento del vecchio canale, nessuna lettura da percorsi genitori, nessuna scrittura su epoche vecchie, storico conservato, recupero con doppio consenso,
 // nessun recupero con blocco, migrazione dal percorso storico, pulizia rt (F3-R3), sospensione sicura. La prova DECISIVA (FC-12) tiene un ascoltatore agganciato sul vecchio canale e conta gli eventi:
 // una scrittura rifiutata NON è prova sufficiente.
-import { test, before, after, beforeEach } from 'node:test';
+import { test, before, after, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { initializeTestEnvironment, assertFails, assertSucceeds, ref, set, get, update, onValue, BACKEND } from './backend.mjs';
+import { assertFails, assertSucceeds, ref, set, get, update, BACKEND } from './backend.mjs';
+import { watch, until, quiet, has, T_EVT, QUIET_MS, mkEnv, cleanEnv, withEnv, cleanupAll, stopAllWatchers, withTimeout } from './probe.mjs';
 const req = createRequire(import.meta.url);
 const C = req(fileURLToPath(new URL('./lib/core.cjs', import.meta.url))), CH = req(fileURLToPath(new URL('./lib/chatcore.cjs', import.meta.url)));
 const rulesFile = n => readFileSync(new URL(n, import.meta.url), 'utf8');
 const PID = 'p1', E1 = 'EPOCHaaa1', E2 = 'EPOCHbbb2', E3 = 'EPOCHccc3';
-let env, envF3;
-const mk = async (rules, projectId = 'demo-tva-friends3') => initializeTestEnvironment({ projectId, database: { rules, host: '127.0.0.1', port: 9000 } });
+let env;
+const mk = mkEnv;
 const ctx = (uid, v = true, e = env) => e.authenticatedContext(uid, { email_verified: v }).database();
 const adm = async (fn, e = env) => { let out; await e.withSecurityRulesDisabled(async c => { out = await fn(c.database()); }); return out; };
 const R = (uid, p, e = env) => ref(ctx(uid, true, e), p);
@@ -22,9 +23,10 @@ const seed = async (extra = {}, meta = {}, e = env) => adm(db => set(ref(db), { 
 const msg = (id, uid, t = 'ciao') => CH.ops.send ? null : null;
 const exists = async path => (await adm(db => get(ref(db, path)))).exists();
 const FC_RULES = () => rulesFile('./database.rules.fc.json');
-before(async () => { env = await mk(FC_RULES()); });   /* il simulatore ammette un solo ambiente alla volta: l'ambiente F3 del controllo negativo si crea dentro FC-12 */
+before(async () => { env = await mk(FC_RULES()); });   /* c2.2: FC-12c è in fc.control.test.mjs (processo e ambiente separati); qui un solo ambiente, mai sostituito da un test */
 /* Se initializeTestEnvironment fallisce (es. regole rifiutate dal compilatore ufficiale) `env` resta undefined: nessun errore secondario, resta visibile solo la causa vera. */
-after(async () => { if (env && typeof env.cleanup === 'function') await env.cleanup(); });
+after(async () => { await cleanupAll(); env = undefined; });
+afterEach(() => { stopAllWatchers(); });   /* nessun ascoltatore sopravvive a un test, anche se l'asserzione è fallita */
 beforeEach(async () => { if (!env) throw new Error('ambiente di test non inizializzato: initializeTestEnvironment è fallito (vedi l\'errore del passo before: di norma le regole sono state rifiutate dal compilatore)'); await env.clearDatabase(); C.epoch.clear(); });
 const chatPath = (ep, id = 'm1') => ep ? `pairs/${PID}/c/${ep}/chat/${id}` : `pairs/${PID}/chat/${id}`;
 const MSG = (uid, ts = Date.now()) => ({ from: uid, t: 'ciao', ts });
@@ -133,14 +135,8 @@ test('FC-11 pulizia rt (F3-R3): il creatore elimina una sessione conclusa/annull
 // L'ASSENZA di eventi non è osservabile direttamente: è provata (a) mostrando che nello stesso istante un ascoltatore AUTORIZZATO sul nuovo canale ha ricevuto il contenuto nuovo (la pubblicazione è avvenuta ed è propagata),
 // (b) con una finestra di quiete esplicita (QUIET_MS) successiva a quella conferma, (c) con i controlli positivo (nuovo canale) e negativo (regole F3, misurate sull'emulatore senza presumere l'esito).
 // Una scrittura rifiutata NON è prova sufficiente e non viene usata come tale.
-const T_EVT = 8000, QUIET_MS = 1500;
-const watch = (db, path, label) => { const w = { label, init: false, events: [], errors: [], cancelled: false, vals: [] };
-  w.un = onValue(ref(db, path), s => { const v = s.val(); if (!w.init) { w.init = true; w.initial = v; } else { w.events.push(Date.now()); w.vals.push(v); } }, e => w.errors.push(String(e && e.code || e)));
-  w.stop = () => { if (!w.cancelled) { w.cancelled = true; w.un(); } }; return w; };
-const until = async (cond, ms, what) => { const t0 = Date.now(); while (!cond()) { if (Date.now() - t0 > ms) return { timeout: true, what }; await new Promise(r => setTimeout(r, 25)); } return { timeout: false }; };
-const quiet = ms => new Promise(r => setTimeout(r, ms));
-const has = (w, id) => w.vals.some(v => v && Object.prototype.hasOwnProperty.call(v, id));
 test('FC-12 PROVA UFFICIALE: revoca→riattivazione con ascoltatore mantenuto sul vecchio canale', async () => {
+  if (process.env.FC_INJECT_FAIL === '12') throw new Error('FALLIMENTO VOLONTARIO (FC_INJECT_FAIL=12): verifica che FC-12b e FC-13…FC-24 restino indipendenti');
   await seed({ c: { [E1]: { chat: { m1: MSG('alice') }, cnt: { active: 1, last: 'm1' } } } });
   const old = watch(ctx('bob'), `pairs/${PID}/c/${E1}/chat`, 'vecchio canale E1');
   let r = await until(() => old.init, T_EVT, 'evento iniziale vecchio'); assert.ok(!r.timeout, 'EVENTO INIZIALE non ricevuto entro ' + T_EVT + ' ms'); assert.ok(old.initial && old.initial.m1, 'dati iniziali del vecchio canale ricevuti'); assert.deepEqual(old.errors, [], 'nessun errore di autorizzazione all\'aggancio');
@@ -169,18 +165,6 @@ test('FC-12b PROVA: rotazione al PRIMO BLOCCO e tentativo di riuso dell\'epoca p
   await assertSucceeds(sendMsg('alice', E2, 'k1')); r = await until(() => has(cur, 'k1'), T_EVT, 'k1 su E2'); assert.ok(!r.timeout, 'k1 non ricevuto dal canale corrente');
   await quiet(QUIET_MS); assert.equal(old.events.length, 0, 'vecchio canale E1 senza eventi dopo il primo blocco'); assert.deepEqual(old.errors.filter(e => !/permission|PERMISSION/.test(e)), [], 'solo errori di autorizzazione ammessi');
   old.stop(); cur.stop(); });
-test('FC-12c CONTROLLO NEGATIVO MISURATO sulle regole F3 (nessun esito presunto): lo stesso scenario con percorso fisso', async () => {
-  await env.cleanup(); envF3 = await mk(rulesFile('../f3/database.rules.f3.json'), 'demo-tva-friends3-ctl'); C.epoch.clear();
-  await adm(db => set(ref(db), { pairs: { [PID]: { meta: { state: 'active', createdBy: 'alice', createdAt: 1, rev: 1, partner: 'bob' }, members: { alice: true, bob: true }, chat: { m1: MSG('alice') }, cnt: { active: 1, last: 'm1' } } } }), envF3);
-  const w = watch(ctx('bob', true, envF3), `pairs/${PID}/chat`, 'F3 percorso fisso'); let r = await until(() => w.init, T_EVT, 'iniziale F3'); assert.ok(!r.timeout, 'evento iniziale (F3)');
-  await update(ref(ctx('alice', true, envF3)), C.ops.close(PID, 1));
-  await adm(db => update(ref(db), { [`pairs/${PID}/reactivate/alice`]: 2, [`pairs/${PID}/reactivate/bob`]: 2 }), envF3);
-  await update(ref(ctx('alice', true, envF3)), C.ops.reopen(PID, 2));
-  await update(ref(ctx('bob', true, envF3)), { [`pairs/${PID}/chat/n1`]: MSG('bob'), [`pairs/${PID}/cnt`]: { active: 2, last: 'n1' } });
-  r = await until(() => has(w, 'n1') || w.errors.length > 0, 3000, 'esito misurato');
-  const leak = has(w, 'n1'); console.log('  [controllo F3 misurato] ascoltatore agganciato prima della revoca riceve il contenuto della nuova sessione:', leak, '| errori:', JSON.stringify(w.errors));
-  assert.ok(leak, 'IL CONTROLLO NON È DISCRIMINANTE: con le regole F3 il difetto R-001 non si è manifestato in questo ambiente, quindi FC-12/FC-12b non provano nulla qui');
-  w.stop(); await envF3.cleanup(); env = await mk(FC_RULES()); });
 test('FC-13 concorrenza: due rotazioni dallo stesso stato — la seconda fallisce; nessun cambio di epoca senza cambio di stato', async () => {
   await seed();
   await assertSucceeds(update(ref(ctx('alice')), C.ops.close(PID, 1, E2)));
@@ -194,11 +178,17 @@ test('FC-14 formato dell\'epoca e immutabilità: ep malformata rifiutata; una sc
   await assertFails(update(ref(ctx('bob')), { [`pairs/${PID}/meta/ep`]: E2, [`pairs/${PID}/meta/rev`]: 2 }));
 });
 test('FC-15 sospensione sicura: le regole «nega tutto» chiudono ogni lettura e scrittura', async () => {
-  const e = await mk(rulesFile('./database.rules.suspend.json'));
-  await e.withSecurityRulesDisabled(async c => set(ref(c.database()), { pairs: { [PID]: { meta: META(), members: { alice: true } } } }));
-  await assertFails(get(ref(e.authenticatedContext('alice', { email_verified: true }).database(), `pairs/${PID}/meta`)));
-  await assertFails(update(ref(e.authenticatedContext('alice', { email_verified: true }).database()), { [`pairs/${PID}/x`]: 1 }));
-  await e.cleanup(); env = await mk(FC_RULES());
+  /* Un ambiente alla volta (anche il simulatore ne ammette uno solo): si chiude quello principale, si prova la sospensione in un ambiente isolato (cleanup garantito) e
+     l'ambiente principale con le regole fc viene SEMPRE ricreato nel finally, anche se un'asserzione fallisce: i test successivi non ne risentono. */
+  await cleanEnv(env); env = undefined;
+  try {
+    await withEnv(rulesFile('./database.rules.suspend.json'), 'demo-tva-friends3-susp', async e => {
+      if (process.env.FC_INJECT_FAIL === '15') throw new Error('FALLIMENTO VOLONTARIO (FC_INJECT_FAIL=15): l\'ambiente principale deve essere ripristinato');
+      await e.withSecurityRulesDisabled(async c => set(ref(c.database()), { pairs: { [PID]: { meta: META(), members: { alice: true } } } }));
+      await assertFails(get(ref(e.authenticatedContext('alice', { email_verified: true }).database(), `pairs/${PID}/meta`)));
+      await assertFails(update(ref(e.authenticatedContext('alice', { email_verified: true }).database()), { [`pairs/${PID}/x`]: 1 }));
+    });
+  } finally { env = await mk(FC_RULES()); }
 });
 test('FC-16 nuovo Nexus con epoca: creazione e primi contenuti nell\'epoca di partenza', async () => {
   await assertSucceeds(update(ref(ctx('alice')), C.ops.createPair('alice', PID, Date.now(), E1)));
