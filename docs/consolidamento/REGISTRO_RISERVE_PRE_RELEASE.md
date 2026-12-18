@@ -84,3 +84,6 @@ FC-12c presupponeva l'esito; l'asserzione fallita lasciava l'ambiente ripulito (
 **R-036 aggiornamento (18/12/2026):** collaudo ufficiale c2.2 = 26/26 PASS; falso «NEGATIVO» dovuto alla lettura degli esiti in PowerShell 5.1 → corretto in c2.3 (verdetto TAP + exit code in Node). R-001 resta aperta.
 
 **R-036 aggiornamento (18/12/2026):** collaudo c2.3 118/118 in più esecuzioni; difetti harness c2.4 corretti (ERRORLEVEL, copie CJS). Verifica integrale unica del kit c2.4 raccomandata prima della pubblicazione; R-001 aperta fino al collaudo reale con due account (`CONSEGNA_C_PUBBLICAZIONE_TEST_E_COLLAUDO.md`).
+
+
+**Kit FC c2.4 CONGELATO (18/12/2026):** collaudo ufficiale integrale 118/118 (passi 0–9, zero regressioni; riferito dall'utente/ChatGPT), FC-12c `cancellato-PERMISSION_DENIED` 0 eventi; regole SHA `0602328c…eef1` e manifest di riferimento (`docs/consolidamento/CONSEGNA_C_FC_C24_CONGELAMENTO.md`). **Rollback corretto:** dopo l'attivazione delle epoche solo regole di sospensione (`firebase.suspend.json`), mai ripristino diretto di F3 (`firebase.f3.json` rimosso). Pubblicazione su TEST e collaudo build c3 a cura dell'utente; R-001 APERTA fino alla prova con due account; produzione congelata; Consegna C NON completata.

@@ -1,6 +1,6 @@
 # Consegna C — pubblicazione delle regole FC su Firebase TEST e collaudo reale (procedura, 18/12/2026)
 
-**Stato:** SOLO PROCEDURA. Nulla è stato pubblicato, nessun deploy, produzione (`marvel-timeline-2d97d`) mai toccata. Pubblica l'utente; Claude non applica regole né deploya. **R-001 resta APERTA** finché il collaudo reale con due account non è superato.
+**Stato:** kit FC c2.4 CONGELATO dopo il collaudo ufficiale integrale (118/118, passi 0–9, FC-12c `cancellato-PERMISSION_DENIED`, 0 eventi; riferito dall'utente, confermato da ChatGPT). Pubblicazione autorizzata dall'utente, eseguita da lui. SOLO PROCEDURA per Claude. Nulla è stato pubblicato, nessun deploy, produzione (`marvel-timeline-2d97d`) mai toccata. Pubblica l'utente; Claude non applica regole né deploya. **R-001 resta APERTA** finché il collaudo reale con due account non è superato.
 
 ## 0. Cosa è stato verificato e con quali limiti
 - Collaudo ufficiale c2.2/c2.3 (riferito dall'utente, verificato da ChatGPT): **118/118 PASS in più esecuzioni**, regole FC invariate (SHA-256 `0602328cca79811b321a05f9880a72ca06f09b5829403a040fc74f7a5325eef1`). **Non** è un collaudo integrale unico del kit definitivo c2.4. FC-12c (regole F3): `cancellato-PERMISSION_DENIED`, 0 eventi, nessun nuovo contenuto divulgato.
@@ -37,8 +37,8 @@ L'app con client a epoche è la build `20261217-2000-c3` (`NETLIFY_TEST_20261217
 **Consegna C grafica/funzionale:** Atelier (combinazioni, livelli attivi, colonna a tre colonne ≥1180×600 su iPad orizzontale/PC, matrice ✓/◐/✕), z-order della Tessera, migrazione senza perdita (profilo reale: esegui prima un backup), Friends rev.3 su iPhone/iPad/PC nei tre temi, nessuna sovrapposizione con Miss Minutes.
 **Criterio:** R-001 superata solo se tutti i passi 1–4 sono corretti su dispositivi reali; un difetto = nuova correzione, non approvazione.
 
-## 6. Rollback
-Stessa cartella: `firebase deploy --only database --project tva-friends-test --config firebase.f3.json` (regole F3) oppure ripristino dalla cronologia della console. Emergenza: regole di sospensione `fc\database.rules.suspend.json` (negano tutto, blocca anche gli utenti legittimi: solo temporaneo). I dati restano.
+## 6. Rollback (CORRETTO 18/12/2026)
+**Dopo l'attivazione delle epoche FC NON si ripristinano direttamente le regole F3.** F3 non conosce `c/$e`, `eps` né `hist`: riattivarla renderebbe illeggibili/non scrivibili i dati sotto le epoche e riaprirebbe il percorso legacy, con rischio per la privacy (R-001). L'unica misura di emergenza è la **sospensione**: da `firebase\friends3-test`, `firebase deploy --only database --project tva-friends-test --config firebase.suspend.json` (regole `fc\database.rules.suspend.json`, negano ogni lettura/scrittura; blocca anche gli utenti legittimi, quindi solo temporanea). I dati restano intatti. Il ripristino di F3 o di altre regole richiede una decisione esplicita, un'analisi dei dati scritti sotto le epoche e un nuovo collaudo; non è una procedura di rollback. Prima di pubblicare FC la copia delle regole attuali (§2) serve solo come documentazione.
 
 ## 7. Cosa invierci
 `ESITO_COLLAUDO_FC.txt`, `OSSERVAZIONE_FC12C.json`, esito dei passi del §5 con screenshot/ora, eventuali errori della console del browser. Non inviare password, token, service account.
