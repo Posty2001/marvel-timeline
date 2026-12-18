@@ -48,7 +48,9 @@ try {
       src = src.replace(C2, "{ [P('meta/state')]: 'closed', [P('meta/rev')]: 3, [P('meta/ep')]: 'EPBLOCK002', [P('eps/EPBLOCK002')]: true }));\n  await assertFails(get(ref(ctx('bob'), NC)));   /* fc: chiuso = revoca immediata anche del canale corrente */"); }
     // Le suite F2/F3 importano le sorgenti con un percorso relativo al repository (../../../friends3/*.js): sul PC dell'utente il repository non c'è.
     // Il percorso viene riscritto verso le copie locali CJS del kit (fc/lib, verificate da sync-lib.mjs); nessun'altra riga delle suite cambia.
-    src = src.replace(/new URL\('\.\.\/\.\.\/\.\.\/friends3\/(core|chatcore|actcore)\.js', import\.meta\.url\)/g, (m, n) => "new URL('" + pathToFileURL(join(kit, 'fc', 'lib', n + '.cjs')).href + "')");
+    // c2.4: le tre copie CJS vengono copiate anche nella cartella temporanea (chatcore/actcore dipendono da core.cjs; il percorso resta valido anche se il kit e' altrove) e le suite le leggono da li'.
+    for (const n of ['core', 'chatcore', 'actcore']) copyFileSync(join(kit, 'fc', 'lib', n + '.cjs'), join(tmp, n + '.cjs'));
+    src = src.replace(/new URL\('\.\.\/\.\.\/\.\.\/friends3\/(core|chatcore|actcore)\.js', import\.meta\.url\)/g, (m, n) => "new URL('./" + n + ".cjs', import.meta.url)");
     if (/\.\.\/friends3\/\w+\.js/.test(src)) throw new Error('import verso friends3/ non riscritto');
     src = src.split('./' + rf).join('./database.rules.fc.json'); entry = join(tmp, which + '.on.fc.test.mjs'); writeFileSync(entry, hardenCleanup(src));
     writeFileSync(join(tmp, 'database.rules.fc.json'), fc); copyFileSync(join(kit, 'database.rules.json'), join(tmp, 'database.rules.json'));

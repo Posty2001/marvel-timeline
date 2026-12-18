@@ -1,5 +1,5 @@
 {
-  "patch": "FC c2.3 (verdetto da riepilogo TAP + exit code reale, indipendente dalla codifica di PowerShell 5.1; collaudo ufficiale c2.2 del 18/12/2026)",
+  "patch": "FC c2.4 (collaudo ufficiale c2.3: correzioni dell harness su Windows — %ERRORLEVEL% in variabile, copie CJS nella cartella temporanea delle regressioni)",
   "rulesFcSha256": "0602328cca79811b321a05f9880a72ca06f09b5829403a040fc74f7a5325eef1",
   "inputs": {
     "f3/database.rules.f3.json": "970493fb04c13a7e4d1e743ab64c1d48d0944c9407cc72c853ff15f88994af41",
@@ -16,10 +16,10 @@
     "probe.mjs": "f2291ccb7b4eb588b4963981c73a73b5c9324c20111ec70b0d7e6a0e5a55c29b",
     "verdict.mjs": "773647d88ae3c12f088d8b30f00002a628a5058dc1685cf1bbb4a3eb34d2813d",
     "verdict-selftest.mjs": "a49518745bd67a05e1181114077e437139ff157225cfd152eaeafa702f976b08",
-    "regress-on-fc.mjs": "71ace5f630645b8b78168b951ff180518a0771c9270508b0998619186b18a5d2",
+    "regress-on-fc.mjs": "4c36464739c44899647e472e41cde1b62c48dbc2fb438f4c28fdf1aa83cdabd3",
     "backend.mjs": "0708cd38f4b0f4c3157f55627b8d6d5b753061b0f76a25f7b097d18d110012f7",
     "sync-lib.mjs": "27a7ddd1a072792f14c38e0a8365c1b5ee480fd26a9df2abc4ac17b1da5289dd",
-    "manifest-fc.mjs": "1a92a474296117de49683177bb83f0fb89862c9ffa752258c7c3becc965af939",
+    "manifest-fc.mjs": "6211c54aecb5995a742ebbb80b1d844510e342082563f324ddae6af0c01b259b",
     "expected-by-design.json": "245a1d058c3d94d5960dcefc2e6556aac81c19f82190223829720bd287e77559",
     "lib/core.cjs": "78fd963dede6471fb25ebd369335f8f144c302966c1fe329773f77cbbe2dc29e",
     "lib/chatcore.cjs": "f991ff8e77a757e94fc0425805ca874a398ba1f79ed7357b064c6e4acc3f82ff",

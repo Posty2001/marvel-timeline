@@ -13,7 +13,7 @@ const FILES = ['database.rules.fc.json', 'database.rules.suspend.json', 'make-ru
 const INPUTS = { 'f3/database.rules.f3.json': '970493fb04c13a7e4d1e743ab64c1d48d0944c9407cc72c853ff15f88994af41', 'f2/database.rules.f2.json': '5dbb09ed54ea0847aba14344b6186888af427d5a998c7a6334c48d4d448f45ab' };
 if (process.argv.includes('--scrivi')) {
   const files = {}; for (const f of FILES) files[f] = sha(here(f));
-  writeFileSync(here('MANIFEST_FC.json'), JSON.stringify({ patch: 'FC c2.3 (verdetto da riepilogo TAP + exit code reale, indipendente dalla codifica di PowerShell 5.1; collaudo ufficiale c2.2 del 18/12/2026)', rulesFcSha256: files['database.rules.fc.json'], inputs: INPUTS, files }, null, 2) + '\n');
+  writeFileSync(here('MANIFEST_FC.json'), JSON.stringify({ patch: 'FC c2.4 (collaudo ufficiale c2.3: correzioni dell harness su Windows — %ERRORLEVEL% in variabile, copie CJS nella cartella temporanea delle regressioni)', rulesFcSha256: files['database.rules.fc.json'], inputs: INPUTS, files }, null, 2) + '\n');
   console.log('manifest scritto: regole fc', files['database.rules.fc.json']); process.exit(0);
 }
 const man = JSON.parse(readFileSync(here('MANIFEST_FC.json'), 'utf8')); let bad = 0;

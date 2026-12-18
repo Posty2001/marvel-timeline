@@ -1,4 +1,4 @@
-# Collaudo ufficiale FC (R-001, epoche del canale) - PowerShell (Windows PowerShell 5.1). Patch c2.3. Esegue, in ordine e fermandosi al primo errore:
+# Collaudo ufficiale FC (R-001, epoche del canale) - PowerShell (Windows PowerShell 5.1). Patch c2.4. Esegue, in ordine e fermandosi al primo errore:
 #  0) lettore esiti  0b) file del kit, copie locali e MANIFEST_FC.json (SHA-256)  1) baseline F0 invariata  2) regole F2 e F3 invariate (SHA-256)  3) generatore fc (--check)  4) lint (baseline, fc, sospensione)
 #  5) 26 test fc (registro epoche FC-A01, prove FC-12/12b con conferme osservabili)   5b) 4 CONTROLLI della prova (fc.control.test.mjs, processo separato): FC-12c OSSERVAZIONE sulle regole F3,
 #     FC-12d controllo POSITIVO indipendente (regole volutamente divulganti), FC-12e controllo negativo del rilevatore, FC-12f canarino di isolamento
@@ -28,8 +28,8 @@ function Invoke-Timed([string]$cmdline, [int]$sec) {
   $id = [guid]::NewGuid().ToString('N')
   $bat = Join-Path $PSScriptRoot ("_step_$id.cmd"); $o = Join-Path $PSScriptRoot ("_step_$id.log")
   $cf = Join-Path $PSScriptRoot ("_step_$id.code")
-  # c2.3: il codice di uscita reale viene scritto su file dal .cmd (ExitCode di Start-Process -PassThru puo' risultare $null in PowerShell 5.1 e farebbe dichiarare NEGATIVO un passo riuscito)
-  $body = "@echo off`r`ncall $cmdline > `"$o`" 2>&1`r`necho %ERRORLEVEL%> `"$cf`"`r`nexit /b %ERRORLEVEL%`r`n"
+  # c2.4: `echo 0> file` e' interpretato da cmd come redirezione dell'handle 0 (il file resta vuoto): il codice va in una variabile e la redirezione precede `echo`. c2.3: il codice di uscita reale viene scritto su file dal .cmd (ExitCode di Start-Process -PassThru puo' risultare $null in PowerShell 5.1 e farebbe dichiarare NEGATIVO un passo riuscito)
+  $body = "@echo off`r`ncall $cmdline > `"$o`" 2>&1`r`nset RC=%ERRORLEVEL%`r`n>`"$cf`" echo %RC%`r`nexit /b %RC%`r`n"
   [System.IO.File]::WriteAllText($bat, $body, (New-Object System.Text.ASCIIEncoding))
   $p = Start-Process -FilePath $bat -PassThru -NoNewWindow -WorkingDirectory (Get-Location).Path
   $seen = 0; $ts = Get-Date; $timeout = $false
