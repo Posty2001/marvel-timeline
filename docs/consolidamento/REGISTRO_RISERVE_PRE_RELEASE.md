@@ -87,3 +87,7 @@ FC-12c presupponeva l'esito; l'asserzione fallita lasciava l'ambiente ripulito (
 
 
 **Kit FC c2.4 CONGELATO (18/12/2026):** collaudo ufficiale integrale 118/118 (passi 0–9, zero regressioni; riferito dall'utente/ChatGPT), FC-12c `cancellato-PERMISSION_DENIED` 0 eventi; regole SHA `0602328c…eef1` e manifest di riferimento (`docs/consolidamento/CONSEGNA_C_FC_C24_CONGELAMENTO.md`). **Rollback corretto:** dopo l'attivazione delle epoche solo regole di sospensione (`firebase.suspend.json`), mai ripristino diretto di F3 (`firebase.f3.json` rimosso). Pubblicazione su TEST e collaudo build c3 a cura dell'utente; R-001 APERTA fino alla prova con due account; produzione congelata; Consegna C NON completata.
+
+| R-037 | Audit visivo c3 | Criticità visive AV-01…AV-34 (doppia chiusura/«✕» sovrapposto, layout desktop vuoti, navigazione duplicata, Atlas/Osservatorio, Draft) registrate da immagini; elenco ChatGPT da fondere | A | C (Friends/Atelier) → D → E |
+| R-038 | Consegna E | Revisione profonda di Who Am I? e Secret Wars Draft (grafica + funzionale, layout dedicati) aggiunta alla Consegna E | A | E |
+| R-039 | Consegna D | Progettazione condivisa con ChatGPT e approvazione delle anteprime di Atlante e Mappa PRIMA del codice | A | D (CP4) |
