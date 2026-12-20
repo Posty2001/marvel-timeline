@@ -1,0 +1,42 @@
+{
+ "iphone/light": {
+  "data_t": "light",
+  "lum": 228
+ },
+ "ipadv/light": {
+  "data_t": "light",
+  "lum": 228
+ },
+ "ipadh/light": {
+  "data_t": "light",
+  "lum": 228
+ },
+ "desk/light": {
+  "data_t": "light",
+  "lum": 228
+ },
+ "wide/light": {
+  "data_t": "light",
+  "lum": 228
+ },
+ "iphone/auto": {
+  "data_t": "auto",
+  "lum": 228
+ },
+ "ipadv/auto": {
+  "data_t": "auto",
+  "lum": 228
+ },
+ "ipadh/auto": {
+  "data_t": "auto",
+  "lum": 228
+ },
+ "desk/auto": {
+  "data_t": "auto",
+  "lum": 228
+ },
+ "wide/auto": {
+  "data_t": "auto",
+  "lum": 228
+ }
+}

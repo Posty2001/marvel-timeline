@@ -59,6 +59,8 @@ t('Affinità DT6 — Tier: tre componenti 40/40/20 e redistribuzione proporziona
   const r2 = A.affinity(top('a', 'b', 'c', 'd'), top('a', 'b', 'x', 'y')); assert.equal(r2.P, null); assert.equal(r2.score, Math.round(r2.O * 100));        // meno di 3 comuni → solo O (peso 1)
 });
 t('Affinità: assenza di dati ≠ 0 %; zero elementi comuni = 0 % dichiarato; sotto i 3 elementi = non confrontabile', () => {
+  { const r3 = A.affinity(top('a', 'b', 'c', 'd'), top('a', 'b', 'x', 'y')); assert.deepEqual(r3.w, { O: 100 }); assert.equal(r3.redistributed, true); assert.ok(r3.miss.P && r3.miss.T);          // pesi effettivi esposti: senza posizioni né fasce tutto il peso va ai comuni
+    const t1 = A.affinity(top('a', 'b', 'c', 'd', 'e', 'f'), top('a', 'b', 'c', 'd', 'e', 'x')); assert.deepEqual(t1.w, { O: 50, P: 50 }); assert.equal(t1.redistributed, true); assert.equal(t1.miss.T, 'solo per due Tier List'); assert.equal(Object.values(t1.w).reduce((x, y) => x + y, 0), 100); }
   assert.equal(A.affinity(top('a', 'b'), top('a', 'b', 'c')).ok, false); assert.equal(A.affinity(null, top('a', 'b', 'c')).ok, false);
   const z = A.affinity(top('a', 'b', 'c'), top('x', 'y', 'z')); assert.equal(z.ok, true); assert.equal(z.score, 0); assert.equal(z.common, 0);
   const cmp = A.compareAll([{ t: 'Film', k: 'top', p: 'film', it: 'a|b|c|d' }, { t: 'Solo mia', k: 'top', p: '', it: 'a|b|c' }], [{ t: 'Film', k: 'top', p: 'film', it: 'a|b|c|d' }, { t: 'Eroi', k: 'top', p: 'eroi', it: 'a|b' }]);

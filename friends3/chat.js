@@ -166,7 +166,7 @@ function renderChat() {
   var note_ = [];
   if (!Net.online()) note_.push('Sei offline: i messaggi restano in coda e partono alla riconnessione.');
   if (X.sessionLost) note_.push('Sessione scaduta: accedi di nuovo per inviare i messaggi in coda.');
-  if (S && S.errors && S.errors.chat) note_.push('Impossibile leggere la chat (' + (S.errors.chat === 'PERMISSION_DENIED' ? 'permesso negato: legame non attivo o regole non aggiornate' : S.errors.chat) + ').');
+  if (S && S.errors && S.errors.chat) note_.push('Impossibile leggere la chat (' + (S.errors.chat === 'PERMISSION_DENIED' ? 'permesso negato: legame non attivo, riattivato in una nuova sessione o bloccato' : S.errors.chat) + ').');
   if (S) { var mt = CH.meter(S.cnt.active); if (mt.full) note_.push('La chat ha raggiunto 20.000 messaggi: archivia i più vecchi per continuare a scrivere.'); else if (mt.warn) note_.push('Chat al ' + mt.pct + '%: conviene archiviare i messaggi più vecchi (sezione Archivio).'); if (S.pending) note_.push('Archiviazione in corso: i messaggi nell’intervallo proposto non si possono modificare.'); }
   E.note.textContent = note_.join(' '); E.note.hidden = !note_.length;
   var keep = nearBottom() || X.fresh, prev = X.anchor; X.anchor = null; var sc = l.scrollTop, hh = l.scrollHeight; l.textContent = '';

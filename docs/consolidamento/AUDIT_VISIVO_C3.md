@@ -58,3 +58,9 @@ Stato di riproducibilità: verificato con Agent Browser sull'app TEST (Chromium 
 | S12 | Navigazione: coerenza tra menu, pulsanti di ritorno e chiusura | AV-01 (✕ flottante) e trasversale | Trasversale, verifica per sezione | **AV-01 NON riprodotto** in Atelier né in Friends a 390/820/1100/1180/1280/1440/1920/2560 px; da riprodurre nelle altre sezioni (Atlas, Draft, Missioni, schede) prima di correggere |
 
 Atlante, Osservatorio, Who Am I? e Secret Wars Draft restano soggetti a progettazione condivisa e approvata prima dello sviluppo (D/E). Nessuna di queste voci è stata implementata o dichiarata risolta.
+
+## Osservazioni C5 (20/12/2026, emulato)
+- **AV-02 (confermato e corretto)**: matrice di compatibilità dell'Atelier a 1440×900, colonna destra: l'ultima colonna «Effetto» tagliata → tabella a larghezza fissa in `combo.js`.
+- **AV-03 (osservazione)**: la barra di sezione sticky di Friends è «a pillola» con margini: scorrendo, ai lati restano visibili i bordi delle card; nessuna sovrapposizione di testo. Non modificata.
+- **AV-04 (osservazione)**: nella legenda della matrice il glifo ◐ appare come mezzo cerchio minuscolo nel carattere di ripiego. Non modificato.
+- **AV-01** (✕ flottante): ancora NON riprodotto.

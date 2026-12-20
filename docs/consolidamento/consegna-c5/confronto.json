@@ -1,0 +1,1270 @@
+{
+ "rumore": {
+  "insieme__desk__auto__alto": 0.0,
+  "insieme__desk__auto__sezione": 0.0,
+  "insieme__desk__dark__alto": 0.0,
+  "insieme__desk__dark__sezione": 0.0,
+  "insieme__ipadv__auto__alto": 0.0,
+  "insieme__ipadv__auto__sezione": 0.0,
+  "insieme__ipadv__dark__alto": 0.0,
+  "insieme__ipadv__dark__sezione": 0.0,
+  "insieme__ipadv__light__alto": 0.0,
+  "insieme__ipadv__light__sezione": 0.0,
+  "insieme__iphone__auto__alto": 0.0,
+  "insieme__iphone__auto__sezione": 0.0,
+  "insieme__iphone__light__alto": 0.0,
+  "insieme__iphone__light__sezione": 0.0,
+  "match__desk__auto__alto": 0.0,
+  "match__desk__auto__sezione": 0.0,
+  "match__desk__dark__alto": 0.0,
+  "match__desk__dark__sezione": 0.0,
+  "match__ipadv__auto__alto": 0.0,
+  "match__ipadv__auto__sezione": 0.0,
+  "match__ipadv__dark__alto": 0.0,
+  "match__ipadv__dark__sezione": 0.0,
+  "match__ipadv__light__alto": 0.0,
+  "match__ipadv__light__sezione": 0.0,
+  "match__iphone__auto__alto": 0.0,
+  "match__iphone__auto__sezione": 0.0,
+  "match__iphone__light__alto": 0.0,
+  "match__iphone__light__sezione": 0.0,
+  "rankings__desk__auto__alto": 0.0,
+  "rankings__desk__auto__sezione": 0.0,
+  "rankings__desk__dark__alto": 0.0,
+  "rankings__desk__dark__sezione": 0.0,
+  "rankings__ipadv__auto__alto": 0.0,
+  "rankings__ipadv__auto__sezione": 0.0,
+  "rankings__ipadv__dark__alto": 0.0,
+  "rankings__ipadv__dark__sezione": 0.0,
+  "rankings__ipadv__light__alto": 0.0,
+  "rankings__ipadv__light__sezione": 0.0,
+  "rankings__iphone__auto__alto": 0.0,
+  "rankings__iphone__auto__sezione": 0.0,
+  "rankings__iphone__light__alto": 0.0,
+  "rankings__iphone__light__sezione": 0.0
+ },
+ "coppie": [
+  {
+   "sez": "insieme",
+   "vp": "desk",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 223.9
+  },
+  {
+   "sez": "insieme",
+   "vp": "desk",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 7.2,
+   "bbox": [
+    100,
+    61,
+    1340,
+    778
+   ],
+   "blank": false,
+   "lum": 223.1
+  },
+  {
+   "sez": "insieme",
+   "vp": "desk",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 24.8
+  },
+  {
+   "sez": "insieme",
+   "vp": "desk",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 5.8,
+   "bbox": [
+    100,
+    61,
+    1339,
+    780
+   ],
+   "blank": false,
+   "lum": 23.8
+  },
+  {
+   "sez": "insieme",
+   "vp": "desk",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 223.4
+  },
+  {
+   "sez": "insieme",
+   "vp": "desk",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 7.05,
+   "bbox": [
+    100,
+    61,
+    1340,
+    778
+   ],
+   "blank": false,
+   "lum": 222.7
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadh",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 224.3
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadh",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 8.23,
+   "bbox": [
+    24,
+    85,
+    1156,
+    698
+   ],
+   "blank": false,
+   "lum": 222.0
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadh",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 25.0
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadh",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 6.9,
+   "bbox": [
+    24,
+    103,
+    1155,
+    700
+   ],
+   "blank": false,
+   "lum": 25.2
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadh",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 224.0
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadh",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 8.03,
+   "bbox": [
+    24,
+    85,
+    1156,
+    698
+   ],
+   "blank": false,
+   "lum": 221.6
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadv",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 222.6
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadv",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 16.7,
+   "bbox": [
+    24,
+    61,
+    796,
+    1114
+   ],
+   "blank": false,
+   "lum": 222.0
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadv",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 26.8
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadv",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 9.23,
+   "bbox": [
+    24,
+    61,
+    796,
+    1114
+   ],
+   "blank": false,
+   "lum": 25.4
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadv",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 221.9
+  },
+  {
+   "sez": "insieme",
+   "vp": "ipadv",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 16.71,
+   "bbox": [
+    24,
+    61,
+    796,
+    1114
+   ],
+   "blank": false,
+   "lum": 221.6
+  },
+  {
+   "sez": "insieme",
+   "vp": "iphone",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 219.3
+  },
+  {
+   "sez": "insieme",
+   "vp": "iphone",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 28.31,
+   "bbox": [
+    15,
+    114,
+    375,
+    844
+   ],
+   "blank": false,
+   "lum": 219.6
+  },
+  {
+   "sez": "insieme",
+   "vp": "iphone",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 31.4
+  },
+  {
+   "sez": "insieme",
+   "vp": "iphone",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 14.61,
+   "bbox": [
+    14,
+    114,
+    376,
+    844
+   ],
+   "blank": false,
+   "lum": 27.4
+  },
+  {
+   "sez": "insieme",
+   "vp": "iphone",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 218.0
+  },
+  {
+   "sez": "insieme",
+   "vp": "iphone",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 28.31,
+   "bbox": [
+    15,
+    114,
+    375,
+    844
+   ],
+   "blank": false,
+   "lum": 219.5
+  },
+  {
+   "sez": "insieme",
+   "vp": "wide",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.77,
+   "bbox": [
+    661,
+    1067,
+    1896,
+    1310
+   ],
+   "blank": false,
+   "lum": 223.0
+  },
+  {
+   "sez": "insieme",
+   "vp": "wide",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 0.77,
+   "bbox": [
+    661,
+    1067,
+    1896,
+    1310
+   ],
+   "blank": false,
+   "lum": 223.0
+  },
+  {
+   "sez": "insieme",
+   "vp": "wide",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.43,
+   "bbox": [
+    660,
+    1067,
+    1897,
+    1312
+   ],
+   "blank": false,
+   "lum": 20.2
+  },
+  {
+   "sez": "insieme",
+   "vp": "wide",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 0.43,
+   "bbox": [
+    660,
+    1067,
+    1897,
+    1312
+   ],
+   "blank": false,
+   "lum": 20.2
+  },
+  {
+   "sez": "insieme",
+   "vp": "wide",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.77,
+   "bbox": [
+    661,
+    1067,
+    1896,
+    1310
+   ],
+   "blank": false,
+   "lum": 222.8
+  },
+  {
+   "sez": "insieme",
+   "vp": "wide",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 0.77,
+   "bbox": [
+    661,
+    1067,
+    1896,
+    1310
+   ],
+   "blank": false,
+   "lum": 222.8
+  },
+  {
+   "sez": "match",
+   "vp": "desk",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 211.4
+  },
+  {
+   "sez": "match",
+   "vp": "desk",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 211.1
+  },
+  {
+   "sez": "match",
+   "vp": "desk",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 27.6
+  },
+  {
+   "sez": "match",
+   "vp": "desk",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 27.5
+  },
+  {
+   "sez": "match",
+   "vp": "desk",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 211.1
+  },
+  {
+   "sez": "match",
+   "vp": "desk",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 210.8
+  },
+  {
+   "sez": "match",
+   "vp": "ipadh",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 207.1
+  },
+  {
+   "sez": "match",
+   "vp": "ipadh",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 206.5
+  },
+  {
+   "sez": "match",
+   "vp": "ipadh",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 30.1
+  },
+  {
+   "sez": "match",
+   "vp": "ipadh",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 30.0
+  },
+  {
+   "sez": "match",
+   "vp": "ipadh",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 206.6
+  },
+  {
+   "sez": "match",
+   "vp": "ipadh",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 206.1
+  },
+  {
+   "sez": "match",
+   "vp": "ipadv",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 209.0
+  },
+  {
+   "sez": "match",
+   "vp": "ipadv",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 208.2
+  },
+  {
+   "sez": "match",
+   "vp": "ipadv",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 29.0
+  },
+  {
+   "sez": "match",
+   "vp": "ipadv",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 30.4
+  },
+  {
+   "sez": "match",
+   "vp": "ipadv",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 208.6
+  },
+  {
+   "sez": "match",
+   "vp": "ipadv",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 207.7
+  },
+  {
+   "sez": "match",
+   "vp": "iphone",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 210.3
+  },
+  {
+   "sez": "match",
+   "vp": "iphone",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 208.4
+  },
+  {
+   "sez": "match",
+   "vp": "iphone",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 31.8
+  },
+  {
+   "sez": "match",
+   "vp": "iphone",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 33.1
+  },
+  {
+   "sez": "match",
+   "vp": "iphone",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 209.0
+  },
+  {
+   "sez": "match",
+   "vp": "iphone",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 207.1
+  },
+  {
+   "sez": "match",
+   "vp": "wide",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 218.4
+  },
+  {
+   "sez": "match",
+   "vp": "wide",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 218.4
+  },
+  {
+   "sez": "match",
+   "vp": "wide",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 21.5
+  },
+  {
+   "sez": "match",
+   "vp": "wide",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 21.3
+  },
+  {
+   "sez": "match",
+   "vp": "wide",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 218.2
+  },
+  {
+   "sez": "match",
+   "vp": "wide",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 0.0,
+   "bbox": null,
+   "blank": false,
+   "lum": 218.3
+  },
+  {
+   "sez": "rankings",
+   "vp": "desk",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 2.68,
+   "bbox": [
+    101,
+    343,
+    713,
+    676
+   ],
+   "blank": false,
+   "lum": 222.3
+  },
+  {
+   "sez": "rankings",
+   "vp": "desk",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 2.68,
+   "bbox": [
+    101,
+    343,
+    713,
+    676
+   ],
+   "blank": false,
+   "lum": 222.3
+  },
+  {
+   "sez": "rankings",
+   "vp": "desk",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 2.54,
+   "bbox": [
+    100,
+    343,
+    714,
+    701
+   ],
+   "blank": false,
+   "lum": 19.7
+  },
+  {
+   "sez": "rankings",
+   "vp": "desk",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 2.54,
+   "bbox": [
+    100,
+    343,
+    714,
+    701
+   ],
+   "blank": false,
+   "lum": 19.7
+  },
+  {
+   "sez": "rankings",
+   "vp": "desk",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 2.68,
+   "bbox": [
+    101,
+    343,
+    713,
+    676
+   ],
+   "blank": false,
+   "lum": 222.2
+  },
+  {
+   "sez": "rankings",
+   "vp": "desk",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 2.68,
+   "bbox": [
+    101,
+    343,
+    713,
+    676
+   ],
+   "blank": false,
+   "lum": 222.2
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadh",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 3.54,
+   "bbox": [
+    25,
+    359,
+    583,
+    692
+   ],
+   "blank": false,
+   "lum": 222.0
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadh",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 3.54,
+   "bbox": [
+    25,
+    359,
+    583,
+    692
+   ],
+   "blank": false,
+   "lum": 222.0
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadh",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 3.39,
+   "bbox": [
+    24,
+    359,
+    584,
+    717
+   ],
+   "blank": false,
+   "lum": 20.9
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadh",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 3.39,
+   "bbox": [
+    24,
+    359,
+    584,
+    717
+   ],
+   "blank": false,
+   "lum": 20.9
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadh",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 3.54,
+   "bbox": [
+    25,
+    359,
+    583,
+    692
+   ],
+   "blank": false,
+   "lum": 221.9
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadh",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 3.54,
+   "bbox": [
+    25,
+    359,
+    583,
+    692
+   ],
+   "blank": false,
+   "lum": 221.9
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadv",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 3.49,
+   "bbox": [
+    25,
+    439,
+    795,
+    755
+   ],
+   "blank": false,
+   "lum": 223.0
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadv",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 3.49,
+   "bbox": [
+    25,
+    439,
+    795,
+    755
+   ],
+   "blank": false,
+   "lum": 223.0
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadv",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 3.51,
+   "bbox": [
+    24,
+    439,
+    796,
+    780
+   ],
+   "blank": false,
+   "lum": 21.7
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadv",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 3.51,
+   "bbox": [
+    24,
+    439,
+    796,
+    780
+   ],
+   "blank": false,
+   "lum": 21.7
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadv",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 3.49,
+   "bbox": [
+    25,
+    439,
+    795,
+    755
+   ],
+   "blank": false,
+   "lum": 223.0
+  },
+  {
+   "sez": "rankings",
+   "vp": "ipadv",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 3.49,
+   "bbox": [
+    25,
+    439,
+    795,
+    755
+   ],
+   "blank": false,
+   "lum": 223.0
+  },
+  {
+   "sez": "rankings",
+   "vp": "iphone",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 10.05,
+   "bbox": [
+    15,
+    487,
+    375,
+    844
+   ],
+   "blank": false,
+   "lum": 219.9
+  },
+  {
+   "sez": "rankings",
+   "vp": "iphone",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 21.61,
+   "bbox": [
+    14,
+    61,
+    376,
+    805
+   ],
+   "blank": false,
+   "lum": 219.9
+  },
+  {
+   "sez": "rankings",
+   "vp": "iphone",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 8.7,
+   "bbox": [
+    14,
+    487,
+    376,
+    844
+   ],
+   "blank": false,
+   "lum": 28.8
+  },
+  {
+   "sez": "rankings",
+   "vp": "iphone",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 18.02,
+   "bbox": [
+    14,
+    61,
+    376,
+    820
+   ],
+   "blank": false,
+   "lum": 28.8
+  },
+  {
+   "sez": "rankings",
+   "vp": "iphone",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 10.05,
+   "bbox": [
+    15,
+    487,
+    375,
+    844
+   ],
+   "blank": false,
+   "lum": 219.8
+  },
+  {
+   "sez": "rankings",
+   "vp": "iphone",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 21.66,
+   "bbox": [
+    14,
+    61,
+    376,
+    805
+   ],
+   "blank": false,
+   "lum": 219.8
+  },
+  {
+   "sez": "rankings",
+   "vp": "wide",
+   "tema": "auto",
+   "pos": "alto",
+   "diff": 0.94,
+   "bbox": [
+    661,
+    343,
+    1273,
+    676
+   ],
+   "blank": false,
+   "lum": 222.5
+  },
+  {
+   "sez": "rankings",
+   "vp": "wide",
+   "tema": "auto",
+   "pos": "sezione",
+   "diff": 0.94,
+   "bbox": [
+    661,
+    343,
+    1273,
+    676
+   ],
+   "blank": false,
+   "lum": 222.5
+  },
+  {
+   "sez": "rankings",
+   "vp": "wide",
+   "tema": "dark",
+   "pos": "alto",
+   "diff": 0.89,
+   "bbox": [
+    660,
+    343,
+    1274,
+    701
+   ],
+   "blank": false,
+   "lum": 17.1
+  },
+  {
+   "sez": "rankings",
+   "vp": "wide",
+   "tema": "dark",
+   "pos": "sezione",
+   "diff": 0.89,
+   "bbox": [
+    660,
+    343,
+    1274,
+    701
+   ],
+   "blank": false,
+   "lum": 17.1
+  },
+  {
+   "sez": "rankings",
+   "vp": "wide",
+   "tema": "light",
+   "pos": "alto",
+   "diff": 0.94,
+   "bbox": [
+    661,
+    343,
+    1273,
+    676
+   ],
+   "blank": false,
+   "lum": 222.5
+  },
+  {
+   "sez": "rankings",
+   "vp": "wide",
+   "tema": "light",
+   "pos": "sezione",
+   "diff": 0.94,
+   "bbox": [
+    661,
+    343,
+    1273,
+    676
+   ],
+   "blank": false,
+   "lum": 222.5
+  }
+ ],
+ "temi": {
+  "temi_prima.json:iphone/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_prima.json:ipadv/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_prima.json:ipadh/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_prima.json:desk/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_prima.json:wide/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_prima.json:iphone/auto": {
+   "data_t": "auto",
+   "lum": 228
+  },
+  "temi_prima.json:ipadv/auto": {
+   "data_t": "auto",
+   "lum": 228
+  },
+  "temi_prima.json:ipadh/auto": {
+   "data_t": "auto",
+   "lum": 228
+  },
+  "temi_prima.json:desk/auto": {
+   "data_t": "auto",
+   "lum": 228
+  },
+  "temi_prima.json:wide/auto": {
+   "data_t": "auto",
+   "lum": 228
+  },
+  "temi_dopo.json:iphone/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_dopo.json:ipadv/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_dopo.json:ipadh/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_dopo.json:desk/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_dopo.json:wide/light": {
+   "data_t": "light",
+   "lum": 228
+  },
+  "temi_dopo.json:iphone/auto": {
+   "data_t": "auto",
+   "lum": 228
+  },
+  "temi_dopo.json:ipadv/auto": {
+   "data_t": "auto",
+   "lum": 228
+  },
+  "temi_dopo.json:ipadh/auto": {
+   "data_t": "auto",
+   "lum": 228
+  },
+  "temi_dopo.json:desk/auto": {
+   "data_t": "auto",
+   "lum": 228
+  },
+  "temi_dopo.json:wide/auto": {
+   "data_t": "auto",
+   "lum": 228
+  }
+ }
+}

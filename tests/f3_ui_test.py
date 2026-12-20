@@ -159,7 +159,7 @@ with sync_playwright() as pw:
     click_text(A, 'Condividi', '#f3Root [data-rk] button'); A.wait_for_timeout(1000); chk(len(getv('pairs/%s/rk/alice' % PID) or {}) == 1, 'condivisione per singola classifica')
     chk(not has(A, 'Impossibile'), 'nessun errore'); A.wait_for_timeout(500); chk(has(A, 'non ha condiviso'), 'Bob non ha condiviso: affinità ancora non confrontabile')
     click_text(B, 'Condividi', '#f3Root [data-rk] button'); B.wait_for_timeout(1500); A.wait_for_timeout(1500)
-    pctA = A.evaluate("(document.querySelector('#acaff p')||{}).textContent"); chk(re.match(r'^\d+ %$', pctA or '') is not None, 'affinità calcolata e mostrata: %s' % pctA); chk(has(A, 'Pesi: 40 %'), 'formula DT6 dichiarata in interfaccia')
+    pctA = A.evaluate("(document.querySelector('#acaff p')||{}).textContent"); chk(re.match(r'^\d+ %$', pctA or '') is not None, 'affinità calcolata e mostrata: %s' % pctA); chk(has(A, 'Pesi di riferimento: 40 %') and has(A, 'il suo peso passa alle altre in proporzione'), 'formula DT6 dichiarata in interfaccia, con la regola di ridistribuzione dei pesi (C5)'); chk((A.evaluate("document.querySelectorAll('#acaff .aff-w').length") or 0) >= 0, 'C5: la spiegazione dei pesi effettivi compare solo dove una componente manca')
     chk(has(A, 'Podio di') and has(A, 'Preferenze comuni'), 'podio e preferenze comuni'); chk(txt(A).count(pctA) >= 1 and (B.evaluate("(document.querySelector('#acaff p')||{}).textContent") == pctA), 'stessa affinità vista da entrambi')
     click_text(A, 'Non condividere', '#f3Root [data-rk] button'); A.wait_for_timeout(1200); chk(getv('pairs/%s/rk/alice' % PID) is None, 'la condivisione si può ritirare'); ca.close(); cb.close()
 

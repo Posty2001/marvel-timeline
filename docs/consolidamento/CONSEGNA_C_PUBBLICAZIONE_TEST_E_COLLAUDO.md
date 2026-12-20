@@ -45,3 +45,6 @@ L'app con client a epoche è la build `20261217-2000-c3` (`NETLIFY_TEST_20261217
 
 ## 8. Resta fuori
 Storico epoche tra dispositivi (riserva, richiede modifica regole dopo collaudo positivo), Consegne D–F, RES-B1…B9, microfasi future, produzione.
+
+---
+**Aggiornamento 20/12/2026:** le regole FC risultano **già pubblicate dall'utente** su `tva-friends-test` (riferito dall'utente; Claude non può verificarlo). Il passo «Pubblicazione» di questa procedura non va ripetuto; restano il collaudo reale con due account e il rollback documentato (solo regole di sospensione). R-001 resta APERTA.

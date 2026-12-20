@@ -33,6 +33,8 @@
     '.t2-mx > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: .5rem; }',
     '.t2-mx-w { overflow-x: auto; } .t2-mx table { border-collapse: collapse; width: 100%; font-size: .76rem; min-width: 300px; }',
     '.t2-mx th, .t2-mx td { text-align: center; padding: .35rem .25rem; border-top: 1px solid var(--t2-line); } .t2-mx th { color: var(--t2-dim); font-weight: 500; } .t2-mx td:first-child, .t2-mx th:first-child { text-align: left; max-width: 7.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
+    '/* C5: la tabella sta SEMPRE nella larghezza disponibile (prima l\'ultima colonna «Effetto» finiva tagliata nella colonna destra a 1440×900) */',
+    '.t2-mx table { table-layout: fixed; min-width: 0; } .t2-mx th, .t2-mx td { padding-left: .1rem; padding-right: .1rem; font-size: .72rem; } .t2-mx th:first-child, .t2-mx td:first-child { width: 27%; max-width: none; padding-left: .25rem; } .t2-mx thead th { font-size: .68rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
     '.t2-mx .g-ok { color: #7fd6a0; } .t2-mx .g-no { color: #ef8a8a; } .t2-mx .g-na { color: var(--t2-dim); }',
     '.t2-mx-leg { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .5rem 0 0; padding: 0; list-style: none; font-size: .74rem; color: var(--t2-dim); }',
     '@media (min-width: 1180px) and (min-height: 600px) {',

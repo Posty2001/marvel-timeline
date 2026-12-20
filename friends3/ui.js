@@ -373,7 +373,7 @@ function shareState() {
   if (!so.src) return { k: 'sync', t: 'In sincronizzazione', d: 'Sto leggendo la tua Tessera.' };
   var want = C.buildCard(so.src, c, 1);
   if (want && cur && cardKey(cur) === cardKey(want)) return { k: 'ok', t: 'Condivisa', d: 'Confermata dal server.' };
-  if (S.pubErr && !S.pubBusy) return { k: 'err', t: 'Errore di sincronizzazione', d: S.rulesOld ? 'Le regole del server non sono aggiornate.' : 'Invio non riuscito (' + S.pubErr.code + '). Riprovo da solo.' };
+  if (S.pubErr && !S.pubBusy) return { k: 'err', t: 'Errore di sincronizzazione', d: S.rulesOld ? 'Il server ha negato l’invio (permesso negato): riapri Friends e riprova.' : 'Invio non riuscito (' + S.pubErr.code + '). Riprovo da solo.' };
   return { k: 'sync', t: 'In sincronizzazione', d: Net.online() ? 'Invio al server in corso.' : 'Offline: si completa alla riconnessione.' };
 }
 /* del partner: none = non ha condiviso · ok = condivisa · err = non leggibile · rev = revocata dopo essere stata vista */

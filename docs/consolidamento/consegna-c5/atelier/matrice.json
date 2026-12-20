@@ -1,0 +1,947 @@
+{
+ "iphone/dark": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "ipadv/dark": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "ipadh/dark": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "desk/dark": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "wide/dark": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "iphone/light": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "ipadv/light": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "ipadh/light": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "desk/light": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "wide/light": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "iphone/auto": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "ipadv/auto": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "ipadh/auto": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "desk/auto": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ },
+ "wide/auto": {
+  "matrice": [
+   {
+    "n": "Archivio completo",
+    "c": [
+     "✓",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Variante in arrivo",
+    "c": [
+     "✕",
+     "✓",
+     "✓",
+     "✓",
+     "–"
+    ]
+   },
+   {
+    "n": "Leggenda",
+    "c": [
+     "✕",
+     "✕",
+     "✕",
+     "✕",
+     "✕"
+    ]
+   },
+   {
+    "n": "Solo cornice",
+    "c": [
+     "–",
+     "–",
+     "✓",
+     "–",
+     "–"
+    ]
+   }
+  ],
+  "chip": [
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "◐Parziale"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✕Bloccata"
+   ],
+   [
+    "TIME VARIANCE AUTHORITYA",
+    "✓Completa"
+   ]
+  ],
+  "errori": []
+ }
+}

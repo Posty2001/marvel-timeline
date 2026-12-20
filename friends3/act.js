@@ -61,7 +61,7 @@ function ensure() {
 /* Nexus non più attivo / bloccato / revocato / uscita: si staccano TUTTI gli ascoltatori e si butta la copia in memoria (le regole nuove negano anche i nuovi accessi) */
 function guard() { var g = G(); if (X.pid && (!g.verified || g.pid !== X.pid || !g.active || g.blocked)) { stopWatch(); X.game = null; X.rtg = null; if (X.host) draw(true); } }
 function retryPending() {
-  var g = G(), k = Object.keys(ST.ps).filter(function (x) { return x.indexOf(g.pid + '|') === 0; }); if (!k.length || !Net.online() || X.busy) return;
+  var g = G(); if (!g.pid || !g.active || g.blocked) return; purgeStale(); var k = Object.keys(ST.ps).filter(function (x) { return x.indexOf(g.pid + '|') === 0 && mineIt(ST.ps[x], g); }); if (!k.length || !Net.online() || X.busy) return;
   X.busy = true; var key = k[0], did = key.split('|')[1], p = ST.ps[key];
   Net.act.run(A.ops.duelScore(g.pid, g.uid, did, p.s, p.tot, p.ms, now())).then(function () { delete ST.ps[key]; save(); X.busy = false; ctx.toast('Risultato del duello inviato.'); draw(); }, function (e) { X.busy = false; if (/PERMISSION|permission/i.test((e && e.code) || '')) { delete ST.ps[key]; save(); } });
 }
@@ -74,13 +74,17 @@ function draw(force) {
 /* ---------- componenti ---------- */
 function seg(items, cur, fn) { return h('div', { class: 'acseg', role: 'tablist' }, items.map(function (it) { return h('button', { type: 'button', role: 'tab', class: 'acs' + (cur === it[0] ? ' on' : ''), 'aria-selected': cur === it[0] ? 'true' : 'false', onclick: function () { fn(it[0]); } }, [it[1]]); })); }
 function need(text) { return h('div', { class: 'card flat ctr' }, [h('b', { text: 'Serve un legame attivo' }), h('p', { class: 'small mute', style: 'margin:6px 0 0', text: text || 'Le attività condivise sono disponibili quando il Nexus è attivo e senza blocchi.' }), btn('w', 'Vai a Insieme', function () { ctx.go('insieme'); })]); }
-function errBox() { var e = X.S && X.S.errors || {}, bad = Object.keys(e).filter(function (k) { return e[k] === 'PERMISSION_DENIED'; }); if (!bad.length) return null; return h('div', { class: 'card flat small', role: 'alert' }, [ic('alert'), ' Il server non ha ancora le regole F3: le attività condivise non sono disponibili finché non vengono pubblicate (le pubblica l’utente). Nessun dato è stato modificato.']); }
-function errMsg(e) { return /PERMISSION|permission/i.test((e && e.code) || '') ? 'Operazione non consentita dal server (regole F3 non pubblicate o stato cambiato).' : (e && e.code === 'f3/offline' ? 'Sei offline: riprova tra poco.' : 'Operazione non riuscita. Riprova.'); }
+function errBox() { var e = X.S && X.S.errors || {}, bad = Object.keys(e).filter(function (k) { return e[k] === 'PERMISSION_DENIED'; }); if (!bad.length) return null; return h('div', { class: 'card flat small', role: 'alert' }, [ic('alert'), ' Il server ha negato la lettura di alcune parti delle attività condivise (permesso negato: ' + bad.join(', ') + '). Può dipendere dal legame non più attivo o riattivato in una nuova sessione, da un blocco o dall’accesso non ancora verificato; se persiste dopo aver ricontrollato questi punti, le regole del database potrebbero non essere allineate. Nessun dato è stato modificato.']); }
+function errMsg(e) { return /PERMISSION|permission/i.test((e && e.code) || '') ? 'Il server ha rifiutato l’operazione (permesso negato). Lo stato del legame può essere cambiato (riattivato, bloccato o chiuso); riapri Friends e riprova. Nessun dato è stato modificato.' : (e && e.code === 'f3/offline' ? 'Sei offline: riprova tra poco.' : 'Operazione non riuscita. Riprova.'); }
 /* run: mostra l'esito E PROPAGA il rifiuto (chi dipende dall'esito concatena .then; nessuno stato locale cambia se la scrittura fallisce) */
 function run(p, ok) { return p.then(function (r) { if (ok) ctx.toast(ok); return r; }, function (e) { ctx.toast(errMsg(e)); throw e; }); }
 /* fire: scrittura "a sé stante" (nessuno stato locale da proteggere): l'errore è già mostrato, non resta un rifiuto non gestito */
 function fire(p, ok) { return run(p, ok).catch(function () { return null; }); }
 /* C4: locandina dai riferimenti già presenti nell'app (window.tvaTmdb.poster, solo metadati/URL; nessuna copia). Senza locandina (offline, TMDB spento, titolo senza immagine) resta un riquadro con iniziale e tinta stabile. */
+/* C4/DT6: dice con chiarezza i pesi realmente usati quando una componente 40/40/20 non è disponibile (il punteggio non cambia, è solo la spiegazione) */
+function wtxt(a) { if (!a || !a.ok || !a.w) return ''; var nm = { O: 'in comune', P: 'posizioni', T: 'fasce' }, u = ['O', 'P', 'T'].filter(function (k) { return a.w[k] !== undefined; }).map(function (k) { return nm[k] + ' ' + a.w[k] + ' %'; }).join(' · ');
+  var mi = ['P', 'T'].filter(function (k) { return a.miss && a.miss[k]; }).map(function (k) { return (k === 'P' ? 'posizioni' : 'fasce') + ': ' + a.miss[k]; });
+  return a.redistributed ? 'Pesi usati: ' + u + (mi.length ? ' (' + mi.join('; ') + ')' : '') : ''; }
 function hue(s) { var n = 0, i; s = String(s); for (i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) % 360; return n; }
 function thumb(fid, cls) {
   var nm = tname(fid).replace(/^(the|il|lo|la)\s+/i, ''), w = h('span', { class: 'acth ' + (cls || ''), style: '--ph:' + hue('f' + fid), 'aria-hidden': 'true' }, [h('span', { class: 'acth-i', text: (nm.charAt(0) || '·').toUpperCase() })]);
@@ -101,7 +105,7 @@ function titlePicker(onPick, selected) {
 function matchView() {
   var g = G(), left = [], mine = myPrefs(), S = X.S || {}, theirsAll = X.theirs || {}, evs = Object.keys(S.ev || {}).map(function (k) { return Object.assign({ id: k }, S.ev[k]); });
   var ms = A.matches(mine, theirsAll, evs, now()), due = A.dueReminders(ms, ST.rem[g.pid] || {}, now()), pn = g.pname || 'l’altra persona';
-  var nWant = wantList().length, nPend = Object.keys(mq()).length;
+  var nWant = wantList().length, nPend = Object.keys(mq()).filter(function (f) { return mineIt(mq()[f], g); }).length;
   left.push(h('div', { class: 'card acm-info' }, [h('h3', { text: 'Nexus Match' }), h('p', { class: 'small mute', style: 'margin:6px 0 0', text: 'Scegli «Lo voglio vedere» sui titoli che ti interessano. C’è un match solo se lo scegliete entrambi. «Forse» e «Non ora» restano solo su questo dispositivo; una tua scelta positiva non viene mostrata a ' + pn + ' finché non la fa anche lui/lei.' }),
     h('div', { class: 'acm-stat', role: 'group', 'aria-label': 'Riepilogo' }, [h('span', { class: 'chip', text: nWant + (nWant === 1 ? ' titolo voluto' : ' titoli voluti') }), h('span', { class: 'chip ' + (ms.length ? 'ok' : ''), text: ms.length + (ms.length === 1 ? ' match' : ' match') }), nPend ? h('span', { class: 'chip am', text: nPend + ' in attesa di conferma' }) : null])]));
   if (due.length) left.push(h('div', { class: 'card tone' }, [h('b', { text: 'Da pianificare' }), h('p', { class: 'small mute', style: 'margin:4px 0 8px', text: 'Questi match non hanno ancora una serata da oltre 60 giorni. Nessuna scadenza: è solo un promemoria.' })].concat(due.map(function (m) { return h('div', { class: 'row' }, [film(m.fid), h('span', { class: 'sp' }), btn('p sm', 'Pianifica', function () { newEvening(m.fid); }), btn('g sm', 'Più tardi', function () { (ST.rem[g.pid] = ST.rem[g.pid] || {})[m.fid] = now(); save(); draw(true); })]); }))));
@@ -111,7 +115,7 @@ function matchView() {
   left.push(mc);
   var q = X.q, k = norm(q), shown = 0, rows = [];
   catalog().forEach(function (t) { if (shown >= 25 || (k && norm(t.name).indexOf(k) < 0)) return; shown++; var cur = mine[t.id] ? (mine[t.id].rs ? 'rs' : mine[t.id].v) : '';
-    rows.push(h('div', { class: 'acrow2 acr-m' + (cur === 's' ? ' want' : '') }, [film(t.id, pendingFid(t.id) ? h('span', { class: 'chip am', text: ' In attesa di conferma' }) : (cur === 'rs' ? h('span', { class: 'chip am', text: ' Da riconfermare dopo il ripristino' }) : null)), h('div', { class: 'acopt', role: 'group', 'aria-label': 'La tua preferenza per ' + t.name }, [['s', 'Lo voglio vedere'], ['f', 'Forse'], ['n', 'Non ora']].map(function (o) { return h('button', { type: 'button', class: 'acop' + (cur === o[0] ? ' on' : ''), 'aria-pressed': cur === o[0] ? 'true' : 'false', onclick: function () { setPref(t.id, cur === o[0] ? '' : o[0]); } }, [o[1]]); }))])); });
+    rows.push(h('div', { class: 'acrow2 acr-m' + (cur === 's' ? ' want' : '') }, [film(t.id, pendingFid(t.id) ? h('span', { class: 'chip am', text: ' In attesa di conferma' }) : (cur === 'rs' ? h('span', { class: 'chip am', text: mine[t.id].why === 'ep' ? ' Da riconfermare: il legame è stato riattivato' : ' Da riconfermare dopo il ripristino' }) : null)), h('div', { class: 'acopt', role: 'group', 'aria-label': 'La tua preferenza per ' + t.name }, [['s', 'Lo voglio vedere'], ['f', 'Forse'], ['n', 'Non ora']].map(function (o) { return h('button', { type: 'button', class: 'acop' + (cur === o[0] ? ' on' : ''), 'aria-pressed': cur === o[0] ? 'true' : 'false', onclick: function () { setPref(t.id, cur === o[0] ? '' : o[0]); } }, [o[1]]); }))])); });
   var search = h('input', { class: 'f3in', id: 'acq', type: 'search', placeholder: 'Cerca un titolo', 'aria-label': 'Cerca un titolo', autocomplete: 'off', value: q }); search.addEventListener('input', function () { X.q = search.value; draw(true); var s2 = X.host.querySelector('#acq'); if (s2) { s2.focus(); try { s2.setSelectionRange(s2.value.length, s2.value.length); } catch (e) {} } });
   var right = h('div', { class: 'card acm-titles' }, [h('h3', { text: 'Titoli' }), search].concat(rows).concat([!shown ? h('p', { class: 'small mute', text: 'Nessun titolo trovato.' }) : null, shown >= 25 ? h('p', { class: 'small mute', text: 'Mostrati i primi 25: affina la ricerca.' }) : null]));
   return [h('div', { class: 'acm' }, [h('div', { class: 'acm-l' }, left), h('div', { class: 'acm-r' }, [right])])];
@@ -120,10 +124,24 @@ function matchView() {
    Le intenzioni (`ST.mq[pid][fid] = {v, ts}`) restano in coda finché non vanno a buon fine (errore di rete → riprova, idempotente);
    un rifiuto delle regole (PERMISSION_DENIED) le scarta con un messaggio. «Forse»/«Non ora» restano solo locali, ma togliere un «Sì» richiede prima il ritiro nel cloud. */
 function mq() { var g = G(); return (ST.mq[g.pid] = ST.mq[g.pid] || {}); }
-function pendingFid(fid) { return !!mq()[fid]; }
-function applyLocal(fid, v, ts, cs) { var p = myPrefs(); if (!v) delete p[fid]; else { p[fid] = { v: v, ts: ts }; if (cs) p[fid].cs = 1; } save(); X.MW && X.MW.setFids(wantList()); }
+/* R-001 (code offline): ogni intenzione accodata ricorda l'epoca del canale e l'account in cui è nata (`ep`, `u`). Una voce parte SOLO nel suo canale e a nome del suo account;
+   voci senza questi campi (versioni precedenti) valgono solo per un Nexus senza epoca. Un'intenzione di un'epoca precedente viene scartata (mai ripubblicata da sola, l'utente è avvisato);
+   quella di un altro account sullo stesso dispositivo non si tocca e non parte. */
+function mineIt(it, g) { return !!it && ((typeof it.ep === 'string' && it.ep === (g.ep || '') && it.u === g.uid) || (it.ep === undefined && it.u === undefined && !(g.ep || ''))); }
+function otherAcc(it, g) { return !!it && typeof it.u === 'string' && it.u !== g.uid; }
+function stamp(o, g) { o.ep = g.ep || ''; o.u = g.uid; return o; }
+function purgeStale() {
+  var g = G(), n = 0, q = ST.mq[g.pid] || {};
+  Object.keys(q).forEach(function (f) { if (!mineIt(q[f], g) && !otherAcc(q[f], g)) { delete q[f]; n++; } });
+  Object.keys(ST.ps).forEach(function (k) { if (k.indexOf(g.pid + '|') === 0 && !mineIt(ST.ps[k], g) && !otherAcc(ST.ps[k], g)) { delete ST.ps[k]; n++; } });
+  if (n) { save(); ctx.toast(n === 1 ? 'Una scelta in coda risaliva a una sessione precedente del legame: non è stata inviata.' : n + ' scelte in coda risalivano a una sessione precedente del legame: non sono state inviate.'); }
+  return n;
+}
+function pendingFid(fid) { var g = G(), it = mq()[fid]; return mineIt(it, g); }
+function psMine(key) { var g = G(); return mineIt(ST.ps[key], g) ? ST.ps[key] : null; }
+function applyLocal(fid, v, ts, cs) { var p = myPrefs(); if (!v) delete p[fid]; else { p[fid] = stamp({ v: v, ts: ts }, G()); if (cs) p[fid].cs = 1; } save(); X.MW && X.MW.setFids(wantList()); }
 function flushMq() {
-  var g = G(), q = mq(), ids = Object.keys(q); if (!ids.length || X.mbusy || !Net.online() || !g.pid || !g.active || g.blocked) return;
+  var g = G(), q = mq(); if (!g.pid || !g.active || g.blocked) return; purgeStale(); var ids = Object.keys(q).filter(function (f) { return mineIt(q[f], g); }); if (!ids.length || X.mbusy || !Net.online()) return;
   var fid = ids[0], it = q[fid]; X.mbusy = true;
   var op = it.v === 's' ? A.ops.want(g.pid, g.uid, fid, it.ts) : A.ops.unwant(g.pid, g.uid, fid);
   Net.act.run(op).then(function () { delete q[fid]; applyLocal(fid, it.v, it.ts, it.v === 's'); X.mbusy = false; save(); draw(true); flushMq(); }, function (e) {
@@ -134,17 +152,19 @@ function flushMq() {
 }
 function setPref(fid, v) {
   var g = G(), p = myPrefs(), q = mq(), prev = p[fid] ? p[fid].v : '', ts = now(), inCloud = (prev === 's' && !p[fid].rs) || (q[fid] && q[fid].v === 's');
-  if (v === 's' || inCloud) { q[fid] = { v: v || '', ts: ts }; save(); draw(true); flushMq(); return; }       /* tocca il cloud: lo stato locale cambia dopo il server */
+  if (v === 's' || inCloud) { q[fid] = stamp({ v: v || '', ts: ts }, g); save(); draw(true); flushMq(); return; }       /* tocca il cloud: lo stato locale cambia dopo il server */
   delete q[fid]; applyLocal(fid, v, ts, false); draw(true);
 }
 /* riallineamento con l'indice privato `pmi` del mio account (altro dispositivo / ripristino): per i «Sì» il cloud prevale, tranne dove ho una modifica in coda */
 function reconcileMine(list) {
-  if (!list) return; var q = mq(), p = myPrefs(), cloud = {}, ch = false; list.forEach(function (f) { cloud[f] = 1; });
-  Object.keys(cloud).forEach(function (f) { if (q[f]) return; if (!p[f] || p[f].v !== 's') { p[f] = { v: 's', ts: now(), cs: 1 }; ch = true; } else if (!p[f].cs || p[f].rs) { p[f].cs = 1; delete p[f].rs; ch = true; } });
-  Object.keys(p).forEach(function (f) { if (p[f].v !== 's' || cloud[f] || q[f]) return;
+  if (!list) return; var g = G(), q = mq(), p = myPrefs(), cloud = {}, ch = false; list.forEach(function (f) { cloud[f] = 1; });
+  Object.keys(cloud).forEach(function (f) { if (mineIt(q[f], g)) return; if (!p[f] || p[f].v !== 's') { p[f] = stamp({ v: 's', ts: now(), cs: 1 }, g); ch = true; } else if (!p[f].cs || p[f].rs) { p[f].cs = 1; delete p[f].rs; delete p[f].why; stamp(p[f], g); ch = true; } });
+  Object.keys(p).forEach(function (f) { if (p[f].v !== 's' || cloud[f] || mineIt(q[f], g)) return;
     if (p[f].rs) return;                                                                 /* ripristinato dal backup: resta «da riconfermare», mai riscritto da solo */
+    if (otherAcc(p[f], g)) return;                                                       /* scelta di un altro account su questo dispositivo: non è mia, non si tocca e non si pubblica */
+    if (!mineIt(p[f], g)) { p[f].rs = 1; p[f].why = 'ep'; delete p[f].cs; ch = true; return; }   /* nata in un'altra epoca del canale: si CONSERVA ma resta «da riconfermare» (nessuna ripubblicazione, nessuna perdita) */
     if (p[f].cs) { delete p[f]; ch = true; }                                            /* tolto da un altro dispositivo */
-    else { q[f] = { v: 's', ts: p[f].ts || now() }; ch = true; } });                    /* «Sì» locale mai confermato (versione precedente o ripristino): si riprova a scriverlo */
+    else { q[f] = stamp({ v: 's', ts: p[f].ts || now() }, g); ch = true; } });          /* «Sì» locale mai confermato (versione precedente o ripristino): si riprova a scriverlo, nello stesso canale e account */
   if (ch) { save(); X.MW && X.MW.setFids(wantList()); draw(); flushMq(); }
 }
 
@@ -210,7 +230,7 @@ function rtTick() {
 }
 function startRtGame(r, v) {
   var Q = quizApi(), qs = Q && Q.gen(r.seed | 0, r.n); if (!qs || String(Q.hash(qs)) !== String(r.qh)) { ctx.toast('Questo duello è stato creato con una versione diversa dell’app: aggiorna entrambi i dispositivi.'); return; }
-  X.game = { d: { id: v.id, seed: r.seed, n: r.n, qh: r.qh }, qs: qs, i: 0, ans: [], t0: 0, picked: -1, rt: v.id, playAt: v.playAt };
+  X.game = { d: { id: v.id, seed: r.seed, n: r.n, qh: r.qh }, qs: qs, i: 0, ans: [], t0: 0, picked: -1, rt: v.id, playAt: v.playAt, ep: G().ep || '', u: G().uid };
 }
 function rtJoin(id) { X.rtg = { id: id, rd: false }; X.tab = 'duelli'; rtTick(); draw(true); }
 function rtReady() { var g = G(); X.rtg.rd = true; X.rtg.hb = 0; fire(Net.act.run(A.ops.rtPresence(g.pid, g.uid, X.rtg.id, now(), true)), null).then(function () { draw(true); }); }
@@ -234,18 +254,20 @@ function rtLobbyView() {
 }
 function playDuel(d) {
   var Q = quizApi(), qs = Q && Q.gen(d.seed | 0, d.n); if (!qs || String(Q.hash(qs)) !== String(d.qh)) { ctx.toast('Questo duello è stato creato con una versione diversa dell’app: aggiorna entrambi i dispositivi.'); return; }
-  X.game = { d: d, qs: qs, i: 0, ans: [], t0: Date.now(), picked: -1 }; X.tab = 'duelli'; draw(true);
+  X.game = { d: d, qs: qs, i: 0, ans: [], t0: Date.now(), picked: -1, ep: G().ep || '', u: G().uid }; X.tab = 'duelli'; draw(true);
 }
 function finishGame() {
   var g = G(), gm = X.game, s = A.scoreOf(gm.qs, gm.ans), ms = Math.max(0, Date.now() - gm.t0), key = g.pid + '|' + gm.d.id;
-  ST.ps[key] = { s: s, tot: gm.qs.length, ms: ms }; save(); gm.done = { s: s, tot: gm.qs.length, ms: ms };
+  gm.done = { s: s, tot: gm.qs.length, ms: ms };
+  if ((gm.ep || '') !== (g.ep || '') || gm.u !== g.uid) { ctx.toast('Il legame è stato riattivato durante la partita: il risultato non viene inviato.'); draw(true); return; }   /* R-001: il duello appartiene al canale in cui è nato */
+  ST.ps[key] = stamp({ s: s, tot: gm.qs.length, ms: ms }, g); save();
   if (gm.rt) Net.act.run(A.ops.rtProgress(g.pid, g.uid, gm.rt, gm.qs.length, s, true)).catch(function () {});
   Net.act.run(A.ops.duelScore(g.pid, g.uid, gm.d.id, s, gm.qs.length, ms, now())).then(function () { delete ST.ps[key]; save(); draw(true); }, function () { ctx.toast('Risultato salvato su questo dispositivo: lo invierò appena possibile.'); draw(true); });
   draw(true);
 }
 function gameView() {
   var gm = X.game, kids = [];
-  if (gm.done) { var pend = !!ST.ps[G().pid + '|' + gm.d.id]; return [h('div', { class: 'card ctr' }, [h('h3', { text: 'Partita conclusa' }), h('p', { style: 'font:700 2rem var(--serif);margin:8px 0', text: gm.done.s + ' / ' + gm.done.tot }), h('p', { class: 'small mute', text: 'Tempo ' + Math.round(gm.done.ms / 1000) + ' s' + (pend ? ' · invio del risultato in corso…' : ' · risultato inviato') }), h('div', { class: 'stack' }, [btn('p w', 'Torna ai duelli', function () { X.game = null; X.rtg = null; if (X.rtT) { clearTimeout(X.rtT); X.rtT = 0; } draw(true); })])])]; }
+  if (gm.done) { var pend = !!psMine(G().pid + '|' + gm.d.id); return [h('div', { class: 'card ctr' }, [h('h3', { text: 'Partita conclusa' }), h('p', { style: 'font:700 2rem var(--serif);margin:8px 0', text: gm.done.s + ' / ' + gm.done.tot }), h('p', { class: 'small mute', text: 'Tempo ' + Math.round(gm.done.ms / 1000) + ' s' + (pend ? ' · invio del risultato in corso…' : ' · risultato inviato') }), h('div', { class: 'stack' }, [btn('p w', 'Torna ai duelli', function () { X.game = null; X.rtg = null; if (X.rtT) { clearTimeout(X.rtT); X.rtT = 0; } draw(true); })])])]; }
   if (gm.rt) { var rv = rtOf(gm.rt), left = gm.playAt - (Date.now() + skew());
     if (rv && (rv.ph === 'x')) { return [h('div', { class: 'card ctr' }, [h('h3', { text: 'Duello annullato' }), h('p', { class: 'small mute', text: 'La sessione è stata chiusa.' }), btn('p w', 'Torna ai duelli', function () { rtLeave(false); })])]; }
     if (left > 0) { if (!X.rtT) X.rtT = setTimeout(function () { X.rtT = 0; if (X.game && X.host) draw(true); }, 250); return [h('div', { class: 'card ctr acrt', 'data-rt': 'countdown' }, [h('h3', { text: 'Si parte' }), h('p', { style: 'font:700 2.4rem var(--serif);margin:8px 0', text: String(Math.max(1, Math.ceil(left / 1000))) })])]; }
@@ -267,7 +289,7 @@ function duelliView() {
     if (v.rt && v.st === 'o' && !v.mine) acts.push(btn('p sm', 'Entra nella sala', function () { rtJoin(v.id); }));
     if (v.st === 'o') acts.push(btn('g sm', 'Abbandona', function () { ctx.confirmDlg('Abbandonare il duello?', 'Il duello si chiude per entrambi senza vincitore.', 'Abbandona', true).then(function (ok) { if (ok) fire(Net.act.run(A.ops.duelAbandon(g.pid, v.id)), 'Duello abbandonato.'); }); }));
     if (v.result && v.result !== 'ab') acts.push(btn('sm', 'Rivincita', function () { newDuel(v.n, v.rt); }));
-    var pend = ST.ps[g.pid + '|' + v.id];
+    var pend = psMine(g.pid + '|' + v.id);
     kids.push(h('div', { class: 'card acduel', 'data-duel': v.id }, [h('div', { class: 'row' }, [h('b', { text: v.n + ' domande' + (v.rt ? ' · dal vivo' : '') }), h('span', { class: 'small mute', text: ' · ' + fmtD(v.ts) }), h('span', { class: 'sp' }), res ? h('span', { class: 'chip ' + res[0], text: res[1] }) : (v.waiting ? h('span', { class: 'chip am', text: 'In attesa di ' + (g.pname || 'l’altra persona') }) : h('span', { class: 'chip', text: 'Aperto' }))]),
       h('div', { class: 'small', text: 'Tu: ' + (v.mine ? v.mine.s + '/' + v.mine.tot + ' · ' + Math.round(v.mine.ms / 1000) + ' s' : (pend ? pend.s + '/' + pend.tot + ' · da inviare' : 'non ancora giocato')) + (v.theirs ? ' · ' + (g.pname || 'Altro') + ': ' + v.theirs.s + '/' + v.theirs.tot + ' · ' + Math.round(v.theirs.ms / 1000) + ' s' : '') }), h('div', { class: 'row wrap', style: 'margin-top:8px' }, acts)]));
   });
@@ -341,11 +363,12 @@ function rankingsView(host) {
   if (!theirs.length) cb.appendChild(h('p', { class: 'small mute', text: (g.pname || 'L’altra persona') + ' non ha condiviso classifiche: l’affinità non è confrontabile (non significa 0 %).' }));
   else if (!cmp.rows.length) cb.appendChild(h('p', { class: 'small mute', text: 'Non ci sono classifiche della stessa categoria condivise da entrambi. Non confrontabile (non significa 0 %).' }));
   else {
-    cb.appendChild(h('p', { style: 'font:700 2.2rem var(--serif);margin:6px 0', text: cmp.avg === null ? 'n.d.' : cmp.avg + ' %' })); cb.appendChild(h('p', { class: 'small mute', text: cmp.avg === null ? 'Nessuna categoria confrontabile.' : 'Media di ' + cmp.comparable + (cmp.comparable === 1 ? ' categoria confrontabile' : ' categorie confrontabili') + (cmp.notComparable ? ' · ' + cmp.notComparable + ' non confrontabili' : '') + '. Pesi: 40 % elementi in comune, 40 % posizioni, 20 % fasce (se Tier List); se una parte manca, i pesi si ripartiscono.' }));
+    cb.appendChild(h('p', { style: 'font:700 2.2rem var(--serif);margin:6px 0', text: cmp.avg === null ? 'n.d.' : cmp.avg + ' %' })); cb.appendChild(h('p', { class: 'small mute', text: cmp.avg === null ? 'Nessuna categoria confrontabile.' : 'Media di ' + cmp.comparable + (cmp.comparable === 1 ? ' categoria confrontabile' : ' categorie confrontabili') + (cmp.notComparable ? ' · ' + cmp.notComparable + ' non confrontabili' : '') + '. Pesi di riferimento: 40 % elementi in comune, 40 % posizioni, 20 % fasce (solo Tier List). Se una componente non è disponibile, il suo peso passa alle altre in proporzione: per ogni categoria sono indicati i pesi realmente usati.' }));
     cmp.rows.forEach(function (r) {
       var a = r.a, pc = function (x) { return x === null ? 'n.d.' : Math.round(x * 100) + ' %'; };
       var card = h('div', { class: 'acaffrow' }, [h('div', { class: 'row' }, [h('b', { text: r.title }), h('span', { class: 'sp' }), h('span', { class: 'chip ' + (a.ok ? 'ok' : ''), text: a.ok ? a.score + ' %' : 'Non confrontabile' })])]);
       if (!a.ok) card.appendChild(h('p', { class: 'small mute', style: 'margin:4px 0 0', text: a.why })); else card.appendChild(h('p', { class: 'small mute', style: 'margin:4px 0 0', text: 'In comune ' + a.common + ' su ' + a.union + ' (' + pc(a.O) + ') · posizioni ' + pc(a.P) + (a.T !== null ? ' · fasce ' + pc(a.T) : '') + (a.note ? ' · ' + a.note : '') }));
+      if (a.ok && wtxt(a)) card.appendChild(h('p', { class: 'small mute aff-w', style: 'margin:2px 0 0', text: wtxt(a) }));
       var pod = A.podium(r.theirs); if (pod.length) card.appendChild(h('p', { class: 'small', style: 'margin:4px 0 0', text: 'Podio di ' + (g.pname || 'lui/lei') + ': ' + pod.map(function (k, i) { return (i + 1) + '. ' + labelKey(k); }).join(' · ') }));
       if (a.commonList && a.commonList.length) card.appendChild(h('p', { class: 'small mute', style: 'margin:4px 0 0', text: 'Preferenze comuni: ' + a.commonList.slice(0, 6).map(labelKey).join(', ') + (a.commonList.length > 6 ? '…' : '') }));
       cb.appendChild(card);
@@ -425,7 +448,8 @@ function dashView(host) {
     var O = avgOf('O'), P = avgOf('P'), T = avgOf('T'), chips = [];
     if (O !== null) chips.push('Comuni ' + O + '%'); if (P !== null) chips.push('Posizioni ' + P + '%'); if (T !== null) chips.push('Tier ' + T + '%');
     af.appendChild(h('div', { class: 'acm-stat' }, chips.map(function (c) { return h('span', { class: 'chip', text: c }); })));
-    af.appendChild(h('p', { class: 'small mute', style: 'margin:8px 0 0', text: cmp.comparable + (cmp.comparable === 1 ? ' classifica confrontabile' : ' classifiche confrontabili') + (cmp.notComparable ? ' · ' + cmp.notComparable + ' non confrontabili (meno di 3 elementi)' : '') + '. Formula: comuni 40 % · posizioni 40 % · tier 20 %.' }));
+    af.appendChild(h('p', { class: 'small mute', style: 'margin:8px 0 0', text: cmp.comparable + (cmp.comparable === 1 ? ' classifica confrontabile' : ' classifiche confrontabili') + (cmp.notComparable ? ' · ' + cmp.notComparable + ' non confrontabili (meno di 3 elementi)' : '') + '. Formula di riferimento: comuni 40 % · posizioni 40 % · tier 20 %.' }));
+    var rd = okr.filter(function (r) { return r.a.redistributed; }); if (rd.length) af.appendChild(h('p', { class: 'small mute aff-w', style: 'margin:4px 0 0', text: (rd.length === 1 ? 'In una classifica' : 'In ' + rd.length + ' classifiche') + ' una componente non è disponibile (posizioni: servono almeno 3 elementi in comune; fasce: solo per due Tier List): il suo peso passa alle altre in proporzione.' + (rd.length === 1 && wtxt(rd[0].a) ? ' ' + wtxt(rd[0].a) + '.' : '') }));
   } else {
     af.appendChild(h('p', { class: 'small mute', style: 'margin:6px 0 8px', text: mineRk.length ? pn + ' non ha ancora condiviso una classifica confrontabile con le tue.' : 'Condividi una classifica da TVA Rankings: l’affinità si calcola quando lo fate entrambi.' }));
     af.appendChild(btn('sm', 'Apri Rankings', function () { ctx.go('rankings'); }));

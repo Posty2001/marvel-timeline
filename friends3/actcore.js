@@ -119,7 +119,9 @@ function affinity(a, b) {
   var O = common.length / uni, Pp = spearmanP(common, A.list, B.list), T = null;
   if (A.k === 'tier' && B.k === 'tier') { var sum = 0; common.forEach(function (k) { var d = Math.abs(A.map[k] - B.map[k]); sum += d === 0 ? 1 : d === 1 ? 0.5 : 0; }); T = sum / common.length; }
   var parts = [[0.4, O], [0.4, Pp], [0.2, T]].filter(function (x) { return x[1] !== null; }), wsum = parts.reduce(function (s, x) { return s + x[0]; }, 0), score = parts.reduce(function (s, x) { return s + x[0] * x[1]; }, 0) / wsum;
-  return { ok: true, score: Math.round(score * 100), O: O, P: Pp, T: T, common: common.length, union: uni, commonList: common };
+  var w = {}; [['O', 0.4, O], ['P', 0.4, Pp], ['T', 0.2, T]].forEach(function (x) { if (x[2] !== null) w[x[0]] = Math.round(x[1] / wsum * 100); });   /* pesi EFFETTIVI in % (somma 100): una componente non disponibile cede il suo peso alle altre in proporzione */
+  var miss = {}; if (Pp === null) miss.P = 'servono almeno 3 elementi in comune'; if (T === null) miss.T = (A.k === 'tier' && B.k === 'tier') ? '' : 'solo per due Tier List';
+  return { ok: true, score: Math.round(score * 100), O: O, P: Pp, T: T, common: common.length, union: uni, commonList: common, w: w, miss: miss, redistributed: parts.length < 3 };
 }
 function groupKey(p) { return p.p ? 'p:' + p.p : 't:' + normName(p.t); }
 /* confronto per categoria (preset, altrimenti titolo normalizzato); media semplice delle categorie confrontabili; assenza di dati ≠ 0 % */

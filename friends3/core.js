@@ -178,8 +178,8 @@ function errText(e) {
     'f3/config-non-test': 'Configurazione Friends non valida: servizio disattivato per sicurezza.',
     'f3/offline': 'Sei offline. Nulla è stato modificato.',
     'f3/token': 'Il codice invito non è valido. Controlla di averlo copiato per intero.',
-    'f3/rules-old': 'Le regole del database TEST non sono ancora aggiornate alla revisione F1: questa funzione sarà disponibile dopo la pubblicazione.',
-    'f3/cancel-denied': 'Il server non ha accettato l’operazione. Può darsi che una seconda persona sia appena entrata nel Nexus (in tal caso non si può più annullare: usa «Esci dal Nexus») oppure che le regole F3 non siano ancora pubblicate sul database TEST. Nulla è stato modificato.'
+    'f3/rules-old': 'Il database TEST ha negato l’accesso a questa parte (permesso negato). Può dipendere da uno stato cambiato (legame riattivato, richiesta ritirata, accesso non verificato) oppure da regole non allineate alla revisione corrente: nulla è stato modificato e, se è un errore temporaneo, riprovo da solo.',
+    'f3/cancel-denied': 'Il server non ha accettato l’operazione. Può darsi che una seconda persona sia appena entrata nel Nexus (in tal caso non si può più annullare: usa «Esci dal Nexus») oppure che il database abbia negato l’operazione per un altro stato cambiato (permesso negato). Nulla è stato modificato.'
   };
   if (T[c]) return T[c];
   if (c.indexOf('PERMISSION_DENIED') >= 0 || c.indexOf('permission') >= 0) return 'Operazione non consentita (invito scaduto, già usato o non valido, oppure legame non attivo). Nulla è stato modificato.';
