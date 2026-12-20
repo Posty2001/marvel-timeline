@@ -98,7 +98,7 @@ with sync_playwright() as pw:
     # ---- promemoria 60 giorni: invecchio entrambe le preferenze ----
     old = int(time.time() * 1000) - 70 * 86400000
     DB['pairs'][PID]['pm'][f1]['alice']['ts'] = old; DB['pairs'][PID]['pm'][f1]['bob']['ts'] = old
-    A.evaluate("(function(){var k='marvel-ultimate-timeline-friends3-act-v1',o=JSON.parse(localStorage.getItem(k));var p=o.pf['%s'];Object.keys(p).forEach(function(f){if(p[f].v==='s')p[f].ts=%d});localStorage.setItem(k,JSON.stringify(o))})()" % (PID, old)); A.reload(); A.wait_for_timeout(2500)
+    A.evaluate("(function(){var k='marvel-ultimate-timeline-friends3-act-v1',o=JSON.parse(localStorage.getItem(k));var p=o.a.alice['%s'].pf;Object.keys(p).forEach(function(f){if(p[f].v==='s')p[f].ts=%d});localStorage.setItem(k,JSON.stringify(o))})()" % (PID, old)); A.reload(); A.wait_for_timeout(2500)
     A.evaluate("()=>{try{journeyStarted.checked=true;homeHubExited.checked=true;journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}"); A.wait_for_timeout(500)
     A.evaluate("window.tvaF3.open()"); A.wait_for_selector('#f3Root:not([hidden]) .app', timeout=15000); navb(A, 'attivita'); A.wait_for_timeout(1800)
     chk(has(A, 'Da pianificare'), 'promemoria in-app dopo 60 giorni (nessuna scadenza automatica)')
@@ -140,7 +140,7 @@ with sync_playwright() as pw:
     click_text(A, '5 domande'); A.wait_for_timeout(2200); FLAGS['down'] = 1
     for i in range(5): A.locator('#f3Root .acans').first.click(); A.wait_for_timeout(200); click_text(A, 'Concludi' if i == 4 else 'Avanti', '#f3Root .card button.btn')
     A.wait_for_timeout(1500); did2 = [k for k in (getv('pairs/%s/duel' % PID) or {}) if k != did][0]; chk(getv('pairs/%s/dsc/%s/alice' % (PID, did2)) is None, 'offline: il punteggio non è nel cloud')
-    chk(A.evaluate("Object.keys(JSON.parse(localStorage.getItem('marvel-ultimate-timeline-friends3-act-v1')).ps).length")==1, 'offline: punteggio conservato in locale')
+    chk(A.evaluate("Object.keys(JSON.parse(localStorage.getItem('marvel-ultimate-timeline-friends3-act-v1')).a.alice['" + PID + "'].ps).length")==1, 'offline: punteggio conservato in locale')
     FLAGS['down'] = 0; wait_for(lambda: getv('pairs/%s/dsc/%s/alice' % (PID, did2)) is not None, 12000); chk(getv('pairs/%s/dsc/%s/alice' % (PID, did2)) is not None, 'alla riconnessione il punteggio viene inviato una sola volta')
     # abbandono
     click_text(A, 'Torna ai duelli') if has(A, 'Torna ai duelli') else None; A.wait_for_timeout(800)
@@ -188,7 +188,9 @@ with sync_playwright() as pw:
     # ============ 8. Audit F3: Match (errori/coda/sincronizzazione/ascoltatori), duelli dal vivo, annullamento con richiesta in arrivo ============
     print('== Audit A03/A04', flush=True)
     ACTK = 'marvel-ultimate-timeline-friends3-act-v1'
-    def actst(p): return p.evaluate("(k)=>JSON.parse(localStorage.getItem(k)||'{}')", ACTK)
+    def actst(p):   # C5: lo stato locale è per ACCOUNT e per Nexus (`a[uid][pid]`); qui lo si riporta alla forma per-Nexus dell'account della pagina
+        o = p.evaluate("(k)=>JSON.parse(localStorage.getItem(k)||'{}')", ACTK); u = p.evaluate("window.__uid"); sc = ((o.get('a') or {}).get(u) or {}).get(PID) or {}
+        return {'pf': {PID: sc.get('pf', {})}, 'mq': {PID: sc.get('mq', {})}, 'ps': sc.get('ps', {}), 'rem': {PID: sc.get('rem', {})}}
     seed(); ca, A = user(b, 'alice', (390, 844), errs); navb(A, 'attivita'); A.wait_for_timeout(800)
     ids = A.evaluate("Array.prototype.map.call(document.querySelectorAll('li.card-wrap[id^=\"item-\"]'),e=>e.id.slice(5)).filter(x=>/^[0-9]{3}$/.test(x)).slice(0,4)"); g1, g2 = ids[0], ids[1]
     def prefA(p, fid, label): p.locator('#f3Root .acrow2:has(b)').filter(has_text=A.evaluate("(i)=>{var e=document.getElementById('item-'+i);return e?e.querySelector('.title').textContent.trim().slice(0,12):''}", fid)).first.locator('button:has-text("%s")' % label).first.click(); p.wait_for_timeout(700)
@@ -212,7 +214,7 @@ with sync_playwright() as pw:
     chk(st['pf'][PID][g2]['v'] == 's' and st['pf'][PID][g2].get('cs') == 1, 'A04: un secondo dispositivo adotta il «Sì» dal cloud (indice pmi)')
     del DB['pairs'][PID]['pm'][g2]['alice']; del DB['pairs'][PID]['pmi']['alice'][g2]; A2.wait_for_timeout(2000); chk(g2 not in actst(A2)['pf'].get(PID, {}), 'A04: il ritiro fatto altrove si propaga')
     ca.close(); ca, A2 = user(b, 'alice', (390, 844), errs)      # «nuovo dispositivo»: il modulo Attività non è ancora caricato, quindi legge il backup al primo ingresso
-    bk = {'v': 1, 'th': 'dark', 'nt': [], 'ar': [], 'mp': {PID: {g1: {'v': 's', 'ts': 5}, g2: {'v': 'n', 'ts': 6}}}}
+    bk = {'v': 1, 'th': 'dark', 'nt': [], 'ar': [], 'mp': {PID + '~alice': {g1: {'v': 's', 'ts': 5}, g2: {'v': 'n', 'ts': 6}}}}   # C5: il backup è per account (`pid~uid`); il formato senza account va in quarantena (provato in fc_queue_test T6)
     A2.evaluate("(o)=>localStorage.setItem('marvel-ultimate-timeline-friends3-bk-v1',JSON.stringify(o))", bk); navb(A2, 'attivita'); A2.wait_for_timeout(2500); st = actst(A2)
     chk(st['pf'][PID][g1].get('rs') == 1 and st['pf'][PID][g2]['v'] == 'n', 'A05: ripristino: «Sì» da riconfermare, «Non ora» locale'); chk(getv('pairs/%s/pm/%s/alice' % (PID, g1)) is None and getv('pairs/%s/pmi/alice/%s' % (PID, g1)) is None, 'A05: il ripristino NON riscrive nulla nel cloud'); chk(has(A2, 'Da riconfermare'), 'A05: indicatore «da riconfermare»')
     ca.close()

@@ -171,7 +171,7 @@ function bkMsg(o) { if (!isObj(o) || !validMid(o.i) || !str(o.f) || o.f.length >
 function sanitizeMp(v) {
   var out = {}, np = 0; if (!isObj(v)) return out;
   Object.keys(v).forEach(function (pid) {
-    if (np >= 5 || !/^[A-Za-z0-9_-]{4,40}$/.test(pid) || !isObj(v[pid])) return; var m = {}, k = 0;
+    if (np >= 12 || pid === '__proto__' || !/^[A-Za-z0-9_-]{4,40}(~[A-Za-z0-9_-]{3,128})?$/.test(pid) || !isObj(v[pid])) return;   /* `pid~uid` = scelte di un account; `pid` solo = versioni precedenti (quarantena) */ var m = {}, k = 0;
     Object.keys(v[pid]).forEach(function (fid) { var e = v[pid][fid]; if (k >= 1500 || !/^[0-9]{3}$/.test(fid) || !isObj(e) || (e.v !== 's' && e.v !== 'f' && e.v !== 'n') || !num(e.ts)) return; m[fid] = { v: e.v, ts: e.ts }; k++; });
     if (k) { out[pid] = m; np++; }
   });
