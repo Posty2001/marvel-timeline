@@ -57,3 +57,6 @@ Regressioni eseguite sul codice finale: `f2_ui` 110/0, `f4_ui` 57/0, `fc_ui` 26/
 - «Forse/Non ora» ripresi dalla quarantena possono appartenere a una persona diversa da chi li riprende: per questo servono un gesto e una conferma esplicita.
 - Il ripristino dei dati storici resta una scelta dell'utente; nessuna euristica attribuisce dati incerti.
 - Chromium emulato ≠ Safari/iPad reali.
+
+
+**Riferimento Git della build `20261220-1130-c5`: commit `605477b` (branch `test/tva-archives`).**
