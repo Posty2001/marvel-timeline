@@ -23,3 +23,11 @@ Consegna **D** (Atlante/Mappa: progettazione condivisa prima del codice, R-039),
 
 ## Aree congelate non toccate
 Produzione, kit FC c2.4 (regole SHA `0602328c…eef1`), baseline F0–F3, `package-lock.json`, Tessera 3.0 (`tessera2.css` identico), Miss Minutes, Atlas a70, Database Expansion db9, Quiz Marvel 2.0, Missioni ed Evolution 2.0.
+
+
+## Aggiornamento C5.1 (20/12/2026, build `20261220-1800-c51`)
+- **R-044 — accettata provvisoriamente, con prova:** `tests/fc_queue_test.py` T8 dimostra che al riavvio non parte nessuna operazione invalidata (epoca precedente, campo `u` di un altro account, coda di un altro account, Nexus chiuso). Difetto trovato e corretto dal test: `mineIt` verificava solo l'epoca; ora richiede **epoca E account** coincidenti.
+- **R-045 — chiusa in TEST:** le scelte storiche di proprietario incerto restano in quarantena (`lg`) e nella copia `…-v1bak`; **nessuna interfaccia** le mostra o le attribuisce (rimossa la scheda «Riprendile»); non sono usate, inviate né esportate nel backup.
+- **Copia di migrazione fallita:** se la copia `…-v1bak` non è confermata, `save()` non scrive più la versione 2 (`MIGBLOCK`): il salvataggio v1 resta identico (T9). Conseguenza dichiarata: finché la copia non riesce, le scelte nuove vivono solo in memoria.
+- **Backup:** validatori/importatori allineati a `pid~uid` (`mpSane` in `index.html`: regex e limite 12), compatibilità col formato storico `pid`; export (file e backup locale) = solo l'account corrente tramite marcatore locale `cu` (mai esportato), cloud = nessuna preferenza Match.
+- **R-047 (nuova):** il marcatore `cu` è scritto da Friends quando l'account è riconosciuto e rimosso quando non lo è; se l'app viene chiusa senza passare da Friends dopo un cambio di persona sul dispositivo, `cu` può restare quello dell'ultimo account (l'export resterebbe comunque limitato a quell'unico account). Da verificare sul dispositivo reale.

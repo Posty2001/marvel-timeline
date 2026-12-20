@@ -287,6 +287,7 @@ try:
         t = t.replace("campo === 'live' || campo === 'friendsV3' || M0_CAMPI[campo]", "campo === 'live' || M0_CAMPI[campo]")
         t = _re.sub(r"      try \{ if \(profile\.friendsV3 && profile\.friendsV3\.ar\).*?\n", '', t, count=1)
         t = t.replace("localStorage.removeItem('marvel-ultimate-timeline-friends3-chat-v1');   // F2: coda di invio della chat (solo locale)\n        ", '')
+        t = t.replace('        f3BkFiltra(profile, false);\n', '').replace('      f3BkFiltra(profile, false);\n', '').replace('\n      f3BkFiltra(profile, true);', '')   # C5.1: filtro per account del backup personale (tre chiamate additive; helper dentro il blocco F2)
         return t
     ok('G7 index.html: le uniche differenze ammesse da F2 sono le sei modifiche del backup D10', f2rev(ni).count('friendsV3') == 0 and f2rev(ni).count('normF3') == 0 and ni.count('friendsV3') >= 8 and ni.count("friends3-chat-v1") == 1 and ni.count('window.tvaFriendsQuiz = ') == 1)
     def f13rev(t):

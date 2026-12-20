@@ -44,8 +44,8 @@ Legenda: **A→** = azione sul dispositivo X con l'account A; **B→** = azione 
 
 ## 6. Passaggio dalla c4 alla C5 (dati storici senza proprietario)
 Solo se su X c'erano scelte Match salvate **dalla build c4 o precedente**.
-1. Dopo l'aggiornamento, apri Attività → Match come A. **Atteso:** compare la scheda «Scelte precedenti su questo dispositivo» (con il numero di scelte) e **nessuna** scelta viene inviata da sola.
-2. Tocca «Riprendile in questo account» → conferma. **Atteso:** i «Sì» tornano «Da riconfermare», «Forse»/«Non ora» tornano come private. Nulla nel cloud finché non riconfermi tu.
+1. Dopo l'aggiornamento, apri Attività → Match come A. **Atteso (C5.1):** NON compare alcuna scheda o pulsante per le scelte precedenti; nessuna scelta storica è visibile né attribuita ad A o B.
+2. Controlla che nulla sia partito da solo (nessun nuovo «Sì» visibile all'altro). **Atteso:** nessuna scrittura; i dati storici restano sul dispositivo (non esportati, copia `…-v1bak`).
 3. Se **non** vuoi riprenderle: lasciale. **Atteso:** restano conservate (non cancellate), ma mai usate né inviate.
 
 ## 7. Backup e ripristino

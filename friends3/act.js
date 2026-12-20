@@ -15,7 +15,9 @@ function isObj(o) { return o !== null && typeof o === 'object' && !Array.isArray
 function okKey(k) { return typeof k === 'string' && /^[A-Za-z0-9_-]{3,128}$/.test(k) && k !== '__proto__' && k !== 'constructor' && k !== 'prototype'; }
 function newScope() { return { pf: {}, mq: {}, ps: {}, rem: {} }; }
 function newLg() { return { pf: {}, mq: {}, ps: {}, rem: {} }; }
+var MIGBLOCK = false;   /* true se la copia di sicurezza precedente alla migrazione non è stata confermata: la versione 1 non si sovrascrive mai */
 function load() {
+  MIGBLOCK = false;
   var raw = lsGet(KS), o = null; try { o = JSON.parse(raw || 'null'); } catch (e) {}
   var st = { v: 2, a: {}, lg: newLg() }; if (!isObj(o)) return st;
   function sc(u, pid) { st.a[u] = st.a[u] || {}; return (st.a[u][pid] = st.a[u][pid] || newScope()); }
@@ -30,11 +32,12 @@ function load() {
   Object.keys(sub(o.mq)).forEach(function (pid) { if (!okKey(pid)) return; Object.keys(sub(o.mq[pid])).forEach(function (f) { var e = o.mq[pid][f]; if (!isObj(e)) return; if (own(e)) sc(e.u, pid).mq[f] = e; else { st.lg.mq[pid] = st.lg.mq[pid] || {}; st.lg.mq[pid][f] = e; } }); });
   Object.keys(sub(o.ps)).forEach(function (k) { var e = o.ps[k], m = /^([A-Za-z0-9_-]{3,128})\|(.+)$/.exec(k); if (!isObj(e) || !m || !okKey(m[1])) return; if (own(e)) sc(e.u, m[1]).ps[m[2]] = e; else st.lg.ps[k] = e; });
   Object.keys(sub(o.rem)).forEach(function (pid) { if (okKey(pid) && isObj(o.rem[pid])) st.lg.rem[pid] = o.rem[pid]; });
-  if (raw && lsGet(KS + '-v1bak') === raw) lsSet(KS, JSON.stringify(st));   /* la versione 2 si salva SOLO se la copia della versione 1 è stata scritta con successo */
+  if (raw && lsGet(KS + '-v1bak') === raw) lsSet(KS, JSON.stringify(st)); else if (raw) MIGBLOCK = true;   /* la versione 2 si salva SOLO se la copia della versione 1 è stata scritta con successo */
   return st;
 }
 var ST = null;
-function save() { lsSet(KS, JSON.stringify(ST)); mirrorBk(); }
+function persist() { if (MIGBLOCK) { try { if (lsGet(KS + '-v1bak') === lsGet(KS)) MIGBLOCK = false; } catch (e) {} } if (!MIGBLOCK) lsSet(KS, JSON.stringify(ST)); }   /* con la copia non confermata i dati storici restano intatti: lo stato nuovo vive solo in memoria */
+function save() { persist(); mirrorBk(); }
 function scopeOf(uid, pid, mk) { if (!okKey(uid) || !okKey(pid)) return null; var a = ST.a[uid]; if (!a) { if (!mk) return null; a = ST.a[uid] = {}; } var s = a[pid]; if (!s) { if (!mk) return null; s = a[pid] = newScope(); } return s; }
 function SC() { var g = G(); return scopeOf(g.uid, g.pid, true) || newScope(); }   /* senza account/Nexus validi: ambito volatile, mai salvato */
 /* A05 – backup personale (D10): le preferenze Match (Sì/Forse/Non ora) vengono rispecchiate nella chiave di backup di Friends, che entra nel backup generale.
@@ -42,16 +45,18 @@ function SC() { var g = G(); return scopeOf(g.uid, g.pid, true) || newScope(); }
 var KBK = 'marvel-ultimate-timeline-friends3-bk-v1';
 function mirrorBk() {
   try { var g = G(); if (!g.pid || !okKey(g.uid)) return; var o = JSON.parse(lsGet(KBK) || 'null'); if (!isObj(o)) o = { v: 1, th: 'dark', nt: [], ar: [] };
-    var key = g.pid + '~' + g.uid, mp = isObj(o.mp) ? o.mp : {}, s = scopeOf(g.uid, g.pid, false), p = s ? s.pf : {}, m = {}; Object.keys(p).forEach(function (f) { if (/^[0-9]{3}$/.test(f) && p[f] && p[f].v) m[f] = { v: p[f].v, ts: +p[f].ts || 0 }; });
+    o.cu = g.uid; var key = g.pid + '~' + g.uid, mp = isObj(o.mp) ? o.mp : {}, s = scopeOf(g.uid, g.pid, false), p = s ? s.pf : {}, m = {}; Object.keys(p).forEach(function (f) { if (/^[0-9]{3}$/.test(f) && p[f] && p[f].v) m[f] = { v: p[f].v, ts: +p[f].ts || 0 }; });
     if (Object.keys(m).length) mp[key] = m; else delete mp[key]; if (Object.keys(mp).length) o.mp = mp; else delete o.mp; lsSet(KBK, JSON.stringify(o)); } catch (e) {}   /* le chiavi senza `~account` (versioni precedenti) restano intatte */
 }
+function setCu(u) { try { var o = JSON.parse(lsGet(KBK) || 'null'); if (!isObj(o)) { if (!u) return; o = { v: 1, th: 'dark', nt: [], ar: [] }; } if ((o.cu || '') === (u || '')) return; if (u) o.cu = u; else delete o.cu; lsSet(KBK, JSON.stringify(o)); } catch (e) {} }
+function clearCu() { setCu(''); }   /* nessun account riconosciuto: il backup personale non esporta preferenze di nessuno */
 function adoptBk() {   /* solo per il Nexus ATTIVO corrente e per l'account corrente; non sovrascrive mai una scelta locale; un «Sì» ripristinato non va nel cloud da solo.
                           Le voci del backup SENZA account (versioni precedenti) vanno in quarantena: non si attribuiscono a nessuno in automatico. */
   var g = G(); if (!g.pid || !okKey(g.uid) || !g.active || g.blocked) return; var o = null; try { o = JSON.parse(lsGet(KBK) || 'null'); } catch (e) {} if (!isObj(o) || !isObj(o.mp)) return;
   var ch = false, ok = function (f, e) { return /^[0-9]{3}$/.test(f) && isObj(e) && (e.v === 's' || e.v === 'f' || e.v === 'n'); };
   var m = o.mp[g.pid + '~' + g.uid]; if (isObj(m)) { var p = myPrefs(); Object.keys(m).forEach(function (f) { var e = m[f]; if (p[f] || !ok(f, e)) return; p[f] = stamp(e.v === 's' ? { v: 's', ts: +e.ts || 0, rs: 1, why: 'bk' } : { v: e.v, ts: +e.ts || 0 }, g); ch = true; }); }
   var lm = o.mp[g.pid]; if (isObj(lm) && g.pid !== '__proto__') { var Lp = (ST.lg.pf[g.pid] = ST.lg.pf[g.pid] || {}); Object.keys(lm).forEach(function (f) { var e = lm[f]; if (Lp[f] || !ok(f, e)) return; Lp[f] = { v: e.v, ts: +e.ts || 0, bk: 1 }; ch = true; }); }
-  if (ch) lsSet(KS, JSON.stringify(ST));
+  if (ch) persist();
 }
 function G() { return ctx.get(); }
 function now() { return Net.serverNow(); }
@@ -77,6 +82,7 @@ function wantList() { var p = myPrefs(); return Object.keys(p).filter(function (
 function stopWatch() { if (X.W) { X.W.stop(); X.W = null; } if (X.MW) { X.MW.stop(); X.MW = null; } if (X.MI) { try { X.MI(); } catch (e) {} X.MI = null; } clearInterval(X.hb); X.hb = 0; clearInterval(X.rt); X.rt = 0; if (X.rtT) { clearTimeout(X.rtT); X.rtT = 0; } X.rtg = null; X.S = null; X.theirs = {}; X.pid = ''; X.rtv = null; X.mbusy = false; X.busy = false; X.gen = (X.gen | 0) + 1; X.rkMine = null; }
 function ensure() {
   var g = G(); settle(); if (!g.verified || !g.pid || !g.active || g.blocked || !Net.state || !Net.act) { if (X.pid) stopWatch(); return false; }
+  setCu(g.uid);
   if (X.pid === g.pid && X.uid === g.uid && X.partner === g.partner && X.ep === (g.ep || '') && X.W) { var bk = lsGet(KBK) || ''; if (bk !== X.bk) { X.bk = bk; adoptBk(); draw(); } return true; }       /* F4: un backup ripristinato a modulo già caricato (dashboard di Insieme) viene adottato senza ricaricare */
   stopWatch(); X.ep = g.ep || ''; X.pid = g.pid; X.uid = g.uid; X.partner = g.partner; X.bk = lsGet(KBK) || ''; adoptBk();
   var t = tokNow();                                                                                             /* ogni ascoltatore appartiene a QUESTA sessione (account + Nexus + epoca): dopo un cambio non può più scrivere nello stato corrente */
@@ -88,7 +94,7 @@ function ensure() {
   return true;
 }
 /* Nexus non più attivo / bloccato / revocato / uscita: si staccano TUTTI gli ascoltatori e si butta la copia in memoria (le regole nuove negano anche i nuovi accessi) */
-function guard() { var g = G(); settle(); if (X.pid && (!g.verified || g.pid !== X.pid || g.uid !== X.uid || !g.active || g.blocked)) { stopWatch(); X.game = null; X.rtg = null; if (X.host) draw(true); } }
+function guard() { var g = G(); if (!okKey(g.uid)) clearCu(); settle(); if (X.pid && (!g.verified || g.pid !== X.pid || g.uid !== X.uid || !g.active || g.blocked)) { stopWatch(); X.game = null; X.rtg = null; if (X.host) draw(true); } }
 function retryPending() {
   var g = G(); if (!g.pid || !okKey(g.uid)) return; settle(); if (!g.active || g.blocked) return;
   var sc = SC(), k = Object.keys(sc.ps).filter(function (d) { return mineIt(sc.ps[d], g); }); if (!k.length || !Net.online() || X.busy) return;
@@ -141,10 +147,9 @@ function titlePicker(onPick, selected) {
 function matchView() {
   var g = G(), left = [], mine = myPrefs(), S = X.S || {}, theirsAll = X.theirs || {}, evs = Object.keys(S.ev || {}).map(function (k) { return Object.assign({ id: k }, S.ev[k]); });
   var ms = A.matches(mine, theirsAll, evs, now()), due = A.dueReminders(ms, remAll(), now()), pn = g.pname || 'l’altra persona';
-  var nWant = wantList().length, nPend = Object.keys(mq()).filter(function (f) { return mineIt(mq()[f], g); }).length, lgN = Object.keys(legacyOf(g.pid)).length;
+  var nWant = wantList().length, nPend = Object.keys(mq()).filter(function (f) { return mineIt(mq()[f], g); }).length;
   left.push(h('div', { class: 'card acm-info' }, [h('h3', { text: 'Nexus Match' }), h('p', { class: 'small mute', style: 'margin:6px 0 0', text: 'Scegli «Lo voglio vedere» sui titoli che ti interessano. C’è un match solo se lo scegliete entrambi. «Forse» e «Non ora» restano solo su questo dispositivo; una tua scelta positiva non viene mostrata a ' + pn + ' finché non la fa anche lui/lei.' }),
     h('div', { class: 'acm-stat', role: 'group', 'aria-label': 'Riepilogo' }, [h('span', { class: 'chip', text: nWant + (nWant === 1 ? ' titolo voluto' : ' titoli voluti') }), h('span', { class: 'chip ' + (ms.length ? 'ok' : ''), text: ms.length + (ms.length === 1 ? ' match' : ' match') }), nPend ? h('span', { class: 'chip am', text: nPend + ' in attesa di conferma' }) : null])]));
-  if (lgN) left.push(h('div', { class: 'card tone aclg', 'data-legacy': String(lgN) }, [h('b', { text: 'Scelte precedenti su questo dispositivo' }), h('p', { class: 'small mute', style: 'margin:4px 0 8px', text: lgN + (lgN === 1 ? ' scelta salvata' : ' scelte salvate') + ' da una versione precedente non ' + (lgN === 1 ? 'risulta' : 'risultano') + ' legate a un account. Finché non decidi non vengono né usate né inviate.' }), btn('sm', 'Riprendile in questo account', function () { ctx.confirmDlg('Riprendere le scelte precedenti?', 'Potrebbero appartenere a un’altra persona che ha usato questo dispositivo. I «Sì» tornano «da riconfermare»: nulla viene inviato da solo.', 'Riprendi', false).then(function (ok) { if (ok) adoptLegacy(); }); })]));
   if (due.length) left.push(h('div', { class: 'card tone' }, [h('b', { text: 'Da pianificare' }), h('p', { class: 'small mute', style: 'margin:4px 0 8px', text: 'Questi match non hanno ancora una serata da oltre 60 giorni. Nessuna scadenza: è solo un promemoria.' })].concat(due.map(function (m) { return h('div', { class: 'row' }, [film(m.fid), h('span', { class: 'sp' }), btn('p sm', 'Pianifica', function () { newEvening(m.fid); }), btn('g sm', 'Più tardi', function () { remAll()[m.fid] = now(); save(); draw(true); })]); }))));
   var mc = h('div', { class: 'card' }, [h('h3', { text: 'I vostri match' + (ms.length ? ' · ' + ms.length : '') })]);
   if (ms.length) { var grid = h('div', { class: 'acm-grid' }); ms.forEach(function (m) { grid.appendChild(h('div', { class: 'acm-card', 'data-fid': m.fid }, [thumb(m.fid, 'lg'), h('div', { class: 'acm-b' }, [h('b', { text: tname(m.fid) }), CATM[m.fid] && CATM[m.fid].year ? h('span', { class: 'small mute', text: CATM[m.fid].year }) : null, m.evenings ? h('span', { class: 'chip ok', text: m.evenings === 1 ? '1 serata' : m.evenings + ' serate' }) : h('span', { class: 'chip am', text: 'Nessuna serata' }), btn('p sm', 'Alla serata', function () { newEvening(m.fid); })])])); }); mc.appendChild(grid); }
@@ -166,7 +171,7 @@ function remAll() { return SC().rem; }
    Una voce è eseguibile SOLO nel proprio canale (stessa epoca) e a nome del proprio account. Non appena il dispositivo apprende una revoca, un blocco, una chiusura o una rotazione
    dell'epoca (`settle`), le voci della sessione invalidata smettono di essere eseguibili: l'intenzione dell'utente si CONSERVA come scelta locale («da riconfermare»), il punteggio di un duello
    di una sessione chiusa si scarta con un avviso. Voci senza epoca (dati storici) non sono mai eseguibili: stanno in quarantena (`ST.lg`). */
-function mineIt(it, g) { return !!it && typeof it.ep === 'string' && it.ep === (g.ep || ''); }
+function mineIt(it, g) { return !!it && typeof it.ep === 'string' && it.ep === (g.ep || '') && typeof it.u === 'string' && it.u === g.uid; }   /* epoca E account devono coincidere con la sessione corrente */
 function stamp(o, g) { o.ep = g.ep || ''; o.u = g.uid; return o; }
 function tokNow() { var g = G(); return { gen: X.gen | 0, uid: g.uid, pid: g.pid, ep: g.ep || '' }; }
 function same(t) { var g = G(); return !!t && t.gen === (X.gen | 0) && t.uid === g.uid && t.pid === g.pid && t.ep === (g.ep || '') && !!g.active && !g.blocked; }
@@ -225,19 +230,7 @@ function reconcileMine(list) {
     else { p[f].rs = 1; p[f].why = 'nc'; ch = true; } });                               /* «Sì» locale mai confermato: non si riscrive da solo, si chiede di riconfermarlo */
   if (ch) { save(); X.MW && X.MW.setFids(wantList()); draw(); flushMq(); }
 }
-/* Dati storici in quarantena (versioni precedenti, senza account/epoca verificabili): mai usati né inviati; l'utente può riprenderli in QUESTO account con una scelta esplicita. */
-function legacyOf(pid) {
-  var o = {}, a = ST.lg.pf[pid] || {}, b = ST.lg.mq[pid] || {};
-  Object.keys(a).forEach(function (f) { if (isObj(a[f]) && !a[f].ad && (a[f].v === 's' || a[f].v === 'f' || a[f].v === 'n')) o[f] = a[f]; });
-  Object.keys(b).forEach(function (f) { if (isObj(b[f]) && !b[f].ad && (b[f].v === 's' || b[f].v === 'f' || b[f].v === 'n') && !o[f]) o[f] = b[f]; });
-  return o;
-}
-function adoptLegacy() {
-  var g = G(); if (!g.pid || !okKey(g.uid)) return; var p = myPrefs(), o = legacyOf(g.pid), n = 0;
-  Object.keys(o).forEach(function (f) { if (!/^[0-9]{3}$/.test(f)) return; var e = o[f]; if (!p[f]) { p[f] = stamp(e.v === 's' ? { v: 's', ts: +e.ts || 0, rs: 1, why: 'lg' } : { v: e.v, ts: +e.ts || 0 }, g); n++; } });
-  [ST.lg.pf[g.pid], ST.lg.mq[g.pid]].forEach(function (m) { if (isObj(m)) Object.keys(m).forEach(function (f) { if (isObj(m[f])) m[f].ad = 1; }); });   /* restano nell'archivio storico, segnate come riprese: mai cancellate */
-  save(); X.MW && X.MW.setFids(wantList()); ctx.toast(n ? n + (n === 1 ? ' scelta ripresa' : ' scelte riprese') + ': i «Sì» vanno riconfermati.' : 'Nessuna scelta nuova da riprendere.'); draw(true);
-}
+/* Dati storici in quarantena (R-045): le scelte di versioni precedenti senza account/epoca verificabili restano in `ST.lg` e nella copia `…-v1bak`. Non hanno alcuna interfaccia, non si attribuiscono a nessun account, non vengono usate né inviate né esportate. */
 
 /* ---------- Serate ---------- */
 function evViews() { var g = G(), S = X.S || {}; return A.evOrder(Object.keys(S.ev || {}).map(function (k) { return A.evView(Object.assign({ id: k }, S.ev[k]), g.uid, g.partner, now()); }).filter(Boolean)); }

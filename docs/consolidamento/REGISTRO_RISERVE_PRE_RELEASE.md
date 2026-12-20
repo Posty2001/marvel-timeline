@@ -108,3 +108,6 @@ FC-12c presupponeva l'esito; l'asserzione fallita lasciava l'ambiente ripulito (
 | R-044 | Friends / Attività | `settle()` agisce con il modulo Attività attivo: voci di un Nexus chiuso con app chiusa restano sul dispositivo ma non eseguibili; voci di Nexus non correnti non toccate | B | Decisione utente |
 | R-045 | Friends / Attività | Ripresa delle «scelte precedenti» dalla quarantena: gesto + conferma; su dispositivo condiviso potrebbero appartenere ad altri | B | Decisione utente |
 | R-046 | Friends / Collaudo | Regole FC con due account reali e Safari/iPad reali per questo comportamento NON provate (simulatore, regole non applicate) | A | Collaudo C5 |
+
+
+**C5.1 (20/12/2026, build `20261220-1800-c51`, in TEST, sostituisce la C5):** backup per account allineato in tutti i validatori (`pid~uid` + storico), export limitato all'account corrente, R-045 chiusa in TEST (quarantena senza interfaccia), `save()` bloccato se la copia di migrazione fallisce, R-044 accettata provvisoriamente con prova (T8; `mineIt` verifica anche l'account); nuova riserva R-047 (marcatore `cu`). Regole FC, kit c2.4, grafica invariati; R-001 e Consegna C APERTE. Report: `CONSEGNA_C5_REPORT.md` (addendum).

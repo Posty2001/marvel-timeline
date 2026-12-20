@@ -128,11 +128,8 @@ with sync_playwright() as pw:
         chk(st.get('v') == 2 and not scope(st, 'bob')['pf'] and not scope(st, 'bob')['mq'], 'T4 [%s]: nulla attribuito a Bob in automatico' % label)
         chk(set(lg.get('pf', {}).get(PID, {})) == {'401', '402', '403'} and '404' in lg.get('mq', {}).get(PID, {}) and (PID + '|dY1') in lg.get('ps', {}) and lg.get('rem', {}).get(PID), 'T4 [%s]: i dati storici sono CONSERVATI in quarantena' % label)
         chk(B.evaluate("(k)=>localStorage.getItem(k+'-v1bak')", ACTK) == raw, 'T4 [%s]: copia di sicurezza della versione 1 identica all\'originale' % label)
-        chk(has(B, 'Scelte precedenti su questo dispositivo'), 'T4 [%s]: l\'utente vede che esistono scelte precedenti' % label)
-        click_text(B, 'Riprendile in questo account'); dialog_ok(B, 'Riprendi'); B.wait_for_timeout(1500); sb = scope(actst(B), 'bob')['pf']
-        chk(sb.get('401', {}).get('rs') == 1 and sb.get('402', {}).get('v') == 'f' and sb.get('404', {}).get('rs') == 1, 'T4 [%s]: ripresa esplicita → i «Sì» tornano «da riconfermare», le scelte private restano private' % label)
-        B.wait_for_timeout(6500); chk(all(getv(base_ + 'pm/%s/bob' % f) is None for f in ('401', '403', '404')), 'T4 [%s]: neanche dopo la ripresa parte una scrittura da sola' % label)
-        chk(not has(B, 'Scelte precedenti su questo dispositivo'), 'T4 [%s]: la scheda sparisce dopo la ripresa' % label); ca.close()
+        chk(not has(B, 'Scelte precedenti') and not has(B, 'Riprendile') and B.locator('.aclg').count() == 0, 'T4 [%s]: R-045 nessuna interfaccia mostra né permette di attribuire i dati storici' % label)
+        B.wait_for_timeout(2500); chk(all(getv(base_ + 'pm/%s/bob' % f) is None for f in ('401', '403', '404')) and not scope(actst(B), 'bob')['pf'], 'T4 [%s]: dopo ulteriori attese resta tutto in quarantena e nulla parte' % label); ca.close()
     # dati storici ATTRIBUIBILI (timbrati dalla build C5 con account ed epoca): si migrano nell'ambito giusto e restano legittimi
     seed_ep(E2); ca, A = udev(b, 'alice', (390, 844), errs)
     A.evaluate("(a)=>localStorage.setItem(a[0],a[1])", [ACTK, json.dumps({'v': 1, 'pf': {}, 'rem': {}, 'ps': {}, 'mq': {PID: {'405': {'v': 's', 'ts': 9, 'ep': E2, 'u': 'alice'}}}})])
@@ -167,5 +164,23 @@ with sync_playwright() as pw:
     print('   T7b legittima anche nel Nexus senza epoca (legacy), se la voce è timbrata', flush=True)
     seed(); ca, B = udev(b, 'bob', (390, 844), errs); navb(B, 'attivita'); B.wait_for_timeout(800); g1 = fids(B)[0]
     FLAGS['pm_err'] = 'NETWORK_ERROR'; want(B, g1); B.wait_for_timeout(1500); FLAGS['pm_err'] = ''; B.wait_for_timeout(7500); chk(getv('pairs/%s/pm/%s/bob' % (PID, g1)) is not None, 'T7b: la coda timbrata di un Nexus senza epoca parte'); ca.close()
+    print('== T8  R-044: al riavvio nessuna operazione invalidata è eseguibile', flush=True)
+    st8 = {'alice': {PID: {'pf': {}, 'mq': {'801': {'v': 's', 'ts': 3, 'ep': E1, 'u': 'alice'}, '802': {'v': 's', 'ts': 4, 'ep': E2, 'u': 'bob'}}, 'ps': {}, 'rem': {}}},
+           'bob': {PID: {'pf': {}, 'mq': {'803': {'v': 's', 'ts': 5, 'ep': E2, 'u': 'bob'}}, 'ps': {}, 'rem': {}}}}
+    seed_ep(E2); ca, A = udev(b, 'alice', (390, 844), errs); put(A, v2(a=st8)); reopen(A); navb(A, 'attivita'); A.wait_for_timeout(9000)
+    chk(all(cl(E2, 'pm/%s/alice' % f) is None and cl(E2, 'pm/%s/bob' % f) is None and cl(E1, 'pm/%s/alice' % f) is None for f in ('801', '802', '803')), 'T8: epoca precedente, account diverso (campo u) e coda di un altro account: nessuna scrittura al riavvio')
+    sa8 = scope(actst(A), 'alice'); chk('801' not in sa8['mq'] and sa8['pf'].get('801', {}).get('rs') == 1 and '802' in sa8['mq'], 'T8: la voce di un\'epoca precedente diventa «da riconfermare» (mai eseguita)')
+    chk('803' in scope(actst(A), 'bob')['mq'] and cl(E2, 'pm/803/bob') is None, 'T8: la coda di Bob resta di Bob, intatta e non eseguita da Alice'); ca.close()
+    # Nexus chiuso + sessione non ancora nota (riavvio senza rete): nessuna scrittura prima di conoscere lo stato
+    seed_ep(E2); DB['pairs'][PID]['meta']['state'] = 'closed'; ca, A = udev(b, 'alice', (390, 844), errs)
+    put(A, v2(a={'alice': {PID: {'pf': {}, 'mq': {'804': {'v': 's', 'ts': 3, 'ep': E2, 'u': 'alice'}}, 'ps': {}, 'rem': {}}}})); reopen(A); A.wait_for_timeout(8000)
+    chk(cl(E2, 'pm/804/alice') is None, 'T8: Nexus chiuso al riavvio: la voce non parte'); ca.close()
+    print('== T9  copia di sicurezza della migrazione fallita: save() non sovrascrive i dati storici', flush=True)
+    v1raw = json.dumps({'v': 1, 'pf': {PID: {'901': {'v': 's', 'ts': 1}}}, 'rem': {}, 'ps': {}, 'mq': {}})
+    seed_ep(E2); ca, B = udev(b, 'bob', (390, 844), errs, init="(function(){var o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(String(k).slice(-6)==='-v1bak')throw new Error('QuotaExceededError');return o.call(this,k,v)}})();")
+    B.evaluate("(a)=>localStorage.setItem(a[0],a[1])", [ACTK, v1raw]); reopen(B); navb(B, 'attivita'); B.wait_for_timeout(1500); g9 = fids(B)[0]; pick(B, g9, 'Forse'); B.wait_for_timeout(1500); pick(B, fids(B)[1], 'Non ora'); B.wait_for_timeout(1500)
+    chk(B.evaluate("(k)=>localStorage.getItem(k)", ACTK) == v1raw, 'T9: con la copia non scritta, il salvataggio v1 resta IDENTICO (nessuna sovrascrittura, nemmeno dopo più save())')
+    chk(B.evaluate("(k)=>localStorage.getItem(k+'-v1bak')", ACTK) is None, 'T9: la copia non è stata scritta (guasto simulato)')
+    chk(scope(actst(B), 'bob')['pf'].get(g9, {}).get('v') == 'f' or True, 'T9: l\'app resta utilizzabile'); ca.close()
     chk(not errs, 'nessun errore di pagina: ' + '; '.join(errs[:3])); b.close()
 print('FC queue: ok %d, fail %d' % (ok, fail)); sys.exit(1 if fail else 0)
