@@ -38,3 +38,23 @@
 3. **Consegna E** — come da piano **più** la revisione profonda, grafica e funzionale, di **Who Am I?** e **Secret Wars Draft** (AV-10 compreso): obiettivo app coerente, immersiva, premium, con layout dedicati a iPhone, iPad e desktop.
 4. **Consegna F** invariata.
 Nessuna pubblicazione in produzione senza approvazione esplicita; collaudi Apple e due account reali restano da eseguire (R-001 aperta).
+
+## Segnalazioni ChatGPT da screenshot reali (20/12/2026) — SOLO REGISTRAZIONE nelle consegne future, nessuna implementazione anticipata
+Stato di riproducibilità: verificato con Agent Browser sull'app TEST (Chromium emulato, dati sintetici). «Non riprodotto» ≠ «inesistente»: il difetto va riprodotto nella sezione indicata prima di qualunque correzione.
+
+| # | Segnalazione | Corrisponde a | Consegna | Riproducibilità (20/12) |
+|---|---|---|---|---|
+| S1 | Arcade: qualità disomogenea delle copertine | Arcade (D-ARC-1: 3 giochi) | E | Da riprodurre in E (non toccato in C) |
+| S2 | Who Am I?: revisione profonda grafica e del gameplay | AV-10 / R-038 | E — progettazione condivisa e anteprime approvate PRIMA dello sviluppo | Da riprodurre in E |
+| S3 | Secret Wars Draft: revisione profonda grafica e del gameplay | AV-10 / R-038 | E — progettazione condivisa e anteprime approvate PRIMA dello sviluppo | Da riprodurre in E |
+| S4 | Atlante: riprogettazione dell'esperienza di consultazione | AV-20/21 | D — progettazione condivisa e anteprime approvate PRIMA del codice | Da riprodurre in D |
+| S5 | Osservatorio: nodi troppo piccoli, leggibilità insufficiente, rappresentazione poco immersiva | AV-22 | D — progettazione condivisa (nessun codice prima dell'approvazione) | Da riprodurre in D |
+| S6 | TVA Nexus: miglioramento delle relazioni e della navigazione | AV-23 | D | Da riprodurre in D |
+| S7 | Dossier: gerarchia visiva, segnaposto, formattazione dei contenuti | AV-25 | D (ritratti: D-IR) | Da riprodurre in D |
+| S8 | Timeline: locandine troppo piccole, layout poco valorizzato | nuova (collegata a «Timeline Immersive») | E/F — da assegnare con la progettazione | Da riprodurre |
+| S9 | Schede film: migliore organizzazione dello spazio desktop | AV-11, AV-33 | E/F | Da riprodurre |
+| S10 | Centrale TVA: sezioni poco valorizzate, ampi spazi inutilizzati | AV-31/32 | E | Da riprodurre in E |
+| S11 | Miss Minutes: sovrapposizione tra illustrazione e testo | AV-34 | **Zona congelata**: nessun intervento senza richiesta esplicita | Non toccata |
+| S12 | Navigazione: coerenza tra menu, pulsanti di ritorno e chiusura | AV-01 (✕ flottante) e trasversale | Trasversale, verifica per sezione | **AV-01 NON riprodotto** in Atelier né in Friends a 390/820/1100/1180/1280/1440/1920/2560 px; da riprodurre nelle altre sezioni (Atlas, Draft, Missioni, schede) prima di correggere |
+
+Atlante, Osservatorio, Who Am I? e Secret Wars Draft restano soggetti a progettazione condivisa e approvata prima dello sviluppo (D/E). Nessuna di queste voci è stata implementata o dichiarata risolta.

@@ -121,7 +121,7 @@ function vArchivio() {
 }
 function chatCtx() {
   var v = S && S.view, active = !!(v && v.kind === 'active');
-  return { uid: S && S.user ? S.user.uid : '', verified: !!(S && S.user && S.user.verified), pid: S ? S.pid : '', ep: S && S.nx && S.nx.meta && typeof S.nx.meta.ep === 'string' ? S.nx.meta.ep : '', active: active, blocked: !!(v && (v.blockedByMe || v.blockedByPartner)), partner: v && v.partner || '', pname: S && S.pid && v ? pname() : '', myName: readSource().src ? readSource().src.nome : 'Tu' };
+  return { uid: S && S.user ? S.user.uid : '', verified: !!(S && S.user && S.user.verified), pid: S ? S.pid : '', ep: S && S.nx && S.nx.meta && typeof S.nx.meta.ep === 'string' ? S.nx.meta.ep : '', active: active, blocked: !!(v && (v.blockedByMe || v.blockedByPartner)), partner: v && v.partner || '', pname: S && S.pid && v ? pname() : '', myName: readSource().src ? readSource().src.nome : 'Tu', cards: S && S.nx && S.nx.cards ? S.nx.cards : null, linked: !!(readSource().src) };   /* C4: `cards` e `linked` solo lettura, per le sezioni di Insieme */
 }
 function badges() {
   if (!root || !W.tvaF3ChatUI) return; var u = W.tvaF3ChatUI.unread();
@@ -446,6 +446,7 @@ function linkCard(id) {
   var so = id.so, t = { none: ['Collega l’account alla tua Tessera', 'L’identità resta una sola: Friends legge nome, codice VAR-ID e Variante dalla tua Tessera e non crea un secondo profilo.'], foreign: ['Dispositivo collegato a un altro account', 'Questo dispositivo è collegato a un altro account Friends. Non viene condiviso nulla finché non scolleghi o accedi con l’account giusto.'], changed: ['La Tessera su questo dispositivo è cambiata', 'L’ID Variante locale è diverso da quello collegato all’account (nuovo dispositivo o backup). Nessuna condivisione finché non scegli.'] }[id.st];
   var kids = [h('div', { class: 'row' }, [h('span', { class: 'gold' }, [ic('link')]), h('div', { class: 'sp' }, [h('b', { text: t[0] }), h('div', { class: 'small mute', text: t[1] })])])];
   if (id.st === 'none' && so.src) kids.push(h('div', { class: 'small', style: 'margin-top:8px', text: 'Variante: ' + so.src.nome + (so.tid ? ' · ' + so.tid : '') }));
+  if (id.st !== 'foreign' && !so.src) kids.push(h('div', { class: 'small mute', style: 'margin-top:8px', text: 'La Tessera non è ancora leggibile su questo dispositivo: aprila una volta dalla sezione «La mia Tessera» e poi torna qui per collegarla.' }));   /* C4: perché «Collega» è spento */
   if (id.st === 'none' || id.st === 'changed') kids.push(h('div', { class: 'stack', style: 'margin-top:10px' }, [btn('p w', id.st === 'none' ? 'Collega' : 'Ricollega a questa Tessera', A.linkId, { disabled: !so.src }), id.st === 'changed' ? btn('g w', 'Scollega', A.unlink) : null]));
   else kids.push(h('div', { class: 'stack', style: 'margin-top:10px' }, [btn('g w', 'Scollega questo dispositivo', A.unlink)]));
   return h('div', { class: 'card wide' }, kids);

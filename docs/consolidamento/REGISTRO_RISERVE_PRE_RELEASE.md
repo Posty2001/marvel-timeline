@@ -91,3 +91,6 @@ FC-12c presupponeva l'esito; l'asserzione fallita lasciava l'ambiente ripulito (
 | R-037 | Audit visivo c3 | Criticità visive AV-01…AV-34 (doppia chiusura/«✕» sovrapposto, layout desktop vuoti, navigazione duplicata, Atlas/Osservatorio, Draft) registrate da immagini; elenco ChatGPT da fondere | A | C (Friends/Atelier) → D → E |
 | R-038 | Consegna E | Revisione profonda di Who Am I? e Secret Wars Draft (grafica + funzionale, layout dedicati) aggiunta alla Consegna E | A | E |
 | R-039 | Consegna D | Progettazione condivisa con ChatGPT e approvazione delle anteprime di Atlante e Mappa PRIMA del codice | A | D (CP4) |
+
+| R-040 | Audit ChatGPT 20/12 | Segnalazioni S1–S12 da screenshot reali (copertine Arcade, Who Am I?, Draft, Atlante, Osservatorio, Nexus, Dossier, Timeline, schede film, Centrale TVA, Miss Minutes, coerenza di navigazione) registrate in `AUDIT_VISIVO_C3.md`; nessuna implementata; riproducibilità da verificare per sezione | A | D/E/F |
+| R-041 | AV-01 | «✕» flottante NON riprodotto in Atelier/Friends (8 larghezze, emulato): resta aperta fino alla riproduzione nelle altre sezioni | A | trasversale |

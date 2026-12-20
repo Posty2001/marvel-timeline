@@ -120,3 +120,6 @@ Solo due accessi rapidi in alto, affiancati, subito sotto l'intestazione dell'ag
 
 
 **Audit visivo build c3 (19/12/2026) — SOLO REGISTRAZIONE:** `docs/consolidamento/AUDIT_VISIVO_C3.md` (16 schermate desktop; l'elenco testuale di ChatGPT NON ricevuto, da fondere quando arriva; causa del «✕» flottante AV-01 non accertata). **Ordine confermato:** Consegna C (completare prima Friends e Atelier) → D (Atlante/Mappa: progettazione condivisa con ChatGPT e anteprime APPROVATE prima di qualunque codice) → E (piano esistente **+ revisione profonda grafica e funzionale di Who Am I? e Secret Wars Draft**; obiettivo app coerente, immersiva, premium, layout dedicati iPhone/iPad/desktop) → F. Regole FC congelate, requisiti storici/riserve/microfasi conservati, nessuna pubblicazione in produzione senza approvazione; nessun codice, build o deploy in questo passaggio; non dichiarare «completata».
+
+### 20/12/2026 — Segnalazioni ChatGPT S1–S12 (registrate, non implementate)
+Arcade (copertine), Who Am I?, Secret Wars Draft, Atlante, Osservatorio, TVA Nexus, Dossier, Timeline (locandine), Schede film (desktop), Centrale TVA, Miss Minutes (congelata), coerenza di navigazione. Tabella con destinazioni e riproducibilità in `docs/consolidamento/AUDIT_VISIVO_C3.md`. D ed E: progettazione condivisa e anteprime approvate prima dello sviluppo.

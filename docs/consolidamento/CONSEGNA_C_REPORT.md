@@ -48,3 +48,6 @@ Invito → chat → revoca → riattivazione: sull'altro dispositivo, con la cha
 
 
 **Audit visivo build c3 (19/12/2026) — SOLO REGISTRAZIONE:** `docs/consolidamento/AUDIT_VISIVO_C3.md` (16 schermate desktop; l'elenco testuale di ChatGPT NON ricevuto, da fondere quando arriva; causa del «✕» flottante AV-01 non accertata). **Ordine confermato:** Consegna C (completare prima Friends e Atelier) → D (Atlante/Mappa: progettazione condivisa con ChatGPT e anteprime APPROVATE prima di qualunque codice) → E (piano esistente **+ revisione profonda grafica e funzionale di Who Am I? e Secret Wars Draft**; obiettivo app coerente, immersiva, premium, layout dedicati iPhone/iPad/desktop) → F. Regole FC congelate, requisiti storici/riserve/microfasi conservati, nessuna pubblicazione in produzione senza approvazione; nessun codice, build o deploy in questo passaggio; non dichiarare «completata».
+
+## Aggiornamento 20/12/2026 — C4 (build `20261220-0100-c4`)
+Completati in TEST gli elementi che c3 dichiarava non implementati (sezioni di Insieme, locandine nel Match Film, tessere-categoria dell'Atelier). Dettaglio, verifiche e limiti: `docs/consolidamento/CONSEGNA_C4_REPORT.md`. Consegna C NON completata (R-001, collaudo Apple, due account reali).

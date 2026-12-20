@@ -187,3 +187,57 @@ html:not(#f3a):not(#f3b) #f3Root .hero2{padding:14px}
   html:not(#f3a):not(#f3b) #f3Root .hero2 .pm .btn{font-size:.72rem;padding:4px 6px;white-space:normal;line-height:1.15;min-height:44px}
   html:not(#f3a):not(#f3b) #f3Root .hero2 .pm .btn svg{display:none}
 }
+
+/* ===== C4 (20/12/2026): locandine nel Match Film, sezioni di Insieme, layout a due colonne. Additivo; solo token esistenti. ===== */
+html:not(#f3a):not(#f3b) #f3Root .acf.wp{display:flex;align-items:center;gap:10px;min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .acf .acft{min-width:0;flex:1 1 auto}
+html:not(#f3a):not(#f3b) #f3Root .acth{--ph:30;position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:51px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,hsl(var(--ph) 32% 22%),hsl(calc(var(--ph) + 40) 30% 11%));color:var(--gold2)}
+html:not(#f3a):not(#f3b) #f3Root .acth.sm{width:30px;height:45px}
+html:not(#f3a):not(#f3b) #f3Root .acth.lg{width:78px;height:117px;border-radius:9px}
+html:not(#f3a):not(#f3b) #f3Root .acth-i{font:600 1rem/1 Spectral,Georgia,serif;opacity:.85}
+html:not(#f3a):not(#f3b) #f3Root .acth.lg .acth-i{font-size:1.8rem}
+html:not(#f3a):not(#f3b) #f3Root .acth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+html:not(#f3a):not(#f3b) #f3Root .acth.has-pic img{opacity:1}
+html:not(#f3a):not(#f3b) #f3Root .acth.has-pic .acth-i{opacity:0}
+html:not(#f3a):not(#f3b) #f3Root .acm{display:grid;grid-column:1/-1;width:100%;justify-self:stretch;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .acm-l,html:not(#f3a):not(#f3b) #f3Root .acm-r{display:grid;gap:12px;align-content:start;min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .acm-stat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+html:not(#f3a):not(#f3b) #f3Root .acm-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:8px}
+html:not(#f3a):not(#f3b) #f3Root .acm-card{display:flex;gap:12px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--s1,transparent)}
+html:not(#f3a):not(#f3b) #f3Root .acm-b{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .acm-b b{overflow-wrap:anywhere}
+html:not(#f3a):not(#f3b) #f3Root .acm-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 8px;color:var(--gold2)}
+html:not(#f3a):not(#f3b) #f3Root .acm-empty svg{width:28px;height:28px}
+html:not(#f3a):not(#f3b) #f3Root .acr-m{border-left:3px solid transparent;padding-left:8px}
+html:not(#f3a):not(#f3b) #f3Root .acr-m.want{border-left-color:var(--gold)}
+html:not(#f3a):not(#f3b) #f3Root .acm-mini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px;margin-top:8px;border:1px solid var(--line);border-radius:12px;min-height:56px;background:transparent;color:inherit}
+html:not(#f3a):not(#f3b) #f3Root .acm-mini .sp{display:flex;flex-direction:column;min-width:0}
+html:not(#f3a):not(#f3b) #f3Root .cgrid{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+html:not(#f3a):not(#f3b) #f3Root .ccol{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;text-align:left;min-height:44px}
+html:not(#f3a):not(#f3b) #f3Root .cthumbs{display:flex;gap:4px;margin-bottom:4px}
+html:not(#f3a):not(#f3b) #f3Root .afbig{font:600 1.7rem/1 Spectral,Georgia,serif;color:var(--gold2)}
+html:not(#f3a):not(#f3b) #f3Root .cfrow{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-top:1px solid var(--line)}
+html:not(#f3a):not(#f3b) #f3Root .cfrow:first-of-type{border-top:0}
+html:not(#f3a):not(#f3b) #f3Root .cfwho{overflow-wrap:anywhere}
+html:not(#f3a):not(#f3b) #f3Root .cfchips{display:flex;flex-wrap:wrap;gap:5px}
+html:not(#f3a):not(#f3b) #f3Root .dgrid2{margin-top:12px;align-items:start}
+@media (min-width:768px){
+  html:not(#f3a):not(#f3b) #f3Root .acm-card{flex-direction:column}
+  html:not(#f3a):not(#f3b) #f3Root .acm-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  html:not(#f3a):not(#f3b) #f3Root .acth.lg{width:100%;height:auto;aspect-ratio:2/3}
+}
+@media (min-width:1100px){
+  html:not(#f3a):not(#f3b) #f3Root .acm{grid-template-columns:minmax(300px,380px) minmax(0,1fr);align-items:start}
+  html:not(#f3a):not(#f3b) #f3Root .acm-titles .acr-m{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+  html:not(#f3a):not(#f3b) #f3Root .acm-titles .acr-m .acopt{flex-wrap:nowrap;flex:0 0 auto}
+  html:not(#f3a):not(#f3b) #f3Root .dgrid2{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html:not(#f3a):not(#f3b) #f3Root .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html:not(#f3a):not(#f3b) #f3Root .accols{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start;min-width:0}
+@media (min-width:900px){
+  html:not(#f3a):not(#f3b) #f3Root .acthost>.achead,html:not(#f3a):not(#f3b) #f3Root .acthost>.accols{grid-column:1/-1}
+  html:not(#f3a):not(#f3b) #f3Root .accols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1500px){ html:not(#f3a):not(#f3b) #f3Root .accols{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* C4: la barra di sezione resta leggibile quando il contenuto le scorre sotto (niente bordi che traspaiono) */
+html:not(#f3a):not(#f3b) #f3Root .nav{background:var(--bg2)}

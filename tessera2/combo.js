@@ -46,8 +46,31 @@
     '  #t2Aside .t2-badge-on { top: .55rem; right: .55rem; background: var(--t2-bg); }',
     '  .t2-body[data-sec="atelier"] .t2-cats { flex-wrap: wrap; overflow: visible; }',
     '  .t2-body[data-sec="atelier"] .t2-cat { flex: 0 1 auto; }',
+    '  /* C4: categorie come tessere con icona (solo ≥1180×600, come le anteprime rev.3) */',
+    '  .t2-body[data-sec="atelier"] .t2-cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }',
+    '  .t2-body[data-sec="atelier"] .t2-cat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 78px; padding: .55rem .4rem; border-radius: 14px; font-size: .8rem; line-height: 1.15; text-align: center; white-space: normal; }',
+    '  .t2-body[data-sec="atelier"] .t2-cat .t2-ci { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 9px; background: rgba(255,255,255,.05); color: var(--t2-gold); }',
+    '  .t2-body[data-sec="atelier"] .t2-cat .t2-ci svg { width: 18px; height: 18px; display: block; }',
+    '  .t2-body[data-sec="atelier"] .t2-cat.on .t2-ci { background: rgba(26,18,8,.14); color: #1a1208; }',
+    '  .t2-body[data-sec="atelier"] .t2-cat[data-k="combo"] { display: none; }',
     '}'
   ].join('\n');
+  /* C4: icone originali (tratto, 24×24) delle categorie dell'Atelier; costruite con createElementNS, mai HTML da stringhe */
+  var CAT_IC = { Avatar: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-7 8-7s8 2.6 8 7', Stile: 'M4 20l9-9M13 11l3-7 4 4-7 3M4 20l2-5 3 3z', Titoli: 'M5 6h14M12 6v13M9 19h6', Cornici: 'M4 4h16v16H4zM8 8h8v8H8z', Temi: 'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2 0-2.5 1.5-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5zM8 11h.01M12 8h.01M16 11h.01', Effetti: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z', Sfondi: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 9h.01', Copie: 'M8 8h12v12H8zM4 16V4h12' };
+  function tiles() {
+    Array.prototype.forEach.call(document.querySelectorAll('#t2Cats .t2-cat'), function (b) {
+      if (b.querySelector('.t2-ci')) return; var d = CAT_IC[b.textContent]; if (!d) return;
+      var NS = 'http://www.w3.org/2000/svg', sp = document.createElement('span'), sv = document.createElementNS(NS, 'svg'), pa = document.createElementNS(NS, 'path'), tx = document.createElement('span');
+      sp.className = 't2-ci'; sp.setAttribute('aria-hidden', 'true'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('fill', 'none'); sv.setAttribute('stroke', 'currentColor'); sv.setAttribute('stroke-width', '1.7'); sv.setAttribute('stroke-linecap', 'round'); sv.setAttribute('stroke-linejoin', 'round'); sv.setAttribute('focusable', 'false');
+      pa.setAttribute('d', d); sv.appendChild(pa); sp.appendChild(sv); tx.textContent = b.textContent; b.textContent = ''; b.appendChild(sp); b.appendChild(tx);
+    });
+  }
+  var mo = null;
+  function watchTiles(on) {
+    if (!on) { if (mo) { mo.disconnect(); mo = null; } return; }
+    tiles(); var bd = document.getElementById('t2Body'); if (!bd || mo || !W.MutationObserver) return;
+    mo = new W.MutationObserver(function () { if (!document.getElementById('t2Body')) { watchTiles(false); return; } tiles(); }); mo.observe(bd, { childList: true, subtree: true });
+  }
   function ensureCss() { if (document.getElementById('t2-c2-css')) return; var st = document.createElement('style'); st.id = 't2-c2-css'; st.textContent = CSS; document.head.appendChild(st); }
    /* last: livelli prima dell'ultima applicazione (solo in memoria: «Ripristina») */
   function summary(L) {
@@ -110,8 +133,8 @@
   function side(on, stage, body, x) {
     lastX = x; if (!mqL) { try { var mq = W.matchMedia('(min-width:1180px) and (min-height:600px)'); mqL = function () { if (document.getElementById('t2Body') && document.getElementById('t2Body').getAttribute('data-sec') === 'atelier' && lastX) lastX.rerender(); }; if (mq.addEventListener) mq.addEventListener('change', mqL); } catch (e) {} }
     var lay = document.getElementById('t2Lay'), as = document.getElementById('t2Aside');
-    if (!on || !wide() || !C || !S || !stage || !body) { if (lay) lay.remove(); if (as) as.remove(); return; }
-    ensureCss(); S.reconcile();
+    if (!on || !wide() || !C || !S || !stage || !body) { if (lay) lay.remove(); if (as) as.remove(); watchTiles(false); return; }
+    ensureCss(); S.reconcile(); watchTiles(true);
     Array.prototype.forEach.call(document.querySelectorAll('.t2-cat'), function (b) { if (b.textContent === 'Combinazioni') { b.setAttribute('data-k', 'combo'); if (b.classList.contains('on')) { x.go('avatar'); } } });   /* in 3 colonne le combinazioni stanno a destra: la scheda omonima non serve */
     if (!lay) { lay = document.createElement('div'); lay.id = 't2Lay'; stage.appendChild(lay); } lay.textContent = '';
     if (!as) { as = document.createElement('aside'); as.id = 't2Aside'; as.setAttribute('aria-label', 'Combinazioni e compatibilità'); body.appendChild(as); } as.textContent = '';

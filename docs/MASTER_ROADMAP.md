@@ -803,3 +803,6 @@ Solo due accessi rapidi in alto, affiancati, subito sotto l'intestazione dell'ag
 
 
 **Audit visivo build c3 (19/12/2026) — SOLO REGISTRAZIONE:** `docs/consolidamento/AUDIT_VISIVO_C3.md` (16 schermate desktop; l'elenco testuale di ChatGPT NON ricevuto, da fondere quando arriva; causa del «✕» flottante AV-01 non accertata). **Ordine confermato:** Consegna C (completare prima Friends e Atelier) → D (Atlante/Mappa: progettazione condivisa con ChatGPT e anteprime APPROVATE prima di qualunque codice) → E (piano esistente **+ revisione profonda grafica e funzionale di Who Am I? e Secret Wars Draft**; obiettivo app coerente, immersiva, premium, layout dedicati iPhone/iPad/desktop) → F. Regole FC congelate, requisiti storici/riserve/microfasi conservati, nessuna pubblicazione in produzione senza approvazione; nessun codice, build o deploy in questo passaggio; non dichiarare «completata».
+
+### Storico — Agent Skills v3 (20/12/2026, commit `692047f`)
+Installate in `.claude/skills/` (solo strumenti, fuori dal pacchetto Netlify): caveman, agent-browser (stub), find-skills, canvas-design, hallmark; verificate frontend-design e web-design-guidelines. Protocollo d'uso in CLAUDE.md e report `docs/AGENT_SKILLS_V3_REPORT.md`; approvato da ChatGPT (20/12). Nessuna modifica ad app, regole Firebase, kit FC, budget; la struttura della roadmap non è stata alterata.

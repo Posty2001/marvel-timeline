@@ -25,3 +25,6 @@ Solo strumenti dell'agente. Nessuna modifica a codice applicativo, build (`20261
 
 ## Protocollo
 Vedi CLAUDE.md, paragrafo «Agent Skills v3». Flusso grafico per le prossime consegne: roadmap → TVA Design System → (Canvas Design per anteprime approvate) → (Frontend Design per realizzare) → Hallmark solo se superficie nuova → Web Design Guidelines + Agent Browser per audit e screenshot prima/dopo su iPhone, iPad, desktop, widescreen × chiaro/scuro/automatico → rubrica a 10 criteri → approvazione dell'utente.
+
+## Storico
+- 20/12/2026 — commit `692047f` (installazione); protocollo approvato da ChatGPT; riga di storico aggiunta in `docs/MASTER_ROADMAP.md` senza altre modifiche alla roadmap.
