@@ -2,7 +2,7 @@
  "attribution": {
   "tmdb": true
  },
- "content_hash": "b4d0733d81b0f3cd",
+ "content_hash": "75c6eb39d0c3e2fd",
  "counts": {
   "by_category": {
    "animazione": 1,
@@ -12,7 +12,7 @@
   },
   "calendar": 6,
   "confirmed": 0,
-  "excluded": 7,
+  "excluded": 8,
   "in_timeline": 3,
   "not_in_timeline": 3,
   "provisional": 5,
@@ -27,7 +27,7 @@
   },
   "undated_candidates": 2
  },
- "generated_at": "2026-12-19T10:50:50+00:00",
+ "generated_at": "2026-12-21T13:07:48+00:00",
  "notes": [
   "Confermato = fonte ufficiale verificabile; altrimenti provvisorio.",
   "Indiscrezioni escluse in 1.0."
@@ -45,7 +45,7 @@
   "tmdb": {
    "count": 6,
    "errors": [],
-   "requests": 47,
+   "requests": 48,
    "status": "ok"
   },
   "youtube": {
