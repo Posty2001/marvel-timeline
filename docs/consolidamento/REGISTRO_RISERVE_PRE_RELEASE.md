@@ -118,3 +118,5 @@ Avatar/emblemi reali della Tessera in Friends (avatar ≠ emblema, foto locale m
 
 ### Consegna D (21/12/2026, build `20261221-2300-d1`): IN TEST, NON completata
 Riserve R-D1 (2.171 distribuiti vs registro 2.174: differenza non riconciliabile dai soli dati), R-D2/R-D3 (Nexus/Osservatorio piccoli su schermi stretti, da collaudare su iPhone reale), R-D4 (etichette a70 nelle viste non ridisegnate), R-D5 («Storia editoriale» non è un blocco autonomo senza toccare `a3.js`), R-D6 (resolver non ancora collegato ad Atelier/Friends/Miss Minutes/Arcade), R-D7 (Safari/iPad reali, tema chiaro). Preesistenti: `a41_test` lazy A4 e `a43_test` colori catalogo/mappa falliscono già a `01f4c92`. R-001 APERTA.
+
+- 21/12/2026 — Consegna D D1.1 (build 20261221-2359-d11, IN TEST, non completata): correttiva grafica dopo D1; riserve nuove R-D8 (Apple reale), R-D9 (locandine TMDB non osservabili), R-D10 (etichetta centro Nexus sulle linee). Vedi CONSEGNA_D11_REPORT.md.

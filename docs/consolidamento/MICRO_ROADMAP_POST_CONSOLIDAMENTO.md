@@ -135,3 +135,5 @@ Arcade (copertine), Who Am I?, Secret Wars Draft, Atlante, Osservatorio, TVA Nex
 
 ### C5.2 (21/12/2026, build `20261221-0200-c52`): IN TEST, in attesa di collaudo e approvazione; Consegna C NON completata; R-001 APERTA
 Avatar/emblemi reali della Tessera in Friends (avatar ≠ emblema, foto locale mai condivisa), testate iPhone e barra sezioni opaca agganciata alla testata, spiegazione di «Collega», Atelier: tessere con icona da 768 px (causa: soglia ≥1180×600 con desktop scalati), R-047 risolta con la sessione Friends verificata invece del marcatore `cu`. Regole FC/kit c2.4/baseline invariati; nessuna pubblicazione. Collaudo reale parziale riferito dall'utente (OK i flussi elencati; sicurezza non eseguita, non dichiarata superata). Report `docs/consolidamento/CONSEGNA_C52_REPORT.md`.
+
+- 21/12/2026 — Consegna D D1.1 (build 20261221-2359-d11, IN TEST, non completata): correttiva grafica dopo D1; riserve nuove R-D8 (Apple reale), R-D9 (locandine TMDB non osservabili), R-D10 (etichetta centro Nexus sulle linee). Vedi CONSEGNA_D11_REPORT.md.

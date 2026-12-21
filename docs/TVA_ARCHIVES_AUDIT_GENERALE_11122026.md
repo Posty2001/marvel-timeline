@@ -406,3 +406,5 @@ C4 (Friends/Atelier, build `20261220-0100-c4`) in TEST; segnalazioni ChatGPT S1�
 Avatar/emblemi reali della Tessera in Friends (avatar ≠ emblema, foto locale mai condivisa), testate iPhone e barra sezioni opaca agganciata alla testata, spiegazione di «Collega», Atelier: tessere con icona da 768 px (causa: soglia ≥1180×600 con desktop scalati), R-047 risolta con la sessione Friends verificata invece del marcatore `cu`. Regole FC/kit c2.4/baseline invariati; nessuna pubblicazione. Collaudo reale parziale riferito dall'utente (OK i flussi elencati; sicurezza non eseguita, non dichiarata superata). Report `docs/consolidamento/CONSEGNA_C52_REPORT.md`.
 
 - 21/12/2026 — Consegna D in TEST (build `20261221-2300-d1`): conteggi mappa riconciliati (79 nodi/19 luoghi/77 dedup QID); residuo 2.171 vs registro aperto (R-D1).
+
+- 21/12/2026 — Consegna D D1.1 (build 20261221-2359-d11, IN TEST, non completata): correttiva grafica dopo D1; riserve nuove R-D8 (Apple reale), R-D9 (locandine TMDB non osservabili), R-D10 (etichetta centro Nexus sulle linee). Vedi CONSEGNA_D11_REPORT.md.
