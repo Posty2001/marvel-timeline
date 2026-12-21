@@ -1,0 +1,117 @@
+{
+ "nota": "Solo metadati. Nessuna immagine nel repository; stati 3-4 solo su scelta dell'utente.",
+ "asset": [
+  {
+   "id": "id-peter-parker-mcu",
+   "tipo": "portrait",
+   "nome": "Peter Parker (MCU)",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "id-iron-man",
+   "tipo": "portrait",
+   "nome": "Tony Stark/Iron Man",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "id-peter-parker-raimi",
+   "tipo": "portrait",
+   "nome": "Peter Parker (Raimi-Verse)",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "id-stephen-strange",
+   "tipo": "portrait",
+   "nome": "Stephen Strange/Doctor Strange",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "uni-earth-199999-mcu",
+   "tipo": "universe",
+   "nome": "Earth-199999 — MCU",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "uni-earth-96283-raimi-verse",
+   "tipo": "universe",
+   "nome": "Earth-96283 — Raimi-Verse",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "art-gemma-del-tempo",
+   "tipo": "artifact",
+   "nome": "Gemma del Tempo",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "art-darkhold",
+   "tipo": "artifact",
+   "nome": "Darkhold",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "art-dieci-anelli",
+   "tipo": "artifact",
+   "nome": "Dieci Anelli",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "org-avengers",
+   "tipo": "org",
+   "nome": "Avengers",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "org-hydra",
+   "tipo": "org",
+   "nome": "HYDRA",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "luo-kamar-taj",
+   "tipo": "place",
+   "nome": "Kamar-Taj",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "luo-avengers-tower",
+   "tipo": "place",
+   "nome": "Avengers Tower",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  },
+  {
+   "id": "evt-il-blip",
+   "tipo": "event",
+   "nome": "Il Blip",
+   "nel_catalogo_dati": true,
+   "stato_visivo": "1 monogramma / 2 emblema originale",
+   "immagine": "nessuna (ritratti privati, nessun asset scaricato)"
+  }
+ ]
+}
