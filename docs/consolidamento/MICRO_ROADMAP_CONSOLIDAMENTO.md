@@ -96,3 +96,5 @@ Avatar/emblemi reali della Tessera in Friends (avatar ≠ emblema, foto locale m
 - 21/12/2026 — Consegna D: solo progettazione (anteprime + filosofia visiva in `docs/consolidamento/consegna-d/`, progetto `CONSEGNA_D_PROGETTO.md`), in attesa di approvazione; nessun codice/build/deploy.
 
 - 21/12/2026 — Consegna D rev.2: solo progettazione (due direzioni, 10 schermate + sistema asset, pilota 14 asset), in attesa di approvazione; nessun codice.
+
+**Consegna D rev.3 (21/12/2026): direzione artistica IBRIDA approvata dall'utente con correzioni; SOLO PROGETTAZIONE + PIANO, in attesa di approvazione finale; nessun codice runtime, build o deploy.** Anteprime mirate in `docs/consolidamento/consegna-d3/` (7 schermate, 23 catture WebP, 0 overflow; Chromium emulato), piano `docs/consolidamento/CONSEGNA_D_PIANO_IMPLEMENTAZIONE.md` (asset trasversale con vincolo: Atelier/Friends/Miss Minutes/Arcade solo con autorizzazione, incongruenze dati solo segnalate). Atlas a70 congelato, FC intatto, E/F non anticipate, R-001 aperta; non dichiarare «completata».
