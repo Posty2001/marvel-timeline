@@ -32,7 +32,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for name, w, h, mob in [('iPhone', 390, 844, True), ('iPad-vert', 820, 1180, False), ('Desktop', 1440, 900, False), ('Wide', 2560, 1440, False)]:
         c, pg = boot(b, w, h, mob); open_atlas(pg)
-        ok(name + ' · Home D presente', pg.evaluate("()=>!!document.querySelector('.d-hero')&&document.querySelectorAll('.d-portal').length===5&&document.querySelectorAll('.d-arch').length>=8"))
+        ok(name + ' · Home D presente', pg.evaluate("()=>!!document.querySelector('.d-hero')&&document.querySelectorAll('.d-portal').length===3&&document.querySelectorAll('.d-arch').length>=6&&!!document.querySelector('.d-car')"))
         ok(name + ' · Home: etichetta «nodi della mappa» (non universi)', pg.evaluate("()=>/nodi della mappa/.test(document.querySelector('.d-stats').textContent)&&!/universi\\b/.test(document.querySelector('.d-stats').textContent)"))
         ok(name + ' · Home senza overflow', pg.evaluate(OVF))
         nav(pg, "{v:'mv'}"); 
@@ -47,7 +47,7 @@ with sync_playwright() as p:
             pg.fill('.d-bar input', 'Peter'); pg.wait_for_timeout(500); hit = pg.evaluate("()=>document.querySelectorAll('.d-sph:not(.d-dim)').length"); ok('Osservatorio: ricerca evidenzia universi (non tutti)', 0 < hit < 79, hit)
             ok('Osservatorio: selezione apre ispettore con dossier', pg.evaluate("()=>/Apri il dossier/.test(document.querySelector('.d-insp').textContent)"))
             pg.fill('.d-bar input', '')
-            pg.click('.d-filters .d-chip:nth-child(5)'); pg.wait_for_timeout(200); ok('Osservatorio: filtro classe nasconde nodi', pg.evaluate("()=>[...document.querySelectorAll('.d-sph')].filter(g=>g.style.display==='none').length")==34)
+            pg.click('.d-fb'); pg.click('.d-filters .d-chip:nth-child(5)'); pg.wait_for_timeout(200); ok('Osservatorio: filtro classe nasconde nodi', pg.evaluate("()=>[...document.querySelectorAll('.d-sph')].filter(g=>g.style.display==='none').length")==34)
         nav(pg, "{v:'nx'}", 3000)
         nn = pg.evaluate("()=>document.querySelectorAll('.d-node').length"); ok(name + ' · Nexus: nodi presenti', nn >= 3, nn)
         ok(name + ' · Nexus senza overflow', pg.evaluate(OVF))
@@ -56,7 +56,7 @@ with sync_playwright() as p:
             pg.evaluate("()=>document.querySelector('.d-node:not(.ctr)').click()"); pg.wait_for_timeout(500)
             ok('Nexus: selezione mostra relazione con verifica', pg.evaluate("()=>/(Da verificare|Guida classica|Fonte consultata)/.test(document.querySelector('.d-insp').textContent)"))
             ok('Nexus: nessuna co-apparizione tra le relazioni', pg.evaluate("()=>!/co-appariz/i.test([...document.querySelectorAll('.d-rel')].map(x=>x.textContent).join(' '))"))
-            pg.evaluate("()=>document.querySelector('.d-bar .d-chip').click()"); pg.wait_for_timeout(700); ok('Nexus: toggle editoriali', pg.evaluate("()=>document.querySelector('.d-bar .d-chip').getAttribute('aria-pressed')==='true'"))
+            pg.click('.d-fb'); pg.evaluate("()=>document.querySelector('.d-fpanel .d-chip, .d-bar .d-chip').click()"); pg.wait_for_timeout(700); ok('Nexus: toggle editoriali', pg.evaluate("()=>document.querySelector('.d-fpanel .d-chip, .d-bar .d-chip').getAttribute('aria-pressed')==='true'"))
         nav(pg, "{v:'cls'}")
         tot = pg.evaluate("()=>[...document.querySelectorAll('.d-tab')[0].querySelectorAll('td.n')].map(x=>+x.textContent)"); ok(name + ' · Guida: classi + totale', len(tot) == 7 and sum(tot[:6]) == tot[6] == 79, tot)
         ok(name + ' · Guida senza overflow', pg.evaluate(OVF))

@@ -15,7 +15,7 @@ s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.clos
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', port), functools.partial(Q, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = 'http://127.0.0.1:%d/index.html' % port
 DEV = {'iphone320': (320, 640, True), 'iphone': (390, 844, True), 'iphone430': (430, 932, True), 'ipadv': (820, 1180, True), 'ipadh': (1180, 820, True), 'desktop': (1440, 900, False), 'wide': (2560, 1440, False)}
-SC = {'home': ("{v:'home'}", True), 'osservatorio': ("{v:'mv'}", False), 'nexus': ("{v:'nx',c:'id-peter-parker-mcu'}", False), 'dossier': ("{v:'dos',id:'id-peter-parker-mcu'}", True), 'progressione': ("{v:'pr'}", True), 'catalogo': ("{v:'cat',t:'p',m:'g',n:36}", False), 'percorsi': ("{v:'pc'}", False), 'confronto': ("{v:'cp'}", False), 'preferiti': ("{v:'pf'}", False), 'ritratti': ("{v:'rit'}", False), 'ricerca': ("{v:'search',q:'spider'}", False), 'numeri': ("{v:'cls'}", False)}
+SC = {'home': ("{v:'home'}", True), 'osservatorio': ("{v:'mv'}", False), 'nexus': ("{v:'nx',c:'id-peter-parker-mcu'}", False), 'dossier': ("{v:'dos',id:'id-peter-parker-mcu'}", True), 'progressione': ("{v:'pr'}", True), 'raccolte': ("{v:'pf'}", True), 'catalogo': ("{v:'cat0'}", False), 'catalogo': ("{v:'cat',t:'p',m:'g',n:36}", False), 'percorsi': ("{v:'pc'}", False), 'confronto': ("{v:'cp'}", False), 'preferiti': ("{v:'pf'}", False), 'ritratti': ("{v:'rit'}", False), 'ricerca': ("{v:'search',q:'spider'}", False), 'numeri': ("{v:'cls'}", False)}
 def boot(b, dev, theme):
     w, h, mob = DEV[dev]
     c = b.new_context(viewport={'width': w, 'height': h}, has_touch=mob, is_mobile=mob, service_workers='block', device_scale_factor=2 if mob else 1)
