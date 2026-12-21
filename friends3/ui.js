@@ -43,7 +43,34 @@ function ic(n) { var s = D.createElementNS(NS, 'svg'); s.setAttribute('class', '
 function chip(cls, text, icon) { return h('span', { class: 'chip ' + (cls || '') }, [icon ? ic(icon) : null, text]); }
 function btn(cls, label, fn, o) { o = o || {}; var b = h('button', { class: 'btn ' + cls, type: 'button', disabled: o.disabled ? true : false, 'aria-label': o.aria }, [o.icon ? ic(o.icon) : null, label]); if (fn) b.addEventListener('click', fn); return b; }
 function initial(n) { n = String(n || '?').trim(); return (n.charAt(0) || '?').toUpperCase(); }
-function av(name, partner, big) { return h('span', { class: 'f3av' + (partner ? ' b' : '') + (big ? ' lg' : ''), 'aria-hidden': 'true', text: initial(name) }); }
+/* C5.2: avatar ed emblema sono DUE dati distinti. L'avatar è l'id di un preset della Tessera (mai la foto locale, mai condivisa); l'emblema è l'indice `xNN`.
+   Il disegno è quello originale della Tessera (tvaCardArt.avatarThumb / tvaEmblems.svg), ricavato da id validati e inserito come nodo SVG ripulito (nessun innerHTML). */
+var AVID = /^[a-z][a-z0-9-]{1,29}$/;
+function svgNode(str, cls) {
+  try {
+    var d = new DOMParser().parseFromString(String(str), 'image/svg+xml'), r = d.documentElement;
+    if (!r || String(r.nodeName).toLowerCase() !== 'svg' || d.getElementsByTagName('parsererror').length) return null;
+    Array.prototype.forEach.call(r.querySelectorAll('script,foreignObject'), function (x) { x.remove(); });
+    Array.prototype.forEach.call(r.querySelectorAll('*'), function (x) { Array.prototype.slice.call(x.attributes).forEach(function (a) { if (/^on/i.test(a.name)) x.removeAttribute(a.name); }); });
+    var n = D.importNode(r, true); n.setAttribute('class', cls || ''); n.setAttribute('aria-hidden', 'true'); n.setAttribute('focusable', 'false'); n.removeAttribute('width'); n.removeAttribute('height'); return n;
+  } catch (e) { return null; }
+}
+function avatarArt(id) {
+  if (!AVID.test(String(id || ''))) return null;
+  var A = W.tvaCardArt; if (!A || !A.avatars || !A.avatarThumb) return null;
+  var known = Array.isArray(A.avatars) ? A.avatars.some(function (a) { return (a && a.id) === id; }) : false; if (!known) return null;
+  try { return svgNode(A.avatarThumb({ avatar: { kind: 'preset', id: id } }, 'f3' + id), 'f3av-art'); } catch (e) { return null; }
+}
+function emblemIdx(code) { var m = /^x(\d{1,2})$/.exec(String(code || '')); var n = m ? +m[1] : -1; return n >= 0 && n < 65 ? n : -1; }
+function emblemName(code) { var n = emblemIdx(code); try { return n >= 0 && W.tvaEmblems && W.tvaEmblems.names[n] ? W.tvaEmblems.names[n] : ''; } catch (e) { return ''; } }
+function emblemArt(code, size) {
+  var n = emblemIdx(code); if (n < 0 || !W.tvaEmblems) return null;
+  try { var x = svgNode(W.tvaEmblems.svg(n, { size: size || 44 }), 'f3em-art'); return x; } catch (e) { return null; }
+}
+function av(name, partner, big, avId) {
+  var art = avId ? avatarArt(avId) : null;
+  return h('span', { class: 'f3av' + (partner ? ' b' : '') + (big ? ' lg' : '') + (art ? ' art' : ''), 'aria-hidden': 'true', 'data-av': art ? avId : '', text: art ? '' : initial(name) }, art ? [art] : null);
+}
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function remain(exp) { var ms = exp - Net.serverNow(); if (ms <= 0) return null; var m = Math.floor(ms / 60000); return Math.floor(m / 60) + ' h ' + pad(m % 60) + ' min'; }
 function toast(t) { var old = root.querySelector('.toast'); if (old) old.remove(); var e = h('div', { class: 'toast', role: 'status', text: t }); root.appendChild(e); setTimeout(function () { try { e.remove(); } catch (x) {} }, 4200); }
@@ -145,8 +172,10 @@ function readSource() {
   var tp = null, fp = { vals: {}, avail: {} };                                                                /* F1.1: contratto di sola lettura della Tessera (XP, sigilli, vetrina, badge, estetica) */
   try { tp = W.tvaTesseraPublic ? W.tvaTesseraPublic.read() : null; fp = C.fromPublic(tp); } catch (e) {}
   if (!p || !p.name) return { ready: !!p, src: null, vid: p ? p.vid : '', tid: p ? p.tid : '', t2: !!pub, avail: fp.avail };
-  var emb = p.emx >= 0 ? 'x' + p.emx : 'l' + (p.emblem | 0);
-  var src = { nome: p.name, avatar: emb, emblema: emb, tid: pub && pub.varId ? pub.varId : '', motto: idt && idt.motto ? idt.motto : '',
+  var emb = p.emx >= 0 ? 'x' + p.emx : 'l' + (p.emblem | 0), lk = null, avid = '';
+  try { lk = JSON.parse(localStorage.getItem('marvel-ultimate-timeline-tessera-look') || 'null'); } catch (e) {}
+  if (lk && typeof lk.a === 'string' && lk.a !== 'photo' && AVID.test(lk.a) && avatarArt(lk.a)) avid = lk.a; else if (!lk || !lk.a) avid = avatarArt('agente') ? 'agente' : '';   /* la foto locale non si condivide: resta l'iniziale */
+  var src = { nome: p.name, avatar: avid, emblema: emb, tid: pub && pub.varId ? pub.varId : '', motto: idt && idt.motto ? idt.motto : '',
     origine: pub ? [pub.universoOrigine, pub.luogoOrigine].filter(Boolean).join(' · ') : '', preferenze: pub ? [pub.universoPreferito, pub.personaggioPreferito].filter(Boolean).join(' · ') : '',
     rango: pub && pub.rango ? pub.rango : '', livello: pub && typeof pub.livello === 'number' ? pub.livello : null, titolo: pub && pub.titoloPersonale ? pub.titoloPersonale : '',
     xp: fp.vals.xp, sigilli: fp.vals.sigilli, vetrina: fp.vals.vetrina, badge: fp.vals.badge, estetica: fp.vals.estetica };
@@ -446,8 +475,13 @@ function linkCard(id) {
   var so = id.so, t = { none: ['Collega l’account alla tua Tessera', 'L’identità resta una sola: Friends legge nome, codice VAR-ID e Variante dalla tua Tessera e non crea un secondo profilo.'], foreign: ['Dispositivo collegato a un altro account', 'Questo dispositivo è collegato a un altro account Friends. Non viene condiviso nulla finché non scolleghi o accedi con l’account giusto.'], changed: ['La Tessera su questo dispositivo è cambiata', 'L’ID Variante locale è diverso da quello collegato all’account (nuovo dispositivo o backup). Nessuna condivisione finché non scegli.'] }[id.st];
   var kids = [h('div', { class: 'row' }, [h('span', { class: 'gold' }, [ic('link')]), h('div', { class: 'sp' }, [h('b', { text: t[0] }), h('div', { class: 'small mute', text: t[1] })])])];
   if (id.st === 'none' && so.src) kids.push(h('div', { class: 'small', style: 'margin-top:8px', text: 'Variante: ' + so.src.nome + (so.tid ? ' · ' + so.tid : '') }));
-  if (id.st !== 'foreign' && !so.src) kids.push(h('div', { class: 'small mute', style: 'margin-top:8px', text: 'La Tessera non è ancora leggibile su questo dispositivo: aprila una volta dalla sezione «La mia Tessera» e poi torna qui per collegarla.' }));   /* C4: perché «Collega» è spento */
-  if (id.st === 'none' || id.st === 'changed') kids.push(h('div', { class: 'stack', style: 'margin-top:10px' }, [btn('p w', id.st === 'none' ? 'Collega' : 'Ricollega a questa Tessera', A.linkId, { disabled: !so.src }), id.st === 'changed' ? btn('g w', 'Scollega', A.unlink) : null]));
+  if (id.st === 'none' || id.st === 'changed') {
+    var lb = btn('p w', id.st === 'none' ? 'Collega' : 'Ricollega a questa Tessera', A.linkId, { disabled: !so.src });
+    var why = !so.src ? h('div', { class: 'small mute f3why', id: 'f3LinkWhy', role: 'note' }, [h('b', { text: 'Perché è spento: ' }), 'Friends non legge ancora la tua Tessera su questo dispositivo, e senza Tessera non c’è nulla da collegare. Aprila una volta e poi torna qui.']) : null;
+    if (why) lb.setAttribute('aria-describedby', 'f3LinkWhy');
+    var openT = !so.src ? btn('g w', 'Apri «La mia Tessera»', function () { try { close(); } catch (e) {} try { var t = D.getElementById('appTabTessera'); if (t) t.click(); } catch (e) {} }, { icon: 'user' }) : null;
+    kids.push(h('div', { class: 'stack', style: 'margin-top:10px' }, [lb, why, openT, id.st === 'changed' ? btn('g w', 'Scollega', A.unlink) : null]));
+  }
   else kids.push(h('div', { class: 'stack', style: 'margin-top:10px' }, [btn('g w', 'Scollega questo dispositivo', A.unlink)]));
   return h('div', { class: 'card wide' }, kids);
 }
@@ -492,11 +526,11 @@ function bond(on) {
 function stChip(st) { var cls = { ok: 'ok', sync: 'am', err: 'bad', off: '', rev: 'am', none: '' }; return h('span', { class: 'chip ' + cls[st.k], 'data-state': st.k }, [ic(st.k === 'ok' ? 'check' : st.k === 'err' ? 'alert' : 'clock'), st.t]); }
 function activeCard(v) {
   var me = readSource(), myName = me.src ? me.src.nome : 'Tu', pn = pname(), cards = S.nx.cards || {}, pc = cards[v.partner], mine = cards[S.user.uid], ss = shareState(), ps = partnerState(), blocked = v.blockedByMe || v.blockedByPartner;
-  function member(name, partner, sub, lv, act) { return h('div', { class: 'pm' + (partner ? ' b' : '') }, [av(name, partner, true), h('b', { class: 'nm', text: name }), h('span', { class: 'sb', text: sub }), typeof lv === 'number' ? h('span', { class: 'chip lvl', text: 'Livello ' + lv }) : null, act || null]); }
+  function member(name, partner, sub, lv, act, avId) { return h('div', { class: 'pm' + (partner ? ' b' : '') }, [av(name, partner, true, avId), h('b', { class: 'nm', text: name }), h('span', { class: 'sb', text: sub }), typeof lv === 'number' ? h('span', { class: 'chip lvl', text: 'Livello ' + lv }) : null, act || null]); }
   /* rev.3: azioni sotto le due carte (nessun dato nuovo: la Tessera propria si apre dall'app, quella dell'altro è la schermata «Le Tessere») */
   function openMine() { try { close(); } catch (e) {} try { var t = D.getElementById('appTabTessera'); if (t) t.click(); } catch (e) {} }
   var hero = h('section', { class: 'hero2', 'aria-label': 'Il vostro Nexus' }, [
-    h('div', { class: 'pair' }, [member(myName, false, mine && mine.ti ? mine.ti : (me.src && me.src.titolo) || 'Tu', typeof (mine && mine.lv) === 'number' ? mine.lv : me.src && me.src.livello, btn('g sm', 'Apri la tua Tessera', openMine, { icon: 'user' })), h('div', { class: 'pbond' }, [bond(true)]), member(pn, true, pc && pc.ti ? pc.ti : (pc ? 'Partner' : ps.t), pc && typeof pc.lv === 'number' ? pc.lv : null, btn('g sm', 'Apri la sua Tessera', function () { go('tessere'); }, { icon: 'user' }))]),
+    h('div', { class: 'pair' }, [member(myName, false, mine && mine.ti ? mine.ti : (me.src && me.src.titolo) || 'Tu', typeof (mine && mine.lv) === 'number' ? mine.lv : me.src && me.src.livello, btn('g sm', 'Apri la tua Tessera', openMine, { icon: 'user' }), me.src ? me.src.avatar : ''), h('div', { class: 'pbond' }, [bond(true)]), member(pn, true, pc && pc.ti ? pc.ti : (pc ? 'Partner' : ps.t), pc && typeof pc.lv === 'number' ? pc.lv : null, btn('g sm', 'Apri la sua Tessera', function () { go('tessere'); }, { icon: 'user' }), pc ? pc.av : '')]),
     h('div', { class: 'pstat' }, [chip('ok', 'Legame attivo', 'check'), chip('', '2 membri', 'user'), v.blockedByMe ? chip('bad', 'Hai bloccato ' + pn, 'ban') : null, v.blockedByPartner ? chip('bad', 'Sei stato bloccato', 'ban') : null]),
     h('div', { class: 'tstat' }, [h('span', { class: 'tlb', text: 'La tua Tessera' }), stChip(ss), h('span', { class: 'tlb', text: 'La sua Tessera' }), stChip(ps)])]);
   var tiles = h('div', { class: 'dual' }, [tile('Le Tessere', 'Cosa condividi e cosa vedi', 'user', function () { go('tessere'); }), tile('Il legame', 'Uscita, blocco, riattivazione', 'link', function () { go('legame'); })]);
@@ -538,9 +572,13 @@ function vTessere() {
   mine.splice(1, 0, h('div', { class: 'row', 'data-state': ss.k, role: 'status', 'aria-live': 'polite' }, [chip(cls[ss.k], ss.t, ss.k === 'ok' ? 'check' : ss.k === 'err' ? 'alert' : 'clock'), h('span', { class: 'small mute', text: ss.d })]));
   return { t: 'Le Tessere', s: 'Visibilità, campo per campo', up: 'insieme', nav: 'tessere', b: [rvCard, h('div', { class: 'dual d2' }, [h('div', { class: 'card' }, mine), h('div', { class: 'card' }, theirs)]), S.rulesOld ? h('div', { class: 'card small', text: C.errText({ code: 'f3/rules-old' }) }) : null, msgs()[0]] };
 }
+function emblemRow(code) {
+  var art = emblemArt(code, 44), nm = emblemName(code);
+  return h('div', { class: 'small f3emrow' }, [h('span', { class: 'mute', text: 'Emblema: ' }), art ? h('span', { class: 'f3em' }, [art]) : null, nm ? h('span', { text: nm }) : (/^l\d+$/.test(String(code)) ? h('span', { text: 'classico' }) : null)]);
+}
 function theirCard(c) {
-  var rows = [['Codice VAR-ID', c.tid], ['Motto', c.mo], ['Titolo', c.ti], ['Livello', c.lv != null ? 'Livello ' + c.lv + (c.rk ? ' · ' + c.rk : '') : c.rk], ['XP', c.xp != null ? String(c.xp) : ''], ['Emblema', c.em], ['Sigilli', c.se], ['Vetrina', c.ve], ['Badge', c.bd], ['Estetica', c.pe], ['Origine', c.or], ['Preferenze', c.pf]].filter(function (r) { return r[1]; });
-  return h('div', { class: 'stack', style: 'margin-top:8px' }, [h('div', { class: 'row' }, [av(c.n, true), h('div', { class: 'sp' }, [h('b', { text: c.n })])])].concat(rows.length ? rows.map(function (r) { return h('div', { class: 'small' }, [h('span', { class: 'mute', text: r[0] + ': ' }), r[1]]); }) : [h('div', { class: 'small mute', text: 'Condivide solo nome e avatar.' })]));
+  var rows = [['Codice VAR-ID', c.tid], ['Motto', c.mo], ['Titolo', c.ti], ['Livello', c.lv != null ? 'Livello ' + c.lv + (c.rk ? ' · ' + c.rk : '') : c.rk], ['XP', c.xp != null ? String(c.xp) : ''], ['Sigilli', c.se], ['Vetrina', c.ve], ['Badge', c.bd], ['Estetica', c.pe], ['Origine', c.or], ['Preferenze', c.pf]].filter(function (r) { return r[1]; });
+  return h('div', { class: 'stack', style: 'margin-top:8px' }, [h('div', { class: 'row' }, [av(c.n, true, false, c.av), h('div', { class: 'sp' }, [h('b', { text: c.n })])]), c.em ? emblemRow(c.em) : null].concat(rows.length ? rows.map(function (r) { return h('div', { class: 'small' }, [h('span', { class: 'mute', text: r[0] + ': ' }), r[1]]); }) : [h('div', { class: 'small mute', text: 'Condivide solo nome e avatar.' })]));
 }
 function vLegame() {
   var v = S.view; if (!v) return { t: 'Il legame', s: '', up: 'insieme', b: [] };
@@ -564,7 +602,7 @@ function vAccount() {
   var th = h('div', { class: 'seg', role: 'tablist', 'aria-label': 'Tema' }, [['dark', 'Scuro'], ['light', 'Chiaro'], ['auto', 'Automatico']].map(function (t) { return h('button', { type: 'button', role: 'tab', 'aria-selected': S.store.theme === t[0] ? 'true' : 'false', text: t[1], onclick: function () { theme(t[0]); } }); }));
   var conn = Net.online() ? chip('ok', 'Connesso', 'cloud') : chip('am', 'Offline', 'alert');
   return { t: 'Account', s: 'Accesso, sicurezza, aspetto', up: 'insieme', nav: 'impost', b: [
-    h('div', { class: 'card' }, [h('div', { class: 'row' }, [av(so.src ? so.src.nome : u.email, false), h('div', { class: 'sp' }, [h('b', { text: so.src ? so.src.nome : 'Account' }), h('div', { class: 'small mute', text: u.email }), h('div', { class: 'row wrap', style: 'margin-top:4px' }, [chip(u.verified ? 'ok' : 'am', u.verified ? 'E-mail verificata' : 'E-mail non verificata', u.verified ? 'check' : 'alert'), conn])])])]),
+    h('div', { class: 'card' }, [h('div', { class: 'row' }, [av(so.src ? so.src.nome : u.email, false, false, so.src ? so.src.avatar : ''), h('div', { class: 'sp' }, [h('b', { text: so.src ? so.src.nome : 'Account' }), h('div', { class: 'small mute', text: u.email }), h('div', { class: 'row wrap', style: 'margin-top:4px' }, [chip(u.verified ? 'ok' : 'am', u.verified ? 'E-mail verificata' : 'E-mail non verificata', u.verified ? 'check' : 'alert'), conn])])])]),
     h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Aspetto' }), h('div', { style: 'margin-top:8px' }, [th]), h('div', { class: 'small mute', style: 'margin-top:8px', text: 'Predefinito: scuro. La scelta resta solo su questo dispositivo.' })]),
     h('div', { class: 'card' }, [h('div', { class: 'lbl', text: 'Identità' }), h('p', { class: 'small', style: 'margin:8px 0 0', text: id.st === 'ok' ? 'Account collegato alla tua Tessera' + (id.lk.tid ? ' (' + id.lk.tid + ')' : '') + '.' : 'Nessun collegamento attivo con la Tessera.' }), h('div', { class: 'stack', style: 'margin-top:10px' }, [id.st === 'ok' || id.st === 'foreign' ? btn('w', 'Scollega questo dispositivo', A.unlink) : btn('w', 'Collega alla Tessera', A.linkId, { disabled: !so.src })])]),
     h('div', { class: 'stack' }, [S.pid ? btn('w', 'Il legame Nexus', function () { go('legame'); }, { icon: 'link' }) : null, btn('w d', 'Disconnetti', A.logout, { icon: 'out' })]), msgs()[0], msgs()[1]] };
@@ -601,6 +639,8 @@ function paint(v) {
   root.setAttribute('data-chat', v.chat === 'chat' ? '1' : '');
   var old = root.querySelector('.app'); if (old) old.remove(); var tt = root.querySelector('.toast'); root.insertBefore(app, tt || null);
   Object.keys(vals).forEach(function (k) { var i = root.querySelector('#' + k); if (i && vals[k]) i.value = vals[k]; });
+  /* C5.2: la barra delle sezioni resta agganciata all'ALTEZZA REALE della testata (con il titolo su due righe non resta più coperta né lascia spazi) */
+  (function () { function sync() { try { var t = root.querySelector('.top'); if (t) root.style.setProperty('--toph', Math.max(48, Math.round(t.getBoundingClientRect().height)) + 'px'); } catch (e) {} } sync(); try { if (W.ResizeObserver) { var ro = new W.ResizeObserver(sync); ro.observe(top); } } catch (e) {} })();
   if (v.chat && W.tvaF3ChatUI) { var hst = root.querySelector('.chathost'); if (hst) W.tvaF3ChatUI.attach(v.chat, hst); } else if (W.tvaF3ChatUI) W.tvaF3ChatUI.leave();
   if (v.act && W.tvaF3ActUI) { var ah = root.querySelector('.acthost'); if (ah) W.tvaF3ActUI.attach(v.act, ah); } else if (W.tvaF3ActUI) W.tvaF3ActUI.leave();
   badges();

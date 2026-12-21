@@ -806,3 +806,7 @@ Solo due accessi rapidi in alto, affiancati, subito sotto l'intestazione dell'ag
 
 ### Storico — Agent Skills v3 (20/12/2026, commit `692047f`)
 Installate in `.claude/skills/` (solo strumenti, fuori dal pacchetto Netlify): caveman, agent-browser (stub), find-skills, canvas-design, hallmark; verificate frontend-design e web-design-guidelines. Protocollo d'uso in CLAUDE.md e report `docs/AGENT_SKILLS_V3_REPORT.md`; approvato da ChatGPT (20/12). Nessuna modifica ad app, regole Firebase, kit FC, budget; la struttura della roadmap non è stata alterata.
+
+
+### C5.2 (21/12/2026, build `20261221-0200-c52`): IN TEST, in attesa di collaudo e approvazione; Consegna C NON completata; R-001 APERTA
+Avatar/emblemi reali della Tessera in Friends (avatar ≠ emblema, foto locale mai condivisa), testate iPhone e barra sezioni opaca agganciata alla testata, spiegazione di «Collega», Atelier: tessere con icona da 768 px (causa: soglia ≥1180×600 con desktop scalati), R-047 risolta con la sessione Friends verificata invece del marcatore `cu`. Regole FC/kit c2.4/baseline invariati; nessuna pubblicazione. Collaudo reale parziale riferito dall'utente (OK i flussi elencati; sicurezza non eseguita, non dichiarata superata). Report `docs/consolidamento/CONSEGNA_C52_REPORT.md`.

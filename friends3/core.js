@@ -149,7 +149,7 @@ function sanitizeConsent(c) {
 function buildCard(src, consent, rev) {
   var c = sanitizeConsent(consent); if (!c.minimal || !src) return null;
   var name = cut(src.nome, 20); if (!name) return null;
-  var card = { n: name, av: cut(src.avatar || 'variante', 60), rev: Math.max(1, rev | 0 || 1) };
+  var card = { n: name, av: cut(src.avatar || '', 60), rev: Math.max(1, rev | 0 || 1) };
   FIELDS.forEach(function (f) { if (!c.fields[f.id]) return; var r = f.pick(src); if (r) for (var k in r) if (Object.prototype.hasOwnProperty.call(r, k)) card[k] = r[k]; });
   return card;
 }

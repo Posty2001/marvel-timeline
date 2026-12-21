@@ -241,3 +241,18 @@ html:not(#f3a):not(#f3b) #f3Root .accols{display:grid;gap:12px;grid-template-col
 @media (min-width:1500px){ html:not(#f3a):not(#f3b) #f3Root .accols{grid-template-columns:repeat(3,minmax(0,1fr))} }
 /* C4: la barra di sezione resta leggibile quando il contenuto le scorre sotto (niente bordi che traspaiono) */
 html:not(#f3a):not(#f3b) #f3Root .nav{background:var(--bg2)}
+/* C5.2: avatar ed emblemi reali della Tessera (SVG originali), intestazioni leggibili su iPhone, barre opache e contenuto che non si sovrappone alla navigazione */
+html:not(#f3a):not(#f3b) #f3Root .f3av.art{padding:0;overflow:hidden;display:block;font-size:0;background:var(--s2)}
+html:not(#f3a):not(#f3b) #f3Root .f3av-art{display:block;width:100%;height:100%}
+html:not(#f3a):not(#f3b) #f3Root .f3em{display:inline-flex;vertical-align:middle;margin:0 6px 0 2px}
+html:not(#f3a):not(#f3b) #f3Root .f3em .f3em-art{width:44px;height:44px;display:block}
+html:not(#f3a):not(#f3b) #f3Root .f3emrow{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+html:not(#f3a):not(#f3b) #f3Root .f3why{margin:2px 0 0;padding:8px 10px;border:1px dashed color-mix(in srgb,var(--gold) 45%,transparent);border-radius:10px}
+html:not(#f3a):not(#f3b) #f3Root .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (max-width:600px){
+  html:not(#f3a):not(#f3b) #f3Root .top .tpill{font-size:0;width:10px;height:10px;min-width:10px;padding:0;border-radius:50%;flex:none;align-self:center}
+  html:not(#f3a):not(#f3b) #f3Root .top .ttl b{white-space:normal;overflow:visible;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html:not(#f3a):not(#f3b) #f3Root .top .ttl small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+}
+html:not(#f3a):not(#f3b) #f3Root .nav{background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none;margin-top:0;top:calc(var(--toph) - 1px);z-index:31;box-shadow:0 -12px 0 0 var(--bg),0 6px 0 0 var(--bg),-14px 0 0 0 var(--bg),14px 0 0 0 var(--bg)}
+html:not(#f3a):not(#f3b) #f3Root .top{z-index:32}

@@ -131,3 +131,7 @@ Arcade (copertine), Who Am I?, Secret Wars Draft, Atlante, Osservatorio, TVA Nex
 
 
 **C5.1 (20/12/2026, build `20261220-1800-c51`, in TEST, sostituisce la C5):** backup per account allineato in tutti i validatori (`pid~uid` + storico), export limitato all'account corrente, R-045 chiusa in TEST (quarantena senza interfaccia), `save()` bloccato se la copia di migrazione fallisce, R-044 accettata provvisoriamente con prova (T8; `mineIt` verifica anche l'account); nuova riserva R-047 (marcatore `cu`). Regole FC, kit c2.4, grafica invariati; R-001 e Consegna C APERTE. Report: `CONSEGNA_C5_REPORT.md` (addendum).
+
+
+### C5.2 (21/12/2026, build `20261221-0200-c52`): IN TEST, in attesa di collaudo e approvazione; Consegna C NON completata; R-001 APERTA
+Avatar/emblemi reali della Tessera in Friends (avatar ≠ emblema, foto locale mai condivisa), testate iPhone e barra sezioni opaca agganciata alla testata, spiegazione di «Collega», Atelier: tessere con icona da 768 px (causa: soglia ≥1180×600 con desktop scalati), R-047 risolta con la sessione Friends verificata invece del marcatore `cu`. Regole FC/kit c2.4/baseline invariati; nessuna pubblicazione. Collaudo reale parziale riferito dall'utente (OK i flussi elencati; sicurezza non eseguita, non dichiarata superata). Report `docs/consolidamento/CONSEGNA_C52_REPORT.md`.

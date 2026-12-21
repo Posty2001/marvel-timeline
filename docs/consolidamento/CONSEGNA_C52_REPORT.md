@@ -1,0 +1,26 @@
+# Consegna C — C5.2 (build `20261221-0200-c52`) — IN TEST, in attesa di collaudo e approvazione; Consegna C NON completata; R-001 APERTA
+
+Partenza: C5.1 (`20261220-1800-c51`, commit `d65abfe`). Un'unica build cumulativa. Regole FC, kit c2.4, baseline F0–F3, lockfile, `tessera2.css`, XP/progressione/sblocchi/personalizzazioni: **invariati**. Nessuna pubblicazione Firebase, nessun deploy.
+
+## Collaudo reale riferito dall'utente (PC + iPhone Safari, due account) — NON eseguito da Claude
+Esito riferito: collegamento Tessera–Friends, condivisione selettiva dei campi, rimozione del motto mostrata al partner dopo la revoca, chat bidirezionale, Match Film con locandine reali, coda offline e sincronizzazione della scelta alla riconnessione nella stessa sessione = OK. Collaudo interrotto per scelta dell'utente: le verifiche di sicurezza non eseguite **non sono dichiarate superate**; R-001 resta aperta.
+
+## Interventi
+| # | Richiesta | Causa radice / intervento | File |
+|---|---|---|---|
+| 1 | Avatar mostrati = quelli scelti nell'Atelier | `readSource()` assegnava l'id dell'EMBLEMA anche ad `avatar`, e `av()` disegnava sempre l'iniziale. Ora `avatar` = id del preset scelto (lettura sola di `…-tessera-look`; id validato sull'elenco `tvaCardArt.avatars`), disegnato con `tvaCardArt.avatarThumb` (SVG originale della Tessera) come nodo ripulito (DOMParser, niente `innerHTML`, niente script/on*). | `friends3/ui.js`, `core.js`, `f4.css` |
+| 2 | Avatar ≠ emblema, emblemi grafici | L'emblema (`xNN`) è disegnato con `tvaEmblems.svg` e col nome (es. «Fulmine»): mai più codici tecnici. Resta sotto il consenso «Emblemi e cornice». | `friends3/ui.js` |
+| 3 | Foto personale sempre privata | Con foto locale selezionata l'avatar condiviso è **vuoto** (il partner vede l'iniziale); la foto non lascia il dispositivo. Test `tests/c52_core_test.mjs`. | `friends3/core.js` |
+| 4 | Aggiornamento personalizzazioni condivise | Già garantito dall'abbonamento a `tvaTesseraPublic` (evento `tva:look`): l'avatar cambiato ripubblica la card. **Non coperto da un test automatico dedicato.** | — |
+| 5 | Testate troncate su iPhone | Titolo fino a 2 righe, sottotitolo che va a capo, pastiglia «TEST» ridotta a punto sotto 600 px (aria-label invariata). | `friends3/f4.css` |
+| 6 | Navigazione che si sovrappone allo scorrimento | La barra sezioni è sticky sotto la testata con sfondo traslucido e margini che lasciavano passare il contenuto; ora opaca, agganciata all'altezza REALE della testata (`--toph` misurata con ResizeObserver) e con i bordi verniciati del colore di fondo. | `friends3/ui.js`, `f4.css` |
+| 7 | «Collega» spento | Il motivo ora sta sotto il pulsante (`aria-describedby`) con il pulsante «Apri «La mia Tessera»». **Non coperto da un test automatico dedicato.** | `friends3/ui.js` |
+| 8 | Atelier: categorie testuali su desktop | **Causa effettiva:** tessere con icona e tre colonne erano attive solo con `(min-width:1180px) and (min-height:600px)`. Con la scala di sistema al 125–150 % un desktop ha viewport CSS di 1093–1229×576–700: la soglia non scattava e restavano le categorie testuali, con build C5.1 corretta (service worker network-first e risorse caricate: verificati, non erano la causa). Ora le tessere valgono da 768 px di larghezza senza soglia di altezza; le tre colonne restano ≥1180×600. Aggiunta l'icona a «Combinazioni»; colonna sinistra con `overscroll-behavior: contain`. | `tessera2/combo.js` |
+| 9 | R-047 | Il backup non si fida più del marcatore `cu`: l'account corrente è quello della sessione Friends **viva e con e-mail verificata** (`tvaF3UI.state()`); senza identità verificabile nessuna preferenza Match è esportata. | `index.html` (`f3BkFiltra`) |
+
+## Verifiche ESEGUITE (Chromium emulato, SDK Firebase finto, dati sintetici)
+`c52_ui_test` 12/0 · `c52_atelier_test` 22/0 (rosso con i file C5.1: 4 FAIL a 1024–1229 px) · `c52_core_test.mjs` ok · `c5b_backup_test` 10/0 (1d e 1e rossi con il codice C5.1, red‑green) · `fc_queue_test` 63/0 · `f3_ui_test` 105/0 · `f4_ui_test` 57/0 · `f13_open_test` 98/0 · `fc_ui_test` 26/0 · `c3_ui_test` 114/0 (all'inizio 2 FAIL causati da me: la regola che nasconde «Combinazioni» a 3 colonne; corretta) · T0 76/0 · censimento OK · `ca_innerhtml_guard` (0 nuovi) · `friends3_config_guard` 19/0 · `f1_core` 42 · `f3_core` 15 gruppi · `f2_backup_test` 44.
+Catture prima/dopo: `docs/consolidamento/consegna-c52/{prima,dopo}/` (Atelier 6 formati, Friends iPhone/desktop). Rubrica 10 criteri (autovalutazione, non sostituisce l'approvazione): identità 9, composizione 9, tipografia 9, coerenza cromatica 9, gerarchia 9, usabilità 9, responsive 9, animazioni 9 (invariate), dettagli 9, accessibilità 9.
+
+## NON eseguito
+Emulatore ufficiale; Safari/iPad reali; collaudo completo con due account (solo la parte riferita dall'utente); locandine reali in sandbox; matrice 3 temi × 5 formati rifatta integralmente (verificati iPhone/desktop nel test Friends e 6 formati per l'Atelier, tema scuro); rappresentazione grafica della Tessera condivisa **limitata** a avatar + emblema + testi dei campi autorizzati (nessuna carta completa: `tvaCardArt.build` stampa l'XP e violerebbe la privacy per campo); colori/finitura dell'emblema condiviso = predefiniti (la finitura scelta non è un campo autorizzato).

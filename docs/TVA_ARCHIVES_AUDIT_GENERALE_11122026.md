@@ -400,3 +400,7 @@ C4 (Friends/Atelier, build `20261220-0100-c4`) in TEST; segnalazioni ChatGPT S1�
 
 
 **Consegna C — C5.1 (20/12/2026, build `20261220-1800-c51`): IN TEST, sostituisce la build C5; Consegna C NON completata; R-001 APERTA.** Correzione del backup per account (`mpSane`, export solo account corrente, nessuna preferenza nel cloud), R-045 chiusa in TEST (quarantena senza interfaccia), `MIGBLOCK` (nessuna sovrascrittura della v1 se la copia fallisce), R-044 provvisoria con prova (`mineIt` anche per account). Test: `fc_queue_test` 63/63, `c5b_backup_test` 8/8. Regole FC, kit c2.4, grafica invariati; due account reali/Safari NON eseguiti. Non dichiarare «completata».
+
+
+### C5.2 (21/12/2026, build `20261221-0200-c52`): IN TEST, in attesa di collaudo e approvazione; Consegna C NON completata; R-001 APERTA
+Avatar/emblemi reali della Tessera in Friends (avatar ≠ emblema, foto locale mai condivisa), testate iPhone e barra sezioni opaca agganciata alla testata, spiegazione di «Collega», Atelier: tessere con icona da 768 px (causa: soglia ≥1180×600 con desktop scalati), R-047 risolta con la sessione Friends verificata invece del marcatore `cu`. Regole FC/kit c2.4/baseline invariati; nessuna pubblicazione. Collaudo reale parziale riferito dall'utente (OK i flussi elencati; sicurezza non eseguita, non dichiarata superata). Report `docs/consolidamento/CONSEGNA_C52_REPORT.md`.
