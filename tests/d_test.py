@@ -32,12 +32,12 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for name, w, h, mob in [('iPhone', 390, 844, True), ('iPad-vert', 820, 1180, False), ('Desktop', 1440, 900, False), ('Wide', 2560, 1440, False)]:
         c, pg = boot(b, w, h, mob); open_atlas(pg)
-        ok(name + ' · Home D presente', pg.evaluate("()=>!!document.querySelector('.d-hero')&&document.querySelectorAll('.d-portal').length===3&&document.querySelectorAll('.d-arch').length>=8"))
+        ok(name + ' · Home D presente', pg.evaluate("()=>!!document.querySelector('.d-hero')&&document.querySelectorAll('.d-portal').length===5&&document.querySelectorAll('.d-arch').length>=8"))
         ok(name + ' · Home: etichetta «nodi della mappa» (non universi)', pg.evaluate("()=>/nodi della mappa/.test(document.querySelector('.d-stats').textContent)&&!/universi\\b/.test(document.querySelector('.d-stats').textContent)"))
         ok(name + ' · Home senza overflow', pg.evaluate(OVF))
         nav(pg, "{v:'mv'}"); 
         n = pg.evaluate("()=>document.querySelectorAll('.d-sph').length"); ok(name + ' · Osservatorio: 79 nodi', n == 79, n)
-        chips = pg.evaluate("()=>[...document.querySelectorAll('.d-filters .d-chip b')].map(b=>+b.textContent)"); ok(name + ' · classi sommano a 79', sum(chips) == 79 and len(chips) == 6, chips)
+        chips = pg.evaluate("()=>[...document.querySelectorAll('.d-filters .d-chip b')].slice(0,6).map(b=>+b.textContent)"); ok(name + ' · classi sommano a 79', sum(chips) == 79 and len(chips) == 6, chips)
         ok(name + ' · Osservatorio senza overflow', pg.evaluate(OVF))
         if name == 'Desktop':
             t0 = pg.evaluate("()=>document.querySelector('.d-svg').style.transform"); pg.click('.d-ctl button:nth-child(1)'); pg.wait_for_timeout(200)
