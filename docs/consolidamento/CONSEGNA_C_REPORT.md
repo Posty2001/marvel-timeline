@@ -63,3 +63,5 @@ Completati in TEST gli elementi che c3 dichiarava non implementati (sezioni di I
 
 ### C5.2 (21/12/2026, build `20261221-0200-c52`): IN TEST, in attesa di collaudo e approvazione; Consegna C NON completata; R-001 APERTA
 Avatar/emblemi reali della Tessera in Friends (avatar ≠ emblema, foto locale mai condivisa), testate iPhone e barra sezioni opaca agganciata alla testata, spiegazione di «Collega», Atelier: tessere con icona da 768 px (causa: soglia ≥1180×600 con desktop scalati), R-047 risolta con la sessione Friends verificata invece del marcatore `cu`. Regole FC/kit c2.4/baseline invariati; nessuna pubblicazione. Collaudo reale parziale riferito dall'utente (OK i flussi elencati; sicurezza non eseguita, non dichiarata superata). Report `docs/consolidamento/CONSEGNA_C52_REPORT.md`.
+
+- 21/12/2026 — Consegna D: solo progettazione (anteprime + filosofia visiva in `docs/consolidamento/consegna-d/`, progetto `CONSEGNA_D_PROGETTO.md`), in attesa di approvazione; nessun codice/build/deploy.
