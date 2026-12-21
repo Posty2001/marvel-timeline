@@ -340,7 +340,12 @@ try:
         marker = "ARCHIVI TEMPORALI · SEZIONE VARIANTI', { size: 20, fill: sub, mono: 1, ls: 2, anchor: 'middle' });\n"
         return t.replace(marker, marker + _FXL, 1)
     ok('G10 index.html: differenze ammesse da Consegna C = ordine effetti/veli (C1b) + chiave profilo tesseraComp, validatore e script comp.js (C1a)', (_CMT + _FXL) in ni and ccrev(ni).count(_CMT) == 0 and ccrev(ni).count(_FXL) == 1 and ccrev(ni).count('tesseraComp') == 0 and ccrev(ni).count('tessera2/comp.js') == 0 and ni.count('tesseraComp') >= 3)
-    def fuori13(t): return fuori(f13rev(carev(cbrev(ccrev(t)))))
+    # Consegna D (21/12/2026): ammesso SOLO l'aggancio additivo del livello D (loadD) nel caricatore dell'Atlas; nessun altro intervento fuori da atlante2/.
+    _DNEW = "    s.onload = function () { if (!(W.tvaA3 && W.tvaA3.render)) return done(false); loadD(function () { done(true); }); }; s.onerror = function () { done(false); }; D.head.appendChild(s);\n  }\n  /* Consegna D: livello additivo (identità ibrida). Se non si carica, l'Atlas a70 funziona identico. */\n  function loadD(cb) {\n    if (W.tvaA3.__d) return cb();\n    var l = D.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'd.css'; D.head.appendChild(l);\n    var q = ['d-asset.js', 'd.js']; (function next() { var f = q.shift(); if (!f) return cb(); var x = D.createElement('script'); x.src = BASE + f; x.async = false; x.onload = next; x.onerror = function () { cb(); }; D.head.appendChild(x); })();\n  }"
+    _DOLD = '    s.onload = function () { done(!!(W.tvaA3 && W.tvaA3.render)); }; s.onerror = function () { done(false); }; D.head.appendChild(s);\n  }'
+    def drev(t): return t.replace(_DNEW, _DOLD, 1)
+    ok('G11 index.html: unica differenza ammessa da Consegna D = aggancio loadD (d-asset.js, d.js, d.css) nel caricatore Atlas', _DNEW in ni and drev(ni).count('loadD') == 0 and drev(ni).count(_DOLD) == 1)
+    def fuori13(t): return fuori(f13rev(carev(cbrev(ccrev(drev(t))))))
     ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche dichiarate in G6/G8/G9)', fuori(oi) == fuori13(ni))
     for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:
         ok('G4 %s identico a %s' % (f, REF11), subprocess.run(['git', 'show', REF11 + ':' + f], cwd=ROOT, capture_output=True, text=True).stdout == open(os.path.join(ROOT, f)).read())

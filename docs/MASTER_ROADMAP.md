@@ -810,3 +810,5 @@ Installate in `.claude/skills/` (solo strumenti, fuori dal pacchetto Netlify): c
 
 ### C5.2 (21/12/2026, build `20261221-0200-c52`): IN TEST, in attesa di collaudo e approvazione; Consegna C NON completata; R-001 APERTA
 Avatar/emblemi reali della Tessera in Friends (avatar ≠ emblema, foto locale mai condivisa), testate iPhone e barra sezioni opaca agganciata alla testata, spiegazione di «Collega», Atelier: tessere con icona da 768 px (causa: soglia ≥1180×600 con desktop scalati), R-047 risolta con la sessione Friends verificata invece del marcatore `cu`. Regole FC/kit c2.4/baseline invariati; nessuna pubblicazione. Collaudo reale parziale riferito dall'utente (OK i flussi elencati; sicurezza non eseguita, non dichiarata superata). Report `docs/consolidamento/CONSEGNA_C52_REPORT.md`.
+
+- 21/12/2026 — Consegna D (Atlas/Osservatorio/Nexus), build `20261221-2300-d1`: implementata in TEST (D1–D7), ZIP `NETLIFY_TEST_20261221-2300-d1.zip`, in attesa di approvazione dell'utente; NON completata. Report `docs/consolidamento/CONSEGNA_D_REPORT.md`.
