@@ -40,9 +40,9 @@ with sync_playwright() as p:
         chips = pg.evaluate("()=>[...document.querySelectorAll('.d-filters .d-chip b')].slice(0,6).map(b=>+b.textContent)"); ok(name + ' · classi sommano a 79', sum(chips) == 79 and len(chips) == 6, chips)
         ok(name + ' · Osservatorio senza overflow', pg.evaluate(OVF))
         if name == 'Desktop':
-            t0 = pg.evaluate("()=>document.querySelector('.d-svg').style.transform"); pg.click('.d-ctl button:nth-child(1)'); pg.wait_for_timeout(200)
+            t0 = pg.evaluate("()=>document.querySelector('.d-svg').style.transform"); pg.click('.d-ctl button[aria-label="Ingrandisci"]'); pg.wait_for_timeout(200)
             t1 = pg.evaluate("()=>document.querySelector('.d-svg').style.transform"); ok('Osservatorio: zoom cambia la trasformazione', t0 != t1, (t0, t1))
-            pg.click('.d-ctl button:nth-child(4)'); pg.wait_for_timeout(300); ok('Osservatorio: schermo intero (classe)', pg.evaluate("()=>document.querySelector('.d-app').classList.contains('d-full-on')")); pg.click('.d-ctl button:nth-child(4)'); pg.wait_for_timeout(300)
+            pg.click('.d-ctl button[aria-label="Schermo intero"]'); pg.wait_for_timeout(300); ok('Osservatorio: schermo intero (classe)', pg.evaluate("()=>document.querySelector('.d-app').classList.contains('d-full-on')")); pg.click('.d-ctl button[aria-label="Schermo intero"]'); pg.wait_for_timeout(300)
             ok('Osservatorio: uscita da schermo intero', pg.evaluate("()=>!document.querySelector('.d-app').classList.contains('d-full-on')"))
             pg.fill('.d-bar input', 'Peter'); pg.wait_for_timeout(500); hit = pg.evaluate("()=>document.querySelectorAll('.d-sph:not(.d-dim)').length"); ok('Osservatorio: ricerca evidenzia universi (non tutti)', 0 < hit < 79, hit)
             ok('Osservatorio: selezione apre ispettore con dossier', pg.evaluate("()=>/Apri il dossier/.test(document.querySelector('.d-insp').textContent)"))

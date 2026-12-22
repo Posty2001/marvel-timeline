@@ -44,11 +44,16 @@ with sync_playwright() as p:
         for k, a in [('Catalogo', "{v:'cat',t:'p',m:'g',n:60}"), ('Osservatorio', "{v:'mv'}"), ('Nexus', "{v:'nx',c:'id-iron-man'}"), ('Percorso', "{v:'pc',a:'',b:'',m:'n'}"), ('Progressione', "{v:'pr'}"), ('Preferiti', "{v:'pf'}")]:
             nav(pg, a); ok('%s · %s: nessun overflow orizzontale' % (name, k), pg.evaluate("()=>{const s=document.querySelector('#atlas2 .a2-scroll');return !s||s.scrollWidth<=s.clientWidth+1}"))
             if k == 'Nexus':
-                cols = pg.evaluate("()=>{const r=document.querySelector('#atlas2 .a4-root');return r?getComputedStyle(r).gridTemplateColumns.split(' ').length:0}")
-                ok('%s · Nexus: %s' % (name, 'mappa + pannello laterale' if tablet else 'una colonna invariata'), (cols == 2) if tablet else (cols <= 1), cols)
+                cols = pg.evaluate("()=>{const r=document.querySelector('#atlas2 .d-app')||document.querySelector('#atlas2 .a4-root');if(!r)return 0;const cs=getComputedStyle(r);return cs.display.indexOf('grid')<0?1:cs.gridTemplateColumns.replace(/\\([^)]*\\)/g,'X').split(' ').length}")  # D4: con la skin D il Nexus è un .d-app (mappa + ispettore da 900 px); senza D resta .a4-root
+                dson = pg.evaluate("()=>!!document.querySelector('#atlas2 .d-app')"); two = tablet and (not dson or w >= 900)  # D4: breakpoint unico a 900 px (sotto: tendina richiudibile, una colonna)
+                ok('%s · Nexus: %s' % (name, 'mappa + pannello laterale' if two else 'una colonna invariata'), (cols == 2) if two else (cols <= 1), cols)
         pg.evaluate("()=>window.tvaA3.open(window.__ids[3])"); pg.wait_for_timeout(2200)
         d = pg.evaluate("""()=>{const s=document.querySelector('#atlas2 .a3-side'),m=document.querySelector('#atlas2 .a3-main');if(!s||!m)return null;const a=s.getBoundingClientRect(),b=m.getBoundingClientRect();return {sideL:Math.round(a.left),mainL:Math.round(b.left),sideW:Math.round(a.width),disp:getComputedStyle(s).display}}""")
-        if tablet: ok('%s · Dossier: ritratto/azioni e informazioni affiancati' % name, d and d['mainL'] > d['sideL'] + d['sideW'] - 5 and d['sideW'] >= 250, d)
+        if tablet:
+            # D4: con la skin D il dossier è a schede (Panoramica/Fonti…): ritratto+azioni e informazioni restano entrambi presenti; senza D vale l'affiancamento a70
+            dk = pg.evaluate("()=>!!document.querySelector('#atlas2 .d-tabs')")
+            if dk: ok('%s · Dossier: ritratto/azioni e informazioni (a schede D)' % name, pg.evaluate("()=>!!document.querySelector('#atlas2 .a3-side')&&!!document.querySelector('#atlas2 .a3-main')&&document.querySelectorAll('#atlas2 .d-tabs button').length>=3"), d)
+            else: ok('%s · Dossier: ritratto/azioni e informazioni affiancati' % name, d and d['mainL'] > d['sideL'] + d['sideW'] - 5 and d['sideW'] >= 250, d)
         else: ok('%s · Dossier: contenitori trasparenti, layout telefono' % name, d and d['disp'] == 'contents', d)
         ok('%s · Dossier: nessun overflow' % name, pg.evaluate("()=>{const s=document.querySelector('#atlas2 .a2-scroll');return s.scrollWidth<=s.clientWidth+1}"))
         if w >= 1180 and h >= 600:
