@@ -280,6 +280,13 @@ body[data-s=asgard]{--c1:#f3c46a;--c2:#6b3fb5}body[data-s=wakanda]{--c1:#b58cff;
 .burst{position:fixed;z-index:100002;width:0;height:0;pointer-events:none}.burst::before{content:"";position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;border:3px solid var(--gold2);animation:bring .55s ease-out forwards}.burst i{position:absolute;left:-2px;top:-2px;width:5px;height:5px;border-radius:50%;background:#ffe3a6;box-shadow:0 0 6px #ffb347;transform:rotate(var(--a)) translateX(0);animation:bsp .55s ease-out forwards}
 @keyframes bring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(2.2)}}@keyframes bsp{0%{opacity:1;transform:rotate(var(--a)) translateX(4px)}100%{opacity:0;transform:rotate(var(--a)) translateX(38px)}}
 .rc .cm.bad{background:#40121c;border-color:#ff7a93;color:#ffb0bf}
+/* E2 · layout tablet/desktop (solo presentazione, motore e salvataggi invariati) */
+@media(min-width:768px){
+  main{max-width:760px!important}
+  main::before{content:"";display:block;height:150px;margin-bottom:12px;border-radius:16px;border:1px solid #4a638a;background:linear-gradient(180deg,rgba(8,12,22,.05),rgba(8,12,22,.6)),url(../assets/arcade_hub.webp) center 40%/cover}
+  .actbar .in{max-width:760px!important}
+}
+@media(min-width:1100px){main{max-width:880px!important}.actbar .in{max-width:880px!important}}
 </style></head>
 <body><main><h1>Secret Wars <span>Draft</span></h1><p class="lead">A ogni turno ricevi 5 offerte di forza comparabile (ordine A‑B‑B‑A‑A‑B‑B‑A‑A‑B): scegli, assegna 5 ruoli distinti sfruttando le contromosse e affronta la CPU. Valori di gioco, non scale canoniche.</p>
 <div class="panel" id="setup"><div class="opts"><div><label class="fl" for="scenario">Scenario</label><select id="scenario"><option value="asgard">Asgard</option><option value="wakanda">Wakanda</option><option value="quantum">Regno Quantico</option><option value="battleworld">Battleworld</option></select></div><div><label class="fl" for="cpu">CPU</label><select id="cpu"><option value="recluta">Recluta</option><option value="stratega" selected>Stratega</option><option value="maestro">Maestro</option></select></div></div><div id="scnprev"></div><button id="new" class="gold full">Nuova partita</button></div>

@@ -200,11 +200,22 @@
 
   /* ---------- D2: bottom sheet mobile, preferenza animazioni, classi di contesto ---------- */
   function animOn() { try { return W.localStorage.getItem('tva-atlante-d-anim') !== 'off'; } catch (e) { return true; } }
+  function showSheet(insp) {
+    if (!insp.dataset.s || insp.dataset.s === 'hide' || insp.dataset.s === 'min') insp.dataset.s = 'half';
+  }
   function grip(insp) {
-    if (!insp.dataset.s) insp.dataset.s = 'min';
-    var g = D.createElement('button'); g.type = 'button'; g.className = 'd-grip'; g.setAttribute('aria-label', 'Pannello dettagli: espandi o comprimi'); g.appendChild(D.createElement('i'));
-    g.addEventListener('click', function () { var o = { min: 'half', half: 'full', full: 'min' }; insp.dataset.s = o[insp.dataset.s] || 'half'; if (insp.dataset.s === 'min') insp.scrollTop = 0; });
-    insp.insertBefore(g, insp.firstChild);
+    /* D4.2: toolbar sempre visibile e contenuto con scroll nativo indipendente. */
+    if (!insp.dataset.s || insp.dataset.s === 'min') insp.dataset.s = 'half';
+    var body = D.createElement('div'); body.className = 'd-sheet-body';
+    while (insp.firstChild) body.appendChild(insp.firstChild);
+    var bar = D.createElement('div'); bar.className = 'd-sheet-head';
+    var g = D.createElement('button'); g.type = 'button'; g.className = 'd-grip';
+    var txt = D.createElement('span'); g.appendChild(D.createElement('i')); g.appendChild(txt);
+    var x = D.createElement('button'); x.type = 'button'; x.className = 'd-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Chiudi il pannello dei dettagli');
+    function update() { var full = insp.dataset.s === 'full'; txt.textContent = full ? 'Riduci' : 'Espandi'; g.setAttribute('aria-label', full ? 'Riduci il pannello dei dettagli' : 'Espandi il pannello dei dettagli'); g.setAttribute('aria-expanded', String(full)); }
+    g.addEventListener('click', function () { insp.dataset.s = insp.dataset.s === 'full' ? 'half' : 'full'; update(); });
+    x.addEventListener('click', function () { insp.dataset.s = 'hide'; body.scrollTop = 0; update(); });
+    bar.appendChild(g); bar.appendChild(x); insp.appendChild(bar); insp.appendChild(body); update();
   }
   function ctxClasses() {
     var html = D.documentElement; html.classList.toggle('tva-d2', on());
@@ -304,7 +315,7 @@
       g.addEventListener('click', function () { select(n, true); }); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n, true); } });
     });
     var insp = h('aside', 'd-insp'); insp.setAttribute('aria-live', 'polite'); app.appendChild(insp); var narrow = !!(W.matchMedia && W.matchMedia('(max-width: 899px)').matches); if (narrow) insp.dataset.s = 'hide';
-    var rop = c.btn('d-reopen', 'Dettagli del nodo', function () { insp.dataset.s = 'min'; }, { 'aria-label': 'Mostra il pannello dei dettagli' }); app.appendChild(rop);
+    var rop = c.btn('d-reopen', 'Dettagli del nodo', function () { showSheet(insp); }, { 'aria-label': 'Mostra il pannello dei dettagli' }); app.appendChild(rop);
     var pz = panzoom(box, svg, w, hh, function (k, s2) { lod(k); labels(k); par(s2); });
     function lod(k) { var far = k < .8 * (pz.k0 || 1), near = k > 2.4 * (pz.k0 || 1); if (svg.__far !== far) { svg.__far = far; svg.classList.toggle('d-far', far); } if (svg.__near !== near) { svg.__near = near; svg.classList.toggle('d-near', near); } }
     controls(c, box, pz, app); box.appendChild(h('div', 'd-hint', 'Trascina · pizzica · tocca un nodo'));
@@ -344,7 +355,7 @@
       var list = h('div', 'list'); top.slice(0, 10).forEach(function (v) { var b = c.btn('d-idrow', null, function () { c.openId(v.i); }), as = W.tvaAsset.resolve(v.t, v.i, { dimensione: 's', contesto: 'osservatorio', nome: v.n }); b.appendChild(as.el); var tx = h('span'); tx.appendChild(h('b', '', v.n)); if (v.a) tx.appendChild(h('small', '', v.a + ' apparizioni')); b.appendChild(tx); list.appendChild(b); }); if (list.childNodes.length) { var dt = h('details', 'd-fold'); dt.open = false; dt.appendChild(h('summary', '', 'Identità principali · ' + Math.min(10, top.length) + ' di ' + fmt(top.length))); dt.appendChild(list); insp.appendChild(dt); }
       var cn = h('details', 'd-fold'); cn.appendChild(h('summary', '', 'Conteggi: anteprima rev.3 e dati reali')); cn.appendChild(h('p', 'd-note', 'Le anteprime rev.3 usavano cifre di censimento (2.171 voci «identità», 77 universi nel canone). L’app conta i dati realmente caricati: ' + fmt((c.ORD.p || []).length) + ' personaggi, ' + us.length + ' nodi della mappa (60 universi e raggruppamenti, ' + cc.L + ' luoghi; il canone ne deduplica 77 per identificatore Wikidata) e ' + fmt(c.IDX.voci.length) + ' voci. Dettaglio in «Come leggere i numeri».')); cn.appendChild(c.btn('d-btn ghost', 'Come leggere i numeri', function () { go({ v: 'cls' }); })); insp.appendChild(cn);
       insp.appendChild(h('p', 'd-note', 'Distanza e orbita non indicano parentela né gerarchia: l’orbita è la classificazione del nodo; la dimensione cresce con il numero di voci collegate. Le linee tratteggiate sono controparti con fonte, mai dedotte.'));
-      if (fx && insp.dataset.s === 'hide') insp.dataset.s = 'min'; grip(insp); var xb = c.btn('d-x', '×', function () { insp.dataset.s = 'hide'; }, { 'aria-label': 'Chiudi il pannello dei dettagli' }); insp.appendChild(xb); c.__sel = n; labels(pz.st.k); if (fx && pz.fly) pz.fly(n.x, n.y, Math.max(pz.st.k, (pz.k0 || 1) * 2.1), 520);
+      if (fx) showSheet(insp); grip(insp); c.__sel = n; labels(pz.st.k); if (fx && pz.fly) pz.fly(n.x, n.y, Math.max(pz.st.k, (pz.k0 || 1) * 2.1), 520);
     }
     q.addEventListener('input', function () {
       var t = nrm(q.value); if (t.length < 2) { hits = null; paint(); return; } hits = {}; var first = null;
@@ -421,8 +432,8 @@
     });
     place(ctr, CX, CY, 'ctr', 'n0', '#f59a23'); pos[ctr] = { x: CX, y: CY }; c.__sel = pos[ctr];
     var insp = h('aside', 'd-insp'); insp.setAttribute('aria-live', 'polite'); app.appendChild(insp); if (W.matchMedia && W.matchMedia('(max-width: 899px)').matches) insp.dataset.s = 'hide';
-    app.appendChild(c.btn('d-reopen', 'Dettagli della relazione', function () { insp.dataset.s = 'min'; }, { 'aria-label': 'Mostra il pannello dei dettagli' }));
-    function sheetX(user) { if (user && insp.dataset.s === 'hide') insp.dataset.s = 'min'; grip(insp); insp.appendChild(c.btn('d-x', '×', function () { insp.dataset.s = 'hide'; }, { 'aria-label': 'Chiudi il pannello dei dettagli' })); }
+    app.appendChild(c.btn('d-reopen', 'Dettagli della relazione', function () { showSheet(insp); }, { 'aria-label': 'Mostra il pannello dei dettagli' }));
+    function sheetX(user) { if (user) showSheet(insp); grip(insp); }
     var pz = panzoom(box, layer, CW, CH, function (k) { layer.style.setProperty('--ls', String(Math.max(1, Math.min(1.5, .9 / k)))); }); controls(c, box, pz, app); box.appendChild(h('div', 'd-hint', 'Trascina · pizzica per lo zoom · tocca un personaggio per vedere la relazione'));
     function head(id) { var v = BY[id]; insp.textContent = ''; insp.appendChild(h('span', 'd-kick', id === ctr ? 'Centro del Nexus' : 'Relazione selezionata')); insp.appendChild(h('h3', '', id === ctr ? v.n : BY[ctr].n + ' e ' + v.n)); insp.appendChild(h('p', 'meta', (v.u ? c.uniNome(v.u) : '') + (v.a ? ' · ' + v.a + ' apparizioni' : ''))); }
     function legend() {
@@ -439,9 +450,10 @@
     }
     head(ctr); var ct = h('div', 'd-counts'); [[Object.keys(nNar).length, 'relazioni narrative'], [Object.keys(nCp).length, 'controparti multiversali'], [Object.keys(nEd).length, showEd ? 'associazioni editoriali (mostrate)' : 'associazioni editoriali (nascoste)']].forEach(function (x) { var d = h('div'); d.appendChild(h('b', '', fmt(x[0]))); d.appendChild(h('small', '', x[1])); ct.appendChild(d); }); insp.appendChild(ct); if (more > 0) insp.appendChild(h('p', 'meta', 'Sono disegnati ' + order.length + ' collegamenti su ' + fmt(order.length + more) + ': usa «Mostra altri» o la ricerca.'));
     var a0 = h('div', 'acts'); a0.appendChild(c.btn('d-btn on', 'Apri il dossier', function () { c.openId(ctr); })); if (more > 0) { a0.appendChild(c.btn('d-btn', 'Mostra altri (+12)', function () { st.cap = Math.min(cap + 12, 480); redraw(); })); a0.appendChild(c.btn('d-btn ghost', 'Mostra tutti (' + fmt(order.length + more) + ')', function () { st.cap = 480; redraw(); })); } insp.appendChild(a0);
-    legend(); sheetX(false);
+    legend();
     if (!showEd && edHidden) insp.appendChild(h('p', 'd-note', edHidden + (edHidden === 1 ? ' associazione editoriale nascosta' : ' associazioni editoriali nascoste') + ': non sono relazioni narrative. Si mostrano solo se attivi «Mostra editoriali», in stile puntinato e con etichetta «editoriale». Le co-apparizioni non compaiono mai.'));
     else insp.appendChild(h('p', 'd-note', 'Le co-apparizioni non sono relazioni e non compaiono qui.'));
+    sheetX(false);
     setTimeout(function () { pz.fit(); }, 30); W.addEventListener('resize', function r() { if (!box.isConnected) { W.removeEventListener('resize', r); return; } pz.fit(); });
   }
 

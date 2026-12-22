@@ -345,7 +345,14 @@ try:
     _DOLD = '    s.onload = function () { done(!!(W.tvaA3 && W.tvaA3.render)); }; s.onerror = function () { done(false); }; D.head.appendChild(s);\n  }'
     def drev(t): return t.replace(_DNEW, _DOLD, 1)
     ok('G11 index.html: unica differenza ammessa da Consegna D = aggancio loadD (d-asset.js, d.js, d.css) nel caricatore Atlas', _DNEW in ni and drev(ni).count('loadD') == 0 and drev(ni).count(_DOLD) == 1)
-    def fuori13(t): return fuori(f13rev(carev(cbrev(ccrev(drev(t))))))
+    # Consegna E2 (22/12/2026, autorizzata dall'utente): SOLO presentazione della Centrale TVA (CSS + etichette «Dettagli», clic sulla riga); nessuna logica XP/ranghi/distintivi.
+    def erev(t):
+        t = _re.sub(r"/\* E2 \u00b7 pulsanti \u00abDossier\u00bb ripetuti.*?(?=/\* ---- Indice compatto)", '', t, count=1, flags=_re.S)
+        t = _re.sub(r"    /\* E2: tutta la riga.*?\n    r\.addEventListener\('click'.*?\n", '', t, count=1)
+        t = t.replace("el('button', 'cen-dbtn', 'Dettagli')", "el('button', 'cen-dbtn', 'Dossier')").replace("b.textContent = open ? 'Chiudi' : 'Dettagli';", "b.textContent = open ? 'Chiudi dossier' : 'Dossier';")
+        return t
+    ok('G12 index.html: unica differenza ammessa da Consegna E2 = presentazione della Centrale (CSS, etichette Dettagli, clic sulla riga)', 'E2 \u00b7 pulsanti' in ni and erev(ni).count('E2 \u00b7 ') == 0 and "el('button', 'cen-dbtn', 'Dossier')" in erev(ni) and 'Chiudi dossier' in erev(ni) and erev(ni).count('tutta la riga') == 0)
+    def fuori13(t): return fuori(f13rev(carev(cbrev(ccrev(drev(erev(t)))))))
     ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche dichiarate in G6/G8/G9)', fuori(oi) == fuori13(ni))
     for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:
         ok('G4 %s identico a %s' % (f, REF11), subprocess.run(['git', 'show', REF11 + ':' + f], cwd=ROOT, capture_output=True, text=True).stdout == open(os.path.join(ROOT, f)).read())

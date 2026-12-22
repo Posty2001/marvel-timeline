@@ -44,6 +44,15 @@ body.playing #setupsel,body.playing .lead,body.playing #daily_notice{display:non
 #identikit_view figure{margin:8px 0 0;text-align:center}#identikit_view img{width:min(150px,45%)!important;margin:0 auto}#identikit_view figcaption{font-size:11px;color:var(--mut);margin-top:4px}
 body.kb{padding-bottom:45vh}
 @media(max-width:360px){.helps button{font-size:12px}}
+/* E2 · layout tablet/desktop (solo presentazione, motore e salvataggi invariati) */
+@media(min-width:768px){
+  main::before{content:"";display:block;grid-column:1/-1;height:170px;margin-bottom:14px;border-radius:16px;border:1px solid var(--gold,#d2b184);background:linear-gradient(180deg,rgba(8,12,22,.05),rgba(8,12,22,.55)),url(../assets/who_am_i_hub.webp) center 30%/cover}
+  main{max-width:1040px!important;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:20px;align-items:start}
+  main>*{grid-column:1/-1}
+  main>#setup,main>#answerp{grid-column:1}
+  main>#setup{grid-row:4}main>#answerp{grid-row:5}main>#cluep{grid-column:2;grid-row:4/span 2}
+}
+@media(min-width:768px) and (max-width:899px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style></head><body><main><h1>Who Am <span>I?</span></h1><p class="lead">Indovina il personaggio Marvel dagli indizi. Il primo indizio è gratuito; ogni aiuto costa 1 credito e riduce il punteggio.</p>
 <div class="panel" id="setup"><div id="setupsel" class="row"><div><label class="fl" for="mode">Modalità</label><select id="mode"><option value="free">Indagine libera</option><option value="daily">Sfida giornaliera</option></select></div><div><label class="fl" for="difficulty">Difficoltà</label><select id="difficulty"><option value="recluta">Recluta · 4 crediti, 7 tentativi</option><option selected="" value="agente">Agente · 3 crediti, 6 tentativi</option><option value="archivista">Archivista · 2 crediti, 6 tentativi</option><option value="custode">Custode · 2 crediti, 5 tentativi</option></select></div><button class="gold" id="new">Inizia indagine</button></div><p id="daily_notice"></p>
 <div id="runbar"><div id="counts" aria-live="polite"></div><button class="ghost" id="leave" type="button" disabled>Esci</button></div></div>

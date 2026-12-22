@@ -456,3 +456,28 @@ html[data-qv] .node .nl.qv-nl-otr{top:auto;bottom:100%;left:auto;right:0;margin:
 html[data-qv] .scr.car-s>#carBreak{align-self:start;align-content:start;grid-auto-rows:min-content}
 html[data-qv] #carBreak>.kicker,html[data-qv] #carBreak>p.srcl,html[data-qv] #carBreak>#carPast{grid-column:1/-1}
 html[data-qv] #carBreak>.qv-tile{min-height:0}
+
+/* E2 · Carriera: righe di griglia distinte (carBreak non più sulla riga di carOnn), colonne con larghezza utile, nessuna parola spezzata */
+@media (min-width:768px) and (min-height:600px){
+  html[data-qv] .scr.car-s{grid-template-columns:minmax(220px,.62fr) minmax(0,1.6fr)}
+  html[data-qv] .scr.car-s>#carBreak.qv-sec{grid-row:6}
+  html[data-qv] .scr.car-s>#carOnn.qv-sec{grid-row:5}
+}
+.qv-onn,#carMaestria{container-type:inline-size}
+.qv-onn-cats{grid-template-columns:1fr}
+@container (min-width:460px){.qv-onn-cats{grid-template-columns:1fr 1fr}}
+html[data-qv] #carMaestria .qv-mgrid{grid-template-columns:1fr}
+@container (min-width:520px){html[data-qv] #carMaestria .qv-mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qv-mcard .sp>b,.qv-onh b,.qv-onl,.qv-onc .qv-onh{overflow-wrap:normal;word-break:normal;hyphens:none}
+.qv-mcard .sp>b{white-space:normal;line-height:1.2}
+.qv-mcard{align-items:flex-start}
+.qv-mcard .qv-mring{flex:none}
+.qv-onh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.qv-onh .qv-onst{margin-left:auto;white-space:nowrap}
+@media (min-width:768px) and (min-height:600px){
+  html[data-qv] .scr.car-s>.btn{align-self:start;justify-self:start;min-width:220px}
+  html[data-qv] .scr.car-s{grid-template-rows:auto auto auto auto auto auto auto}
+  html[data-qv] .scr.car-s[data-sec=trofei]>#carTrofei .qv-trgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1100px) and (min-height:600px){html[data-qv] .scr.car-s[data-sec=trofei]>#carTrofei .qv-trgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html[data-qv] #carStats .qv-tile b{font-size:18px;white-space:nowrap}

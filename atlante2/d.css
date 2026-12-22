@@ -629,3 +629,21 @@ html[data-tva-resolved="light"] .d-node i.u { background: rgba(247,242,230,.7); 
 .d-node i.u { max-width: 118px; box-sizing: border-box; }
 .d-sph.sel .d-lbl { fill: #fff3d4; font-weight: 800; }
 html[data-tva-resolved="light"] .d-sph.sel .d-lbl { fill: #352006; }
+
+/* D4.2 · foglio mobile dentro la mappa, non dietro la barra di navigazione. */
+.d-sheet-head { display: none; }
+.d-sheet-body { display: block; }
+@media (max-width: 899px) {
+  .d-fill .d-app .d-insp { position: absolute; inset: auto 0 0; bottom: 0 !important; height: min(100%, max(280px, 65%)); max-height: 100%; padding: 0 !important; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: contain; touch-action: pan-y; transition: height .22s ease; }
+  .d-fill .d-app .d-insp[data-s="min"], .d-fill .d-app .d-insp[data-s="half"] { height: min(100%, max(280px, 65%)); max-height: 100%; overflow: hidden; }
+  .d-fill .d-app .d-insp[data-s="full"] { height: 100%; max-height: 100%; }
+  .d-fill .d-app .d-insp[data-s="hide"] { display: none; }
+  .d-insp .d-sheet-head { flex: 0 0 44px; display: flex; align-items: center; justify-content: center; position: relative; background: var(--d-s1); border-bottom: 1px solid var(--d-line); }
+  .d-insp .d-grip { position: static; width: auto; margin: 0; height: 44px; min-width: 100px; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 4px; flex-direction: column; color: var(--d-gold2); font: 600 11px var(--d-ui); }
+  .d-insp .d-grip i { width: 36px; height: 3px; flex: none; }
+  .d-insp .d-x { top: 0; right: 6px; width: 44px; height: 44px; }
+  .d-insp .d-sheet-body { flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; touch-action: pan-y; padding: 12px 16px 18px; box-sizing: border-box; }
+  .d-insp .d-sheet-body .list { max-height: none; overflow: visible; }
+  html.tva-d-full .d-insp .d-sheet-body { padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .d-fill .d-app .d-insp { transition: none !important; } }

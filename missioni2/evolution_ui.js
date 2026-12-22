@@ -29,7 +29,7 @@
   function primaMancante(q) { return q.req.filter(function (r) { return !r.ok; })[0] || q.req[0]; }
   function riga(s) {   /* una sola riga di avanzamento, onesta: il requisito più vicino del prossimo sigillo */
     if (!s.next) return s.n === 'Analista' || s.n === 'Agente sul Campo' ? 'Tre sigilli ottenuti · specializzazione compiuta' : 'Tre sigilli ottenuti · specializzazione compiuta';
-    var r = primaMancante(s.next); return (s.got ? s.got + ' sigill' + (s.got === 1 ? 'o' : 'i') + ' · ' : 'Nessun sigillo ancora · ') + nm(r.have) + ' / ' + nm(r.need) + ' ' + r.l.toLowerCase() + ' per il ' + s.next.nome.toLowerCase();
+    var r = primaMancante(s.next); return (s.got ? s.got + ' sigill' + (s.got === 1 ? 'o' : 'i') + ' · ' : 'Nessun sigillo ancora · ') + s.next.nome + ': ' + nm(r.have) + ' / ' + nm(r.need) + ' ' + r.l.toLowerCase();
   }
   function caricaScene(cb) {
     /* M3.1: servono sia scene5.js (sfondi della t5+, tra cui «variante-prima») sia sfondi.js (registro); se la Tessera ne ha caricato solo uno, si carica quello mancante */
