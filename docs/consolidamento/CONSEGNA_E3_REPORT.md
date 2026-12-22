@@ -41,3 +41,6 @@ Preesistenti NON risolti (identici senza modifiche, già registrati): `m51_ui_te
 
 ## 8. Aperto
 Safari/iPad reali; RES-B6 (HUD «Agente sul Campo» nel hub: contratto di sola lettura già in B, collaudo reale); revisione completa Rankings (Modelli/Immagini/Statistiche/Cestino/Backup); uniformare l'hub Arcade alla palette; Obiettivi personali (espansione); soglie «Agente sul Campo»; R-001 e kit FC. Skill/Design System da aggiornare dopo l'approvazione.
+
+## 9. Difetto di pacchetto trovato dal controllo offline a freddo (ereditato da E2)
+Il banner tablet/desktop di Secret Wars Draft (E2) usa `arcade/assets/arcade_hub.webp`, escluso per errore dall'allowlist («non referenziata»): nel deploy sarebbe stato 404 (offline 503). Corretto: file incluso nel pacchetto e nel precache Arcade (`tools/arcade_precache.py`, manifest rigenerato, +257 KB). Anche lo ZIP E2 ne era privo.

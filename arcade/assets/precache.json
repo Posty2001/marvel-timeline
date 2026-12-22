@@ -222,7 +222,8 @@
   "./arcade/assets/draft_identity_cards/war-machine.webp",
   "./arcade/assets/draft_identity_cards/wasp.webp",
   "./arcade/assets/draft_identity_cards/wolverine.webp",
-  "./arcade/assets/who_am_i_hub.webp"
+  "./arcade/assets/who_am_i_hub.webp",
+  "./arcade/assets/arcade_hub.webp"
  ],
- "bytes": 1753320
+ "bytes": 2010532
 }

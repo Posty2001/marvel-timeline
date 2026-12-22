@@ -25,12 +25,7 @@
     "arcade/time-crisis/**",
     "arcade/assets/escape_scenes/**"
   ],
-  "esclusioni_file": [
-    {
-      "path": "arcade/assets/arcade_hub.webp",
-      "motivo": "immagine non referenziata da alcuna pagina (hub B4 usa who_am_i_hub.webp e ritratti Draft); resta nel repository"
-    }
-  ],
+  "esclusioni_file": [],
   "escluse_dal_deploy_per_categoria": {
     "docs/": "documentazione, report e anteprime",
     "tests/": "test e risultati",
