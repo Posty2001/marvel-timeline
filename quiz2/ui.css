@@ -451,3 +451,8 @@ html[data-qv] .node .nl.qv-nl-ob{top:100%;bottom:auto;left:0;right:auto;margin:3
 html[data-qv] .node .nl.qv-nl-obr{top:100%;bottom:auto;left:auto;right:0;margin:3px 0 0;transform:none;text-align:right;align-items:flex-end}
 html[data-qv] .node .nl.qv-nl-ot{top:auto;bottom:100%;left:0;right:auto;margin:0 0 3px;transform:none;text-align:left;align-items:flex-start}
 html[data-qv] .node .nl.qv-nl-otr{top:auto;bottom:100%;left:auto;right:0;margin:0 0 3px;transform:none;text-align:right;align-items:flex-end}
+
+/* E1: «Da dove arrivano i PC» — riquadri a altezza naturale (la riga della griglia genitore, estesa dall'eroe, non deve stirarli) */
+html[data-qv] .scr.car-s>#carBreak{align-self:start;align-content:start;grid-auto-rows:min-content}
+html[data-qv] #carBreak>.kicker,html[data-qv] #carBreak>p.srcl,html[data-qv] #carBreak>#carPast{grid-column:1/-1}
+html[data-qv] #carBreak>.qv-tile{min-height:0}

@@ -623,3 +623,9 @@ html[data-tva-resolved="light"] .d-node i.u { background: rgba(247,242,230,.7); 
 .d-sit { text-align: left; background: none; border: 0; border-radius: 10px; min-height: 52px; padding: 8px 12px; color: var(--d-tx); cursor: pointer; display: grid; gap: 2px; }
 .d-sit b { font: 600 14px var(--d-ui); } .d-sit small { color: var(--d-dim); font-size: 12px; }
 .d-sit:hover, .d-sit:focus-visible { background: var(--d-s2); outline: none; }
+
+/* D4.1 · correzioni mirate di leggibilità. Nomi interi, alias su una nuova riga. */
+.d-node b.n { width: 100%; max-width: 118px; box-sizing: border-box; padding: 2px 3px; white-space: pre-line; word-break: normal; overflow-wrap: normal; text-wrap: balance; -webkit-line-clamp: 3; }
+.d-node i.u { max-width: 118px; box-sizing: border-box; }
+.d-sph.sel .d-lbl { fill: #fff3d4; font-weight: 800; }
+html[data-tva-resolved="light"] .d-sph.sel .d-lbl { fill: #352006; }
