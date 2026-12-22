@@ -74,7 +74,7 @@ with sync_playwright() as pw:
     g = p.evaluate("(function(){var s=new Set();for(var i=1;i<=8;i++){s.add(tvaQuizIcons.grade(i,64).innerHTML)}return s.size})()"); chk(g == 8, '8 emblemi dei gradi distinti')
     go(p, "TVAQuizLab.go('home')"); chk(p.evaluate("document.querySelectorAll('.hero .orb').length") == 8 and p.evaluate("!!document.querySelector('.hero .core')"), 'orbita del Varco: nucleo + 8 categorie')
     go(p, "TVAQuizLab.go('carriera')"); sec = p.evaluate("Array.from(document.querySelectorAll('.qv-seg[aria-label=\"Sezioni della Carriera\"] button')).map(function(b){return b.textContent})")
-    chk(sec == ['Grado', 'Maestria', 'Sala dei trofei', 'Registro errori', 'Statistiche'], 'sezioni di Carriera: %s' % sec)
+    chk(sec == ['Grado', 'Maestria', 'Sala dei trofei', 'Onnisciente', 'Registro errori', 'Statistiche'], 'sezioni di Carriera: %s' % sec)
     go(p, "TVAQuizLab.go('coll')"); chk(p.evaluate("!!document.getElementById('btnSala')"), 'link Collezione → Sala dei trofei')
     p.click('#btnSala'); p.wait_for_timeout(600); chk(p.evaluate("!document.getElementById('carTrofei').hidden"), 'la Sala dei trofei si apre sulla sezione trofei')
     chk(not errs, 'nessun errore JS (2): %s' % errs); c.close()

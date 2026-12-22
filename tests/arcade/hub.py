@@ -28,16 +28,16 @@ def seed(pg, d):
 with sync_playwright() as p:
     br = p.chromium.launch()
     for w in (320, 390, 430):
-        ctx, pg = newctx(br, w); pg.goto(URL); pg.wait_for_selector('a.game'); ev(pg, "document.querySelectorAll('.sec2').forEach(d=>d.open=true)")
+        ctx, pg = newctx(br, w); pg.goto(URL); pg.wait_for_selector('a.ab-g'); ev(pg, "document.querySelectorAll('.sec2').forEach(d=>d.open=true)")
         o = ev(pg, "({sw:document.documentElement.scrollWidth,iw:innerWidth,t:document.body.innerText})")
         small = ev(pg, "[...document.querySelectorAll('a,button,label.backup-import')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<44).map(e=>(e.id||e.textContent).slice(0,20))")
         rec('H1 %dpx: hub senza overflow orizzontale di pagina, senza «prototipo/Lab», link/pulsanti ≥44px' % w, o['sw'] <= o['iw'] and 'prototip' not in o['t'].lower() and 'quiz lab' not in o['t'].lower() and not small, (o['sw'], o['iw'], small)); ctx.close()
-    ctx, pg = newctx(br); pg.goto(URL); seed(pg, {**SEED, **XP}); pg.reload(); pg.wait_for_selector('a.game'); ev(pg, "document.querySelectorAll('.sec2').forEach(d=>d.open=true)")
+    ctx, pg = newctx(br); pg.goto(URL); seed(pg, {**SEED, **XP}); pg.reload(); pg.wait_for_selector('a.ab-g'); ev(pg, "document.querySelectorAll('.sec2').forEach(d=>d.open=true)")
     href = ev(pg, "document.getElementById('tva-resume-link').getAttribute('href')"); full = ev(pg, "document.getElementById('tva-resume-link').href")
     st = urllib.request.urlopen(full).status
     ok = []
     for g, h in {'quiz': '../quiz/?from=arcade', 'who': 'who-am-i/', 'time': 'time-crisis/', 'draft': 'draft/', 'escape': 'escape/'}.items():
-        ev(pg, "localStorage.setItem('tva-arcade-last-visited-v1',JSON.stringify({game:'%s',date:new Date().toISOString()}))" % g); pg.reload(); pg.wait_for_selector('a.game'); ev(pg, "document.querySelectorAll('.sec2').forEach(d=>d.open=true)")
+        ev(pg, "localStorage.setItem('tva-arcade-last-visited-v1',JSON.stringify({game:'%s',date:new Date().toISOString()}))" % g); pg.reload(); pg.wait_for_selector('a.ab-g'); ev(pg, "document.querySelectorAll('.sec2').forEach(d=>d.open=true)")
         u = ev(pg, "document.getElementById('tva-resume-link').href"); ok.append(urllib.request.urlopen(u).status == 200)
     rec('H2 «Riapri gioco» punta ai percorsi reali (5/5 raggiungibili, nessun 404)', all(ok) and st == 200, (href, ok))
     d = ev(pg, "({who:document.getElementById('p-who').textContent+' | '+document.getElementById('p-who-detail').textContent,t:document.getElementById('p-time').textContent+' | '+document.getElementById('p-time-detail').textContent,e:document.getElementById('p-escape').textContent+' | '+document.getElementById('p-escape-detail').textContent})")
@@ -51,7 +51,7 @@ with sync_playwright() as p:
     rec('H5 export: formato tva-arcade-local-backup, include solo chiavi Arcade (nessun XP/account)', bk['format'] == 'tva-arcade-local-backup' and all(k.startswith(('tva-', )) for k in bk['records']) and not any('marvel-ultimate' in k for k in bk['records']) and 'tva-escape-v2:santuario' in bk['records'] and 'tva-draft-save-v1' in bk['records'], list(bk['records'])[:8])
     ctx.close()
     # ripristino su profilo nuovo con XP presente e un dato preesistente diverso
-    ctx, pg = newctx(br); pg.goto(URL); seed(pg, XP); seed(pg, {'tva-crisis-best-v1': '999'}); pg.reload(); pg.wait_for_selector('a.game'); ev(pg, "document.querySelectorAll('.sec2').forEach(d=>d.open=true)")
+    ctx, pg = newctx(br); pg.goto(URL); seed(pg, XP); seed(pg, {'tva-crisis-best-v1': '999'}); pg.reload(); pg.wait_for_selector('a.ab-g'); ev(pg, "document.querySelectorAll('.sec2').forEach(d=>d.open=true)")
     pg.set_input_files('#backup-import', path); pg.wait_for_timeout(500); msg = pg.inner_text('#backup-status')
     after = ev(pg, "(()=>{var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o})()")
     rec('H6 import: ripristina i salvataggi mancanti, NON sovrascrive quelli presenti, XP intatto', 'tva-escape-v2:santuario' in after and after['tva-crisis-best-v1'] == '999' and after['marvel-ultimate-timeline-missioni-xp-bonus'] == XP['marvel-ultimate-timeline-missioni-xp-bonus'], msg)

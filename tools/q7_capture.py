@@ -42,13 +42,13 @@ with sync_playwright() as pw:
             try:
                 p.evaluate(js); p.wait_for_selector(sel.split(',')[0] if ',' not in sel else sel, timeout=8000)
                 if name == '15_carriera': p.click('#btnCarriera'); p.wait_for_selector('#carHero', timeout=15000)
-                p.wait_for_timeout(350); p.screenshot(path='%s/%s__%s.png' % (OUT, vn, name), full_page=(vn == 'iphone390')); n += 1
+                p.wait_for_timeout(350); p.screenshot(path='%s/%s__%s.png' % (OUT, vn, name), full_page=(vn == 'iphone390' and not os.environ.get('Q7_VP'))); n += 1
             except Exception as e: print('SKIP', vn, name, str(e)[:90])
         if vn in ('iphone390', 'ipad_vert', 'desktop'):
             try:
                 p.evaluate("TVAQuizLab.go('setup',{mode:'sfida'})"); p.wait_for_selector('#btnStart'); p.evaluate(PLAY); p.evaluate("TVAQuizLab.go('play')"); p.wait_for_timeout(600)
                 p.screenshot(path='%s/%s__18_domanda.png' % (OUT, vn)); n += 1
-                p.evaluate(RES); p.wait_for_timeout(800); p.screenshot(path='%s/%s__19_risultati.png' % (OUT, vn), full_page=(vn == 'iphone390')); n += 1
+                p.evaluate(RES); p.wait_for_timeout(800); p.screenshot(path='%s/%s__19_risultati.png' % (OUT, vn), full_page=(vn == 'iphone390' and not os.environ.get('Q7_VP'))); n += 1
             except Exception as e: print('SKIP play/result', vn, str(e)[:120])
         c.close()
     # ruota in rotazione (stato animato) su iPhone 390

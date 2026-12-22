@@ -36,9 +36,9 @@ with sync_playwright() as p:
     pg.screenshot(path='/home/claude/arc/home_int1.png')
     base = snap(pg)
     # I2 navigazione
-    pg.click('#hhPlayArcade'); pg.wait_for_url('**/arcade/', timeout=10000); pg.wait_for_selector('a.game', timeout=10000)
-    cards = pg.evaluate("[...document.querySelectorAll('nav.games a.game')].map(a=>[a.getAttribute('href'), a.querySelector('.game-name').textContent])")
-    rec('I2 hub: cinque card (Quiz, Who Am I?, Time Crisis, Draft, Escape) con i link corretti', [c[1] for c in cards] == ['Quiz Marvel', 'Who Am I?', 'Time Crisis', 'Secret Wars Draft', 'Multiverse Escape'] and [c[0] for c in cards] == ['../quiz/?from=arcade', 'who-am-i/', 'time-crisis/', 'draft/', 'escape/'], cards)
+    pg.click('#hhPlayArcade'); pg.wait_for_url('**/arcade/', timeout=10000); pg.wait_for_selector('a.ab-g', timeout=10000)
+    cards = pg.evaluate("[...document.querySelectorAll('nav.ab-games a.ab-g')].map(a=>[a.getAttribute('href'), a.querySelector('.ab-name').textContent])")
+    rec('I2 hub (D-ARC-1): tre card (Quiz Marvel, Who Am I?, Secret Wars Draft) con i link corretti', [c[1] for c in cards] == ['Quiz Marvel', 'Who Am I?', 'Secret Wars Draft'] and [c[0] for c in cards] == ['../quiz/?from=arcade', 'who-am-i/', 'draft/'], cards)
     allok = True; det = []
     for href, name in cards:
         pg.goto(ROOT + 'arcade/' + href, wait_until='domcontentloaded'); pg.wait_for_timeout(900)
@@ -48,7 +48,7 @@ with sync_playwright() as p:
         ok = bool(nav) and ov and (vp or 'quiz' in href); allok &= ok; det.append((name, nav, vp, ov))
     rec('I2b ogni pagina: carica, link di ritorno presente, viewport nel <head>, nessun overflow orizzontale', allok, det)
     # ritorno dai giochi
-    for href in ['who-am-i/', 'time-crisis/', 'draft/', 'escape/']:
+    for href in ['who-am-i/', 'draft/']:
         pg.goto(ROOT + 'arcade/' + href, wait_until='domcontentloaded'); pg.wait_for_timeout(500); pg.click('#tva-arcade-nav a'); pg.wait_for_url('**/arcade/', timeout=8000)
     rec('I2c ritorno all\'hub da tutti e 4 i giochi', pg.url.endswith('/arcade/'))
     pg.click('#arcade-to-app'); wf(pg, "typeof window.tvaFriends!=='undefined'", 60000); pg.wait_for_timeout(1500)
@@ -65,6 +65,22 @@ with sync_playwright() as p:
     pg.goto(ROOT, wait_until='domcontentloaded'); wf(pg, "typeof window.tvaFriends!=='undefined'", 60000); pg.wait_for_timeout(2000)
     after = snap(pg)
     chg = [k for k in base if base[k] != after.get(k) and not re.search(r'(last-visited|tva-arcade|tva-return|sessionstorage)', k)]
+    # registri additivi v2 (Missioni 2.0 / Quiz 2.0): scrivono marcatori di libro mastro all'avvio (sgi:/sgu:, qm:/tg:) -> si verifica che
+    # i valori esistenti (ricompense, migrazione, storico, aggregati, memoria) restino identici e che le voci possano solo crescere.
+    import json as _j
+    def _ld(d, k):
+        try: return _j.loads(d.get(k) or 'null') or {}
+        except Exception: return None
+    ADD = {'marvel-ultimate-timeline-missioni-v2': (('ric',), 'cons'), 'tvaquiz-v2': (('hist', 'agg', 'mem'), 'led')}
+    v2_ok = True; v2_det = []
+    for k, (fixed, grow) in ADD.items():
+        b0, a0 = _ld(base, k), _ld(after, k)
+        if b0 is None or a0 is None: v2_ok = False; v2_det.append((k, 'JSON illeggibile')); continue
+        bad_f = [f for f in fixed if b0.get(f) != a0.get(f)]
+        bad_g = [x for x in (b0.get(grow) or {}) if (a0.get(grow) or {}).get(x) != (b0.get(grow) or {})[x]]
+        if bad_f or bad_g: v2_ok = False; v2_det.append((k, bad_f, bad_g))
+    rec('I4c registri v2 additivi: valori esistenti invariati (le voci del libro mastro possono solo aggiungersi)', v2_ok, v2_det)
+    chg = [k for k in chg if k not in ADD]
     chg_prot = [k for k in chg if re.search(r'(xp|watched|missioni|badge|rank|user-name|tessera|friends)', k)]
     rec('I4 profilo popolato: XP/missioni/watched/nome/Tessera/Friends/Rankings invariati dopo home→Arcade→giochi→Quiz→home', not chg_prot and after['marvel-ultimate-timeline-missioni-xp-bonus'] == SEED['marvel-ultimate-timeline-missioni-xp-bonus'], (chg_prot, chg[:5]))
     rec('I4b nessun errore di pagina durante tutto il percorso', not errs, errs[:3])
@@ -83,10 +99,10 @@ with sync_playwright() as p:
         if any(x.endswith('/arcade/') for x in c): ok_sw = True; break
         pg.wait_for_timeout(500)
     cached = [x for x in c if '/arcade' in x]
-    rec('I6 service worker: shell Arcade in cache (hub + 4 giochi + script condivisi)', ok_sw and all(any(x.endswith(s) for x in c) for s in ['/arcade/', '/arcade/who-am-i/', '/arcade/time-crisis/', '/arcade/draft/', '/arcade/escape/', '/arcade/shared/arcade-nav.js']), cached)
+    rec('I6 service worker: shell Arcade in cache (hub + giochi attivi + script condivisi)', ok_sw and all(any(x.endswith(s) for x in c) for s in ['/arcade/', '/arcade/who-am-i/', '/arcade/draft/', '/arcade/shared/arcade-nav.js']), cached)
     ctx.set_offline(True)
     off = {}
-    for pth in ['arcade/', 'arcade/who-am-i/', 'arcade/time-crisis/']:
+    for pth in ['arcade/', 'arcade/who-am-i/', 'arcade/draft/']:
         try:
             pg.goto(ROOT + pth, wait_until='domcontentloaded', timeout=15000); off[pth] = pg.evaluate("document.title") 
         except Exception as e: off[pth] = 'ERR ' + str(e)[:60]

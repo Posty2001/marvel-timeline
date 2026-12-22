@@ -69,3 +69,7 @@ button.m2-r{cursor:pointer;-webkit-tap-highlight-color:transparent}button.m2-r:a
 .cen-legacy[hidden],.cen-subpanel:has(.sg-root) .cen-legacy{display:none}   /* la card classica della Stagione resta nel DOM (stessi id) ma non si duplica accanto alla Stagione v2 */
 /* M5 — la navigazione integrata occupa l'intera larghezza anche nella griglia a due colonne della Centrale su tablet (layout a due pannelli di Campagne/Stagioni preservato) */
 .cen-panel > .cen-subnav, .cen-panel > .cen-subpanel, .cen-panel > .cen-subtabs { grid-column: 1 / -1; }
+/* E3 — Miss Minutes non copre la Centrale TVA: nella Centrale la linguetta resta ancorata al bordo (come in Atlante e Tessera), tornando intera con tocco/focus. Solo posizione, nessuna logica. */
+html[data-tva-view="centrale"] #mmFab{translate:34px 0;opacity:.92;transition:translate .18s ease,opacity .18s ease}
+html[data-tva-view="centrale"] #mmFab:focus-visible,html[data-tva-view="centrale"] #mmFab:active{translate:0 0;opacity:1}
+@media (prefers-reduced-motion:reduce){html[data-tva-view="centrale"] #mmFab{transition:none}}

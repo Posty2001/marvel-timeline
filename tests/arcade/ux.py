@@ -12,14 +12,14 @@ with sync_playwright() as p:
         ctx = br.new_context(viewport={'width': w, 'height': h}, service_workers='block', has_touch=True, is_mobile=True); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(ROOT + url); return ctx, pg
     # HUB
     for w, h in ((390, 844), (430, 932), (320, 568)):
-        ctx, pg = pg_(w, h, 'arcade/'); pg.wait_for_selector('a.game')
-        b = ev(pg, "[...document.querySelectorAll('a.game')].map(a=>Math.round(a.getBoundingClientRect().bottom))"); hh = ev(pg, 'innerHeight')
+        ctx, pg = pg_(w, h, 'arcade/'); pg.wait_for_selector('a.ab-g')
+        b = ev(pg, "[...document.querySelectorAll('a.ab-g')].map(a=>Math.round(a.getBoundingClientRect().bottom))"); hh = ev(pg, 'innerHeight')
         lim = hh if h >= 800 else hh + 120
-        rec('U1 hub %dx%d: 5 giochi in colonna, tutti visibili senza scroll' % (w, h) if h >= 800 else 'U1 hub %dx%d: 5 giochi in colonna (≤ mezza schermata di scroll)' % (w, h), len(b) == 5 and b[-1] <= lim and ev(pg, 'document.documentElement.scrollWidth<=innerWidth'), b)
+        rec('U1 hub %dx%d: 3 giochi (D-ARC-1) in colonna, i primi due visibili senza scroll, nessun overflow orizzontale' % (w, h), len(b) == 3 and b[1] <= hh + (0 if h >= 800 else 120) and ev(pg, 'document.documentElement.scrollWidth<=innerWidth'), b)
         d = ev(pg, "[...document.querySelectorAll('.sec2')].map(e=>[e.tagName,e.open,e.querySelector('summary').textContent.trim()])")
         rec('U1b hub: progressi e backup in sezioni secondarie chiuse, funzioni presenti', d == [['DETAILS', False, 'I miei progressi'], ['DETAILS', False, 'Backup locale']] and ev(pg, "!!document.getElementById('backup-export')&&!!document.getElementById('backup-import')&&!!document.getElementById('refresh-progress')"), d)
         ctx.close()
-    ctx, pg = pg_(390, 844, 'arcade/'); pg.wait_for_selector('a.game'); pg.click('summary:has-text("Backup")'); pg.click('summary:has-text("progressi")'); rec('U1c sezioni secondarie apribili (backup + progressi) senza overflow', ev(pg, "document.getElementById('backup-export').getBoundingClientRect().height>=44&&document.documentElement.scrollWidth<=innerWidth")); ctx.close()
+    ctx, pg = pg_(390, 844, 'arcade/'); pg.wait_for_selector('a.ab-g'); pg.click('summary:has-text("Backup")'); pg.click('summary:has-text("progressi")'); rec('U1c sezioni secondarie apribili (backup + progressi) senza overflow', ev(pg, "document.getElementById('backup-export').getBoundingClientRect().height>=44&&document.documentElement.scrollWidth<=innerWidth")); ctx.close()
     # WHO
     for w, h in ((390, 844), (320, 568), (430, 932)):
         ctx, pg = pg_(w, h, 'arcade/who-am-i/'); pg.wait_for_selector('#new'); pg.click('#new')

@@ -21,7 +21,7 @@ with sync_playwright() as p:
         pg.goto(ROOT + 'arcade/' + g); pg.wait_for_timeout(5000)
     pg.goto(ROOT + 'arcade/who-am-i/'); pg.wait_for_selector('#new'); pg.click('#new'); pg.click('#identikit'); pg.fill('#guess', ev(pg, 'state.answer.name')); pg.click('#confirm'); pg.wait_for_timeout(1500)
     ctx.set_offline(True)
-    for g, sel, name in (('', 'a.game', 'hub'), ('who-am-i/', '#new', 'Who Am I?'), ('time-crisis/', '#start', 'Time Crisis'), ('draft/', '#new', 'Draft'), ('escape/', '#tabs button', 'Escape')):
+    for g, sel, name in (('', 'a.ab-g', 'hub'), ('who-am-i/', '#new', 'Who Am I?'), ('time-crisis/', '#start', 'Time Crisis'), ('draft/', '#new', 'Draft'), ('escape/', '#tabs button', 'Escape')):
         try:
             pg.goto(ROOT + 'arcade/' + g, wait_until='domcontentloaded'); pg.wait_for_selector(sel, timeout=8000); ok = True
         except Exception as e: ok = False

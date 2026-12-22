@@ -67,3 +67,7 @@ html:not(#rs) .rk-root .rk-tcard .rk-t { background: var(--tva-surface-3); color
 html:not(#rs) .rk-root .rk-th:not(.rk-kt) { color: #f6efe3; }
 html:not(#rs) .rk-root .rk-tcard .rk-th { background: linear-gradient(135deg, hsl(var(--h, 260) 30% 28%), #1c2430); color: #f6efe3; }
 html:not(#rs) .rk-root .rk-tcard .rk-timg { background: linear-gradient(135deg, color-mix(in srgb, var(--tva-gold-deep) 35%, #1c2430), #1c2430); }
+/* E3 — numeri delle medaglie 1-3 leggibili (il colore accento della regola .rk-pos rendeva oro su oro) */
+html:not(#rs) .rk-root .rk-pos.rk-m1 { color: #231505; }
+html:not(#rs) .rk-root .rk-pos.rk-m2 { color: #15171d; }
+html:not(#rs) .rk-root .rk-pos.rk-m3 { color: #1a0d03; }

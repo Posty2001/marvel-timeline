@@ -63,7 +63,7 @@ with sync_playwright() as pw:
     chk(bad == 0, 'Statistiche: nessuna sovrapposizione etichetta/barra (%d)' % bad)
     # 6 carriera: navigazione, Onnisciente per categoria, trofei a tre stati
     go(p, "TVAQuizLab.go('carriera')"); p.wait_for_function("document.querySelectorAll('.qv-seg button').length>=5", timeout=15000); p.wait_for_timeout(300)
-    chk(p.evaluate("document.querySelector('.qv-seg').querySelectorAll('button').length") == 5, 'Carriera: 5 sezioni raggiungibili')
+    chk(p.evaluate("document.querySelector('.qv-seg').querySelectorAll('button').length") == 6, 'Carriera: 6 sezioni raggiungibili (E3: Onnisciente separata)')
     chk(p.evaluate("(function(){var s=document.querySelector('.qv-seg');return s.scrollWidth<=s.clientWidth+1})()"), 'Carriera: nessuna voce tagliata nella navigazione interna')
     n = p.evaluate("document.querySelectorAll('.qv-onc').length"); chk(n == 8, 'Onnisciente: 8 schede per categoria (%d)' % n)
     chk(p.evaluate("[].slice.call(document.querySelectorAll('.qv-onc')).every(function(c){return c.querySelectorAll('.qv-onm').length===3})"), 'Onnisciente: tre valori separati per categoria')

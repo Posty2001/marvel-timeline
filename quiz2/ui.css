@@ -481,3 +481,10 @@ html[data-qv] #carMaestria .qv-mgrid{grid-template-columns:1fr}
 }
 @media (min-width:1100px) and (min-height:600px){html[data-qv] .scr.car-s[data-sec=trofei]>#carTrofei .qv-trgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 html[data-qv] #carStats .qv-tile b{font-size:18px;white-space:nowrap}
+/* E3 — Carriera compatta: requisiti dell'Onnisciente in una sezione separata, richiamata da una riga nel Grado */
+.qv-onn-go{grid-column:1/-1;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;margin-top:4px;border:1px solid var(--qv-line2);border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.qv-onn-go span{flex:1;min-width:0}.qv-onn-go b{font-variant-numeric:tabular-nums}.qv-onn-go .qv-ic{color:var(--qv-mute)}
+.qv-onn-go:focus-visible{outline:2px solid var(--qv-gold,#ddbb82);outline-offset:2px}
+/* E3 — etichette dei livelli leggibili anche quando il percorso le attraversa (alone del colore di fondo) */
+html[data-qv] .node .nl{text-shadow:0 0 2px var(--qv-bg,#101114),0 0 5px var(--qv-bg,#101114),0 0 9px var(--qv-bg,#101114)}
+html[data-qv] .node .nl.qv-nl-b,html[data-qv] .node .nl.qv-nl-ob,html[data-qv] .node .nl.qv-nl-obr{margin-top:8px}
