@@ -3,7 +3,7 @@
 (nero/antracite, bordeaux, oro/beige, avorio). Non tocca: illustrazioni (webp, sceneSvg dei 4 scenari, arte procedurale dei ritratti), payload dati,
 verdi/rossi funzionali. Idempotente (dopo la prima esecuzione non restano colori freddi). Uso: python3 tools/arcade_palette_tva.py [--verifica]"""
 import re, sys, colorsys
-FILES = {'arcade/who-am-i/index.html': [], 'arcade/draft/index.html': []}
+FILES = {'arcade/who-am-i/index.html': [], 'arcade/draft/index.html': [], 'arcade/index.html': []}  # E4: hub (la Ruota SVG del Quiz è illustrazione: preservata)
 def skip_ranges(lines, f):
     s = set()
     for i, l in enumerate(lines):
@@ -57,8 +57,12 @@ def run(write):
                 r, g, b = int(m.group(2)), int(m.group(3)), int(m.group(4)); x = remap(r, g, b)
                 if not x: return m.group(0)
                 n += 1; return '%s(%d,%d,%d' % (m.group(1), *x)
-            l2 = re.sub(r'#[0-9a-fA-F]{3,8}\b', fh, l); l2 = re.sub(r'(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)', fr, l2)
-            L[i] = l2
+            def conv(seg):
+                seg = re.sub(r'#[0-9a-fA-F]{3,8}\b', fh, seg); return re.sub(r'(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)', fr, seg)
+            if f == 'arcade/index.html':   # fuori dagli <svg>…</svg> (illustrazione della Ruota)
+                L[i] = ''.join(p if p.startswith('<svg') else conv(p) for p in re.split(r'(<svg.*?</svg>)', l))
+            else:
+                L[i] = conv(l)
         print(f, 'colori rimappati:', n); tot += n
         if write: open(f, 'w').write('\n'.join(L))
     return tot

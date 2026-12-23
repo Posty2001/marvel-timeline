@@ -11,33 +11,33 @@ html:not(#rs) body #tva-resume small { color: var(--tva-text-dim) !important; }
 html:not(#rs) body #tva-resume a { color: var(--tva-gold) !important; }
 /* tre schede */
 html:not(#rs) body .ab-games { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: .9rem; overflow: visible; padding: 0; margin: 0 0 1.2rem; scroll-snap-type: none; }
-.ab-g { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 15.5rem; padding: 1.1rem; border-radius: 22px; overflow: hidden; isolation: isolate; border: 1px solid var(--ab-line); background: var(--ab-bg); color: #f6efe3; transition: transform .2s, border-color .2s; }
+.ab-g { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 12rem; padding: .95rem 1rem; border-radius: 22px; overflow: hidden; isolation: isolate; border: 1px solid var(--ab-line); background: var(--ab-bg); color: #f6efe3; transition: transform .2s, border-color .2s; }
 .ab-g:hover, .ab-g:focus-visible { transform: translateY(-3px); border-color: var(--ab-acc); outline: none; }
 .ab-g:focus-visible { box-shadow: 0 0 0 3px var(--tva-focus); }
 .ab-art { position: absolute; inset: 0; z-index: -2; }
 .ab-g::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 22%, rgba(8,6,6,.55) 62%, rgba(8,6,6,.9) 100%); }
 .ab-tags { font: 600 .66rem/1.2 var(--tva-font-mono, 'IBM Plex Mono', monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--ab-acc); margin: 0 0 .35rem; }
 .ab-name { font: 600 clamp(1.7rem, 4.4vw, 2.2rem)/1.05 var(--tva-font-display, Spectral, serif); margin: 0; }
-.ab-desc { margin: .35rem 0 0; font-size: .85rem; line-height: 1.4; color: #e6dccb; max-width: 24rem; }
-.ab-go { margin-top: .8rem; display: inline-flex; align-items: center; align-self: flex-start; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; background: var(--ab-acc); color: #1a1208; font-weight: 700; font-size: .85rem; }
+.ab-desc { margin: .25rem 0 0; font-size: .82rem; line-height: 1.35; color: #e6dccb; max-width: 24rem; }
+.ab-go { margin-top: .6rem; display: inline-flex; align-items: center; align-self: flex-start; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; background: var(--ab-acc); color: #1a1208; font-weight: 700; font-size: .85rem; }
 /* 1 Quiz: conoscenza — ruota segmentata, bordeaux e oro */
 .ab-quiz { --ab-acc: #e0b66a; --ab-line: color-mix(in srgb, #e0b66a 40%, #2a1214); --ab-bg: linear-gradient(150deg, #3a1319, #130b0e 70%); }
 .ab-quiz .ab-art svg { position: absolute; right: -4.5rem; top: -3.2rem; width: 17rem; height: 17rem; animation: ab-spin 90s linear infinite; }
 /* 2 Who Am I?: mistero — fascicolo e silhouette (immagine già approvata) */
-.ab-who { --ab-acc: #f0b34c; --ab-line: color-mix(in srgb, #4cc3d9 35%, #1b1608); --ab-bg: #0d1418; }
+.ab-who { --ab-acc: #ddbb82; --ab-line: color-mix(in srgb, #ddbb82 34%, #101114); --ab-bg: #101114; }
 .ab-who .ab-art { background: url("assets/who_am_i_hub.webp") center 22% / cover no-repeat; }
-.ab-who .ab-stamp { position: absolute; top: .9rem; right: .9rem; padding: .25rem .6rem; border: 1.5px solid #f0b34c; border-radius: 4px; transform: rotate(6deg); font: 700 .62rem/1 var(--tva-font-mono, monospace); letter-spacing: .2em; color: #f0b34c; background: rgba(10,8,4,.55); }
+.ab-who .ab-stamp { position: absolute; top: .9rem; right: .9rem; padding: .25rem .6rem; border: 1.5px solid #ddbb82; border-radius: 4px; transform: rotate(6deg); font: 700 .62rem/1 var(--tva-font-mono, monospace); letter-spacing: .2em; color: #ddbb82; background: rgba(10,8,4,.55); }
 /* 3 Draft: strategia — ventaglio di carte (ritratti già approvati) */
-.ab-draft { --ab-acc: #b98bff; --ab-line: color-mix(in srgb, #b98bff 38%, #150f24); --ab-bg: linear-gradient(160deg, #1d1236, #0c0b17 72%); }
-.ab-draft .ab-art .c { position: absolute; width: 6.3rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 10px 24px rgba(0,0,0,.55); top: 1.1rem; }
+.ab-draft { --ab-acc: #c9a15f; --ab-line: color-mix(in srgb, #a8324a 55%, #101114); --ab-bg: linear-gradient(160deg, #3a1a22, #101114 72%); }
+.ab-draft .ab-art .c { position: absolute; width: 6.3rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 10px 24px rgba(0,0,0,.55); top: .7rem; }
 .ab-draft .ab-art .c1 { right: 8.2rem; transform: rotate(-13deg); }
-.ab-draft .ab-art .c2 { right: 4.2rem; transform: rotate(-2deg); top: .6rem; }
+.ab-draft .ab-art .c2 { right: 4.2rem; transform: rotate(-2deg); top: .3rem; }
 .ab-draft .ab-art .c3 { right: .4rem; transform: rotate(10deg); }
 @keyframes ab-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ab-quiz .ab-art svg { animation: none; } .ab-g { transition: none; } }
 @media (min-width: 640px) {
   html:not(#rs) body .ab-games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ab-quiz { grid-column: 1 / -1; min-height: 17rem; }
+  .ab-quiz { grid-column: 1 / -1; min-height: 14rem; }
   .ab-quiz .ab-art svg { width: 24rem; height: 24rem; right: -3rem; top: -5rem; }
   .ab-draft .ab-art .c { width: 8rem; }
   .ab-draft .ab-art .c1 { right: 10rem; } .ab-draft .ab-art .c2 { right: 5.2rem; } .ab-draft .ab-art .c3 { right: .5rem; }
@@ -45,7 +45,7 @@ html:not(#rs) body .ab-games { display: grid !important; grid-template-columns: 
 @media (min-width: 1024px) {
   html:not(#rs) body .ab-games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
   .ab-quiz { grid-column: auto; }
-  .ab-g { min-height: 25rem; padding: 1.5rem; }
+  .ab-g { min-height: 22rem; padding: 1.4rem; }
   .ab-quiz .ab-art svg { width: 21rem; height: 21rem; right: -5rem; top: -2rem; }
   .ab-draft .ab-art .c { width: 7rem; }
   .ab-draft .ab-art .c1 { right: 8.6rem; } .ab-draft .ab-art .c2 { right: 4.4rem; } .ab-draft .ab-art .c3 { right: .4rem; }
@@ -59,3 +59,11 @@ html:not(#rs) body .progress-head button, html:not(#rs) body .backup-actions but
 html:not(#rs) body .ab-hist { font-size: .68rem; color: var(--tva-text-dim); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--tva-focus); outline-offset: 3px; }
 .ab-who::after, .ab-draft::after { background: linear-gradient(180deg, transparent 14%, rgba(8,6,6,.72) 52%, rgba(8,6,6,.94) 100%); }
+
+/* E4 — hub uniformato alla palette TVA: via gli accenti blu/viola/ciano dell'interfaccia (illustrazioni e Ruota invariate) */
+html:not(#rs) body #tva-resume > div:first-child { color: var(--tva-gold) !important; }
+html:not(#rs) body #tva-resume { border-color: var(--tva-line) !important; }
+html:not(#rs) body header .brand, html:not(#rs) body header .status { background: transparent; }
+html:not(#rs) body .ab-quiz .ab-go, html:not(#rs) body .ab-who .ab-go, html:not(#rs) body .ab-draft .ab-go { color: #101114; }
+/* E4 — schermi molto corti (es. 320×568): la descrizione cede il posto, restano tag, titolo e pulsante (area di tocco ≥ 44 px) */
+@media (max-height: 640px) { .ab-g { min-height: 9.5rem; } .ab-desc { display: none; } }

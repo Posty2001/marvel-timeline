@@ -286,6 +286,8 @@ body[data-s=asgard]{--c1:#f3c46a;--c2:#b73d51}body[data-s=wakanda]{--c1:#d69ba5;
   main::before{content:"";display:block;height:150px;margin-bottom:12px;border-radius:16px;border:1px solid #7f6a4b;background:linear-gradient(180deg,rgba(16,15,14,.05),rgba(16,15,14,.6)),url(../assets/arcade_hub.webp) center 40%/cover}
   .actbar .in{max-width:760px!important}
 }
+/* E4 · durante il draft, su schermi bassi il banner decorativo cede spazio: le altre offerte restano visibili sopra la barra Recluta */
+@media(min-width:768px) and (max-height:900px){body.playing main::before{display:none}}
 @media(min-width:1100px){main{max-width:880px!important}.actbar .in{max-width:880px!important}}
 </style></head>
 <body><main><h1>Secret Wars <span>Draft</span></h1><p class="lead">A ogni turno ricevi 5 offerte di forza comparabile (ordine A‑B‑B‑A‑A‑B‑B‑A‑A‑B): scegli, assegna 5 ruoli distinti sfruttando le contromosse e affronta la CPU. Valori di gioco, non scale canoniche.</p>

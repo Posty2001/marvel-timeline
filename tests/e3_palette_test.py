@@ -11,7 +11,7 @@ def ok(c, m):
     if not c: fails.append(m)
 r = subprocess.run([sys.executable, 'tools/arcade_palette_tva.py', '--verifica'], capture_output=True, text=True)
 ok(r.returncode == 0, 'statico: nessun colore freddo nei sorgenti (%s)' % r.stdout.strip().splitlines()[-1])
-JS = r"""()=>{const bad=[];const skip=e=>e.closest('img,svg,canvas,#scene,.art,.portrait,.pc,.card .art,#identikit_view,#reveal');
+JS = r"""()=>{const bad=[];const skip=e=>e.closest('img,svg,canvas,.ab-art,#scene,.art,.portrait,.pc,.card .art,#identikit_view,#reveal');
 for(const e of document.querySelectorAll('body *')){if(skip(e))continue;const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')continue;
 for(const p of ['color','backgroundColor','borderTopColor','borderBottomColor','outlineColor']){const v=s[p];const m=v.match(/rgba?\(([^)]+)\)/);if(!m)continue;const a=m[1].split(/[ ,\/]+/).map(Number);
 if(a.length>3&&a[3]===0)continue;if(p.startsWith('border')&&parseFloat(s[p.replace('Color','Width')])===0)continue;
@@ -31,6 +31,7 @@ with sync_playwright() as pw:
         p.click('#new'); p.wait_for_timeout(500); scan(p, vn+' who partita')
         p.goto(BASE+'/arcade/draft/index.html'); p.wait_for_timeout(600); scan(p, vn+' draft setup')
         p.click('#new'); p.wait_for_timeout(700); scan(p, vn+' draft offerte')
+        p.goto(BASE+'/arcade/index.html'); p.wait_for_timeout(600); scan(p, vn+' hub')
         p.click('#auto') if p.locator('#auto').is_visible() else None
     b.close()
 sys.exit(1 if fails else 0)

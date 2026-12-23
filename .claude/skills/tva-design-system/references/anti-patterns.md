@@ -9,3 +9,7 @@
 - Animazioni continue inutili, lampeggi, effetti che coprono la lettura.
 - Modificare catalogo congelato, regole XP/ranghi/rarità, chiavi di salvataggio, aree CONGELATE (Miss Minutes, Atlas a70, Database Expansion db9, Tessera dopo approvazione).
 - Dichiarare «verificato su Safari/iPad» senza dispositivo reale; dichiarare «completata» senza approvazione.
+
+- **Accenti freddi nell'interfaccia (E3/E4):** niente blu/viola/ciano nei controlli, tag, bordi e testi; ammessi solo dentro illustrazioni e Ruota. Verificare con `tests/e3_palette_test.py`.
+- **Barra fissa che copre le scelte (E4):** ogni barra azione fissa (`.actbar`) deve lasciare visibili e colpibili le opzioni; misurare con `elementFromPoint`.
+

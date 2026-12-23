@@ -71,3 +71,8 @@ html:not(#rs) .rk-root .rk-tcard .rk-timg { background: linear-gradient(135deg, 
 html:not(#rs) .rk-root .rk-pos.rk-m1 { color: #231505; }
 html:not(#rs) .rk-root .rk-pos.rk-m2 { color: #15171d; }
 html:not(#rs) .rk-root .rk-pos.rk-m3 { color: #1a0d03; }
+/* E4 — revisione delle sezioni Modelli / Immagini / Cestino / Backup: card sullo stesso materiale delle altre (niente sfumatura blu-navy storica) e testi di servizio nel font dell'interfaccia */
+html:not(#rs) .rk-root .rk-body .rk-card:not(#rkList .rk-card) { background: linear-gradient(145deg, var(--tva-surface-2), var(--tva-surface-1)); border-color: var(--tva-line); border-radius: 16px; }
+/* !important: la regola globale del tema scuro (index.html, :is(h1…p…)) ha specificità superiore e impone il serif ai paragrafi */
+html:not(#rs) .rk-root p.rk-help, html:not(#rs) .rk-root p.rk-sub, html:not(#rs) .rk-root p.rk-empty, html:not(#rs) .rk-root h3 { font-family: var(--tva-font-ui, Inter, system-ui, sans-serif) !important; line-height: 1.5; }
+html:not(#rs) .rk-root h3 { letter-spacing: .01em; }

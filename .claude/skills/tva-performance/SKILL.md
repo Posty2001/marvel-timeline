@@ -37,3 +37,7 @@ Dopo ogni macro-fase approvata: aggiornare «Fatti misurati» con i numeri nuovi
 **Aggiornamento 03/12/2026:** Missioni ed Evolution 2.0 congelata: moduli lazy, `coerenza.css` solo colore (nessun costo di layout), `scroll-padding-top`/`scroll-margin-top` per le ancore sotto il pulsante ☰. ZIP Netlify m52b: 15,81 MB, 847 file. Safari/iPad reali ancora da collaudare dall'utente.
 
 **Aggiornamento 09/12/2026 — Quiz Marvel 2.0 chiuso operativamente con riserve (build `20261209-1200-q7dp`, commit `59da69b`, branch `release/quiz-marvel-2.0-q7dp`, ZIP `QUIZ_MARVEL_2_0_APPROVATA_q7dp.zip`).** Pacchetto Netlify q7dp 16,59 MB / 868 file. Lezione CSP: `quiz/index.html` deve consentire `'self'` per script/stili/fetch; i test con `bypass_csp` non lo rilevano → guardie `tests/quiz_csp_test.py` e `tests/q7dp_test.py` (CSP reale). Verifiche Safari/iPad reali ancora aperte (barra URL, safe-area, `:has()` per la pausa).
+
+### Aggiornamento Consegna E (E4)
+Precache Arcade 222 file ≈ 2,0 MB (con `arcade_hub.webp` +257 KB). Test sotto carico: `a7_test` può dare long task > 700 ms se eseguito in parallelo ad altre suite (instabilità di carico, non difetto): rieseguire da solo.
+

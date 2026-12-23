@@ -39,3 +39,7 @@ I test UI usano server locale sulla porta 8124 (`python3 -m http.server 8124 --b
 **Aggiornamento 03/12/2026:** congelamento = tag e branch `release/<area>-<build>` sul commit approvato + ZIP definitivo (copia del pacchetto Netlify della build approvata, rinominato) + report. Lezioni: un test automatico che salta i contenitori tematici può nascondere difetti (caso «Conclusa», `tests/m52_chip_test.py`); CSS `:is()` eredita la specificità dell'argomento più forte (usare `:where()` nei pin). Regressione ridotta ammessa se le modifiche sono solo CSS, dichiarandolo.
 
 **Aggiornamento 09/12/2026 — Quiz Marvel 2.0 chiuso operativamente con riserve (build `20261209-1200-q7dp`, commit `59da69b`, branch `release/quiz-marvel-2.0-q7dp`, ZIP `QUIZ_MARVEL_2_0_APPROVATA_q7dp.zip`).** Congelamento Quiz: branch `release/quiz-marvel-2.0-q7dp` pubblicato; tag locale `release/quiz-marvel-2.0-q7dp-approvata` (push del tag rifiutato 403); ZIP = copia del pacchetto Netlify della build. Guardie del Quiz da eseguire solo se si tocca la pagina Quiz: `quiz_csp_test`, `q7dp_test`, `q2_freeze_test`. Report `docs/QUIZ_MARVEL_2_0_CONGELAMENTO_REPORT.md`.
+
+### Aggiornamento Consegna E (E3–E4)
+Il controllo «cold offline» del packaging ha intercettato un asset escluso ma referenziato: dopo ogni modifica a CSS/HTML che referenzia immagini, rigenerare il manifest di precache e rieseguire `tests/release_packaging_test.py` (21). Per i test Arcade che usano `ROOT` passare l'URL radice (`http://127.0.0.1:8124/`).
+
