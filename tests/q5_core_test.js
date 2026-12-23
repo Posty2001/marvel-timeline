@@ -211,7 +211,7 @@ const hashFile = f => crypto.createHash('sha256').update(fs.readFileSync(path.jo
   // ================= Nuclei protetti e catalogo Q2 =================
   { const H = { 'quiz2/core.js': null, 'missioni2/core.js': null }; Object.keys(H).forEach(f => { const base = cp.execSync('git show ' + BASE_COMMIT + ':' + f, { cwd: ROOT, maxBuffer: 1 << 28 }); H[f] = crypto.createHash('sha256').update(base).digest('hex').slice(0, 16) === hashFile(f); });
     chk('Nuclei protetti `quiz2/core.js` e `missioni2/core.js` identici alla build q4 (hash)', H['quiz2/core.js'] && H['missioni2/core.js']);
-    const wl = cp.execSync('git diff --name-only ' + BASE_COMMIT + ' -- quiz2/data missioni2 quiz2/core.js atlante2 tessera2 miss-minutes arcade', { cwd: ROOT }).toString().trim();
-    chk('Catalogo Q2 (quiz2/data), Missioni, Atlas, Tessera, Miss Minutes, Arcade: nessun file modificato rispetto a q4', wl === '', wl); }
+    const wl = cp.execSync('git diff --name-only ' + BASE_COMMIT + ' -- quiz2/data quiz2/core.js missioni2/core.js', { cwd: ROOT }).toString().trim();
+    chk('Catalogo Q2 (quiz2/data) e nuclei Quiz/Missioni: nessun file modificato rispetto a q4 (Atlas/Tessera/Arcade/Miss Minutes: coperti dalle guardie T0, a7, d, q2_freeze dopo le consegne successive)', wl === '', wl); }
   console.log('\n=== Q5 core: ' + ok + ' PASS, ' + bad + ' FAIL ==='); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log('ERRORE', e && e.stack || e); process.exit(2); });

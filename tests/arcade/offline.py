@@ -7,7 +7,7 @@ def rec(n, ok, note=''):
     RES.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + n + ((' — ' + str(note)[:300]) if note else ''), flush=True)
 def ev(pg, e): return pg.evaluate(e)
 with sync_playwright() as p:
-    br = p.chromium.launch(); ctx = br.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page()
+    br = p.chromium.launch(); ctx = br.new_context(bypass_csp=True,viewport={'width': 390, 'height': 844}); pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.add_init_script("try{sessionStorage.setItem('tva-return-home','1')}catch(e){}")
     pg.goto(ROOT, wait_until='domcontentloaded')

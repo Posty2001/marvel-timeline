@@ -43,3 +43,8 @@ I test UI usano server locale sulla porta 8124 (`python3 -m http.server 8124 --b
 ### Aggiornamento Consegna E (E3–E4)
 Il controllo «cold offline» del packaging ha intercettato un asset escluso ma referenziato: dopo ogni modifica a CSS/HTML che referenzia immagini, rigenerare il manifest di precache e rieseguire `tests/release_packaging_test.py` (21). Per i test Arcade che usano `ROOT` passare l'URL radice (`http://127.0.0.1:8124/`).
 
+
+
+## Consegna F (23/12/2026) — lezioni
+- Prima di una RC eseguire `python3 tools/rc_static_audit.py` (CSP, SRI, sink, segreti, progetto Firebase) e `python3 tools/rc_perf_probe.py` (misure emulate, da confrontare col collaudo reale). Le pagine Arcade attive hanno CSP propria (`tests/f_arcade_csp_test.py`): i test legacy con espressioni-stringa in `wait_for_function` usano `bypass_csp=True` (limite del harness, non dell'app).
+- Un test rosso preesistente non si «accetta»: cercare la causa (nel 100 % dei casi di F era il test: ingresso Friends 3.0, whitelist del feed approvato, XP di un Rapporto legittimo, confronti storici obsoleti, percorsi d'ambiente).

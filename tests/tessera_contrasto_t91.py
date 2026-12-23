@@ -56,4 +56,4 @@ if __name__ == '__main__':
                     print('   ', sorted([(v, k) for k, v in d.items() if v < 4.5])[:14])
             c.close()
         b.close()
-    json.dump(res, open('/tmp/ct91/%s.json' % tag, 'w'), indent=1); print('TOTALE misure sotto soglia:', fails)
+    __import__('os').makedirs('/tmp/ct91',exist_ok=True); json.dump(res, open('/tmp/ct91/%s.json' % tag, 'w'), indent=1); print('TOTALE misure sotto soglia:', fails)

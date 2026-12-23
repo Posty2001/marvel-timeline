@@ -9,7 +9,7 @@ INS={'top':59,'bottom':34,'left':0,'right':0}
 ORDER='ABBAABBAAB'
 SCN=['asgard','wakanda','quantum','battleworld'];LV=['recluta','stratega','maestro']
 def page(b,w=390,h=844,reduced=False,init=None,fresh=True,ctx=None):
-    c=ctx or b.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True,service_workers='block',reduced_motion='reduce' if reduced else 'no-preference')
+    c=ctx or b.new_context(bypass_csp=True,viewport={'width':w,'height':h},is_mobile=True,has_touch=True,service_workers='block',reduced_motion='reduce' if reduced else 'no-preference')
     pg=c.new_page();c.new_cdp_session(pg).send('Emulation.setSafeAreaInsetsOverride',{'insets':INS});pg.errs=[];pg.on('pageerror',lambda e:pg.errs.append(str(e)))
     if init:pg.add_init_script(init)
     pg.goto(URL);pg.wait_for_selector('#new');return c,pg

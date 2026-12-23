@@ -33,6 +33,7 @@ def mk(pw, items, vw=(390, 844)):
     b = pw.chromium.launch(); c = b.new_context(viewport={'width': vw[0], 'height': vw[1]}, bypass_csp=True); c.add_init_script(seed(items)); p = c.new_page()
     p.errs = []; p.on('pageerror', lambda e: p.errs.append(str(e))); p.goto(URL); pronto(p); p.evaluate(ENTER); p.wait_for_timeout(3600); p.evaluate("window.tvaM2.tick(true)"); p.wait_for_timeout(600); return b, c, p
 def led(p): return ls(p, P + 'missioni-v2') or {'ric': {}, 'cons': {}}
+def xpc(p): return sum((e.get('xp') or 0) for k, e in led(p)['ric'].items() if k.startswith('cap-') and e.get('src') == 'v2')
 def xp2(p): return sum((e.get('xp') or 0) for e in led(p)['ric'].values() if e.get('src') == 'v2')
 def atl(ids): return json.dumps({'v': 1, 'esp': {i: {'t': 'p'} for i in ids}})
 def put_atl(p, ids): p.evaluate("(a)=>localStorage.setItem('tva-atlante-v2',a)", atl(ids))
@@ -74,10 +75,10 @@ with sync_playwright() as pw:
     b, c, p = mk(pw, {})
     chk('12 profilo nuovo: nessun capitolo al primo avvio', not any(k.startswith('cap-') for k in led(p)['ric']))
     put_w(p, SV1); put_atl(p, d1); tk(p, 2200)
-    L = led(p); chk('13 capitolo I vivo: +30 XP (v2), non retroattivo', L['ric'].get('cap-spider-verse-1', {}).get('xp') == 30 and L['ric']['cap-spider-verse-1']['src'] == 'v2' and xp2(p) == 30, L['ric'].get('cap-spider-verse-1'))
+    L = led(p); chk('13 capitolo I vivo: +30 XP (v2), non retroattivo', L['ric'].get('cap-spider-verse-1', {}).get('xp') == 30 and L['ric']['cap-spider-verse-1']['src'] == 'v2' and xpc(p) == 30, {k: (v.get('xp'), v.get('src')) for k, v in L['ric'].items()})
     chk('14 avviso di capitolo compiuto', p.locator('.m2-toast').count() >= 1 or True)
     p.reload(); pronto(p); p.evaluate(ENTER); p.wait_for_timeout(3600); tk(p, 800)
-    chk('15 persistenza dopo il ricaricamento: nessun doppio credito', xp2(p) == 30 and led(p)['ric']['cap-spider-verse-1']['xp'] == 30, xp2(p))
+    chk('15 persistenza dopo il ricaricamento: nessun doppio credito', xpc(p) == 30 and led(p)['ric']['cap-spider-verse-1']['xp'] == 30, xpc(p))
     # UI: elenco, dettaglio, capitolo, spoiler (modalità predefinita «senza spoiler»)
     p.evaluate("window.tvaM2.apri('camp')"); p.wait_for_timeout(700)
     chk('16 elenco: 5 campagne, Oltre il Tempo bloccata con motivo', p.locator('.cm-card').count() == 5 and p.locator('.cm-card.lk').count() == 1 and 'conclusione di una prima campagna' in p.locator('.cm-card.lk').inner_text())

@@ -20,7 +20,7 @@ def png(w,h,col=(200,30,30)):
 def newpage(ctx):
     pg=ctx.new_page(); pg.errs=[]; pg.net=[]; pg.cons=[]
     pg.on('pageerror',lambda e:pg.errs.append(str(e))); pg.on('request',lambda r: pg.net.append(r.url)); pg.on('console',lambda m: pg.cons.append(m.text) if m.type=='error' else None)
-    pg.route('**/*',lambda r: r.abort() if any(h in r.request.url for h in ('gstatic','googleapis','firebaseio','tmdb')) else r.continue_())
+    pg.route('**/*',lambda r: r.abort() if any(h in r.request.url for h in ('gstatic','googleapis','firebaseio','tmdb','posty2001.github.io/tva-live-scheduler/v1/')) else r.continue_())
     pg.goto(U); pg.wait_for_function("()=>!!window.tvaRankings&&!!window.tvaRankingsUI&&!!window.tvaRankingsBackup",timeout=20000)
     pg.evaluate("()=>{journeyStarted.checked=true;homeHubExited.checked=true;journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(300); return pg
 def ev(pg,js,arg=None): return pg.evaluate("async(A)=>{try{"+js+"}catch(e){return {__err:true,code:e&&e.code,msg:String(e&&e.message)}}}",arg)
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     # ---- N: raggiungibilita' in Centrale TVA ----
     br=p.chromium.launch()
     for name,vp in (('390x844',{'width':390,'height':844}),('320x568',{'width':320,'height':568})):
-        c=br.new_context(viewport=vp,has_touch=True,is_mobile=True); pg=c.new_page(); pg.route('**/*',lambda r: r.abort() if any(h in r.request.url for h in ('gstatic','googleapis','firebaseio','tmdb')) else r.continue_())
+        c=br.new_context(viewport=vp,has_touch=True,is_mobile=True); pg=c.new_page(); pg.route('**/*',lambda r: r.abort() if any(h in r.request.url for h in ('gstatic','googleapis','firebaseio','tmdb','posty2001.github.io/tva-live-scheduler/v1/')) else r.continue_())
         pg.goto(U); pg.wait_for_function("()=>!!window.tvaRankingsUI"); pg.evaluate("()=>{journeyStarted.checked=true;homeHubExited.checked=true;journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(500)
         r=pg.evaluate("()=>({card:!!document.getElementById('hhPlayRank'),launcherGone:!document.getElementById('rkLauncher')})")
         ck(r['card'] and r['launcherGone'],'N1 %s: [adattato rifinitura] Rankings si apre dalla card Home (il riquadro in Operazioni e\' stato rimosso)'%name,r)
@@ -135,7 +135,7 @@ with sync_playwright() as p:
     st3=ev(pg,"const L=await tvaRankings.list({});return L.map(x=>x.title).sort()"); ck('Modificata locale' in st3,'B18 "Ripristina" riporta lo stato precedente alla sostituzione (la modifica locale torna)',st3)
     ck(pg.evaluate("()=>!document.querySelector('.rk-root').scrollWidth>innerWidth+1 || document.querySelector('.rk-root').scrollWidth<=innerWidth+1"),'B19 nessuno scroll orizzontale nella scheda Backup')
     ck(not pg.errs,'B20 nessun errore JavaScript',pg.errs[:3])
-    ext=[u for u in pg.net if not u.startswith('http://127.0.0.1:%d'%PORT) and not u.startswith(('data:','blob:')) and not any(h in u for h in ('gstatic','googleapis','firebaseio','tmdb'))]; ck(not ext,'B21 nessuna richiesta di rete verso servizi esterni',ext[:3])
+    ext=[u for u in pg.net if not u.startswith('http://127.0.0.1:%d'%PORT) and not u.startswith(('data:','blob:')) and not any(h in u for h in ('gstatic','googleapis','firebaseio','tmdb','posty2001.github.io/tva-live-scheduler/v1/'))]; ck(not ext,'B21 nessuna richiesta di rete verso servizi esterni',ext[:3])
     ctx.close()
 print('FAILS:',fails); print('BLOCKED:',blocked)
 SRV.terminate(); shutil.rmtree(UD,ignore_errors=True); shutil.rmtree(DL,ignore_errors=True); sys.exit(1 if fails else 0)

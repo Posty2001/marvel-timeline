@@ -2,12 +2,12 @@
 import sys,io,statistics,re
 from playwright.sync_api import sync_playwright
 from PIL import Image
-F=sys.argv[1] if len(sys.argv)>1 else 'file:///home/claude/work/index.html'
+F=sys.argv[1] if len(sys.argv)>1 else 'file://'+__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'index.html')
 SRC=F.replace('file://','') if F.startswith('file://') else None
 def lin(c):
     c/=255; return c/12.92 if c<=0.03928 else ((c+0.055)/1.055)**2.4
 def L(r,g,b): return 0.2126*lin(r)+0.7152*lin(g)+0.0722*lin(b)
-IDS=sorted(set(re.findall(r"'(uni-[a-z0-9-]+)'",open('/home/claude/work/index.html').read())))
+IDS=sorted(set(re.findall(r"'(uni-[a-z0-9-]+)'",open(F[len('file://'):] if F.startswith('file://') else __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__))),'index.html')).read())))
 INFO="""()=>[...document.querySelectorAll('#atlas2 .ud-st')].map(e=>{const cs=getComputedStyle(e);let op=1;for(let x=e;x;x=x.parentElement)op*=parseFloat(getComputedStyle(x).opacity);return {cls:e.className,color:cs.color,op,vis:e.offsetParent!==null}})"""
 worst={}
 with sync_playwright() as p:

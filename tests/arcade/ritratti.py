@@ -7,7 +7,7 @@ R=[]
 def rec(n,ok,note=''):R.append(bool(ok));print(('PASS' if ok else 'FAIL'),n,'' if ok else '— %s'%(str(note)[:300],),flush=True)
 INS={'top':59,'bottom':34,'left':0,'right':0}
 def page(b,w=390,h=844,sw='block',init=None,ctx=None):
-    c=ctx or b.new_context(viewport={'width':w,'height':h},is_mobile=True,has_touch=True,service_workers=sw)
+    c=ctx or b.new_context(bypass_csp=True,viewport={'width':w,'height':h},is_mobile=True,has_touch=True,service_workers=sw)
     pg=c.new_page();c.new_cdp_session(pg).send('Emulation.setSafeAreaInsetsOverride',{'insets':INS});pg.errs=[];pg.on('pageerror',lambda e:pg.errs.append(str(e)))
     pg.goto(URL);pg.wait_for_selector('#new');return c,pg
 def start(pg,k='asgard',l='recluta'):
@@ -60,7 +60,7 @@ with sync_playwright() as p:
         rec('R4b %s nessun errore JS'%k,not pg.errs,pg.errs[:2]);c.close()
     # fallback
     def fb(name,setup,expect_svg_ids=None):
-        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block');pg=c.new_page();pg.errs=[];pg.on('pageerror',lambda e:pg.errs.append(str(e)));setup(pg)
+        c=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block');pg=c.new_page();pg.errs=[];pg.on('pageerror',lambda e:pg.errs.append(str(e)));setup(pg)
         pg.goto(URL);pg.wait_for_selector('#new');pg.click('#new');pg.wait_for_selector('#pool .card');pg.wait_for_timeout(1200)
         return c,pg
     # F1 un file manca
@@ -88,7 +88,7 @@ with sync_playwright() as p:
     rec('F4 voci non valide (status, percorso, rights, sha) ignorate; voce valida usata',(not r['thor'] and not r['loki'] and not r['hela'] and not r['odin'] and r['bishop']),r)
     c.close()
     # offline con service worker
-    c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    c=b.new_context(bypass_csp=True,viewport={'width':390,'height':844},is_mobile=True,has_touch=True);pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.add_init_script("try{sessionStorage.setItem('tva-return-home','1')}catch(e){}")
     pg.goto(ROOT,wait_until='domcontentloaded');t=0
     while t<60 and not pg.evaluate("!!(navigator.serviceWorker&&navigator.serviceWorker.controller)"):
