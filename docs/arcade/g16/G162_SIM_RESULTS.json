@@ -1,0 +1,504 @@
+{
+ "seed": 20261224,
+ "regole": "4.0-tattico",
+ "generato": "2026-12-24",
+ "A": {
+  "4 round": {
+   "partite": 1960,
+   "pareggi": 3.7,
+   "duelli": 7442,
+   "roundPerDuello": 3.72,
+   "koPct": 28.8,
+   "puntiPct": 71.2,
+   "pareggioDuelloPct": 7.3,
+   "doppioKOPct": 2.4,
+   "entropiaAzioniBit": 2.214,
+   "roundSenzaDanniPct": 40,
+   "stalliPct": 37.6,
+   "terneIdenticheCpuPct": 63.8,
+   "azioniPct": {
+    "assalto": 31.8,
+    "guardia": 22.1,
+    "schivata": 20.6,
+    "recupero": 16.9,
+    "speciale": 8.6
+   },
+   "lato": [
+    954,
+    934
+   ],
+   "msPartita": 0.97,
+   "matrice": {
+    "Sempre Assalto": {
+     "Sempre Assalto": 41,
+     "Sempre Guardia": 60,
+     "Sempre Schivata": 30,
+     "Sempre Recupero": 100,
+     "Assalto+Speciale": 51,
+     "Casuale": 95,
+     "Recluta": 80
+    },
+    "Sempre Guardia": {
+     "Sempre Assalto": 36,
+     "Sempre Guardia": 54,
+     "Sempre Schivata": 54,
+     "Sempre Recupero": 49,
+     "Assalto+Speciale": 30,
+     "Casuale": 26,
+     "Recluta": 28
+    },
+    "Sempre Schivata": {
+     "Sempre Assalto": 60,
+     "Sempre Guardia": 63,
+     "Sempre Schivata": 53,
+     "Sempre Recupero": 36,
+     "Assalto+Speciale": 43,
+     "Casuale": 24,
+     "Recluta": 28
+    },
+    "Sempre Recupero": {
+     "Sempre Assalto": 0,
+     "Sempre Guardia": 68,
+     "Sempre Schivata": 51,
+     "Sempre Recupero": 45,
+     "Assalto+Speciale": 0,
+     "Casuale": 3,
+     "Recluta": 0
+    },
+    "Assalto+Speciale": {
+     "Sempre Assalto": 39,
+     "Sempre Guardia": 68,
+     "Sempre Schivata": 53,
+     "Sempre Recupero": 100,
+     "Assalto+Speciale": 61,
+     "Casuale": 95,
+     "Recluta": 88
+    },
+    "Casuale": {
+     "Sempre Assalto": 5,
+     "Sempre Guardia": 66,
+     "Sempre Schivata": 74,
+     "Sempre Recupero": 91,
+     "Assalto+Speciale": 5,
+     "Casuale": 43,
+     "Recluta": 30
+    },
+    "Recluta": {
+     "Sempre Assalto": 20,
+     "Sempre Guardia": 66,
+     "Sempre Schivata": 69,
+     "Sempre Recupero": 100,
+     "Assalto+Speciale": 14,
+     "Casuale": 70,
+     "Recluta": 50
+    }
+   },
+   "politicheDominate": 1,
+   "mediaPerPolitica": {
+    "Sempre Assalto": 65.3,
+    "Sempre Guardia": 39.6,
+    "Sempre Schivata": 43.9,
+    "Sempre Recupero": 23.9,
+    "Assalto+Speciale": 72,
+    "Casuale": 44.9,
+    "Recluta": 55.6
+   },
+   "scartoMax": 48.1
+  },
+  "6 round": {
+   "partite": 1960,
+   "pareggi": 2.7,
+   "duelli": 7413,
+   "roundPerDuello": 5.04,
+   "koPct": 40.6,
+   "puntiPct": 59.4,
+   "pareggioDuelloPct": 7.2,
+   "doppioKOPct": 3.1,
+   "entropiaAzioniBit": 2.197,
+   "roundSenzaDanniPct": 42,
+   "stalliPct": 36,
+   "terneIdenticheCpuPct": 66.3,
+   "azioniPct": {
+    "assalto": 30.1,
+    "guardia": 24,
+    "schivata": 22,
+    "recupero": 17.1,
+    "speciale": 6.9
+   },
+   "lato": [
+    971,
+    937
+   ],
+   "msPartita": 0.41,
+   "matrice": {
+    "Sempre Assalto": {
+     "Sempre Assalto": 44,
+     "Sempre Guardia": 51,
+     "Sempre Schivata": 30,
+     "Sempre Recupero": 100,
+     "Assalto+Speciale": 40,
+     "Casuale": 93,
+     "Recluta": 89
+    },
+    "Sempre Guardia": {
+     "Sempre Assalto": 48,
+     "Sempre Guardia": 54,
+     "Sempre Schivata": 38,
+     "Sempre Recupero": 38,
+     "Assalto+Speciale": 33,
+     "Casuale": 24,
+     "Recluta": 18
+    },
+    "Sempre Schivata": {
+     "Sempre Assalto": 80,
+     "Sempre Guardia": 51,
+     "Sempre Schivata": 55,
+     "Sempre Recupero": 35,
+     "Assalto+Speciale": 55,
+     "Casuale": 26,
+     "Recluta": 23
+    },
+    "Sempre Recupero": {
+     "Sempre Assalto": 0,
+     "Sempre Guardia": 64,
+     "Sempre Schivata": 63,
+     "Sempre Recupero": 53,
+     "Assalto+Speciale": 0,
+     "Casuale": 0,
+     "Recluta": 0
+    },
+    "Assalto+Speciale": {
+     "Sempre Assalto": 46,
+     "Sempre Guardia": 73,
+     "Sempre Schivata": 33,
+     "Sempre Recupero": 100,
+     "Assalto+Speciale": 34,
+     "Casuale": 95,
+     "Recluta": 85
+    },
+    "Casuale": {
+     "Sempre Assalto": 3,
+     "Sempre Guardia": 76,
+     "Sempre Schivata": 94,
+     "Sempre Recupero": 100,
+     "Assalto+Speciale": 5,
+     "Casuale": 74,
+     "Recluta": 21
+    },
+    "Recluta": {
+     "Sempre Assalto": 11,
+     "Sempre Guardia": 75,
+     "Sempre Schivata": 70,
+     "Sempre Recupero": 100,
+     "Assalto+Speciale": 18,
+     "Casuale": 76,
+     "Recluta": 63
+    }
+   },
+   "politicheDominate": 1,
+   "mediaPerPolitica": {
+    "Sempre Assalto": 63.9,
+    "Sempre Guardia": 36.1,
+    "Sempre Schivata": 46.4,
+    "Sempre Recupero": 25.7,
+    "Assalto+Speciale": 66.6,
+    "Casuale": 53.3,
+    "Recluta": 59
+   },
+   "scartoMax": 40.9
+  }
+ },
+ "B": {
+  "Recluta vs Sempre Assalto": {
+   "partite": 100,
+   "vittorieA": 35,
+   "vittorieB": 64,
+   "pareggi": 1,
+   "winA": 35.5,
+   "msPartita": 0.3
+  },
+  "Recluta vs Sempre Guardia": {
+   "partite": 100,
+   "vittorieA": 69,
+   "vittorieB": 25,
+   "pareggi": 6,
+   "winA": 72,
+   "msPartita": 0.2
+  },
+  "Recluta vs Sempre Schivata": {
+   "partite": 100,
+   "vittorieA": 63,
+   "vittorieB": 36,
+   "pareggi": 1,
+   "winA": 63.5,
+   "msPartita": 0.2
+  },
+  "Recluta vs Sempre Recupero": {
+   "partite": 100,
+   "vittorieA": 100,
+   "vittorieB": 0,
+   "pareggi": 0,
+   "winA": 100,
+   "msPartita": 0.2
+  },
+  "Recluta vs Assalto+Speciale": {
+   "partite": 100,
+   "vittorieA": 23,
+   "vittorieB": 76,
+   "pareggi": 1,
+   "winA": 23.5,
+   "msPartita": 0.2
+  },
+  "Recluta vs Casuale": {
+   "partite": 100,
+   "vittorieA": 71,
+   "vittorieB": 28,
+   "pareggi": 1,
+   "winA": 71.5,
+   "msPartita": 0.2
+  },
+  "Agente vs Sempre Assalto": {
+   "partite": 100,
+   "vittorieA": 98,
+   "vittorieB": 2,
+   "pareggi": 0,
+   "winA": 98,
+   "msPartita": 9.1
+  },
+  "Agente vs Sempre Guardia": {
+   "partite": 100,
+   "vittorieA": 84,
+   "vittorieB": 14,
+   "pareggi": 2,
+   "winA": 85,
+   "msPartita": 6.9
+  },
+  "Agente vs Sempre Schivata": {
+   "partite": 100,
+   "vittorieA": 92,
+   "vittorieB": 5,
+   "pareggi": 3,
+   "winA": 93.5,
+   "msPartita": 8.3
+  },
+  "Agente vs Sempre Recupero": {
+   "partite": 100,
+   "vittorieA": 100,
+   "vittorieB": 0,
+   "pareggi": 0,
+   "winA": 100,
+   "msPartita": 3.6
+  },
+  "Agente vs Assalto+Speciale": {
+   "partite": 100,
+   "vittorieA": 88,
+   "vittorieB": 8,
+   "pareggi": 4,
+   "winA": 90,
+   "msPartita": 4.8
+  },
+  "Agente vs Casuale": {
+   "partite": 100,
+   "vittorieA": 97,
+   "vittorieB": 3,
+   "pareggi": 0,
+   "winA": 97,
+   "msPartita": 5.3
+  },
+  "Recluta vs Agente": {
+   "partite": 100,
+   "vittorieA": 3,
+   "vittorieB": 97,
+   "pareggi": 0,
+   "winA": 3,
+   "msPartita": 10.3
+  }
+ },
+ "E": {
+  "Stratega vs Agente": {
+   "partite": 400,
+   "vittorieA": 211,
+   "vittorieB": 172,
+   "pareggi": 17,
+   "winA": 54.9,
+   "errStd95": 4.9,
+   "msPartita": 135.3
+  },
+  "Agente vs Recluta": {
+   "partite": 400,
+   "vittorieA": 390,
+   "vittorieB": 10,
+   "pareggi": 0,
+   "winA": 97.5,
+   "errStd95": 1.5,
+   "msPartita": 6.7
+  },
+  "Stratega vs Recluta": {
+   "partite": 400,
+   "vittorieA": 370,
+   "vittorieB": 28,
+   "pareggi": 2,
+   "winA": 92.8,
+   "errStd95": 2.5,
+   "msPartita": 94.8
+  }
+ },
+ "C": {
+  "4 round": {
+   "partite": 3000,
+   "pareggi": 0.6,
+   "duelli": 13750,
+   "roundPerDuello": 3.83,
+   "koPct": 22.7,
+   "puntiPct": 77.3,
+   "pareggioDuelloPct": 1.2,
+   "doppioKOPct": 0.6,
+   "entropiaAzioniBit": 2.214,
+   "roundSenzaDanniPct": 34.7,
+   "stalliPct": 42.3,
+   "terneIdenticheCpuPct": 5,
+   "azioniPct": {
+    "assalto": 33.1,
+    "speciale": 16.4,
+    "recupero": 11.2,
+    "guardia": 24.6,
+    "schivata": 14.8
+   },
+   "lato": [
+    1479,
+    1502
+   ],
+   "msPartita": 0.08,
+   "combattenti": {
+    "magneto": 53.3,
+    "thor": 52.8,
+    "doctor-strange": 51.4,
+    "hulk": 50.8,
+    "spider-man-peter-parker": 50.8,
+    "deadpool": 50.3,
+    "iron-man": 49.6,
+    "knull": 49.3,
+    "captain-america": 48.7,
+    "thanos": 47.3,
+    "doctor-doom": 47,
+    "galactus": 46.9
+   },
+   "sinergie": {
+    "Sovrani del metallo": "51 (n=440)",
+    "Ragnarok": "52.3 (n=197)",
+    "Mistica e tuono": "55 (n=212)",
+    "Mentore e allievo": "50.7 (n=376)",
+    "Chiacchiere in squadra": "51.6 (n=158)",
+    "Avengers uniti": "48.5 (n=310)"
+   },
+   "squadraCompleta": {
+    "con": "50.9 (n=2849)",
+    "senza": "49.2 (n=3151)"
+   },
+   "scenariLatoAvsB": {
+    "asgard": [
+     344,
+     379
+    ],
+    "battleworld": [
+     399,
+     382
+    ],
+    "wakanda": [
+     365,
+     370
+    ],
+    "quantum": [
+     371,
+     371
+    ]
+   }
+  },
+  "6 round": {
+   "partite": 3000,
+   "pareggi": 1.1,
+   "duelli": 13774,
+   "roundPerDuello": 5.15,
+   "koPct": 48.5,
+   "puntiPct": 51.5,
+   "pareggioDuelloPct": 2.1,
+   "doppioKOPct": 1.7,
+   "entropiaAzioniBit": 2.217,
+   "roundSenzaDanniPct": 35.5,
+   "stalliPct": 37.6,
+   "terneIdenticheCpuPct": 5.5,
+   "azioniPct": {
+    "schivata": 14.5,
+    "recupero": 12.9,
+    "speciale": 14.5,
+    "guardia": 25.2,
+    "assalto": 32.9
+   },
+   "lato": [
+    1437,
+    1531
+   ],
+   "msPartita": 0.1,
+   "combattenti": {
+    "magneto": 54.9,
+    "hulk": 54.2,
+    "thor": 52.9,
+    "deadpool": 51.8,
+    "knull": 51.3,
+    "doctor-strange": 51,
+    "iron-man": 49.4,
+    "captain-america": 49,
+    "doctor-doom": 48.4,
+    "thanos": 46.9,
+    "spider-man-peter-parker": 45.9,
+    "galactus": 41.9
+   },
+   "sinergie": {
+    "Avengers uniti": "43.9 (n=319)",
+    "Ragnarok": "60.2 (n=225)",
+    "Mistica e tuono": "57.1 (n=248)",
+    "Mentore e allievo": "47 (n=379)",
+    "Sovrani del metallo": "56.5 (n=401)",
+    "Chiacchiere in squadra": "47 (n=199)"
+   },
+   "squadraCompleta": {
+    "con": "49.3 (n=2898)",
+    "senza": "50.7 (n=3102)"
+   },
+   "scenariLatoAvsB": {
+    "wakanda": [
+     350,
+     341
+    ],
+    "battleworld": [
+     377,
+     403
+    ],
+    "asgard": [
+     350,
+     407
+    ],
+    "quantum": [
+     360,
+     380
+    ]
+   }
+  }
+ },
+ "D": {
+  "4 round": {
+   "coppie": 1500,
+   "squadraCompletaConBonus": 53,
+   "senzaBonus": 46,
+   "effetto": 7,
+   "bonus": "+1 Energia iniziale e Scudo iniziale 8"
+  },
+  "6 round": {
+   "coppie": 1500,
+   "squadraCompletaConBonus": 48.7,
+   "senzaBonus": 43.3,
+   "effetto": 5.4,
+   "bonus": "+1 Energia iniziale e Scudo iniziale 8"
+  }
+ }
+}

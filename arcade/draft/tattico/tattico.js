@@ -10,7 +10,7 @@ const svgI = (d) => { const s = document.createElementNS('http://www.w3.org/2000
 const ICON = { assalto: 'M4 20 20 4M13 4h7v7', guardia: 'M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z', schivata: 'M5 6l6 6-6 6M12 6l6 6-6 6', recupero: 'M12 5v14M5 12h14', speciale: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z' };
 const TAGC = { fisico: '#ecd2a2', tuono: '#ffe27a', magia: '#d98aa0', tecnologia: '#9fc3d6', magnetismo: '#c4c7ce', cosmico: '#e0bb6c', abisso: '#9a6aa8' };
 const LVL = { recluta: 'Recluta', agente: 'Agente', stratega: 'Stratega' };
-const S = { rec: {}, ids: [], team: [], scn: 'asgard', lvl: 'agente', opt: { free: true, en: 'persist' }, log: [], M: null, order: [], busy: false, fast: false, pm: null, disp: [0, 0], cpuIds: [], cpuOrd: [] };
+const S = { rec: {}, ids: [], team: [], scn: 'asgard', lvl: 'agente', opt: { free: true, en: 'persist', rounds: 6 }, mode: 'standard', log: [], M: null, order: [], busy: false, fast: false, pm: null, disp: [0, 0], cpuIds: [], cpuOrd: [] };
 window.__tattico = S; /* esposto per i test */
 const cardRec = (r) => { const k = C.KIT[r.id]; return Object.assign({}, r, { ab: k.p[1], abDesc: k.p[2], portrait: '../../assets/draft_portraits/' + r.id + '.webp' }); };
 const miniCard = (r, o) => TC.create(cardRec(r), Object.assign({ mode: 'mini', base: '' }, o || {}));
@@ -40,7 +40,7 @@ function renderSetup() {
   tp.append(cl, m, $('div', null, ''), tray);
   const syn = $('div', 'syn'); const info = C.teamInfo(S.team, S.rec);
   info.syn.forEach((s) => { const d = $('div'); const b = $('b', null, s.n + ': '); d.append(b, document.createTextNode(s.d)); syn.append(d); });
-  if (info.comp) { const d = $('div'); d.append($('b', null, 'Squadra completa: '), document.createTextNode('tre ruoli ideali diversi → +1 Energia iniziale a tutti.')); syn.append(d); }
+  if (info.comp) { const d = $('div'); d.append($('b', null, 'Squadra completa: '), document.createTextNode('tre ruoli ideali diversi → +1 Energia iniziale (una volta) e Scudo 8 a inizio di ogni duello.')); syn.append(d); }
   S.team.forEach((id) => C.SYN.forEach((s) => { if (s.ids.indexOf(id) >= 0 && !s.ids.every((x) => S.team.indexOf(x) >= 0)) { const p = s.ids.find((x) => x !== id); const d = $('div', 'off'); d.textContent = 'Con ' + S.rec[p].name + ': ' + s.n + ' — ' + s.d; syn.append(d); } }));
   if (!syn.children.length) { const d = $('div', 'off', 'Scegli 3 combattenti: le sinergie compaiono qui.'); syn.append(d); }
   tp.append(syn); right.append(tp);
@@ -55,6 +55,11 @@ function renderSetup() {
   const rc = $('div', 'chips'); const tg = (lab, on, fn) => { const b = $('button', 'chip', lab); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); b.onclick = () => { fn(); renderSetup(); }; rc.append(b); };
   tg('Sostituzione libera', S.opt.free, () => { S.opt.free = !S.opt.free; }); tg('Energia: si conserva', S.opt.en === 'persist', () => { S.opt.en = S.opt.en === 'persist' ? 'reset' : 'persist'; });
   rp.append(rc, $('p', 'note', (S.opt.free ? 'Chi perde il duello sceglie chi entra (la CPU senza vedere la tua scelta); ' : 'Entra il prossimo in ordine di schieramento; ') + (S.opt.en === 'persist' ? 'PV ed Energia restano quelli del duello precedente (il vincitore recupera il 20% dei PV mancanti).' : 'ogni nuovo duello riparte con l’Energia iniziale (i PV restano).'))); right.append(rp);
+  const mp2 = $('div', 'panel'); mp2.append($('p', 'lbl', 'Durata e anteprima'));
+  const dc = $('div', 'chips'); [4, 6].forEach((n) => { const b = $('button', 'chip', n === 4 ? 'Duelli brevi · 4 round' : 'Duelli lunghi · 6 round'); b.type = 'button'; b.setAttribute('aria-pressed', String(S.opt.rounds === n)); b.onclick = () => { S.opt.rounds = n; renderSetup(); }; dc.append(b); });
+  const MODES = { standard: ['Standard', 'Tocca un’azione: vedi costi, effetto e rischi, poi conferma.'], assistita: ['Assistita', 'Come Standard, più la tabella degli esiti contro ogni risposta della CPU e un indicatore (consigliata · sicura · rischiosa) su ogni azione.'], rapida: ['Rapida', 'Nessuna anteprima: un tocco gioca l’azione. Per chi conosce già le regole.'] };
+  const mc = $('div', 'chips'); Object.keys(MODES).forEach((k) => { const b = $('button', 'chip', MODES[k][0]); b.type = 'button'; b.setAttribute('aria-pressed', String(S.mode === k)); b.onclick = () => { S.mode = k; renderSetup(); }; mc.append(b); });
+  mp2.append(dc, $('p', 'note', S.opt.rounds === 6 ? 'Più spazio per Speciali e contromosse: più duelli decisi per KO.' : 'Più rapidi: più duelli decisi ai punti (PV in percentuale).'), mc, $('p', 'note', MODES[S.mode][1])); right.append(mp2);
   const go = $('button', 'btn', 'Conferma squadra'); go.type = 'button'; go.disabled = S.team.length !== 3; go.onclick = pickCpu; right.append(go);
   /* pool */
   const stk = $('div', 'stk'); const stt = $('div', 'stt'); stt.append($('b', null, 'Squadra ' + cost + '/' + C.BUDGET), document.createTextNode(S.team.length ? ' · ' + S.team.map((i) => S.rec[i].name.split(' (')[0]).join(' · ') : ' · scegli 3 combattenti')); const go2 = $('button', 'btn', 'Conferma'); go2.type = 'button'; go2.disabled = S.team.length !== 3; go2.onclick = pickCpu; stk.append(stt, go2); left.append(stk);
@@ -93,18 +98,10 @@ function sheet(id, live) {
 }
 
 /* ================= CPU: scelta della squadra ================= */
-function pairMatrix() {
-  if (S.pm && S.pm.scn === S.scn) return S.pm.m; const m = {}, rnd = C.rng(5);
-  S.ids.forEach((a) => { m[a] = {}; S.ids.forEach((b) => { if (a === b) return; const M = C.newMatch([a], [b], S.rec, S.scn); const w = C.playMatch(M, 'agente', 'agente', rnd); const f0 = M.teams[0].fs[0], f1 = M.teams[1].fs[0]; m[a][b] = (w === 0 ? 1 : w === 1 ? 0 : 0.5) + 0.25 * (Math.max(0, f0.pv) / f0.pvMax - Math.max(0, f1.pv) / f1.pvMax); }); });
-  S.pm = { scn: S.scn, m }; return m;
-}
 function cpuTeam() {
-  const rnd = S.rng || (S.rng = C.rng((Date.now() & 0xfffff) + 1)), teams = C.legalTeams(S.ids, S.rec, C.BUDGET);
-  if (S.lvl === 'recluta') return teams[Math.floor(rnd() * teams.length)];
-  const m = pairMatrix(); let best = [], bv = -1e9;
-  const others = (T) => (S.lvl === 'stratega' ? S.team : S.ids.filter((x) => T.indexOf(x) < 0));
-  teams.forEach((T) => { const O = others(T); let v = 0, n = 0; T.forEach((a) => O.forEach((b) => { if (a !== b) { v += m[a][b]; n++; } })); v /= Math.max(1, n); const inf = C.teamInfo(T, S.rec); if (S.lvl === 'maestro') v += 0.06 * inf.syn.length + (inf.comp ? 0.03 : 0); v += 0.002 * inf.cost; v += rnd() * 0.02; if (v > bv) { bv = v; best = T; } });
-  return best;
+  const rnd = S.rng || (S.rng = C.rng((Date.now() & 0xfffff) + 1));
+  /* G1.6.2: scelta a costo LIMITATO (indipendente dal numero di combattenti): vedi C.cpuPickTeam. Solo lo Stratega conosce la tua squadra. */
+  const r = C.cpuPickTeam(S.ids, S.rec, S.scn, S.lvl, rnd, S.lvl === 'stratega' ? { refs: S.team } : {}); S.pickStats = r.stats; return r.ids;
 }
 function pickCpu() {
   const w = shell('Scontro tattico', 'La CPU sta scegliendo la squadra…'); w.append($('div', 'panel', 'Analisi dei combattenti disponibili…'));
@@ -128,7 +125,7 @@ function renderOrder() {
 function startMatch() {
   const rnd = S.rng || (S.rng = C.rng(99)); const mine = S.order.map((i) => S.team[i]);
   const ord = C.cpuOrder(S.cpuIds, S.team, S.rec, S.scn, S.lvl, rnd); S.cpuOrd = ord.map((i) => S.cpuIds[i]);
-  S.M = C.newMatch(mine, S.cpuOrd, S.rec, S.scn, { free: !!S.opt.free, en: S.opt.en }); S.duels = 0; S.log = []; C.advance(S.M); renderBattle();
+  S.M = C.newMatch(mine, S.cpuOrd, S.rec, S.scn, { free: !!S.opt.free, en: S.opt.en, rounds: S.opt.rounds }); S.duels = 0; S.log = []; S.kinds = []; C.advance(S.M); renderBattle();
 }
 
 /* ================= BATTAGLIA ================= */
@@ -190,7 +187,7 @@ function sync() {
     p.fp.classList.toggle('stun', !!(f.st.stordito > 0)); p.fp.classList.toggle('furia', !!(f.st.furia > 0)); p.fp.classList.toggle('seal', !!(f.st.sigillato > 0));
     const tb = S.ui.bt.querySelectorAll('.tb' + s + ' .tm'); M.teams[s].fs.forEach((x, i) => { const c = tb[i]; c.classList.toggle('on', i === M.teams[s].cur); c.classList.toggle('out', !!x.out || x.pv <= 0 && i !== M.teams[s].cur); const live = i === M.teams[s].cur ? Math.max(0, S.disp[s]) : Math.max(0, x.pv); c.querySelector('u').style.width = (100 * Math.min(1, live / x.pvMax)) + '%'; c.title = x.name + ' · ' + r0(live) + '/' + x.pvMax + ' PV · Energia ' + x.en + (x.out ? ' · fuori' : ''); });
   }
-  const rn = S.ui.rnd; clear(rn); rn.append($('b', null, 'Round'), document.createTextNode(' ')); for (let i = 1; i <= C.MAXR; i++) rn.append($('i', i < D.round || D.done && i <= D.round ? 'on' : i === D.round && !D.done ? 'cur' : '')); rn.append($('span', null, ' ' + Math.min(D.round, C.MAXR) + '/' + C.MAXR));
+  const rn = S.ui.rnd; clear(rn); rn.append($('b', null, 'Round'), document.createTextNode(' ')); for (let i = 1; i <= C.maxR(S.M); i++) rn.append($('i', i < D.round || D.done && i <= D.round ? 'on' : i === D.round && !D.done ? 'cur' : '')); rn.append($('span', null, ' ' + Math.min(D.round, C.MAXR) + '/' + C.MAXR));
 }
 /* ---- registro e spiegazione dei colpi ---- */
 function logPush(l) { S.log.push(l); }
@@ -207,32 +204,59 @@ function paintLog() {
 }
 function say(lines) { lines.forEach(logPush); paintLog(); }
 /* ---- scelta azione con anteprima ---- */
+const SHORT = { assalto: 'Assalto', guardia: 'Guardia', schivata: 'Schivata', recupero: 'Recupero', speciale: 'Speciale' };
+const costTxt = (a, me) => (a === 'speciale' ? me.sp.cost + ' En' : a === 'guardia' ? '+1 En' : a === 'recupero' ? '+2 En' : '0 En');
 function buildActions() {
   const M = S.M, me = C.cur(M, 0), foe = C.cur(M, 1), ac = S.ui.ac, lgl = C.legal(M, 0); clear(ac); S.pick = null; closePrev();
+  const adv = S.mode === 'assistita' ? C.advise(M, 0) : null; S.adv = adv;
   C.ACT.forEach((a) => {
-    const b = $('button', 'act' + (a === 'speciale' ? ' sp' : '')); b.type = 'button'; b.dataset.a = a; const tx = $('span', 'at');
-    const nm = $('b', null, a === 'speciale' ? C.AN[a] + ' · ' + me.sp.n : C.AN[a]); const cost = $('em', 'ac', a === 'speciale' ? 'Costo ' + me.sp.cost + ' En' : a === 'guardia' ? '+1 En' : a === 'recupero' ? '+2 En' : 'Gratis');
-    tx.append(nm, $('small', null, actDesc(a, me, foe))); if (a === 'speciale' && reasons(me)) tx.append($('small', 'why0', 'Non disponibile: ' + reasons(me)));
-    b.append(svgI(ICON[a]), tx, cost); b.disabled = lgl.indexOf(a) < 0; b.setAttribute('aria-pressed', 'false'); b.onclick = () => openPrev(a); ac.append(b);
+    const b = $('button', 'act cmp' + (a === 'speciale' ? ' sp' : '')); b.type = 'button'; b.dataset.a = a;
+    const nm = $('b', null, SHORT[a]), cost = $('em', 'ac', costTxt(a, me));
+    b.append(svgI(ICON[a]), nm, cost);
+    if (a === 'speciale' && reasons(me) && lgl.indexOf(a) < 0) b.append($('small', 'why0', reasons(me)));
+    b.disabled = lgl.indexOf(a) < 0; b.setAttribute('aria-pressed', 'false');
+    let lab = SHORT[a] + (a === 'speciale' ? ' ' + me.sp.n : '') + ', ' + costTxt(a, me);
+    if (adv && adv.rows[a]) { const x = adv.rows[a]; b.dataset.rate = x.label; b.append($('i', 'rt r-' + x.label)); lab += ', valutazione ' + x.label + ' ' + x.rating + ' su 100'; }
+    b.setAttribute('aria-label', lab + (b.disabled ? ', non disponibile' + (a === 'speciale' ? ': ' + reasons(me) : '') : ''));
+    b.onclick = () => (S.mode === 'rapida' ? play(a) : openPrev(a)); ac.append(b);
   });
-  S.ui.hint.textContent = me.st.stordito > 0 ? 'Sei Stordito: l’Assalto è più debole e la Schivata fallisce.' : 'Scegli un’azione per vedere costi, effetti e rischi, poi conferma: la CPU decide in segreto e le due azioni si rivelano insieme.';
+  S.ui.hint.textContent = me.st.stordito > 0 ? 'Sei Stordito: l’Assalto è più debole e la Schivata fallisce.' : S.mode === 'rapida' ? 'Modalità rapida: un tocco gioca l’azione. La CPU decide in segreto; le due azioni si rivelano insieme.' : 'Tocca un’azione per vedere costi, effetti e rischi, poi conferma. La CPU decide in segreto.';
+  requestAnimationFrame(() => { const h = ac.offsetHeight; document.documentElement.style.setProperty('--abh', h + 'px'); });
 }
-function reasons(f) { if (f.st.sigillato > 0) return 'Sigillato'; if (f.uses <= 0) return 'usi esauriti'; if (f.en < f.sp.cost) return 'serve Energia ' + f.sp.cost + ' (hai ' + f.en + ')'; return ''; }
+function reasons(f) { if (f.st.sigillato > 0) return 'Sigillato'; if (f.uses <= 0) return 'usi esauriti'; if (f.en < f.sp.cost) return 'serve En ' + f.sp.cost + ' (hai ' + f.en + ')'; return ''; }
+function placePrev() { const ac = S.ui && S.ui.ac; if (ac) document.documentElement.style.setProperty('--abh', Math.max(0, Math.round(window.innerHeight - ac.getBoundingClientRect().top)) + 'px'); }
+function escPrev(e) { if (e.key === 'Escape' && S.pick) closePrev(); }
+window.addEventListener('resize', () => { if (S.pick) placePrev(); }); window.addEventListener('scroll', () => { if (S.pick) placePrev(); }, { passive: true }); document.addEventListener('keydown', escPrev);
 function closePrev() { const pv = S.ui && S.ui.pv; if (pv) { pv.hidden = true; clear(pv); } if (S.ui && S.ui.ac) [...S.ui.ac.children].forEach((b) => b.setAttribute('aria-pressed', 'false')); S.pick = null; }
+function outcomeNote(r, fc) {
+  const nt = [];
+  if (r.outcome === 'ko-vinci') nt.push('KO: vinci il duello'); else if (r.outcome === 'ko-perdi') nt.push('KO: perdi il duello'); else if (r.outcome === 'ko-doppio') nt.push('Scambio fatale: entrambi KO');
+  else if (r.outcome === 'punti-vinci') nt.push('Fine duello: vinci ai punti (non è KO)'); else if (r.outcome === 'punti-perdi') nt.push('Fine duello: perdi ai punti (eliminato, non KO)'); else if (r.outcome === 'parita') nt.push('Fine duello: parità, entrambi fuori');
+  r.foeNew.forEach((k) => nt.push(C.ST[k].n + ' a lui')); r.myNew.forEach((k) => nt.push(C.ST[k].n + ' a te')); if (r.absorbed > 0) nt.push('Scudo assorbe ' + r0(r.absorbed));
+  return nt;
+}
 function openPrev(a) {
-  if (S.busy) return; const M = S.M, me = C.cur(M, 0), pv = S.ui.pv; S.pick = a; [...S.ui.ac.children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.a === a)));
-  const fc = C.forecast(M, 0, a); clear(pv); pv.hidden = false; pv.setAttribute('role', 'dialog'); pv.setAttribute('aria-label', 'Anteprima ' + C.AN[a]);
-  const h = $('div', 'ph'); h.append(svgI(ICON[a]), $('b', null, C.AN[a] + (a === 'speciale' ? ' · ' + me.sp.n : ''))); pv.append(h);
-  const cs = $('p', 'pc2'); let ct = a === 'speciale' ? 'Costo: ' + me.sp.cost + ' Energia (hai ' + me.en + ' → ' + (me.en - me.sp.cost) + ') · usi dopo: ' + (me.uses - 1) : a === 'guardia' ? 'Nessun costo · Energia +' + fc.info.gain + ' (→ ' + Math.min(C.ENMAX, me.en + fc.info.gain) + ')' : a === 'recupero' ? 'Nessun costo · Energia +2 (→ ' + Math.min(C.ENMAX, me.en + 2) + ')' : 'Nessun costo · Energia +1 a fine round'; cs.textContent = ct; pv.append(cs);
-  pv.append($('p', 'pd', actDesc(a, me, C.cur(M, 1))));
-  const tb = $('div', 'ptb'); tb.setAttribute('role', 'table'); tb.setAttribute('aria-label', 'Esiti previsti in base alla scelta della CPU');
-  const hd = $('div', 'pr ph0'); ['Se la CPU sceglie', 'Infliggi', 'Subisci', 'Note'].forEach((t) => hd.append($('span', null, t))); tb.append(hd);
-  fc.rows.forEach((r) => { const row = $('div', 'pr'); row.setAttribute('role', 'row'); const nt = []; if (r.ko[1]) nt.push('KO avversario'); if (r.ko[0]) nt.push('KO tuo'); r.foeNew.forEach((k) => nt.push(C.ST[k].n + ' a lui')); r.myNew.forEach((k) => nt.push(C.ST[k].n + ' a te')); if (r.shield > 0) nt.push('Scudo ' + r0(r.shield));
-    row.append($('span', 'who', C.AN[r.foe]), $('span', 'dl', r0(r.dealt) + ' PV'), $('span', 'tk' + (r.taken > r.dealt ? ' bad' : ''), r0(r.taken) + ' PV'), $('span', 'nt', nt.join(' · ') || '—')); tb.append(row); });
-  pv.append(tb); const rk = $('ul', 'prk'); fc.risks.forEach((t) => rk.append($('li', null, t))); const lose = fc.rows.filter((r) => r.ko[0]).length; if (lose) rk.append($('li', 'bad', 'Rischio KO: ' + lose + ' risposta/e della CPU ti mettono fuori.')); pv.append(rk);
-  pv.append($('p', 'note', 'Stime calcolate con le regole reali contro ogni risposta possibile della CPU, senza conoscere la sua scelta.'));
+  if (S.busy) return; const M = S.M, me = C.cur(M, 0), foe = C.cur(M, 1), pv = S.ui.pv; S.pick = a; [...S.ui.ac.children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.a === a)));
+  const fc = C.forecast(M, 0, a); clear(pv); pv.hidden = false; pv.setAttribute('role', 'dialog'); pv.setAttribute('aria-label', 'Dettagli ' + C.AN[a]);
+  const h = $('div', 'ph'); h.append(svgI(ICON[a]), $('b', null, C.AN[a] + (a === 'speciale' ? ' · ' + me.sp.n : '')));
+  const ct = a === 'speciale' ? 'Costo ' + me.sp.cost + ' En (hai ' + me.en + ' → ' + (me.en - me.sp.cost) + ') · usi dopo: ' + (me.uses - 1) : a === 'guardia' ? 'Nessun costo · En +' + fc.info.gain + ' (→ ' + Math.min(C.ENMAX, me.en + fc.info.gain) + ')' : a === 'recupero' ? 'Nessun costo · En +2 (→ ' + Math.min(C.ENMAX, me.en + 2) + ')' : 'Nessun costo · En +1 a fine round';
+  h.append($('span', 'pcs', ct)); pv.append(h);
+  pv.append($('p', 'pd', actDesc(a, me, foe)));
+  if (fc.lastRound) pv.append($('p', 'last', 'Ultimo round del duello: se nessuno va KO, vince chi ha più PV in percentuale. Chi perde ai punti è eliminato, ma non è un KO.'));
+  if (S.mode === 'assistita' && S.adv && S.adv.rows[a]) { const x = S.adv.rows[a]; pv.append($('p', 'asst r-' + x.label, 'Valutazione indicativa: ' + x.label + ' (' + x.rating + '/100) · esito migliore ' + (x.best >= 0 ? '+' : '') + x.best + ' · peggiore ' + (x.worst >= 0 ? '+' : '') + x.worst + '. Non conosce la scelta della CPU.')); }
+  if (S.mode === 'assistita') {
+    const tb = $('div', 'ptb'); tb.setAttribute('role', 'table'); tb.setAttribute('aria-label', 'Esiti previsti in base alla scelta della CPU');
+    const hd = $('div', 'pr ph0'); ['Se la CPU sceglie', 'Infliggi', 'Subisci', 'Cure', 'Note'].forEach((t) => hd.append($('span', null, t))); tb.append(hd);
+    fc.rows.forEach((r) => { const row = $('div', 'pr'); row.setAttribute('role', 'row'); const nt = outcomeNote(r, fc);
+      const cu = (r.healMe ? '+' + r0(r.healMe) + ' tu' : '') + (r.healMe && r.healFoe ? ' · ' : '') + (r.healFoe ? '+' + r0(r.healFoe) + ' lui' : '');
+      row.append($('span', 'who', C.AN[r.foe]), $('span', 'dl', r0(r.dealt) + ' PV'), $('span', 'tk' + (r.taken > r.dealt ? ' bad' : ''), r0(r.taken) + ' PV'), $('span', 'cu', cu || '—'), $('span', 'nt', nt.join(' · ') || '—')); tb.append(row); });
+    pv.append(tb); pv.append($('p', 'note', 'Danni = PV effettivamente tolti (dopo Scudi e resistenze), distinti dalle cure. Stime con le regole reali contro ogni risposta possibile della CPU.'));
+  } else if (S.mode === 'standard') {
+    const loss = fc.rows.filter((r) => r.ko[0]).length; if (loss) pv.append($('p', 'bad', 'Rischio KO: ' + loss + ' risposta/e della CPU ti mettono KO.'));
+  }
+  const rk = $('ul', 'prk'); fc.risks.forEach((t) => { if (a === 'speciale' && t.indexOf(me.sp.n) === 0) return; rk.append($('li', null, t)); }); if (rk.children.length) pv.append(rk);
   const bar = $('div', 'pb'); const ok = $('button', 'btn', 'Conferma ' + C.AN[a]); ok.type = 'button'; const no = $('button', 'btn sec', 'Annulla'); no.type = 'button'; ok.onclick = () => { closePrev(); play(a); }; no.onclick = () => { closePrev(); const b = S.ui.ac.querySelector('[data-a=' + a + ']'); if (b) b.focus(); }; bar.append(ok, no); pv.append(bar);
-  pv.onkeydown = (e) => { if (e.key === 'Escape') no.onclick(); }; ok.focus({ preventScroll: true }); sr('Anteprima ' + C.AN[a] + '. ' + ct);
+  placePrev(); pv.onkeydown = (e) => { if (e.key === 'Escape') no.onclick(); }; sr('Dettagli ' + C.AN[a] + '. ' + ct);
 }
 async function play(a) {
   if (S.busy) return; S.busy = true; const M = S.M, ac = S.ui.ac; [...ac.children].forEach((b) => { b.disabled = true; b.setAttribute('aria-pressed', String(b.dataset.a === a)); });
@@ -281,9 +305,9 @@ async function animate(acts, evs) {
   ui.ar.querySelectorAll('.badge').forEach((x) => x.remove());
 }
 async function endDuel(r) {
-  const M = S.M, F = [C.cur(M, 0), C.cur(M, 1)], ac = S.ui.ac; S.duels++;
+  const M = S.M, F = [C.cur(M, 0), C.cur(M, 1)], ac = S.ui.ac; S.duels++; (S.kinds = S.kinds || []).push(r.res.ko ? 'ko' : 'punti');
   [0, 1].forEach((s) => { const c = P[s].cw.querySelector('.tc'); if (r.res.winner === s) c && c.classList.add('win'); else c && c.classList.add('lose'); });
-  const msg = r.res.winner < 0 ? 'Duello senza vincitori: entrambi fuori.' : (r.res.winner === 0 ? 'Hai vinto il duello! ' : 'Duello perso. ') + F[r.res.winner].name + ' resta in campo' + (r.res.ko ? ' (KO).' : ' (ai punti, a parità di PV% vince chi ha più PV).') + (r.res.winner >= 0 && !M.over ? ' Recupera il 20% dei PV mancanti.' : '');
+  const msg = r.res.winner < 0 ? 'Duello senza vincitori: entrambi fuori.' : (r.res.winner === 0 ? 'Hai vinto il duello! ' : 'Duello perso. ') + F[r.res.winner].name + ' resta in campo' + (r.res.ko ? ' (KO).' : ' (ai punti: più PV in percentuale, non è un KO).') + (r.res.winner >= 0 && !M.over ? ' Recupera il 20% dei PV mancanti.' : '');
   say([{ s: 2, text: msg }]); sr(msg); clear(ac); S.ui.hint.textContent = ''; S.ui.hint.textContent = '';
   const b = $('button', 'btn', M.over ? 'Vedi l’esito' : 'Prossimo duello'); b.type = 'button'; b.style.gridColumn = '1 / -1'; b.onclick = () => { if (M.over) renderResult(); else nextDuel(); }; ac.append(b); b.focus({ preventScroll: true });
 }
@@ -310,6 +334,7 @@ function renderResult() {
     [x.out ? 'fuori' : r0(x.pv) + '/' + x.pvMax, r0(x.dealt), r0(x.taken), r0(x.heal), x.spec, x.dodge, x.guard, x.kos].forEach((v) => tr.append($('td', null, String(v)))); tb.append(tr); }));
   tw.append(tb); pan.append(tw, $('p', 'note', '★ = più danni inflitti. Danni e cure sono conteggiati su tutta la partita; PV finali dopo l’eventuale recupero del 20% tra duelli.'));
   const tot = $('div', 'tots'); [0, 1].forEach((s) => { const a = sm[s].reduce((q, x) => q + x.dealt, 0), b = sm[s].reduce((q, x) => q + x.taken, 0); tot.append($('span', 'pill', (s === 0 ? 'Tu' : 'CPU') + ': inflitti ' + r0(a) + ' · subiti ' + r0(b))); }); pan.append(tot);
+  { const k = S.kinds || [], nk = k.filter((x) => x === 'ko').length; pan.append($('p', 'note', 'Duelli giocati: ' + k.length + ' · chiusi per KO: ' + nk + ' · chiusi ai punti (più PV in percentuale, non KO): ' + (k.length - nk) + ' · modalità ' + S.mode + ' · ' + S.opt.rounds + ' round.')); }
   r.append(pan);
   const lg = $('details', 'panel fulllog'); lg.append($('summary', null, 'Registro completo dello scontro (' + S.log.length + ' righe)')); const bx = $('div', 'logb open'); S.log.forEach((l) => { const p = $('p', l.hd ? 'hd' : l.s === 0 ? 'me' : l.s === 1 ? 'foe' : 'sys'); p.append($('span', 't', l.text)); if (l.why) p.append(whyEl(l.why)); bx.append(p); }); lg.append(bx); r.append(lg);
   const row = $('div', 'chips'); const a = $('button', 'btn', 'Rivincita'); a.type = 'button'; a.onclick = () => { S.log = []; renderOrder(); }; const b = $('button', 'btn sec', 'Nuova squadra'); b.type = 'button'; b.onclick = () => { S.team = []; S.log = []; renderSetup(); };

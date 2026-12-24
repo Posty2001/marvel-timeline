@@ -4,7 +4,7 @@ const R = require('../docs/arcade/g16/data/roster_g15.json'); const recs = {}; R
 let n = 0, f = 0; const T = (nm, c) => { n++; let ok = false, e = ''; try { ok = c() !== false; } catch (x) { e = x.message; } if (!ok) { f++; console.log('FAIL', nm, e); } else console.log('ok  ', nm); };
 const ids = ['hulk', 'thor', 'iron-man'], POOL = ['spider-man-peter-parker', 'hulk', 'iron-man', 'thor', 'captain-america', 'doctor-doom', 'magneto', 'doctor-strange', 'thanos', 'knull', 'galactus', 'deadpool'];
 T('simmetria: Hulk vs Hulk con azioni identiche = pareggio, nessun lato favorito', () => {
-  for (const scn of Object.keys(C.SCN)) { const M = C.newMatch(['hulk'], ['hulk'], recs, scn); C.advance(M); let r; for (let i = 0; i < 4; i++) r = C.resolve(M, 'guardia', 'guardia'); if (!(r.done && r.res.winner === -1)) return false; }
+  for (const scn of Object.keys(C.SCN)) { const M = C.newMatch(['hulk'], ['hulk'], recs, scn); C.advance(M); let r; for (let i = 0; i < C.maxR(M); i++) r = C.resolve(M, 'guardia', 'guardia'); if (!(r.done && r.res.winner === -1)) return false; }
 });
 T('simmetria: squadre speculari, politiche uguali → esito speculare scambiando i lati', () => {
   const a = ['thor', 'hulk', 'iron-man'], b = ['iron-man', 'thor', 'hulk'], pol = (M, s) => (C.legal(M, s).indexOf('speciale') >= 0 ? 'speciale' : 'assalto');
@@ -41,7 +41,7 @@ T('Armatura adattiva: −20% applicato UNA sola volta (non 0,64) dal 2° colpo d
   return Math.abs(rr[0] - 1) < 0.35 && rr[1] > rr[0] * 0.75 && rr[1] < rr[0] * 0.86 && hits[1].steps.filter((x) => x.x === 0.8).length <= 1;
 });
 T('pareggio perfetto: nessuno dei due lati passa ' + 'per default', () => {
-  const M = C.newMatch(['thor'], ['thor'], recs, 'asgard'); C.advance(M); let r; for (let i = 0; i < 4; i++) r = C.resolve(M, 'recupero', 'recupero'); return r.done && r.res.winner === -1 && M.winner === -1;
+  const M = C.newMatch(['thor'], ['thor'], recs, 'asgard'); C.advance(M); let r; for (let i = 0; i < C.maxR(M); i++) r = C.resolve(M, 'recupero', 'recupero'); return r.done && r.res.winner === -1 && M.winner === -1;
 });
 T('eventi di danno con spiegazione (why: sorgente, base, moltiplicatori, finale)', () => {
   const M = C.newMatch(['hulk'], ['thor'], recs, 'asgard'); C.advance(M); const r = C.resolve(M, 'assalto', 'assalto'); const e = r.events.find((x) => x.t === 'dmg' && x.why);

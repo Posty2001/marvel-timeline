@@ -1,0 +1,113 @@
+{
+ "generato": "2026-12-24",
+ "righe": [
+  {
+   "combattenti": 12,
+   "terneLegali": 110,
+   "msConteggio": 0,
+   "msEnumerazioneCompleta": 0,
+   "msPerDuello": 15.87,
+   "vecchioDuelli": 132,
+   "vecchioStimaMs": 2095,
+   "vecchioTerneValutate": 110,
+   "nuovo_agente": {
+    "msMediana": 455,
+    "msMax": 750,
+    "duelli": 66,
+    "terneValutate": 110,
+    "rosaRistretta": 12,
+    "squadra": [
+     "thor",
+     "hulk",
+     "captain-america"
+    ]
+   },
+   "nuovo_stratega": {
+    "msMediana": 160,
+    "msMax": 219,
+    "duelli": 33,
+    "terneValutate": 110,
+    "rosaRistretta": 12,
+    "squadra": [
+     "hulk",
+     "thor",
+     "deadpool"
+    ]
+   },
+   "recluta_msMax": 1,
+   "cpuOrder_ms": 43
+  },
+  {
+   "combattenti": 36,
+   "terneLegali": 3570,
+   "msConteggio": 1,
+   "msEnumerazioneCompleta": 5,
+   "msPerDuello": 6.9,
+   "vecchioDuelli": 1260,
+   "vecchioStimaMs": 8694,
+   "vecchioTerneValutate": 3570,
+   "nuovo_agente": {
+    "msMediana": 807,
+    "msMax": 988,
+    "duelli": 210,
+    "terneValutate": 630,
+    "rosaRistretta": 22,
+    "squadra": [
+     "knull~2",
+     "iron-man~2",
+     "deadpool~2"
+    ]
+   },
+   "nuovo_stratega": {
+    "msMediana": 628,
+    "msMax": 680,
+    "duelli": 105,
+    "terneValutate": 678,
+    "rosaRistretta": 22,
+    "squadra": [
+     "hulk",
+     "magneto~1",
+     "magneto~2"
+    ]
+   },
+   "recluta_msMax": 0,
+   "cpuOrder_ms": 38
+  },
+  {
+   "combattenti": 120,
+   "terneLegali": 140420,
+   "msConteggio": 10,
+   "msEnumerazioneCompleta": "non eseguita (>140420 terne in memoria)",
+   "msPerDuello": 8.73,
+   "vecchioDuelli": 14280,
+   "vecchioStimaMs": 124664,
+   "vecchioTerneValutate": 140420,
+   "nuovo_agente": {
+    "msMediana": 1246,
+    "msMax": 1370,
+    "duelli": 238,
+    "terneValutate": 112,
+    "rosaRistretta": 22,
+    "squadra": [
+     "knull~4",
+     "captain-america",
+     "captain-america~1"
+    ]
+   },
+   "nuovo_stratega": {
+    "msMediana": 1882,
+    "msMax": 3179,
+    "duelli": 238,
+    "terneValutate": 180,
+    "rosaRistretta": 22,
+    "squadra": [
+     "deadpool~6",
+     "hulk",
+     "captain-america"
+    ]
+   },
+   "recluta_msMax": 0,
+   "cpuOrder_ms": 17
+  }
+ ]
+}
