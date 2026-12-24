@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101114"><meta name="tva-build" content="20261125-1200-a3"><link rel="stylesheet" href="../shared/arcade-nav.css"><script defer src="../shared/arcade-nav.js" data-game="draft" data-label="Secret Wars Draft" data-root="../"></script><title>Secret Wars Draft · TVA Arcade</title>
+<html lang="it"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101114"><meta name="tva-build" content="20261223-1700-g15"><link rel="stylesheet" href="../shared/arcade-nav.css"><script defer src="../shared/arcade-nav.js" data-game="draft" data-label="Secret Wars Draft" data-root="../"></script><title>Secret Wars Draft · TVA Arcade</title>
 <style>
 :root{--sat:env(safe-area-inset-top,0px);--barh:0px;--bg:#101114;--navy:#191a1e;--navy2:#24252a;--line:#4d4435;--bord:#781f32;--bord2:#a8324a;--gold:#ddbb82;--gold2:#ecd2a2;--txt:#f3ead7;--mut:#c7bba3;--me:#ddbb82;--cpu:#f08fa2;--sa:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -289,10 +289,35 @@ body[data-s=asgard]{--c1:#f3c46a;--c2:#b73d51}body[data-s=wakanda]{--c1:#d69ba5;
 /* E4 · durante il draft, su schermi bassi il banner decorativo cede spazio: le altre offerte restano visibili sopra la barra Recluta */
 @media(min-width:768px) and (max-height:900px){body.playing main::before{display:none}}
 @media(min-width:1100px){main{max-width:880px!important}.actbar .in{max-width:880px!important}}
-</style></head>
+/* G1.2 · modalità indipendenti */
+#tg-switch{font:700 12px system-ui;color:var(--gold2);background:var(--navy);border:1px solid #886536;border-radius:8px;min-height:44px;padding:0 10px;white-space:nowrap}
+#tva-arcade-nav .tva-nav-label{min-width:0}
+#save-warning:empty{display:none}#save-warning{font-size:13px;color:var(--gold2);padding:8px;border:1px solid var(--line);border-radius:8px}
+.tg-mode{display:flex;gap:8px;margin:0 0 12px}.tg-mode button{flex:1;min-width:0}.tg-mode button[aria-pressed=true]{border-color:var(--gold2);background:#473326;color:var(--gold2)}
+#tactical-battle[hidden]{display:none}#tactical-battle h3{margin:0 0 12px;font-size:16px}#tactical-battle p{font-size:13px;color:var(--mut);margin:8px 0}
+.tg-score{text-align:center}.tg-title{font-size:32px;color:var(--gold2);margin:4px 0}.tg-label{font-size:12px;color:var(--mut);letter-spacing:.03em}
+.tg-fighters{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}.tg-fighters .tg-choice{padding:5px;max-width:180px;min-width:0;justify-self:center;overflow:hidden}.tg-fighters .kard,.tg-match .kard{aspect-ratio:5/7;--fs:12px}
+.tg-choice[aria-pressed=true]{border:2px solid var(--gold2);background:#473326}.tg-choice small,.tg-match small{display:block;color:var(--mut);font-weight:500;overflow-wrap:anywhere;font-size:11px}.tg-name{display:block;overflow-wrap:anywhere;font-weight:700;font-size:13px;margin:5px 0}
+.tg-tactics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tg-tactics button{font-size:12px;padding:8px 4px;overflow-wrap:anywhere}
+.tg-match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:280px;margin:10px auto;text-align:center}.tg-match .kard{max-width:130px;margin:auto}.tg-match>div{min-width:0}
+@media(max-width:360px){#tva-arcade-nav .tva-nav-label{display:none}.tg-fighters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#career-panel[hidden]{display:none}#career-panel h2{margin:0 0 6px;font-size:21px}
+#career-panel h3{margin:0 0 6px;font-size:16px}
+#career-panel p{font-size:13px;color:var(--mut);margin:7px 0}
+.career-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.career-kpi{padding:9px 5px;text-align:center;border:1px solid var(--line);border-radius:8px;min-width:0}
+.career-kpi strong{display:block;color:var(--gold2);font-size:21px}
+.career-kpi small{display:block;overflow-wrap:anywhere;font-size:11px;color:var(--mut)}
+.career-section,.career-entry{border-top:1px solid var(--line);padding:12px 0}
+.career-section button,.career-entry button{margin-top:7px}
+.career-stages{display:grid;gap:4px;font-size:13px;color:var(--gold2);margin:7px 0}
+#career-panel input,#tactical-battle input{width:100%;min-width:0;padding:10px;border:1px solid #807260;border-radius:8px;background:var(--navy2);color:var(--txt);font:inherit}
+@media(max-width:350px){.career-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.power-info{display:grid;gap:4px;margin:6px 0;color:var(--gold2);font-size:13px}.power-info strong{font-size:17px}.power-info span{color:var(--mut);font-size:12px}.power-budget{background:#211c17;border:1px solid var(--line);border-radius:8px;color:var(--gold2);font-size:12px;padding:7px;margin:5px 0}.power-enemy-row{display:flex;gap:12px;align-items:center}.power-enemy-row .kard{flex:0 0 86px;aspect-ratio:5/7;--fs:10px}.power-enemy-row>div:last-child{min-width:0}.power-enemy-row p{margin:5px 0} .power-preview{border:1px solid var(--line);border-radius:8px;padding:9px;margin:9px 0;background:#211c17}.power-preview strong{color:var(--gold2)}.power-team-total{font-weight:700;color:var(--gold2);text-align:center}</style></head>
 <body><main><h1>Secret Wars <span>Draft</span></h1><p class="lead">A ogni turno ricevi 5 offerte di forza comparabile (ordine A‑B‑B‑A‑A‑B‑B‑A‑A‑B): scegli, assegna 5 ruoli distinti sfruttando le contromosse e affronta la CPU. Valori di gioco, non scale canoniche.</p>
-<div class="panel" id="setup"><div class="opts"><div><label class="fl" for="scenario">Scenario</label><select id="scenario"><option value="asgard">Asgard</option><option value="wakanda">Wakanda</option><option value="quantum">Regno Quantico</option><option value="battleworld">Battleworld</option></select></div><div><label class="fl" for="cpu">CPU</label><select id="cpu"><option value="recluta">Recluta</option><option value="stratega" selected>Stratega</option><option value="maestro">Maestro</option></select></div></div><div id="scnprev"></div><button id="new" class="gold full">Nuova partita</button></div>
-<div id="game" hidden>
+<p id="save-warning" role="status"></p><div class="panel" id="setup"><div class="tg-mode" aria-label="Modalità di gioco"><button type="button" id="mode-classic" aria-pressed="true">Classica</button><button type="button" id="mode-tactical" aria-pressed="false">Tattica</button></div><p id="mode-desc" class="lead"></p><div class="opts"><div><label class="fl" for="scenario">Scenario</label><select id="scenario"><option value="asgard">Asgard</option><option value="wakanda">Wakanda</option><option value="quantum">Regno Quantico</option><option value="battleworld">Battleworld</option></select></div><div><label class="fl" for="cpu">CPU</label><select id="cpu"><option value="recluta">Recluta</option><option value="stratega" selected>Stratega</option><option value="maestro">Maestro</option></select></div></div><div id="scnprev"></div><button id="new" class="gold full">Nuova partita</button></div>
+<section id="career-panel" class="panel" hidden aria-label="Carriera Draft"></section><div id="game" hidden>
  <div class="topbar"><div class="turn"><div class="t1 cmic" id="t1"></div><p id="status" role="status" aria-live="polite"></p></div><div class="scn" id="scn"></div><button id="quit" type="button" aria-label="Abbandona partita">Esci</button></div>
  <section id="poolp" aria-label="Scelta del combattente">
   <div id="scnbn"></div>
@@ -303,7 +328,7 @@ body[data-s=asgard]{--c1:#f3c46a;--c2:#b73d51}body[data-s=wakanda]{--c1:#d69ba5;
   <div class="actbar"><div class="in"><button class="btn gold" id="recruit" type="button"><span id="rtxt">Recluta</span></button></div></div>
  </section>
  <section id="rolesp" hidden aria-label="Assegnazione dei ruoli">
-  <p class="s2lead">Tocca una tua carta e scegli il ruolo: ognuno vale una statistica (+8%). Servono 5 ruoli distinti. Ogni carta sfida quella con lo stesso numero.</p>
+  <p class="s2lead" id="role-lead">Tocca una tua carta e scegli il ruolo: ognuno vale una statistica (+8%). Servono 5 ruoli distinti. Ogni carta sfida quella con lo stesso numero.</p>
   <details class="cdet"><summary>Contromosse (+5% a chi ha il vantaggio)</summary><p>Difensore batte Avanguardia · Avanguardia batte Specialista · Specialista batte Stratega · Stratega batte Ricognitore · Ricognitore batte Difensore. La CPU sceglie i ruoli in segreto e li svela in battaglia: ▲/▼ sulle tue carte indicano il confronto con il ruolo ideale della carta avversaria.</p></details>
   <div class="team cpu" id="tcpu2"></div>
   <div class="versus cmic" aria-hidden="true"><span>VS</span></div>
@@ -322,11 +347,824 @@ body[data-s=asgard]{--c1:#f3c46a;--c2:#b73d51}body[data-s=wakanda]{--c1:#d69ba5;
   </div>
   <div class="actbar"><div class="in"><button class="btn ghost" id="skip" type="button">Salta animazione</button></div></div>
  </section>
- <section id="result" hidden aria-label="Esito della battaglia"></section>
+ <section id="tactical-battle" hidden aria-label="Battaglia tattica"></section><section id="result" hidden aria-label="Esito della battaglia"></section>
  <div class="endsp" aria-hidden="true"></div>
 </div></main>
 <div id="tva-dlg" role="alertdialog" aria-modal="true" aria-labelledby="tva-dlg-t"><div class="box"><p id="tva-dlg-t"></p><div class="acts"><button id="tva-dlg-no" class="ghost">Annulla</button><button id="tva-dlg-yes" class="gold">Conferma</button></div></div></div>
 <script id="payload" type="application/json">{"roster":[{"id":"iron-man","name":"Iron Man","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":78,"intelligence":96,"speed":80,"durability":78,"versatility":92},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"armatura modulare, volo, repulsori, ingegno","lim":"dipende dall'armatura; corpo umano fragile","nota":"Picco Intelligenza 96, punto debole Potenza 78. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/iron-man.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"captain-america","name":"Captain America","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":62,"intelligence":86,"speed":68,"durability":74,"versatility":70},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"scudo, tattica, forza al picco umano","lim":"nessun potere a distanza; vulnerabile ai colpi cosmici","nota":"Picco Intelligenza 86, punto debole Potenza 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/captain-america.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"thor","name":"Thor","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":98,"intelligence":72,"speed":86,"durability":97,"versatility":84},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"Mjolnir, fulmini, forza divina","lim":"impulsivo; dipende da Mjolnir","nota":"Picco Potenza 98, punto debole Intelligenza 72. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/thor.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"hulk","name":"Hulk","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":99,"intelligence":44,"speed":58,"durability":98,"versatility":55},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza crescente con la rabbia, rigenerazione","lim":"strategia quasi nulla; poca agilità","nota":"Picco Potenza 99, punto debole Intelligenza 44. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/hulk.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"black-widow","name":"Black Widow","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":38,"intelligence":84,"speed":82,"durability":52,"versatility":80},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"spionaggio, arti marziali, infiltrazione","lim":"nessun potere; corpo umano","nota":"Picco Intelligenza 84, punto debole Potenza 38. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/black-widow.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"hawkeye","name":"Hawkeye","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":45,"intelligence":80,"speed":74,"durability":48,"versatility":80},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"arco con frecce speciali, mira infallibile","lim":"portata e riserve di frecce limitate","nota":"Picco Intelligenza 80, punto debole Potenza 45. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/hawkeye.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"scarlet-witch","name":"Scarlet Witch","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":96,"intelligence":72,"speed":66,"durability":66,"versatility":98},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"magia del caos, alterazione della realtà","lim":"instabile; fisicamente fragile","nota":"Picco Versatilità 98, punto debole Velocità 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/scarlet-witch.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"vision","name":"Vision","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":82,"intelligence":90,"speed":78,"durability":88,"versatility":84},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"densità variabile, volo, raggio solare","lim":"dipende dalla Gemma/energia; vulnerabile alla magia","nota":"Picco Intelligenza 90, punto debole Velocità 78. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/vision.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"doctor-strange","name":"Doctor Strange","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":84,"intelligence":94,"speed":66,"durability":72,"versatility":98},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"magia, portali, artefatti mistici","lim":"serve concentrazione e gesti; lento a reagire","nota":"Picco Versatilità 98, punto debole Velocità 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/doctor-strange.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"captain-marvel","name":"Captain Marvel","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":94,"intelligence":72,"speed":90,"durability":90,"versatility":78},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"energia fotonica, volo supersonico","lim":"poco versatile fuori dall'energia","nota":"Picco Potenza 94, punto debole Intelligenza 72. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/captain-marvel.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"black-panther","name":"Black Panther","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":66,"intelligence":92,"speed":80,"durability":70,"versatility":74},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"tuta in vibranio, stratega e combattente","lim":"nessun potere cosmico","nota":"Picco Intelligenza 92, punto debole Potenza 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/black-panther.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"ant-man","name":"Ant-Man","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":52,"intelligence":80,"speed":70,"durability":60,"versatility":88},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"ridimensionamento, tecnologia Pym","lim":"molto fragile se colpito","nota":"Picco Versatilità 88, punto debole Potenza 52. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/ant-man.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"wasp","name":"Wasp","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":54,"intelligence":76,"speed":88,"durability":58,"versatility":76},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"volo, riduzione, stinger bioelettrici","lim":"poca resistenza","nota":"Picco Velocità 88, punto debole Potenza 54. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/wasp.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"falcon","name":"Falcon","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":55,"intelligence":76,"speed":84,"durability":56,"versatility":66},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"ali tecnologiche, volo, leadership","lim":"nessun potere intrinseco","nota":"Picco Velocità 84, punto debole Potenza 55. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/falcon.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"war-machine","name":"War Machine","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":76,"intelligence":74,"speed":62,"durability":80,"versatility":80},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"armatura pesante, arsenale versatile","lim":"più lento di Iron Man; armatura-dipendente","nota":"Picco Resistenza 80, punto debole Velocità 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/war-machine.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"she-hulk","name":"She-Hulk","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":90,"intelligence":68,"speed":62,"durability":90,"versatility":62},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza gamma, mantiene la lucidità","lim":"meno estrema di Hulk","nota":"Picco Potenza 90, punto debole Velocità 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"luke-cage","name":"Luke Cage","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":80,"intelligence":58,"speed":52,"durability":94,"versatility":44},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"pelle impenetrabile, forza elevata","lim":"nessuna capacità a distanza","nota":"Picco Resistenza 94, punto debole Versatilità 44. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"iron-fist","name":"Iron Fist","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":72,"intelligence":64,"speed":80,"durability":70,"versatility":74},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"pugno del chi, arti marziali","lim":"dipende dalla concentrazione","nota":"Picco Velocità 80, punto debole Intelligenza 64. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"daredevil","name":"Daredevil","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":52,"intelligence":78,"speed":78,"durability":58,"versatility":70},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"senso radar, acrobazia, combattimento","lim":"nessun potere offensivo reale","nota":"Picco Intelligenza 78, punto debole Potenza 52. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"ms-marvel-kamala-khan","name":"Ms. Marvel (Kamala Khan)","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":66,"intelligence":66,"speed":70,"durability":64,"versatility":86},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"ingrandimento e modifica del corpo","lim":"esperienza limitata","nota":"Picco Versatilità 86, punto debole Resistenza 64. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"quicksilver","name":"Quicksilver","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":54,"intelligence":62,"speed":98,"durability":60,"versatility":60},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"velocità estrema","lim":"fragile e impulsivo","nota":"Picco Velocità 98, punto debole Potenza 54. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"hercules","name":"Hercules","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":96,"intelligence":56,"speed":70,"durability":94,"versatility":56},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza semidivina, combattente leggendario","lim":"poca strategia","nota":"Picco Potenza 96, punto debole Intelligenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"rune-king-thor","name":"Rune King Thor","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":99,"intelligence":76,"speed":88,"durability":97,"versatility":96},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"trasformazione","base":"thor","cap":"Thor trasformato dal potere delle rune, magia e fulmini","lim":"forma estrema e rara; costo narrativo elevato","nota":"Picco Potenza 99, punto debole Intelligenza 76. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"winter-soldier","name":"Winter Soldier","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":64,"intelligence":72,"speed":80,"durability":66,"versatility":74},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"braccio cibernetico, assassino addestrato","lim":"nessun potere cosmico","nota":"Picco Velocità 80, punto debole Potenza 64. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"captain-britain","name":"Captain Britain","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":90,"intelligence":66,"speed":84,"durability":82,"versatility":82},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza e volo dall'Amuleto del Diritto","lim":"dipende dall'amuleto","nota":"Picco Potenza 90, punto debole Intelligenza 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"punisher","name":"Punisher","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":38,"intelligence":74,"speed":60,"durability":44,"versatility":74},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"arsenale, pianificazione tattica","lim":"nessun potere; molto vulnerabile","nota":"Picco Intelligenza 74, punto debole Potenza 38. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"mr-fantastic","name":"Mr. Fantastic","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":56,"intelligence":99,"speed":58,"durability":82,"versatility":94},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"corpo elastico, scienziato supremo","lim":"poco offensivo in sé","nota":"Picco Intelligenza 99, punto debole Potenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"invisible-woman","name":"Invisible Woman","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":80,"intelligence":74,"speed":62,"durability":78,"versatility":90},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"campi di forza, invisibilità","lim":"richiede concentrazione","nota":"Picco Versatilità 90, punto debole Velocità 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"human-torch","name":"Human Torch","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":82,"intelligence":56,"speed":88,"durability":60,"versatility":70},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"fiamme, volo, nova","lim":"può esaurirsi; poca pianificazione","nota":"Picco Velocità 88, punto debole Intelligenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"the-thing","name":"The Thing","group":"Avengers e alleati","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":90,"intelligence":60,"speed":46,"durability":94,"versatility":40},"tags":["avengers-e-alleati"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"pelle rocciosa, forza enorme","lim":"lento e poco versatile","nota":"Picco Resistenza 94, punto debole Versatilità 40. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"wolverine","name":"Wolverine","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":68,"intelligence":70,"speed":76,"durability":94,"versatility":60},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"artigli in adamantio, rigenerazione","lim":"portata ravvicinata","nota":"Picco Resistenza 94, punto debole Versatilità 60. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/wolverine.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"jean-grey","name":"Jean Grey","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":86,"intelligence":80,"speed":70,"durability":64,"versatility":92},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"telepatia e telecinesi","lim":"fisicamente delicata; instabile sotto stress","nota":"Picco Versatilità 92, punto debole Resistenza 64. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/jean-grey.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"cyclops","name":"Cyclops","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":72,"intelligence":84,"speed":66,"durability":56,"versatility":62},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"raggi ottici, leader tattico","lim":"raggio non controllabile senza visore","nota":"Picco Intelligenza 84, punto debole Resistenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/cyclops.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"storm","name":"Storm","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":90,"intelligence":70,"speed":78,"durability":72,"versatility":86},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"controllo del meteo, volo","lim":"dipende dalla concentrazione","nota":"Picco Potenza 90, punto debole Intelligenza 70. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/storm.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"magneto","name":"Magneto","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":96,"intelligence":90,"speed":74,"durability":86,"versatility":94},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"controllo del magnetismo","lim":"vulnerabile ai blocchi psichici","nota":"Picco Potenza 96, punto debole Velocità 74. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/magneto.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"professor-x","name":"Professor X","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":72,"intelligence":99,"speed":38,"durability":42,"versatility":94},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"telepatia suprema","lim":"corpo fragile, quasi immobile","nota":"Picco Intelligenza 99, punto debole Velocità 38. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/professor-x.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"rogue","name":"Rogue","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":86,"intelligence":60,"speed":80,"durability":86,"versatility":80},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza, volo, assorbe i poteri","lim":"il contatto è necessario","nota":"Picco Potenza 86, punto debole Intelligenza 60. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/rogue.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"gambit","name":"Gambit","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":62,"intelligence":66,"speed":78,"durability":56,"versatility":76},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"energia cinetica, carte esplosive","lim":"portata limitata, resistenza bassa","nota":"Picco Velocità 78, punto debole Resistenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/gambit.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"nightcrawler","name":"Nightcrawler","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":48,"intelligence":68,"speed":88,"durability":56,"versatility":78},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"teletrasporto, acrobazia","lim":"poca forza","nota":"Picco Velocità 88, punto debole Potenza 48. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/nightcrawler.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"colossus","name":"Colossus","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":84,"intelligence":56,"speed":48,"durability":92,"versatility":44},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"corpo d'acciaio organico, forza","lim":"lento, poco versatile","nota":"Picco Resistenza 92, punto debole Versatilità 44. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/colossus.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"mystique","name":"Mystique","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":44,"intelligence":82,"speed":70,"durability":56,"versatility":90},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"metamorfosi, infiltrazione","lim":"poca forza diretta","nota":"Picco Versatilità 90, punto debole Potenza 44. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/mystique.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"deadpool","name":"Deadpool","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":56,"intelligence":54,"speed":74,"durability":86,"versatility":78},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"rigenerazione, maestria con le armi","lim":"imprevedibile","nota":"Picco Resistenza 86, punto debole Intelligenza 54. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/deadpool.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"cable","name":"Cable","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":84,"intelligence":82,"speed":66,"durability":70,"versatility":86},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"telecinesi, tecnologia futura","lim":"virus tecno-organico limita le energie","nota":"Picco Versatilità 86, punto debole Velocità 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/cable.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"psylocke","name":"Psylocke","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":66,"intelligence":78,"speed":82,"durability":56,"versatility":78},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"lama psichica, ninja","lim":"fragile","nota":"Picco Velocità 82, punto debole Resistenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/psylocke.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"apocalypse","name":"Apocalypse","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":96,"intelligence":92,"speed":66,"durability":94,"versatility":94},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"mutazione dell'aspetto, immortalità","lim":"arrogante; superbo","nota":"Picco Potenza 96, punto debole Velocità 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/apocalypse.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"phoenix","name":"Phoenix","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":99,"intelligence":82,"speed":88,"durability":92,"versatility":98},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"trasformazione","base":"jean-grey","cap":"Jean Grey con la Forza Fenice, potere cosmico","lim":"instabile e rara; la Forza può corrompere","nota":"Picco Potenza 99, punto debole Intelligenza 82. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"beast","name":"Beast","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":62,"intelligence":94,"speed":78,"durability":68,"versatility":76},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"genio scientifico, agilità animale","lim":"poco potente senza tecnologia","nota":"Picco Intelligenza 94, punto debole Potenza 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"iceman","name":"Iceman","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":82,"intelligence":56,"speed":68,"durability":74,"versatility":86},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"ghiaccio, scivoli, barriere","lim":"poca tattica","nota":"Picco Versatilità 86, punto debole Intelligenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"archangel","name":"Archangel","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":68,"intelligence":62,"speed":90,"durability":66,"versatility":66},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"ali metalliche, volo veloce","lim":"corpo delicato","nota":"Picco Velocità 90, punto debole Intelligenza 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"emma-frost","name":"Emma Frost","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":68,"intelligence":88,"speed":52,"durability":90,"versatility":84},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"telepatia e forma di diamante","lim":"la forma diamante riduce la mobilità","nota":"Picco Resistenza 90, punto debole Velocità 52. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"jubilee","name":"Jubilee","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":46,"intelligence":58,"speed":68,"durability":52,"versatility":66},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"plasmoidi luminosi, agilità","lim":"potere limitato","nota":"Picco Velocità 68, punto debole Potenza 46. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"bishop","name":"Bishop","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":74,"intelligence":72,"speed":66,"durability":74,"versatility":64},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"assorbe energia e la rilascia","lim":"dipende da quanta energia assorbe","nota":"Picco Potenza 74, punto debole Versatilità 64. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"havok","name":"Havok","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":80,"intelligence":60,"speed":60,"durability":62,"versatility":58},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"esplosioni di energia cosmica","lim":"poca precisione","nota":"Picco Potenza 80, punto debole Versatilità 58. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"sabretooth","name":"Sabretooth","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":70,"intelligence":52,"speed":78,"durability":88,"versatility":54},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"artigli, rigenerazione, istinto","lim":"poca strategia","nota":"Picco Resistenza 88, punto debole Intelligenza 52. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"juggernaut","name":"Juggernaut","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":98,"intelligence":42,"speed":44,"durability":97,"versatility":40},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza inarrestabile, quasi invulnerabile","lim":"lento e vulnerabile alla magia","nota":"Picco Potenza 98, punto debole Versatilità 40. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"magik","name":"Magik","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":84,"intelligence":70,"speed":76,"durability":72,"versatility":94},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"teletrasporto, spada dell'anima","lim":"potere dipendente da Limbo","nota":"Picco Versatilità 94, punto debole Intelligenza 70. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"x-23","name":"X-23","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":58,"intelligence":60,"speed":82,"durability":86,"versatility":62},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"artigli, rigenerazione, addestramento","lim":"meno potente del modello originale","nota":"Picco Resistenza 86, punto debole Potenza 58. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"domino","name":"Domino","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":36,"intelligence":76,"speed":70,"durability":50,"versatility":86},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"fortuna probabilistica, tiratrice","lim":"nessuna difesa speciale","nota":"Picco Versatilità 86, punto debole Potenza 36. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"cannonball","name":"Cannonball","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":70,"intelligence":52,"speed":82,"durability":84,"versatility":50},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"razzo blast-field, volo","lim":"direzione rigida","nota":"Picco Resistenza 84, punto debole Versatilità 50. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"legion","name":"Legion","group":"X-Men e mutanti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":93,"intelligence":72,"speed":56,"durability":66,"versatility":99},"tags":["x-men-e-mutanti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"molte personalità e poteri","lim":"instabile e imprevedibile","nota":"Picco Versatilità 99, punto debole Velocità 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"spider-man-peter-parker","name":"Spider-Man (Peter Parker)","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":66,"intelligence":88,"speed":90,"durability":68,"versatility":86},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza e riflessi, ragnatele, senso di ragno","lim":"poco resistente ai colpi forti","nota":"Picco Velocità 90, punto debole Potenza 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/spider-man-peter-parker.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"spider-man-miles-morales","name":"Spider-Man (Miles Morales)","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":62,"intelligence":72,"speed":86,"durability":62,"versatility":84},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"veleno bio-elettrico, camuffamento","lim":"meno esperto","nota":"Picco Velocità 86, punto debole Potenza 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/spider-man-miles-morales.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"spider-gwen","name":"Spider-Gwen","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":60,"intelligence":76,"speed":90,"durability":56,"versatility":76},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"acrobazia superiore, riflessi","lim":"difese basse","nota":"Picco Velocità 90, punto debole Resistenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/spider-gwen.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"venom","name":"Venom","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":82,"intelligence":62,"speed":74,"durability":84,"versatility":76},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"simbionte, forza e rigenerazione","lim":"vulnerabile a suono e fuoco","nota":"Picco Resistenza 84, punto debole Intelligenza 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/venom.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"carnage","name":"Carnage","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":86,"intelligence":48,"speed":80,"durability":86,"versatility":80},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"simbionte irregolare, armi organiche","lim":"caotico e poco tattico","nota":"Picco Potenza 86, punto debole Intelligenza 48. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/carnage.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"green-goblin","name":"Green Goblin","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":64,"intelligence":82,"speed":72,"durability":66,"versatility":80},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"aliante, bombe zucca, tattica","lim":"follia e fragilità","nota":"Picco Intelligenza 82, punto debole Potenza 64. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/green-goblin.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"doctor-octopus","name":"Doctor Octopus","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":62,"intelligence":94,"speed":54,"durability":68,"versatility":80},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"tentacoli meccanici, genio","lim":"lento","nota":"Picco Intelligenza 94, punto debole Velocità 54. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/doctor-octopus.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"mysterio","name":"Mysterio","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":38,"intelligence":86,"speed":52,"durability":42,"versatility":90},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"illusioni e inganno","lim":"fragile quando l'illusione cade","nota":"Picco Versatilità 90, punto debole Potenza 38. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/mysterio.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"black-cat","name":"Black Cat","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":40,"intelligence":68,"speed":82,"durability":46,"versatility":80},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"furto, fortuna alterata","lim":"combattente limitata","nota":"Picco Velocità 82, punto debole Potenza 40. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/black-cat.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"knull","name":"Knull","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":99,"intelligence":82,"speed":74,"durability":96,"versatility":98},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"dio dei simbionti, potere del nulla","lim":"rarissimo; forma finale estrema","nota":"Picco Potenza 99, punto debole Velocità 74. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/knull.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"spider-man-2099","name":"Spider-Man 2099","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":68,"intelligence":90,"speed":90,"durability":68,"versatility":84},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"tecnologia futura, riflessi","lim":"meno forza bruta","nota":"Picco Intelligenza 90, punto debole Potenza 68. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"spider-woman-jessica-drew","name":"Spider-Woman (Jessica Drew)","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":62,"intelligence":70,"speed":82,"durability":62,"versatility":76},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"feromoni, bio-elettricità, volo","lim":"poteri contenuti","nota":"Picco Velocità 82, punto debole Potenza 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"scarlet-spider-ben-reilly","name":"Scarlet Spider (Ben Reilly)","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":68,"intelligence":76,"speed":86,"durability":70,"versatility":72},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"clone di Peter, esperienza sul campo","lim":"nessun potere nuovo","nota":"Picco Velocità 86, punto debole Potenza 68. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"silk","name":"Silk","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":54,"intelligence":70,"speed":88,"durability":56,"versatility":74},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"senso di ragno, agilità","lim":"forza ridotta","nota":"Picco Velocità 88, punto debole Potenza 54. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"agent-venom","name":"Agent Venom","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":78,"intelligence":70,"speed":76,"durability":78,"versatility":74},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"simbionte disciplinato, addestramento","lim":"il simbionte può prevalere","nota":"Picco Potenza 78, punto debole Intelligenza 70. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"anti-venom","name":"Anti-Venom","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":80,"intelligence":60,"speed":70,"durability":82,"versatility":70},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"guarigione e purificazione","lim":"nemici simbionti specifici","nota":"Picco Resistenza 82, punto debole Intelligenza 60. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"kingpin","name":"Kingpin","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":70,"intelligence":92,"speed":34,"durability":76,"versatility":70},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza e dominio criminale","lim":"molto lento","nota":"Picco Intelligenza 92, punto debole Velocità 34. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"sandman","name":"Sandman","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":84,"intelligence":52,"speed":54,"durability":88,"versatility":86},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"corpo di sabbia, forme variabili","lim":"vulnerabile all'acqua","nota":"Picco Resistenza 88, punto debole Intelligenza 52. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"electro","name":"Electro","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":86,"intelligence":58,"speed":80,"durability":66,"versatility":76},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"elettricità, controllo dei campi","lim":"isolanti e acqua riducono l'efficacia","nota":"Picco Potenza 86, punto debole Intelligenza 58. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"kraven-the-hunter","name":"Kraven the Hunter","group":"Spider-Verse e simbionti","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":62,"intelligence":74,"speed":80,"durability":70,"versatility":56},"tags":["spider-verse-e-simbionti"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"caccia, forza ed agilità","lim":"nessun potere speciale","nota":"Picco Velocità 80, punto debole Versatilità 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"thanos","name":"Thanos","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":98,"intelligence":92,"speed":72,"durability":96,"versatility":94},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza titanica, strategia cosmica","lim":"arroganza; sconfitto dall'eccesso","nota":"Picco Potenza 98, punto debole Velocità 72. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/thanos.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"loki","name":"Loki","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":70,"intelligence":94,"speed":74,"durability":64,"versatility":96},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"inganno, magia e metamorfosi","lim":"poca forza pura","nota":"Picco Versatilità 96, punto debole Resistenza 64. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/loki.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"hela","name":"Hela","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":93,"intelligence":78,"speed":72,"durability":94,"versatility":86},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"magia della morte, forza asgardiana","lim":"limitata fuori da Hel","nota":"Picco Resistenza 94, punto debole Velocità 72. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/hela.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"doctor-doom","name":"Doctor Doom","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":90,"intelligence":99,"speed":60,"durability":90,"versatility":98},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"scienza e magia, armatura","lim":"ego e rischi","nota":"Picco Intelligenza 99, punto debole Velocità 60. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/doctor-doom.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"ultron","name":"Ultron","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":90,"intelligence":96,"speed":72,"durability":94,"versatility":88},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"intelligenza artificiale, corpi multipli","lim":"dipende dall'hardware","nota":"Picco Intelligenza 96, punto debole Velocità 72. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/ultron.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"silver-surfer","name":"Silver Surfer","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":96,"intelligence":74,"speed":98,"durability":94,"versatility":90},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"Potere Cosmico, tavola spaziale","lim":"più cauto che aggressivo","nota":"Picco Velocità 98, punto debole Intelligenza 74. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/silver-surfer.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"galactus","name":"Galactus","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":99,"intelligence":92,"speed":72,"durability":99,"versatility":98},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"divora mondi, energia cosmica","lim":"lento a reagire","nota":"Picco Potenza 99, punto debole Velocità 72. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/galactus.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"adam-warlock","name":"Adam Warlock","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":92,"intelligence":82,"speed":78,"durability":84,"versatility":92},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"gemma dell'anima, potere cosmico","lim":"resistenza psicologica limitata","nota":"Picco Potenza 92, punto debole Velocità 78. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/adam-warlock.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"star-lord","name":"Star-Lord","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":54,"intelligence":74,"speed":70,"durability":56,"versatility":76},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"pistole elementali, leader carismatico","lim":"poteri modesti","nota":"Picco Versatilità 76, punto debole Potenza 54. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/star-lord.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"gamora","name":"Gamora","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":70,"intelligence":70,"speed":82,"durability":68,"versatility":62},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"addestramento d'élite, spadaccina","lim":"nessun potere cosmico","nota":"Picco Velocità 82, punto debole Versatilità 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/gamora.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"rocket-raccoon","name":"Rocket Raccoon","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":48,"intelligence":88,"speed":76,"durability":46,"versatility":90},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"ingegneria, armi e piani","lim":"molto fragile","nota":"Picco Versatilità 90, punto debole Resistenza 46. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/rocket-raccoon.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"groot","name":"Groot","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":80,"intelligence":38,"speed":40,"durability":90,"versatility":74},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"corpo di legno, rigenerazione","lim":"lento e poco versatile","nota":"Picco Resistenza 90, punto debole Intelligenza 38. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/groot.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"drax","name":"Drax","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":88,"intelligence":40,"speed":56,"durability":90,"versatility":38},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza smisurata, resistenza","lim":"nessuna strategia","nota":"Picco Resistenza 90, punto debole Versatilità 38. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/drax.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"nebula","name":"Nebula","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":68,"intelligence":72,"speed":70,"durability":76,"versatility":62},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"cyborg, combattimento letale","lim":"poca creatività","nota":"Picco Resistenza 76, punto debole Versatilità 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/nebula.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"mantis","name":"Mantis","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":48,"intelligence":74,"speed":66,"durability":52,"versatility":80},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"empatia e controllo emotivo","lim":"debole in lotta","nota":"Picco Versatilità 80, punto debole Potenza 48. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/mantis.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"shang-chi","name":"Shang-Chi","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":62,"intelligence":78,"speed":86,"durability":68,"versatility":70},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"maestro di arti marziali, Dieci Anelli","lim":"nessun potere cosmico","nota":"Picco Velocità 86, punto debole Potenza 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/shang-chi.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"moon-knight","name":"Moon Knight","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":62,"intelligence":70,"speed":76,"durability":74,"versatility":76},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza lunare, identità multiple","lim":"instabile","nota":"Picco Velocità 76, punto debole Potenza 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/moon-knight.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"ghost-rider","name":"Ghost Rider","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":86,"intelligence":52,"speed":78,"durability":86,"versatility":80},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"fuoco infernale, sguardo di penitenza","lim":"dipende dallo spirito","nota":"Picco Potenza 86, punto debole Intelligenza 52. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/ghost-rider.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"namor","name":"Namor","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":92,"intelligence":74,"speed":82,"durability":88,"versatility":78},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza atlantidea, volo, comando","lim":"indebolito fuori dall'acqua","nota":"Picco Potenza 92, punto debole Intelligenza 74. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/namor.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"sentry","name":"Sentry","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":99,"intelligence":56,"speed":92,"durability":97,"versatility":88},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"potere di mille soli, Void","lim":"mente instabile","nota":"Picco Potenza 99, punto debole Intelligenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":"assets/draft_identity_cards/sentry.webp","identity_card_kind":"typographic_placeholder_not_character_portrait","origin":"roster_v1"},{"id":"zarathos","name":"Zarathos","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":96,"intelligence":66,"speed":74,"durability":96,"versatility":84},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"trasformazione","base":"ghost-rider","cap":"Spirito della Vendetta originario","lim":"fiamma incontrollata; forma rara","nota":"Picco Potenza 96, punto debole Intelligenza 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"nova-richard-rider","name":"Nova (Richard Rider)","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":76,"intelligence":66,"speed":84,"durability":72,"versatility":76},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"Forza Nova, volo, resistenza","lim":"energia limitata","nota":"Picco Velocità 84, punto debole Intelligenza 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"beta-ray-bill","name":"Beta Ray Bill","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":92,"intelligence":68,"speed":80,"durability":88,"versatility":72},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"martello Stormbreaker, combattente alieno","lim":"poche abilità extra","nota":"Picco Potenza 92, punto debole Intelligenza 68. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"black-bolt","name":"Black Bolt","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":96,"intelligence":66,"speed":70,"durability":78,"versatility":58},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"voce distruttiva","lim":"non può parlare","nota":"Picco Potenza 96, punto debole Versatilità 58. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"ronan-the-accuser","name":"Ronan the Accuser","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":92,"intelligence":70,"speed":60,"durability":90,"versatility":68},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"martello cosmico, forza Kree","lim":"rigido nelle tattiche","nota":"Picco Potenza 92, punto debole Velocità 60. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"annihilus","name":"Annihilus","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":92,"intelligence":64,"speed":80,"durability":94,"versatility":70},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"bacchetta del controllo cosmico","lim":"affidabile solo con la bacchetta","nota":"Picco Resistenza 94, punto debole Intelligenza 64. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"gladiator-kallark","name":"Gladiator (Kallark)","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":94,"intelligence":58,"speed":90,"durability":92,"versatility":66},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza e volo super-imperiali","lim":"poco strategico","nota":"Picco Potenza 94, punto debole Intelligenza 58. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"hyperion","name":"Hyperion","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":94,"intelligence":54,"speed":90,"durability":92,"versatility":62},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza, volo e visione calorica","lim":"rigido nelle azioni","nota":"Picco Potenza 94, punto debole Intelligenza 54. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"odin","name":"Odin","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":97,"intelligence":96,"speed":70,"durability":96,"versatility":96},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"Padre di Tutti, magia e forza","lim":"raramente impegnato direttamente","nota":"Picco Potenza 97, punto debole Velocità 70. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"doctor-voodoo","name":"Doctor Voodoo","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":80,"intelligence":80,"speed":62,"durability":68,"versatility":96},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"magia dei loa, controllo dei fantasmi","lim":"potere richiede spiriti","nota":"Picco Versatilità 96, punto debole Velocità 62. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"dormammu","name":"Dormammu","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":97,"intelligence":88,"speed":70,"durability":95,"versatility":98},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"energia mistica, dimensione oscura","lim":"vincolato alla Dimensione Oscura","nota":"Picco Versatilità 98, punto debole Velocità 70. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"baron-mordo","name":"Baron Mordo","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":70,"intelligence":90,"speed":52,"durability":60,"versatility":88},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"magia nera, rivale di Strange","lim":"meno potente dei maghi supremi","nota":"Picco Intelligenza 90, punto debole Velocità 52. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"mephisto","name":"Mephisto","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":90,"intelligence":96,"speed":66,"durability":92,"versatility":98},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"inganno infernale, magia","lim":"vincolato dai patti","nota":"Picco Versatilità 98, punto debole Velocità 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"enchantress","name":"Enchantress","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":56,"intelligence":82,"speed":60,"durability":58,"versatility":90},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"incantesimi, seduzione","lim":"fragile","nota":"Picco Versatilità 90, punto debole Potenza 56. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"kang-the-conqueror","name":"Kang the Conqueror","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":68,"intelligence":98,"speed":70,"durability":80,"versatility":94},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"tecnologia temporale, strategia","lim":"fragile senza apparati","nota":"Picco Intelligenza 98, punto debole Potenza 68. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"red-skull","name":"Red Skull","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":50,"intelligence":90,"speed":56,"durability":54,"versatility":74},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"propaganda, complotti","lim":"nessun potere","nota":"Picco Intelligenza 90, punto debole Potenza 50. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"surtur","name":"Surtur","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":98,"intelligence":70,"speed":52,"durability":97,"versatility":68},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"fuoco primordiale, spada Twilight","lim":"lento","nota":"Picco Potenza 98, punto debole Velocità 52. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"abomination","name":"Abomination","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":90,"intelligence":52,"speed":54,"durability":92,"versatility":44},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"forza gamma, rigenerazione","lim":"poca strategia","nota":"Picco Resistenza 92, punto debole Versatilità 44. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"gorr-the-god-butcher","name":"Gorr the God Butcher","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":94,"intelligence":70,"speed":64,"durability":88,"versatility":78},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"Necrospada, forza divina","lim":"obiettivo ossessivo","nota":"Picco Potenza 94, punto debole Velocità 64. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"},{"id":"ikaris","name":"Ikaris","group":"Cosmici e altri","continuity":"Marvel Comics / Terra-616 (interpretazione ludica; verificare eccezioni)","portrait":null,"stats":{"power":90,"intelligence":66,"speed":90,"durability":86,"versatility":66},"tags":["cosmici-e-altri"],"synergies":[],"status":"playable_game_balance_v3","balance_version":"v3.0-gameplay","version":"standard","base":null,"cap":"raggi cosmici, volo, forza degli Eterni","lim":"poche difese mentali","nota":"Picco Potenza 90, punto debole Intelligenza 66. Valori di gioco assegnati con la scala v3 (vedi CRITERI_VALORI.md), non misure canoniche.","identity_card":null,"identity_card_kind":null,"origin":"roster_v3"}],"scenarios":{"asgard":[0.3,0.1,0.15,0.3,0.15],"wakanda":[0.15,0.3,0.1,0.2,0.25],"quantum":[0.1,0.25,0.3,0.1,0.25],"battleworld":[0.2,0.2,0.2,0.2,0.2]}}</script>
+<script>/* G1.1 LAB: hypothetical gameplay modifiers, not canonical power scales. */
+(function(root){
+'use strict';
+const TACTICS=['pressione','difesa','manovra'], BEATS={pressione:'manovra',manovra:'difesa',difesa:'pressione'};
+const SPECIAL={power:{name:'Impeto',stance:'pressione'},intelligence:{name:'Pianificazione',stance:'manovra'},speed:{name:'Iniziativa',stance:'manovra'},durability:{name:'Tenacia',stance:'difesa'},versatility:{name:'Adattamento',stance:null}};
+function make(D,legacy,raw){
+ const core=legacy.make(D),roles=legacy.ROLES,stats=legacy.STATS;
+ const budget=()=>Object.fromEntries(TACTICS.map(t=>[t,2]));
+ const passive=c=>{const key=stats.reduce((a,b)=>c.stats[b]>c.stats[a]?b:a,stats[0]);return SPECIAL[key]};
+ function validTeam(team){return Array.isArray(team)&&team.length===5&&new Set(team.map(c=>c.id)).size===5&&team.every(c=>core.byId[c.id])}
+ function validateRoles(team,map){return team.every(c=>roles.includes(map[c.id]))&&new Set(team.map(c=>map[c.id])).size===5}
+ function teamBonus(team){const groups=new Set(team.map(c=>c.group)).size;return {affinity:core.synergy(team),diversity:groups>=4?.03:groups===3?.015:0}}
+ function resolve(a,ta,ra,teamA,b,tb,rb,teamB,w){
+  const ct=BEATS[ta]===tb?1:BEATS[tb]===ta?-1:0,cr=legacy.counter(ra,rb);
+  function score(c,t,r,team,st,rt){const special=passive(c),sy=teamBonus(team),base=core.val(c,w),role=core.roleBonus(c,r,w),ability=special.stance===t?.04:special.stance===null&&st<0?.035:0, tactical=st>0?.075:0,counter=rt>0?.05:0;return {base,role,ability,tactical,counter,affinity:sy.affinity,diversity:sy.diversity,value:(base+role)*(1+ability+tactical+counter+sy.affinity+sy.diversity)}}
+  const A=score(a,ta,ra,teamA,ct,cr),B=score(b,tb,rb,teamB,-ct,-cr);return {a:a.id,b:b.id,ta,tb,ra,rb,A,B,win:Math.abs(A.value-B.value)<1e-8?0:A.value>B.value?1:-1};
+ }
+ function create(A,B,mA,mB,scenario,level,seed){if(!validTeam(A)||!validTeam(B)||new Set([...A,...B].map(c=>c.id)).size!==10||!validateRoles(A,mA)||!validateRoles(B,mB)||!D.scenarios[scenario]||!['recluta','stratega','maestro'].includes(level))throw Error('Squadre, ruoli o scenario non validi');return {A,B,mA,mB,scenario,level,seed,remainingA:A.map(c=>c.id),remainingB:B.map(c=>c.id),chargesA:budget(),chargesB:budget(),history:[]}}
+ function available(s,side){const ids=side==='A'?s.remainingA:s.remainingB,charges=side==='A'?s.chargesA:s.chargesB;return ids.flatMap(id=>TACTICS.filter(t=>charges[t]>0).map(t=>({id,t}))) }
+ function cpuCommit(s){const opts=available(s,'B'),rng=legacy.mulberry32(legacy.hash32(s.seed+'|tactical-cpu|'+s.history.length));if(s.level==='recluta')return opts[Math.floor(rng()*opts.length)];const opp=available(s,'A'),w=D.scenarios[s.scenario];let best=null,high=-Infinity;for(const opt of opts){let score=0,win=0;for(const a of opp){const r=resolve(core.byId[a.id],a.t,s.mA[a.id],s.A,core.byId[opt.id],opt.t,s.mB[opt.id],s.B,w);score+=r.B.value-r.A.value;win+=r.win===-1?1:r.win===0?.5:0}let utility=score/opp.length+(s.level==='maestro'?14:8)*win/opp.length+(s.level==='stratega'?(rng()-.5)*5:0);if(utility>high){high=utility;best=opt}}return best}
+ function playRound(s,id,t){if(!available(s,'A').some(o=>o.id===id&&o.t===t))throw Error('Scelta non valida');const cpu=cpuCommit(s);if(!cpu)throw Error('Battaglia già conclusa');const result=resolve(core.byId[id],t,s.mA[id],s.A,core.byId[cpu.id],cpu.t,s.mB[cpu.id],s.B,D.scenarios[s.scenario]);return {...s,remainingA:s.remainingA.filter(c=>c!==id),remainingB:s.remainingB.filter(c=>c!==cpu.id),chargesA:{...s.chargesA,[t]:s.chargesA[t]-1},chargesB:{...s.chargesB,[cpu.t]:s.chargesB[cpu.t]-1},history:[...s.history,result]}}
+ function tally(s){const wins=s.history.filter(r=>r.win===1).length,loss=s.history.filter(r=>r.win===-1).length,a=s.history.reduce((x,r)=>x+r.A.value,0),b=s.history.reduce((x,r)=>x+r.B.value,0);return {wins,loss,ties:s.history.length-wins-loss,a,b,done:s.history.length===5,winner:s.history.length!==5?null:wins!==loss?Math.sign(wins-loss):Math.abs(a-b)<1e-8?0:Math.sign(a-b)}}
+ return {core,passive,teamBonus,resolve,create,available,cpuCommit,playRound,tally};
+}
+const api={make,TACTICS,BEATS};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Tactical=api;
+})(typeof self!=='undefined'?self:this);
+</script>
+<script>/* G1.3: fictional game balance, not canonical feats. V1 remains unchanged. */
+(function(root){
+'use strict';
+const CATALOG={
+  "iron-man": {
+    "name": "Armatura adattiva",
+    "kind": "adapt"
+  },
+  "captain-america": {
+    "name": "Comando sul campo",
+    "kind": "rally"
+  },
+  "thor": {
+    "name": "Tuono di Asgard",
+    "kind": "pressure"
+  },
+  "hulk": {
+    "name": "Furia crescente",
+    "kind": "rally"
+  },
+  "black-widow": {
+    "name": "Operazione sotto copertura",
+    "kind": "feint"
+  },
+  "hawkeye": {
+    "name": "Tiro di precisione",
+    "kind": "counter"
+  },
+  "scarlet-witch": {
+    "name": "Alterazione del caos",
+    "kind": "disrupt"
+  },
+  "vision": {
+    "name": "Intangibilità",
+    "kind": "evade"
+  },
+  "doctor-strange": {
+    "name": "Manipolazione temporale",
+    "kind": "recharge"
+  },
+  "captain-marvel": {
+    "name": "Energia binaria",
+    "kind": "finisher"
+  },
+  "black-panther": {
+    "name": "Assorbimento cinetico",
+    "kind": "shield"
+  },
+  "ant-man": {
+    "name": "Cambio di scala",
+    "kind": "feint"
+  },
+  "wasp": {
+    "name": "Attacco in miniatura",
+    "kind": "maneuver"
+  },
+  "falcon": {
+    "name": "Ricognizione aerea",
+    "kind": "opener"
+  },
+  "war-machine": {
+    "name": "Fuoco di copertura",
+    "kind": "pressure"
+  },
+  "she-hulk": {
+    "name": "Forza inarrestabile",
+    "kind": "rally"
+  },
+  "luke-cage": {
+    "name": "Pelle impenetrabile",
+    "kind": "shield"
+  },
+  "iron-fist": {
+    "name": "Concentrazione del Chi",
+    "kind": "counter"
+  },
+  "daredevil": {
+    "name": "Percezione radar",
+    "kind": "evade"
+  },
+  "ms-marvel-kamala-khan": {
+    "name": "Elasticità tattica",
+    "kind": "adapt"
+  },
+  "quicksilver": {
+    "name": "Accelerazione improvvisa",
+    "kind": "opener"
+  },
+  "hercules": {
+    "name": "Impeto olimpico",
+    "kind": "pressure"
+  },
+  "rune-king-thor": {
+    "name": "Conoscenza runica",
+    "kind": "disrupt"
+  },
+  "winter-soldier": {
+    "name": "Colpo da copertura",
+    "kind": "counter"
+  },
+  "captain-britain": {
+    "name": "Scudo mistico",
+    "kind": "guard"
+  },
+  "punisher": {
+    "name": "Fuoco concentrato",
+    "kind": "pressure"
+  },
+  "mr-fantastic": {
+    "name": "Soluzione elastica",
+    "kind": "recharge"
+  },
+  "invisible-woman": {
+    "name": "Campo di forza",
+    "kind": "shield"
+  },
+  "human-torch": {
+    "name": "Fiammata improvvisa",
+    "kind": "opener"
+  },
+  "the-thing": {
+    "name": "Resistenza rocciosa",
+    "kind": "guard"
+  },
+  "wolverine": {
+    "name": "Fattore rigenerante",
+    "kind": "evade"
+  },
+  "jean-grey": {
+    "name": "Spinta telecinetica",
+    "kind": "disrupt"
+  },
+  "cyclops": {
+    "name": "Raggio ottico calibrato",
+    "kind": "counter"
+  },
+  "storm": {
+    "name": "Dominio atmosferico",
+    "kind": "maneuver"
+  },
+  "magneto": {
+    "name": "Campo magnetico",
+    "kind": "disrupt"
+  },
+  "professor-x": {
+    "name": "Coordinazione mentale",
+    "kind": "rally"
+  },
+  "rogue": {
+    "name": "Assorbimento di potere",
+    "kind": "adapt"
+  },
+  "gambit": {
+    "name": "Carica cinetica",
+    "kind": "pressure"
+  },
+  "nightcrawler": {
+    "name": "Teletrasporto",
+    "kind": "feint"
+  },
+  "colossus": {
+    "name": "Corazza organica",
+    "kind": "shield"
+  },
+  "mystique": {
+    "name": "Mimetismo",
+    "kind": "feint"
+  },
+  "deadpool": {
+    "name": "Rigenerazione",
+    "kind": "evade"
+  },
+  "cable": {
+    "name": "Preparazione temporale",
+    "kind": "recharge"
+  },
+  "psylocke": {
+    "name": "Lama psichica",
+    "kind": "counter"
+  },
+  "apocalypse": {
+    "name": "Evoluzione forzata",
+    "kind": "finisher"
+  },
+  "phoenix": {
+    "name": "Rinascita cosmica",
+    "kind": "rally"
+  },
+  "beast": {
+    "name": "Calcolo acrobatico",
+    "kind": "maneuver"
+  },
+  "iceman": {
+    "name": "Barriera glaciale",
+    "kind": "guard"
+  },
+  "archangel": {
+    "name": "Assalto alato",
+    "kind": "opener"
+  },
+  "emma-frost": {
+    "name": "Forma diamantina",
+    "kind": "shield"
+  },
+  "jubilee": {
+    "name": "Diversione luminosa",
+    "kind": "feint"
+  },
+  "bishop": {
+    "name": "Conversione energetica",
+    "kind": "adapt"
+  },
+  "havok": {
+    "name": "Scarica plasmatica",
+    "kind": "pressure"
+  },
+  "sabretooth": {
+    "name": "Istinto predatorio",
+    "kind": "counter"
+  },
+  "juggernaut": {
+    "name": "Slancio inarrestabile",
+    "kind": "pressure"
+  },
+  "magik": {
+    "name": "Dischi di teletrasporto",
+    "kind": "recharge"
+  },
+  "x-23": {
+    "name": "Guarigione accelerata",
+    "kind": "evade"
+  },
+  "domino": {
+    "name": "Margine di fortuna",
+    "kind": "adapt"
+  },
+  "cannonball": {
+    "name": "Campo propulsivo",
+    "kind": "guard"
+  },
+  "legion": {
+    "name": "Cambio di personalità",
+    "kind": "disrupt"
+  },
+  "spider-man-peter-parker": {
+    "name": "Senso di ragno",
+    "kind": "evade"
+  },
+  "spider-man-miles-morales": {
+    "name": "Camuffamento bioelettrico",
+    "kind": "feint"
+  },
+  "spider-gwen": {
+    "name": "Agilità acrobatica",
+    "kind": "maneuver"
+  },
+  "venom": {
+    "name": "Adattamento simbiotico",
+    "kind": "adapt"
+  },
+  "carnage": {
+    "name": "Assalto simbiotico",
+    "kind": "pressure"
+  },
+  "green-goblin": {
+    "name": "Imboscata del Goblin",
+    "kind": "opener"
+  },
+  "doctor-octopus": {
+    "name": "Pianificazione tentacolare",
+    "kind": "counter"
+  },
+  "mysterio": {
+    "name": "Illusione scenica",
+    "kind": "disrupt"
+  },
+  "black-cat": {
+    "name": "Imprevisto fortunato",
+    "kind": "feint"
+  },
+  "knull": {
+    "name": "Dominio dei simbionti",
+    "kind": "finisher"
+  },
+  "spider-man-2099": {
+    "name": "Predizione tecnologica",
+    "kind": "counter"
+  },
+  "spider-woman-jessica-drew": {
+    "name": "Scarica bioelettrica",
+    "kind": "maneuver"
+  },
+  "scarlet-spider-ben-reilly": {
+    "name": "Istinto del ragno",
+    "kind": "evade"
+  },
+  "silk": {
+    "name": "Rete reattiva",
+    "kind": "guard"
+  },
+  "agent-venom": {
+    "name": "Disciplina simbiotica",
+    "kind": "rally"
+  },
+  "anti-venom": {
+    "name": "Purificazione simbiotica",
+    "kind": "shield"
+  },
+  "kingpin": {
+    "name": "Controllo del territorio",
+    "kind": "counter"
+  },
+  "sandman": {
+    "name": "Corpo granulare",
+    "kind": "shield"
+  },
+  "electro": {
+    "name": "Sovraccarico",
+    "kind": "pressure"
+  },
+  "kraven-the-hunter": {
+    "name": "Preparazione della caccia",
+    "kind": "opener"
+  },
+  "thanos": {
+    "name": "Volontà del Titano",
+    "kind": "finisher"
+  },
+  "loki": {
+    "name": "Inganno del trickster",
+    "kind": "feint"
+  },
+  "hela": {
+    "name": "Dominio della morte",
+    "kind": "finisher"
+  },
+  "doctor-doom": {
+    "name": "Piano di riserva",
+    "kind": "disrupt"
+  },
+  "ultron": {
+    "name": "Riprogrammazione",
+    "kind": "recharge"
+  },
+  "silver-surfer": {
+    "name": "Potere cosmico",
+    "kind": "adapt"
+  },
+  "galactus": {
+    "name": "Fame cosmica",
+    "kind": "finisher"
+  },
+  "adam-warlock": {
+    "name": "Custodia dell'anima",
+    "kind": "guard"
+  },
+  "star-lord": {
+    "name": "Piano improvvisato",
+    "kind": "rally"
+  },
+  "gamora": {
+    "name": "Tecnica dell'assassina",
+    "kind": "counter"
+  },
+  "rocket-raccoon": {
+    "name": "Trappola ingegneristica",
+    "kind": "opener"
+  },
+  "groot": {
+    "name": "Ricrescita protettiva",
+    "kind": "shield"
+  },
+  "drax": {
+    "name": "Determinazione",
+    "kind": "pressure"
+  },
+  "nebula": {
+    "name": "Ricalibrazione cibernetica",
+    "kind": "adapt"
+  },
+  "mantis": {
+    "name": "Empatia",
+    "kind": "disrupt"
+  },
+  "shang-chi": {
+    "name": "Maestria marziale",
+    "kind": "counter"
+  },
+  "moon-knight": {
+    "name": "Resilienza lunare",
+    "kind": "rally"
+  },
+  "ghost-rider": {
+    "name": "Sguardo di penitenza",
+    "kind": "disrupt"
+  },
+  "namor": {
+    "name": "Furia degli abissi",
+    "kind": "pressure"
+  },
+  "sentry": {
+    "name": "Energia del Sole",
+    "kind": "finisher"
+  },
+  "zarathos": {
+    "name": "Fiamma spirituale",
+    "kind": "pressure"
+  },
+  "nova-richard-rider": {
+    "name": "Impulso Nova",
+    "kind": "opener"
+  },
+  "beta-ray-bill": {
+    "name": "Volontà di Stormbreaker",
+    "kind": "rally"
+  },
+  "black-bolt": {
+    "name": "Voce devastante",
+    "kind": "finisher"
+  },
+  "ronan-the-accuser": {
+    "name": "Giudizio Kree",
+    "kind": "counter"
+  },
+  "annihilus": {
+    "name": "Controllo della Zona Negativa",
+    "kind": "adapt"
+  },
+  "gladiator-kallark": {
+    "name": "Fiducia imperiale",
+    "kind": "finisher"
+  },
+  "hyperion": {
+    "name": "Resistenza atomica",
+    "kind": "shield"
+  },
+  "odin": {
+    "name": "Saggezza del Padre degli Dei",
+    "kind": "guard"
+  },
+  "doctor-voodoo": {
+    "name": "Protezione spirituale",
+    "kind": "shield"
+  },
+  "dormammu": {
+    "name": "Dimensione Oscura",
+    "kind": "disrupt"
+  },
+  "baron-mordo": {
+    "name": "Vincolo arcano",
+    "kind": "disrupt"
+  },
+  "mephisto": {
+    "name": "Patto infernale",
+    "kind": "feint"
+  },
+  "enchantress": {
+    "name": "Ammaliamento",
+    "kind": "feint"
+  },
+  "kang-the-conqueror": {
+    "name": "Contingenza temporale",
+    "kind": "recharge"
+  },
+  "red-skull": {
+    "name": "Manipolazione strategica",
+    "kind": "counter"
+  },
+  "surtur": {
+    "name": "Fiamma del crepuscolo",
+    "kind": "finisher"
+  },
+  "abomination": {
+    "name": "Rabbia persistente",
+    "kind": "rally"
+  },
+  "gorr-the-god-butcher": {
+    "name": "Vincolo dell'All-Black",
+    "kind": "counter"
+  },
+  "ikaris": {
+    "name": "Assalto celestiale",
+    "kind": "opener"
+  }
+};
+const EFFECTS={
+ pressure:'Con Pressione: +5% al valore.',
+ maneuver:'Con Manovra: +5% al valore.',
+ guard:'Con Difesa: +5% al valore.',
+ evade:'Se perde il confronto tattico: riduce di 5 punti percentuali il bonus tattico rivale.',
+ shield:'Con Difesa: +2%. Se subisce contromossa di ruolo: riduce di 3,5 punti percentuali il bonus rivale.',
+ disrupt:'Annulla il bonus della contromossa di ruolo avversaria, se presente.',
+ feint:'Se entrambe le parti scelgono la stessa tattica: +6%.',
+ counter:'Se ha la contromossa di ruolo favorevole: ulteriore +5%.',
+ opener:'Nel primo duello: +6%.',
+ finisher:'Nel quarto o quinto duello: +6%.',
+ rally:'Se la propria squadra ha meno duelli vinti: +7%.',
+ adapt:'Se perde il confronto tattico: +4%. Se pareggia: +2%.',
+ recharge:'Dopo il proprio duello recupera un utilizzo della tattica impiegata (fino a 2).'
+};
+const SCENARIOS={
+ asgard:{name:'Forgia di Asgard',desc:'Pressione +3% in tutti i duelli.'},
+ wakanda:{name:'Difesa del Wakanda',desc:'Difesa +3% in tutti i duelli.'},
+ quantum:{name:'Flusso quantico',desc:'Manovra +3% in tutti i duelli.'},
+ battleworld:{name:'Ultima resistenza',desc:'La squadra in svantaggio di duelli vinti riceve +3%.'}
+};
+const STEPS=['pressione','difesa','manovra'],BEATS={pressione:'manovra',manovra:'difesa',difesa:'pressione'};
+function make(D,Core,old){
+ const L=old.make(D,Core),core=L.core;
+ function passive(c){const x=CATALOG[c.id];if(!x)throw Error('Abilità mancante: '+c.id);return {...x,desc:EFFECTS[x.kind]}}
+ function resolve(a,ta,ra,teamA,b,tb,rb,teamB,w,ctx={}){
+  const round=ctx.round??0,delta=ctx.delta??0,scenario=ctx.scenario??Object.keys(D.scenarios).find(k=>D.scenarios[k]===w);
+  const tc=BEATS[ta]===tb?1:BEATS[tb]===ta?-1:0,rc=Core.counter(ra,rb),pa=passive(a),pb=passive(b);
+  function score(c,t,r,team,st,rt,d,p,op){
+   const sy=L.teamBonus(team),base=core.val(c,w),role=core.roleBonus(c,r,w),k=p.kind;
+   const ability=k==='pressure'&&t==='pressione'||k==='maneuver'&&t==='manovra'||k==='guard'&&t==='difesa'||k==='counter'&&rt>0?.05:k==='feint'&&st===0||k==='opener'&&round===0||k==='finisher'&&round>=3?.06:k==='rally'&&d<0?.07:k==='adapt'?(st<0?.04:st===0?.02:0):k==='shield'&&t==='difesa'?.02:0;
+   const tactical=st>0?.075:0,counter=rt>0?.05:0;
+   const mitigation=(st>0&&op.kind==='evade'? .05:0)+(rt>0?(op.kind==='disrupt'?.05:op.kind==='shield'?.035:0):0);
+   const environment=(scenario==='asgard'&&t==='pressione'||scenario==='wakanda'&&t==='difesa'||scenario==='quantum'&&t==='manovra'||scenario==='battleworld'&&d<0)?.03:0;
+   return {base,role,ability,tactical,counter,affinity:sy.affinity,diversity:sy.diversity,environment,mitigation,recharge:k==='recharge',talent:p.name,value:(base+role)*(1+ability+tactical+counter+sy.affinity+sy.diversity+environment-mitigation)};
+  }
+  const A=score(a,ta,ra,teamA,tc,rc,delta,pa,pb),B=score(b,tb,rb,teamB,-tc,-rc,-delta,pb,pa);
+  return {a:a.id,b:b.id,ta,tb,ra,rb,A,B,win:Math.abs(A.value-B.value)<1e-8?0:A.value>B.value?1:-1};
+ }
+ function context(s){const t=L.tally(s);return {round:s.history.length,delta:t.wins-t.loss,scenario:s.scenario}}
+ function cpuCommit(s){
+  const opts=L.available(s,'B'),rng=Core.mulberry32(Core.hash32(s.seed+'|tactical-v2|'+s.history.length));if(s.level==='recluta')return opts[Math.floor(rng()*opts.length)];
+  const opp=L.available(s,'A'),w=D.scenarios[s.scenario],ctx=context(s);let best=null,high=-Infinity;
+  for(const opt of opts){let score=0,win=0;for(const a of opp){const r=resolve(core.byId[a.id],a.t,s.mA[a.id],s.A,core.byId[opt.id],opt.t,s.mB[opt.id],s.B,w,ctx);score+=r.B.value-r.A.value;win+=r.win===-1?1:r.win===0?.5:0}
+   const flexibility=s.history.length<4&&passive(core.byId[opt.id]).kind==='recharge'?1:0;
+   const utility=score/opp.length+(s.level==='maestro'?14:8)*win/opp.length+flexibility+(s.level==='stratega'?(rng()-.5)*5:0);if(utility>high){high=utility;best=opt}}
+  return best;
+ }
+ function playRound(s,id,t){
+  if(!L.available(s,'A').some(o=>o.id===id&&o.t===t))throw Error('Scelta non valida');
+  const cpu=cpuCommit(s);if(!cpu)throw Error('Battaglia conclusa');
+  const r=resolve(core.byId[id],t,s.mA[id],s.A,core.byId[cpu.id],cpu.t,s.mB[cpu.id],s.B,D.scenarios[s.scenario],context(s));
+  const consume=(ch,k,recharge)=>({...ch,[k]:Math.min(2,ch[k]-1+(recharge?1:0))});
+  return {...s,remainingA:s.remainingA.filter(c=>c!==id),remainingB:s.remainingB.filter(c=>c!==cpu.id),chargesA:consume(s.chargesA,t,r.A.recharge),chargesB:consume(s.chargesB,cpu.t,r.B.recharge),history:[...s.history,r]};
+ }
+ return {...L,passive,resolve,cpuCommit,playRound,scenarios:SCENARIOS};
+}
+const api={make,CATALOG,EFFECTS,SCENARIOS};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TacticalV2=api;
+})(typeof self!=='undefined'?self:this);
+</script>
+<script>/* G1.5 Power System. Curated game estimates for the roster's named forms; not canonical measurements. */
+(function(root){
+'use strict';
+const RATINGS={
+  "iron-man": 60,
+  "captain-america": 36,
+  "thor": 83,
+  "hulk": 75,
+  "black-widow": 23,
+  "hawkeye": 21,
+  "scarlet-witch": 85,
+  "vision": 67,
+  "doctor-strange": 82,
+  "captain-marvel": 79,
+  "black-panther": 34,
+  "ant-man": 43,
+  "wasp": 42,
+  "falcon": 24,
+  "war-machine": 55,
+  "she-hulk": 66,
+  "luke-cage": 43,
+  "iron-fist": 46,
+  "daredevil": 29,
+  "ms-marvel-kamala-khan": 44,
+  "quicksilver": 53,
+  "hercules": 73,
+  "rune-king-thor": 97,
+  "winter-soldier": 32,
+  "captain-britain": 65,
+  "punisher": 22,
+  "mr-fantastic": 49,
+  "invisible-woman": 63,
+  "human-torch": 60,
+  "the-thing": 64,
+  "wolverine": 48,
+  "jean-grey": 67,
+  "cyclops": 51,
+  "storm": 70,
+  "magneto": 72,
+  "professor-x": 69,
+  "rogue": 65,
+  "gambit": 47,
+  "nightcrawler": 42,
+  "colossus": 60,
+  "mystique": 35,
+  "deadpool": 46,
+  "cable": 66,
+  "psylocke": 52,
+  "apocalypse": 82,
+  "phoenix": 98,
+  "beast": 36,
+  "iceman": 68,
+  "archangel": 46,
+  "emma-frost": 62,
+  "jubilee": 43,
+  "bishop": 55,
+  "havok": 59,
+  "sabretooth": 48,
+  "juggernaut": 76,
+  "magik": 71,
+  "x-23": 45,
+  "domino": 37,
+  "cannonball": 54,
+  "legion": 94,
+  "spider-man-peter-parker": 48,
+  "spider-man-miles-morales": 51,
+  "spider-gwen": 46,
+  "venom": 59,
+  "carnage": 64,
+  "green-goblin": 39,
+  "doctor-octopus": 39,
+  "mysterio": 31,
+  "black-cat": 25,
+  "knull": 96,
+  "spider-man-2099": 50,
+  "spider-woman-jessica-drew": 47,
+  "scarlet-spider-ben-reilly": 48,
+  "silk": 47,
+  "agent-venom": 53,
+  "anti-venom": 61,
+  "kingpin": 24,
+  "sandman": 54,
+  "electro": 56,
+  "kraven-the-hunter": 33,
+  "thanos": 88,
+  "loki": 78,
+  "hela": 87,
+  "doctor-doom": 74,
+  "ultron": 73,
+  "silver-surfer": 86,
+  "galactus": 99,
+  "adam-warlock": 84,
+  "star-lord": 25,
+  "gamora": 42,
+  "rocket-raccoon": 24,
+  "groot": 48,
+  "drax": 55,
+  "nebula": 38,
+  "mantis": 43,
+  "shang-chi": 37,
+  "moon-knight": 32,
+  "ghost-rider": 83,
+  "namor": 67,
+  "sentry": 90,
+  "zarathos": 93,
+  "nova-richard-rider": 77,
+  "beta-ray-bill": 81,
+  "black-bolt": 76,
+  "ronan-the-accuser": 66,
+  "annihilus": 75,
+  "gladiator-kallark": 82,
+  "hyperion": 80,
+  "odin": 92,
+  "doctor-voodoo": 72,
+  "dormammu": 96,
+  "baron-mordo": 69,
+  "mephisto": 93,
+  "enchantress": 74,
+  "kang-the-conqueror": 71,
+  "red-skull": 25,
+  "surtur": 89,
+  "abomination": 71,
+  "gorr-the-god-butcher": 88,
+  "ikaris": 70
+},NAMES=['','D','C','B','A','S','S+'],LABEL=['','Umano d’élite','Potenziato','Sovrumano','Superpotenza','Cosmico','Entità superiore'];
+const power=c=>RATINGS[typeof c==='string'?c:c.id];
+const tier=c=>{const p=power(c);return p<=25?1:p<=40?2:p<=57?3:p<=76?4:p<=90?5:6};
+function make(D,Core){
+ const old=Core.make(D),roles=Core.ROLES,stats=Core.STATS;
+ const val=(c,w)=>.75*power(c)+.25*old.val(c,w);
+ const roleBonus=(c,r,w)=>{const i=roles.indexOf(r);return i<0?0:val(c,w)*.10*c.stats[stats[i]]/100;};
+ function total(t,m,w){const base=t.reduce((s,c)=>s+val(c,w),0),bonus=t.reduce((s,c)=>s+roleBonus(c,m[c.id],w),0),syn=old.synergy(t);return {base,bonus,syn,score:(base+bonus)*(1+syn)}}
+ function bestAssign(team,w){let best={map:{},score:-Infinity};function visit(i,map,used){if(i===team.length){const score=total(team,map,w).score;if(score>best.score)best={map:{...map},score};return}for(const r of roles)if(!used.has(r)){map[team[i].id]=r;used.add(r);visit(i+1,map,used);used.delete(r)}}visit(0,{},new Set());return best}
+ // Each side receives exactly the same cost schedule. The order and elite class are seeded.
+ function schedule(seed){const rng=Core.mulberry32(Core.hash32(seed+'|power-slots')),a=[1,2,3,4,rng()<.5?5:6];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ function offers(drafted,w,seed,turn,mine,opp){const cost=schedule(seed)[mine.length],rng=Core.mulberry32(Core.hash32(seed+'|power-offer|'+turn)),pool=D.roster.filter(c=>!drafted.has(c.id)&&tier(c)===cost);
+  // choose from a common same-cost bucket; prefer diversity but no duplicate offers
+  if(pool.length<5)throw Error('Fascia insufficiente');
+  const rank=pool.map(c=>({c,r:rng()})).sort((a,b)=>a.r-b.r).map(x=>x.c);
+  const out=[],seen=new Set();while(out.length<5){let ix=rank.findIndex(c=>!seen.has(old.ideal(c)));if(ix<0)ix=0;const c=rank.splice(ix,1)[0];out.push(c);seen.add(old.ideal(c))}
+  out.sort((a,b)=>val(b,w)-val(a,w)||a.id.localeCompare(b.id));return {list:out,cost,width:Math.max(...out.map(power))-Math.min(...out.map(power)),spread:Math.max(...out.map(c=>val(c,w)))-Math.min(...out.map(c=>val(c,w))),roles:seen.size};
+ }
+ function cpuChoose(level,off,mine,opp,w,rng){if(level==='recluta')return off[Math.floor(rng()*off.length)];const candidates=off.map(c=>{const team=[...mine,c],div=new Set(team.map(x=>old.ideal(x))).size,coverage=opp.some(x=>Core.counter(old.ideal(c),old.ideal(x))>0);return {c,s:bestAssign(team,w).score+div*(level==='maestro'?2:1)+(coverage?1.5:0)+(level==='stratega'?(rng()-.5)*8:0)}}).sort((a,b)=>b.s-a.s);return candidates[0].c}
+ function cpuAssign(level,B,A,w,rng){if(level!=='recluta')return bestAssign(B,w).map;const v=[...roles];for(let i=v.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[v[i],v[j]]=[v[j],v[i]]}return Object.fromEntries(B.map((c,i)=>[c.id,v[i]]))}
+ function clashes(A,mA,B,mB,w){const xs=old.synergy(A),ys=old.synergy(B),pa=[],pb=[],ca=[],cb=[];for(let i=0;i<A.length;i++){const c=Core.counter(mA[A[i].id],mB[B[i].id]);ca.push(c);cb.push(-c);pa.push((val(A[i],w)+roleBonus(A[i],mA[A[i].id],w))*(1+xs)*(1+(c>0?.05:0)));pb.push((val(B[i],w)+roleBonus(B[i],mB[B[i].id],w))*(1+ys)*(1+(c<0?.05:0)))}return {pa,pb,ca,cb,x:pa.reduce((a,b)=>a+b,0),y:pb.reduce((a,b)=>a+b,0),xs,ys}}
+ return {...old,val,roleBonus,total,bestAssign,schedule,offers,cpuChoose,cpuAssign,clashes};
+}
+function tactic(D,Core,V1,V2){
+ const G=make(D,Core),wrapped={...Core,make:()=>G},base=V2.make(D,wrapped,V1);
+ // Commit before player choice. The card is disclosed; tactic remains secret.
+ function context(s){const t=base.tally(s);return{round:s.history.length,delta:t.wins-t.loss,scenario:s.scenario}}
+ function cpuCommit(s){const opts=base.available(s,'B'),rng=Core.mulberry32(Core.hash32(s.seed+'|power-cpu|'+s.history.length));if(!opts.length)return null;if(s.level==='recluta')return opts[Math.floor(rng()*opts.length)];
+  const opp=base.available(s,'A'),ctx=context(s),w=D.scenarios[s.scenario];const evals=opts.map(o=>{const outcomes=opp.map(a=>{const r=base.resolve(G.byId[a.id],a.t,s.mA[a.id],s.A,G.byId[o.id],o.t,s.mB[o.id],s.B,w,ctx);return (r.B.value-r.A.value)*.36+(r.win===-1?12:r.win===1?-12:0)});const mean=outcomes.reduce((a,b)=>a+b,0)/outcomes.length;return{o,u:mean+(s.level==='maestro'?.35*Math.min(...outcomes):0)+(s.level==='stratega'?(rng()-.5)*5:0)+(base.passive(G.byId[o.id]).kind==='recharge'&&s.history.length<4?1:0)}}).sort((a,b)=>b.u-a.u);
+  // Harder CPU mixes near-optimal commitments, avoiding fully predictable tactics.
+  const shortlist=evals.filter(x=>evals[0].u-x.u<= (s.level==='maestro'?1.5:3)).slice(0,4);return shortlist[Math.floor(rng()*shortlist.length)].o;
+ }
+ function playRound(s,id,t){if(!base.available(s,'A').some(x=>x.id===id&&x.t===t))throw Error('Scelta non valida');const cpu=cpuCommit(s);if(!cpu)throw Error('Battaglia conclusa');const r=base.resolve(G.byId[id],t,s.mA[id],s.A,G.byId[cpu.id],cpu.t,s.mB[cpu.id],s.B,D.scenarios[s.scenario],context(s));const consume=(ch,k,recharge)=>({...ch,[k]:Math.min(2,ch[k]-1+(recharge?1:0))});return {...s,remainingA:s.remainingA.filter(c=>c!==id),remainingB:s.remainingB.filter(c=>c!==cpu.id),chargesA:consume(s.chargesA,t,r.A.recharge),chargesB:consume(s.chargesB,cpu.t,r.B.recharge),history:[...s.history,r]}}
+ return {...base,cpuCommit,playRound};
+}
+const api={make,tactic,power,tier,NAMES,LABEL,RATINGS};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.PowerSystem=api;
+})(typeof self!=='undefined'?self:this);
+</script>
+<script>/* G1.4 local career, no XP or network. */
+(function(root){
+'use strict';
+const KEY='tva-draft-career-v1',SC=['asgard','wakanda','quantum','battleworld'],LEVEL=['recluta','stratega','maestro'],LIMIT=200,DAY_LIMIT=366;
+const AWARDS={first:'Prima vittoria',five:'Cinque vittorie',streak:'Tre vittorie di fila',sweep:'Cinque duelli vinti',daily:'Obiettivo giornaliero',champion:'Campione del Multiverso',worlds:'Vittoria in tutti e quattro gli scenari'};
+const token=s=>typeof s==='string'&&/^[a-z0-9-]{1,80}$/.test(s);
+const dayOK=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+function day(now=new Date()){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
+function daily(d){if(!dayOK(d))throw Error('Data non valida');return {kind:'daily',day:d,scenario:SC[Math.floor(Date.parse(d+'T00:00:00Z')/86400000)%4],cpu:'stratega',seed:'daily-'+d,target:3+Math.floor(Date.parse(d+'T00:00:00Z')/86400000)%2}}
+function code(scenario,cpu,seed,rules=2){if(!SC.includes(scenario)||!LEVEL.includes(cpu)||!token(seed))throw Error('Codice non valido');if(![2,3].includes(rules))throw Error('Regole non valide');return 'SW'+rules+':'+scenario+':'+cpu+':'+seed}
+function parseCode(s){if(typeof s!=='string'||s.length>120)return null;const p=s.trim().split(':');if(p.length!==4||!['SW2','SW3'].includes(p[0])||!SC.includes(p[1])||!LEVEL.includes(p[2])||!token(p[3]))return null;return {kind:'code',rules:Number(p[0][2]),scenario:p[1],cpu:p[2],seed:p[3]}}
+function empty(){return {v:1,history:[],daily:[],cup:null,awards:[]}}
+const outcome=x=>[-1,0,1].includes(x);
+const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+function runOK(r,seed,scenario,cpu){
+ if(!r||!(r.rules===undefined||[2,3].includes(r.rules))||!token(r.id)||!['free','code','daily','cup'].includes(r.kind)||!token(seed)||!SC.includes(scenario)||!LEVEL.includes(cpu))return false;
+ if(r.kind==='daily'){if(!dayOK(r.day))return false;const d=daily(r.day);return d.seed===seed&&d.scenario===scenario&&d.cpu===cpu}
+ if(r.kind==='cup')return token(r.cupId)&&int(r.round,0,2)&&seed==='cup-'+r.cupId+'-'+r.round&&cpu===LEVEL[r.round];
+ return true;
+}
+function cupOK(c){return c===null||(c&&(c.rules===undefined||[2,3].includes(c.rules))&&token(c.id)&&c.id.length<=60&&int(c.start,0,3)&&int(c.round,0,2)&&['active','champion','eliminated','abandoned'].includes(c.status)&&Array.isArray(c.results)&&c.results.length<=3&&c.results.every(outcome)&&((c.status==='active'&&c.results.length===c.round&&c.results.every(x=>x===1))||(c.status==='champion'&&c.round===2&&c.results.length===3&&c.results.every(x=>x===1))||(c.status==='eliminated'&&c.results.length===c.round+1&&c.results.slice(0,-1).every(x=>x===1)&&c.results.at(-1)!==1)||(c.status==='abandoned'&&c.results.length===c.round&&c.results.every(x=>x===1))))}
+function rowOK(r){return r&&runOK(r,r.seed,r.scenario,r.cpu)&&dayOK(r.date)&&outcome(r.winner)&&int(r.wins,0,5)&&int(r.loss,0,5)&&r.wins+r.loss<=5&&Number.isFinite(r.a)&&Number.isFinite(r.b)&&r.a>=0&&r.b>=0&&r.a<=10000&&r.b<=10000&&r.winner===(r.wins!==r.loss?Math.sign(r.wins-r.loss):Math.abs(r.a-r.b)<1e-8?0:Math.sign(r.a-r.b))}
+function valid(p){return !!(p&&p.v===1&&Array.isArray(p.history)&&p.history.length<=LIMIT&&p.history.every(rowOK)&&new Set(p.history.map(r=>r.id)).size===p.history.length&&Array.isArray(p.daily)&&p.daily.length<=DAY_LIMIT&&p.daily.every(x=>x&&dayOK(x.day)&&outcome(x.winner)&&typeof x.goal==='boolean'&&(x.rules===undefined||[2,3].includes(x.rules)))&&new Set(p.daily.map(x=>x.day)).size===p.daily.length&&cupOK(p.cup)&&Array.isArray(p.awards)&&p.awards.every(x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(AWARDS,x))&&new Set(p.awards).size===p.awards.length)}
+function newCup(p,id,start,rules=2){if(!valid(p)||p.cup?.status==='active'||!token(id)||id.length>60||!int(start,0,3))throw Error('Coppa non valida');return {...p,cup:{id,start,rules,round:0,status:'active',results:[]}}}
+function stage(c){if(!cupOK(c)||!c||c.status!=='active')throw Error('Coppa non attiva');return {kind:'cup',rules:c.rules??2,cupId:c.id,round:c.round,scenario:SC[(c.start+c.round)%4],cpu:LEVEL[c.round],seed:'cup-'+c.id+'-'+c.round}}
+function abandon(p){return p.cup?.status==='active'?{...p,cup:{...p.cup,status:'abandoned'}}:p}
+function finish(p,r,t,date){
+ if(!valid(p)||!r||!runOK(r,r.seed,r.scenario,r.cpu)||!t.done||!dayOK(date))throw Error('Risultato non valido');
+ if(p.history.some(x=>x.id===r.id))return {p,recorded:false,reason:'duplicate'};
+ if(r.kind==='daily'&&p.daily.some(x=>x.day===r.day))return {p,recorded:false,reason:'daily'};
+ if(r.kind==='cup'){
+  if(!p.cup||p.cup.status!=='active'||p.cup.id!==r.cupId||p.cup.round!==r.round||stage(p.cup).scenario!==r.scenario||(r.rules??2)!==(p.cup.rules??2))return {p,recorded:false,reason:'cup'};
+ }
+ const row={id:r.id,kind:r.kind,rules:r.rules??2,seed:r.seed,scenario:r.scenario,cpu:r.cpu,...(r.kind==='daily'?{day:r.day}:r.kind==='cup'?{cupId:r.cupId,round:r.round}:{}),date,winner:t.winner,wins:t.wins,loss:t.loss,a:t.a,b:t.b};
+ if(!rowOK(row))throw Error('Punteggio non valido');
+ let cup=p.cup;if(r.kind==='cup'){const results=[...cup.results,t.winner];cup={...cup,results,status:t.winner!==1?'eliminated':cup.round===2?'champion':'active',round:t.winner===1&&cup.round<2?cup.round+1:cup.round}}
+ const days=r.kind==='daily'?[{day:r.day,rules:r.rules??2,winner:t.winner,goal:t.winner===1&&t.wins>=daily(r.day).target},...p.daily].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,DAY_LIMIT):p.daily;
+ const next={v:1,history:[row,...p.history].slice(0,LIMIT),daily:days,cup,awards:[...p.awards]};const st=stats(next),wonWorlds=new Set(next.history.filter(x=>x.winner===1).map(x=>x.scenario));for(const [k,ok] of Object.entries({first:st.wins>=1,five:st.wins>=5,streak:st.best>=3,sweep:row.wins===5,daily:days.some(x=>x.goal),champion:st.champions>=1,worlds:wonWorlds.size===4}))if(ok&&!next.awards.includes(k))next.awards.push(k);if(!valid(next))throw Error('Carriera incoerente');return {p:next,recorded:true};
+}
+function stats(p){let wins=0,loss=0,ties=0,best=0,streak=0,champions=0;const records={};for(const r of [...p.history].reverse()){if(r.winner===1){wins++;streak++;best=Math.max(best,streak)}else{streak=0;if(r.winner===-1)loss++;else ties++}if(r.kind==='cup'&&r.round===2&&r.winner===1)champions++;const k=(r.rules??2)===3?'3/'+r.scenario+'/'+r.cpu:r.scenario+'/'+r.cpu;const old=records[k];if(!old||r.a>old.a)records[k]=r;}return {wins,loss,ties,best,streak,champions,records}}
+const api={KEY,SC,LEVEL,LIMIT,AWARDS,day,daily,code,parseCode,empty,runOK,valid,newCup,stage,abandon,finish,stats};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DraftCareer=api;
+})(typeof self!=='undefined'?self:this);
+</script>
+<script>/* G1.2 — versioned tactical saves: reconstruct every CPU pick and duel, never trust saved scores. */
+(function(root){
+'use strict';
+const KEY='tva-draft-tactical-v1';
+function shape(r){
+ return !!(r&&r.v===1&&(r.run===undefined||r.run===null||([2,3].includes(r.rules)&&DraftCareer.runOK(r.run,r.seed,r.scenario,r.cpu)&&(r.run.rules===undefined||r.run.rules===r.rules)))&&(r.rules===undefined||[1,2,3].includes(r.rules))&&typeof r.seed==='string'&&r.seed.length>0&&r.seed.length<=120&&['asgard','wakanda','quantum','battleworld'].includes(r.scenario)&&['recluta','stratega','maestro'].includes(r.cpu)&&['draft','roles','tactical','done'].includes(r.phase)&&Number.isInteger(r.turn)&&r.turn>=0&&r.turn<=10&&Array.isArray(r.a)&&Array.isArray(r.b)&&r.a.length<=5&&r.b.length<=5&&r.a.length+r.b.length===r.turn&&[...r.a,...r.b].every(x=>typeof x==='string'&&x.length<=100)&&new Set([...r.a,...r.b]).size===r.turn&&r.assign&&typeof r.assign==='object'&&!Array.isArray(r.assign)&&Object.keys(r.assign).length<=5&&Object.entries(r.assign).every(([k,v])=>r.a.includes(k)&&['avanguardia','stratega','ricognitore','difensore','specialista'].includes(v))&&new Set(Object.values(r.assign)).size===Object.keys(r.assign).length&&Array.isArray(r.actions)&&r.actions.length<=5&&r.actions.every(x=>x&&r.a.includes(x.id)&&['pressione','difesa','manovra'].includes(x.t))&&new Set(r.actions.map(x=>x.id)).size===r.actions.length);
+}
+function restore(r,D,Core,Tactical,V2,Power){
+ if(!shape(r))throw Error('Formato salvataggio non valido');
+ const G=r.rules===3?Power.make(D,Core):Core.make(D),T=r.rules===3?Power.tactic(D,Core,Tactical,V2):r.rules===2?V2.make(D,Core,Tactical):Tactical.make(D,Core),w=D.scenarios[r.scenario],A=[],B=[],oh=[];let turn=0,offers=[];
+ for(;turn<r.turn;turn++){
+  const side=Core.ORDER[turn],off=G.offers(new Set([...A,...B].map(x=>x.id)),w,r.seed,turn,side==='A'?A:B,side==='A'?B:A).list;
+  const c=side==='A'?off.find(x=>x.id===r.a[A.length]):G.cpuChoose(r.cpu,off,B,A,w,Core.mulberry32(Core.hash32(r.seed+'|c|'+turn)));
+  if(!c||side==='B'&&c.id!==r.b[B.length])throw Error('Draft non riproducibile');
+  (side==='A'?A:B).push(c);oh.push({t:turn,s:side,o:off.map(x=>x.id),p:c.id});
+ }
+ if(A.length!==r.a.length||B.length!==r.b.length)throw Error('Squadre non valide');
+ let tactical=null;
+ if(r.phase==='draft'){
+  if(turn>=10||Core.ORDER[turn]!=='A'||Object.keys(r.assign).length||r.actions.length)throw Error('Turno non valido');
+  offers=G.offers(new Set([...A,...B].map(x=>x.id)),w,r.seed,turn,A,B).list;
+ }else{
+  if(turn!==10)throw Error('Draft incompleto');
+  if(r.phase==='roles'){if(r.actions.length)throw Error('Azioni anticipate')}
+  else {
+   const cm=G.cpuAssign(r.cpu,B,A,w,Core.mulberry32(Core.hash32(r.seed+'|roles')));
+   tactical=T.create(A,B,r.assign,cm,r.scenario,r.cpu,r.seed);
+   for(const action of r.actions)tactical=T.playRound(tactical,action.id,action.t);
+   if(T.tally(tactical).done!==(r.phase==='done'))throw Error('Esito incoerente');
+  }
+ }
+ return {A,B,oh,offers,tactical};
+}
+const api={KEY,shape,restore};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TacticalSave=api;
+})(typeof self!=='undefined'?self:this);
+</script>
 <script>/* Secret Wars Draft 3.0 — nucleo di gioco puro (nessun DOM). Usato identico dal gioco e dalle simulazioni Node. */
 (function(root){
 'use strict';
@@ -406,7 +1244,116 @@ const D=JSON.parse(document.querySelector('#payload').textContent),$=id=>documen
 const ORDER=Core.ORDER,STATS=Core.STATS,SN=['Potenza','Intelligenza','Velocità','Resistenza','Versatilità'],ROLES=Core.ROLES,RN={avanguardia:'Avanguardia',stratega:'Stratega',ricognitore:'Ricognitore',difensore:'Difensore',specialista:'Specialista'},SAVE='tva-draft-save-v2',SAVE1='tva-draft-save-v1',BEATS=5,BEAT_MS=2900;
 const SCN={asgard:'Asgard',wakanda:'Wakanda',quantum:'Regno Quantico',battleworld:'Battleworld'};
 function warm(urls){try{if(navigator.connection&&navigator.connection.saveData)return;urls=urls.filter(Boolean);const go=()=>{for(const u of urls){fetch(u).catch(()=>{})}};setTimeout(go,1500)}catch{}}
-const G=Core.make(D),byId=G.byId;
+const G0=Core.make(D),GP=PowerSystem.make(D,Core),byId=G0.byId;let G=GP;
+/* G1.2: interactive tactical mode, shared E4 draft/roles, independent local saves. */
+const isTactical=new URLSearchParams(location.search).get('mode')==='tattica';
+const TG1=Tactical.make(D,Core),TG2=TacticalV2.make(D,Core,Tactical),TG3=PowerSystem.tactic(D,Core,Tactical,TacticalV2),TACTICAL_KEY=TacticalSave.KEY;let rules=3,TG=TG3;function setRules(v){rules=[2,3].includes(v)?v:1;TG=rules===3?TG3:rules===2?TG2:TG1;G=rules===3?GP:G0}
+const TN={pressione:'Pressione',difesa:'Difesa',manovra:'Manovra'};
+let tactical=null,selectedFighter=null,selectedTactic=null;
+/* G1.4: UI and versioned local career, independent of classic. */
+let activeRun=null,careerNotice='';
+const makeId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+function loadCareer(){const raw=store.get(DraftCareer.KEY);if(!raw)return DraftCareer.empty();const p=JSON.parse(raw);if(!DraftCareer.valid(p))throw Error('Carriera locale non valida');return p}
+function saveCareer(p){if(!DraftCareer.valid(p)||!store.set(DraftCareer.KEY,JSON.stringify(p)))throw Error('Carriera non salvata. Controlla la memoria locale.')}
+function logCareer(){
+ if(!isTactical||rules<2||!activeRun||phase!=='done'||!tactical)return;
+ try{const r=DraftCareer.finish(loadCareer(),{...activeRun,rules,seed,scenario,cpu:cpuLvl},TG.tally(tactical),DraftCareer.day());if(r.recorded)saveCareer(r.p);careerNotice=r.reason==='cup'?'Risultato non registrato: turno della coppa non più attivo.':r.reason==='daily'?'Sfida già registrata.':'Risultato in carriera.'}
+ catch(e){careerNotice='Risultato non registrato: '+e.message}
+}
+const stageNames=['Quarti di finale','Semifinale','Finale'];
+function startActivity(spec){if(!isTactical||!['idle','done'].includes(phase))return;try{
+ const p=loadCareer();
+ if(spec.kind==='daily'&&p.daily.some(x=>x.day===spec.day))throw Error('Sfida già conclusa oggi.');
+ if(spec.kind==='cup'){const st=DraftCareer.stage(p.cup);if(st.seed!==spec.seed||st.scenario!==spec.scenario||st.cpu!==spec.cpu||st.rules!==(spec.rules??3))throw Error('Turno non disponibile.')}
+ if(!DraftCareer.runOK({...spec,id:'check'},spec.seed,spec.scenario,spec.cpu))throw Error('Sfida non valida.');
+ clearSave();newGame(spec);
+ }catch(e){careerNotice=e.message;if(phase==='idle')renderCareer();else renderTactical()}}
+function newCup(){try{const p=loadCareer(),id=makeId();saveCareer(DraftCareer.newCup(p,id,DraftCareer.SC.indexOf($('scenario').value),3));careerNotice='Coppa creata. Tre vittorie per il titolo.';renderCareer()}catch(e){careerNotice=e.message;renderCareer()}}
+function act(parent,txt,fn,cls='ghost'){const b=td(parent,'button',txt,cls);b.type='button';b.onclick=fn;return b}
+function renderCareer(){
+ const root=$('career-panel');root.hidden=!isTactical;if(!isTactical)return;root.replaceChildren();
+ td(root,'h2','Carriera Draft');td(root,'p','Progressi locali · nessun XP TVA.','tg-label');
+ let p;try{p=loadCareer()}catch(e){td(root,'p',e.message+'; nessun dato è stato sovrascritto.');return}
+ if(careerNotice)td(root,'p',careerNotice,'tg-label');
+ const st=DraftCareer.stats(p),summary=td(root,'div','','career-kpis');
+ for(const [name,value] of [['Partite',p.history.length],['Vittorie',st.wins],['Serie',st.streak],['Coppe vinte',st.champions]]){const col=td(summary,'div','','career-kpi');td(col,'strong',String(value));td(col,'small',name)}
+ const daily=DraftCareer.daily(DraftCareer.day()),already=p.daily.find(x=>x.day===daily.day);
+ const d=td(root,'section','','career-section');td(d,'h3','Sfida giornaliera');td(d,'p',SCN[daily.scenario]+' · CPU Stratega · '+daily.day);td(d,'p',already?'Conclusa: '+resultName(already.winner)+' · obiettivo '+(already.goal?'raggiunto':'non raggiunto'):'Obiettivo: vinci almeno '+daily.target+' duelli. Un risultato locale al giorno; puoi ripartire prima di concludere.','tg-label');
+ const db=act(d,already?'Rigioca come sfida libera':'Inizia sfida giornaliera',()=>startActivity(already?{...daily,kind:'code',rules:already.rules??2}:daily),'gold');
+ const cup=td(root,'section','','career-section');td(cup,'h3','Coppa del Multiverso');td(cup,'p','Tre fasi a eliminazione contro la CPU, squadre nuove a ogni fase. Pareggio o sconfitta eliminano.');
+ if(p.cup){const c=p.cup;const status={active:stageNames[c.round],champion:'Campione!',eliminated:'Eliminato',abandoned:'Abbandonata'}[c.status];td(cup,'p',status+' · '+c.results.filter(x=>x===1).length+'/3 vittorie');const list=td(cup,'div','','career-stages');stageNames.forEach((s,i)=>td(list,'span',s+' · '+(c.results[i]===1?'✓':c.results[i]!==undefined?'×':c.status==='active'&&i===c.round?'In corso':'—')));
+ if(c.status==='active'){act(cup,'Gioca / riprendi '+stageNames[c.round],()=>startActivity(DraftCareer.stage(loadCareer().cup)),'gold');act(cup,'Abbandona coppa',()=>ask('Abbandonare definitivamente questa Coppa?',()=>{try{saveCareer(DraftCareer.abandon(loadCareer()));careerNotice='Coppa abbandonata.'}catch(e){careerNotice=e.message}renderCareer()}))}
+ else act(cup,'Nuova coppa',newCup,'gold')
+ }else act(cup,'Crea coppa',newCup,'gold');
+ const c=td(root,'section','','career-section');td(c,'h3','Sfida tramite codice');td(c,'p','Stesso seed, scenario, difficoltà e regole (SW2 o SW3); scelte diverse possono cambiare le offerte successive.');
+ const input=td(c,'input');input.type='text';input.placeholder='SW3:scenario:difficoltà:seed';input.maxLength=120;input.setAttribute('aria-label','Codice sfida');input.autocapitalize='off';input.spellcheck=false;const msg=td(c,'p','','tg-label');
+ act(c,'Carica codice',()=>{const v=DraftCareer.parseCode(input.value);if(!v){msg.textContent='Codice non valido.';return}startActivity(v)},'gold');
+ const awards=td(root,'details','','cdet');td(awards,'summary','Traguardi · '+p.awards.length+'/'+Object.keys(DraftCareer.AWARDS).length);for(const [id,name] of Object.entries(DraftCareer.AWARDS))td(awards,'p',(p.awards.includes(id)?'✓ ':'○ ')+name);
+ const record=td(root,'details','','cdet');td(record,'summary','Record e serie · ultime '+DraftCareer.LIMIT+' partite');td(record,'p',st.wins+' V · '+st.loss+' S · '+st.ties+' P · miglior serie '+st.best);
+ for(const v of [3,2])for(const sc of DraftCareer.SC)for(const cpu of DraftCareer.LEVEL){const r=st.records[(v===3?'3/':'')+sc+'/'+cpu];if(r)td(record,'p',SCN[sc]+' · '+cpu+' · regole '+v+' · record '+r.a.toFixed(1)+' punti')}
+ if(!p.history.length)td(record,'p','Nessuna partita registrata.');
+ const hist=td(root,'details','','cdet');td(hist,'summary','Storico · '+p.history.length);
+ for(const r of p.history){const item=td(hist,'div','','career-entry');td(item,'strong',resultName(r.winner)+' · '+SCN[r.scenario]+' · '+r.cpu);td(item,'p',r.date+' · regole '+(r.rules??2)+' · '+({free:'Libera',daily:'Giornaliera',cup:'Coppa',code:'Codice'}[r.kind])+' · '+r.wins+'–'+r.loss+' duelli · '+r.a.toFixed(1)+'–'+r.b.toFixed(1)+' punti');act(item,'Rigioca stesso seed',()=>startActivity(DraftCareer.parseCode(DraftCareer.code(r.scenario,r.cpu,r.seed,r.rules??2))))}
+}
+function resultName(w){return w===1?'Vittoria':w===-1?'Sconfitta':'Pareggio'}
+function resultCareer(root){
+ if(rules<2||!activeRun)return;
+ const q=td(root,'div','','panel');td(q,'h3','Carriera');td(q,'p',careerNotice||'Risultato locale.');
+ if(careerNotice.startsWith('Risultato non registrato:'))act(q,'Riprova salvataggio',()=>{logCareer();renderTactical()});
+ if(activeRun.kind==='cup')try{const c=loadCareer().cup;if(c&&c.id===activeRun.cupId&&c.status==='active'&&c.round>activeRun.round)act(q,'Avanza: '+stageNames[c.round],()=>startActivity(DraftCareer.stage(c)),'gold');else if(c&&c.id===activeRun.cupId)td(q,'p',c.status==='champion'?'Campione del Multiverso!':c.status==='eliminated'?'Coppa terminata.':'Coppa sospesa.')}catch{}
+ const label=td(q,'label','Codice per riprodurre la sfida');const field=td(label,'input');field.type='text';field.readOnly=true;field.value=DraftCareer.code(scenario,cpuLvl,seed,rules);field.onclick=()=>field.select();
+ act(q,'Torna alla carriera',()=>{logCareer();clearSave();phase='idle';render()},'gold');
+}
+
+function persistTactical(){
+ if(phase==='idle')return;
+ const rec={v:1,rules,...(rules>=2&&activeRun?{run:activeRun}:{}),seed,scenario,cpu:cpuLvl,a:A.map(c=>c.id),b:B.map(c=>c.id),turn,assign,phase,actions:tactical?tactical.history.map(r=>({id:r.a,t:r.ta})):[]};
+ if(!store.set(TACTICAL_KEY,JSON.stringify(rec)))$('save-warning').textContent='Salvataggio locale non disponibile. La partita continua, ma non chiudere la pagina.';
+ else $('save-warning').textContent='';
+ if(phase==='done')logCareer();
+}
+function restoreTactical(){
+ const raw=store.get(TACTICAL_KEY);if(!raw)return false;
+ try{
+  const r=JSON.parse(raw),v=TacticalSave.restore(r,D,Core,Tactical,TacticalV2,PowerSystem);setRules(r.rules??1);activeRun=r.run||null;
+  seed=r.seed;scenario=r.scenario;cpuLvl=r.cpu;A=v.A;B=v.B;oh=v.oh;offers=v.offers;turn=r.turn;assign=r.assign;phase=r.phase;tactical=v.tactical;
+  $('scenario').value=scenario;$('cpu').value=cpuLvl;if(phase==='done')logCareer();return true;
+ }catch{$('save-warning').textContent='Salvataggio Tattico non compatibile. Puoi iniziare una nuova partita; la Classica resta intatta.';return false}
+}
+function switchMode(){const url=isTactical?'./':'?mode=tattica';if(phase==='draft'||phase==='roles'||phase==='tactical'){if(recruiting)return;ask('Cambiare modalità? Potrai riprenderla se il salvataggio locale è disponibile.',()=>{persist();location.href=url})}else if(phase==='cinematic'){ask('Cambiare modalità? Potrai riprendere la Classica dall’assegnazione dei ruoli.',()=>{persist();location.href=url})}else location.href=url}
+function startTactical(){if(phase!=='roles'||Object.keys(assign).length!==5)return;tactical=TG.create(A,B,assign,cpuAssign(),scenario,cpuLvl,seed);selectedFighter=selectedTactic=null;phase='tactical';persist();render()}
+const td=(parent,tag,txt,cls)=>{const n=el(tag,txt,cls);parent.append(n);return n};
+function tactBtn(parent,txt,fn,active,disabled){const b=td(parent,'button',txt,'tg-choice');b.type='button';b.setAttribute('aria-pressed',String(!!active));b.disabled=!!disabled;b.onclick=fn;return b}
+function renderTactical(){
+ const root=$('tactical-battle');root.replaceChildren();if(!tactical)return;
+ const t=TG.tally(tactical),done=t.done;
+ const score=td(root,'div','','panel tg-score');
+ td(score,'div',done?'Battaglia conclusa':'Duello '+(tactical.history.length+1)+' di 5','tg-label');td(score,'p',rules>=2?(rules===3?'Power System · ':'Regole G1.3 · ')+ 'Abilità individuali · '+TG.scenarios[scenario].name:'Regole G1.2 · partita precedente');if(rules>=2)td(score,'p',TG.scenarios[scenario].desc);
+ td(score,'h2',done?(t.winner===1?'Vittoria!':t.winner===-1?'Sconfitta':'Pareggio'):(t.wins+' – '+t.loss),'tg-title');
+ td(score,'p',t.wins+' vinti · '+t.loss+' persi · '+t.ties+' pari | '+t.a.toFixed(1)+' – '+t.b.toFixed(1)+' punti');
+ if(!done){
+  if(rules===3){const commit=TG.cpuCommit(tactical),c=byId[commit.id],enemy=td(root,'div','','panel power-enemy');td(enemy,'h3','Avversario schierato');const row=td(enemy,'div','','power-enemy-row');row.append(kard(c,{role:null}));const info=td(row,'div');td(info,'strong',c.name);td(info,'p','Potenza '+PowerSystem.power(c)+' · '+PowerSystem.NAMES[PowerSystem.tier(c)]+' · efficacia '+val(c).toFixed(1));td(info,'p','Ruolo e tattica nascosti fino alla conferma. Valuta se contrastarlo o conservare i più forti.');}
+  const p=td(root,'div','','panel');td(p,'h3','Scegli il combattente');const grid=td(p,'div','','tg-fighters');
+  for(const id of tactical.remainingA){const c=byId[id],b=tactBtn(grid,'',()=>{selectedFighter=id;renderTactical();fitNames()},selectedFighter===id);b.setAttribute('aria-label',c.name+' · '+RN[assign[id]]+' · '+TG.passive(c).name);b.append(kard(c,{role:assign[id]}));td(b,'span',c.name,'tg-name');td(b,'small',RN[assign[id]]+' · '+TG.passive(c).name);if(rules===3)td(b,'small','Efficacia '+val(c).toFixed(1));if(rules>=2)b.title=TG.passive(c).desc}
+  const q=td(root,'div','','panel');td(q,'h3','Scegli la tattica');const g=td(q,'div','','tg-tactics');
+  for(const k of Tactical.TACTICS)tactBtn(g,TN[k]+' · '+tactical.chargesA[k]+'/2',()=>{selectedTactic=k;renderTactical();fitNames()},selectedTactic===k,!tactical.chargesA[k]);
+  td(q,'p','Pressione > Manovra > Difesa > Pressione. Vantaggio +7,5%.'+(rules===1?' Talento compatibile +4%, adattamento +3,5%.':' Le abilità e le regole dello scenario possono modificare i bonus.'));
+  if(selectedFighter){const p=TG.passive(byId[selectedFighter]);td(q,'p','Abilità '+p.name+': '+(rules>=2?p.desc:(p.stance?'bonus con '+TN[p.stance]:'bonus quando la tattica avversaria prevale')+'.'))}
+  if(rules===3&&selectedFighter&&selectedTactic){const enemyId=TG.cpuCommit(tactical).id,seen=new Set(tactical.history.map(r=>r.rb)),possibleRoles=ROLES.filter(r=>!seen.has(r)),possibleTactics=Tactical.TACTICS.filter(k=>tactical.chargesB[k]>0),ctx={round:tactical.history.length,delta:t.wins-t.loss,scenario};const samples=[];for(const rr of possibleRoles)for(const tt of possibleTactics)samples.push(TG.resolve(byId[selectedFighter],selectedTactic,assign[selectedFighter],A,byId[enemyId],tt,rr,B,W(),ctx));const favorable=samples.filter(r=>r.win===1).length,low=Math.min(...samples.map(r=>r.A.value-r.B.value)),high=Math.max(...samples.map(r=>r.A.value-r.B.value));const preview=td(q,'div','','power-preview');td(preview,'strong','Analisi tattica');td(preview,'p','Vantaggio in '+favorable+'/'+samples.length+' combinazioni possibili di ruolo e tattica CPU.');td(preview,'p','Margine punti ipotetico: '+(low>=0?'+':'')+low.toFixed(1)+' / '+(high>=0?'+':'')+high.toFixed(1)+'. Non è una probabilità né una rivelazione della scelta.');}
+  const confirm=td(q,'button','Conferma duello','gold full');confirm.type='button';confirm.disabled=!selectedFighter||!selectedTactic;confirm.onclick=()=>{if(confirm.disabled||phase!=='tactical')return;confirm.disabled=true;tactical=TG.playRound(tactical,selectedFighter,selectedTactic);selectedFighter=selectedTactic=null;if(TG.tally(tactical).done)phase='done';persist();render()};
+  const opp=td(root,'div','','panel');td(opp,'h3','CPU · combattenti rimasti');td(opp,'p',tactical.remainingB.map(id=>byId[id].name).join(' · '));td(opp,'p',Tactical.TACTICS.map(k=>TN[k]+' '+tactical.chargesB[k]+'/2').join(' · '),'tg-label');
+ }
+ if(tactical.history.length){
+  const h=td(root,'div','','panel');td(h,'h3','Registro degli scontri');
+  for(const [i,r] of [...tactical.history.entries()].reverse()){
+   const d=td(h,'details','','cdet');d.open=i===tactical.history.length-1;td(d,'summary',(i+1)+'. '+(r.win===1?'Vinto':r.win===-1?'Perso':'Pari')+' · '+r.A.value.toFixed(1)+' – '+r.B.value.toFixed(1));
+   const cards=td(d,'div','','tg-match');for(const [id,role,stance] of [[r.a,r.ra,r.ta],[r.b,r.rb,r.tb]]){const c=td(cards,'div');c.append(kard(byId[id],{role}));td(c,'div',byId[id].name,'tg-name');td(c,'small',RN[role]+' · '+TN[stance])}
+   for(const [label,s] of [['Tu',r.A],['CPU',r.B]])td(d,'p',label+': base '+s.base.toFixed(1)+' + ruolo '+s.role.toFixed(1)+' · talento '+(s.ability*100).toFixed(1)+'% · tattica '+(s.tactical*100).toFixed(1)+'% · contromossa '+(s.counter*100).toFixed(0)+'% · squadra '+((s.affinity+s.diversity)*100).toFixed(1)+'%'+(rules>=2?' · scenario '+(s.environment*100).toFixed(1)+'% · bonus neutralizzati −'+(s.mitigation*100).toFixed(1)+' pp · '+s.talent+(s.recharge?' · recupero della tattica impiegata':''):'')+'.');
+  }
+ }
+ if(done){resultCareer(root);const p=td(root,'div','','panel');const again=td(p,'button','Nuova partita tattica','gold');again.onclick=()=>{clearSave();newGame()}}
+}
+
 let offers=[],oh=[],seed='',A=[],B=[],turn=0,assign={},phase='idle',scenario='asgard',cpuLvl='stratega',result=null,timer=null;
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const W=()=>D.scenarios[scenario];
@@ -415,26 +1362,29 @@ const drafted=()=>new Set([...A,...B].map(c=>c.id));
 const rngFor=(tag,t)=>Core.mulberry32(Core.hash32(seed+'|'+tag+'|'+t));
 const makeOffer=t=>{const s=ORDER[t];return G.offers(drafted(),W(),seed,t,s==='A'?A:B,s==='A'?B:A)};
 function ask(msg,ok,no){const d=$('tva-dlg');$('tva-dlg-t').textContent=msg;d.classList.add('on');const y=$('tva-dlg-yes'),n=$('tva-dlg-no');const close=()=>{d.classList.remove('on');y.onclick=n.onclick=null;document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape'){close();no&&no()}};document.addEventListener('keydown',esc);y.onclick=()=>{close();ok()};n.onclick=()=>{close();no&&no()};n.focus()}
-function persist(){if(phase==='idle')return;const ok=store.set(SAVE,JSON.stringify({v:2,seed,scenario,cpu:cpuLvl,a:A.map(c=>c.id),b:B.map(c=>c.id),turn,offers:phase==='draft'&&ORDER[turn]==='A'?offers.map(c=>c.id):[],oh,assign,phase:phase==='cinematic'?'roles':phase,result}));if(ok)store.del(SAVE1)}
+function persist(){if(isTactical){persistTactical();return}if(phase==='idle')return;const ok=store.set(SAVE,JSON.stringify({v:2,rules:rules===3?3:1,seed,scenario,cpu:cpuLvl,a:A.map(c=>c.id),b:B.map(c=>c.id),turn,offers:phase==='draft'&&ORDER[turn]==='A'?offers.map(c=>c.id):[],oh,assign,phase:phase==='cinematic'?'roles':phase,result}));if(ok)store.del(SAVE1)}
 /* Ripristino: salvataggio v2 oppure migrazione automatica del v1 (pool da 16) senza perdere progressi. */
 function checkAssign(r,asgn){const asg={};if(asgn&&typeof asgn==='object')for(const [k,v] of Object.entries(asgn)){if(!r.a.includes(k)||!ROLES.includes(v))throw 0;asg[k]=v}if(new Set(Object.values(asg)).size!==Object.keys(asg).length)throw 0;return asg}
 function restore(){
+ if(isTactical)return restoreTactical();
  const raw=store.get(SAVE);
  if(raw){try{const r=JSON.parse(raw);
-  const ok=r&&r.v===2&&SCN[r.scenario]&&['recluta','stratega','maestro'].includes(r.cpu)&&typeof r.seed==='string'&&r.seed&&Array.isArray(r.a)&&Array.isArray(r.b)&&Number.isInteger(r.turn)&&r.turn>=0&&r.turn<=10&&['draft','roles','done'].includes(r.phase);if(!ok)throw 0;
+  const ok=r&&r.v===2&&(r.rules===undefined||r.rules===1||r.rules===3)&&SCN[r.scenario]&&['recluta','stratega','maestro'].includes(r.cpu)&&typeof r.seed==='string'&&r.seed&&Array.isArray(r.a)&&Array.isArray(r.b)&&Number.isInteger(r.turn)&&r.turn>=0&&r.turn<=10&&['draft','roles','done'].includes(r.phase);if(!ok)throw 0;
   const ids=[...r.a,...r.b];if(new Set(ids).size!==ids.length||ids.some(i=>!byId[i]))throw 0;if(r.a.length+r.b.length!==r.turn||r.a.length!==[...ORDER.slice(0,r.turn)].filter(x=>x==='A').length)throw 0;if(r.phase!=='draft'&&r.turn!==10)throw 0;
   const asg=checkAssign(r,r.assign);if(r.phase==='done'&&(Object.keys(asg).length!==5||!r.result||typeof r.result.x!=='number'||typeof r.result.y!=='number'))throw 0;
-  scenario=r.scenario;cpuLvl=r.cpu;seed=r.seed;A=r.a.map(i=>byId[i]);B=r.b.map(i=>byId[i]);turn=r.turn;assign=asg;phase=r.phase;result=r.phase==='done'?r.result:null;oh=Array.isArray(r.oh)?r.oh.filter(h=>h&&Array.isArray(h.o)).slice(0,10):[];
+  const verified=r.rules===3?TacticalSave.restore({...r,v:1,phase:r.phase==='done'?'roles':r.phase,actions:[],run:null},D,Core,Tactical,TacticalV2,PowerSystem):null;
+  setRules(r.rules===3?3:1);scenario=r.scenario;cpuLvl=r.cpu;seed=r.seed;A=r.a.map(i=>byId[i]);B=r.b.map(i=>byId[i]);turn=r.turn;assign=asg;phase=r.phase;result=r.phase==='done'?r.result:null;oh=Array.isArray(r.oh)?r.oh.filter(h=>h&&Array.isArray(h.o)).slice(0,10):[];
   offers=[];if(phase==='draft'&&ORDER[turn]==='A'){const dr=drafted(),sv=(Array.isArray(r.offers)?r.offers:[]).map(i=>byId[i]);offers=sv.length===5&&new Set(sv.map(c=>c&&c.id)).size===5&&sv.every(c=>c&&!dr.has(c.id))?sv:makeOffer(turn).list}
+  if(verified){A=verified.A;B=verified.B;oh=verified.oh;offers=verified.offers;if(phase==='done'){const rr=compute();result={x:rr.x,y:rr.y,xs:rr.xs,ys:rr.ys,cb:1}}}
   $('scenario').value=scenario;$('cpu').value=cpuLvl;return true}catch{store.del(SAVE)}}
  const raw1=store.get(SAVE1);if(!raw1)return false;
  try{const r=JSON.parse(raw1);const ok=r&&r.v===1&&SCN[r.scenario]&&['recluta','stratega','maestro'].includes(r.cpu)&&Array.isArray(r.pool)&&Array.isArray(r.a)&&Array.isArray(r.b)&&Number.isInteger(r.turn)&&r.turn>=0&&r.turn<=10&&['draft','roles','done'].includes(r.phase);if(!ok)throw 0;
   const ids=[...r.pool,...r.a,...r.b];if(ids.length!==16||new Set(ids).size!==16||ids.some(i=>!byId[i]))throw 0;if(r.a.length+r.b.length!==r.turn||r.a.length!==[...ORDER.slice(0,r.turn)].filter(x=>x==='A').length)throw 0;if(r.phase!=='draft'&&r.turn!==10)throw 0;
   const asg=checkAssign(r,r.assign);if(r.phase==='done'&&(Object.keys(asg).length!==5||!r.result||typeof r.result.x!=='number'||typeof r.result.y!=='number'))throw 0;
-  scenario=r.scenario;cpuLvl=r.cpu;seed='mig'+Core.hash32(raw1).toString(36);A=r.a.map(i=>byId[i]);B=r.b.map(i=>byId[i]);turn=r.turn;assign=asg;phase=r.phase;result=r.phase==='done'?r.result:null;oh=[];offers=[];
+  setRules(1);scenario=r.scenario;cpuLvl=r.cpu;seed='mig'+Core.hash32(raw1).toString(36);A=r.a.map(i=>byId[i]);B=r.b.map(i=>byId[i]);turn=r.turn;assign=asg;phase=r.phase;result=r.phase==='done'?r.result:null;oh=[];offers=[];
   if(phase==='draft'&&ORDER[turn]==='A')offers=makeOffer(turn).list;
   $('scenario').value=scenario;$('cpu').value=cpuLvl;persist();return true}catch{store.del(SAVE1);return false}}
-function newGame(){clearTimer();scenario=$('scenario').value;cpuLvl=$('cpu').value;seed=Date.now().toString(36)+Math.random().toString(36).slice(2,9);A=[];B=[];oh=[];offers=[];turn=0;assign={};result=null;phase='draft';advance()}
+function newGame(spec){clearTimer();setRules(isTactical&&spec&&spec.rules?spec.rules:3);tactical=null;selectedFighter=selectedTactic=null;scenario=isTactical&&spec?spec.scenario:$('scenario').value;cpuLvl=isTactical&&spec?spec.cpu:$('cpu').value;seed=isTactical&&spec?spec.seed:Date.now().toString(36)+Math.random().toString(36).slice(2,9);activeRun=isTactical?{...(spec||{kind:'free'}),rules,id:makeId()}:null;careerNotice='';$('scenario').value=scenario;$('cpu').value=cpuLvl;A=[];B=[];oh=[];offers=[];turn=0;assign={};result=null;phase='draft';advance()}
 /* Turni snake: a ogni turno (anche consecutivi della CPU) si genera una nuova offerta dal seed; la CPU vede solo la propria offerta del turno. */
 function advance(){offers=[];while(turn<10){const side=ORDER[turn],off=makeOffer(turn);if(side==='B'){const ch=G.cpuChoose(cpuLvl,off.list,B,A,W(),rngFor('c',turn));oh.push({t:turn,s:'B',o:off.list.map(c=>c.id),p:ch.id});B.push(ch);turn++}else{offers=off.list;break}}
  if(turn===10&&phase==='draft')phase='roles';persist();render()}
@@ -442,7 +1392,7 @@ function pick(c){if(phase!=='draft'||ORDER[turn]!=='A'||!offers.includes(c))retu
 let btimers=[];function clearTimer(){btimers.forEach(clearTimeout);btimers=[];if(timer){clearInterval(timer);timer=null}}
 function el(t,txt,cls){const e=document.createElement(t);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
 
-const clearSave=()=>{store.del(SAVE);store.del(SAVE1)};
+const clearSave=()=>{if(isTactical){store.del(TACTICAL_KEY);return}store.del(SAVE);store.del(SAVE1)};
 /* ================= UI Draft 2.0 (il motore sopra resta quello di int3) ================= */
 function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 const SHY={Nightcrawler:'Night\u00adcrawler'};
@@ -450,7 +1400,7 @@ function parts(n){const m=n.match(/^(.*?)\s*\((.*)\)\s*$/);const p=m?{main:m[1],
 function lenCls(s){const L=Math.max(...s.split(/[\s\-\u00ad]+/).map(w=>w.length));return L>=12?'l12':L>=10?'l10':''}
 function bestRole(c){let bi=0;STATS.forEach((k,i)=>{if(c.stats[k]>c.stats[STATS[bi]])bi=i});return ROLES[bi]}
 let TIERS=[0,0],tierSc='';function calcTiers(){if(tierSc===scenario)return;tierSc=scenario;const v=D.roster.map(val).sort((a,b)=>a-b);TIERS=[v[Math.floor(v.length/3)],v[Math.floor(v.length*2/3)]]}
-const tier=c=>{calcTiers();const v=val(c);return v>=TIERS[1]?'t-gold':v>=TIERS[0]?'t-silver':'t-bronze'};
+const tier=c=>{if(rules===3)return PowerSystem.tier(c)>=5?'t-gold':PowerSystem.tier(c)>=3?'t-silver':'t-bronze';calcTiers();const v=val(c);return v>=TIERS[1]?'t-gold':v>=TIERS[0]?'t-silver':'t-bronze'};
 const ICON={avanguardia:'<path d="M5 19 19 5M14 5h5v5M5 14l5 5"/>',stratega:'<circle cx="12" cy="12" r="8"/><path d="m15 9-2 5-5 1 2-5z"/>',ricognitore:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',difensore:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',specialista:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
 const roleSvg=r=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[r];return s};
 /* --- ritratti: SOLO voci approvate e complete del catalogo (assets/draft_portraits/manifest.json); altrimenti segnaposto originale --- */
@@ -468,36 +1418,36 @@ function artSvg(c){const uid=++UID,h=hash(c.id),GC={'Avengers e alleati':[212,38
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="g${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><pattern id="p${uid}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2.5" cy="2.5" r="1.1" fill="#000" fill-opacity=".22"/></pattern><radialGradient id="v${uid}" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><rect width="100" height="140" fill="url(#g${uid})"/><g fill="#fff" fill-opacity=".09" transform="${fl}">${ray}</g><g transform="translate(0 6) ${fl}" fill="${c3}" fill-opacity=".55" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"><g transform="translate(14 4) scale(.72)">${E}</g></g><g transform="${fl}"><path d="M8 140c0-30 16-46 42-46s42 16 42 46z" fill="${dk}"/><path d="M8 140c0-30 16-46 42-46s42 16 42 46" fill="none" stroke="${c3}" stroke-width="1.6" stroke-opacity=".9"/><g fill="${dk}" stroke="${c3}" stroke-width="1.4" stroke-opacity=".9" transform="translate(0 6)">${H}</g></g><rect width="100" height="140" fill="url(#p${uid})"/><rect width="100" height="140" fill="url(#v${uid})"/></svg>`}
 function artEl(c){const d=el('div','','art');if(PORT[c.id]){const i=document.createElement('img');i.src=PORT[c.id];i.alt='';i.decoding='async';i.onerror=()=>{d.innerHTML=artSvg(c)};d.append(i)}else d.innerHTML=artSvg(c);return d}
 function nameBlock(c,withSub){const p=parts(c.name),nb=el('div','','nameb cmic '+lenCls(p.main));nb.append(el('h3',p.main));if(withSub&&p.sub)nb.append(el('small',p.sub));return nb}
-function kard(c,o){o=o||{};const k=el('div','','kard '+tier(c));k.append(artEl(c));const co=el('div',val(c).toFixed(0),'coin');co.setAttribute('aria-label','Valore nello scenario '+val(c).toFixed(1));k.append(co);const rc=el('div','','rolechip');if(o.role){rc.title=RN[o.role];rc.append(roleSvg(o.role))}else if(o.role===null){rc.textContent='?';rc.title='Ruolo da assegnare'}else{const r=bestRole(c);rc.title=RN[r];rc.append(roleSvg(r))}k.append(rc,nameBlock(c,o.sub));return k}
-function statBars(c){const w=el('div','','stats');STATS.forEach((k,i)=>{const r=el('div','','r'),bar=el('div','','bar'),f=el('i');f.style.width=c.stats[k]+'%';f.style.animationDelay=i*40+'ms';bar.append(f);r.append(el('span',SN[i].slice(0,3).toUpperCase()),bar,el('b',String(c.stats[k])));const fv=D.scenarios[scenario][i]>=FAVTH;if(fv)r.classList.add('fav');r.setAttribute('aria-label',SN[i]+' '+c.stats[k]+(fv?', favorita dallo scenario':''));w.append(r)});return w}
+function kard(c,o){o=o||{};const k=el('div','','kard '+tier(c));k.append(artEl(c));const co=el('div',rules===3?String(PowerSystem.power(c)):val(c).toFixed(0),'coin');co.setAttribute('aria-label',rules===3?'Indice potenza '+PowerSystem.power(c)+' · fascia '+PowerSystem.NAMES[PowerSystem.tier(c)]:'Valore nello scenario '+val(c).toFixed(1));k.append(co);const rc=el('div','','rolechip');if(o.role){rc.title=RN[o.role];rc.append(roleSvg(o.role))}else if(o.role===null){rc.textContent='?';rc.title='Ruolo da assegnare'}else{const r=bestRole(c);rc.title=RN[r];rc.append(roleSvg(r))}k.append(rc,nameBlock(c,o.sub));return k}
+function statBars(c){const w=el('div','','stats');STATS.forEach((k,i)=>{const r=el('div','','r'),bar=el('div','','bar'),f=el('i');f.style.width=c.stats[k]+'%';f.style.animationDelay=i*40+'ms';bar.append(f);r.append(el('span',(rules===3&&i===0?'FOR':SN[i].slice(0,3).toUpperCase())),bar,el('b',String(c.stats[k])));const fv=D.scenarios[scenario][i]>=FAVTH;if(fv)r.classList.add('fav');r.setAttribute('aria-label',(rules===3&&i===0?'Forza e attacco':SN[i])+' '+c.stats[k]+(fv?', favorita dallo scenario':''));w.append(r)});return w}
 /* ================= schermata di scelta ================= */
 let sel=null,rsel=null,fresh='';
-function thumb(c){const p=parts(c.name),b=el('button');b.type='button';b.className='card th '+tier(c);b.dataset.id=c.id;const nm=el('span','','nm '+lenCls(p.main));nm.append(document.createTextNode(p.main));if(p.sub)nm.append(el('small',p.sub.split(' ')[0]));const rr=el('span','','rl2');rr.title=RN[bestRole(c)];rr.append(roleSvg(bestRole(c)));b.append(artEl(c),el('span',val(c).toFixed(0),'v'),rr,nm);const dd=r1(dlt(c));if(scenario!=='battleworld'&&Math.abs(dd)>=.5)b.append(el('span',sg(dd)+Math.round(Math.abs(dd)),'dl '+(dd>0?'up':'dn')));b.setAttribute('aria-label',c.name+', ruolo ideale '+RN[bestRole(c)]+', valore '+val(c).toFixed(1)+(scenario!=='battleworld'?', '+(dd>=0?'+':'−')+Math.abs(dd).toFixed(1)+' rispetto a Battleworld':''));b.setAttribute('aria-pressed','false');b.onclick=()=>choose(c);return b}
+function thumb(c){const p=parts(c.name),b=el('button');b.type='button';b.className='card th '+tier(c);b.dataset.id=c.id;const nm=el('span','','nm '+lenCls(p.main));nm.append(document.createTextNode(p.main));if(p.sub)nm.append(el('small',p.sub.split(' ')[0]));const rr=el('span','','rl2');rr.title=RN[bestRole(c)];rr.append(roleSvg(bestRole(c)));b.append(artEl(c),el('span',rules===3?String(PowerSystem.power(c)):val(c).toFixed(0),'v'),rr,nm);const dd=r1(dlt(c));if(scenario!=='battleworld'&&Math.abs(dd)>=.5)b.append(el('span',sg(dd)+Math.round(Math.abs(dd)),'dl '+(dd>0?'up':'dn')));b.setAttribute('aria-label',c.name+', ruolo ideale '+RN[bestRole(c)]+', '+(rules===3?'potenza '+PowerSystem.power(c)+', efficacia ':'valore ')+val(c).toFixed(1)+(scenario!=='battleworld'?', '+(dd>=0?'+':'−')+Math.abs(dd).toFixed(1)+' rispetto a Battleworld':''));b.setAttribute('aria-pressed','false');b.onclick=()=>choose(c);return b}
 function choose(c){sel=c;for(const t of $('pool').children)t.setAttribute('aria-pressed',t.dataset.id===c.id?'true':'false');renderHero();upRecruit()}
 function renderTray(box,team,cls,mark){box.replaceChildren();for(let i=0;i<5;i++){const s=el('div','','slot '+cls);if(team[i]){s.classList.add('on');s.append(artEl(team[i]));s.title=team[i].name;if(mark&&i===team.length-1)s.classList.add('new')}box.append(s)}}
-function renderHero(){const h=$('hero');h.replaceChildren();if(!sel)return;const box=el('div','','herobox');const r=bestRole(sel);const rl=el('div','','role');rl.append(roleSvg(r),el('span','Ruolo ideale: '+RN[r]));const same=A.filter(x=>x.group===sel.group).length;const sy=el('div','','syn');sy.append(document.createTextNode('Sinergia con la tua squadra: '),el('b',same?'+'+same+'%':'nessuna'));box.append(el('div',sel.group,'grp'),rl,el('div','▲ '+RN[Core.BEATS[r]]+'  ▼ '+RN[ROLES.find(k=>Core.BEATS[k]===r)],'ctrl'),valRow(sel),whyBox(sel),statBars(sel),sy);h.append(kard(sel,{sub:true}),box)}
+function renderHero(){const h=$('hero');h.replaceChildren();if(!sel)return;const box=el('div','','herobox');const r=bestRole(sel);const rl=el('div','','role');rl.append(roleSvg(r),el('span','Ruolo ideale: '+RN[r]));const same=A.filter(x=>x.group===sel.group).length;const sy=el('div','','syn');sy.append(document.createTextNode('Sinergia con la tua squadra: '),el('b',same?'+'+same+'%':'nessuna'));box.append(el('div',sel.group,'grp'),rl,el('div','▲ '+RN[Core.BEATS[r]]+'  ▼ '+RN[ROLES.find(k=>Core.BEATS[k]===r)],'ctrl'),valRow(sel),whyBox(sel),statBars(sel),sy);if(isTactical){const talent=TG.passive(sel);box.append(el('div','Abilità: '+talent.name+' · '+(rules>=2?talent.desc:(talent.stance?TN[talent.stance]+' +4%':'mitigazione +3,5%')),'syn'))}h.append(kard(sel,{sub:true}),box)}
 function whyBox(c){const r=bestRole(c),beat=Core.BEATS[r],w=el('div','','why'),add=(t,tone)=>w.append(el('span',t,'wy '+tone));const same=A.filter(x=>x.group===c.group).length;
  if(same)add('Sinergia +'+same+'%','up');if(!A.some(x=>bestRole(x)===r))add('Copre '+RN[r],'up');
- const O=B[A.length];if(O){const cc=Core.counter(r,bestRole(O));add('Sfida '+parts(O.name).main.split(' ')[0]+(cc>0?' ▲':cc<0?' ▼':''),cc>0?'up':cc<0?'dn':'')}else if(B.some(o=>bestRole(o)===beat))add('Batte '+RN[beat]+' CPU','up');
+ const O=isTactical?null:B[A.length];if(O){const cc=Core.counter(r,bestRole(O));add('Sfida '+parts(O.name).main.split(' ')[0]+(cc>0?' ▲':cc<0?' ▼':''),cc>0?'up':cc<0?'dn':'')}else if(B.some(o=>bestRole(o)===beat))add('Batte '+RN[beat]+' CPU','up');
  let bi=0;STATS.forEach((k,i)=>{if(c.stats[k]*W()[i]>c.stats[STATS[bi]]*W()[bi])bi=i});if(W()[bi]>=.25)add('Forte in '+SN[bi],'up');
  if(!w.children.length)add('Profilo '+RN[r],'');while(w.children.length>3)w.lastChild.remove();w.setAttribute('aria-label','Perché sceglierlo: '+[...w.children].map(x=>x.textContent).join(', '));return w}
-function valRow(c){const v=val(c),n=valN(c),d=r1(v-n),w=el('div','','valrow');if(scenario==='battleworld'){w.append(el('span',v.toFixed(0),'vb'),el('span','Scenario di riferimento','dl ref'));w.setAttribute('aria-label','Valore '+v.toFixed(1)+', scenario di riferimento');return w}
+function valRow(c){if(rules===3){const p=PowerSystem.power(c),t=PowerSystem.tier(c),box=el('div','','power-info');box.append(el('strong',p+' · '+PowerSystem.NAMES[t]+' — '+PowerSystem.LABEL[t]),el('span','Efficacia nello scenario '+val(c).toFixed(1)+' · costo '+t));return box}const v=val(c),n=valN(c),d=r1(v-n),w=el('div','','valrow');if(scenario==='battleworld'){w.append(el('span',v.toFixed(0),'vb'),el('span','Scenario di riferimento','dl ref'));w.setAttribute('aria-label','Valore '+v.toFixed(1)+', scenario di riferimento');return w}
  const t=el('span',(d>0?'▲ ':d<0?'▼ ':'= ')+sg(d)+Math.abs(d).toFixed(1),'dl '+(d>0.05?'up':d<-0.05?'dn':'eq'));w.append(el('span',v.toFixed(0),'vb'),t,el('small','Battleworld '+n.toFixed(0),'ref'));w.setAttribute('aria-label','Valore '+SCN[scenario]+' '+v.toFixed(1)+', '+(d>=0?'+':'−')+Math.abs(d).toFixed(1)+' rispetto a Battleworld ('+n.toFixed(1)+')');return w}
 function upRecruit(){const mine=phase==='draft'&&ORDER[turn]==='A';$('recruit').disabled=!(mine&&sel);$('rtxt').textContent=mine&&sel?'Recluta '+parts(sel.name).main:'Recluta'}
-function renderDraft(){$('scnbn').replaceChildren(banner(scenario));$('order').replaceChildren(...[...ORDER].map((o,i)=>{const b=el('i','',o+(i<turn?'':' todo')+(i===turn?' cur':''));b.setAttribute('aria-label','Turno '+(i+1)+': '+(o==='A'?'tu':'CPU'));return b}));
+function renderDraft(){$('scnbn').replaceChildren(banner(scenario));if(rules===3){const plan=G.schedule(seed),sp=el('p','Fascia attuale '+PowerSystem.NAMES[plan[A.length]]+' · costo '+plan[A.length]+' · budget '+A.reduce((n,c)=>n+PowerSystem.tier(c),0)+'/'+plan.reduce((a,b)=>a+b,0)+' · percorso '+plan.map(t=>PowerSystem.NAMES[t]).join(' / ')+' (anche CPU)','power-budget');$('scnbn').append(sp)}$('order').replaceChildren(...[...ORDER].map((o,i)=>{const b=el('i','',o+(i<turn?'':' todo')+(i===turn?' cur':''));b.setAttribute('aria-label','Turno '+(i+1)+': '+(o==='A'?'tu':'CPU'));return b}));
  renderTray($('trme'),A,'me',fresh==='A');renderTray($('trcpu'),B,'cpu',fresh==='B');fresh='';
  const gr=$('pool');gr.replaceChildren();const sorted=[...offers];if(!sel||!offers.includes(sel))sel=sorted[0]||null;
  for(const c of sorted){const t=thumb(c);if(c===sel)t.setAttribute('aria-pressed','true');gr.append(t)}renderHero();upRecruit()}
 /* ================= ruoli ================= */
-function teamRow(box,team,m,me,opp,om){box.replaceChildren();const sc=total(team,m),hd=el('div','','hd');hd.append(el('h3',me?'La tua squadra':'Squadra CPU '+cpuLvl,'cmic'));const sm=el('div','','synm'),bar=el('div','','bar'),f=el('i');f.style.width=(sc.syn/.15*100)+'%';bar.append(f);sm.append(el('span','Sinergia '+(sc.syn*100).toFixed(0)+'%'),bar);hd.append(sm);box.append(hd);
+function teamRow(box,team,m,me,opp,om){box.replaceChildren();const sc=total(team,m),hd=el('div','','hd');hd.append(el('h3',me?'La tua squadra':'Squadra CPU '+cpuLvl,'cmic'));const sm=el('div','','synm'),bar=el('div','','bar'),f=el('i');f.style.width=(sc.syn/.15*100)+'%';bar.append(f);sm.append(el('span','Sinergia '+(sc.syn*100).toFixed(0)+'%'+(isTactical?' · diversità '+(TG.teamBonus(team).diversity*100).toFixed(1)+'%':'')),bar);hd.append(sm);box.append(hd);
  const row=el('div','','row5');for(const c of team){const rl=m[c.id]||null;const w=el(me?'button':'div','','rc');if(me){w.type='button';w.dataset.id=c.id;w.setAttribute('aria-pressed',rsel===c.id?'true':'false');w.setAttribute('aria-label',c.name+', '+(rl?'ruolo '+RN[rl]:'ruolo da assegnare')+(rsel===c.id?', selezionata':''));w.onclick=()=>{rsel=c.id;renderRoles()}}
-  const ix=team.indexOf(c),oc=opp&&opp[ix],orl=me&&oc?bestRole(oc):null,cc=rl&&orl?Core.counter(rl,orl):0;const kd=kard(c,{role:me?(rl||null):null});kd.append(el('span',String(ix+1),'cn'));if(cc>0){kd.append(el('span','▲ +5%','cm'));w.classList.add('ctr')}else if(cc<0)kd.append(el('span','▼','cm bad'));w.append(kd,el('div',me?(rl?RN[rl]:'Da assegnare'):'Ruolo nascosto','rlab'));if(w.setAttribute&&me)w.setAttribute('aria-label',w.getAttribute('aria-label')+', scontro '+(ix+1)+(cc>0?', contromossa a tuo favore':cc<0?', contromossa a favore della CPU':''));row.append(w)}box.append(row)}
+  const ix=team.indexOf(c),oc=opp&&opp[ix],orl=!isTactical&&me&&oc?bestRole(oc):null,cc=rl&&orl?Core.counter(rl,orl):0;const kd=kard(c,{role:me?(rl||null):null});if(!isTactical)kd.append(el('span',String(ix+1),'cn'));if(cc>0){kd.append(el('span','▲ +5%','cm'));w.classList.add('ctr')}else if(cc<0)kd.append(el('span','▼','cm bad'));w.append(kd,el('div',me?(rl?RN[rl]:'Da assegnare'):'Ruolo nascosto','rlab'));if(w.setAttribute&&me)w.setAttribute('aria-label',w.getAttribute('aria-label')+(isTactical?'':', scontro '+(ix+1))+(cc>0?', contromossa a tuo favore':cc<0?', contromossa a favore della CPU':''));row.append(w)}box.append(row)}
 function assignRole(cid,r){const prev=assign[cid],other=Object.keys(assign).find(k=>assign[k]===r&&k!==cid);if(other){if(prev)assign[other]=prev;else delete assign[other]}assign[cid]=r;const nxt=A.find(c=>!assign[c.id]);if(nxt)rsel=nxt.id;persist();render()}
 const RSH={avanguardia:'Avang.',stratega:'Strateg.',ricognitore:'Ricogn.',difensore:'Difens.',specialista:'Special.'};
 function renderRoles(){if(!rsel||!A.some(c=>c.id===rsel))rsel=(A.find(c=>!assign[c.id])||A[0]).id;const cm=cpuAssign();teamRow($('tcpu2'),B,cm,false,A,assign);teamRow($('tme2'),A,assign,true,B,cm);
  const rb=$('roles');rb.replaceChildren();const cur=byId[rsel];rb.setAttribute('aria-label','Ruolo per '+cur.name);for(const r of ROLES){const b=el('button');b.type='button';b.className='rb';b.dataset.role=r;b.setAttribute('aria-pressed',assign[rsel]===r?'true':'false');b.append(roleSvg(r),el('span',RSH[r]));b.title=RN[r];const own=A.find(c=>c.id!==rsel&&assign[c.id]===r);if(own){b.append(el('span','↔ '+parts(own.name).main.split(/[\s-]/)[0],'used'));b.setAttribute('aria-label',RN[r]+' (in uso da '+own.name+': verranno scambiati)')}else b.setAttribute('aria-label',RN[r]);b.onclick=()=>assignRole(rsel,r);rb.append(b)}
  const full=Object.keys(assign).length===5&&new Set(Object.values(assign)).size===5;$('go').disabled=!full;
- const du=$('duel');du.replaceChildren(el('h4','Duello delle statistiche','cmic'));STATS.forEach((k,i)=>{const x=A.reduce((s,c)=>s+c.stats[k],0),y=B.reduce((s,c)=>s+c.stats[k],0),w=el('div','','');w.style.display='contents';const r=el('div','','r'),bar=el('div','','bar'),a=el('i'),b=el('i');a.style.width=x/(x+y)*100+'%';b.style.width=y/(x+y)*100+'%';bar.append(a,b);r.append(el('span',String(x)),bar,el('span',String(y)));w.append(el('div',SN[i],'lb'),r);du.append(w)})}
+ const du=$('duel');du.replaceChildren(el('h4','Duello delle statistiche','cmic'));if(rules===3){const ap=A.reduce((n,c)=>n+PowerSystem.power(c),0),bp=B.reduce((n,c)=>n+PowerSystem.power(c),0);du.append(el('div','Potenza totale','lb'),el('div',ap+' – '+bp,'power-team-total'));}STATS.forEach((k,i)=>{const x=A.reduce((s,c)=>s+c.stats[k],0),y=B.reduce((s,c)=>s+c.stats[k],0),w=el('div','','');w.style.display='contents';const r=el('div','','r'),bar=el('div','','bar'),a=el('i'),b=el('i');a.style.width=x/(x+y)*100+'%';b.style.width=y/(x+y)*100+'%';bar.append(a,b);r.append(el('span',String(x)),bar,el('span',String(y)));w.append(el('div',rules===3&&i===0?'Forza e attacco':SN[i],'lb'),r);du.append(w)})}
 /* ================= battaglia ================= */
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FXC={avanguardia:'<svg viewBox="0 0 100 100"><line x1="10" y1="85" x2="90" y2="15"/><line x1="25" y1="95" x2="95" y2="30"/><line x1="0" y1="70" x2="75" y2="5"/><circle cx="50" cy="50" r="30"/></svg>',
@@ -536,23 +1486,24 @@ function showResult(){const r=result,box=$('result');box.replaceChildren();const
  const fan=el('div','','fan');fan.setAttribute('role','img');fan.setAttribute('aria-label','Squadra vincitrice: '+wteam.map(c=>c.name).join(', '));wteam.forEach((c,i)=>{const k=kard(c,{role:wm[c.id]});k.style.setProperty('--dl',(i*.12)+'s');fan.append(k)});box.append(fan);
  const nm=el('p','','wnames');nm.append(el('b',tie?'La tua squadra: ':win?'La tua squadra: ':'Squadra CPU: '),document.createTextNode(wteam.map(c=>c.name).join(' · ')));box.append(nm);
  const sc=el('div','','sc cmic'),a=el('div','','a'),b=el('div','','b');a.append(document.createTextNode(r.x.toFixed(2)),el('small','TU'));b.append(document.createTextNode(r.y.toFixed(2)),el('small','CPU'));sc.append(a,el('span','–'),b);box.append(sc,el('p','Sinergie '+(r.xs*100).toFixed(0)+'% / '+(r.ys*100).toFixed(0)+'% · scenario '+SCN[scenario]+' · CPU '+cpuLvl,'note'));
- const dt=document.createElement('details'),sm=el('summary','Dettaglio del tuo punteggio'),t=el('table'),hd=el('tr');['Personaggio','Ruolo','Valore'].forEach(h=>hd.append(el('th',h)));t.append(hd);for(const c of A){const tr=el('tr'),rl=assign[c.id],i=ROLES.indexOf(rl),v=val(c)+c.stats[STATS[i]]*.08*W()[i];const ci=A.indexOf(c),cx=r.cb?G.counter(rl,cpuAssign()[B[ci].id]):0;tr.append(el('td',c.name),el('td',RN[rl]+(cx>0?' ▲':cx<0?' ▼':'')),el('td',(cx>0?v*(1+Core.CB):v).toFixed(1)));t.append(tr)}dt.append(sm,t);box.append(dt);
+ const dt=document.createElement('details'),sm=el('summary','Dettaglio del tuo punteggio'),t=el('table'),hd=el('tr');['Personaggio','Ruolo','Valore'].forEach(h=>hd.append(el('th',h)));t.append(hd);for(const c of A){const tr=el('tr'),rl=assign[c.id],i=ROLES.indexOf(rl),v=val(c)+G.roleBonus(c,rl,W());const ci=A.indexOf(c),cx=r.cb?G.counter(rl,cpuAssign()[B[ci].id]):0;tr.append(el('td',c.name),el('td',RN[rl]+(cx>0?' ▲':cx<0?' ▼':'')),el('td',((cx>0?v*(1+Core.CB):v)*(rules===3?1+G.synergy(A):1)).toFixed(1)));t.append(tr)}dt.append(sm,t);box.append(dt);
  const ac=el('div','','acts'),again=el('button','','btn gold');again.type='button';again.append(el('span','Nuova partita'));again.onclick=()=>{store.del(SAVE);newGame()};ac.append(again);box.append(ac)}
 /* ================= render principale ================= */
 function syncBar(){let h=0;for(const b of document.querySelectorAll('.actbar'))h=Math.max(h,Math.ceil(b.getBoundingClientRect().height));document.documentElement.style.setProperty('--barh',h+'px')}
 addEventListener('resize',syncBar);addEventListener('orientationchange',syncBar);
 function render(){const active=phase!=='idle';document.body.classList.toggle('playing',active);$('game').hidden=!active;$('scenario').disabled=$('cpu').disabled=phase==='draft'||phase==='roles'||phase==='cinematic';
- const sk0=phase==='idle'?$('scenario').value:scenario;document.body.dataset.s=sk0;if(phase==='idle')$('scnprev').replaceChildren(banner(sk0));else $('scnprev').replaceChildren();
- if(!active)return;
- const T1={draft:turn<10?'Turno ':'Draft',roles:'Assegna i ruoli',cinematic:'Battaglia',done:'Esito'}[phase];$('t1').replaceChildren(document.createTextNode(T1),...(phase==='draft'?[el('em',(turn+1)+'/10')]:[]));
+ if(!active)setRules(3);const sk0=phase==='idle'?$('scenario').value:scenario;document.body.dataset.s=sk0;if(phase==='idle')$('scnprev').replaceChildren(banner(sk0));else $('scnprev').replaceChildren();
+ $('career-panel').hidden=active||!isTactical;if(!active){renderCareer();return;}
+ const T1={draft:turn<10?'Turno ':'Draft',roles:'Assegna i ruoli',cinematic:'Battaglia',tactical:'Duello tattico',done:'Esito'}[phase];$('t1').replaceChildren(document.createTextNode(T1),...(phase==='draft'?[el('em',(turn+1)+'/10')]:[]));
+ if(phase==='roles')$('role-lead').textContent=rules===3?(isTactical?'Assegna cinque ruoli distinti. Il bonus ruolo vale fino al 10% dell’efficacia, in base alla caratteristica associata. Scegli liberamente l’ordine dei combattenti.':'Assegna cinque ruoli distinti. Il bonus ruolo vale fino al 10% dell’efficacia, in base alla caratteristica associata. Ogni carta sfida quella con lo stesso numero.'):(isTactical?'Assegna cinque ruoli distinti (+8% della statistica del ruolo ponderata). Potrai scegliere liberamente l’ordine dei tuoi combattenti nei duelli.':'Tocca una tua carta e scegli il ruolo: ognuno vale una statistica (+8%). Servono 5 ruoli distinti. Ogni carta sfida quella con lo stesso numero.');
  const used=Object.values(assign),dup=used.length!==new Set(used).size;
- $('status').textContent=phase==='draft'?(ORDER[turn]==='A'?'Tocca a te: scegli un combattente':'Turno CPU…'):phase==='roles'?(dup?'Ruolo duplicato: ogni ruolo va usato una sola volta':'Ruoli assegnati '+Object.keys(assign).length+'/5'):phase==='cinematic'?'Battaglia in corso':'Battaglia conclusa';
- $('scn').textContent=SCN[scenario];
- $('poolp').hidden=phase!=='draft';$('rolesp').hidden=phase!=='roles';$('battle').hidden=phase!=='cinematic';$('result').hidden=phase!=='done';
- if(phase==='draft')renderDraft();if(phase==='roles')renderRoles();if(phase==='done'&&result)showResult();window.scrollTo(0,0);fitNames()}
+ $('status').textContent=phase==='draft'?(ORDER[turn]==='A'?'Tocca a te: scegli un combattente':'Turno CPU…'):phase==='roles'?(dup?'Ruolo duplicato: ogni ruolo va usato una sola volta':'Ruoli assegnati '+Object.keys(assign).length+'/5'):phase==='cinematic'?'Battaglia in corso':phase==='tactical'?'Scegli combattente e tattica':'Battaglia conclusa';
+ $('scn').textContent=SCN[scenario];if(rules!==3)$('status').textContent+=' · Regole precedenti';
+ $('poolp').hidden=phase!=='draft';$('rolesp').hidden=phase!=='roles';$('battle').hidden=phase!=='cinematic';$('result').hidden=phase!=='done'||isTactical;$('tactical-battle').hidden=!isTactical||!['tactical','done'].includes(phase);
+ if(phase==='draft')renderDraft();if(phase==='roles')renderRoles();if(isTactical&&['tactical','done'].includes(phase))renderTactical();else if(phase==='done'&&result)showResult();window.scrollTo(0,0);fitNames()}
 try{if(window.ResizeObserver){const ro=new ResizeObserver(syncBar);document.querySelectorAll('.actbar').forEach(b=>ro.observe(b))}}catch(x){}
 function fitNames(){try{document.querySelectorAll('.nameb h3,.th .nm').forEach(function(e){e.style.fontSize='';var fs=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&fs>6&&n++<12){fs-=.5;e.style.fontSize=fs+'px'}})}catch(x){}}
-function battle(){if(phase!=='roles')return;const r=compute();result={x:r.x,y:r.y,xs:r.xs,ys:r.ys,cb:1};phase='cinematic';persist();render();runBattle()}
+function battle(){if(isTactical){startTactical();return}if(phase!=='roles')return;const r=compute();result={x:r.x,y:r.y,xs:r.xs,ys:r.ys,cb:1};phase='cinematic';persist();render();runBattle()}
 
 /* ================= Arene degli scenari (solo grafica: nessun effetto sul motore) ================= */
 const SCNFX={asgard:{c1:'#f3c46a',c2:'#b73d51',n:14},wakanda:{c1:'#d69ba5',c2:'#ffd36b',n:0},quantum:{c1:'#cda653',c2:'#d37b8a',n:14},battleworld:{c1:'#ff8a2a',c2:'#c4342c',n:14}};
@@ -616,16 +1567,16 @@ function sceneSvg(k,vb){const u='s'+(++UID),H=330;let o='',d='';
  }
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb||'0 0 360 640'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>${d}</defs>${o}</svg>`}
 const r1=x=>(x<0?-1:1)*Math.floor(Math.abs(x)*10+.5+1e-6)/10,FAVTH=.25,WN=()=>D.scenarios.battleworld;
-const valN=c=>STATS.reduce((s,k,i)=>s+c.stats[k]*WN()[i],0),dlt=c=>val(c)-valN(c);
+const valN=c=>G.val(c,WN()),dlt=c=>val(c)-valN(c);
 const favs=k=>D.scenarios[k].map((w,i)=>w>=FAVTH?i:-1).filter(i=>i>=0);
 const sg=d=>d>0?'+':d<0?'−':'±';
 function banner(k){const w=D.scenarios[k],f=favs(k),b=el('div','','scnban');b.dataset.s=k;const bg=el('div','','bg');bg.innerHTML=sceneSvg(k,'0 215 360 160');b.append(bg);
  const row=el('div','','r1'),nm=el('div','','nm cmic');nm.append(el('small','Scenario'),el('b',SCN[k]));row.append(nm);const ch=el('div','','chips');
  if(f.length)f.forEach(i=>{const c=el('span','','chip');c.append(document.createTextNode(SN[i]+' '),el('b',Math.round(w[i]*100)+'%'));ch.append(c)});else{const c=el('span','','chip eq');c.append(document.createTextNode('Tutte '),el('b','20%'));ch.append(c)}
  row.append(ch);
- const tx=f.length?'Pesano di più '+f.map(i=>SN[i]).join(', ').replace(/, ([^,]*)$/,' e $1')+': il valore carta è la somma delle statistiche per il loro peso.':'Ogni statistica pesa uguale: conta la media. Riferimento per i confronti \u25b2\u25bc.';
- b.append(row,el('p',tx,'ex'));if(f.length)b.append(el('p','▲▼ sulle carte: differenza di valore rispetto a Battleworld.','lg'));
- b.setAttribute('role','note');b.setAttribute('aria-label','Scenario '+SCN[k]+'. '+tx);return b}
+ const tx=rules===3?'Indice potenza fisso sulla carta. Efficacia = 75% potenza + 25% caratteristiche ponderate dallo scenario. Le fasce di costo sono simmetriche.':f.length?'Pesano di più '+f.map(i=>SN[i]).join(', ').replace(/, ([^,]*)$/,' e $1')+': il valore carta è la somma delle statistiche per il loro peso.':'Ogni statistica pesa uguale: conta la media. Riferimento per i confronti \u25b2\u25bc.';
+ b.append(row,el('p',tx,'ex'));if(f.length)b.append(el('p','▲▼ sulle carte: differenza di efficacia rispetto a Battleworld.','lg'));
+ if(isTactical&&rules>=2){b.append(el('p',TG.scenarios[k].name+' · '+TG.scenarios[k].desc,'lg'))}b.setAttribute('role','note');b.setAttribute('aria-label','Scenario '+SCN[k]+'. '+tx+(isTactical&&rules>=2?' '+TG.scenarios[k].desc:''));return b}
 function buildArena(){const k=scenario,ar=$('arena');ar.dataset.s=k;$('scene').innerHTML=sceneSvg(k);const fx=$('fxl');fx.replaceChildren();if(!reduce())for(let i=0;i<SCNFX[k].n;i++){const u=el('u');u.style.cssText=`--i:${i};--x:${(i*37+srnd(i)*20)%100}%;--d:${3+(i%5)*.9}s;--s:${2+(i%3)}px`;fx.append(u)}
  $('spot').className='spot';$('amb').className='amb'}
 function impactFx(winL){const sp=$('spot');sp.className='spot on '+(winL?'l':'r');if(reduce())return;const a=$('amb');a.classList.remove('go');void a.offsetWidth;a.classList.add('go')}
@@ -646,9 +1597,14 @@ function recruit(){if(recruiting||phase!=='draft'||!sel||ORDER[turn]!=='A')retur
 $('new').onclick=()=>{if(phase==='draft'||phase==='roles'){ask('Iniziare una nuova partita? Quella in corso andrà persa.',()=>{clearSave();newGame()})}else{clearSave();newGame()}};
 $('quit').onclick=()=>{if(phase==='done'){clearTimer();clearSave();phase='idle';render();return}ask('Abbandonare la partita? I progressi andranno persi.',()=>{clearTimer();clearSave();phase='idle';render()})};
 $('scenario').onchange=render;
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tva-arcade-nav a');if(a&&(phase==='draft'||phase==='roles'||phase==='cinematic')){e.preventDefault();ask('Uscire dalla partita? Il Draft in corso resta salvato su questo dispositivo e potrai riprenderlo.',()=>{location.href=a.href})}},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tva-arcade-nav a');if(a&&(phase==='draft'||phase==='roles'||phase==='cinematic'||phase==='tactical')){e.preventDefault();ask('Uscire dalla partita? Il Draft in corso resta salvato su questo dispositivo e potrai riprenderlo.',()=>{location.href=a.href})}},true);
 warm(D.roster.map(c=>c.identity_card?'../'+c.identity_card:null));
 $('go').onclick=battle;$('auto').onclick=()=>{assign=bestAssign(A).map;persist();rsel=null;render()};
 $('recruit').onclick=recruit;
+$('mode-classic').setAttribute('aria-pressed',String(!isTactical));$('mode-tactical').setAttribute('aria-pressed',String(isTactical));
+$('mode-desc').textContent=isTactical?'Cinque duelli a scelta libera, abilità individuali e regole speciali per scenario. Vince chi conquista più duelli; punti totali allo spareggio. Salvataggio separato.':'Nuovo Power System: draft a fasce equivalenti, ruoli e battaglia automatica. Vince il punteggio totale.';
+$('mode-classic').onclick=()=>{if(isTactical)switchMode()};$('mode-tactical').onclick=()=>{if(!isTactical)switchMode()};
+if(isTactical){$('role-lead').textContent='Assegna cinque ruoli distinti (+8% della statistica del ruolo ponderata). Potrai scegliere liberamente l’ordine dei tuoi combattenti nei duelli. I ruoli CPU restano nascosti.';$('rolesp').querySelector('.cdet p').textContent='Difensore batte Avanguardia · Avanguardia batte Specialista · Specialista batte Stratega · Stratega batte Ricognitore · Ricognitore batte Difensore. +5% a chi ha il vantaggio. I ruoli CPU restano nascosti.';}
+document.addEventListener('DOMContentLoaded',()=>{const nav=$('tva-arcade-nav');if(!nav)return;const b=el('button',isTactical?'Classica ↗':'Tattica ↗');b.id='tg-switch';b.type='button';b.setAttribute('aria-label',isTactical?'Passa alla modalità Classica':'Passa alla modalità Tattica');b.onclick=switchMode;nav.append(b)});
 if(restore()){if(phase==='cinematic')phase='roles'}else phase='idle';render();
 </script></body></html>

@@ -1,0 +1,412 @@
+/* TVA Secret Wars Draft — Scontro tattico (regole 4.0-tattico) — PROTOTIPO G1.6
+ * Motore PURO (nessun DOM, nessuna casualità nella risoluzione): stesso stato + stesse scelte = stesso esito.
+ * Funziona in Node (module.exports) e nel browser (window.TvaCombat). Stato = JSON clonabile.
+ * Le statistiche dei combattenti sono QUELLE DI G1.5 (non modificate): qui si derivano solo valori di duello. */
+(function (root) {
+'use strict';
+const RULES = '4.0-tattico', MAXR = 4, ENMAX = 5, CAP = 3;
+const ACT = ['assalto', 'guardia', 'schivata', 'recupero', 'speciale'];
+const AN = { assalto: 'Assalto', guardia: 'Guardia', schivata: 'Schivata', recupero: 'Recupero', speciale: 'Speciale' };
+const ST = {
+  stordito:   { n: 'Stordito',   d: 'Assalto −30%, Schivata sempre fallita' },
+  esposto:    { n: 'Esposto',    d: 'danni subiti +25%' },
+  rallentato: { n: 'Rallentato', d: 'velocità −25' },
+  sigillato:  { n: 'Sigillato',  d: 'non può usare lo Speciale' },
+  furia:      { n: 'Furia',      d: 'danni inflitti +25%' }
+};
+/* Costo di reclutamento per classe G1.5 (bilanciamento = reclutamento + composizione, non nerf delle statistiche) */
+const COST = { D: 1, C: 2, B: 3, A: 4, S: 6, 'S+': 8 };
+const BUDGET = 13;
+/* Aggiustamento di reclutamento (leva di bilanciamento: costo, non statistiche) */
+const COSTADJ = { 'doctor-strange': -1, 'knull': -1 };
+const costOf = (r) => COST[r.cls] + (COSTADJ[r.id] || 0);
+
+/* ---------- Scenari con conseguenze strategiche ---------- */
+const SCN = {
+  asgard:      { n: 'Forgia di Asgard',  d: 'Fisico +10%, Magia +10%, Tuono +20%. Il Recupero cura il 30% in meno.', tag: { fisico: 1.1, magia: 1.1, tuono: 1.2 }, rec: 0.7 },
+  wakanda:     { n: 'Wakanda',           d: 'Tecnologia e Magnetismo +15%, Cosmico e Abisso −15%. Gli Scudi valgono +30%.', tag: { tecnologia: 1.15, magnetismo: 1.15, cosmico: 0.85, abisso: 0.85 }, sh: 1.3 },
+  quantum:     { n: 'Regno Quantico',    d: 'Tempo instabile: +1 Energia a round per tutti, Recupero dimezzato, Schivata +10.', en: 1, rec: 0.5, dodge: 10 },
+  battleworld: { n: 'Battleworld',       d: 'Dal round 2 i frammenti infliggono il 4% dei PV massimi a ognuno (ignora gli Scudi).', haz: 0.04 }
+};
+
+/* ---------- Kit individuali dei 12 combattenti rappresentativi ----------
+ * p = passiva · s = speciale (cost, uses per match, dmg×Assalto, tag, evit, pierce, self/foe ops) · c = contromossa (1×/duello salvo 'match')
+ * m = moltiplicatori di tag (<1 resistenza, >1 vulnerabilità) · atk = tag dell'Assalto · spdMod = modificatore di velocità solo di duello */
+const KIT = {
+  'spider-man-peter-parker': { atk: 'fisico', m: { fisico: 1.0, tuono: 1.0 }, vul: { fisico: 1.12 }, spdMod: 0,
+    p: ['senso', 'Senso di ragno', 'Il primo Assalto subìto in ogni duello viene evitato del tutto.'],
+    s: { n: 'Ragnatela d’intralcio', cost: 1, uses: 2, dmg: 0.5, tag: 'fisico', evit: true, foe: [['st', 'rallentato', 2]], d: 'Danno ridotto; Rallenta il bersaglio per 2 round.' },
+    c: ['ragno', 'Acrobata', 'Se evita un Assalto con la Schivata, il contrattacco ignora la Guardia.'], tags: ['agile'] },
+  'hulk': { atk: 'fisico', res: { fisico: 0.8 }, vul: { magia: 1.25 }, spdMod: 0,
+    p: ['furia', 'Furia crescente', 'Più PV perde, più colpisce forte: fino a +40% ai danni.'],
+    s: { n: 'Sfondamento', cost: 2, uses: 1, dmg: 1.3, tag: 'fisico', evit: false, pierce: 0.6, foe: [['st', 'stordito', 1]], d: 'Colpo non schivabile che ignora il 60% della Guardia e Stordisce.'},
+    c: ['muro', 'Muro di rabbia', 'La prima volta che subisce uno Speciale, si infuria (+25% danni per 2 round).'], tags: ['forza'] },
+  'iron-man': { atk: 'tecnologia', res: {}, vul: { magia: 1.1 }, spdMod: 0,
+    p: ['adatta', 'Armatura adattiva', 'Dopo il primo colpo di un certo tipo in un duello, ne subisce il 20% in meno.'],
+    s: { n: 'Raggio repulsore', cost: 2, uses: 2, dmg: 1.1, tag: 'tecnologia', evit: false, foe: [['st', 'esposto', 2]], d: 'Raggio non schivabile: il bersaglio resta Esposto per 2 round.' },
+    c: ['scan', 'Scansione tattica', 'La prima volta che il nemico usa uno Speciale, Iron Man ottiene uno Scudo.'], tags: ['tecnologia'] },
+  'thor': { atk: 'tuono', res: { fisico: 0.85 }, vul: { magia: 1.1 }, spdMod: 0,
+    p: ['tuono', 'Tuono di Asgard', 'Il secondo Assalto consecutivo infligge +20%.'],
+    s: { n: 'Mjolnir scatenato', cost: 3, uses: 1, dmg: 1.6, tag: 'tuono', evit: false, foe: [['st', 'stordito', 1]], d: 'Fulmine non schivabile: danno altissimo e Stordimento.' },
+    c: ['mjolnir', 'Martello di ritorno', 'Se il nemico evita un suo Assalto, il martello colpisce comunque al 40%.'], tags: ['asgard'] },
+  'captain-america': { atk: 'fisico', res: { fisico: 0.9 }, vul: { cosmico: 1.2 }, spdMod: 0,
+    p: ['comando', 'Comando sul campo', 'La Guardia è più efficace e dà +1 Energia in più.'],
+    s: { n: 'Scudo lanciato', cost: 2, uses: 2, dmg: 0.8, tag: 'fisico', evit: false, foe: [['sh0']], self: [['shield', 14]], d: 'Spezza lo Scudo avversario e ne crea uno per sé.' },
+    c: ['parata', 'Parata di scudo', 'Se para un Assalto con la Guardia, restituisce il 30% del danno (1×/duello).'], tags: ['leader'] },
+  'doctor-doom': { atk: 'tecnologia', res: { tecnologia: 0.85, magia: 0.9 }, vul: {}, spdMod: 0,
+    p: ['piano', 'Piano di riserva', 'Scendendo sotto il 40% dei PV ottiene uno Scudo e si libera dagli stati (1×/duello).'],
+    s: { n: 'Latveria scatenata', cost: 3, uses: 1, dmg: 1.0, tag: 'magia', evit: false, foe: [['st', 'sigillato', 2], ['st', 'esposto', 2]], d: 'Sigilla e Espone il bersaglio per 2 round.' },
+    c: ['contro', 'Contromisura', 'La prima volta che il nemico usa uno Speciale, quello viene Sigillato e Doom guadagna 1 Energia.'], tags: ['tecnologia', 'magia'] },
+  'magneto': { atk: 'magnetismo', res: { tecnologia: 0.75, magnetismo: 0.75 }, vul: { tuono: 1.0 }, mind: 1.25, spdMod: 0,
+    p: ['campo', 'Campo magnetico', 'Resiste a tecnologia e magnetismo; la Guardia crea uno Scudo maggiore.'],
+    s: { n: 'Tempesta magnetica', cost: 2, uses: 2, dmg: 1.0, tag: 'magnetismo', evit: false, pierce: 0.3, foe: [['st', 'rallentato', 2]], d: 'Ignora il 30% della Guardia e Rallenta il bersaglio.' },
+    c: ['piega', 'Piega il metallo', 'Contro la Guardia nemica il suo Assalto ignora il 40% della protezione.'], tags: ['magnetismo'] },
+  'doctor-strange': { atk: 'magia', res: { magia: 0.7 }, vul: { fisico: 1.2 }, spdMod: 0,
+    p: ['tempo', 'Manipolazione temporale', 'Una volta per duello, un colpo oltre il 20% dei PV massimi viene dimezzato.'],
+    s: { n: 'Occhio di Agamotto', cost: 2, uses: 1, dmg: 0.7, tag: 'magia', evit: false, foe: [['st', 'sigillato', 2], ['st', 'esposto', 2]], self: [['en', 1]], d: 'Colpo arcano non schivabile; Sigilla ed Espone il bersaglio per 2 round; +1 Energia.' },
+    c: ['mistico', 'Scudo mistico', 'Il primo Speciale nemico del duello infligge metà del danno.'], tags: ['magia'] },
+  'thanos': { atk: 'cosmico', res: { fisico: 0.85, magia: 0.9 }, vul: {}, spdMod: 0,
+    p: ['titano', 'Volontà del Titano', '+15% ai danni contro chi ha meno del 50% dei PV.'],
+    s: { n: 'Lo Schiocco', cost: 3, uses: 1, dmg: 1.0, tag: 'cosmico', evit: false, exec: 0.35, d: 'Non schivabile. Se il bersaglio ha meno del 35% dei PV: Esecuzione (danno ×2,2, ignora ogni difesa).' },
+    c: ['fato', 'Il fato è inevitabile', 'Una volta per partita sopravvive a un colpo letale con 1 PV.'], cMatch: true, tags: ['cosmico'] },
+  'knull': { atk: 'abisso', res: { fisico: 0.85, magia: 0.9 }, vul: { tuono: 1.3 }, spdMod: 0,
+    p: ['simbionte', 'Dominio dei simbionti', 'Recupera il 25% del danno inflitto come PV.'],
+    s: { n: 'Abisso', cost: 3, uses: 1, dmg: 1.2, tag: 'abisso', evit: false, foe: [['st', 'sigillato', 2], ['st', 'rallentato', 2], ['en', -2]], d: 'Sigilla, Rallenta e prosciuga 2 Energia.' },
+    c: ['ombra', 'Oscurità primordiale', 'La prima Schivata tentata contro di lui in ogni duello fallisce.'], tags: ['abisso'] },
+  'galactus': { atk: 'cosmico', res: { fisico: 0.8, cosmico: 0.8 }, vul: { tecnologia: 1.1 }, spdMod: -26,
+    p: ['fame', 'Fame cosmica', 'Mole immensa: è lento (−26 velocità). Guadagna +1 Energia nei round pari.'],
+    s: { n: 'Banchetto', cost: 2, uses: 1, dmg: 0.8, tag: 'cosmico', evit: false, drain: 1.0, d: 'Non schivabile: si cura del 100% del danno inflitto.' },
+    c: ['divora', 'Divoratore', 'La prima volta che il nemico usa uno Speciale, Galactus guadagna 1 Energia e cura il 5% dei PV.'], tags: ['cosmico'] },
+  'deadpool': { atk: 'fisico', res: { fisico: 0.9 }, vul: { cosmico: 1.15 }, spdMod: 0,
+    p: ['rigen', 'Rigenerazione', 'Recupera il 4% dei PV massimi a inizio round (non se Esposto).'],
+    s: { n: 'Colpo di scena', cost: 1, uses: 3, dmg: 0.6, tag: 'fisico', evit: true, foe: [['en', -1]], self: [['cleanse']], d: 'Danno ridotto, ti libera dagli stati e ruba 1 Energia.' },
+    c: ['quarta', 'Quarta parete', 'Il primo Speciale nemico del duello non applica alcuno stato.'], tags: ['caos'] }
+};
+
+/* ---------- Sinergie narrative e tattiche ---------- */
+const SYN = [
+  { ids: ['thor', 'hulk'],                     n: 'Ragnarok',            d: 'Compagni di battaglia: +1 Energia iniziale a entrambi.', en: 1 },
+  { ids: ['iron-man', 'spider-man-peter-parker'], n: 'Mentore e allievo', d: 'Armatura nanotecnologica: Scudo iniziale 12 a entrambi.', shield: 12 },
+  { ids: ['captain-america', 'iron-man'],     n: 'Avengers uniti',      d: 'Fronte comune: danni +5% a entrambi.', atk: 1.05 },
+  { ids: ['doctor-strange', 'thor'],          n: 'Mistica e tuono',     d: 'Protezione arcana: resistenza alla Magia −10% danni.', m: { magia: 0.9 } },
+  { ids: ['doctor-doom', 'magneto'],          n: 'Sovrani del metallo', d: 'Corazze e campi: Tecnologia e Magnetismo −12% danni subiti.', m: { tecnologia: 0.88, magnetismo: 0.88 } },
+  { ids: ['thanos', 'galactus'],              n: 'Appetito cosmico',    d: 'Entità affamate: +1 Energia iniziale a entrambi.', en: 1 },
+  { ids: ['deadpool', 'spider-man-peter-parker'], n: 'Chiacchiere in squadra', d: 'Marvel Team-Up: velocità +5 a entrambi.', spd: 5 }
+];
+const ROLE_ST = { avanguardia: 'power', stratega: 'intelligence', ricognitore: 'speed', difensore: 'durability', specialista: 'versatility' };
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const r1 = (x) => Math.round(x);
+
+/* ---------- Costruzione di un combattente (da record roster G1.5 + kit) ---------- */
+function makeFighter(rec, extra) {
+  const k = KIT[rec.id]; if (!k) throw new Error('kit mancante: ' + rec.id);
+  const s = rec.stats, ex = extra || {};
+  const pvMax = r1(60 + 0.5 * s.durability + 0.4 * s.power);
+  const gm = clamp(0.52 - s.durability / 450, 0.25, 0.5);
+  const f = {
+    id: rec.id, name: rec.name, cls: rec.cls, power: rec.power, ideal: rec.ideal, group: rec.group, st0: s,
+    pvMax, pv: pvMax, A: 12 + 0.38 * s.power, spd: s.speed + (k.spdMod || 0), gm, heal: r1(pvMax * (0.09 + s.versatility / 1500)),
+    en: 1 + (s.intelligence >= 90 ? 1 : 0), shield: 0, shLife: 0, st: {}, atk: k.atk, tags: k.tags || [],
+    m: Object.assign({}, k.res || {}), vul: Object.assign({}, k.vul || {}),
+    uses: k.s.uses, fl: {}, mfl: {}, bonus: { atk: 1, spd: 0 }, ex: ex
+  };
+  f.sp = { n: k.s.n, cost: k.s.cost, d: k.s.d }; f.pa = k.p; f.co = k.c;
+  return f;
+}
+/* ---------- Squadra, sinergie ---------- */
+function teamInfo(ids, recs) {
+  const members = ids.map((i) => recs[i]), syn = [];
+  for (const sy of SYN) if (sy.ids.every((i) => ids.indexOf(i) >= 0)) syn.push(sy);
+  const roles = new Set(members.map((m) => m.ideal));
+  const comp = roles.size === members.length && members.length >= 3;
+  return { cost: members.reduce((a, m) => a + costOf(m), 0), syn, comp };
+}
+function applyTeamBonus(f, info, ids) {
+  for (const sy of info.syn) if (sy.ids.indexOf(f.id) >= 0) {
+    if (sy.en) f.en = Math.min(ENMAX, f.en + sy.en);
+    if (sy.shield) { f.shield += sy.shield; f.shLife = 1; }
+    if (sy.atk) f.bonus.atk *= sy.atk;
+    if (sy.spd) f.spd += sy.spd;
+    if (sy.m) for (const t in sy.m) f.m[t] = (f.m[t] || 1) * sy.m[t];
+  }
+  if (info.comp) f.en = Math.min(ENMAX, f.en + 1);
+}
+
+/* ---------- Partita a scalinata (ladder) ---------- */
+function newMatch(idsA, idsB, recs, scn) {
+  const mk = (ids) => { const info = teamInfo(ids, recs); return { ids: ids.slice(), info, fs: ids.map((i) => makeFighter(recs[i])), cur: 0 }; };
+  const M = { rules: RULES, scn, teams: [mk(idsA), mk(idsB)], duel: null, over: false, winner: -1, log: [], n: 0 };
+  return M;
+}
+function startDuel(M, ia, ib) {
+  const T = M.teams; if (ia != null) T[0].cur = ia; if (ib != null) T[1].cur = ib;
+  const F = [T[0].fs[T[0].cur], T[1].fs[T[1].cur]];
+  F.forEach((f, i) => { f.st = {}; f.fl = {}; f.shield = 0; f.shLife = 0; f.bonus = { atk: 1, spd: 0 }; f.m = Object.assign({}, KIT[f.id].res || {}); applyTeamBonus(f, T[i].info); });
+  M.n++; M.duel = { round: 1, done: false, res: null, hist: [[], []] };
+  return M.duel;
+}
+function alive(T) { return T.fs.map((f, i) => (f.pv > 0 && !f.out ? i : -1)).filter((i) => i >= 0); }
+function cur(M, s) { const T = M.teams[s]; return T.fs[T.cur]; }
+
+/* ---------- Azioni legali ---------- */
+function legal(M, s) {
+  const f = cur(M, s), out = ['assalto', 'guardia', 'schivata', 'recupero'];
+  if (f.uses > 0 && f.en >= f.sp.cost && !(f.st.sigillato > 0)) out.push('speciale');
+  return out;
+}
+
+function tagMult(M, def, tag) {
+  const sc = SCN[M.scn] || {}; let m = 1;
+  m *= (def.m[tag] || 1) * (def.vul[tag] || 1);
+  return m;
+}
+function effSpd(f) { return f.spd + (f.st.rallentato > 0 ? -25 : 0); }
+function effA(M, f, foe, kind) {
+  const sc = SCN[M.scn] || {}; let a = f.A * f.bonus.atk;
+  if (f.pa[0] === 'furia') a *= 1 + Math.min(0.4, 0.6 * (1 - f.pv / f.pvMax));
+  if (f.pa[0] === 'tuono' && f.fl.last === 'assalto') a *= 1.2;
+  if (f.pa[0] === 'titano' && foe.pv / foe.pvMax < 0.5) a *= 1.15;
+  if (f.st.furia > 0) a *= 1.25;
+  if (kind === 'assalto' && f.st.stordito > 0) a *= 0.7;
+  return a;
+}
+
+/* ---------- Risoluzione di un round (pura, senza casualità) ---------- */
+function resolve(M, actA, actB) {
+  const D = M.duel, sc = SCN[M.scn] || {}, ev = [], acts = [actA, actB];
+  const F = [cur(M, 0), cur(M, 1)];
+  const say = (s, t, text, o) => ev.push(Object.assign({ s, t, text }, o || {}));
+  /* inizio round */
+  F.forEach((f, i) => {
+    f.en = Math.min(ENMAX, f.en + 1 + (sc.en || 0));
+    if (f.pa[0] === 'fame' && D.round % 2 === 0) { f.en = Math.min(ENMAX, f.en + 1); say(i, 'en', f.name + ' si nutre: +1 Energia', { v: 1 }); }
+    if (f.pa[0] === 'rigen' && !(f.st.esposto > 0)) { const h = Math.min(f.pvMax - f.pv, r1(f.pvMax * 0.04)); if (h > 0) { f.pv += h; say(i, 'heal', f.name + ' si rigenera', { v: h }); } }
+    if (sc.haz && D.round >= 2) { const d = r1(f.pvMax * sc.haz); f.pv -= d; say(i, 'dmg', 'Frammenti di Battleworld', { v: d, fx: 'haz' }); }
+  });
+  if (F[0].pv <= 0 || F[1].pv <= 0) return finish(M, ev, acts);
+  /* costi */
+  F.forEach((f, i) => { if (acts[i] === 'speciale') { f.en -= f.sp.cost; f.uses--; } });
+  /* intenti offensivi */
+  const off = [null, null];
+  F.forEach((f, i) => {
+    const o = F[1 - i], k = KIT[f.id];
+    if (acts[i] === 'assalto') off[i] = { kind: 'assalto', dmg: effA(M, f, o, 'assalto'), tag: f.atk, evit: true, pierce: 0 };
+    if (acts[i] === 'speciale') {
+      const s = k.s, spec = { kind: 'speciale', dmg: s.dmg ? effA(M, f, o, 'speciale') * s.dmg : 0, tag: s.tag, evit: s.evit !== false, pierce: s.pierce || 0, s: s };
+      if (s.exec && o.pv / o.pvMax < s.exec) { spec.dmg *= 2.2; spec.pierce = 1; spec.exec = true; }
+      off[i] = spec;
+    }
+    if (off[i] && f.pa[0] === 'piega' && acts[1 - i] === 'guardia') off[i].pierce = Math.max(off[i].pierce, 0.4);
+    if (off[i] && f.co[0] === 'piega' && acts[1 - i] === 'guardia') off[i].pierce = Math.max(off[i].pierce, 0.4);
+  });
+  /* effetti propri della Guardia (anche se nessuno attacca) */
+  F.forEach((d, j) => { if (acts[j] === 'guardia') { const sh = r1((6 + d.st0.durability * 0.12 + (d.pa[0] === 'campo' ? 8 : 0)) * (sc.sh || 1)); d.shield += sh; d.shLife = 1; d.en = Math.min(ENMAX, d.en + 1 + (d.pa[0] === 'comando' ? 1 : 0)); say(j, 'shield', d.name + ' si copre', { v: sh, fx: 'guard' }); } });
+  /* difese e danno in arrivo */
+  const taken = [0, 0], landed = [false, false], dodged = [false, false], counter = [0, 0], healCancel = [false, false], guardBlock = [false, false];
+  F.forEach((d, j) => {
+    const i = 1 - j, a = F[i], o = off[i]; if (!o || o.dmg <= 0) return;
+    let dmg = o.dmg * tagMult(M, d, o.tag) * ((sc.tag && sc.tag[o.tag]) || 1);
+    if (o.kind === 'assalto' || o.kind === 'speciale') dmg *= 1;
+    if (d.st.esposto > 0) dmg *= 1.25;
+    const myAct = acts[j];
+    /* passiva: Senso di ragno */
+    if (d.pa[0] === 'senso' && o.kind === 'assalto' && !d.fl.senso) { d.fl.senso = 1; dodged[j] = true; say(j, 'miss', d.name + ': Senso di ragno! Evita il colpo', { fx: 'dodge' }); return; }
+    if (o.kind === 'speciale' && o.s.foe && o.s.foe.some((e) => e[0] === 'sh0')) d.shield = 0;
+    if (myAct === 'schivata' && o.evit) {
+      const need = effSpd(a), have = effSpd(d) + 10 + (sc.dodge || 0);
+      const shadow = a.co[0] === 'ombra' && !a.fl.ombra; if (shadow) a.fl.ombra = 1;
+      if (d.st.stordito > 0 || shadow || have < need) { dmg *= 0.8; say(j, 'note', d.name + ' non riesce a evitare il colpo', { fx: 'dodgefail' }); }
+      else {
+        say(j, 'miss', d.name + ' schiva il colpo', { fx: 'dodge' });
+        if (a.co[0] === 'mjolnir' && o.kind === 'assalto') { dmg *= 0.4; say(i, 'note', 'Il martello torna indietro e colpisce comunque', { fx: 'hit' }); }
+        else { dodged[j] = true; counter[j] = 0.3 * effA(M, d, a, 'assalto') * tagMult(M, a, d.atk) * ((sc.tag && sc.tag[d.atk]) || 1); return; }
+      }
+    }
+    const raw = dmg;
+    if (myAct === 'guardia') {
+      let gm = d.gm; if (d.pa[0] === 'comando') gm *= 0.8;
+      guardBlock[j] = true;
+      dmg *= 1 - (1 - gm) * (1 - o.pierce);
+      if (d.co[0] === 'parata' && !d.fl.parata && o.kind === 'assalto') { d.fl.parata = 1; counter[j] = 0.3 * raw; say(j, 'note', d.name + ': Parata di scudo!', { fx: 'parry' }); }
+    }
+    if (myAct === 'recupero') { dmg *= 1.4; healCancel[j] = true; }
+    /* passive/contromosse difensive */
+    if (d.pa[0] === 'adatta') { if (!d.fl['ad_' + o.tag]) { d.fl['ad_' + o.tag] = 1; d.fl.pendAd = (d.fl.pendAd || []).concat(o.tag); } else dmg *= 0.8; }
+    if (d.co[0] === 'mistico' && o.kind === 'speciale' && !d.fl.mistico) { d.fl.mistico = 1; dmg *= 0.5; say(j, 'note', d.name + ': Scudo mistico', { fx: 'ward' }); }
+    if (d.pa[0] === 'tempo' && !d.fl.tempo && dmg > 0.2 * d.pvMax) { d.fl.tempo = 1; dmg *= 0.5; say(j, 'note', d.name + ': riavvolge il tempo (danno dimezzato)', { fx: 'time' }); }
+    if (d.shield > 0) { const ab = Math.min(d.shield, dmg); d.shield -= ab; dmg -= ab; if (ab > 0) say(j, 'absorb', 'Lo Scudo assorbe', { v: r1(ab), fx: 'absorb' }); }
+    taken[j] = dmg; landed[i] = dmg > 0;
+  });
+  /* controffensive (contrattacchi) */
+  F.forEach((f, i) => { if (counter[i] > 0) { const o = F[1 - i]; let c = counter[i]; if (o.shield > 0 && F[i].co[0] !== 'ragno') { const ab = Math.min(o.shield, c); o.shield -= ab; c -= ab; } taken[1 - i] += c; landed[i] = landed[i] || c > 0; } });
+  /* applica danni */
+  const dealt = [0, 0];
+  for (let j = 0; j < 2; j++) {
+    const d = F[j], x = r1(taken[j]); if (x <= 0) continue;
+    let hit = x;
+    if (d.pv - hit <= 0 && d.co[0] === 'fato' && !d.mfl.fato) { d.mfl.fato = 1; hit = d.pv - 1; say(j, 'note', d.name + ': il fato è inevitabile — resta in piedi', { fx: 'fate' }); }
+    d.pv -= hit; dealt[1 - j] = hit;
+    say(j, 'dmg', d.name + ' subisce', { v: hit, fx: off[1 - j] && off[1 - j].kind === 'speciale' ? 'special' : 'hit', tag: off[1 - j] && off[1 - j].tag });
+    if (d.pa[0] === 'furia' || true) { /* hook reattivi */ }
+  }
+  /* effetti degli Speciali (stati) e passive di risorsa */
+  F.forEach((f, i) => {
+    const o = F[1 - i], op = off[i];
+    if (acts[i] === 'speciale') {
+      const s = KIT[f.id].s; say(i, 'special', f.name + ' usa ' + s.n, { fx: 'cast', tag: s.tag });
+      const landedOk = !(s.dmg > 0) || (taken[1 - i] > 0 || (dealt[i] > 0));
+      const noStatus = o.co[0] === 'quarta' && !o.fl.quarta && (o.fl.quarta = 1);
+      if (s.foe && landedOk && !(noStatus)) for (const e of s.foe) applyOp(M, o, 1 - i, e, say);
+      else if (s.foe && noStatus) say(1 - i, 'note', o.name + ': Quarta parete — nessun effetto', { fx: 'ward' });
+      if (s.self) for (const e of s.self) applyOp(M, f, i, e, say);
+      if (s.drain && dealt[i] > 0) { const h = Math.min(f.pvMax - f.pv, r1(dealt[i] * s.drain)); if (h > 0) { f.pv += h; say(i, 'heal', f.name + ' divora', { v: h, fx: 'heal' }); } }
+      /* contromosse reattive allo Speciale nemico */
+      if (o.co[0] === 'contro' && !o.fl.contro) { o.fl.contro = 1; applyOp(M, f, i, ['st', 'sigillato', 1], say); o.en = Math.min(ENMAX, o.en + 1); say(1 - i, 'note', o.name + ': Contromisura', { fx: 'ward' }); }
+      if (o.co[0] === 'scan' && !o.fl.scan) { o.fl.scan = 1; o.shield += 12; o.shLife = 1; say(1 - i, 'shield', o.name + ': Scansione tattica', { v: 12, fx: 'guard' }); }
+      if (o.co[0] === 'muro' && !o.fl.muro && taken[1 - i] > 0) { o.fl.muro = 1; o.st.furia = 2; o.fl.newst = (o.fl.newst || []).concat('furia'); say(1 - i, 'status', o.name + ' si infuria', { fx: 'rage', st: 'furia' }); }
+      if (o.co[0] === 'divora' && !o.fl.divora) { o.fl.divora = 1; o.en = Math.min(ENMAX, o.en + 1); const h = Math.min(o.pvMax - o.pv, r1(o.pvMax * 0.05)); o.pv += h; say(1 - i, 'heal', o.name + ' divora l’energia', { v: h }); }
+    }
+    if (f.pa[0] === 'simbionte' && dealt[i] > 0) { const h = Math.min(f.pvMax - f.pv, r1(dealt[i] * 0.25)); if (h > 0) { f.pv += h; say(i, 'heal', f.name + ' si nutre del colpo', { v: h, fx: 'heal' }); } }
+    if (acts[i] === 'recupero') {
+      const base = f.heal * (sc.rec || 1);
+      if (!healCancel[i]) { const h = Math.min(f.pvMax - f.pv, r1(base)); if (h > 0) { f.pv += h; say(i, 'heal', f.name + ' recupera', { v: h, fx: 'heal' }); } f.en = Math.min(ENMAX, f.en + 2); say(i, 'en', f.name + ' si ricarica: +2 Energia', { v: 2 }); }
+      else { f.en = Math.min(ENMAX, f.en + 1); say(i, 'note', 'Recupero interrotto dal colpo', { fx: 'cancel' }); }
+    }
+    if (f.pa[0] === 'adatta' && f.fl.pendAd) { for (const t of f.fl.pendAd) { f.m[t] = (f.m[t] || 1) * 0.8; } f.fl.pendAd = null; }
+    if (f.pa[0] === 'piano' && !f.fl.piano && f.pv > 0 && f.pv / f.pvMax < 0.4) { f.fl.piano = 1; f.shield += 25; f.shLife = 2; f.st = {}; say(i, 'shield', f.name + ': Piano di riserva', { v: 25, fx: 'guard' }); }
+    f.fl.last = acts[i];
+  });
+  return finish(M, ev, acts);
+}
+function applyOp(M, t, s, e, say) {
+  const k = e[0];
+  if (k === 'st') { t.st[e[1]] = Math.max(t.st[e[1]] || 0, e[2]); t.fl.newst = (t.fl.newst || []).concat(e[1]); say(s, 'status', t.name + ': ' + ST[e[1]].n, { st: e[1], fx: 'status' }); }
+  else if (k === 'en') { t.en = clamp(t.en + e[1], 0, ENMAX); say(s, 'en', t.name + (e[1] > 0 ? ' +' : ' ') + e[1] + ' Energia', { v: e[1] }); }
+  else if (k === 'shield') { t.shield += r1(e[1] * ((SCN[M.scn] || {}).sh || 1)); t.shLife = 1; say(s, 'shield', t.name + ' si protegge', { v: e[1], fx: 'guard' }); }
+  else if (k === 'sh0') { if (t.shield > 0) { say(s, 'note', 'Scudo spezzato', { fx: 'break' }); } t.shield = 0; }
+  else if (k === 'cleanse') { t.st = {}; say(s, 'note', t.name + ' si libera dagli stati', { fx: 'cleanse' }); }
+}
+function finish(M, ev, acts) {
+  const D = M.duel, F = [cur(M, 0), cur(M, 1)];
+  /* fine round: stati e scudi */
+  F.forEach((f) => {
+    for (const k in f.st) { if (f.fl.newst && f.fl.newst.indexOf(k) >= 0) continue; f.st[k]--; if (f.st[k] <= 0) delete f.st[k]; }
+    f.fl.newst = null;
+    if (f.shield > 0) { f.shLife--; if (f.shLife <= 0) f.shield = 0; }
+  });
+  D.hist[0].push(acts[0]); D.hist[1].push(acts[1]);
+  const ko = F.map((f) => f.pv <= 0);
+  let end = ko[0] || ko[1] || D.round >= MAXR, res = null;
+  if (end) {
+    let w = -1;
+    if (ko[0] && ko[1]) w = -1; else if (ko[0]) w = 1; else if (ko[1]) w = 0; else w = F[0].pv === F[1].pv ? (F[0].pvMax >= F[1].pvMax ? 0 : 1) : (F[0].pv > F[1].pv ? 0 : 1);
+    res = { winner: w, ko: ko[0] || ko[1], round: D.round }; D.done = true; D.res = res;
+    F.forEach((f, i) => { if (w !== i) { f.out = true; f.pv = Math.min(f.pv, 0); } });
+    ev.push({ s: w, t: 'end', text: w < 0 ? 'Scambio fatale: entrambi fuori' : F[w].name + ' vince il duello' });
+    const T = M.teams; if (T.some((t) => alive(t).length === 0)) { M.over = true; const a0 = alive(T[0]).length, a1 = alive(T[1]).length; M.winner = a0 === 0 && a1 === 0 ? -1 : a0 === 0 ? 1 : 0; }
+    else if (w >= 0) { const W = F[w]; const miss = W.pvMax - W.pv; W.pv += r1(miss * 0.2); }
+  } else D.round++;
+  return { events: ev, done: D.done, res };
+}
+/* dopo un duello concluso: prossimi combattenti (chi è fuori viene sostituito dal successivo vivo) */
+function nextIdx(M, s) { const T = M.teams[s], f = T.fs[T.cur]; if (f.pv > 0 && !f.out) return T.cur; const a = alive(T); return a.length ? a[0] : -1; }
+function advance(M) { if (M.over) return false; startDuel(M, nextIdx(M, 0), nextIdx(M, 1)); return true; }
+
+/* ---------- Valutazione statica e CPU ---------- */
+function evalSide(M, s) {
+  const me = cur(M, s), fo = cur(M, 1 - s);
+  let v = 100 * (Math.max(0, me.pv) / me.pvMax - Math.max(0, fo.pv) / fo.pvMax);
+  v += 3 * (me.en - fo.en) + 0.04 * (me.shield - fo.shield);
+  v += (me.uses > 0 ? 4 : 0) - (fo.uses > 0 ? 4 : 0);
+  const bad = (f) => (f.st.stordito ? 10 : 0) + (f.st.esposto ? 9 : 0) + (f.st.rallentato ? 5 : 0) + (f.st.sigillato ? 7 : 0) - (f.st.furia ? 7 : 0);
+  v -= bad(me) - bad(fo);
+  if (me.pv <= 0) v -= 1000; if (fo.pv <= 0) v += 1000;
+  return v;
+}
+function sim(M, a, b) { const C = clone(M); const r = resolve(C, a, b); return { M: C, r }; }
+function payoff(M, s, depth) {
+  const mine = legal(M, s), theirs = legal(M, 1 - s), P = [];
+  for (const a of mine) {
+    const row = [];
+    for (const b of theirs) {
+      const { M: C, r } = sim(M, s === 0 ? a : b, s === 0 ? b : a);
+      let v = evalSide(C, s);
+      if (depth > 1 && !r.done && C.duel) { const sub = payoff(C, s, depth - 1); v = 0.55 * v + 0.45 * maximin(sub.P); }
+      row.push(v);
+    }
+    P.push(row);
+  }
+  return { mine, theirs, P };
+}
+function maximin(P) { return Math.max.apply(null, P.map((r) => Math.min.apply(null, r))); }
+/* equilibrio approssimato (gioco a somma zero) con gioco fittizio */
+function nash(P, it) {
+  const n = P.length, m = P[0].length, cr = new Array(n).fill(0), cc = new Array(m).fill(0);
+  let rr = 0, cc0 = 0; const R = new Array(n).fill(0), C = new Array(m).fill(0);
+  for (let t = 0; t < it; t++) {
+    let bi = 0, bv = -1e9; for (let i = 0; i < n; i++) { let v = 0; for (let j = 0; j < m; j++) v += P[i][j] * C[j]; if (v > bv) { bv = v; bi = i; } }
+    let bj = 0, wv = 1e9; for (let j = 0; j < m; j++) { let v = 0; for (let i = 0; i < n; i++) v += P[i][j] * R[i]; if (v < wv) { wv = v; bj = j; } }
+    R[bi]++; C[bj]++;
+  }
+  const sr = R.reduce((a, b) => a + b, 0), sc2 = C.reduce((a, b) => a + b, 0);
+  return { x: R.map((v) => v / sr), y: C.map((v) => v / sc2) };
+}
+function rng(seed) { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
+/* mem: { hist: [azioni dell'avversario in questo duello], rnd } */
+function cpuAction(M, s, level, rnd) {
+  const mine = legal(M, s); rnd = rnd || Math.random;
+  if (level === 'recluta') {
+    const f = cur(M, s);
+    if (mine.indexOf('speciale') >= 0 && rnd() < 0.4) return 'speciale';
+    if (f.pv / f.pvMax < 0.3 && rnd() < 0.5) return 'recupero';
+    const w = { assalto: 5, guardia: 2, schivata: 2, recupero: 1, speciale: 0 }; const pool = mine.filter((a) => a !== 'speciale');
+    let t = pool.reduce((a, k) => a + w[k], 0), x = rnd() * t; for (const k of pool) { x -= w[k]; if (x <= 0) return k; } return 'assalto';
+  }
+  const pf = payoff(M, s, level === 'maestro' ? 2 : 1);
+  const hist = M.duel.hist[1 - s], prior = pf.theirs.map((a) => 1 + hist.filter((h) => h === a).length * 1.5);
+  const ps = prior.reduce((a, b) => a + b, 0), model = prior.map((p) => p / ps);
+  let w;
+  if (level === 'maestro') { const eq = nash(pf.P, 300); w = model.map((p, j) => 0.5 * p + 0.5 * eq.y[j]); } else w = model;
+  let best = 0, bv = -1e9;
+  pf.P.forEach((row, i) => { let v = 0; for (let j = 0; j < row.length; j++) v += row[j] * w[j]; if (level === 'maestro') v += 0.0; if (v > bv) { bv = v; best = i; } });
+  return pf.mine[best];
+}
+/* ordine di schieramento: simula scalinate con CPU 'stratega' e sceglie l'ordine con la media migliore (maximin sugli ordini avversari) */
+const PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+function playMatch(M, la, lb, rnd) {
+  let guard = 0; while (!M.over && guard++ < 12) {
+    advance(M); const D = M.duel;
+    while (!D.done) { const a = cpuAction(M, 0, la, rnd), b = cpuAction(M, 1, lb, rnd); resolve(M, a, b); }
+  }
+  return M.winner;
+}
+function cpuOrder(ids, oppIds, recs, scn, level, rnd) {
+  if (level === 'recluta') return ids.map((x, i) => i).sort(() => rnd() - 0.5);
+  let best = null, bv = -1e9;
+  for (const pa of PERMS) {
+    let worst = 1e9;
+    for (const pb of PERMS) {
+      const M = newMatch(pa.map((i) => ids[i]), pb.map((i) => oppIds[i]), recs, scn);
+      const w = playMatch(M, 'stratega', 'stratega', rnd);
+      const rem = (T) => T.fs.reduce((a, f) => a + (f.out ? 0 : Math.max(0, f.pv) / f.pvMax), 0);
+      const v = (w === 0 ? 10 : w === 1 ? -10 : 0) + rem(M.teams[0]) - rem(M.teams[1]);
+      if (v < worst) worst = v;
+    }
+    if (worst > bv) { bv = worst; best = pa; }
+  }
+  return best;
+}
+function legalTeams(pool, recs, budget) {
+  const out = [], n = pool.length;
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) {
+    const ids = [pool[a], pool[b], pool[c]], cost = ids.reduce((x, i) => x + costOf(recs[i]), 0);
+    if (cost <= (budget || BUDGET)) out.push(ids);
+  }
+  return out;
+}
+/* l'API pubblica */
+const API = { RULES, MAXR, ENMAX, ACT, AN, ST, COST, COSTADJ, costOf, BUDGET, SCN, KIT, SYN, makeFighter, teamInfo, newMatch, startDuel, advance, legal, resolve, cpuAction, cpuOrder, legalTeams, playMatch, evalSide, payoff, nash, rng, clone, cur, alive, PERMS, CAP };
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.TvaCombat = API;
+})(typeof window !== 'undefined' ? window : globalThis);

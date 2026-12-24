@@ -1,0 +1,44 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TVA Card System G1.6 — vista</title>
+<link rel="stylesheet" href="cards/tva-card.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Spectral:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101114;color:#f3ead7;font:14px/1.4 'Space Grotesk',system-ui,sans-serif;padding:12px max(12px,env(safe-area-inset-left))}
+h2{font:800 13px/1 'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ddbb82;margin:14px 0 8px}
+.row{display:grid;gap:12px}
+.cls{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cls figure{margin:0}.cls figcaption{font-size:12px;color:#cfc6b2;margin-top:6px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#191a1e;border:1px solid #3a3b42}
+.top b{font-weight:800}.pips{display:flex;gap:4px}.pips i{width:20px;height:6px;border-radius:3px;background:#2d2f36}.pips i.on{background:#ddbb82}
+.hero{display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:12px;align-items:start}
+.hero p{margin:0 0 6px;color:#ddd5c2}
+.offers{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tray{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tray .slot{aspect-ratio:5/7;border-radius:8px;border:1px dashed #4a4d55;display:grid;place-items:center;color:#6c6e75;font-size:11px}
+.btn{display:block;width:100%;min-height:48px;border-radius:14px;border:0;font:800 16px 'Space Grotesk',sans-serif;background:linear-gradient(180deg,#ecd2a2,#ddbb82);color:#15100a;margin-top:10px}
+.arena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.vs{font:800 20px Spectral,serif;color:#a8324a}
+.tug{margin:12px 0;height:10px;border-radius:6px;background:#0b0c0e;overflow:hidden;box-shadow:inset 0 0 0 1px #2d2f36}.tug u{display:block;height:100%;width:58%;background:linear-gradient(90deg,#781f32,#ddbb82)}
+.cap{text-align:center;font:700 15px 'Space Grotesk',sans-serif;color:#ecd2a2}
+.dgrid{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:14px;align-items:start}
+@media (max-width:560px){.hero,.dgrid{grid-template-columns:minmax(0,150px) 1fr}.arena .vs{font-size:16px}}
+</style></head><body><div id="app"></div>
+<script src="cards/tva-card.js"></script>
+<script>
+(async function(){
+const q=new URLSearchParams(location.search),v=q.get('v')||'classes',base='../../../arcade/assets/draft_portraits/';
+const D=await (await fetch('data/roster_g15.json')).json(),X=await (await fetch('data/caratterizzazione_demo.json')).json(),by=Object.fromEntries(D.map(f=>[f.id,f]));
+const app=document.getElementById('app');
+const h2=t=>{const e=document.createElement('h2');e.textContent=t;return e};
+const row=c=>{const e=document.createElement('div');e.className='row '+c;return e};
+const card=(id,o)=>TvaCard.create(by[id],Object.assign({base},o||{}));
+if(v==='classes'){app.append(h2('Sei classi di potenza (G1.5): D · C · B · A · S · S+'));const r=row('cls');
+ for(const id of ['black-widow','captain-america','spider-man-peter-parker','hulk','doctor-strange','galactus']){const f=document.createElement('figure');f.append(card(id));const c=document.createElement('figcaption');c.textContent=by[id].cls+' — '+by[id].clsName+' (valore '+by[id].power+')';f.append(c);r.append(f)}app.append(r)}
+if(v==='draft'){const t=document.createElement('div');t.className='top';const b=document.createElement('b');b.textContent='Turno 5 di 10 · Fascia A';const p=document.createElement('div');p.className='pips';for(let i=0;i<10;i++){const k=document.createElement('i');if(i<4)k.className='on';p.append(k)}t.append(b,p);app.append(t);
+ const tray=row('tray');for(const id of ['iron-man','captain-america',null,null,null]){const s=document.createElement('div');if(id){s.append(TvaCard.create(by[id],{base,mode:'mini'}))}else{s.className='slot';s.textContent='—'}tray.append(s)}app.append(h2('La tua squadra'),tray);
+ const hero=row('hero');const h=document.createElement('div');h.append(card('hulk',{sel:true}));const info=document.createElement('div');const para=document.createElement('p');para.textContent='Furia crescente — se la tua squadra ha meno duelli vinti: +7%. Ruolo ideale: Avanguardia. Controlla: Specialisti, Ricognitori veloci.';info.append(para);hero.append(h,info);app.append(h2('Selezionato'),hero);
+ const offers=row('offers');for(const id of ['hulk','thor','magneto','doctor-doom','juggernaut'])offers.append(card(id,{mode:'mini',sel:id==='hulk'}));app.append(h2('Offerte · tocca per scegliere'),offers);const bt=document.createElement('button');bt.className='btn';bt.textContent='Recluta Hulk';app.append(bt)}
+if(v==='battle'){const t=document.createElement('div');t.className='top';const b=document.createElement('b');b.textContent='Duello 3 di 5 · Forgia di Asgard';t.append(b);app.append(t);
+ const a=row('arena');const l=document.createElement('div');l.append(card('doctor-doom',{mode:'full',tag:'Manovra',state:'lose'}));const m=document.createElement('div');m.className='vs';m.textContent='VS';const r=document.createElement('div');r.append(card('hulk',{mode:'full',tag:'Pressione · +5%',state:'win'}));a.append(l,m,r);app.append(a);
+ const tug=document.createElement('div');tug.className='tug';tug.append(document.createElement('u'));const cp=document.createElement('div');cp.className='cap';cp.textContent='Furia crescente: +7% — il duello va a Hulk';app.append(tug,cp)}
+if(v==='dossier'){const g=row('dgrid');const l=document.createElement('div');l.append(card('hulk'));g.append(l,TvaCard.dossier(by.hulk,X.hulk));app.append(g)}
+})();
+</script></body></html>

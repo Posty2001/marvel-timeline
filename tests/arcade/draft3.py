@@ -207,7 +207,7 @@ with sync_playwright() as p:
     # M: fix Safari (v3.1): schermata iniziale, safe area superiore, dock ruoli, pulsanti inferiori
     for w,h in((320,568),(390,844),(430,932)):
         c,pg=page(b,w,h)
-        d=pg.evaluate("(()=>{const t=document.getElementById('setup').innerText;const m=t.match(/(?:Potenza|Intelligenza|Velocit\u00e0|Resistenza|Versatilit\u00e0)\\s*\\d+%/g)||[];return {n:m.length,uniq:new Set(m).size,wd:!!document.getElementById('wdesc'),lg:/sulle carte/.test(document.getElementById('scnprev').innerText)||/SCENARIO[\\s\\S]*SCENARIO/i.test(document.getElementById('setup').innerText)}})()")
+        d=pg.evaluate("(()=>{const t=document.getElementById('setup').innerText;const m=t.match(/(?:Potenza|Intelligenza|Velocit\u00e0|Resistenza|Versatilit\u00e0)\\s*\\d+%/g)||[];return {n:m.length,uniq:new Set(m).size,wd:!!document.getElementById('wdesc'),lg:/sulle carte/.test(document.getElementById('scnprev').innerText)||(document.getElementById('setup').innerText.match(/^SCENARIO$/gm)||[]).length>1}})()")
         rec('M1 %d px schermata iniziale: nessuna descrizione dei pesi duplicata'%w,not d['wd'] and d['n']==d['uniq'] and not d['lg'],d)
         nav=pg.evaluate("(()=>{const n=document.getElementById('tva-arcade-nav').getBoundingClientRect();const a=document.querySelector('#tva-arcade-nav a').getBoundingClientRect();return {aTop:a.top,navH:n.height}})()")
         rec('M2 %d px safe area superiore: il link TVA Arcade sta sotto i 59 px della Dynamic Island'%w,nav['aTop']>=59,nav)

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "spider-man-peter-parker",
+  "name": "Spider-Man (Peter Parker)",
+  "group": "Spider-Verse e simbionti",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 66,
+   "intelligence": 88,
+   "speed": 90,
+   "durability": 68,
+   "versatility": 86
+  },
+  "power": 48,
+  "tier": 3,
+  "cls": "B",
+  "clsName": "Sovrumano",
+  "ideal": "ricognitore",
+  "ab": "Senso di ragno",
+  "abDesc": "Se perde il confronto tattico: riduce di 5 punti percentuali il bonus tattico rivale."
+ },
+ {
+  "id": "hulk",
+  "name": "Hulk",
+  "group": "Avengers e alleati",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 99,
+   "intelligence": 44,
+   "speed": 58,
+   "durability": 98,
+   "versatility": 55
+  },
+  "power": 75,
+  "tier": 4,
+  "cls": "A",
+  "clsName": "Superpotenza",
+  "ideal": "avanguardia",
+  "ab": "Furia crescente",
+  "abDesc": "Se la propria squadra ha meno duelli vinti: +7%."
+ },
+ {
+  "id": "iron-man",
+  "name": "Iron Man",
+  "group": "Avengers e alleati",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 78,
+   "intelligence": 96,
+   "speed": 80,
+   "durability": 78,
+   "versatility": 92
+  },
+  "power": 60,
+  "tier": 4,
+  "cls": "A",
+  "clsName": "Superpotenza",
+  "ideal": "stratega",
+  "ab": "Armatura adattiva",
+  "abDesc": "Se perde il confronto tattico: +4%. Se pareggia: +2%."
+ },
+ {
+  "id": "thor",
+  "name": "Thor",
+  "group": "Avengers e alleati",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 98,
+   "intelligence": 72,
+   "speed": 86,
+   "durability": 97,
+   "versatility": 84
+  },
+  "power": 83,
+  "tier": 5,
+  "cls": "S",
+  "clsName": "Cosmico",
+  "ideal": "avanguardia",
+  "ab": "Tuono di Asgard",
+  "abDesc": "Con Pressione: +5% al valore."
+ },
+ {
+  "id": "captain-america",
+  "name": "Captain America",
+  "group": "Avengers e alleati",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 62,
+   "intelligence": 86,
+   "speed": 68,
+   "durability": 74,
+   "versatility": 70
+  },
+  "power": 36,
+  "tier": 2,
+  "cls": "C",
+  "clsName": "Potenziato",
+  "ideal": "stratega",
+  "ab": "Comando sul campo",
+  "abDesc": "Se la propria squadra ha meno duelli vinti: +7%."
+ },
+ {
+  "id": "doctor-doom",
+  "name": "Doctor Doom",
+  "group": "Cosmici e altri",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 90,
+   "intelligence": 99,
+   "speed": 60,
+   "durability": 90,
+   "versatility": 98
+  },
+  "power": 74,
+  "tier": 4,
+  "cls": "A",
+  "clsName": "Superpotenza",
+  "ideal": "stratega",
+  "ab": "Piano di riserva",
+  "abDesc": "Annulla il bonus della contromossa di ruolo avversaria, se presente."
+ },
+ {
+  "id": "magneto",
+  "name": "Magneto",
+  "group": "X-Men e mutanti",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 96,
+   "intelligence": 90,
+   "speed": 74,
+   "durability": 86,
+   "versatility": 94
+  },
+  "power": 72,
+  "tier": 4,
+  "cls": "A",
+  "clsName": "Superpotenza",
+  "ideal": "avanguardia",
+  "ab": "Campo magnetico",
+  "abDesc": "Annulla il bonus della contromossa di ruolo avversaria, se presente."
+ },
+ {
+  "id": "doctor-strange",
+  "name": "Doctor Strange",
+  "group": "Avengers e alleati",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 84,
+   "intelligence": 94,
+   "speed": 66,
+   "durability": 72,
+   "versatility": 98
+  },
+  "power": 82,
+  "tier": 5,
+  "cls": "S",
+  "clsName": "Cosmico",
+  "ideal": "specialista",
+  "ab": "Manipolazione temporale",
+  "abDesc": "Dopo il proprio duello recupera un utilizzo della tattica impiegata (fino a 2)."
+ },
+ {
+  "id": "thanos",
+  "name": "Thanos",
+  "group": "Cosmici e altri",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 98,
+   "intelligence": 92,
+   "speed": 72,
+   "durability": 96,
+   "versatility": 94
+  },
+  "power": 88,
+  "tier": 5,
+  "cls": "S",
+  "clsName": "Cosmico",
+  "ideal": "avanguardia",
+  "ab": "Volontà del Titano",
+  "abDesc": "Nel quarto o quinto duello: +6%."
+ },
+ {
+  "id": "knull",
+  "name": "Knull",
+  "group": "Spider-Verse e simbionti",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 99,
+   "intelligence": 82,
+   "speed": 74,
+   "durability": 96,
+   "versatility": 98
+  },
+  "power": 96,
+  "tier": 6,
+  "cls": "S+",
+  "clsName": "Entità superiore",
+  "ideal": "avanguardia",
+  "ab": "Dominio dei simbionti",
+  "abDesc": "Nel quarto o quinto duello: +6%."
+ },
+ {
+  "id": "galactus",
+  "name": "Galactus",
+  "group": "Cosmici e altri",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 99,
+   "intelligence": 92,
+   "speed": 72,
+   "durability": 99,
+   "versatility": 98
+  },
+  "power": 99,
+  "tier": 6,
+  "cls": "S+",
+  "clsName": "Entità superiore",
+  "ideal": "avanguardia",
+  "ab": "Fame cosmica",
+  "abDesc": "Nel quarto o quinto duello: +6%."
+ },
+ {
+  "id": "deadpool",
+  "name": "Deadpool",
+  "group": "X-Men e mutanti",
+  "universe": "Terra-616",
+  "stats": {
+   "power": 56,
+   "intelligence": 54,
+   "speed": 74,
+   "durability": 86,
+   "versatility": 78
+  },
+  "power": 46,
+  "tier": 3,
+  "cls": "B",
+  "clsName": "Sovrumano",
+  "ideal": "difensore",
+  "ab": "Rigenerazione",
+  "abDesc": "Se perde il confronto tattico: riduce di 5 punti percentuali il bonus tattico rivale."
+ }
+]
