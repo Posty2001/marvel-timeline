@@ -24,7 +24,8 @@ window.__tattico = S; /* esposto per i test */
 const PKEY = 'tva-draft-portraits-v1', PDEF = '../../assets/draft_portraits/';
 const portOk = (e) => !!e && e.auth === true && typeof e.src === 'string' && ((/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(e.src) && e.src.length <= 400000) || (e.src.startsWith(PDEF) && /^[a-z0-9/_.-]+\.(webp|png|jpg)$/.test(e.src) && !e.src.includes('..', PDEF.length)));
 function portMap() { try { const o = JSON.parse(localStorage.getItem(PKEY) || 'null'); return o && o.v === 1 && o.map && typeof o.map === 'object' ? o.map : {}; } catch (e) { return {}; } }
-function portUrl(id) { const e = portMap()[id]; return portOk(e) ? e.src : PDEF + id + '.webp'; }
+const TP = window.TvaPortraits;   /* G1.10: archivio privato + ponte Atlante (sola lettura); null se non c'è un ritratto reale */
+function portUrl(id) { const pv = TP && TP.url(id); if (pv) return pv; const e = portMap()[id]; return portOk(e) ? e.src : PDEF + id + '.webp'; }
 window.TvaDraftPortraits = {
   get: (id) => portUrl(id),
   set(id, src, credit) { if (!C.KIT[id]) return false; const m = portMap(), e = { src, auth: true, credit: String(credit || '').slice(0, 120) }; if (!portOk(e)) return false; m[id] = e; try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, map: m })); return true; } catch (er) { return false; } },
@@ -32,7 +33,12 @@ window.TvaDraftPortraits = {
   list: () => Object.keys(portMap()).filter((k) => portOk(portMap()[k]))
 };
 const cardRec = (r) => { const k = C.KIT[r.id]; return Object.assign({}, r, { ab: k.p[1], abDesc: k.p[2], portrait: portUrl(r.id) }); };
-const miniCard = (r, o) => TC.create(cardRec(r), Object.assign({ mode: 'mini', base: '' }, o || {}));
+const PILOT12 = 'spider-man-peter-parker hulk iron-man thor captain-america doctor-doom magneto doctor-strange thanos knull galactus deadpool'.split(' ');
+function openPortraits(focus, onclose) { if (!window.TvaPortraitsUI) return; window.TvaPortraitsUI.open({ roster: S.ids.map((i) => S.rec[i]), pilot: PILOT12, focus: focus || null, fallback: (id) => PDEF + id + '.webp', onclose }); }
+function portChip() { const c = TP ? TP.counts(S.ids) : { reali: 0, tot: S.ids.length }; const b = $('button', 'chip', 'Ritratti ' + c.reali + '/' + c.tot); b.type = 'button'; b.id = 'ptchip'; b.setAttribute('aria-label', 'Ritratti dei combattenti: ' + c.reali + ' reali su ' + c.tot + ', gli altri sono manichini'); b.onclick = () => openPortraits(null, () => { b.textContent = 'Ritratti ' + TP.counts(S.ids).reali + '/' + S.ids.length; }); return b; }
+const hasReal = (id) => !!(TP && TP.has(id)) || portOk(portMap()[id]);
+const miniCard = (r, o) => { const c = TC.create(cardRec(r), Object.assign({ mode: 'mini', base: '' }, o || {})); const tcn = c.classList.contains('tc') ? c : (c.querySelector('.tc') || c); if (hasReal(r.id)) tcn.classList.add('rp'); else { const a = c.querySelector('.art'); if (a) { const t = document.createElement('span'); t.className = 'spr'; t.textContent = 'Ritratto mancante'; a.append(t); } } return c; };
+if (TP) TP.onchange((id) => { const u = portUrl(id); document.querySelectorAll('.tc[data-id="' + id + '"]').forEach((c) => { const im = c.querySelector('.art img'); if (im) im.src = u; const had = c.querySelector('.spr'); if (hasReal(id)) { c.classList.add('rp'); if (had) had.remove(); } else { c.classList.remove('rp'); if (!had) { const a = c.querySelector('.art'); if (a) { const t = document.createElement('span'); t.className = 'spr'; t.textContent = 'Ritratto mancante'; a.append(t); } } } }); });
 const clear = (n) => { while (n.firstChild) n.removeChild(n.firstChild); };
 const known = (i) => !!S.rec[i];
 const wide = () => matchMedia('(min-width:900px)').matches;
@@ -63,6 +69,7 @@ async function boot() {
     if (S.ids.length !== 120 || S.ids.some((i) => !C.KIT[i]) || !RC) throw new Error('kit incompleti');
     if (/[?&]pilota=1\b/.test(location.search)) { const P12 = 'spider-man-peter-parker hulk iron-man thor captain-america doctor-doom magneto doctor-strange thanos knull galactus deadpool'.split(' '); S.ids = S.ids.filter((i) => P12.indexOf(i) >= 0); S.pilot = true; }
   } catch (e) { app.textContent = 'Impossibile caricare i dati dello Scontro tattico.'; return; }
+  if (TP) { try { await Promise.race([TP.ready, new Promise((r) => setTimeout(r, 1500))]); } catch (e) { /* senza ritratti privati: manichini */ } }
   try { const l = ST.load(localStorage, known); S.db = l.data; S.dbs = l.state; S.fixes = l.fixes || []; if (S.fixes.length && S.dbs !== 'future' && S.dbs !== 'nostorage') ST.save(localStorage, S.db, S.dbs); } catch (e) { S.db = ST.empty(); S.dbs = 'nostorage'; S.fixes = []; }
   try { const m = ST.mpLoad(localStorage, known); S.mp = m.mp; S.mps = m.state; S.mpKept = m.kept; } catch (e) { S.mp = null; S.mps = 'nostorage'; }
   if (S.db.last) { const l = S.db.last; S.team = l.team.filter((i) => S.rec[i] && S.ids.indexOf(i) >= 0).slice(0, 3); if (C.SCN[l.scn]) S.scn = l.scn; if (LVL[l.lvl]) S.lvl = l.lvl; S.mode = l.mode; S.opt = Object.assign({}, l.opt); }
@@ -151,7 +158,7 @@ function renderHub(msg) {
     mcard('sim', 'Simulatore', 'Metti due squadre una contro l’altra, giocate dalla CPU: percentuali di vittoria e rendimento. Nessun salvataggio.', 'Solo analisi · nessun XP', () => enter('sim')),
     (() => { const a = $('a', 'mcard cl'); a.href = '../index.html'; a.dataset.m = 'classica'; a.append($('b', null, 'Classica'), $('span', null, 'Il Draft di sempre, con battaglia automatica o tattica (G1.2). Salvataggi e Carriera separati.'), $('em', null, 'Apre la modalità Classica')); return a; })());
   w.append(g);
-  const row = $('div', 'chips'); const sb = $('button', 'chip', 'Statistiche e storico'); sb.type = 'button'; sb.onclick = statsSheet; row.append(sb); w.append(row, $('p', 'note', 'Nessuna modalità dà XP, PC o ricompense. Lo Scontro tattico ha un archivio proprio: la modalità Classica, il Tattico precedente e la Carriera non vengono toccati.'));
+  const row = $('div', 'chips'); const sb = $('button', 'chip', 'Statistiche e storico'); sb.type = 'button'; sb.onclick = statsSheet; row.append(sb, portChip()); w.append(row, $('p', 'note', 'Nessuna modalità dà XP, PC o ricompense. Lo Scontro tattico ha un archivio proprio: la modalità Classica, il Tattico precedente e la Carriera non vengono toccati.'));
 }
 function enter(m) {
   S.gm = m; S.tab = 'cat'; url(m); S.cupOn = false; S.R = null;
@@ -234,7 +241,7 @@ function cupPanel() {
   p.append($('p', 'note', S.cupOn ? 'Coppa in corso: squadra e difficoltà sono fissate; lo scenario cambia a ogni incontro e si prosegue solo vincendo. Incontri superati: ' + S.db.cup.n + ' su 3.' : 'Tre scontri consecutivi, uno per scenario a rotazione, con la squadra scelta: si prosegue solo vincendo. Non dà XP né ricompense.'));
   p.append($('p', 'note', st.played ? 'Partite ' + st.played + ' · vinte ' + st.won + ' · perse ' + st.lost + ' · pari ' + st.draw + ' · serie attuale ' + st.streak + ' (migliore ' + st.best + ') · Coppe vinte ' + st.champ + '/' + st.cups : 'Ancora nessuna partita registrata. I risultati restano su questo dispositivo, separati da Classica e dagli altri salvataggi del Draft.'));
   p.append(bracket(S.cupOn ? S.db.cup : null));
-  const row = $('div', 'chips'); const sb = $('button', 'chip', 'Statistiche e storico'); sb.type = 'button'; sb.onclick = statsSheet; row.append(sb);
+  const row = $('div', 'chips'); const sb = $('button', 'chip', 'Statistiche e storico'); sb.type = 'button'; sb.onclick = statsSheet; row.append(sb, portChip());
   if (S.cupOn) { const ab = $('button', 'chip', 'Abbandona la Coppa'); ab.type = 'button'; ab.onclick = () => { S.db.cup = null; S.cupOn = false; S.db.stats.cups++; persist(); S.team = S.db.last ? S.db.last.team.filter(known) : []; fillPool(); paintAll(); }; row.append(ab); }
   p.append(row); return p;
 }
@@ -317,6 +324,7 @@ function statsSheet() {
 function sheet(id, live) {
   const r = S.rec[id], k = C.KIT[id], dx = C.DOSS[id] || {}, o = $('div', 'ov'), s = $('div', 'sheet'); o.onclick = (e) => { if (e.target === o) o.remove(); }; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Dossier tattico di ' + r.name);
   const top = $('div', 'dtop'); const im = $('img'); im.src = portUrl(id); im.alt = ''; im.width = 72; im.height = 72; const hd = $('div'); hd.append($('h3', null, r.name), $('div', 'sub', r.group + ' · ' + r.cls + ' · ' + r.clsName)); top.append(im, hd); s.append(top);
+  { const pi = TP ? TP.info(id) : { sorgente: null }; const pr0 = $('div', 'chips'); const lab = $('span', 'pill', 'Ritratto: ' + (pi.sorgente === 'propria' ? 'proprio (privato)' : pi.sorgente === 'atlante' ? 'dall’Atlante (privato)' : 'mancante — manichino')); lab.id = 'ptstate'; const pb = $('button', 'chip', pi.sorgente === 'propria' ? 'Sostituisci ritratto' : 'Aggiungi ritratto'); pb.type = 'button'; pb.onclick = () => openPortraits(id, () => { im.src = portUrl(id); const q = TP.info(id); lab.textContent = 'Ritratto: ' + (q.sorgente === 'propria' ? 'proprio (privato)' : q.sorgente === 'atlante' ? 'dall’Atlante (privato)' : 'mancante — manichino'); }); pr0.append(lab, pb); s.append(pr0); }
   const pr = $('div'); [['Costo ' + C.costOf(r), ''], ['Valore ' + r.power, ''], ['Ruolo ideale ' + (ROLES[r.ideal] || r.ideal), ''], ['Danno ' + (k.atk || 'fisico'), '']].forEach(([t]) => pr.append($('span', 'pill', t))); s.append(pr);
   if (r.version && r.base && S.rec[r.base]) { const b = $('p', 'note', 'Trasformazione di ' + S.rec[r.base].name + ': costa di più e non può stare nella stessa squadra del personaggio base.'); s.append(b); }
   if (dx.role) s.append($('h4', null, 'Ruolo tattico · ' + dx.role), $('p', null, dx.strat || ''));

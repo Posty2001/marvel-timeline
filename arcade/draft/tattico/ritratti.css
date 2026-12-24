@@ -1,0 +1,26 @@
+/* G1.10 — Portrait System: pannello Ritratti + resa dei ritratti reali nel Card System (solo presentazione) */
+.tc.rp .art img{transform:none;object-position:50% 18%}
+.tc.rp .art::before{opacity:.16}
+.tc .art .spr{position:absolute;left:0;top:0;z-index:4;font:700 clamp(7px,2.1cqw,10px)/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.02em;color:#e9d7a8;background:rgba(10,8,12,.78);border:1px solid rgba(221,187,130,.45);border-radius:0 0 6px 0;padding:3px 6px 3px 5px;pointer-events:none}
+.pt .ptsheet{width:min(920px,100%);max-height:92vh}
+.pt .pthd{display:flex;align-items:center;justify-content:space-between;gap:10px}.pt .ptx{min-height:44px;padding:8px 14px}
+.pt .ptsum{margin:6px 0;font-weight:700}
+.pt .ptbar{height:8px;border-radius:99px;background:var(--s3);overflow:hidden;margin:6px 0 4px}.pt .ptbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .3s}
+.pt .ptact{margin:10px 0 4px}.pt .ptfile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pt .ptflt{margin:12px 0 8px}
+.pt .ptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.pt .pts{display:grid;grid-template-columns:60px 1fr;gap:4px 10px;align-items:start;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--s1)}
+.pt .pts.miss{border-color:#6b2a3a}.pt .pts.foc{outline:2px solid var(--gold)}
+.pt .pts img{width:60px;height:80px;object-fit:cover;border-radius:8px;grid-row:1/3;background:var(--s2)}.pt .pts.miss img{opacity:.55;filter:grayscale(.6)}
+.pt .ptt b{display:block;font-size:14px}.pt .ptt small{display:block;color:var(--mut);font-size:11px;margin-top:3px;overflow-wrap:anywhere}
+.pt .tag{display:inline-block;font:800 10px 'Space Grotesk',sans-serif;letter-spacing:.05em;border-radius:99px;padding:2px 8px;margin-top:3px}.pt .tag.ok{background:#2d3a22;color:#cfe4a8}.pt .tag.no{background:#4a1b27;color:#f0b3c0}
+.pt .ptb{display:flex;flex-wrap:wrap;gap:6px}.pt .ptb .chip{min-height:38px;padding:6px 11px;font-size:12px}
+.pt .ptrev .panel{margin:10px 0}.pt .ptq{display:grid;grid-template-columns:72px 1fr;gap:8px 12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.pt .ptq.bad{opacity:.7}
+.pt .ptprev{width:72px;height:96px;border-radius:8px;background:var(--s2)}
+.pt .ptm select{width:100%;min-height:44px;margin-top:6px;background:var(--s2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+.pt .ptm b{overflow-wrap:anywhere}.pt .err{display:block;color:#f0a0b0;font-size:12px;margin-top:4px}
+.pt .ptsl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pt .ptsl label{font-size:11px;color:var(--mut);display:grid;gap:2px}
+.pt .ptq>.chip{grid-column:1/-1;justify-self:start}
+.pt .ptfm{display:grid;gap:10px;margin-top:10px}.pt .ptfm input[type=text]{min-height:44px;background:var(--s2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.pt .ptauth{display:flex;gap:8px;align-items:flex-start;font-size:13px}.pt .ptauth input,.pt .ptrp input{width:22px;height:22px;flex:none}
+@media (max-width:560px){.pt .ptgrid{grid-template-columns:1fr}.pt .ptsl{grid-template-columns:1fr}.pt .ptsheet{max-height:94vh;padding:12px}}
