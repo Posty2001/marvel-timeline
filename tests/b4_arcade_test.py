@@ -13,7 +13,7 @@ def ck(n, c, d=''):
 shots = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else None
 if shots: os.makedirs(shots, exist_ok=True)
 sw = open('sw.js', encoding='utf8').read(); al = json.load(open('tools/release_allowlist.json', encoding='utf8'))
-ck('SW: pagine Arcade = hub, Who Am I?, Draft', "ARCADE_PAGES = ['./arcade/', './arcade/who-am-i/', './arcade/draft/']" in sw)
+ck('SW: pagine Arcade = hub, Who Am I?, Draft (+ Scontro tattico, parte del Draft dalla G1.7)', "ARCADE_PAGES = ['./arcade/', './arcade/who-am-i/', './arcade/draft/', './arcade/draft/tattico/']" in sw)
 ck('pacchetto: escape e time-crisis esclusi dall\'allowlist', all(x in al['exclude'] for x in ('arcade/escape/**', 'arcade/time-crisis/**', 'arcade/assets/escape_scenes/**')))
 ck('sorgenti dei due giochi conservati nel repository', os.path.exists('arcade/escape/index.html') and os.path.exists('arcade/time-crisis/index.html'))
 ck('precache immagini senza scene di Escape', not any('escape_scenes' in f for f in json.load(open('arcade/assets/precache.json'))['files']))

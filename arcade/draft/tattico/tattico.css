@@ -223,3 +223,13 @@ h1,h2,h3{font-family:Spectral,Georgia,serif;margin:0}
 @media(max-width:480px){.pr{grid-template-columns:1.2fr 1fr 1fr 1fr!important}.pr .nt{grid-column:1/-1}.pr.ph0 span:last-child{display:none}}
 @media(min-width:900px){.acts{max-width:900px;margin-left:auto!important;margin-right:auto!important}.act.cmp{flex-direction:row!important;gap:8px!important;min-height:52px!important}.act.cmp b{font-size:14px!important}}
 @media(min-width:760px){.prev{bottom:calc(var(--abh,76px) + 8px)!important;border-radius:16px}}
+
+/* G1.7 — pool a 120, dossier, carriera */
+.pbar{display:grid;gap:8px;margin:0 0 10px}.psearch{width:100%;box-sizing:border-box;min-height:44px;border-radius:10px;border:1px solid var(--line,#4a3e2c);background:rgba(255,255,255,.04);color:inherit;padding:0 12px;font:inherit}
+.prow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:700px){.prow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.psel{display:grid;gap:3px;font-size:12px;opacity:.9}.psel select{min-height:44px;border-radius:10px;border:1px solid var(--line,#4a3e2c);background:#1b1710;color:inherit;font:inherit;padding:0 8px}
+.pw{position:relative;min-width:0}.pw .dsr{display:block;width:100%;margin-top:5px;min-height:36px;border-radius:999px;border:1px solid rgba(221,187,130,.35);background:rgba(255,255,255,.04);color:#f1e6cf;font-size:12px;font-weight:700;padding:0 10px;text-align:center}
+.dtop{display:flex;gap:12px;align-items:center;margin-bottom:6px}.dtop img{border-radius:12px;object-fit:cover}.pill.lk{cursor:pointer;border:1px solid var(--gold,#ddbb82);background:transparent;color:inherit;min-height:32px}
+.pw .pc{display:block;width:100%}
+.prow>*,.psel,.psel select,.pbar,.psearch{min-width:0;max-width:100%}.psel select{width:100%;box-sizing:border-box;text-overflow:ellipsis}
+.setup>*{min-width:0}

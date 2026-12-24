@@ -17,7 +17,8 @@
   "clsName": "Sovrumano",
   "ideal": "ricognitore",
   "ab": "Senso di ragno",
-  "abDesc": "Se perde il confronto tattico: riduce di 5 punti percentuali il bonus tattico rivale."
+  "abDesc": "Se perde il confronto tattico: riduce di 5 punti percentuali il bonus tattico rivale.",
+  "version": "standard"
  },
  {
   "id": "hulk",
@@ -37,7 +38,8 @@
   "clsName": "Superpotenza",
   "ideal": "avanguardia",
   "ab": "Furia crescente",
-  "abDesc": "Se la propria squadra ha meno duelli vinti: +7%."
+  "abDesc": "Se la propria squadra ha meno duelli vinti: +7%.",
+  "version": "standard"
  },
  {
   "id": "iron-man",
@@ -57,7 +59,8 @@
   "clsName": "Superpotenza",
   "ideal": "stratega",
   "ab": "Armatura adattiva",
-  "abDesc": "Se perde il confronto tattico: +4%. Se pareggia: +2%."
+  "abDesc": "Se perde il confronto tattico: +4%. Se pareggia: +2%.",
+  "version": "standard"
  },
  {
   "id": "thor",
@@ -77,7 +80,8 @@
   "clsName": "Cosmico",
   "ideal": "avanguardia",
   "ab": "Tuono di Asgard",
-  "abDesc": "Con Pressione: +5% al valore."
+  "abDesc": "Con Pressione: +5% al valore.",
+  "version": "standard"
  },
  {
   "id": "captain-america",
@@ -97,7 +101,8 @@
   "clsName": "Potenziato",
   "ideal": "stratega",
   "ab": "Comando sul campo",
-  "abDesc": "Se la propria squadra ha meno duelli vinti: +7%."
+  "abDesc": "Se la propria squadra ha meno duelli vinti: +7%.",
+  "version": "standard"
  },
  {
   "id": "doctor-doom",
@@ -117,7 +122,8 @@
   "clsName": "Superpotenza",
   "ideal": "stratega",
   "ab": "Piano di riserva",
-  "abDesc": "Annulla il bonus della contromossa di ruolo avversaria, se presente."
+  "abDesc": "Annulla il bonus della contromossa di ruolo avversaria, se presente.",
+  "version": "standard"
  },
  {
   "id": "magneto",
@@ -137,7 +143,8 @@
   "clsName": "Superpotenza",
   "ideal": "avanguardia",
   "ab": "Campo magnetico",
-  "abDesc": "Annulla il bonus della contromossa di ruolo avversaria, se presente."
+  "abDesc": "Annulla il bonus della contromossa di ruolo avversaria, se presente.",
+  "version": "standard"
  },
  {
   "id": "doctor-strange",
@@ -157,7 +164,8 @@
   "clsName": "Cosmico",
   "ideal": "specialista",
   "ab": "Manipolazione temporale",
-  "abDesc": "Dopo il proprio duello recupera un utilizzo della tattica impiegata (fino a 2)."
+  "abDesc": "Dopo il proprio duello recupera un utilizzo della tattica impiegata (fino a 2).",
+  "version": "standard"
  },
  {
   "id": "thanos",
@@ -177,7 +185,8 @@
   "clsName": "Cosmico",
   "ideal": "avanguardia",
   "ab": "Volontà del Titano",
-  "abDesc": "Nel quarto o quinto duello: +6%."
+  "abDesc": "Nel quarto o quinto duello: +6%.",
+  "version": "standard"
  },
  {
   "id": "knull",
@@ -197,7 +206,8 @@
   "clsName": "Entità superiore",
   "ideal": "avanguardia",
   "ab": "Dominio dei simbionti",
-  "abDesc": "Nel quarto o quinto duello: +6%."
+  "abDesc": "Nel quarto o quinto duello: +6%.",
+  "version": "standard"
  },
  {
   "id": "galactus",
@@ -217,7 +227,8 @@
   "clsName": "Entità superiore",
   "ideal": "avanguardia",
   "ab": "Fame cosmica",
-  "abDesc": "Nel quarto o quinto duello: +6%."
+  "abDesc": "Nel quarto o quinto duello: +6%.",
+  "version": "standard"
  },
  {
   "id": "deadpool",
@@ -237,6 +248,7 @@
   "clsName": "Sovrumano",
   "ideal": "difensore",
   "ab": "Rigenerazione",
-  "abDesc": "Se perde il confronto tattico: riduce di 5 punti percentuali il bonus tattico rivale."
+  "abDesc": "Se perde il confronto tattico: riduce di 5 punti percentuali il bonus tattico rivale.",
+  "version": "standard"
  }
 ]

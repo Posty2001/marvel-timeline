@@ -1,0 +1,2606 @@
+{
+ "seed": 20261224,
+ "rev": "4.1.0",
+ "costadj": 33,
+ "D": {
+  "duelli": 342720,
+  "ms": 9229,
+  "rows": [
+   {
+    "id": "iron-man",
+    "name": "Iron Man",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 61.5,
+    "ko": 58,
+    "rounds": 5.22
+   },
+   {
+    "id": "captain-america",
+    "name": "Captain America",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 34.6,
+    "ko": 48,
+    "rounds": 5.44
+   },
+   {
+    "id": "thor",
+    "name": "Thor",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 78.5,
+    "ko": 66,
+    "rounds": 4.93
+   },
+   {
+    "id": "hulk",
+    "name": "Hulk",
+    "cls": "A",
+    "cost": 5,
+    "tier": 4,
+    "win": 73.7,
+    "ko": 62,
+    "rounds": 5
+   },
+   {
+    "id": "black-widow",
+    "name": "Black Widow",
+    "cls": "D",
+    "cost": 1,
+    "tier": 1,
+    "win": 13.4,
+    "ko": 57,
+    "rounds": 5.13
+   },
+   {
+    "id": "hawkeye",
+    "name": "Hawkeye",
+    "cls": "D",
+    "cost": 1,
+    "tier": 1,
+    "win": 16,
+    "ko": 60,
+    "rounds": 5.05
+   },
+   {
+    "id": "scarlet-witch",
+    "name": "Scarlet Witch",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 64.6,
+    "ko": 55,
+    "rounds": 5.2
+   },
+   {
+    "id": "vision",
+    "name": "Vision",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 65.7,
+    "ko": 54,
+    "rounds": 5.29
+   },
+   {
+    "id": "doctor-strange",
+    "name": "Doctor Strange",
+    "cls": "S",
+    "cost": 5,
+    "tier": 5,
+    "win": 60.9,
+    "ko": 35,
+    "rounds": 5.6
+   },
+   {
+    "id": "captain-marvel",
+    "name": "Captain Marvel",
+    "cls": "S",
+    "cost": 7,
+    "tier": 5,
+    "win": 83.8,
+    "ko": 59,
+    "rounds": 5.23
+   },
+   {
+    "id": "black-panther",
+    "name": "Black Panther",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 37.1,
+    "ko": 51,
+    "rounds": 5.36
+   },
+   {
+    "id": "ant-man",
+    "name": "Ant-Man",
+    "cls": "B",
+    "cost": 2,
+    "tier": 3,
+    "win": 15.4,
+    "ko": 53,
+    "rounds": 5.27
+   },
+   {
+    "id": "wasp",
+    "name": "Wasp",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 22.2,
+    "ko": 53,
+    "rounds": 5.27
+   },
+   {
+    "id": "falcon",
+    "name": "Falcon",
+    "cls": "D",
+    "cost": 1,
+    "tier": 1,
+    "win": 22.3,
+    "ko": 57,
+    "rounds": 5.19
+   },
+   {
+    "id": "war-machine",
+    "name": "War Machine",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 52.6,
+    "ko": 51,
+    "rounds": 5.45
+   },
+   {
+    "id": "she-hulk",
+    "name": "She-Hulk",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 64.2,
+    "ko": 58,
+    "rounds": 5.16
+   },
+   {
+    "id": "luke-cage",
+    "name": "Luke Cage",
+    "cls": "B",
+    "cost": 4,
+    "tier": 3,
+    "win": 67,
+    "ko": 46,
+    "rounds": 5.47
+   },
+   {
+    "id": "iron-fist",
+    "name": "Iron Fist",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 46.8,
+    "ko": 58,
+    "rounds": 5.27
+   },
+   {
+    "id": "daredevil",
+    "name": "Daredevil",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 17.3,
+    "ko": 54,
+    "rounds": 5.27
+   },
+   {
+    "id": "ms-marvel-kamala-khan",
+    "name": "Ms. Marvel (Kamala Khan)",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 35.8,
+    "ko": 56,
+    "rounds": 5.26
+   },
+   {
+    "id": "quicksilver",
+    "name": "Quicksilver",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 20.5,
+    "ko": 54,
+    "rounds": 5.26
+   },
+   {
+    "id": "hercules",
+    "name": "Hercules",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 69.3,
+    "ko": 60,
+    "rounds": 5.11
+   },
+   {
+    "id": "rune-king-thor",
+    "name": "Rune King Thor",
+    "cls": "S+",
+    "cost": 8,
+    "tier": 6,
+    "win": 84.8,
+    "ko": 73,
+    "rounds": 4.75
+   },
+   {
+    "id": "winter-soldier",
+    "name": "Winter Soldier",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 44.4,
+    "ko": 56,
+    "rounds": 5.28
+   },
+   {
+    "id": "captain-britain",
+    "name": "Captain Britain",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 58.3,
+    "ko": 53,
+    "rounds": 5.34
+   },
+   {
+    "id": "punisher",
+    "name": "Punisher",
+    "cls": "D",
+    "cost": 1,
+    "tier": 1,
+    "win": 14,
+    "ko": 67,
+    "rounds": 4.87
+   },
+   {
+    "id": "mr-fantastic",
+    "name": "Mr. Fantastic",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 29.5,
+    "ko": 43,
+    "rounds": 5.5
+   },
+   {
+    "id": "invisible-woman",
+    "name": "Invisible Woman",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 48.1,
+    "ko": 46,
+    "rounds": 5.53
+   },
+   {
+    "id": "human-torch",
+    "name": "Human Torch",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 59.5,
+    "ko": 62,
+    "rounds": 5.13
+   },
+   {
+    "id": "the-thing",
+    "name": "The Thing",
+    "cls": "A",
+    "cost": 5,
+    "tier": 4,
+    "win": 72.7,
+    "ko": 53,
+    "rounds": 5.26
+   },
+   {
+    "id": "wolverine",
+    "name": "Wolverine",
+    "cls": "B",
+    "cost": 4,
+    "tier": 3,
+    "win": 63.1,
+    "ko": 46,
+    "rounds": 5.47
+   },
+   {
+    "id": "jean-grey",
+    "name": "Jean Grey",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 49.2,
+    "ko": 51,
+    "rounds": 5.4
+   },
+   {
+    "id": "cyclops",
+    "name": "Cyclops",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 39.3,
+    "ko": 59,
+    "rounds": 5.26
+   },
+   {
+    "id": "storm",
+    "name": "Storm",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 64.6,
+    "ko": 54,
+    "rounds": 5.33
+   },
+   {
+    "id": "magneto",
+    "name": "Magneto",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 68,
+    "ko": 65,
+    "rounds": 5.11
+   },
+   {
+    "id": "professor-x",
+    "name": "Professor X",
+    "cls": "A",
+    "cost": 3,
+    "tier": 4,
+    "win": 30.7,
+    "ko": 58,
+    "rounds": 5.11
+   },
+   {
+    "id": "rogue",
+    "name": "Rogue",
+    "cls": "A",
+    "cost": 5,
+    "tier": 4,
+    "win": 68.9,
+    "ko": 40,
+    "rounds": 5.56
+   },
+   {
+    "id": "gambit",
+    "name": "Gambit",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 27.1,
+    "ko": 59,
+    "rounds": 5.19
+   },
+   {
+    "id": "nightcrawler",
+    "name": "Nightcrawler",
+    "cls": "B",
+    "cost": 2,
+    "tier": 3,
+    "win": 16.1,
+    "ko": 55,
+    "rounds": 5.23
+   },
+   {
+    "id": "colossus",
+    "name": "Colossus",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 62.1,
+    "ko": 45,
+    "rounds": 5.49
+   },
+   {
+    "id": "mystique",
+    "name": "Mystique",
+    "cls": "C",
+    "cost": 1,
+    "tier": 2,
+    "win": 15,
+    "ko": 54,
+    "rounds": 5.25
+   },
+   {
+    "id": "deadpool",
+    "name": "Deadpool",
+    "cls": "B",
+    "cost": 2,
+    "tier": 3,
+    "win": 34.6,
+    "ko": 32,
+    "rounds": 5.66
+   },
+   {
+    "id": "cable",
+    "name": "Cable",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 53.4,
+    "ko": 63,
+    "rounds": 5.11
+   },
+   {
+    "id": "psylocke",
+    "name": "Psylocke",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 36.4,
+    "ko": 54,
+    "rounds": 5.29
+   },
+   {
+    "id": "apocalypse",
+    "name": "Apocalypse",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 71.7,
+    "ko": 48,
+    "rounds": 5.32
+   },
+   {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "cls": "S+",
+    "cost": 8,
+    "tier": 6,
+    "win": 86,
+    "ko": 68,
+    "rounds": 4.98
+   },
+   {
+    "id": "beast",
+    "name": "Beast",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 26.9,
+    "ko": 47,
+    "rounds": 5.44
+   },
+   {
+    "id": "iceman",
+    "name": "Iceman",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 48,
+    "ko": 51,
+    "rounds": 5.38
+   },
+   {
+    "id": "archangel",
+    "name": "Archangel",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 42.7,
+    "ko": 57,
+    "rounds": 5.23
+   },
+   {
+    "id": "emma-frost",
+    "name": "Emma Frost",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 50,
+    "ko": 29,
+    "rounds": 5.74
+   },
+   {
+    "id": "jubilee",
+    "name": "Jubilee",
+    "cls": "B",
+    "cost": 2,
+    "tier": 3,
+    "win": 11.2,
+    "ko": 59,
+    "rounds": 5.11
+   },
+   {
+    "id": "bishop",
+    "name": "Bishop",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 42.9,
+    "ko": 50,
+    "rounds": 5.38
+   },
+   {
+    "id": "havok",
+    "name": "Havok",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 51.8,
+    "ko": 64,
+    "rounds": 5.12
+   },
+   {
+    "id": "sabretooth",
+    "name": "Sabretooth",
+    "cls": "B",
+    "cost": 4,
+    "tier": 3,
+    "win": 58,
+    "ko": 47,
+    "rounds": 5.41
+   },
+   {
+    "id": "juggernaut",
+    "name": "Juggernaut",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 70.8,
+    "ko": 65,
+    "rounds": 4.98
+   },
+   {
+    "id": "magik",
+    "name": "Magik",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 57.1,
+    "ko": 55,
+    "rounds": 5.33
+   },
+   {
+    "id": "x-23",
+    "name": "X-23",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 40.7,
+    "ko": 49,
+    "rounds": 5.38
+   },
+   {
+    "id": "domino",
+    "name": "Domino",
+    "cls": "C",
+    "cost": 1,
+    "tier": 2,
+    "win": 8.9,
+    "ko": 63,
+    "rounds": 5.01
+   },
+   {
+    "id": "cannonball",
+    "name": "Cannonball",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 48.4,
+    "ko": 49,
+    "rounds": 5.43
+   },
+   {
+    "id": "legion",
+    "name": "Legion",
+    "cls": "S+",
+    "cost": 6,
+    "tier": 6,
+    "win": 48.7,
+    "ko": 51,
+    "rounds": 5.31
+   },
+   {
+    "id": "spider-man-peter-parker",
+    "name": "Spider-Man (Peter Parker)",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 39.1,
+    "ko": 33,
+    "rounds": 5.7
+   },
+   {
+    "id": "spider-man-miles-morales",
+    "name": "Spider-Man (Miles Morales)",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 27,
+    "ko": 51,
+    "rounds": 5.33
+   },
+   {
+    "id": "spider-gwen",
+    "name": "Spider-Gwen",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 29.7,
+    "ko": 53,
+    "rounds": 5.29
+   },
+   {
+    "id": "venom",
+    "name": "Venom",
+    "cls": "A",
+    "cost": 5,
+    "tier": 4,
+    "win": 76.1,
+    "ko": 46,
+    "rounds": 5.46
+   },
+   {
+    "id": "carnage",
+    "name": "Carnage",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 66.4,
+    "ko": 60,
+    "rounds": 5.19
+   },
+   {
+    "id": "green-goblin",
+    "name": "Green Goblin",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 38.2,
+    "ko": 58,
+    "rounds": 5.23
+   },
+   {
+    "id": "doctor-octopus",
+    "name": "Doctor Octopus",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 43.4,
+    "ko": 56,
+    "rounds": 5.32
+   },
+   {
+    "id": "mysterio",
+    "name": "Mysterio",
+    "cls": "C",
+    "cost": 1,
+    "tier": 2,
+    "win": 10.3,
+    "ko": 63,
+    "rounds": 4.95
+   },
+   {
+    "id": "black-cat",
+    "name": "Black Cat",
+    "cls": "D",
+    "cost": 1,
+    "tier": 1,
+    "win": 11.2,
+    "ko": 61,
+    "rounds": 5.05
+   },
+   {
+    "id": "knull",
+    "name": "Knull",
+    "cls": "S+",
+    "cost": 7,
+    "tier": 6,
+    "win": 78.3,
+    "ko": 46,
+    "rounds": 5.43
+   },
+   {
+    "id": "spider-man-2099",
+    "name": "Spider-Man 2099",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 34.6,
+    "ko": 56,
+    "rounds": 5.23
+   },
+   {
+    "id": "spider-woman-jessica-drew",
+    "name": "Spider-Woman (Jessica Drew)",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 28.2,
+    "ko": 49,
+    "rounds": 5.4
+   },
+   {
+    "id": "scarlet-spider-ben-reilly",
+    "name": "Scarlet Spider (Ben Reilly)",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 44.2,
+    "ko": 58,
+    "rounds": 5.24
+   },
+   {
+    "id": "silk",
+    "name": "Silk",
+    "cls": "B",
+    "cost": 2,
+    "tier": 3,
+    "win": 17.6,
+    "ko": 53,
+    "rounds": 5.26
+   },
+   {
+    "id": "agent-venom",
+    "name": "Agent Venom",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 46.9,
+    "ko": 51,
+    "rounds": 5.4
+   },
+   {
+    "id": "anti-venom",
+    "name": "Anti-Venom",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 53.4,
+    "ko": 42,
+    "rounds": 5.56
+   },
+   {
+    "id": "kingpin",
+    "name": "Kingpin",
+    "cls": "D",
+    "cost": 2,
+    "tier": 1,
+    "win": 46.9,
+    "ko": 45,
+    "rounds": 5.47
+   },
+   {
+    "id": "sandman",
+    "name": "Sandman",
+    "cls": "B",
+    "cost": 4,
+    "tier": 3,
+    "win": 69.1,
+    "ko": 51,
+    "rounds": 5.33
+   },
+   {
+    "id": "electro",
+    "name": "Electro",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 54.9,
+    "ko": 55,
+    "rounds": 5.32
+   },
+   {
+    "id": "kraven-the-hunter",
+    "name": "Kraven the Hunter",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 37.1,
+    "ko": 60,
+    "rounds": 5.17
+   },
+   {
+    "id": "thanos",
+    "name": "Thanos",
+    "cls": "S",
+    "cost": 5,
+    "tier": 5,
+    "win": 60.4,
+    "ko": 40,
+    "rounds": 5.5
+   },
+   {
+    "id": "loki",
+    "name": "Loki",
+    "cls": "S",
+    "cost": 5,
+    "tier": 5,
+    "win": 41.8,
+    "ko": 52,
+    "rounds": 5.34
+   },
+   {
+    "id": "hela",
+    "name": "Hela",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 70,
+    "ko": 50,
+    "rounds": 5.36
+   },
+   {
+    "id": "doctor-doom",
+    "name": "Doctor Doom",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 58.8,
+    "ko": 45,
+    "rounds": 5.46
+   },
+   {
+    "id": "ultron",
+    "name": "Ultron",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 67.5,
+    "ko": 52,
+    "rounds": 5.33
+   },
+   {
+    "id": "silver-surfer",
+    "name": "Silver Surfer",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 71.8,
+    "ko": 58,
+    "rounds": 5.22
+   },
+   {
+    "id": "galactus",
+    "name": "Galactus",
+    "cls": "S+",
+    "cost": 7,
+    "tier": 6,
+    "win": 78,
+    "ko": 53,
+    "rounds": 5.28
+   },
+   {
+    "id": "adam-warlock",
+    "name": "Adam Warlock",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 69.5,
+    "ko": 44,
+    "rounds": 5.48
+   },
+   {
+    "id": "star-lord",
+    "name": "Star-Lord",
+    "cls": "D",
+    "cost": 1,
+    "tier": 1,
+    "win": 16.5,
+    "ko": 59,
+    "rounds": 5.16
+   },
+   {
+    "id": "gamora",
+    "name": "Gamora",
+    "cls": "B",
+    "cost": 3,
+    "tier": 3,
+    "win": 40.8,
+    "ko": 56,
+    "rounds": 5.31
+   },
+   {
+    "id": "rocket-raccoon",
+    "name": "Rocket Raccoon",
+    "cls": "D",
+    "cost": 1,
+    "tier": 1,
+    "win": 19.4,
+    "ko": 66,
+    "rounds": 4.93
+   },
+   {
+    "id": "groot",
+    "name": "Groot",
+    "cls": "B",
+    "cost": 4,
+    "tier": 3,
+    "win": 65.5,
+    "ko": 46,
+    "rounds": 5.4
+   },
+   {
+    "id": "drax",
+    "name": "Drax",
+    "cls": "B",
+    "cost": 4,
+    "tier": 3,
+    "win": 63.4,
+    "ko": 63,
+    "rounds": 5.12
+   },
+   {
+    "id": "nebula",
+    "name": "Nebula",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 44,
+    "ko": 52,
+    "rounds": 5.35
+   },
+   {
+    "id": "mantis",
+    "name": "Mantis",
+    "cls": "B",
+    "cost": 2,
+    "tier": 3,
+    "win": 14.2,
+    "ko": 52,
+    "rounds": 5.27
+   },
+   {
+    "id": "shang-chi",
+    "name": "Shang-Chi",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 39,
+    "ko": 54,
+    "rounds": 5.3
+   },
+   {
+    "id": "moon-knight",
+    "name": "Moon Knight",
+    "cls": "C",
+    "cost": 2,
+    "tier": 2,
+    "win": 33.2,
+    "ko": 55,
+    "rounds": 5.28
+   },
+   {
+    "id": "ghost-rider",
+    "name": "Ghost Rider",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 70.7,
+    "ko": 63,
+    "rounds": 5.1
+   },
+   {
+    "id": "namor",
+    "name": "Namor",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 63.4,
+    "ko": 56,
+    "rounds": 5.2
+   },
+   {
+    "id": "sentry",
+    "name": "Sentry",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 78.2,
+    "ko": 64,
+    "rounds": 5.05
+   },
+   {
+    "id": "zarathos",
+    "name": "Zarathos",
+    "cls": "S+",
+    "cost": 8,
+    "tier": 6,
+    "win": 80.8,
+    "ko": 44,
+    "rounds": 5.46
+   },
+   {
+    "id": "nova-richard-rider",
+    "name": "Nova (Richard Rider)",
+    "cls": "S",
+    "cost": 5,
+    "tier": 5,
+    "win": 45.6,
+    "ko": 55,
+    "rounds": 5.25
+   },
+   {
+    "id": "beta-ray-bill",
+    "name": "Beta Ray Bill",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 64.7,
+    "ko": 61,
+    "rounds": 5.15
+   },
+   {
+    "id": "black-bolt",
+    "name": "Black Bolt",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 66.2,
+    "ko": 61,
+    "rounds": 5.06
+   },
+   {
+    "id": "ronan-the-accuser",
+    "name": "Ronan the Accuser",
+    "cls": "A",
+    "cost": 5,
+    "tier": 4,
+    "win": 74.1,
+    "ko": 59,
+    "rounds": 5.17
+   },
+   {
+    "id": "annihilus",
+    "name": "Annihilus",
+    "cls": "A",
+    "cost": 6,
+    "tier": 4,
+    "win": 82.1,
+    "ko": 54,
+    "rounds": 5.27
+   },
+   {
+    "id": "gladiator-kallark",
+    "name": "Gladiator (Kallark)",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 75.4,
+    "ko": 65,
+    "rounds": 5.07
+   },
+   {
+    "id": "hyperion",
+    "name": "Hyperion",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 78.8,
+    "ko": 62,
+    "rounds": 5.15
+   },
+   {
+    "id": "odin",
+    "name": "Odin",
+    "cls": "S+",
+    "cost": 8,
+    "tier": 6,
+    "win": 73.4,
+    "ko": 49,
+    "rounds": 5.27
+   },
+   {
+    "id": "doctor-voodoo",
+    "name": "Doctor Voodoo",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 57.5,
+    "ko": 39,
+    "rounds": 5.61
+   },
+   {
+    "id": "dormammu",
+    "name": "Dormammu",
+    "cls": "S+",
+    "cost": 8,
+    "tier": 6,
+    "win": 76,
+    "ko": 59,
+    "rounds": 5.15
+   },
+   {
+    "id": "baron-mordo",
+    "name": "Baron Mordo",
+    "cls": "A",
+    "cost": 3,
+    "tier": 4,
+    "win": 36.2,
+    "ko": 44,
+    "rounds": 5.5
+   },
+   {
+    "id": "mephisto",
+    "name": "Mephisto",
+    "cls": "S+",
+    "cost": 8,
+    "tier": 6,
+    "win": 69,
+    "ko": 59,
+    "rounds": 5.14
+   },
+   {
+    "id": "enchantress",
+    "name": "Enchantress",
+    "cls": "A",
+    "cost": 3,
+    "tier": 4,
+    "win": 24,
+    "ko": 45,
+    "rounds": 5.44
+   },
+   {
+    "id": "kang-the-conqueror",
+    "name": "Kang the Conqueror",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 43.3,
+    "ko": 52,
+    "rounds": 5.38
+   },
+   {
+    "id": "red-skull",
+    "name": "Red Skull",
+    "cls": "D",
+    "cost": 1,
+    "tier": 1,
+    "win": 23,
+    "ko": 68,
+    "rounds": 4.9
+   },
+   {
+    "id": "surtur",
+    "name": "Surtur",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 82.8,
+    "ko": 74,
+    "rounds": 4.71
+   },
+   {
+    "id": "abomination",
+    "name": "Abomination",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 66.3,
+    "ko": 52,
+    "rounds": 5.32
+   },
+   {
+    "id": "gorr-the-god-butcher",
+    "name": "Gorr the God Butcher",
+    "cls": "S",
+    "cost": 6,
+    "tier": 5,
+    "win": 67.6,
+    "ko": 63,
+    "rounds": 5.05
+   },
+   {
+    "id": "ikaris",
+    "name": "Ikaris",
+    "cls": "A",
+    "cost": 4,
+    "tier": 4,
+    "win": 68,
+    "ko": 64,
+    "rounds": 5.06
+   }
+  ],
+  "perClasse": {
+   "A": {
+    "n": 36,
+    "media": 59.7,
+    "min": 24,
+    "max": 82.1
+   },
+   "C": {
+    "n": 14,
+    "media": 30.7,
+    "min": 8.9,
+    "max": 44.4
+   },
+   "S": {
+    "n": 18,
+    "media": 68.7,
+    "min": 41.8,
+    "max": 83.8
+   },
+   "D": {
+    "n": 9,
+    "media": 20.3,
+    "min": 11.2,
+    "max": 46.9
+   },
+   "B": {
+    "n": 34,
+    "media": 39,
+    "min": 11.2,
+    "max": 69.1
+   },
+   "S+": {
+    "n": 9,
+    "media": 75,
+    "min": 48.7,
+    "max": 86
+   }
+  }
+ },
+ "T": {
+  "partite": 30000,
+  "ms": 3701,
+  "rows": [
+   {
+    "id": "iron-man",
+    "name": "Iron Man",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1524,
+    "win": 55
+   },
+   {
+    "id": "captain-america",
+    "name": "Captain America",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1837,
+    "win": 46.1
+   },
+   {
+    "id": "thor",
+    "name": "Thor",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1021,
+    "win": 63.3
+   },
+   {
+    "id": "hulk",
+    "name": "Hulk",
+    "cls": "A",
+    "cost": 5,
+    "inTeams": 1328,
+    "win": 63.2
+   },
+   {
+    "id": "black-widow",
+    "name": "Black Widow",
+    "cls": "D",
+    "cost": 1,
+    "inTeams": 1971,
+    "win": 35.7
+   },
+   {
+    "id": "hawkeye",
+    "name": "Hawkeye",
+    "cls": "D",
+    "cost": 1,
+    "inTeams": 1966,
+    "win": 36.3
+   },
+   {
+    "id": "scarlet-witch",
+    "name": "Scarlet Witch",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1081,
+    "win": 49.5
+   },
+   {
+    "id": "vision",
+    "name": "Vision",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1567,
+    "win": 57
+   },
+   {
+    "id": "doctor-strange",
+    "name": "Doctor Strange",
+    "cls": "S",
+    "cost": 5,
+    "inTeams": 1283,
+    "win": 54.2
+   },
+   {
+    "id": "captain-marvel",
+    "name": "Captain Marvel",
+    "cls": "S",
+    "cost": 7,
+    "inTeams": 728,
+    "win": 69.6
+   },
+   {
+    "id": "black-panther",
+    "name": "Black Panther",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1807,
+    "win": 46.5
+   },
+   {
+    "id": "ant-man",
+    "name": "Ant-Man",
+    "cls": "B",
+    "cost": 2,
+    "inTeams": 1787,
+    "win": 35
+   },
+   {
+    "id": "wasp",
+    "name": "Wasp",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1777,
+    "win": 39.2
+   },
+   {
+    "id": "falcon",
+    "name": "Falcon",
+    "cls": "D",
+    "cost": 1,
+    "inTeams": 1938,
+    "win": 43.3
+   },
+   {
+    "id": "war-machine",
+    "name": "War Machine",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1757,
+    "win": 55.3
+   },
+   {
+    "id": "she-hulk",
+    "name": "She-Hulk",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1495,
+    "win": 58.7
+   },
+   {
+    "id": "luke-cage",
+    "name": "Luke Cage",
+    "cls": "B",
+    "cost": 4,
+    "inTeams": 1459,
+    "win": 62.1
+   },
+   {
+    "id": "iron-fist",
+    "name": "Iron Fist",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1746,
+    "win": 51.7
+   },
+   {
+    "id": "daredevil",
+    "name": "Daredevil",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1859,
+    "win": 37.1
+   },
+   {
+    "id": "ms-marvel-kamala-khan",
+    "name": "Ms. Marvel (Kamala Khan)",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1776,
+    "win": 45.4
+   },
+   {
+    "id": "quicksilver",
+    "name": "Quicksilver",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1708,
+    "win": 36.7
+   },
+   {
+    "id": "hercules",
+    "name": "Hercules",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1469,
+    "win": 61.2
+   },
+   {
+    "id": "rune-king-thor",
+    "name": "Rune King Thor",
+    "cls": "S+",
+    "cost": 8,
+    "inTeams": 444,
+    "win": 59
+   },
+   {
+    "id": "winter-soldier",
+    "name": "Winter Soldier",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1851,
+    "win": 51.7
+   },
+   {
+    "id": "captain-britain",
+    "name": "Captain Britain",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1540,
+    "win": 56.3
+   },
+   {
+    "id": "punisher",
+    "name": "Punisher",
+    "cls": "D",
+    "cost": 1,
+    "inTeams": 1874,
+    "win": 37.7
+   },
+   {
+    "id": "mr-fantastic",
+    "name": "Mr. Fantastic",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1763,
+    "win": 41.9
+   },
+   {
+    "id": "invisible-woman",
+    "name": "Invisible Woman",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1539,
+    "win": 52
+   },
+   {
+    "id": "human-torch",
+    "name": "Human Torch",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1526,
+    "win": 54.1
+   },
+   {
+    "id": "the-thing",
+    "name": "The Thing",
+    "cls": "A",
+    "cost": 5,
+    "inTeams": 1345,
+    "win": 63.4
+   },
+   {
+    "id": "wolverine",
+    "name": "Wolverine",
+    "cls": "B",
+    "cost": 4,
+    "inTeams": 1518,
+    "win": 61.9
+   },
+   {
+    "id": "jean-grey",
+    "name": "Jean Grey",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1529,
+    "win": 51.3
+   },
+   {
+    "id": "cyclops",
+    "name": "Cyclops",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1661,
+    "win": 48
+   },
+   {
+    "id": "storm",
+    "name": "Storm",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1582,
+    "win": 56
+   },
+   {
+    "id": "magneto",
+    "name": "Magneto",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1479,
+    "win": 59.2
+   },
+   {
+    "id": "professor-x",
+    "name": "Professor X",
+    "cls": "A",
+    "cost": 3,
+    "inTeams": 1766,
+    "win": 40.6
+   },
+   {
+    "id": "rogue",
+    "name": "Rogue",
+    "cls": "A",
+    "cost": 5,
+    "inTeams": 1285,
+    "win": 64.9
+   },
+   {
+    "id": "gambit",
+    "name": "Gambit",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1728,
+    "win": 40.7
+   },
+   {
+    "id": "nightcrawler",
+    "name": "Nightcrawler",
+    "cls": "B",
+    "cost": 2,
+    "inTeams": 1781,
+    "win": 36.9
+   },
+   {
+    "id": "colossus",
+    "name": "Colossus",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1461,
+    "win": 58.4
+   },
+   {
+    "id": "mystique",
+    "name": "Mystique",
+    "cls": "C",
+    "cost": 1,
+    "inTeams": 1876,
+    "win": 37.1
+   },
+   {
+    "id": "deadpool",
+    "name": "Deadpool",
+    "cls": "B",
+    "cost": 2,
+    "inTeams": 1866,
+    "win": 48.8
+   },
+   {
+    "id": "cable",
+    "name": "Cable",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1542,
+    "win": 51.5
+   },
+   {
+    "id": "psylocke",
+    "name": "Psylocke",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1757,
+    "win": 47.6
+   },
+   {
+    "id": "apocalypse",
+    "name": "Apocalypse",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1083,
+    "win": 57.3
+   },
+   {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "cls": "S+",
+    "cost": 8,
+    "inTeams": 443,
+    "win": 64.7
+   },
+   {
+    "id": "beast",
+    "name": "Beast",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1780,
+    "win": 43.5
+   },
+   {
+    "id": "iceman",
+    "name": "Iceman",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1504,
+    "win": 48.8
+   },
+   {
+    "id": "archangel",
+    "name": "Archangel",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1742,
+    "win": 48.8
+   },
+   {
+    "id": "emma-frost",
+    "name": "Emma Frost",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1535,
+    "win": 48
+   },
+   {
+    "id": "jubilee",
+    "name": "Jubilee",
+    "cls": "B",
+    "cost": 2,
+    "inTeams": 1846,
+    "win": 35.3
+   },
+   {
+    "id": "bishop",
+    "name": "Bishop",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1762,
+    "win": 46.9
+   },
+   {
+    "id": "havok",
+    "name": "Havok",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1566,
+    "win": 50.7
+   },
+   {
+    "id": "sabretooth",
+    "name": "Sabretooth",
+    "cls": "B",
+    "cost": 4,
+    "inTeams": 1449,
+    "win": 57.9
+   },
+   {
+    "id": "juggernaut",
+    "name": "Juggernaut",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1510,
+    "win": 63.1
+   },
+   {
+    "id": "magik",
+    "name": "Magik",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1513,
+    "win": 54.7
+   },
+   {
+    "id": "x-23",
+    "name": "X-23",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1719,
+    "win": 48.6
+   },
+   {
+    "id": "domino",
+    "name": "Domino",
+    "cls": "C",
+    "cost": 1,
+    "inTeams": 1911,
+    "win": 35.6
+   },
+   {
+    "id": "cannonball",
+    "name": "Cannonball",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1727,
+    "win": 50.2
+   },
+   {
+    "id": "legion",
+    "name": "Legion",
+    "cls": "S+",
+    "cost": 6,
+    "inTeams": 1117,
+    "win": 44.4
+   },
+   {
+    "id": "spider-man-peter-parker",
+    "name": "Spider-Man (Peter Parker)",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1678,
+    "win": 47.9
+   },
+   {
+    "id": "spider-man-miles-morales",
+    "name": "Spider-Man (Miles Morales)",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1754,
+    "win": 42.5
+   },
+   {
+    "id": "spider-gwen",
+    "name": "Spider-Gwen",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1729,
+    "win": 41.4
+   },
+   {
+    "id": "venom",
+    "name": "Venom",
+    "cls": "A",
+    "cost": 5,
+    "inTeams": 1336,
+    "win": 71.6
+   },
+   {
+    "id": "carnage",
+    "name": "Carnage",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1547,
+    "win": 60
+   },
+   {
+    "id": "green-goblin",
+    "name": "Green Goblin",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1794,
+    "win": 48.6
+   },
+   {
+    "id": "doctor-octopus",
+    "name": "Doctor Octopus",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1765,
+    "win": 51
+   },
+   {
+    "id": "mysterio",
+    "name": "Mysterio",
+    "cls": "C",
+    "cost": 1,
+    "inTeams": 1909,
+    "win": 34.3
+   },
+   {
+    "id": "black-cat",
+    "name": "Black Cat",
+    "cls": "D",
+    "cost": 1,
+    "inTeams": 1912,
+    "win": 34.5
+   },
+   {
+    "id": "knull",
+    "name": "Knull",
+    "cls": "S+",
+    "cost": 7,
+    "inTeams": 729,
+    "win": 63.5
+   },
+   {
+    "id": "spider-man-2099",
+    "name": "Spider-Man 2099",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1679,
+    "win": 44.1
+   },
+   {
+    "id": "spider-woman-jessica-drew",
+    "name": "Spider-Woman (Jessica Drew)",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1678,
+    "win": 43.4
+   },
+   {
+    "id": "scarlet-spider-ben-reilly",
+    "name": "Scarlet Spider (Ben Reilly)",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1717,
+    "win": 50.2
+   },
+   {
+    "id": "silk",
+    "name": "Silk",
+    "cls": "B",
+    "cost": 2,
+    "inTeams": 1807,
+    "win": 41.3
+   },
+   {
+    "id": "agent-venom",
+    "name": "Agent Venom",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1732,
+    "win": 51.3
+   },
+   {
+    "id": "anti-venom",
+    "name": "Anti-Venom",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1523,
+    "win": 51.4
+   },
+   {
+    "id": "kingpin",
+    "name": "Kingpin",
+    "cls": "D",
+    "cost": 2,
+    "inTeams": 1873,
+    "win": 52.2
+   },
+   {
+    "id": "sandman",
+    "name": "Sandman",
+    "cls": "B",
+    "cost": 4,
+    "inTeams": 1566,
+    "win": 66.3
+   },
+   {
+    "id": "electro",
+    "name": "Electro",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1765,
+    "win": 55.2
+   },
+   {
+    "id": "kraven-the-hunter",
+    "name": "Kraven the Hunter",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1898,
+    "win": 48.7
+   },
+   {
+    "id": "thanos",
+    "name": "Thanos",
+    "cls": "S",
+    "cost": 5,
+    "inTeams": 1288,
+    "win": 53.7
+   },
+   {
+    "id": "loki",
+    "name": "Loki",
+    "cls": "S",
+    "cost": 5,
+    "inTeams": 1263,
+    "win": 44.7
+   },
+   {
+    "id": "hela",
+    "name": "Hela",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 996,
+    "win": 54.2
+   },
+   {
+    "id": "doctor-doom",
+    "name": "Doctor Doom",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1544,
+    "win": 52.6
+   },
+   {
+    "id": "ultron",
+    "name": "Ultron",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1571,
+    "win": 59.7
+   },
+   {
+    "id": "silver-surfer",
+    "name": "Silver Surfer",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1034,
+    "win": 59.8
+   },
+   {
+    "id": "galactus",
+    "name": "Galactus",
+    "cls": "S+",
+    "cost": 7,
+    "inTeams": 679,
+    "win": 58.4
+   },
+   {
+    "id": "adam-warlock",
+    "name": "Adam Warlock",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1008,
+    "win": 59.3
+   },
+   {
+    "id": "star-lord",
+    "name": "Star-Lord",
+    "cls": "D",
+    "cost": 1,
+    "inTeams": 1958,
+    "win": 40.1
+   },
+   {
+    "id": "gamora",
+    "name": "Gamora",
+    "cls": "B",
+    "cost": 3,
+    "inTeams": 1614,
+    "win": 46.9
+   },
+   {
+    "id": "rocket-raccoon",
+    "name": "Rocket Raccoon",
+    "cls": "D",
+    "cost": 1,
+    "inTeams": 1944,
+    "win": 39
+   },
+   {
+    "id": "groot",
+    "name": "Groot",
+    "cls": "B",
+    "cost": 4,
+    "inTeams": 1494,
+    "win": 63.7
+   },
+   {
+    "id": "drax",
+    "name": "Drax",
+    "cls": "B",
+    "cost": 4,
+    "inTeams": 1552,
+    "win": 59.3
+   },
+   {
+    "id": "nebula",
+    "name": "Nebula",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1836,
+    "win": 50.2
+   },
+   {
+    "id": "mantis",
+    "name": "Mantis",
+    "cls": "B",
+    "cost": 2,
+    "inTeams": 1885,
+    "win": 36.9
+   },
+   {
+    "id": "shang-chi",
+    "name": "Shang-Chi",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1843,
+    "win": 48.5
+   },
+   {
+    "id": "moon-knight",
+    "name": "Moon Knight",
+    "cls": "C",
+    "cost": 2,
+    "inTeams": 1827,
+    "win": 47.3
+   },
+   {
+    "id": "ghost-rider",
+    "name": "Ghost Rider",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1044,
+    "win": 55.9
+   },
+   {
+    "id": "namor",
+    "name": "Namor",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1612,
+    "win": 59.2
+   },
+   {
+    "id": "sentry",
+    "name": "Sentry",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1036,
+    "win": 61.3
+   },
+   {
+    "id": "zarathos",
+    "name": "Zarathos",
+    "cls": "S+",
+    "cost": 8,
+    "inTeams": 413,
+    "win": 57.9
+   },
+   {
+    "id": "nova-richard-rider",
+    "name": "Nova (Richard Rider)",
+    "cls": "S",
+    "cost": 5,
+    "inTeams": 1356,
+    "win": 44.6
+   },
+   {
+    "id": "beta-ray-bill",
+    "name": "Beta Ray Bill",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1088,
+    "win": 55.1
+   },
+   {
+    "id": "black-bolt",
+    "name": "Black Bolt",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1569,
+    "win": 55.5
+   },
+   {
+    "id": "ronan-the-accuser",
+    "name": "Ronan the Accuser",
+    "cls": "A",
+    "cost": 5,
+    "inTeams": 1287,
+    "win": 62.8
+   },
+   {
+    "id": "annihilus",
+    "name": "Annihilus",
+    "cls": "A",
+    "cost": 6,
+    "inTeams": 993,
+    "win": 71.7
+   },
+   {
+    "id": "gladiator-kallark",
+    "name": "Gladiator (Kallark)",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 964,
+    "win": 61.3
+   },
+   {
+    "id": "hyperion",
+    "name": "Hyperion",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1079,
+    "win": 64.3
+   },
+   {
+    "id": "odin",
+    "name": "Odin",
+    "cls": "S+",
+    "cost": 8,
+    "inTeams": 380,
+    "win": 42.5
+   },
+   {
+    "id": "doctor-voodoo",
+    "name": "Doctor Voodoo",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1581,
+    "win": 54
+   },
+   {
+    "id": "dormammu",
+    "name": "Dormammu",
+    "cls": "S+",
+    "cost": 8,
+    "inTeams": 418,
+    "win": 47.8
+   },
+   {
+    "id": "baron-mordo",
+    "name": "Baron Mordo",
+    "cls": "A",
+    "cost": 3,
+    "inTeams": 1713,
+    "win": 46.6
+   },
+   {
+    "id": "mephisto",
+    "name": "Mephisto",
+    "cls": "S+",
+    "cost": 8,
+    "inTeams": 442,
+    "win": 40.4
+   },
+   {
+    "id": "enchantress",
+    "name": "Enchantress",
+    "cls": "A",
+    "cost": 3,
+    "inTeams": 1861,
+    "win": 42.6
+   },
+   {
+    "id": "kang-the-conqueror",
+    "name": "Kang the Conqueror",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1516,
+    "win": 44.8
+   },
+   {
+    "id": "red-skull",
+    "name": "Red Skull",
+    "cls": "D",
+    "cost": 1,
+    "inTeams": 2026,
+    "win": 43.4
+   },
+   {
+    "id": "surtur",
+    "name": "Surtur",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1038,
+    "win": 64.1
+   },
+   {
+    "id": "abomination",
+    "name": "Abomination",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1484,
+    "win": 64.4
+   },
+   {
+    "id": "gorr-the-god-butcher",
+    "name": "Gorr the God Butcher",
+    "cls": "S",
+    "cost": 6,
+    "inTeams": 1062,
+    "win": 53
+   },
+   {
+    "id": "ikaris",
+    "name": "Ikaris",
+    "cls": "A",
+    "cost": 4,
+    "inTeams": 1507,
+    "win": 62.9
+   }
+  ],
+  "composizioni": [
+   {
+    "k": "A+A+A",
+    "n": 1835,
+    "win": 68
+   },
+   {
+    "k": "A+C+S",
+    "n": 2555,
+    "win": 62.2
+   },
+   {
+    "k": "A+C+S+",
+    "n": 606,
+    "win": 62
+   },
+   {
+    "k": "A+A+S",
+    "n": 887,
+    "win": 61.7
+   },
+   {
+    "k": "A+A+B",
+    "n": 5892,
+    "win": 61.4
+   },
+   {
+    "k": "A+B+S",
+    "n": 4708,
+    "win": 61.3
+   },
+   {
+    "k": "D+S+S",
+    "n": 311,
+    "win": 60.6
+   },
+   {
+    "k": "A+D+S+",
+    "n": 655,
+    "win": 59.8
+   },
+   {
+    "k": "C+S+S",
+    "n": 283,
+    "win": 57.8
+   },
+   {
+    "k": "A+A+C",
+    "n": 2497,
+    "win": 56.3
+   },
+   {
+    "k": "B+B+S",
+    "n": 2781,
+    "win": 55.6
+   },
+   {
+    "k": "A+D+S",
+    "n": 1693,
+    "win": 55
+   },
+   {
+    "k": "B+C+S+",
+    "n": 1088,
+    "win": 54.2
+   },
+   {
+    "k": "A+B+S+",
+    "n": 457,
+    "win": 53.1
+   },
+   {
+    "k": "A+A+D",
+    "n": 1615,
+    "win": 52.5
+   },
+   {
+    "k": "C+C+S+",
+    "n": 257,
+    "win": 52.3
+   },
+   {
+    "k": "C+C+S",
+    "n": 423,
+    "win": 51.8
+   },
+   {
+    "k": "B+C+S",
+    "n": 2422,
+    "win": 51.5
+   },
+   {
+    "k": "A+B+B",
+    "n": 5635,
+    "win": 50.5
+   },
+   {
+    "k": "B+B+S+",
+    "n": 643,
+    "win": 49.5
+   },
+   {
+    "k": "B+D+S+",
+    "n": 800,
+    "win": 48.5
+   },
+   {
+    "k": "B+D+S",
+    "n": 1559,
+    "win": 47.6
+   },
+   {
+    "k": "A+B+C",
+    "n": 4849,
+    "win": 45.9
+   },
+   {
+    "k": "C+D+S+",
+    "n": 339,
+    "win": 42.6
+   },
+   {
+    "k": "C+D+S",
+    "n": 643,
+    "win": 41.7
+   },
+   {
+    "k": "A+B+D",
+    "n": 3176,
+    "win": 39.4
+   },
+   {
+    "k": "B+B+B",
+    "n": 1668,
+    "win": 38.4
+   },
+   {
+    "k": "D+D+S",
+    "n": 218,
+    "win": 37.2
+   },
+   {
+    "k": "A+C+C",
+    "n": 926,
+    "win": 37.1
+   },
+   {
+    "k": "A+C+D",
+    "n": 1264,
+    "win": 35.6
+   },
+   {
+    "k": "B+B+C",
+    "n": 2183,
+    "win": 32.6
+   },
+   {
+    "k": "B+B+D",
+    "n": 1476,
+    "win": 31.3
+   },
+   {
+    "k": "A+D+D",
+    "n": 378,
+    "win": 30.3
+   },
+   {
+    "k": "B+C+C",
+    "n": 860,
+    "win": 28.4
+   },
+   {
+    "k": "B+C+D",
+    "n": 1239,
+    "win": 23.6
+   },
+   {
+    "k": "C+C+D",
+    "n": 221,
+    "win": 19.2
+   },
+   {
+    "k": "B+D+D",
+    "n": 345,
+    "win": 16.7
+   }
+  ]
+ },
+ "Y": {
+  "squadre": 6000,
+  "avversari": 40,
+  "ms": 25071,
+  "top": [
+   {
+    "team": [
+     "Doctor Octopus",
+     "Annihilus",
+     "Carnage"
+    ],
+    "win": 95,
+    "syn": 0,
+    "cost": 12
+   },
+   {
+    "team": [
+     "Rogue",
+     "Wolverine",
+     "Sandman"
+    ],
+    "win": 92.5,
+    "syn": 0,
+    "cost": 13
+   },
+   {
+    "team": [
+     "She-Hulk",
+     "The Thing",
+     "Hercules"
+    ],
+    "win": 92.5,
+    "syn": 0,
+    "cost": 13
+   },
+   {
+    "team": [
+     "Black Bolt",
+     "Doctor Doom",
+     "Venom"
+    ],
+    "win": 92.5,
+    "syn": 0,
+    "cost": 13
+   },
+   {
+    "team": [
+     "Hyperion",
+     "Luke Cage",
+     "Captain America"
+    ],
+    "win": 92.5,
+    "syn": 0,
+    "cost": 12
+   },
+   {
+    "team": [
+     "Sentry",
+     "Spider-Man (Miles Morales)",
+     "Groot"
+    ],
+    "win": 92.5,
+    "syn": 0,
+    "cost": 13
+   },
+   {
+    "team": [
+     "Thor",
+     "Scarlet Spider (Ben Reilly)",
+     "Wolverine"
+    ],
+    "win": 91.3,
+    "syn": 0,
+    "cost": 13
+   },
+   {
+    "team": [
+     "Iron Man",
+     "Sandman",
+     "Hercules"
+    ],
+    "win": 90,
+    "syn": 0,
+    "cost": 12
+   },
+   {
+    "team": [
+     "Doctor Octopus",
+     "Knull",
+     "Hercules"
+    ],
+    "win": 90,
+    "syn": 0,
+    "cost": 13
+   },
+   {
+    "team": [
+     "Hela",
+     "Magneto",
+     "Kingpin"
+    ],
+    "win": 90,
+    "syn": 0,
+    "cost": 12
+   },
+   {
+    "team": [
+     "Iron Fist",
+     "Venom",
+     "Rogue"
+    ],
+    "win": 90,
+    "syn": 0,
+    "cost": 13
+   },
+   {
+    "team": [
+     "Wolverine",
+     "Sentry",
+     "Kingpin"
+    ],
+    "win": 90,
+    "syn": 0,
+    "cost": 12
+   },
+   {
+    "team": [
+     "Black Widow",
+     "Venom",
+     "Captain Marvel"
+    ],
+    "win": 90,
+    "syn": 0,
+    "cost": 13
+   },
+   {
+    "team": [
+     "Captain Marvel",
+     "Black Panther",
+     "Groot"
+    ],
+    "win": 90,
+    "syn": 0,
+    "cost": 13
+   },
+   {
+    "team": [
+     "Human Torch",
+     "Hulk",
+     "Groot"
+    ],
+    "win": 90,
+    "syn": 0,
+    "cost": 13
+   }
+  ],
+  "perSinergie": {
+   "0": {
+    "n": 5799,
+    "media": 45.8
+   },
+   "1": {
+    "n": 199,
+    "media": 46.1
+   },
+   "2": {
+    "n": 2,
+    "media": 33.1
+   }
+  },
+  "oltre90": 16,
+  "sopra80": 156
+ },
+ "V": [
+  {
+   "a": "thor",
+   "b": "rune-king-thor",
+   "costA": 6,
+   "costB": 8,
+   "winA": 23.5,
+   "dup": true
+  },
+  {
+   "a": "jean-grey",
+   "b": "phoenix",
+   "costA": 4,
+   "costB": 8,
+   "winA": 8.7,
+   "dup": true
+  },
+  {
+   "a": "ghost-rider",
+   "b": "zarathos",
+   "costA": 6,
+   "costB": 8,
+   "winA": 22.3,
+   "dup": true
+  }
+ ],
+ "P": {
+  "recluta": 0,
+  "agente": 1385,
+  "stratega": 1063
+ }
+}

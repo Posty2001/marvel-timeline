@@ -4,7 +4,7 @@
  * Le statistiche dei combattenti sono QUELLE DI G1.5 (non modificate): qui si derivano solo valori di duello. */
 (function (root) {
 'use strict';
-const RULES = '4.0-tattico', MAXR = 4, ENMAX = 5, CAP = 3;
+const RULES = '4.0-tattico', REV = '4.1.0', MAXR = 4, ENMAX = 5, CAP = 3; /* REV: G1.7 — roster a 120, meccaniche generiche parametriche, nuovi stati Ardente/Indebolito */
 const ACT = ['assalto', 'guardia', 'schivata', 'recupero', 'speciale'];
 const AN = { assalto: 'Assalto', guardia: 'Guardia', schivata: 'Schivata', recupero: 'Recupero', speciale: 'Speciale' };
 const ST = {
@@ -12,7 +12,9 @@ const ST = {
   esposto:    { n: 'Esposto',    d: 'danni subiti +25%' },
   rallentato: { n: 'Rallentato', d: 'velocità −25' },
   sigillato:  { n: 'Sigillato',  d: 'non può usare lo Speciale' },
-  furia:      { n: 'Furia',      d: 'danni inflitti +25%' }
+  furia:      { n: 'Furia',      d: 'danni inflitti +25%' },
+  ardente:    { n: 'Ardente',    d: 'subisce il 5% dei PV massimi a inizio round (ignora gli Scudi)' },
+  indebolito: { n: 'Indebolito', d: 'danni inflitti −20%' }
 };
 /* Costo di reclutamento per classe G1.5 (bilanciamento = reclutamento + composizione, non nerf delle statistiche) */
 const COST = { D: 1, C: 2, B: 3, A: 4, S: 6, 'S+': 8 };
@@ -21,6 +23,13 @@ const COMP_SH = 8; /* «Squadra completa» (3 ruoli diversi): +1 Energia inizial
 /* Aggiustamento di reclutamento (leva di bilanciamento: costo, non statistiche) */
 const COSTADJ = { 'doctor-strange': -1, 'knull': -1, 'galactus': -1, 'deadpool': -1, 'thanos': -1, 'hulk': 1 };
 const costOf = (r) => COST[r.cls] + (COSTADJ[r.id] || 0);
+/* G1.7 — meccaniche generiche: passiva/contromossa = [id, nome, testo] + parametri (pp/cp). Il testo è generato dai parametri (tools/g17/dsl.py): mai in disaccordo con il motore. */
+const gp = (f, id) => (f.pa[0] === id ? (f.pp || {}) : null);
+const gc = (f, id) => (f.co[0] === id ? (f.cp || {}) : null);
+const BADST = ['stordito', 'esposto', 'rallentato', 'sigillato', 'ardente', 'indebolito'];
+const hasBad = (f) => BADST.some((k) => f.st[k] > 0);
+const DOSS = {};
+const sameChar = (a, b) => !!(a && b && a.id !== b.id && (a.base === b.id || b.base === a.id || (a.base && a.base === b.base)));
 
 /* ---------- Scenari con conseguenze strategiche ---------- */
 const SCN = {
@@ -113,16 +122,19 @@ function makeFighter(rec, extra) {
     m: Object.assign({}, k.res || {}), vul: Object.assign({}, k.vul || {}),
     uses: k.s.uses, fl: {}, mfl: {}, bonus: { atk: 1, spd: 0 }, ex: ex
   };
-  f.sp = { n: k.s.n, cost: k.s.cost, d: k.s.d }; f.pa = k.p; f.co = k.c;
+  f.sp = { n: k.s.n, cost: k.s.cost, d: k.s.d }; f.pa = k.p; f.co = k.c; f.pp = k.pp || null; f.cp = k.cp || null;
+  if (f.pa[0] === 'g_battery') { f.en0 = Math.min(ENMAX, f.en0 + f.pp.n); f.en = f.en0; }
   return f;
 }
 /* ---------- Squadra, sinergie ---------- */
 function teamInfo(ids, recs) {
   const members = ids.map((i) => recs[i]), syn = [];
   for (const sy of SYN) if (sy.ids.every((i) => ids.indexOf(i) >= 0)) syn.push(sy);
+  if (syn.length > 2) syn.length = 2; /* G1.7: al massimo due sinergie narrative per squadra (nessun accumulo) */
+  let dup = false; for (let a = 0; a < members.length; a++) for (let b = a + 1; b < members.length; b++) if (sameChar(members[a], members[b])) dup = true;
   const roles = new Set(members.map((m) => m.ideal));
   const comp = roles.size === members.length && members.length >= 3;
-  return { cost: members.reduce((a, m) => a + costOf(m), 0), syn, comp };
+  return { cost: members.reduce((a, m) => a + costOf(m), 0), syn, comp, dup };
 }
 function applyTeamBonus(f, info, withEn) {
   for (const sy of info.syn) if (sy.ids.indexOf(f.id) >= 0) {
@@ -152,6 +164,7 @@ function startDuel(M, ia, ib) {
     const first = !f.mfl.entered; f.mfl.entered = 1;
     const fresh = first || M.opt.en === 'reset'; if (fresh) f.en = f.en0; /* risorsa: con 'persist' l'Energia si porta dietro; bonus iniziali una sola volta per fighter */
     applyTeamBonus(f, T[i].info, fresh); f.stat.duels++;
+    const ar = gp(f, 'g_armor'); if (ar) { f.shield += ar.sh; f.shLife = Math.max(f.shLife, ar.life); }
   });
   M.n++; M.duel = { round: 1, done: false, res: null, hist: [[], []] };
   return M.duel;
@@ -178,7 +191,13 @@ function effA(M, f, foe, kind) {
   if (f.pa[0] === 'tuono' && f.fl.last === 'assalto') a *= 1.2;
   if (f.pa[0] === 'titano' && foe.pv / foe.pvMax < 0.5) a *= 1.15;
   if (f.pa[0] === 'fame' && M.duel) a *= 1 + Math.min(0.32, 0.08 * (M.duel.round - 1));
+  let q;
+  if ((q = gp(f, 'g_rage'))) a *= 1 + Math.min(q.max, q.k * (1 - f.pv / f.pvMax));
+  if ((q = gp(f, 'g_chain')) && f.fl.last === 'assalto') a *= 1 + q.x;
+  if ((q = gp(f, 'g_hunter')) && foe.pv / foe.pvMax < q.thr) a *= 1 + q.x;
+  if ((q = gp(f, 'g_ender')) && hasBad(foe)) a *= 1 + q.x;
   if (f.st.furia > 0) a *= 1.25;
+  if (f.st.indebolito > 0) a *= 0.8;
   if (kind === 'assalto' && f.st.stordito > 0) a *= 0.7;
   return a;
 }
@@ -197,7 +216,10 @@ function resolve(M, actA, actB) {
     f.en = Math.min(ENMAX, f.en + 1 + (sc.en || 0));
     if (f.pa[0] === 'fame' && D.round % 2 === 0) { f.en = Math.min(ENMAX, f.en + 1); say(i, 'en', f.name + ' si nutre: +1 Energia', { v: 1 }); }
     if (f.pa[0] === 'rigen' && !(f.st.esposto > 0)) { const h = Math.min(f.pvMax - f.pv, r1(f.pvMax * 0.04)); if (h > 0) { f.pv += h; say(i, 'heal', f.name + ' si rigenera', { v: h }); } }
+    { const rg = gp(f, 'g_regen'); if (rg && !(f.st.esposto > 0)) { const h = Math.min(f.pvMax - f.pv, r1(f.pvMax * rg.p)); if (h > 0) { f.pv += h; say(i, 'heal', f.name + ' si rigenera', { v: h }); } } }
+    { const ch = gp(f, 'g_charge'); if (ch && D.round % ch.every === 0) { f.en = Math.min(ENMAX, f.en + ch.n); say(i, 'en', f.name + ' si carica: +' + ch.n + ' Energia', { v: ch.n }); } }
     if (sc.haz && D.round >= 2) { const d = r1(f.pvMax * sc.haz); f.pv -= d; say(i, 'dmg', 'Frammenti di Battleworld', { v: d, fx: 'haz' }); }
+    if (f.st.ardente > 0) { const d = r1(f.pvMax * 0.05); f.pv -= d; say(i, 'dmg', f.name + ' brucia (Ardente)', { v: d, fx: 'haz' }); }
   });
   if (F[0].pv <= 0 || F[1].pv <= 0) return finish(M, ev, acts);
   /* costi */
@@ -212,13 +234,14 @@ function resolve(M, actA, actB) {
       if (s.exec && o.pv / o.pvMax < s.exec) { spec.dmg *= 2.2; spec.pierce = 1; spec.exec = true; }
       off[i] = spec;
     }
+    if (off[i] && off[i].dmg > 0) { const op = gp(f, 'g_opener'); if (op && !f.fl.opn) { f.fl.opn = 1; off[i].dmg *= 1 + op.x; } const pr = gp(f, 'g_pierce'); if (pr) off[i].pierce = Math.max(off[i].pierce, pr.p); }
     if (off[i] && f.pa[0] === 'piega' && acts[1 - i] === 'guardia') off[i].pierce = Math.max(off[i].pierce, 0.4);
     if (off[i] && f.co[0] === 'piega' && acts[1 - i] === 'guardia') off[i].pierce = Math.max(off[i].pierce, 0.4);
   });
   /* effetti propri della Guardia (anche se nessuno attacca) */
-  F.forEach((d, j) => { if (acts[j] === 'guardia') { const sh = r1((6 + d.st0.durability * 0.12 + (d.pa[0] === 'campo' ? 8 : 0)) * (sc.sh || 1)); d.shield += sh; d.shLife = 1; d.en = Math.min(ENMAX, d.en + 1 + (d.pa[0] === 'comando' ? 1 : 0)); say(j, 'shield', d.name + ' si copre', { v: sh, fx: 'guard' }); } });
+  F.forEach((d, j) => { if (acts[j] === 'guardia') { const sh = r1((6 + d.st0.durability * 0.12 + (d.pa[0] === 'campo' ? 8 : 0)) * (sc.sh || 1)); d.shield += sh; d.shLife = 1; d.en = Math.min(ENMAX, d.en + 1 + (d.pa[0] === 'comando' ? 1 : 0) + ((gp(d, 'g_guard') || {}).en || 0)); say(j, 'shield', d.name + ' si copre', { v: sh, fx: 'guard' }); } });
   /* difese e danno in arrivo */
-  const why = [null, null], taken = [0, 0], landed = [false, false], dodged = [false, false], counter = [0, 0], healCancel = [false, false], guardBlock = [false, false];
+  const why = [null, null], taken = [0, 0], landed = [false, false], dodged = [false, false], counter = [0, 0], healCancel = [false, false], guardBlock = [false, false], guardAs = [false, false];
   F.forEach((d, j) => {
     const i = 1 - j, a = F[i], o = off[i]; if (!o || o.dmg <= 0) return;
     const tm = tagMult(M, d, o.tag), sm = (sc.tag && sc.tag[o.tag]) || 1; let dmg = o.dmg * tm * sm;
@@ -232,29 +255,32 @@ function resolve(M, actA, actB) {
     if (d.pa[0] === 'senso' && o.kind === 'assalto' && !d.fl.senso) { d.fl.senso = 1; dodged[j] = true; W.out = 'evitato'; say(j, 'miss', d.name + ': Senso di ragno! Evita il colpo', { fx: 'dodge' }); return; }
     if (o.kind === 'speciale' && o.s.foe && o.s.foe.some((e) => e[0] === 'sh0')) d.shield = 0;
     if (myAct === 'schivata' && o.evit) {
-      const need = effSpd(a), have = effSpd(d) + 10 + (sc.dodge || 0);
+      const need = effSpd(a), have = effSpd(d) + 10 + (sc.dodge || 0) + ((gp(d, 'g_dodge') || {}).b || 0);
       const shadow = a.co[0] === 'ombra' && !a.fl.ombra; if (shadow) a.fl.ombra = 1;
       if (d.st.stordito > 0 || shadow || have < need) { mul('Schivata fallita', 0.8); W.dod = { need: r1(need), have: r1(have), stun: d.st.stordito > 0, shadow }; say(j, 'note', d.name + ' non riesce a evitare il colpo', { fx: 'dodgefail' }); }
       else {
         say(j, 'miss', d.name + ' schiva il colpo', { fx: 'dodge' });
         if (a.co[0] === 'mjolnir' && o.kind === 'assalto') { mul('Martello di ritorno', 0.4); say(i, 'note', 'Il martello torna indietro e colpisce comunque', { fx: 'hit' }); }
-        else { dodged[j] = true; W.out = 'evitato'; W.dod = { need: r1(need), have: r1(have) }; d.stat.dodge++; counter[j] = 0.3 * effA(M, d, a, 'assalto') * tagMult(M, a, d.atk) * ((sc.tag && sc.tag[d.atk]) || 1); return; }
+        else { dodged[j] = true; W.out = 'evitato'; W.dod = { need: r1(need), have: r1(have) }; d.stat.dodge++; const rp = gc(d, 'g_riposte'); let rpx = 0; if (rp && !d.fl.grip) { d.fl.grip = 1; rpx = rp.x; } counter[j] = 0.3 * (1 + rpx) * effA(M, d, a, 'assalto') * tagMult(M, a, d.atk) * ((sc.tag && sc.tag[d.atk]) || 1); return; }
       }
     }
     const raw = dmg;
     if (myAct === 'guardia') {
-      let gm = d.gm; if (d.pa[0] === 'comando') gm *= 0.8;
-      guardBlock[j] = true;
+      let gm = d.gm; if (d.pa[0] === 'comando') gm *= 0.8; const gg = gp(d, 'g_guard'); if (gg) gm *= gg.gm;
+      guardBlock[j] = true; if (o.kind === 'assalto') guardAs[j] = true;
       const gx = 1 - (1 - gm) * (1 - o.pierce); mul('Guardia' + (o.pierce > 0 ? ' (ne ignora il ' + r1(o.pierce * 100) + '%)' : ''), gx, 'guard'); d.stat.guard++;
       if (d.co[0] === 'parata' && !d.fl.parata && o.kind === 'assalto') { d.fl.parata = 1; counter[j] = 0.3 * raw; say(j, 'note', d.name + ': Parata di scudo!', { fx: 'parry' }); }
+      const gpy = gc(d, 'g_parry'); if (gpy && !d.fl.gparry && o.kind === 'assalto') { d.fl.gparry = 1; counter[j] += gpy.x * raw; say(j, 'note', d.name + ': ' + d.co[1] + '!', { fx: 'parry' }); }
     }
     if (myAct === 'recupero') { mul('Scoperto mentre recupera', 1.4); healCancel[j] = true; }
     /* passive/contromosse difensive */
     /* Armatura adattiva: il primo colpo di un tipo registra l'adattamento; il −20% si applica UNA sola volta, come resistenza di tipo (tagMult) dal round successivo */
     if (d.pa[0] === 'adatta' && !d.fl['ad_' + o.tag]) { d.fl['ad_' + o.tag] = 1; d.fl.pendAd = (d.fl.pendAd || []).concat(o.tag); }
     if (d.co[0] === 'mistico' && o.kind === 'speciale' && !d.fl.mistico) { d.fl.mistico = 1; mul('Scudo mistico', 0.5); say(j, 'note', d.name + ': Scudo mistico', { fx: 'ward' }); }
+    { const fo = gp(d, 'g_fortify'); if (fo && d.pv / d.pvMax > fo.thr) mul(d.pa[1], 1 - fo.r, 'mod'); const cw = gc(d, 'g_ward'); if (cw && o.kind === 'speciale' && !d.fl.gward) { d.fl.gward = 1; mul(d.co[1], cw.x); say(j, 'note', d.name + ': ' + d.co[1], { fx: 'ward' }); } }
     if (d.pa[0] === 'tempo' && !d.fl.tempo && dmg > 0.2 * d.pvMax) { d.fl.tempo = 1; mul('Manipolazione temporale', 0.5); say(j, 'note', d.name + ': riavvolge il tempo (danno dimezzato)', { fx: 'time' }); }
     if (d.shield > 0) { const ab = Math.min(d.shield, dmg); d.shield -= ab; dmg -= ab; if (ab > 0) { W.absorbed = r1(ab); say(j, 'absorb', d.name + ': lo Scudo assorbe', { v: r1(ab), fx: 'absorb' }); } }
+    { const rt = gc(d, 'g_retaliate'); if (rt && o.kind === 'assalto' && dmg > 0 && !d.fl.gret) { d.fl.gret = 1; counter[j] += rt.x * dmg; say(j, 'note', d.name + ': ' + d.co[1] + '!', { fx: 'parry' }); } }
     taken[j] = dmg; landed[i] = dmg > 0;
   });
   /* controffensive (contrattacchi) */
@@ -265,6 +291,7 @@ function resolve(M, actA, actB) {
     const d = F[j], x = r1(taken[j]); if (x <= 0) continue;
     let hit = x;
     if (d.pv - hit <= 0 && d.co[0] === 'fato' && !d.mfl.fato) { d.mfl.fato = 1; hit = d.pv - 1; say(j, 'note', d.name + ': il fato è inevitabile — resta in piedi', { fx: 'fate' }); }
+    else if (d.pv - hit <= 0 && d.co[0] === 'g_survive' && !d.mfl.surv) { d.mfl.surv = 1; hit = d.pv - 1; say(j, 'note', d.name + ': ' + d.co[1] + ' — resta in piedi', { fx: 'fate' }); }
     d.pv -= hit; dealt[1 - j] = hit;
     say(j, 'dmg', d.name + ' subisce', { v: hit, fx: off[1 - j] && off[1 - j].kind === 'speciale' ? 'special' : 'hit', tag: off[1 - j] && off[1 - j].tag, why: why[j] ? Object.assign({ final: hit }, why[j]) : { by: F[1 - j].name, src: 'Contrattacco', base: hit, steps: [], absorbed: 0, final: hit } });
     F[1 - j].stat.dealt += hit; d.stat.taken += hit;
@@ -275,6 +302,8 @@ function resolve(M, actA, actB) {
      F4 risorse: Energia come SOMMA dei delta poi limitata una sola volta (0…5), cure in ordine di fonte fisso e per-combattente ·
      F5 purghe e trigger: Piano di riserva e «libera dagli stati» agiscono DOPO tutti gli stati del round. */
   const dE = [0, 0], dH = [[], []], purge = [false, false];
+  /* F2 — stati da Assalto (passiva g_hit) */
+  F.forEach((f, i) => { const gh = gp(f, 'g_hit'); if (gh && acts[i] === 'assalto' && dealt[i] > 0 && !f.fl.ghit) { f.fl.ghit = 1; applyOp(M, F[1 - i], 1 - i, ['st', gh.st, gh.dur], say); } });
   /* F2 — Speciali */
   F.forEach((f, i) => {
     const o = F[1 - i];
@@ -284,7 +313,7 @@ function resolve(M, actA, actB) {
     const noStatus = o.co[0] === 'quarta' && !o.fl.quarta && (o.fl.quarta = 1);
     if (s.foe && landedOk && !noStatus) for (const e of s.foe) { if (e[0] === 'en') { dE[1 - i] += e[1]; say(1 - i, 'en', o.name + (e[1] > 0 ? ' +' : ' ') + e[1] + ' Energia', { v: e[1] }); } else applyOp(M, o, 1 - i, e, say); }
     else if (s.foe && noStatus) say(1 - i, 'note', o.name + ': Quarta parete — nessun effetto', { fx: 'ward' });
-    if (s.self) for (const e of s.self) { if (e[0] === 'en') { dE[i] += e[1]; say(i, 'en', f.name + ' +' + e[1] + ' Energia', { v: e[1] }); } else if (e[0] === 'cleanse') purge[i] = true; else applyOp(M, f, i, e, say); }
+    if (s.self) for (const e of s.self) { if (e[0] === 'en') { dE[i] += e[1]; say(i, 'en', f.name + ' +' + e[1] + ' Energia', { v: e[1] }); } else if (e[0] === 'cleanse') purge[i] = true; else if (e[0] === 'heal') dH[i].push({ v: r1(f.pvMax * e[1]), t: f.name + ' si rigenera' }); else applyOp(M, f, i, e, say); }
     if (s.drain && dealt[i] > 0) dH[i].push({ v: r1(dealt[i] * s.drain), t: f.name + ' divora' });
   });
   /* F3 — reazioni al nemico che ha usato uno Speciale (ognuno solo su di sé o sull'autore) */
@@ -293,10 +322,17 @@ function resolve(M, actA, actB) {
     if (o.co[0] === 'contro' && !o.fl.contro) { o.fl.contro = 1; applyOp(M, f, i, ['st', 'sigillato', 1], say); dE[1 - i] += 1; say(1 - i, 'note', o.name + ': Contromisura', { fx: 'ward' }); }
     if (o.co[0] === 'scan' && !o.fl.scan) { o.fl.scan = 1; o.shield += 12; o.shLife = 1; say(1 - i, 'shield', o.name + ': Scansione tattica', { v: 12, fx: 'guard' }); }
     if (o.co[0] === 'muro' && !o.fl.muro && taken[1 - i] > 0) { o.fl.muro = 1; o.st.furia = 2; o.fl.newst = (o.fl.newst || []).concat('furia'); say(1 - i, 'status', o.name + ' si infuria', { fx: 'rage', st: 'furia' }); }
+    { const cx = o.cp; if (o.co[0] === 'g_punish' && !o.fl.gpun) { o.fl.gpun = 1; applyOp(M, f, i, ['st', cx.st, cx.dur], say); dE[1 - i] += cx.en; say(1 - i, 'note', o.name + ': ' + o.co[1], { fx: 'ward' }); }
+      if (o.co[0] === 'g_aegis' && !o.fl.gaeg) { o.fl.gaeg = 1; o.shield += cx.v; o.shLife = Math.max(o.shLife, 1); say(1 - i, 'shield', o.name + ': ' + o.co[1], { v: cx.v, fx: 'guard' }); }
+      if (o.co[0] === 'g_enrage' && !o.fl.genr && taken[1 - i] > 0) { o.fl.genr = 1; applyOp(M, o, 1 - i, ['st', 'furia', cx.dur], say); }
+      if (o.co[0] === 'g_siphon' && !o.fl.gsip) { o.fl.gsip = 1; dE[1 - i] += cx.en; dH[1 - i].push({ v: r1(o.pvMax * cx.heal), t: o.name + ': ' + o.co[1] }); } }
     if (o.co[0] === 'divora' && !o.fl.divora) { o.fl.divora = 1; dE[1 - i] += 1; dH[1 - i].push({ v: r1(o.pvMax * 0.05), t: o.name + ' divora l’energia' }); }
   });
+  /* F3b — contromossa «g_brace»: parata di un Assalto con la Guardia */
+  F.forEach((f, j) => { const cb = gc(f, 'g_brace'); if (cb && guardAs[j] && !f.fl.gbr) { f.fl.gbr = 1; applyOp(M, F[1 - j], 1 - j, ['st', cb.st, cb.dur], say); say(j, 'note', f.name + ': ' + f.co[1], { fx: 'ward' }); } });
   /* F4 — risorse */
   F.forEach((f, i) => {
+    { const lc = gp(f, 'g_leech'); if (lc && dealt[i] > 0) dH[i].push({ v: r1(dealt[i] * lc.p), t: f.name + ': ' + f.pa[1] }); }
     if (f.pa[0] === 'simbionte' && dealt[i] > 0) dH[i].push({ v: r1(dealt[i] * 0.25), t: f.name + ' si nutre del colpo' });
     if (acts[i] === 'recupero') {
       const base = f.heal * (sc.rec || 1);
@@ -310,6 +346,7 @@ function resolve(M, actA, actB) {
   F.forEach((f, i) => {
     if (f.pa[0] === 'adatta' && f.fl.pendAd) { for (const t of f.fl.pendAd) { f.m[t] = (f.m[t] || 1) * 0.8; } f.fl.pendAd = null; }
     if (f.pa[0] === 'piano' && !f.fl.piano && f.pv > 0 && f.pv / f.pvMax < 0.4) { f.fl.piano = 1; f.shield += 25; f.shLife = 2; purge[i] = true; say(i, 'shield', f.name + ': Piano di riserva', { v: 25, fx: 'guard' }); }
+    { const gs = gp(f, 'g_stand'); if (gs && !f.fl.stand && f.pv > 0 && f.pv / f.pvMax < gs.thr) { f.fl.stand = 1; f.shield += gs.sh; f.shLife = 2; purge[i] = true; say(i, 'shield', f.name + ': ' + f.pa[1], { v: gs.sh, fx: 'guard' }); } }
     if (purge[i]) { f.st = {}; if (acts[i] === 'speciale' && KIT[f.id].s.self && KIT[f.id].s.self.some((e) => e[0] === 'cleanse')) say(i, 'note', f.name + ' si libera dagli stati', { fx: 'cleanse' }); }
     f.fl.last = acts[i];
   });
@@ -317,6 +354,7 @@ function resolve(M, actA, actB) {
 }
 function applyOp(M, t, s, e, say) {
   const k = e[0];
+  if (k === 'st') { const im = gp(t, 'g_immune'); if (im && im.list.indexOf(e[1]) >= 0) { say(s, 'note', t.name + ' è immune a ' + ST[e[1]].n, { fx: 'ward' }); return; } }
   if (k === 'st' && t.pa[0] === 'fame') { const dur = e[2] - 1; if (dur <= 0) { say(s, 'note', t.name + ' (entità cosmica) ignora ' + ST[e[1]].n, { fx: 'ward' }); return; } e = [e[0], e[1], dur]; }
   if (k === 'st') { t.st[e[1]] = Math.max(t.st[e[1]] || 0, e[2]); t.fl.newst = (t.fl.newst || []).concat(e[1]); say(s, 'status', t.name + ': ' + ST[e[1]].n, { st: e[1], fx: 'status' }); }
   else if (k === 'en') { t.en = clamp(t.en + e[1], 0, ENMAX); say(s, 'en', t.name + (e[1] > 0 ? ' +' : ' ') + e[1] + ' Energia', { v: e[1] }); }
@@ -490,7 +528,7 @@ function legalTeams(pool, recs, budget) {
   const out = [], n = pool.length;
   for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) {
     const ids = [pool[a], pool[b], pool[c]], cost = ids.reduce((x, i) => x + costOf(recs[i]), 0);
-    if (cost <= (budget || BUDGET)) out.push(ids);
+    if (cost <= (budget || BUDGET) && !teamInfo(ids, recs).dup) out.push(ids);
   }
   return out;
 }
@@ -503,7 +541,7 @@ function randomTeam(pool, recs, budget, rnd) {
   for (let t = 0; t < 400; t++) {
     const a = Math.floor(rnd() * n); let c1 = Math.floor(rnd() * n), c2 = Math.floor(rnd() * n);
     if (c1 === a || c2 === a || c1 === c2) continue;
-    const ids = [pool[a], pool[c1], pool[c2]]; if (ids.reduce((x, i) => x + costOf(recs[i]), 0) <= b) return ids;
+    const ids = [pool[a], pool[c1], pool[c2]]; if (ids.reduce((x, i) => x + costOf(recs[i]), 0) <= b && !teamInfo(ids, recs).dup) return ids;
   }
   return pool.slice().sort((x, y) => costOf(recs[x]) - costOf(recs[y])).slice(0, 3);
 }
@@ -529,7 +567,7 @@ function cpuPickTeam(pool, recs, scn, level, rnd, opt) {
   const short = ranked.slice(0, Mx); cheap.forEach((c) => { if (short.indexOf(c) < 0) short.push(c); }); st.shortlist = short.length;
   let best = null, bv = -1e9; const b = opt.budget || BUDGET;
   for (let i = 0; i < short.length; i++) for (let j = i + 1; j < short.length; j++) for (let k = j + 1; k < short.length; k++) {
-    const T = [short[i], short[j], short[k]]; const info = teamInfo(T, recs); if (info.cost > b) continue; st.teams++;
+    const T = [short[i], short[j], short[k]]; const info = teamInfo(T, recs); if (info.cost > b || info.dup) continue; st.teams++;
     let v = (val[T[0]] + val[T[1]] + val[T[2]]) / 3 + 0.002 * info.cost + 0.06 * info.syn.length + (info.comp ? 0.03 : 0) + rnd() * 0.02;
     if (v > bv) { bv = v; best = T; }
   }
@@ -556,7 +594,7 @@ function forecast(M, s, act) {
     if (res) out = res.ko ? (koMe && koFoe ? 'ko-doppio' : koFoe ? 'ko-vinci' : 'ko-perdi') : (res.winner < 0 ? 'parita' : res.winner === s ? 'punti-vinci' : 'punti-perdi');
     rows.push({ foe: b, dealt: sum('dmg', 1 - s), taken: sum('dmg', s), healMe: sum('heal', s), healFoe: sum('heal', 1 - s), absorbed: sum('absorb', 1 - s), en: me.en - me0.en, myNew: stNew(me, me0), foeNew: stNew(fo, fo0), ko: [koMe, koFoe], outcome: out, byPoints: !!(res && !res.ko), shield: r1(me.shield) });
   }
-  const sp = me0.sp, info = { cost: act === 'speciale' ? sp.cost : 0, gain: act === 'guardia' ? 1 + (me0.pa[0] === 'comando' ? 1 : 0) : act === 'recupero' ? 2 : 0, usesLeft: act === 'speciale' ? me0.uses - 1 : null };
+  const sp = me0.sp, info = { cost: act === 'speciale' ? sp.cost : 0, gain: act === 'guardia' ? 1 + (me0.pa[0] === 'comando' ? 1 : 0) + ((gp(me0, 'g_guard') || {}).en || 0) : act === 'recupero' ? 2 : 0, usesLeft: act === 'speciale' ? me0.uses - 1 : null };
   const risks = [];
   const need = effSpd(fo0), have = effSpd(me0) + 10 + ((SCN[M.scn] || {}).dodge || 0);
   if (act === 'schivata') risks.push(have >= need && !(me0.st.stordito > 0) ? 'Velocità sufficiente per evitare un colpo evitabile (' + r1(have) + ' contro ' + r1(need) + ')' : 'Velocità insufficiente o Stordimento: la Schivata fallisce (' + r1(have) + ' contro ' + r1(need) + ')');
@@ -579,6 +617,18 @@ function advise(M, s) {
 function summary(M) {
   return M.teams.map((T, s) => T.fs.map((f) => ({ side: s, id: f.id, name: f.name, pv: Math.max(0, r1(f.pv)), pvMax: f.pvMax, out: !!f.out || f.pv <= 0, dealt: f.stat.dealt, taken: f.stat.taken, heal: f.stat.heal, spec: f.stat.spec, dodge: f.stat.dodge, guard: f.stat.guard, rounds: f.stat.rounds, duels: f.stat.duels, kos: f.stat.kos })));
 }
-const API = { advise, cpuPickTeam, randomTeam, countLegalTeams, duelValue, forecast, summary, needsPick, cpuReplace, proxyDuel, OPT, RULES, MAXR, maxR, ENMAX, ACT, AN, ST, COST, COSTADJ, costOf, BUDGET, SCN, KIT, SYN, makeFighter, teamInfo, newMatch, startDuel, advance, legal, resolve, cpuAction, cpuOrder, legalTeams, playMatch, evalSide, payoff, nash, rng, clone, cur, alive, PERMS, CAP };
+/* G1.7 — caricamento dei kit dei 120 combattenti (data/kits120.json): idempotente. data = { kits:{id:{kit,dossier}}, pilots:{id:dossier}, syn:[…], costadj:{id:±n}, rev } */
+let KITS_LOADED = null;
+function loadKits(data) {
+  if (KITS_LOADED) { for (const sy of KITS_LOADED.syn) { const ix = SYN.indexOf(sy); if (ix >= 0) SYN.splice(ix, 1); } }
+  const syn = (data.syn || []).map((x) => Object.assign({}, x));
+  for (const id in data.kits) { KIT[id] = data.kits[id].kit; DOSS[id] = data.kits[id].dossier; }
+  for (const id in (data.pilots || {})) DOSS[id] = data.pilots[id];
+  for (const sy of syn) SYN.push(sy);
+  for (const id in (data.costadj || {})) COSTADJ[id] = data.costadj[id];
+  KITS_LOADED = { syn };
+  return { kits: Object.keys(KIT).length, syn: SYN.length };
+}
+const API = { loadKits, DOSS, REV, sameChar, hasBad, advise, cpuPickTeam, randomTeam, countLegalTeams, duelValue, forecast, summary, needsPick, cpuReplace, proxyDuel, OPT, RULES, MAXR, maxR, ENMAX, ACT, AN, ST, COST, COSTADJ, costOf, BUDGET, SCN, KIT, SYN, makeFighter, teamInfo, newMatch, startDuel, advance, legal, resolve, cpuAction, cpuOrder, legalTeams, playMatch, evalSide, payoff, nash, rng, clone, cur, alive, PERMS, CAP };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.TvaCombat = API;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -2,7 +2,7 @@
 Uso: python3 tests/g162_proto_test.py [http://127.0.0.1:8124/] [--shots DIR]"""
 import sys, random
 from playwright.sync_api import sync_playwright
-base = next((a for a in sys.argv[1:] if a.startswith('http')), 'http://127.0.0.1:8124/'); URL = base + 'arcade/draft/tattico/index.html'
+base = next((a for a in sys.argv[1:] if a.startswith('http')), 'http://127.0.0.1:8124/'); URL = base + 'arcade/draft/tattico/index.html?pilota=1'
 shots = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else None
 ok = ko = 0
 def t(n, c, d=''):

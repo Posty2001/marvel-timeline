@@ -13,7 +13,7 @@ with sync_playwright() as p:
     for (w, h, nm) in ((390, 844, 'phone'), (820, 1180, 'pad'), (1440, 900, 'desk')):
         c = b.new_context(viewport={'width': w, 'height': h}); pg = c.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'tmdb' not in m.text.lower() else None)
         pg.goto(URL); pg.wait_for_selector('.pool .pc', timeout=8000)
-        t(nm + ' 12 combattenti nel pool', pg.locator('.pool .pc').count() == 12)
+        t(nm + ' 120 combattenti nel pool', pg.locator('.pool .pc').count() == 120)
         ov = lambda: pg.evaluate('document.documentElement.scrollWidth-document.documentElement.clientWidth')
         t(nm + ' allestimento senza overflow orizzontale', ov() <= 1, ov())
         # sceglie 3 combattenti con budget 13: A + A + B + ...
