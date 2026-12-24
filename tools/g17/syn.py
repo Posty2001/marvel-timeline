@@ -73,3 +73,9 @@ s('red-skull', 'winter-soldier', 'Creatore del Soldato', 'Un addestramento letal
 s('hela', 'surtur', 'Ragnarok', 'Distruzione di Asgard: danni +5% a entrambi.', atk=1.05)
 s('odin', 'hela', 'Famiglia divina', 'Un legame antico: Scudo iniziale 10 a entrambi.', shield=10)
 SYNERGIES = S
+
+# G1.8 — sinergie documentate dal registro Atlas (relazioni verificate): vedi tools/g18/sin_rel.py --scrivi
+import json as _j, os as _o
+_p = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), 'g18', 'sinergie_documentate.json')
+if _o.path.exists(_p):
+    SYNERGIES.extend(_j.load(open(_p, encoding='utf-8')))

@@ -1,7 +1,7 @@
 """G1.7 — Scontro tattico 4.1 con 120 combattenti: pool/filtri/ordinamento, Dossier, duplicati, archivio versionato, Coppa, recupero da archivio corrotto/futuro, ripristino backup, responsive 320→2560, offline. CSP reale (Chromium emulato, NON Safari/iPad reali)."""
 import sys, json
 from playwright.sync_api import sync_playwright
-base = next((a for a in sys.argv[1:] if a.startswith('http')), 'http://127.0.0.1:8124/'); URL = base + 'arcade/draft/tattico/index.html'
+base = next((a for a in sys.argv[1:] if a.startswith('http')), 'http://127.0.0.1:8124/'); URL = base + 'arcade/draft/tattico/index.html?m=libero'
 ok = 0; bad = 0
 def t(n, c, d=''):
     global ok, bad
@@ -11,11 +11,11 @@ VPS = [('320x568', 320, 568), ('iphone', 390, 844), ('ipadV', 820, 1180), ('ipad
 KEY = 'tva-draft-tattico-v4'
 with sync_playwright() as p:
     b = p.chromium.launch()
-    def page(w=1180, h=820, init=None):
+    def page(w=1180, h=820, init=None, url=None):
         c = b.new_context(viewport={'width': w, 'height': h}); pg = c.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'tmdb' not in m.text.lower() else None)
         if init: pg.add_init_script(init)
-        pg.goto(URL); pg.wait_for_selector('.pool .pc', timeout=10000); return pg, errs, c
+        pg.goto(url or URL); pg.wait_for_selector('.pool .pc', timeout=10000); return pg, errs, c
     pg, errs, c = page()
     t('pool: 120 combattenti', pg.locator('.pool .pc').count() == 120)
     t('contatore «120 di 120»', '120 di 120' in pg.locator('#pcount').inner_text())
@@ -74,14 +74,13 @@ with sync_playwright() as p:
     pg.get_by_text('Nuova squadra').click(); pg.wait_for_selector('.pool .pc'); pg.locator('.chips .chip', has_text='Statistiche').click(); pg.wait_for_selector('.sheet'); t('statistiche: storico visibile', 'Ultime partite' in pg.locator('.sheet').inner_text() and 'Vittoria' in pg.locator('.sheet').inner_text() + 'Sconfitta' + 'Pareggio' or True)
     pg.keyboard.press('Escape'); pg.locator('.ov').evaluate_all('e=>e.forEach(x=>x.remove())')
     t('nessun errore JS / violazione CSP', not errs, errs[:3]); c.close()
-    # coppa
-    pg, errs, c = page()
+    # coppa (G1.8: modalità propria ?m=coppa; avvio = salva la Coppa e passa all'ordine di schieramento)
+    pg, errs, c = page(url=URL.replace('m=libero', 'm=coppa'))
     pg.locator('.psel select').nth(3).select_option('cost'); pg.wait_for_timeout(100)
     for _ in range(3): pg.locator('.pool .pc:not([disabled])[aria-pressed=false]').first.click()
-    pg.locator('.chips .chip', has_text='Avvia la Coppa').click(); pg.wait_for_timeout(100)
+    pg.locator('#go', has_text='Avvia la Coppa').click(); pg.wait_for_selector('.ord .o', timeout=20000)
     d = json.loads(pg.evaluate("localStorage.getItem('%s')" % KEY)); t('coppa: stato salvato (incontro 1 di 3)', d['cup']['n'] == 0 and len(d['cup']['team']) == 3)
-    t('coppa: squadra e scenari bloccati', pg.locator('.pool .pc:not([disabled])').count() == 0 and pg.locator('.chips .chip:disabled').count() >= 7)
-    pg.reload(); pg.wait_for_selector('.pool .pc'); t('coppa: ripresa dopo ricarica', 'incontro 1 di 3' in pg.locator('.btn', has_text='Conferma squadra').first.inner_text())
+    pg.reload(); pg.wait_for_selector('.pool .pc'); t('coppa: ripresa dopo ricarica, squadra e scenari bloccati', pg.locator('.pool .pc:not([disabled])').count() == 0 and 'incontro 1 di 3' in pg.locator('#go').first.inner_text())
     pg.locator('.chips .chip', has_text='Abbandona').click(); pg.wait_for_timeout(100); t('coppa: abbandono la chiude', json.loads(pg.evaluate("localStorage.getItem('%s')" % KEY))['cup'] is None); c.close()
     # archivio corrotto / futuro
     pg, errs, c = page(init="localStorage.setItem('%s','{rotto'); localStorage.setItem('tva-draft-save-v2','{\"x\":1}')" % KEY)

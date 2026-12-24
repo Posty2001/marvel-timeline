@@ -233,3 +233,61 @@ h1,h2,h3{font-family:Spectral,Georgia,serif;margin:0}
 .pw .pc{display:block;width:100%}
 .prow>*,.psel,.psel select,.pbar,.psearch{min-width:0;max-width:100%}.psel select{width:100%;box-sizing:border-box;text-overflow:ellipsis}
 .setup>*{min-width:0}
+
+/* ===== G1.8: hub modalità, schede di allestimento, reclutamento, simulatore, partita in corso ===== */
+.top .bk{background:none;border:0;color:var(--gold2);font-weight:700;padding:10px 4px;min-height:44px}
+.top .rv{white-space:nowrap}
+.mgrid{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+@media(min-width:640px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mcard{display:grid;gap:5px;text-align:left;text-decoration:none;color:var(--ink);min-height:112px;padding:14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--s1),#121316)}
+.mcard b{font:800 18px 'Space Grotesk',sans-serif;color:var(--gold2)}
+.mcard span{font-size:13.5px;color:#ddd5c2;line-height:1.4}
+.mcard em{font-style:normal;font-size:12px;color:var(--mut)}
+.mcard:hover,.mcard:focus-visible{border-color:var(--gold);outline:none}
+.mcard:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.mcard.cl{border-style:dashed}
+.mpb{margin:0 0 10px;border-color:var(--gold)}.mpb.mini{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;font-size:13px}
+.mpb p{margin:4px 0}
+.warn{color:#e7b2a8}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.step{display:grid;gap:2px;text-align:center;min-height:50px;padding:6px 4px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--ink)}
+.step .sl{font-weight:800;font-size:14px}.step small{color:var(--mut);font-size:11px}
+.step[aria-selected=true]{border-color:var(--gold);background:#3a2d17;color:var(--gold2)}
+.step:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media(min-width:900px){.steps{display:none}}
+@media(max-width:899px){
+ .setup[data-tab=cat] .pside,.setup[data-tab=team] .pcat,.setup[data-tab=team] .pcfg,.setup[data-tab=cfg] .pcat,.setup[data-tab=cfg] #p-team{display:none}
+}
+.setup:has(.pside.only){grid-template-columns:minmax(0,760px);justify-content:center}
+.pside{display:grid;gap:12px;min-width:0}
+.pcfg{display:grid;gap:12px}
+.slot{position:relative;flex-direction:column}
+.slot .sw{width:100%}.slot .rmv{margin-top:4px;width:100%;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--s2);color:var(--ink);font-size:12px;font-weight:700}
+.slot.full{display:grid;align-content:start;border-style:solid}
+.rmv[disabled]{opacity:.4}
+.pfilters{border:1px solid var(--line);border-radius:10px;padding:6px 10px}.pfilters summary{min-height:36px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.tc.noimg{background:linear-gradient(160deg,#2a2218,#15120d)}
+/* reclutamento */
+.rhead{display:grid;gap:8px;margin-bottom:10px}
+.rseq{display:flex;gap:6px;flex-wrap:wrap}.rseq i{font-style:normal;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.rseq i.me{border-color:var(--gold)}.rseq i.foe{border-color:#7a3340}.rseq i.dn{opacity:.45}.rseq i.cur{background:#3a2d17;color:var(--gold2);opacity:1}
+.rbud{display:grid;gap:4px;font-size:13px}
+.rteams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.rteam h4{margin:0 0 6px;font:800 12px 'Space Grotesk',sans-serif;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.rteam.foe h4{color:#d98aa0}
+.rtray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.rtray .slot{min-height:64px}
+.rmarket{margin-bottom:10px}.rlast{margin:0 0 8px}
+.rpool{margin-top:8px}
+.pc .exp{position:absolute;left:6%;top:2%;z-index:9;background:#7a3340;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px}
+.why1{display:block;margin-top:3px;font-size:11px;color:var(--mut);line-height:1.25}
+.rlog{margin:0;padding-left:18px;font-size:13px;line-height:1.6}.rlog .foe{color:#e1a8b5}
+@media(min-width:900px){.rpool{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* simulatore */
+.simg{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}@media(min-width:760px){.simg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.simsel{display:grid;gap:8px;margin-bottom:6px}
+.simout{margin-top:10px}.simout .sub{margin:0 0 4px}
+.sbar{display:flex;gap:2px;height:34px;margin:8px 0;border-radius:10px;overflow:hidden}
+.sbar span{display:grid;place-items:center;font-size:12px;font-weight:800;min-width:46px;color:#18120a}.sbar .a{background:var(--gold)}.sbar .d{background:#8d8676}.sbar .b{background:#c9788a}
+.panel .sub{font-size:13px;color:var(--mut);margin:8px 0 4px}
+.ov .sheet .chips{margin-top:12px}

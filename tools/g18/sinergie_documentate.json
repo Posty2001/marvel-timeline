@@ -1,0 +1,138 @@
+[
+ {
+  "ids": [
+   "gamora",
+   "thanos"
+  ],
+  "n": "Padre e figlia adottiva",
+  "d": "MCU · legame difficile: +1 Energia iniziale a entrambi.",
+  "doc": {
+   "rel": "rel-f06be62d77",
+   "tipo": "famiglia_genitore",
+   "fonte": [
+    "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+   ],
+   "reg": "Atlas relazioni verificate"
+  },
+  "en": 1
+ },
+ {
+  "ids": [
+   "hela",
+   "thor"
+  ],
+  "n": "Fratelli (MCU)",
+  "d": "Da Thor: Ragnarok · legame ostile: +1 Energia iniziale a entrambi.",
+  "doc": {
+   "rel": "rel-6bde6d8af2",
+   "tipo": "famiglia_fratelli",
+   "fonte": [
+    "https://en.wikipedia.org/wiki/Thor:_Ragnarok"
+   ],
+   "reg": "Atlas relazioni verificate"
+  },
+  "en": 1
+ },
+ {
+  "ids": [
+   "hulk",
+   "iron-man"
+  ],
+  "n": "Science Bros",
+  "d": "MCU · amici e colleghi: danni +5% a entrambi.",
+  "doc": {
+   "rel": "rel-db3771f093",
+   "tipo": "amicizia",
+   "fonte": [
+    "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+   ],
+   "reg": "Atlas relazioni verificate"
+  },
+  "atk": 1.05
+ },
+ {
+  "ids": [
+   "hulk",
+   "thor"
+  ],
+  "n": "Amici di arena",
+  "d": "MCU, da Thor: Ragnarok · danni +5% a entrambi.",
+  "doc": {
+   "rel": "rel-4f19a4557f",
+   "tipo": "amicizia",
+   "fonte": [
+    "https://en.wikipedia.org/wiki/Thor:_Ragnarok"
+   ],
+   "reg": "Atlas relazioni verificate"
+  },
+  "atk": 1.05
+ },
+ {
+  "ids": [
+   "loki",
+   "odin"
+  ],
+  "n": "Padre e figlio adottivo",
+  "d": "Legame di famiglia mai sereno: +1 Energia iniziale a entrambi.",
+  "doc": {
+   "rel": "rel-db-bdf8d669ad",
+   "tipo": "famiglia_genitore",
+   "fonte": [
+    "https://www.wikidata.org/wiki/Q24046118"
+   ],
+   "reg": "Atlas relazioni verificate"
+  },
+  "en": 1
+ },
+ {
+  "ids": [
+   "nebula",
+   "thanos"
+  ],
+  "n": "Padre e figlia adottiva",
+  "d": "MCU · legame difficile: +1 Energia iniziale a entrambi.",
+  "doc": {
+   "rel": "rel-0b84b79f44",
+   "tipo": "famiglia_genitore",
+   "fonte": [
+    "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+   ],
+   "reg": "Atlas relazioni verificate"
+  },
+  "en": 1
+ },
+ {
+  "ids": [
+   "rogue",
+   "wolverine"
+  ],
+  "n": "Amici X",
+  "d": "Fox-Verse, da X-Men · amicizia: danni +5% a entrambi.",
+  "doc": {
+   "rel": "rel-32b0753f8b",
+   "tipo": "amicizia",
+   "fonte": [
+    "https://en.wikipedia.org/wiki/X-Men_(film)"
+   ],
+   "reg": "Atlas relazioni verificate"
+  },
+  "atk": 1.05
+ },
+ {
+  "ids": [
+   "sabretooth",
+   "wolverine"
+  ],
+  "n": "Fratelli (Fox-Verse)",
+  "d": "Da X-Men Origins: Wolverine · legame ostile: +1 Energia iniziale a entrambi.",
+  "doc": {
+   "rel": "rel-fcf81050c9",
+   "tipo": "famiglia_fratelli",
+   "fonte": [
+    "https://en.wikipedia.org/wiki/X-Men_Origins:_Wolverine"
+   ],
+   "reg": "Atlas relazioni verificate"
+  },
+  "en": 1
+ }
+]

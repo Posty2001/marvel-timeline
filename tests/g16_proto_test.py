@@ -1,7 +1,7 @@
 """UI del prototipo «Scontro tattico» G1.6 con CSP reale (nessun bypass). Uso: python3 tests/g16_proto_test.py [http://127.0.0.1:8124/] [--shots DIR]"""
 import sys, random, re
 from playwright.sync_api import sync_playwright
-base = next((a for a in sys.argv[1:] if a.startswith('http')), 'http://127.0.0.1:8124/'); URL = base + 'arcade/draft/tattico/index.html'
+base = next((a for a in sys.argv[1:] if a.startswith('http')), 'http://127.0.0.1:8124/'); URL = base + 'arcade/draft/tattico/index.html?m=libero'
 shots = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else None
 ok = ko = 0
 def t(n, c, d=''):
