@@ -20,7 +20,7 @@ with sync_playwright() as p:
         for name in ('Hulk', 'Doctor Doom', 'Spider-Man'):
             pg.locator('.pool .pc[aria-label^="%s"]' % name).first.click()
         t(nm + ' squadra da 3', pg.locator('.tray .slot .tc').count() == 3)
-        t(nm + ' budget rispettato (11/13)', 'Budget impiegato: 11 / 13' in pg.inner_text('#app'), pg.inner_text('.setup .sub')[:60] if pg.locator('.setup .sub').count() else '')
+        t(nm + ' budget rispettato (12/13)', 'Budget impiegato: 12 / 13' in pg.inner_text('#app'), pg.inner_text('.setup .sub')[:60] if pg.locator('.setup .sub').count() else '')
         if shots: pg.screenshot(path='%s/setup_%s.png' % (shots, nm), full_page=True)
         pg.get_by_text('Conferma squadra').click(); pg.wait_for_selector('.ord .o', timeout=20000)
         t(nm + ' squadra CPU entro il budget', pg.evaluate("(()=>{const S=window.__tattico;return S.cpuIds.length===3&&S.cpuIds.reduce((a,i)=>a+TvaCombat.costOf(S.rec[i]),0)<=TvaCombat.BUDGET})()"))
@@ -31,7 +31,7 @@ with sync_playwright() as p:
         t(nm + ' battaglia senza overflow orizzontale', ov() <= 1, ov())
         if shots: pg.screenshot(path='%s/battaglia_%s.png' % (shots, nm))
         # azione reale con animazioni: scatto a metà
-        pg.locator('.act[data-a=assalto]').click(); pg.wait_for_timeout(1600)
+        pg.locator('.act[data-a=assalto]').click(); pg.wait_for_selector('.prev:not([hidden]) .pb .btn'); pg.locator('.prev .pb .btn').first.click(); pg.wait_for_timeout(1600)
         if shots: pg.screenshot(path='%s/effetti_%s.png' % (shots, nm))
         pg.evaluate('window.__tattico.fast=true')
         rnd = random.Random(4); guard = 0
@@ -39,8 +39,10 @@ with sync_playwright() as p:
             guard += 1; pg.wait_for_timeout(60)
             if pg.locator('text=Vedi l’esito').count(): pg.get_by_text('Vedi l’esito').click(); break
             if pg.locator('text=Prossimo duello').count(): pg.get_by_text('Prossimo duello').click(); continue
+            if pg.locator('.chb').count(): pg.locator('.chb').first.click(); continue
             en = pg.locator('.acts .act:not([disabled])')
-            if en.count() and not pg.evaluate('window.__tattico.busy'): en.nth(rnd.randrange(en.count())).click()
+            if en.count() and not pg.evaluate('window.__tattico.busy'):
+                en.nth(rnd.randrange(en.count())).click(); pg.wait_for_selector('.prev:not([hidden]) .pb .btn', timeout=3000); pg.locator('.prev .pb .btn').first.click()
         t(nm + ' la partita arriva all’esito', pg.locator('.res .big').count() == 1, guard)
         if shots: pg.screenshot(path='%s/esito_%s.png' % (shots, nm), full_page=True)
         t(nm + ' nessun errore JS / violazione CSP', not errs, errs[:3])

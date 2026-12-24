@@ -88,3 +88,7 @@ I 13 tipi di abilità G1.5 (counter, pressure, disrupt, rally, feint, finisher, 
 - Bilanciamento misurato con la CPU Stratega su 84–97 squadre legali; win-rate per combattente 39–59%; Strange e Deadpool restano sotto il 50% (ruoli di controllo: la CPU li usa meno bene di un umano). Da ritarare con dati di gioco reali.
 - Le animazioni/effetti sono grafici di presentazione; il motore non dipende da essi.
 - Nessun test su Safari/iPad reale (solo Chromium emulato).
+
+---
+## Revisione 4.0 → G1.6.1 (24/12/2026)
+Regole `4.0-tattico` invariate nei principi; correzioni: (1) spareggio a fine duello = PV% → PV assoluti → **pareggio** (nessun vantaggio di lato); (2) bonus di sinergia ricalcolati ad ogni duello (velocità) e dati una sola volta (Energia iniziale); (3) `resolve` rifiuta le azioni illegali senza modificare lo stato; (4) Armatura adattiva: −20% una sola volta come resistenza di tipo; (5) opzioni di partita `en: persist|reset`, `free` (sostituzione libera del perdente); (6) API: `forecast`, `summary`, `needsPick`, `cpuReplace`; (7) CPU: Recluta, Agente (1 round), Stratega (2 round + miscela). Dettagli e simulazioni: `G161_REPORT.md`.

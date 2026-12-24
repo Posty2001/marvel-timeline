@@ -9,8 +9,8 @@ const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className
 const svgI = (d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.append(p); return s; };
 const ICON = { assalto: 'M4 20 20 4M13 4h7v7', guardia: 'M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z', schivata: 'M5 6l6 6-6 6M12 6l6 6-6 6', recupero: 'M12 5v14M5 12h14', speciale: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z' };
 const TAGC = { fisico: '#ecd2a2', tuono: '#ffe27a', magia: '#d98aa0', tecnologia: '#9fc3d6', magnetismo: '#c4c7ce', cosmico: '#e0bb6c', abisso: '#9a6aa8' };
-const LVL = { recluta: 'Recluta', stratega: 'Stratega', maestro: 'Maestro' };
-const S = { rec: {}, ids: [], team: [], scn: 'asgard', lvl: 'stratega', M: null, order: [], busy: false, fast: false, pm: null, disp: [0, 0], cpuIds: [], cpuOrd: [] };
+const LVL = { recluta: 'Recluta', agente: 'Agente', stratega: 'Stratega' };
+const S = { rec: {}, ids: [], team: [], scn: 'asgard', lvl: 'agente', opt: { free: true, en: 'persist' }, log: [], M: null, order: [], busy: false, fast: false, pm: null, disp: [0, 0], cpuIds: [], cpuOrd: [] };
 window.__tattico = S; /* esposto per i test */
 const cardRec = (r) => { const k = C.KIT[r.id]; return Object.assign({}, r, { ab: k.p[1], abDesc: k.p[2], portrait: '../../assets/draft_portraits/' + r.id + '.webp' }); };
 const miniCard = (r, o) => TC.create(cardRec(r), Object.assign({ mode: 'mini', base: '' }, o || {}));
@@ -50,7 +50,11 @@ function renderSetup() {
   sp.append(sc, $('p', 'note', C.SCN[S.scn].d)); right.append(sp);
   const lp = $('div', 'panel'); lp.append($('p', 'lbl', 'Avversario CPU'));
   const lc = $('div', 'chips'); Object.keys(LVL).forEach((k) => { const b = $('button', 'chip', LVL[k]); b.type = 'button'; b.setAttribute('aria-pressed', String(S.lvl === k)); b.onclick = () => { S.lvl = k; renderSetup(); }; lc.append(b); });
-  lp.append(lc, $('p', 'note', S.lvl === 'recluta' ? 'Gioca d’istinto.' : S.lvl === 'stratega' ? 'Valuta Energia, usi e stati e impara dalle tue scelte.' : 'Anticipa due round, mescola le mosse e sceglie l’ordine migliore.')); right.append(lp);
+  lp.append(lc, $('p', 'note', S.lvl === 'recluta' ? 'Gioca d’istinto, con regole semplici e qualche errore: ideale per imparare.' : S.lvl === 'agente' ? 'Calcola l’esito di ogni mossa con le regole reali (Energia, usi, stati, resistenze) e sceglie la più solida.' : 'Anticipa anche la tua risposta, alterna le mosse per non essere prevedibile e sceglie squadra e ordine contro la tua.') + ' Nessun livello ha statistiche o risorse maggiori: cambia solo la qualità delle decisioni, prese senza conoscere la tua azione.'); right.append(lp);
+  const rp = $('div', 'panel'); rp.append($('p', 'lbl', 'Regole di partita'));
+  const rc = $('div', 'chips'); const tg = (lab, on, fn) => { const b = $('button', 'chip', lab); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); b.onclick = () => { fn(); renderSetup(); }; rc.append(b); };
+  tg('Sostituzione libera', S.opt.free, () => { S.opt.free = !S.opt.free; }); tg('Energia: si conserva', S.opt.en === 'persist', () => { S.opt.en = S.opt.en === 'persist' ? 'reset' : 'persist'; });
+  rp.append(rc, $('p', 'note', (S.opt.free ? 'Chi perde il duello sceglie chi entra (la CPU senza vedere la tua scelta); ' : 'Entra il prossimo in ordine di schieramento; ') + (S.opt.en === 'persist' ? 'PV ed Energia restano quelli del duello precedente (il vincitore recupera il 20% dei PV mancanti).' : 'ogni nuovo duello riparte con l’Energia iniziale (i PV restano).'))); right.append(rp);
   const go = $('button', 'btn', 'Conferma squadra'); go.type = 'button'; go.disabled = S.team.length !== 3; go.onclick = pickCpu; right.append(go);
   /* pool */
   const stk = $('div', 'stk'); const stt = $('div', 'stt'); stt.append($('b', null, 'Squadra ' + cost + '/' + C.BUDGET), document.createTextNode(S.team.length ? ' · ' + S.team.map((i) => S.rec[i].name.split(' (')[0]).join(' · ') : ' · scegli 3 combattenti')); const go2 = $('button', 'btn', 'Conferma'); go2.type = 'button'; go2.disabled = S.team.length !== 3; go2.onclick = pickCpu; stk.append(stt, go2); left.append(stk);
@@ -91,14 +95,14 @@ function sheet(id, live) {
 /* ================= CPU: scelta della squadra ================= */
 function pairMatrix() {
   if (S.pm && S.pm.scn === S.scn) return S.pm.m; const m = {}, rnd = C.rng(5);
-  S.ids.forEach((a) => { m[a] = {}; S.ids.forEach((b) => { if (a === b) return; const M = C.newMatch([a], [b], S.rec, S.scn); const w = C.playMatch(M, 'stratega', 'stratega', rnd); const f0 = M.teams[0].fs[0], f1 = M.teams[1].fs[0]; m[a][b] = (w === 0 ? 1 : w === 1 ? 0 : 0.5) + 0.25 * (Math.max(0, f0.pv) / f0.pvMax - Math.max(0, f1.pv) / f1.pvMax); }); });
+  S.ids.forEach((a) => { m[a] = {}; S.ids.forEach((b) => { if (a === b) return; const M = C.newMatch([a], [b], S.rec, S.scn); const w = C.playMatch(M, 'agente', 'agente', rnd); const f0 = M.teams[0].fs[0], f1 = M.teams[1].fs[0]; m[a][b] = (w === 0 ? 1 : w === 1 ? 0 : 0.5) + 0.25 * (Math.max(0, f0.pv) / f0.pvMax - Math.max(0, f1.pv) / f1.pvMax); }); });
   S.pm = { scn: S.scn, m }; return m;
 }
 function cpuTeam() {
   const rnd = S.rng || (S.rng = C.rng((Date.now() & 0xfffff) + 1)), teams = C.legalTeams(S.ids, S.rec, C.BUDGET);
   if (S.lvl === 'recluta') return teams[Math.floor(rnd() * teams.length)];
   const m = pairMatrix(); let best = [], bv = -1e9;
-  const others = (T) => (S.lvl === 'maestro' ? S.team : S.ids.filter((x) => T.indexOf(x) < 0));
+  const others = (T) => (S.lvl === 'stratega' ? S.team : S.ids.filter((x) => T.indexOf(x) < 0));
   teams.forEach((T) => { const O = others(T); let v = 0, n = 0; T.forEach((a) => O.forEach((b) => { if (a !== b) { v += m[a][b]; n++; } })); v /= Math.max(1, n); const inf = C.teamInfo(T, S.rec); if (S.lvl === 'maestro') v += 0.06 * inf.syn.length + (inf.comp ? 0.03 : 0); v += 0.002 * inf.cost; v += rnd() * 0.02; if (v > bv) { bv = v; best = T; } });
   return best;
 }
@@ -124,64 +128,120 @@ function renderOrder() {
 function startMatch() {
   const rnd = S.rng || (S.rng = C.rng(99)); const mine = S.order.map((i) => S.team[i]);
   const ord = C.cpuOrder(S.cpuIds, S.team, S.rec, S.scn, S.lvl, rnd); S.cpuOrd = ord.map((i) => S.cpuIds[i]);
-  S.M = C.newMatch(mine, S.cpuOrd, S.rec, S.scn); S.duels = 0; C.advance(S.M); renderBattle();
+  S.M = C.newMatch(mine, S.cpuOrd, S.rec, S.scn, { free: !!S.opt.free, en: S.opt.en }); S.duels = 0; S.log = []; C.advance(S.M); renderBattle();
 }
 
 /* ================= BATTAGLIA ================= */
 const P = [{}, {}];
-function renderBattle() {
-  const M = S.M, w = shell('Scontro tattico', C.SCN[S.scn].n); S.w = w;
-  const top = $('div', 'bt-top'); S.ui = { top };
-  const ld0 = $('div', 'pips'), ld1 = $('div', 'pips'); const lad = $('div'); lad.style.display = 'flex'; lad.style.gap = '10px'; lad.style.alignItems = 'center'; lad.append($('span', 'sub', 'Tu'), ld0, $('span', 'sub', 'CPU'), ld1);
-  const rnd = $('div', 'rnd'); const scn = $('div', 'scn', C.SCN[S.scn].n + ' — ' + C.SCN[S.scn].d);
-  top.append(lad, rnd); w.append(top, scn);
-  const ar = $('div', 'arena'); const vs = $('div', 'vs', 'VS'); ar.append(buildSide(0), vs, buildSide(1)); w.append(ar);
-  const lg = $('div', 'logb'); w.append(lg); const ac = $('div', 'acts'); w.append(ac); const hint = $('div', 'hint'); w.append(hint);
-  Object.assign(S.ui, { ld: [ld0, ld1], rnd, ar, lg, ac, hint, vs });
-  S.disp = [C.cur(M, 0).pv, C.cur(M, 1).pv]; sync(); buildActions(); say([{ s: 2, text: 'Duello ' + (S.duels + 1) + ': ' + C.cur(M, 0).name + ' contro ' + C.cur(M, 1).name }]);
+const IMG = '../../../assets/images/tva/', PORT = '../../assets/draft_portraits/';
+const SCNBG = { asgard: 'luoghi', wakanda: 'universi', quantum: 'multiverso', battleworld: 'eventi' };
+const sr = (t) => { const e = document.getElementById('sr'); if (e) e.textContent = t; };
+const r0 = (x) => Math.round(x);
+function actDesc(a, me, foe) {
+  const sc = C.SCN[S.scn] || {};
+  if (a === 'assalto') return 'Colpisci con il danno base (≈' + r0(me.A) + '). Una Guardia lo riduce, una Schivata riuscita lo annulla.';
+  if (a === 'guardia') return 'Subisci circa il ' + r0(100 * me.gm) + '% del danno e crei uno Scudo; +1 Energia. Non infligge danno e resta debole contro gli attacchi che ignorano la Guardia.';
+  if (a === 'schivata') { const have = me.spd + (me.st.rallentato > 0 ? -25 : 0) + 10 + (sc.dodge || 0), need = foe.spd + (foe.st.rallentato > 0 ? -25 : 0); return 'Eviti un colpo schivabile se la tua Velocità (' + r0(have) + ') batte quella avversaria (' + r0(need) + '). ' + (have >= need && !(me.st.stordito > 0) ? 'Ora riuscirebbe.' : 'Ora fallirebbe: subiresti il colpo ridotto del 20%.') + ' Non funziona contro attacchi non schivabili.'; }
+  if (a === 'recupero') return 'Recuperi ≈' + r0(me.heal * (sc.rec || 1)) + ' PV e +2 Energia. Se vieni colpito il Recupero è interrotto e il danno subito aumenta del 40%.';
+  return me.sp.n + ': ' + me.sp.d + ' Costo ' + me.sp.cost + ' Energia · ' + (me.uses > 0 ? me.uses + (me.uses === 1 ? ' uso rimasto' : ' usi rimasti') : 'esaurito') + '.';
 }
+function renderBattle() {
+  const M = S.M, w = shell('Scontro tattico', C.SCN[S.scn].n); S.w = w; if (!S.log) S.log = [];
+  const bt = $('div', 'bt'); bt.append(teamBar(0), centerBar(), teamBar(1));
+  const ar = $('div', 'arena scn-' + S.scn); ar.style.setProperty('--bgimg', 'url(' + IMG + SCNBG[S.scn] + '.webp)'); ar.setAttribute('role', 'group'); ar.setAttribute('aria-label', 'Arena: ' + C.SCN[S.scn].n);
+  const bg = $('div', 'abg'); const mo = $('div', 'amo'); ar.append(bg, mo, buildSide(0), $('div', 'vs', 'VS'), buildSide(1));
+  const scn = $('div', 'scn'); scn.append($('b', null, C.SCN[S.scn].n + ' — '), document.createTextNode(C.SCN[S.scn].d));
+  const lw = $('section', 'logw'); lw.setAttribute('aria-label', 'Registro dello scontro');
+  const lh = $('div', 'logh'), lt = $('b', null, 'Cronaca'), lb = $('button', 'link', 'Registro completo ▾'); lb.type = 'button'; lb.setAttribute('aria-expanded', 'false'); lh.append(lt, lb);
+  const lg = $('div', 'logb'); lg.setAttribute('role', 'log'); lg.setAttribute('aria-live', 'off'); lw.append(lh, lg);
+  lb.onclick = () => { const ex = lw.classList.toggle('open'); lb.setAttribute('aria-expanded', String(ex)); lb.textContent = ex ? 'Riduci ▴' : 'Registro completo ▾'; paintLog(); lg.scrollTop = lg.scrollHeight; };
+  const ac = $('div', 'acts'); ac.setAttribute('role', 'group'); ac.setAttribute('aria-label', 'Le tue azioni'); const hint = $('div', 'hint'); const pv = $('div', 'prev'); pv.hidden = true;
+  w.append(bt, ar, scn, ac, hint, lw); document.body.append(pv);
+  S.ui = { bt, ar, lg, lw, ac, hint, scn, pv, rnd: bt.querySelector('.cb') };
+  S.disp = [C.cur(M, 0).pv, C.cur(M, 1).pv]; S.cur = [M.teams[0].cur, M.teams[1].cur];
+  logPush({ s: 2, text: 'Duello ' + (S.duels + 1) + ': ' + C.cur(M, 0).name + ' contro ' + C.cur(M, 1).name, hd: 1 }); paintLog(); sync(); buildActions(); sr('Duello ' + (S.duels + 1) + ': ' + C.cur(M, 0).name + ' contro ' + C.cur(M, 1).name);
+}
+function teamBar(s) {
+  const d = $('div', 'tb tb' + s); d.setAttribute('aria-label', s === 0 ? 'La tua squadra' : 'Squadra CPU'); S.tbs = S.tbs || [];
+  S.M.teams[s].fs.forEach((f, i) => { const c = $('div', 'tm'); const im = $('img'); im.src = PORT + f.id + '.webp'; im.alt = ''; im.width = 34; im.height = 34; const b = $('i'), bi = $('u'); b.append(bi); c.append(im, b, $('span', null, f.name.split(' ')[0])); c.dataset.i = i; d.append(c); });
+  return d;
+}
+function centerBar() { const c = $('div', 'cb'); c.setAttribute('aria-label', 'Round'); return c; }
 function buildSide(s) {
-  const f = C.cur(S.M, s), r = S.rec[f.id], fp = $('div', 'fp'), cw = $('div', 'cardw'); const bt = $('button'); bt.type = 'button'; bt.style.cssText = 'all:unset;display:block;width:100%;cursor:pointer'; bt.setAttribute('aria-label', 'Dossier tattico di ' + r.name); bt.append(miniCard(r)); bt.onclick = () => sheet(f.id); cw.append(bt);
+  const f = C.cur(S.M, s), r = S.rec[f.id], fp = $('div', 'fp'), cw = $('div', 'cardw'); const bt = $('button'); bt.type = 'button'; bt.style.cssText = 'all:unset;display:block;width:100%;cursor:pointer'; bt.setAttribute('aria-label', 'Dossier tattico di ' + r.name); bt.append(miniCard(r)); bt.onclick = () => sheet(f.id, true); cw.append(bt);
   const fx = $('div', 'fxl'); cw.append(fx); fp.append(cw);
-  const hp = $('div', 'hpb'), gh = $('div', 'gh'), fl = $('div', 'fl'), sh = $('div', 'sh'); hp.append(gh, fl, sh);
+  const hp = $('div', 'hpb'), gh = $('div', 'gh'), fl = $('div', 'fl'), sh = $('div', 'sh'); hp.append(gh, fl, sh); hp.setAttribute('role', 'progressbar'); hp.setAttribute('aria-valuemin', '0');
   const hn = $('div', 'hpn'), hv = $('span'), hs = $('span'); hn.append(hv, hs);
-  const en = $('div', 'en'), sts = $('div', 'sts'), spc = $('div', 'spc');
-  fp.append(hp, hn, en, sts, spc); Object.assign(P[s], { fp, cw, fx, gh, fl, sh, hp, hv, hs, en, sts, spc, f, r }); return fp;
+  const en = $('div', 'en'), sts = $('div', 'sts'), std = $('div', 'std'), spc = $('div', 'spc');
+  fp.append(hp, hn, en, sts, std, spc); Object.assign(P[s], { fp, cw, fx, gh, fl, sh, hp, hv, hs, en, sts, std, spc, f, r }); return fp;
 }
 function sync() {
   const M = S.M, D = M.duel;
   for (let s = 0; s < 2; s++) {
-    const f = C.cur(M, s), p = P[s], pv = Math.max(0, S.disp[s]);
+    const f = C.cur(M, s), p = P[s], pv = Math.max(0, S.disp[s]); p.f = f;
     p.fl.style.width = (100 * pv / f.pvMax) + '%'; p.gh.style.width = (100 * pv / f.pvMax) + '%'; p.sh.style.width = Math.min(100, 100 * f.shield / f.pvMax) + '%'; p.hp.classList.toggle('lo', pv / f.pvMax < 0.3);
-    p.hv.textContent = Math.round(pv) + ' / ' + f.pvMax + ' PV'; p.hs.textContent = f.shield > 0 ? 'Scudo ' + Math.round(f.shield) : '';
-    clear(p.en); for (let i = 0; i < C.ENMAX; i++) p.en.append($('i', i < f.en ? 'on' : '')); p.en.append($('span', null, 'Energia ' + f.en));
-    clear(p.sts); Object.keys(f.st).forEach((k) => p.sts.append($('span', 'stc' + (k === 'furia' ? ' good' : ''), C.ST[k].n + ' ' + f.st[k]))); if (!p.sts.children.length) p.sts.append($('span', 'sub', '\u00a0'));
-    p.sts.title = Object.keys(f.st).map((k) => C.ST[k].n + ': ' + C.ST[k].d).join(' · ');
-    p.spc.textContent = ''; const b = $('b', null, f.sp.n); p.spc.append(b, document.createTextNode(' · costo ' + f.sp.cost + ' · ' + (f.uses > 0 ? f.uses + (f.uses === 1 ? ' uso' : ' usi') : 'esaurito')));
+    p.hp.setAttribute('aria-valuenow', String(r0(pv))); p.hp.setAttribute('aria-valuemax', String(f.pvMax)); p.hp.setAttribute('aria-label', f.name + ' punti vita');
+    p.hv.textContent = r0(pv) + ' / ' + f.pvMax + ' PV'; p.hs.textContent = f.shield > 0 ? 'Scudo ' + r0(f.shield) : '';
+    clear(p.en); for (let i = 0; i < C.ENMAX; i++) p.en.append($('i', i < f.en ? 'on' : '')); p.en.append($('span', null, 'Energia ' + f.en + '/' + C.ENMAX));
+    clear(p.sts); clear(p.std); const ks = Object.keys(f.st);
+    ks.forEach((k) => { p.sts.append($('span', 'stc' + (k === 'furia' ? ' good' : ''), C.ST[k].n + ' · ' + f.st[k] + (f.st[k] === 1 ? ' round' : ' round'))); p.std.append($('p', null, C.ST[k].n + ': ' + C.ST[k].d)); });
+    if (!ks.length) p.sts.append($('span', 'stn', 'Nessuno stato attivo'));
+    clear(p.spc); p.spc.append($('b', null, f.sp.n), document.createTextNode(' · costo ' + f.sp.cost + ' · ' + (f.uses > 0 ? f.uses + (f.uses === 1 ? ' uso' : ' usi') : 'esaurito')));
+    p.fp.classList.toggle('stun', !!(f.st.stordito > 0)); p.fp.classList.toggle('furia', !!(f.st.furia > 0)); p.fp.classList.toggle('seal', !!(f.st.sigillato > 0));
+    const tb = S.ui.bt.querySelectorAll('.tb' + s + ' .tm'); M.teams[s].fs.forEach((x, i) => { const c = tb[i]; c.classList.toggle('on', i === M.teams[s].cur); c.classList.toggle('out', !!x.out || x.pv <= 0 && i !== M.teams[s].cur); const live = i === M.teams[s].cur ? Math.max(0, S.disp[s]) : Math.max(0, x.pv); c.querySelector('u').style.width = (100 * Math.min(1, live / x.pvMax)) + '%'; c.title = x.name + ' · ' + r0(live) + '/' + x.pvMax + ' PV · Energia ' + x.en + (x.out ? ' · fuori' : ''); });
   }
-  [0, 1].forEach((s) => { const T = M.teams[s], el = S.ui.ld[s]; clear(el); T.fs.forEach((f, i) => el.append($('i', 'pip' + (f.out ? ' out' : i === T.cur ? ' on' : '')))); });
-  const rn = S.ui.rnd; clear(rn); rn.append(document.createTextNode('Round ')); for (let i = 1; i <= C.MAXR; i++) rn.append($('i', i < D.round ? 'on' : i === D.round && !D.done ? 'cur' : '')); rn.append(document.createTextNode(' ' + Math.min(D.round, C.MAXR) + '/' + C.MAXR));
+  const rn = S.ui.rnd; clear(rn); rn.append($('b', null, 'Round'), document.createTextNode(' ')); for (let i = 1; i <= C.MAXR; i++) rn.append($('i', i < D.round || D.done && i <= D.round ? 'on' : i === D.round && !D.done ? 'cur' : '')); rn.append($('span', null, ' ' + Math.min(D.round, C.MAXR) + '/' + C.MAXR));
 }
-function say(lines, reset) { const lg = S.ui.lg; if (reset) clear(lg); lines.forEach((l) => lg.append($('p', l.s === 0 ? 'me' : l.s === 1 ? 'foe' : 'sys', l.text))); while (lg.children.length > 8) lg.removeChild(lg.firstChild); }
-function reasons(f) {
-  if (f.st.sigillato > 0) return 'Sigillato'; if (f.uses <= 0) return 'Esaurito'; if (f.en < f.sp.cost) return 'Serve Energia ' + f.sp.cost; return '';
+/* ---- registro e spiegazione dei colpi ---- */
+function logPush(l) { S.log.push(l); }
+function whyEl(w) {
+  const d = $('span', 'why'); const parts = [];
+  d.append(document.createTextNode(w.src + ' di ' + w.by + ': base ' + w.base));
+  (w.steps || []).forEach((st) => { const t = $('em', st.k, ' · ' + st.lab + ' ×' + (Math.round(st.x * 100) / 100)); d.append(t); });
+  if (w.absorbed) d.append($('em', 'ab', ' · Scudo assorbe ' + w.absorbed));
+  d.append(document.createTextNode(' → ' + w.final + ' PV')); return d;
 }
+function paintLog() {
+  const lg = S.ui.lg, open = S.ui.lw.classList.contains('open'); clear(lg); const L = open ? S.log : S.log.slice(-7);
+  L.forEach((l) => { const p = $('p', l.hd ? 'hd' : l.s === 0 ? 'me' : l.s === 1 ? 'foe' : 'sys'); p.append($('span', 't', l.text)); if (l.why) p.append(whyEl(l.why)); if (l.note) p.append($('span', 'why', l.note)); lg.append(p); }); lg.scrollTop = lg.scrollHeight;
+}
+function say(lines) { lines.forEach(logPush); paintLog(); }
+/* ---- scelta azione con anteprima ---- */
 function buildActions() {
-  const M = S.M, me = C.cur(M, 0), ac = S.ui.ac, lg = C.legal(M, 0); clear(ac); S.pick = null;
-  const sub = { assalto: 'Danno ' + Math.round(me.A), guardia: 'Scudo · +1 En', schivata: 'Vel. ' + Math.round(me.spd), recupero: '+' + me.heal + ' PV · +2 En', speciale: '' };
+  const M = S.M, me = C.cur(M, 0), foe = C.cur(M, 1), ac = S.ui.ac, lgl = C.legal(M, 0); clear(ac); S.pick = null; closePrev();
   C.ACT.forEach((a) => {
-    const b = $('button', 'act' + (a === 'speciale' ? ' sp' : '')); b.type = 'button'; b.append(svgI(ICON[a]), $('b', null, C.AN[a]));
-    let small = sub[a]; if (a === 'speciale') small = reasons(me) || (me.sp.n + ' · ' + me.sp.cost + ' En');
-    if (a === 'schivata') { const foe = C.cur(M, 1); const have = me.spd + (me.st.rallentato > 0 ? -25 : 0) + 10 + ((C.SCN[S.scn] || {}).dodge || 0), need = foe.spd + (foe.st.rallentato > 0 ? -25 : 0); small = have >= need && !(me.st.stordito > 0) ? 'riesce vs Assalto' : 'fallisce vs Assalto'; }
-    b.append($('small', null, small)); b.dataset.a = a; b.disabled = lg.indexOf(a) < 0; b.onclick = () => play(a); ac.append(b);
+    const b = $('button', 'act' + (a === 'speciale' ? ' sp' : '')); b.type = 'button'; b.dataset.a = a; const tx = $('span', 'at');
+    const nm = $('b', null, a === 'speciale' ? C.AN[a] + ' · ' + me.sp.n : C.AN[a]); const cost = $('em', 'ac', a === 'speciale' ? 'Costo ' + me.sp.cost + ' En' : a === 'guardia' ? '+1 En' : a === 'recupero' ? '+2 En' : 'Gratis');
+    tx.append(nm, $('small', null, actDesc(a, me, foe))); if (a === 'speciale' && reasons(me)) tx.append($('small', 'why0', 'Non disponibile: ' + reasons(me)));
+    b.append(svgI(ICON[a]), tx, cost); b.disabled = lgl.indexOf(a) < 0; b.setAttribute('aria-pressed', 'false'); b.onclick = () => openPrev(a); ac.append(b);
   });
-  S.ui.hint.textContent = me.st.stordito > 0 ? 'Sei Stordito: l’Assalto è più debole e la Schivata fallisce.' : 'Scegli la tua azione: la CPU sceglie in segreto, poi le due azioni si rivelano insieme.';
+  S.ui.hint.textContent = me.st.stordito > 0 ? 'Sei Stordito: l’Assalto è più debole e la Schivata fallisce.' : 'Scegli un’azione per vedere costi, effetti e rischi, poi conferma: la CPU decide in segreto e le due azioni si rivelano insieme.';
+}
+function reasons(f) { if (f.st.sigillato > 0) return 'Sigillato'; if (f.uses <= 0) return 'usi esauriti'; if (f.en < f.sp.cost) return 'serve Energia ' + f.sp.cost + ' (hai ' + f.en + ')'; return ''; }
+function closePrev() { const pv = S.ui && S.ui.pv; if (pv) { pv.hidden = true; clear(pv); } if (S.ui && S.ui.ac) [...S.ui.ac.children].forEach((b) => b.setAttribute('aria-pressed', 'false')); S.pick = null; }
+function openPrev(a) {
+  if (S.busy) return; const M = S.M, me = C.cur(M, 0), pv = S.ui.pv; S.pick = a; [...S.ui.ac.children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.a === a)));
+  const fc = C.forecast(M, 0, a); clear(pv); pv.hidden = false; pv.setAttribute('role', 'dialog'); pv.setAttribute('aria-label', 'Anteprima ' + C.AN[a]);
+  const h = $('div', 'ph'); h.append(svgI(ICON[a]), $('b', null, C.AN[a] + (a === 'speciale' ? ' · ' + me.sp.n : ''))); pv.append(h);
+  const cs = $('p', 'pc2'); let ct = a === 'speciale' ? 'Costo: ' + me.sp.cost + ' Energia (hai ' + me.en + ' → ' + (me.en - me.sp.cost) + ') · usi dopo: ' + (me.uses - 1) : a === 'guardia' ? 'Nessun costo · Energia +' + fc.info.gain + ' (→ ' + Math.min(C.ENMAX, me.en + fc.info.gain) + ')' : a === 'recupero' ? 'Nessun costo · Energia +2 (→ ' + Math.min(C.ENMAX, me.en + 2) + ')' : 'Nessun costo · Energia +1 a fine round'; cs.textContent = ct; pv.append(cs);
+  pv.append($('p', 'pd', actDesc(a, me, C.cur(M, 1))));
+  const tb = $('div', 'ptb'); tb.setAttribute('role', 'table'); tb.setAttribute('aria-label', 'Esiti previsti in base alla scelta della CPU');
+  const hd = $('div', 'pr ph0'); ['Se la CPU sceglie', 'Infliggi', 'Subisci', 'Note'].forEach((t) => hd.append($('span', null, t))); tb.append(hd);
+  fc.rows.forEach((r) => { const row = $('div', 'pr'); row.setAttribute('role', 'row'); const nt = []; if (r.ko[1]) nt.push('KO avversario'); if (r.ko[0]) nt.push('KO tuo'); r.foeNew.forEach((k) => nt.push(C.ST[k].n + ' a lui')); r.myNew.forEach((k) => nt.push(C.ST[k].n + ' a te')); if (r.shield > 0) nt.push('Scudo ' + r0(r.shield));
+    row.append($('span', 'who', C.AN[r.foe]), $('span', 'dl', r0(r.dealt) + ' PV'), $('span', 'tk' + (r.taken > r.dealt ? ' bad' : ''), r0(r.taken) + ' PV'), $('span', 'nt', nt.join(' · ') || '—')); tb.append(row); });
+  pv.append(tb); const rk = $('ul', 'prk'); fc.risks.forEach((t) => rk.append($('li', null, t))); const lose = fc.rows.filter((r) => r.ko[0]).length; if (lose) rk.append($('li', 'bad', 'Rischio KO: ' + lose + ' risposta/e della CPU ti mettono fuori.')); pv.append(rk);
+  pv.append($('p', 'note', 'Stime calcolate con le regole reali contro ogni risposta possibile della CPU, senza conoscere la sua scelta.'));
+  const bar = $('div', 'pb'); const ok = $('button', 'btn', 'Conferma ' + C.AN[a]); ok.type = 'button'; const no = $('button', 'btn sec', 'Annulla'); no.type = 'button'; ok.onclick = () => { closePrev(); play(a); }; no.onclick = () => { closePrev(); const b = S.ui.ac.querySelector('[data-a=' + a + ']'); if (b) b.focus(); }; bar.append(ok, no); pv.append(bar);
+  pv.onkeydown = (e) => { if (e.key === 'Escape') no.onclick(); }; ok.focus({ preventScroll: true }); sr('Anteprima ' + C.AN[a] + '. ' + ct);
 }
 async function play(a) {
   if (S.busy) return; S.busy = true; const M = S.M, ac = S.ui.ac; [...ac.children].forEach((b) => { b.disabled = true; b.setAttribute('aria-pressed', String(b.dataset.a === a)); });
   S.ui.hint.textContent = 'La CPU sta decidendo…'; await sleep(220);
   const b = C.cpuAction(M, 1, S.lvl, S.rng || (S.rng = C.rng(Date.now() & 0xffff)));
-  const r = C.resolve(M, a, b); await animate([a, b], r.events); S.disp = [Math.max(0, C.cur(M, 0).pv), Math.max(0, C.cur(M, 1).pv)]; sync();
+  const rn = M.duel.round, r = C.resolve(M, a, b);
+  if (r.rejected) { S.ui.hint.textContent = 'Azione non valida: ' + r.error; S.busy = false; buildActions(); return; }
+  logPush({ s: 2, hd: 1, text: 'Round ' + rn + ' — tu: ' + C.AN[a] + ' · CPU: ' + C.AN[b] });
+  await animate([a, b], r.events); S.disp = [Math.max(0, C.cur(M, 0).pv), Math.max(0, C.cur(M, 1).pv)]; sync();
   if (r.done) { await endDuel(r); S.busy = false; return; }
   buildActions(); S.busy = false;
 }
@@ -191,30 +251,31 @@ function floatText(s, txt, cls, col) { const n = $('div', 'fxn ' + (cls || ''), 
 function burst(s, cls, col) { const n = $('div', cls); if (col) n.style.setProperty('--c', col); P[s].fx.append(n); setTimeout(() => n.remove(), 900); }
 function anim(s, cls, ms) { const e = P[s].cw; e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); setTimeout(() => e.classList.remove(cls), ms || 600); }
 function toast(s, txt) { const n = $('div', 'fxt', txt); P[s].fx.append(n); setTimeout(() => n.remove(), 1200); }
+function banner(s, txt, col) { const n = $('div', 'fxb s' + s, txt); if (col) n.style.setProperty('--c', col); S.ui.ar.append(n); setTimeout(() => n.remove(), 1300); }
 async function projectile(from, to, col) {
   if (RM || S.fast) return; const ar = S.ui.ar, p = $('div', 'proj'); p.style.setProperty('--c', col); ar.append(p);
-  const a = rect(P[from].cw, ar), b = rect(P[to].cw, ar); const an = p.animate([{ transform: 'translate(' + (a.x - 23) + 'px,' + (a.y - 23) + 'px) scale(.6)', opacity: 0.9 }, { transform: 'translate(' + (b.x - 23) + 'px,' + (b.y - 23) + 'px) scale(1.3)', opacity: 1 }], { duration: 360, easing: 'ease-in' });
+  const a = rect(P[from].cw, ar), b = rect(P[to].cw, ar); const an = p.animate([{ transform: 'translate(' + (a.x - 23) + 'px,' + (a.y - 23) + 'px) scale(.6)', opacity: 0.9 }, { transform: 'translate(' + (b.x - 23) + 'px,' + (b.y - 23) + 'px) scale(1.3)', opacity: 1 }], { duration: 380, easing: 'ease-in' });
   await an.finished.catch(() => {}); p.remove();
 }
 async function animate(acts, evs) {
-  const ui = S.ui; ui.lg.querySelectorAll('p').forEach((p) => p.remove()); const old = ui.ar.querySelectorAll('.badge'); old.forEach((x) => x.remove());
-  [0, 1].forEach((s) => { const b = $('div', 'badge'); b.append(svgI(ICON[acts[s]]), document.createTextNode(C.AN[acts[s]])); b.style.top = '52%'; P[s].fp.append(b); });
-  say([{ s: 2, text: 'Tu: ' + C.AN[acts[0]] + ' — CPU: ' + C.AN[acts[1]] }]);
+  const ui = S.ui; ui.ar.querySelectorAll('.badge').forEach((x) => x.remove());
+  [0, 1].forEach((s) => { const b = $('div', 'badge'); b.append(svgI(ICON[acts[s]]), document.createTextNode(C.AN[acts[s]])); P[s].fp.append(b); });
+  paintLog(); sr('Tu: ' + C.AN[acts[0]] + ', CPU: ' + C.AN[acts[1]]);
   await sleep(650);
   [0, 1].forEach((s) => { if (acts[s] === 'assalto') { const e = P[s].cw; e.style.setProperty('--dx', (s === 0 ? 34 : -34) + 'px'); anim(s, 'lunge', 450); } });
   await sleep(220);
   for (const e of evs) {
     const s = e.s, col = TAGC[e.tag] || '#ecd2a2';
-    if (e.t === 'special' && e.fx === 'cast') { toast(s, (e.text || '').replace(/^.* usa /, '')); burst(s, 'fxr', col); await projectile(s, 1 - s, col); }
-    else if (e.t === 'dmg') { if (e.fx === 'haz') { floatText(s, '−' + e.v, 'sm', '#d9b36a'); } else { burst(s, 'fxf', col); if (e.fx === 'special') burst(s, 'fxr', col); anim(s, 'shk', 450); floatText(s, '−' + e.v, '', col); } S.disp[s] = Math.max(0, S.disp[s] - e.v); P[s].hv.textContent = Math.round(S.disp[s]) + ' / ' + P[s].f.pvMax + ' PV'; P[s].fl.style.width = (100 * S.disp[s] / P[s].f.pvMax) + '%'; P[s].gh.style.width = P[s].fl.style.width; }
+    if (e.t === 'special' && e.fx === 'cast') { const nm = (e.text || '').replace(/^.* usa /, ''); toast(s, nm); banner(s, nm, col); burst(s, 'fxr', col); await projectile(s, 1 - s, col); }
+    else if (e.t === 'dmg') { if (e.fx === 'haz') { floatText(s, '−' + e.v, 'sm', '#d9b36a'); } else { burst(s, 'fxf', col); if (e.fx === 'special') { burst(s, 'fxr', col); burst(s, 'fxa', col); } anim(s, 'shk', 450); floatText(s, '−' + e.v, '', col); } S.disp[s] = Math.max(0, S.disp[s] - e.v); P[s].fl.style.width = (100 * S.disp[s] / P[s].f.pvMax) + '%'; P[s].gh.style.width = P[s].fl.style.width; }
     else if (e.t === 'heal') { floatText(s, '+' + e.v, 'heal', '#ecd2a2'); burst(s, 'fxs'); anim(s, 'glow', 800); S.disp[s] = Math.min(P[s].f.pvMax, S.disp[s] + e.v); P[s].fl.style.width = (100 * S.disp[s] / P[s].f.pvMax) + '%'; P[s].gh.style.width = P[s].fl.style.width; }
     else if (e.t === 'shield') { burst(s, 'fxs'); if (e.v) floatText(s, '+' + e.v + ' Scudo', 'sm heal'); }
     else if (e.t === 'absorb') { burst(s, 'fxs'); floatText(s, 'assorbe ' + e.v, 'sm heal'); }
     else if (e.t === 'miss') { P[s].cw.style.setProperty('--dx', (s === 0 ? -42 : 42) + 'px'); anim(s, 'dodge', 550); toast(s, 'Evitato!'); }
     else if (e.t === 'status') { toast(s, C.ST[e.st] ? C.ST[e.st].n : 'Stato'); burst(s, 'fxr', '#a8324a'); }
-    else if (e.t === 'note') { if (e.fx === 'dodgefail') toast(s, 'Schivata fallita'); else if (e.fx === 'cancel') toast(s, 'Recupero interrotto'); else toast(s, (e.text || '').split(':')[1] ? (e.text.split(':')[1] || '').trim().slice(0, 28) : (e.text || '').slice(0, 28)); }
+    else if (e.t === 'note') { if (e.fx === 'dodgefail') toast(s, 'Schivata fallita'); else if (e.fx === 'cancel') toast(s, 'Recupero interrotto'); else { const t = (e.text || '').split(':')[1]; toast(s, (t || e.text || '').trim().slice(0, 30)); } }
     else if (e.t === 'en') { floatText(s, (e.v > 0 ? '+' : '') + e.v + ' En', 'sm', '#ddbb82'); }
-    if (e.text && e.t !== 'end') say([{ s: s === 0 || s === 1 ? s : 2, text: e.text + (e.v ? ' (' + e.v + ')' : '') }]);
+    if (e.text && e.t !== 'end' && e.t !== 'act') { logPush({ s: s === 0 || s === 1 ? s : 2, text: (s === 0 ? 'Tu · ' : s === 1 ? 'CPU · ' : '') + e.text + (e.v && e.t !== 'dmg' ? ' (' + e.v + ')' : e.t === 'dmg' ? ' −' + e.v + ' PV' : ''), why: e.why }); paintLog(); }
     const ms = e.t === 'dmg' || e.t === 'special' ? 520 : e.t === 'note' || e.t === 'status' ? 330 : 220; await sleep(ms);
   }
   ui.ar.querySelectorAll('.badge').forEach((x) => x.remove());
@@ -222,21 +283,37 @@ async function animate(acts, evs) {
 async function endDuel(r) {
   const M = S.M, F = [C.cur(M, 0), C.cur(M, 1)], ac = S.ui.ac; S.duels++;
   [0, 1].forEach((s) => { const c = P[s].cw.querySelector('.tc'); if (r.res.winner === s) c && c.classList.add('win'); else c && c.classList.add('lose'); });
-  say([{ s: 2, text: r.res.winner < 0 ? 'Scambio fatale: entrambi fuori.' : (r.res.winner === 0 ? 'Hai vinto il duello! ' : 'Duello perso. ') + F[r.res.winner].name + ' resta in piedi' + (r.res.ko ? ' (KO).' : ' (ai punti).') }]);
-  clear(ac); S.ui.hint.textContent = '';
-  const b = $('button', 'btn', M.over ? 'Vedi l’esito' : 'Prossimo duello'); b.type = 'button'; b.style.gridColumn = '1 / -1'; b.onclick = () => { if (M.over) renderResult(); else { C.advance(M); renderBattle(); } }; ac.append(b);
+  const msg = r.res.winner < 0 ? 'Duello senza vincitori: entrambi fuori.' : (r.res.winner === 0 ? 'Hai vinto il duello! ' : 'Duello perso. ') + F[r.res.winner].name + ' resta in campo' + (r.res.ko ? ' (KO).' : ' (ai punti, a parità di PV% vince chi ha più PV).') + (r.res.winner >= 0 && !M.over ? ' Recupera il 20% dei PV mancanti.' : '');
+  say([{ s: 2, text: msg }]); sr(msg); clear(ac); S.ui.hint.textContent = ''; S.ui.hint.textContent = '';
+  const b = $('button', 'btn', M.over ? 'Vedi l’esito' : 'Prossimo duello'); b.type = 'button'; b.style.gridColumn = '1 / -1'; b.onclick = () => { if (M.over) renderResult(); else nextDuel(); }; ac.append(b); b.focus({ preventScroll: true });
 }
-
+function nextDuel() {
+  const M = S.M, rnd = S.rng || (S.rng = C.rng(Date.now() & 0xffff)); const need0 = C.needsPick(M, 0), need1 = C.needsPick(M, 1);
+  const go = (p0) => { const p1 = need1 && M.opt.free ? C.cpuReplace(M, 1, S.lvl, rnd) : null; C.advance(M, p0, p1); S.disp = [0, 0]; clear(S.w); document.querySelectorAll('.prev').forEach((n) => n.remove()); renderBattle(); };
+  if (!(need0 && M.opt.free)) { go(null); return; }
+  const ac = S.ui.ac; clear(ac); S.ui.hint.textContent = 'Il tuo combattente è fuori: scegli chi entra. La CPU sceglie senza conoscere la tua scelta.';
+  const wrap = $('div', 'chg'); wrap.style.gridColumn = '1 / -1'; wrap.append($('p', 'lbl', 'Scegli chi entra in campo'));
+  const row = $('div', 'chr'); M.teams[0].fs.forEach((f, i) => { if (f.out || f.pv <= 0) return; const b = $('button', 'chb'); b.type = 'button'; const im = $('img'); im.src = PORT + f.id + '.webp'; im.alt = ''; im.width = 44; im.height = 44; const t = $('span'); t.append($('b', null, f.name), $('small', null, r0(f.pv) + '/' + f.pvMax + ' PV · Energia ' + f.en + ' · ' + f.sp.n + (f.uses > 0 ? ' (' + f.uses + ')' : ' (esaurito)'))); b.append(im, t); b.onclick = () => go(i); row.append(b); });
+  wrap.append(row); ac.append(wrap); const fb = row.querySelector('button'); if (fb) fb.focus({ preventScroll: true });
+}
 /* ================= ESITO ================= */
 function renderResult() {
+  document.querySelectorAll('.prev').forEach((n) => n.remove());
   const M = S.M, w = shell('Esito dello scontro', C.SCN[S.scn].n + ' · CPU ' + LVL[S.lvl]); const r = $('div', 'res');
   const win = M.winner;
   r.append($('div', 'big', win === 0 ? 'Vittoria' : win === 1 ? 'Sconfitta' : 'Pareggio'));
   r.append($('p', 'sub', win === 0 ? 'La tua squadra ha eliminato tutti gli avversari.' : win === 1 ? 'La CPU ha eliminato tutta la tua squadra.' : 'Le due squadre si sono eliminate a vicenda.'));
-  const g = $('div', 'oppt'); g.style.width = 'min(560px,100%)'; [0, 1].forEach((s) => M.teams[s].fs.forEach((f) => { const u = $('div', 'u'); const c = miniCard(S.rec[f.id]); u.append(c); const t = $('p', 'note', (s === 0 ? 'Tu · ' : 'CPU · ') + f.name + ': ' + (f.out ? 'eliminato' : Math.round(100 * Math.max(0, f.pv) / f.pvMax) + '% PV')); u.append(t); g.append(u); })); g.style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))';
-  r.append(g);
-  const row = $('div', 'chips'); const a = $('button', 'btn', 'Rivincita'); a.type = 'button'; a.onclick = () => { renderOrder(); }; const b = $('button', 'btn sec', 'Nuova squadra'); b.type = 'button'; b.onclick = () => { S.team = []; renderSetup(); };
-  row.append(a, b); r.append(row); w.append(r);
+  const sm = C.summary(M), pan = $('div', 'panel sm'); pan.append($('p', 'lbl', 'Rendimento dei combattenti'));
+  const tw = $('div', 'tblw'), tb = $('table', 'tbl'); const th = $('tr'); ['Combattente', 'PV finali', 'Danni inflitti', 'Danni subiti', 'Curati', 'Speciali', 'Schivate', 'Guardie', 'KO'].forEach((h) => th.append($('th', null, h))); tb.append(th);
+  const best = { d: 0, id: null }; sm.forEach((T) => T.forEach((x) => { if (x.dealt > best.d) best.d = x.dealt, best.id = x.id; }));
+  sm.forEach((T, s) => T.forEach((x) => { const tr = $('tr', (s === 0 ? 'me' : 'foe') + (x.out ? ' out' : '')); const c0 = $('td'); const im = $('img'); im.src = PORT + x.id + '.webp'; im.alt = ''; im.width = 28; im.height = 28; c0.append(im, $('span', null, (s === 0 ? 'Tu · ' : 'CPU · ') + x.name + (x.id === best.id ? ' ★' : ''))); tr.append(c0);
+    [x.out ? 'fuori' : r0(x.pv) + '/' + x.pvMax, r0(x.dealt), r0(x.taken), r0(x.heal), x.spec, x.dodge, x.guard, x.kos].forEach((v) => tr.append($('td', null, String(v)))); tb.append(tr); }));
+  tw.append(tb); pan.append(tw, $('p', 'note', '★ = più danni inflitti. Danni e cure sono conteggiati su tutta la partita; PV finali dopo l’eventuale recupero del 20% tra duelli.'));
+  const tot = $('div', 'tots'); [0, 1].forEach((s) => { const a = sm[s].reduce((q, x) => q + x.dealt, 0), b = sm[s].reduce((q, x) => q + x.taken, 0); tot.append($('span', 'pill', (s === 0 ? 'Tu' : 'CPU') + ': inflitti ' + r0(a) + ' · subiti ' + r0(b))); }); pan.append(tot);
+  r.append(pan);
+  const lg = $('details', 'panel fulllog'); lg.append($('summary', null, 'Registro completo dello scontro (' + S.log.length + ' righe)')); const bx = $('div', 'logb open'); S.log.forEach((l) => { const p = $('p', l.hd ? 'hd' : l.s === 0 ? 'me' : l.s === 1 ? 'foe' : 'sys'); p.append($('span', 't', l.text)); if (l.why) p.append(whyEl(l.why)); bx.append(p); }); lg.append(bx); r.append(lg);
+  const row = $('div', 'chips'); const a = $('button', 'btn', 'Rivincita'); a.type = 'button'; a.onclick = () => { S.log = []; renderOrder(); }; const b = $('button', 'btn sec', 'Nuova squadra'); b.type = 'button'; b.onclick = () => { S.team = []; S.log = []; renderSetup(); };
+  row.append(a, b); r.append(row); w.append(r); sr('Esito: ' + (win === 0 ? 'vittoria' : win === 1 ? 'sconfitta' : 'pareggio'));
 }
 boot();
 })();

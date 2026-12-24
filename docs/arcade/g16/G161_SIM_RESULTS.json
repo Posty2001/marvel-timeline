@@ -1,0 +1,598 @@
+{
+ "meta": {
+  "seed": 20261224,
+  "partite_totali": 10990,
+  "partite_opzioni_extra": 900,
+  "durata_s": 69,
+  "regole": "4.0-tattico",
+  "squadre_legali": 110,
+  "quick": false,
+  "nota": "partite_totali = blocchi A+B+C+C2; le partite del blocco D (opzioni) sono extra"
+ },
+ "metriche_politiche_fisse_e_casuali": {
+  "partite": 5880,
+  "azioni_frequenza_pct": {
+   "assalto": 31.7,
+   "guardia": 21.1,
+   "schivata": 21.1,
+   "recupero": 17.1,
+   "speciale": 9.1
+  },
+  "round_per_duello": 3.66,
+  "duelli_chiusi_KO_pct": 31.7,
+  "duelli_a_tempo_pct": 68.3,
+  "duelli_pareggio_pct": 6.8,
+  "round_senza_danno_pct": 38.8,
+  "terne_azione_uguale_nel_duello_pct": 64.1,
+  "partite_pareggio_pct": 3.6
+ },
+ "metriche_CPU_vs_CPU": {
+  "partite": 6010,
+  "azioni_frequenza_pct": {
+   "assalto": 40,
+   "guardia": 16.5,
+   "schivata": 13.6,
+   "speciale": 20.1,
+   "recupero": 9.8
+  },
+  "round_per_duello": 3.65,
+  "duelli_chiusi_KO_pct": 38.4,
+  "duelli_a_tempo_pct": 61.6,
+  "duelli_pareggio_pct": 4.1,
+  "round_senza_danno_pct": 24.7,
+  "terne_azione_uguale_nel_duello_pct": 11.9,
+  "partite_pareggio_pct": 1.8
+ },
+ "vittorie_lato": {
+  "A": 5349,
+  "B": 5385,
+  "pareggi": 256
+ },
+ "scontri_politiche": {
+  "Sempre Assalto › Sempre Assalto": {
+   "A": 45,
+   "B": 52,
+   "pareggi": 23,
+   "A_%": 37.5
+  },
+  "Sempre Assalto › Sempre Guardia": {
+   "A": 55,
+   "B": 55,
+   "pareggi": 10,
+   "A_%": 45.8
+  },
+  "Sempre Assalto › Sempre Schivata": {
+   "A": 31,
+   "B": 89,
+   "pareggi": 0,
+   "A_%": 25.8
+  },
+  "Sempre Assalto › Sempre Recupero": {
+   "A": 120,
+   "B": 0,
+   "pareggi": 0,
+   "A_%": 100
+  },
+  "Sempre Assalto › Assalto+Speciale": {
+   "A": 55,
+   "B": 50,
+   "pareggi": 15,
+   "A_%": 45.8
+  },
+  "Sempre Assalto › Casuale": {
+   "A": 114,
+   "B": 6,
+   "pareggi": 0,
+   "A_%": 95
+  },
+  "Sempre Assalto › Recluta": {
+   "A": 100,
+   "B": 18,
+   "pareggi": 2,
+   "A_%": 83.3
+  },
+  "Sempre Guardia › Sempre Assalto": {
+   "A": 55,
+   "B": 61,
+   "pareggi": 4,
+   "A_%": 45.8
+  },
+  "Sempre Guardia › Sempre Guardia": {
+   "A": 57,
+   "B": 51,
+   "pareggi": 12,
+   "A_%": 47.5
+  },
+  "Sempre Guardia › Sempre Schivata": {
+   "A": 63,
+   "B": 48,
+   "pareggi": 9,
+   "A_%": 52.5
+  },
+  "Sempre Guardia › Sempre Recupero": {
+   "A": 46,
+   "B": 72,
+   "pareggi": 2,
+   "A_%": 38.3
+  },
+  "Sempre Guardia › Assalto+Speciale": {
+   "A": 42,
+   "B": 74,
+   "pareggi": 4,
+   "A_%": 35
+  },
+  "Sempre Guardia › Casuale": {
+   "A": 36,
+   "B": 79,
+   "pareggi": 5,
+   "A_%": 30
+  },
+  "Sempre Guardia › Recluta": {
+   "A": 35,
+   "B": 69,
+   "pareggi": 16,
+   "A_%": 29.2
+  },
+  "Sempre Schivata › Sempre Assalto": {
+   "A": 93,
+   "B": 27,
+   "pareggi": 0,
+   "A_%": 77.5
+  },
+  "Sempre Schivata › Sempre Guardia": {
+   "A": 50,
+   "B": 58,
+   "pareggi": 12,
+   "A_%": 41.7
+  },
+  "Sempre Schivata › Sempre Schivata": {
+   "A": 57,
+   "B": 54,
+   "pareggi": 9,
+   "A_%": 47.5
+  },
+  "Sempre Schivata › Sempre Recupero": {
+   "A": 47,
+   "B": 69,
+   "pareggi": 4,
+   "A_%": 39.2
+  },
+  "Sempre Schivata › Assalto+Speciale": {
+   "A": 54,
+   "B": 66,
+   "pareggi": 0,
+   "A_%": 45
+  },
+  "Sempre Schivata › Casuale": {
+   "A": 30,
+   "B": 87,
+   "pareggi": 3,
+   "A_%": 25
+  },
+  "Sempre Schivata › Recluta": {
+   "A": 42,
+   "B": 78,
+   "pareggi": 0,
+   "A_%": 35
+  },
+  "Sempre Recupero › Sempre Assalto": {
+   "A": 0,
+   "B": 120,
+   "pareggi": 0,
+   "A_%": 0
+  },
+  "Sempre Recupero › Sempre Guardia": {
+   "A": 63,
+   "B": 54,
+   "pareggi": 3,
+   "A_%": 52.5
+  },
+  "Sempre Recupero › Sempre Schivata": {
+   "A": 79,
+   "B": 38,
+   "pareggi": 3,
+   "A_%": 65.8
+  },
+  "Sempre Recupero › Sempre Recupero": {
+   "A": 60,
+   "B": 51,
+   "pareggi": 9,
+   "A_%": 50
+  },
+  "Sempre Recupero › Assalto+Speciale": {
+   "A": 0,
+   "B": 120,
+   "pareggi": 0,
+   "A_%": 0
+  },
+  "Sempre Recupero › Casuale": {
+   "A": 5,
+   "B": 115,
+   "pareggi": 0,
+   "A_%": 4.2
+  },
+  "Sempre Recupero › Recluta": {
+   "A": 0,
+   "B": 120,
+   "pareggi": 0,
+   "A_%": 0
+  },
+  "Assalto+Speciale › Sempre Assalto": {
+   "A": 36,
+   "B": 59,
+   "pareggi": 25,
+   "A_%": 30
+  },
+  "Assalto+Speciale › Sempre Guardia": {
+   "A": 69,
+   "B": 46,
+   "pareggi": 5,
+   "A_%": 57.5
+  },
+  "Assalto+Speciale › Sempre Schivata": {
+   "A": 66,
+   "B": 54,
+   "pareggi": 0,
+   "A_%": 55
+  },
+  "Assalto+Speciale › Sempre Recupero": {
+   "A": 120,
+   "B": 0,
+   "pareggi": 0,
+   "A_%": 100
+  },
+  "Assalto+Speciale › Assalto+Speciale": {
+   "A": 56,
+   "B": 48,
+   "pareggi": 16,
+   "A_%": 46.7
+  },
+  "Assalto+Speciale › Casuale": {
+   "A": 109,
+   "B": 10,
+   "pareggi": 1,
+   "A_%": 90.8
+  },
+  "Assalto+Speciale › Recluta": {
+   "A": 96,
+   "B": 24,
+   "pareggi": 0,
+   "A_%": 80
+  },
+  "Casuale › Sempre Assalto": {
+   "A": 4,
+   "B": 116,
+   "pareggi": 0,
+   "A_%": 3.3
+  },
+  "Casuale › Sempre Guardia": {
+   "A": 83,
+   "B": 29,
+   "pareggi": 8,
+   "A_%": 69.2
+  },
+  "Casuale › Sempre Schivata": {
+   "A": 90,
+   "B": 28,
+   "pareggi": 2,
+   "A_%": 75
+  },
+  "Casuale › Sempre Recupero": {
+   "A": 120,
+   "B": 0,
+   "pareggi": 0,
+   "A_%": 100
+  },
+  "Casuale › Assalto+Speciale": {
+   "A": 7,
+   "B": 113,
+   "pareggi": 0,
+   "A_%": 5.8
+  },
+  "Casuale › Casuale": {
+   "A": 58,
+   "B": 61,
+   "pareggi": 1,
+   "A_%": 48.3
+  },
+  "Casuale › Recluta": {
+   "A": 26,
+   "B": 94,
+   "pareggi": 0,
+   "A_%": 21.7
+  },
+  "Recluta › Sempre Assalto": {
+   "A": 13,
+   "B": 106,
+   "pareggi": 1,
+   "A_%": 10.8
+  },
+  "Recluta › Sempre Guardia": {
+   "A": 83,
+   "B": 36,
+   "pareggi": 1,
+   "A_%": 69.2
+  },
+  "Recluta › Sempre Schivata": {
+   "A": 84,
+   "B": 34,
+   "pareggi": 2,
+   "A_%": 70
+  },
+  "Recluta › Sempre Recupero": {
+   "A": 120,
+   "B": 0,
+   "pareggi": 0,
+   "A_%": 100
+  },
+  "Recluta › Assalto+Speciale": {
+   "A": 16,
+   "B": 102,
+   "pareggi": 2,
+   "A_%": 13.3
+  },
+  "Recluta › Casuale": {
+   "A": 91,
+   "B": 29,
+   "pareggi": 0,
+   "A_%": 75.8
+  },
+  "Recluta › Recluta": {
+   "A": 60,
+   "B": 59,
+   "pareggi": 1,
+   "A_%": 50
+  },
+  "Agente › Sempre Assalto": {
+   "A": 57,
+   "B": 2,
+   "pareggi": 1,
+   "A_%": 95
+  },
+  "Agente › Sempre Schivata": {
+   "A": 50,
+   "B": 8,
+   "pareggi": 2,
+   "A_%": 83.3
+  },
+  "Agente › Sempre Guardia": {
+   "A": 50,
+   "B": 8,
+   "pareggi": 2,
+   "A_%": 83.3
+  },
+  "Agente › Assalto+Speciale": {
+   "A": 49,
+   "B": 10,
+   "pareggi": 1,
+   "A_%": 81.7
+  },
+  "Stratega › Sempre Assalto": {
+   "A": 28,
+   "B": 1,
+   "pareggi": 1,
+   "A_%": 93.3
+  },
+  "Stratega › Assalto+Speciale": {
+   "A": 28,
+   "B": 1,
+   "pareggi": 1,
+   "A_%": 93.3
+  },
+  "Recluta › Agente": {
+   "A": 11,
+   "B": 139,
+   "pareggi": 0,
+   "A_%": 7.3
+  },
+  "Agente › Stratega": {
+   "A": 17,
+   "B": 22,
+   "pareggi": 1,
+   "A_%": 42.5
+  },
+  "Recluta › Stratega": {
+   "A": 1,
+   "B": 39,
+   "pareggi": 0,
+   "A_%": 2.5
+  },
+  "Agente › Agente": {
+   "A": 34,
+   "B": 43,
+   "pareggi": 3,
+   "A_%": 42.5
+  }
+ },
+ "combattenti": {
+  "spider-man-peter-parker": {
+   "costo": 3,
+   "partite": 1997,
+   "vittorie_%": 47.7,
+   "pareggi_%": 0.9
+  },
+  "iron-man": {
+   "costo": 4,
+   "partite": 1763,
+   "vittorie_%": 50.1,
+   "pareggi_%": 0.9
+  },
+  "thanos": {
+   "costo": 5,
+   "partite": 1252,
+   "vittorie_%": 44.5,
+   "pareggi_%": 0.6
+  },
+  "knull": {
+   "costo": 7,
+   "partite": 517,
+   "vittorie_%": 54.9,
+   "pareggi_%": 0
+  },
+  "deadpool": {
+   "costo": 2,
+   "partite": 2516,
+   "vittorie_%": 48.2,
+   "pareggi_%": 1
+  },
+  "doctor-doom": {
+   "costo": 4,
+   "partite": 1741,
+   "vittorie_%": 48,
+   "pareggi_%": 0.9
+  },
+  "galactus": {
+   "costo": 7,
+   "partite": 489,
+   "vittorie_%": 33.5,
+   "pareggi_%": 0.2
+  },
+  "thor": {
+   "costo": 6,
+   "partite": 995,
+   "vittorie_%": 55.1,
+   "pareggi_%": 0.2
+  },
+  "captain-america": {
+   "costo": 2,
+   "partite": 2539,
+   "vittorie_%": 49.9,
+   "pareggi_%": 1.1
+  },
+  "doctor-strange": {
+   "costo": 5,
+   "partite": 1213,
+   "vittorie_%": 48,
+   "pareggi_%": 1.1
+  },
+  "hulk": {
+   "costo": 5,
+   "partite": 1276,
+   "vittorie_%": 54.3,
+   "pareggi_%": 1.2
+  },
+  "magneto": {
+   "costo": 4,
+   "partite": 1702,
+   "vittorie_%": 55.3,
+   "pareggi_%": 0.9
+  }
+ },
+ "curva_costo_squadra": {
+  "7": {
+   "squadre_giocate": 36,
+   "vittorie_%": 19.4
+  },
+  "8": {
+   "squadre_giocate": 70,
+   "vittorie_%": 25.7
+  },
+  "9": {
+   "squadre_giocate": 227,
+   "vittorie_%": 28.6
+  },
+  "10": {
+   "squadre_giocate": 374,
+   "vittorie_%": 38.8
+  },
+  "11": {
+   "squadre_giocate": 705,
+   "vittorie_%": 49.5
+  },
+  "12": {
+   "squadre_giocate": 700,
+   "vittorie_%": 51
+  },
+  "13": {
+   "squadre_giocate": 888,
+   "vittorie_%": 62
+  }
+ },
+ "scenari": {
+  "quantum": {
+   "A": 1364,
+   "B": 1323,
+   "pareggi": 63
+  },
+  "wakanda": {
+   "A": 1322,
+   "B": 1387,
+   "pareggi": 45
+  },
+  "asgard": {
+   "A": 1348,
+   "B": 1334,
+   "pareggi": 61
+  },
+  "battleworld": {
+   "A": 1315,
+   "B": 1341,
+   "pareggi": 87
+  }
+ },
+ "sinergie": {
+  "Mentore e allievo": {
+   "squadre": 425,
+   "vittorie_%": 48.7
+  },
+  "Mistica e tuono": {
+   "squadre": 115,
+   "vittorie_%": 44.3
+  },
+  "Chiacchiere in squadra": {
+   "squadre": 554,
+   "vittorie_%": 49.8
+  },
+  "Ragnarok": {
+   "squadre": 92,
+   "vittorie_%": 65.2
+  },
+  "Avengers uniti": {
+   "squadre": 564,
+   "vittorie_%": 52.8
+  },
+  "Sovrani del metallo": {
+   "squadre": 354,
+   "vittorie_%": 57.1
+  }
+ },
+ "squadra_completa": {
+  "con": {
+   "partite": 3289,
+   "vittorie_%": 47.1
+  },
+  "senza": {
+   "partite": 2711,
+   "vittorie_%": 52.6
+  }
+ },
+ "opzioni": {
+  "persist": {
+   "partite_agente_vs_agente": 300,
+   "vittorie_A": 153,
+   "vittorie_B": 128,
+   "pareggi": 19,
+   "duelli_per_partita": 4.33,
+   "round_per_duello": 3.76,
+   "Speciale_%": 15.4
+  },
+  "reset": {
+   "partite_agente_vs_agente": 300,
+   "vittorie_A": 127,
+   "vittorie_B": 149,
+   "pareggi": 24,
+   "duelli_per_partita": 4.29,
+   "round_per_duello": 3.78,
+   "Speciale_%": 15.9
+  },
+  "persist+sostituzione libera": {
+   "partite_agente_vs_agente": 300,
+   "vittorie_A": 135,
+   "vittorie_B": 144,
+   "pareggi": 21,
+   "duelli_per_partita": 4.4,
+   "round_per_duello": 3.77,
+   "Speciale_%": 15.4
+  }
+ }
+}
