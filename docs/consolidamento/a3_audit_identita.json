@@ -1,0 +1,231 @@
+{
+ "curate": 452,
+ "db_stub": 6349,
+ "db_record": 6349,
+ "db_tipo_livello": {
+  "artefatto/B": 1,
+  "artefatto/C": 379,
+  "attore/C": 979,
+  "battaglia/C": 20,
+  "creatore/C": 458,
+  "entita-cosmica/B": 12,
+  "entita-cosmica/C": 12,
+  "evento/C": 50,
+  "identita/A": 134,
+  "identita/B": 252,
+  "identita/C": 1275,
+  "luogo/C": 379,
+  "opera/C": 1579,
+  "organizzazione/B": 65,
+  "organizzazione/C": 491,
+  "pianeta/C": 11,
+  "specie/B": 6,
+  "specie/C": 23,
+  "universo/C": 52,
+  "variante/C": 171
+ },
+ "db_senza_campi_oltre_nome": 1440,
+ "db_con_solo_descrizione_o_poco": 2672,
+ "db_senza_continuita": [
+  "id-anakin-skywalker",
+  "id-atahraks",
+  "id-autobot",
+  "id-celestial",
+  "id-chewbacca",
+  "id-conan-the-barbarian",
+  "id-destiny",
+  "id-frank-castle-jr",
+  "id-fredzilla",
+  "id-george-stacy",
+  "id-go-go-tomago",
+  "id-gogo-tomago",
+  "id-han-solo",
+  "id-hiro-hamada",
+  "id-hiro-hamada-q28019254",
+  "id-honey-lemon",
+  "id-howard-the-duck-q2708105",
+  "id-howling-commandos",
+  "id-indiana-jones",
+  "id-jadzia-dax",
+  "id-julian-bashir",
+  "id-kahhori",
+  "id-kit-fisto",
+  "id-lando-calrissian",
+  "id-leonard-mccoy",
+  "id-lisa-barbara-castle",
+  "id-living-tribunal",
+  "id-mace-windu",
+  "id-maria-castle",
+  "id-maystorm",
+  "id-mickey-fondozzi",
+  "id-moon-girl",
+  "id-number-one",
+  "id-obi-wan-kenobi",
+  "id-odo",
+  "id-omega-red",
+  "id-phasma",
+  "id-quark",
+  "id-randall-flagg",
+  "id-robert-april",
+  "id-robert-callaghan",
+  "id-roland-deschain",
+  "id-sabine-wren",
+  "id-spider-uk",
+  "id-spock",
+  "id-symbiote",
+  "id-tadashi-hamada",
+  "id-tigra",
+  "id-tobias-beckett",
+  "id-ultimate-spider-woman",
+  "id-uncanny-avengers",
+  "id-wasabi-no-ginger",
+  "op-fighting-american"
+ ],
+ "db_senza_continuita_n": 53,
+ "db_vd_orfano": [],
+ "qid_su_piu_id": {
+  "Q5331929": [
+   [
+    "art-ebony-blade",
+    "uni-earth-616"
+   ],
+   [
+    "art-ebony-blade-replica",
+    "uni-earth-616"
+   ]
+  ],
+  "Q110825083": [
+   [
+    "art-eye-of-agamotto-fake",
+    "uni-earth-616"
+   ],
+   [
+    "art-eye-of-agamotto-knowledge",
+    "uni-earth-616"
+   ],
+   [
+    "art-eye-of-agamotto-power",
+    "uni-earth-616"
+   ],
+   [
+    "art-eye-of-agamotto-unidentified",
+    "uni-earth-616"
+   ]
+  ],
+  "Q10318372": [
+   [
+    "uni-limbo-kang",
+    null
+   ],
+   [
+    "uni-limbo-otherplace",
+    null
+   ],
+   [
+    "uni-limbo-temporal",
+    null
+   ]
+  ],
+  "Q60485245": [
+   [
+    "cos-quentin-beck-earth-10955",
+    null
+   ],
+   [
+    "cos-quentin-beck-earth-73565",
+    null
+   ],
+   [
+    "cos-quentin-beck-earth-96835",
+    null
+   ]
+  ]
+ },
+ "qid_su_piu_id_n": 4,
+ "curate_senza_universo": [],
+ "stesso_nome_stessa_continuita": {
+  "baron zemo|uni-earth-616": [
+   "id-baron-zemo",
+   "id-baron-zemo-q30315324"
+  ],
+  "black knight|uni-earth-616": [
+   "id-black-knight",
+   "id-black-knight-q4921112",
+   "id-black-knight-q4921115"
+  ],
+  "black widow (earth-616)|uni-earth-616": [
+   "id-black-widow-earth-616",
+   "id-black-widow-earth-616-q3544992",
+   "id-black-widow-earth-616-q369197"
+  ],
+  "crimson dynamo|uni-earth-616": [
+   "id-crimson-dynamo",
+   "id-crimson-dynamo-q3549645"
+  ],
+  "gladiator|uni-earth-616": [
+   "id-gladiator",
+   "id-gladiator-q2671468"
+  ],
+  "gorgon|uni-earth-616": [
+   "id-gorgon",
+   "id-gorgon-q3111031"
+  ],
+  "hawkeye (earth-616)|uni-earth-616": [
+   "id-hawkeye-earth-616",
+   "id-hawkeye-earth-616-q5685072"
+  ],
+  "human torch (earth-616)|uni-earth-616": [
+   "id-human-torch-earth-616",
+   "id-human-torch-earth-616-q1004568"
+  ],
+  "mastermind|uni-earth-616": [
+   "id-mastermind",
+   "id-mastermind-q1101078"
+  ],
+  "nick fury (earth-616)|uni-earth-616": [
+   "id-nick-fury-earth-616",
+   "id-nick-fury-earth-616-q7880226"
+  ],
+  "nova|uni-earth-616": [
+   "id-nova-q2356215",
+   "id-nova-q7063995"
+  ],
+  "scorpion|uni-earth-616": [
+   "id-scorpion",
+   "id-scorpion-q9697486"
+  ],
+  "sentry (earth-616)|uni-earth-616": [
+   "id-sentry-earth-616",
+   "id-sentry-earth-616-q16961733"
+  ],
+  "spider-woman (earth-616)|uni-earth-616": [
+   "id-spider-woman-earth-616",
+   "id-spider-woman-earth-616-q20979395"
+  ],
+  "thunderstrike|uni-earth-616": [
+   "id-thunderstrike",
+   "id-thunderstrike-q17033514"
+  ],
+  "viper (earth-616)|uni-earth-616": [
+   "id-viper-earth-616",
+   "id-viper-earth-616-q3560542"
+  ],
+  "white tiger|uni-earth-616": [
+   "id-white-tiger",
+   "id-white-tiger-q15114910"
+  ],
+  "whizzer|uni-earth-616": [
+   "id-whizzer",
+   "id-whizzer-q3999771"
+  ],
+  "wraith|uni-earth-616": [
+   "id-wraith",
+   "id-wraith-q104840678"
+  ],
+  "yellowjacket|uni-earth-616": [
+   "id-yellowjacket",
+   "id-yellowjacket-q18157108"
+  ]
+ },
+ "stesso_nome_stessa_continuita_n": 20
+}

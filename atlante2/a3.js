@@ -80,8 +80,19 @@
       cb();
     }).catch(function () { cb(); });
   }
-  function dossier(id, cb) {
-    var v = BY[id]; if (!v) return cb(null);
+  var DBD = {}, NK = null;
+  /* omonimi nella stessa continuità: voci DISTINTE (ID/QID diversi), mai unificate; il dossier le segnala per non confonderle */
+  function omonimi(v) {
+    if (!NK) { NK = {}; IDX.voci.forEach(function (x) { if (x.t === 'p' && x.u) { var k = x.u + '|' + norm(x.n); (NK[k] = NK[k] || []).push(x.i); } }); }
+    var l = v.t === 'p' && v.u ? (NK[v.u + '|' + norm(v.n)] || []) : []; return l.filter(function (i) { return i !== v.i; });
+  }
+  function dossier(id, cb0) {
+    var v = BY[id]; if (!v) return cb0(null);
+    var cb = function (d) { if (d && !d.omn) { d.omn = 1; var o = omonimi(v); if (o.length) { d.var = (d.var || []).concat([{ ruolo: 'omonimi', membri: o }]); } } cb0(d); };
+    if (v.db) {   // voce del database esteso: stesso dossier delle schede curate, costruito SOLO dai campi presenti (vedi dbDossier)
+      if (DBD[id]) return cb(DBD[id]);
+      return withDb(function (db) { (v.o != null && db.at ? db.at(v.o, id) : { then: function (f) { db.get(id, f); } }).then(function (r) { cb(r ? (DBD[id] = dbDossier(r, db)) : null); }, function () { cb(null); }); });
+    }
     if (SH[v.sh]) return cb(SH[v.sh][id] || null);
     get('data/d/' + ('00' + v.sh).slice(-3) + '.json').then(function (b) { SH[v.sh] = b; cb(b[id] || null); }).catch(function () { cb(null); });
   }
@@ -195,7 +206,7 @@
   function openId(id, push) {
     var v = BY[id]; if (!v) return false;
     save(LASTKEY, { id: id, n: v.n, t: v.t });
-    var p = v.db ? { v: 'dbx', id: id, o: v.o } : { v: v.t === 'h' || v.t === 'm' ? 'hub' : 'dos', id: id }; if (push === false) { ST.a3 = p; api.draw(); api.setScroll(0); } else api.nav('a3', { a3: p });
+    var p = { v: v.t === 'h' || v.t === 'm' ? 'hub' : 'dos', id: id }; if (push === false) { ST.a3 = p; api.draw(); api.setScroll(0); } else api.nav('a3', { a3: p });
     return true;
   }
   W.tvaA3 = {};
@@ -379,36 +390,34 @@
     if (W.tvaDb) return cb(W.tvaDb); DBQ.push(cb); if (DBL) return; DBL = 1;
     var sc = D.createElement('script'); sc.src = BASE + 'db.js'; sc.async = true; sc.onload = function () { var q = DBQ.splice(0); q.forEach(function (f) { if (W.tvaDb) f(W.tvaDb); }); }; sc.onerror = function () { DBL = 0; DBQ.length = 0; }; D.head.appendChild(sc);
   }
-  function renderDbx() {
-    frame(); var s = A3(); body.appendChild(h('div', 'a3-load', 'Caricamento…'));
-    withDb(function (db) { (s.o != null && db.at ? db.at(s.o, s.id) : { then: function (f) { db.get(s.id, f); } }).then(function (r) {
-      if (ST.a3 !== s) return; frame();
-      if (!r) { body.appendChild(h('div', 'empty', 'Voce non disponibile.')); return; }
-      api.setTitle(r.n, (db.TIPO[r.t] || 'TVA Atlas'));
-      var c = h('article', 'a3-dbx'); c.appendChild(h('div', 'k', (SING[(BY[r.i] || {}).t] || db.TIPO[r.t] || r.t) + (r.lv === 'A' ? ' · dossier approfondito' : r.lv === 'B' ? ' · scheda strutturata' : ' · voce essenziale')));
-      c.appendChild(h('h2', '', r.n)); if (r.it && r.it !== r.n) c.appendChild(h('div', 'it', 'In italiano: ' + r.it));
-      if (r.d) c.appendChild(h('p', 'd', r.d.charAt(0).toUpperCase() + r.d.slice(1) + '.'));
-      var kv = function (k, v, tag) { if (!v || (v.length === 0)) return; var d = h('div', 'a3-kv'); d.appendChild(h('span', 'k', k)); var vv = h('div', 'v', Array.isArray(v) ? v.join(', ') : v); if (tag) vv.appendChild(h('small', 'a3-ff', ' · ' + tag)); d.appendChild(vv); c.appendChild(d); };
-      kv('Alias e denominazioni', r.al); kv('Interpreti', r.ip);
-      var F = r.f || {}, FF = r.ff || {}, ET = [['specie', 'Specie'], ['genere', 'Genere'], ['stato', 'Stato'], ['affiliazioni', 'Organizzazioni di appartenenza'], ['poteri', 'Poteri'], ['abilita', 'Abilità'], ['equipaggiamento', 'Equipaggiamento'], ['trasformazioni', 'Trasformazioni'], ['debolezze', 'Debolezze'], ['prima_apparizione', 'Prima apparizione'], ['origine', 'Origine'], ['nome_reale', 'Nome reale'], ['cittadinanza', 'Cittadinanza'], ['occupazione', 'Occupazione'], ['nascita', 'Nascita'], ['morte', 'Morte'], ['ubicazione', 'Ubicazione'], ['utenti', 'Utenti e proprietari'], ['creatore_oggetto', 'Creato da'], ['membri', 'Membri e capi'], ['esito', 'Esito'], ['popolazione', 'Popolazione'], ['apparizioni_narrativa', 'Apparizioni nella continuità narrativa'], ['apparizioni_alternativi', 'Apparizioni in universi alternativi (varianti, non la stessa incarnazione)'], ['apparizioni_fumetti', 'Fumetti'], ['apparizioni_videogiochi', 'Videogiochi'], ['apparizioni_adattamenti', 'Adattamenti, LEGO, parodie e altri media']];
-      ET.forEach(function (e) { kv(e[1], F[e[0]], FF[e[0]] >= 2 ? 'confermato da due fonti' : (FF[e[0]] === 1 ? 'una fonte' : '')); });
-      if (r.u && BY[r.u]) { var d = h('div', 'a3-kv'); d.appendChild(h('span', 'k', 'Continuità')); var v = h('div', 'v'); v.appendChild(btn('a3-lk', BY[r.u].n, function () { openId(r.u); })); d.appendChild(v); c.appendChild(d); }
-      if (r.sv) { var sn = h('p', 'a3-dbnote a3-sv', 'Stato: documentata da una singola fonte (non verificata). ' + (r.cn || '') + ' Non conta per progressione, XP e completamenti.'); c.appendChild(sn); }
-      if (r.cg && r.cg.length > 1) kv('Categorie', r.cg.map(function (x) { return { personaggio: 'Personaggio', demone: 'Demone', divinita: 'Divinità', 'entita-cosmica': 'Entità cosmica', luogo: 'Luogo' }[x] || x; }));
-      if (r.vd && BY[r.vd]) { var dv = h('div', 'a3-kv'); dv.appendChild(h('span', 'k', 'Variante di')); var vv2 = h('div', 'v'); vv2.appendChild(btn('a3-lk', BY[r.vd].n, function () { openId(r.vd); })); dv.appendChild(vv2); c.appendChild(dv); }
-      if (r.dz && r.dz.length) {   // dossier discorsivo in italiano (livello A): testo originale composto solo da fatti verificati
-        var dzb = h('div', 'a3-dz'); r.dz.forEach(function (x) { var sc = h('section', 'a3-ds'); sc.appendChild(h('h3', '', x[0])); sc.appendChild(h('p', '', x[1])); dzb.appendChild(sc); }); c.appendChild(dzb);
-        c.appendChild(h('p', 'a3-dbnote', 'Dossier composto da TVA Archives con frasi originali a partire dai soli fatti verificati indicati nelle fonti; nessun testo è copiato. I termini tecnici restano nella lingua originale.'));
-      }
-      c.appendChild(h('p', 'a3-dbnote', r.lv === 'A' ? 'Dossier approfondito (Livello A): sintesi originale in italiano composta soltanto da fatti documentati dalle fonti indicate, con relazioni verificate separate da quelle solo indicate dalle fonti; nessun testo copiato.' : r.lv === 'B' ? 'Scheda strutturata (Livello B): fatti documentati dalle fonti indicate, senza testi copiati; i termini non tradotti restano nella lingua originale. Le schede di livello superiore arriveranno con le ondate successive.' : 'Voce essenziale: identità, tipo e riferimenti verificati. Il dossier approfondito arriverà con le ondate successive; nessun testo è copiato da altre fonti.'));
-      var f = h('div', 'a3-dbsrc'); [r.wd ? ['Wikidata (CC0)', 'https://www.wikidata.org/wiki/' + r.wd] : null, r.cv ? ['Comic Vine (solo riferimento)', r.cv] : null, r.wp ? ['Wikipedia (solo riferimento)', 'https://en.wikipedia.org/wiki/' + encodeURIComponent(r.wp.replace(/ /g, '_'))] : null].forEach(function (x) { if (!x) return; var a = h('a', '', x[0]); a.href = x[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; f.appendChild(a); });
-      (r.xs || []).forEach(function (x) { var a = h('a', '', x[0] + ' (CC BY-SA 3.0)'); a.href = x[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; f.appendChild(a); }); c.appendChild(f);
-      if (BY[r.i] && (BY[r.i].t === 'p' || BY[r.i].t === 'o')) c.appendChild(btn('btn ghost a3-dbopen', 'Apri nel TVA Nexus', function () { api.nav('a3', { a3: { v: 'nx', c: r.i } }); }));
-      c.id = 'dbx-s'; c.classList.add('a3-ds');   /* una sezione: stessa regola di esplorazione dei dossier (tempo, scorrimento, sezioni) */
-      body.appendChild(c);
-      var acts = h('div', 'a5-slot'); body.appendChild(acts); var tr5 = null;
-      withA5(function (m) { if (ST.a3 !== s || !c.isConnected) return; acts.appendChild(m.acts(s.id)); tr5 = m.track(s.id, s); tr5.total(1); tr5.attach(c); });
-    }); });
+  /* Dossier unico: le voci dell'archivio esteso producono la stessa struttura `d` delle schede curate (sec/var/fonti), ma SOLO dai campi realmente presenti:
+     nessun testo inventato, le sezioni vuote non vengono create. Le fonti con licenza (CC BY-SA) mantengono l'attribuzione. */
+  var DBFLD = [['specie', 'Specie', 'identita'], ['genere', 'Genere', 'identita'], ['stato', 'Stato', 'identita'], ['nome_reale', 'Nome reale', 'identita'], ['occupazione', 'Occupazione', 'identita'], ['cittadinanza', 'Cittadinanza', 'identita'], ['nascita', 'Nascita', 'identita'], ['morte', 'Morte', 'identita'], ['origine', 'Origine', 'identita'], ['ubicazione', 'Ubicazione', 'identita'], ['popolazione', 'Popolazione', 'identita'], ['esito', 'Esito', 'identita'], ['creatore_oggetto', 'Creato da', 'identita'], ['utenti', 'Utenti e proprietari', 'identita'], ['membri', 'Membri e capi', 'identita'], ['affiliazioni', 'Organizzazioni di appartenenza', 'identita'], ['prima_apparizione', 'Prima apparizione', 'identita'],
+    ['poteri', 'Poteri', 'poteri'], ['abilita', 'Abilità', 'poteri'], ['debolezze', 'Debolezze', 'debolezze'], ['trasformazioni', 'Trasformazioni', 'trasformazioni'], ['equipaggiamento', 'Equipaggiamento', 'equipaggiamento'],
+    ['apparizioni_narrativa', 'Apparizioni nella continuità narrativa', 'apparizioni'], ['apparizioni_alternativi', 'Apparizioni in universi alternativi (varianti, non la stessa incarnazione)', 'apparizioni'], ['apparizioni_fumetti', 'Fumetti', 'apparizioni'], ['apparizioni_videogiochi', 'Videogiochi', 'apparizioni'], ['apparizioni_adattamenti', 'Adattamenti, LEGO, parodie e altri media', 'apparizioni']];
+  var CATN = { personaggio: 'Personaggio', demone: 'Demone', divinita: 'Divinità', 'entita-cosmica': 'Entità cosmica', luogo: 'Luogo' };
+  function dbDossier(r, db) {
+    var d = { sec: {}, p: [], fonti: [], fl: [], sx: [] }, F = r.f || {}, FF = r.ff || {};
+    function row(k, l, t) { if (!t || !t.length) return; (d.sec[k] = d.sec[k] || []).push({ l: l, t: Array.isArray(t) ? t : [t] }); }
+    function txt(v) { return Array.isArray(v) ? v.join(', ') : String(v); }
+    if (r.it && r.it !== r.n) row('identita', 'In italiano', r.it);
+    if (r.d) row('identita', 'In breve', r.d.charAt(0).toUpperCase() + r.d.slice(1) + '.');
+    row('identita', 'Alias e denominazioni', r.al && r.al.length ? r.al.join(', ') : ''); row('identita', 'Interpreti', r.ip && r.ip.length ? r.ip.join(', ') : '');
+    if (r.u && BY[r.u]) row('identita', 'Continuità', [[r.u, null, BY[r.u].n]]);
+    if (r.cg && r.cg.length > 1) row('identita', 'Categorie', r.cg.map(function (x) { return CATN[x] || x; }).join(', '));
+    DBFLD.forEach(function (e) { var v = F[e[0]]; if (v == null || (v.length === 0)) return; row(e[2], e[1], txt(v) + (FF[e[0]] >= 2 ? ' · confermato da due fonti' : FF[e[0]] === 1 ? ' · una fonte' : '')); });
+    if (r.vd && BY[r.vd]) d.var = [{ ruolo: 'rel', tipo: 'variante_di', id: r.vd }];
+    (r.dz || []).forEach(function (x) { if (x && x[0] && x[1]) row('sintesi', x[0], x[1]); });
+    if (d.sec.sintesi) d.sx.push(['sintesi', 'Sintesi del dossier']);
+    var notes = [];
+    if (r.sv) notes.push('Documentata da una singola fonte (non verificata). ' + (r.cn || '') + ' Non conta per progressione, XP e completamenti.');
+    notes.push(r.lv === 'A' ? 'Dossier approfondito: sintesi originale in italiano composta soltanto da fatti documentati dalle fonti indicate; nessun testo copiato.' : r.lv === 'B' ? 'Scheda strutturata: fatti documentati dalle fonti indicate, senza testi copiati; i termini non tradotti restano nella lingua originale.' : 'Dati disponibili: identità, tipo e riferimenti verificati. Ciò che manca non è stato aggiunto né ipotizzato.');
+    d.nota = notes.join(' ');
+    if (r.wd) d.fl.push(['Wikidata (CC0)', 'https://www.wikidata.org/wiki/' + r.wd]);
+    if (r.cv && /^https:\/\//.test(r.cv)) d.fl.push(['Comic Vine (solo riferimento)', r.cv]);
+    if (r.wp) d.fl.push(['Wikipedia (solo riferimento)', 'https://en.wikipedia.org/wiki/' + encodeURIComponent(r.wp.replace(/ /g, '_'))]);
+    (r.xs || []).forEach(function (x) { if (x && /^https:\/\//.test(x[1])) d.fl.push([x[0] + ' (CC BY-SA 3.0)', x[1]]); });
+    return d;
   }
 
   /* ---------- RICERCA ---------- */
@@ -466,12 +475,13 @@
   function chipsFor(ids, pages) {
     var w = h('div', 'a3-vl'); ids.forEach(function (id) { var v = BY[id]; if (v) w.appendChild(btn('chip t-' + v.t, v.n, function () { openId(id); })); else w.appendChild(h('span', 'chip', 'scheda non ancora disponibile')); }); return w;
   }
-  var RELT = { controparte_altra_continuita: 'Controparte in un’altra continuità', variante: 'Variante', alias: 'Alias', clone: 'Clone', copia: 'Copia' };
+  var RELT = { variante_di: 'Variante di', controparte_altra_continuita: 'Controparte in un’altra continuità', variante: 'Variante', alias: 'Alias', clone: 'Clone', copia: 'Copia' };
   function varBlock(d) {
     var w = h('div');
     d.var.forEach(function (x) {
       var b = h('div', 'a3-vb');
       if (x.ruolo === 'hub') { b.appendChild(h('h3', '', 'Hub di identità: ' + x.n)); b.appendChild(h('p', '', 'Questa identità appartiene a un hub che raccoglie le sue controparti. L’appartenenza all’hub non è una relazione narrativa.')); b.appendChild(btn('chip t-h', 'Apri l’hub', function () { openId(x.id); })); if (x.membri.length) { b.appendChild(h('p', '', 'Altre voci dell’hub')); b.appendChild(chipsFor(x.membri)); } }
+      else if (x.ruolo === 'omonimi') { b.appendChild(h('h3', '', 'Omonimi nella stessa continuità')); b.appendChild(h('p', '', 'Voci distinte con lo stesso nome: non sono la stessa persona e non sono state unificate.')); b.appendChild(chipsFor(x.membri)); }
       else if (x.ruolo === 'mantello') { b.appendChild(h('h3', '', 'Mantello: ' + x.n)); b.appendChild(h('p', '', 'Titolo portato da più identità distinte: non sono la stessa persona.')); b.appendChild(btn('chip t-m', 'Apri il mantello', function () { openId(x.id); })); if (x.membri.length) b.appendChild(chipsFor(x.membri)); }
       else if (x.ruolo === 'rel') { b.appendChild(h('h3', '', RELT[x.tipo] || x.tipo.replace(/_/g, ' '))); b.appendChild(chipsFor([x.id])); if (x.nota) b.appendChild(h('p', '', x.nota)); if (x.verifica) b.appendChild(h('p', '', 'Verifica: ' + x.verifica)); }
       else if (x.ruolo === 'incarnazioni') {
@@ -481,11 +491,12 @@
       w.appendChild(b);
     }); return w;
   }
-  function srcVisible(d) { return !!(d.nota || (d.fonti || []).some(function (f) { return /^https:\/\//.test(f); }) || (d.p && d.p.length) || (d.storiche && d.storiche.length)); }
+  function srcVisible(d) { return !!(d.nota || (d.fl && d.fl.length) || (d.fonti || []).some(function (f) { return /^https:\/\//.test(f); }) || (d.p && d.p.length) || (d.storiche && d.storiche.length)); }
   function srcBlock(d) {
     var w = h('div', 'a3-src');
     /* sezione per l'utente: nessuna dicitura tecnica né ID interno (stato di verifica, nomi dei blob, slug restano nei dati) */
     if (d.nota) w.appendChild(h('span', '', 'Nota: ' + d.nota));
+    (d.fl || []).forEach(function (x) { var r = h('span'); r.appendChild(h('a', '', x[0], { href: x[1], target: '_blank', rel: 'noopener noreferrer', title: x[1] })); w.appendChild(r); });
     (d.fonti || []).forEach(function (f) { if (!/^https:\/\//.test(f)) return; var r = h('span'), host = f.replace(/^https:\/\/(www\.)?/, '').split('/')[0]; r.appendChild(h('a', '', host, { href: f, target: '_blank', rel: 'noopener noreferrer', title: f })); w.appendChild(r); });
     var pages = (d.p || []).concat((d.storiche || []).map(function (x) { return x.id; })); var seen = {}, nPg = 0;
     var ARC = { org: 'org', art: 'art', pia: 'luo', luo: 'luo', evt: 'evt', bat: 'evt' };
@@ -498,7 +509,7 @@
     return w;
   }
   function sections(d) {
-    var out = [], S = IDX.meta.sezioni;
+    var out = [], S = IDX.meta.sezioni.slice(); if (d.sx) d.sx.forEach(function (x) { var i = S.map(function (z) { return z[0]; }).indexOf('apparizioni'); S.splice(i < 0 ? S.length : i, 0, x); });
     S.forEach(function (sd) {
       var k = sd[0], title = sd[1], node = null, host = h('div');
       if (k === 'apparizioni') { if (d.app && d.app.length) host.appendChild(appsBlock(d)); if (d.sec.apparizioni) kv(d.sec.apparizioni, host, d.p); }
@@ -603,7 +614,7 @@
   try { new W.MutationObserver(fitSoon).observe(D.body, { childList: true, subtree: true }); W.addEventListener('resize', function () { D.querySelectorAll('[data-fit]').forEach(function (n) { n.removeAttribute('data-fit'); n.style.fontSize = ''; }); fitSoon(); }); } catch (e) { /* ok */ }
   W.tvaFitTitles = fitTitles;
   W.tvaA3Ctx = function () { return { a5: withA5, dossier: dossier, h: h, btn: btn, BY: BY, ORD: ORD, emblem: emblem, paintAny: paintAny, paintRit: paintRit, tile: tile, uniNome: uniNome, uniCont: uniCont, uniHue: uniHue, natIdx: natIdx, ORBCLR: ORBCLR, openId: openId, frame: frame, api: api, search: search, get: get, A3: A3, body: body, get IDX() { return IDX; } }; };
-  var VIEWS = { rit: renderRit, home: renderHome, cat: renderCat, search: renderSearch, dbx: renderDbx, dos: renderDossier, hub: renderHub, mv: a4view('mv'), nx: a4view('nx'), pc: a4view('pc'), cp: a4view('cp'), pf: a5view('viewPF'), pr: a5view('viewPR') };
+  var VIEWS = { rit: renderRit, home: renderHome, cat: renderCat, search: renderSearch, dbx: function () { A3().v = 'dos'; renderDossier(); }, dos: renderDossier, hub: renderHub, mv: a4view('mv'), nx: a4view('nx'), pc: a4view('pc'), cp: a4view('cp'), pf: a5view('viewPF'), pr: a5view('viewPR') };
   W.tvaA3 = {
     render: function () { ensure(function () { (VIEWS[A3().v] || renderHome)(); reveal(body); }); },
     label: function (s) { var a = s.a3 || {}; if (a.v === 'dos' || a.v === 'hub') return (BY[a.id] && BY[a.id].n) || 'Dossier'; if (a.v === 'cat') return 'Catalogo'; if (a.v === 'rit') return 'Ritratti privati'; if (a.v === 'mv') return 'Osservatorio del Multiverso'; if (a.v === 'nx') return 'TVA Nexus'; if (a.v === 'pc') return 'Percorso'; if (a.v === 'cp') return 'Confronto universi'; if (a.v === 'pf') return 'Preferiti e raccolte'; if (a.v === 'pr') return 'Progressione'; if (a.v === 'search') return 'Ricerca'; if (a.v === 'dbx') return (BY[a.id] && BY[a.id].n) || 'Scheda'; return 'TVA Atlas'; },
