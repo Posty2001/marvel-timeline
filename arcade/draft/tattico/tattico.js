@@ -16,7 +16,22 @@ const ST = window.TvaTattico4Store;
 const GMN = { libero: 'Scontro libero', draft: 'Draft tattico', coppa: 'Coppa Battleworld', sim: 'Simulatore' };
 const S = { rec: {}, ids: [], team: [], q: '', fg: 'all', fc: 'all', fr: 'all', so: 'power', db: null, dbs: 'new', cupOn: false, scn: 'asgard', lvl: 'agente', opt: { free: true, en: 'persist', rounds: 6 }, mode: 'standard', log: [], M: null, order: [], busy: false, fast: false, pm: null, disp: [0, 0], cpuIds: [], cpuOrd: [], gm: 'libero', tab: 'cat', screen: 'hub', mp: null, mps: 'none', seed: 1, rng: null, R: null, kinds: [], duels: 0 };
 window.__tattico = S; /* esposto per i test */
-const cardRec = (r) => { const k = C.KIT[r.id]; return Object.assign({}, r, { ab: k.p[1], abDesc: k.p[2], portrait: '../../assets/draft_portraits/' + r.id + '.webp' }); };
+
+/* ---- G1.9: ritratti sostituibili — punto di integrazione per immagini AUTORIZZATE.
+   Manifest locale `tva-draft-portraits-v1` {v:1, map:{<id>:{src, auth:true, credit}}}: SOLO metadati e riferimenti; nessuna immagine è inclusa o scaricata dal gioco.
+   Un riferimento vale solo se l'utente lo ha dichiarato autorizzato (auth===true) e se è un data:image (≤300 KB) o un percorso locale sotto assets/draft_portraits/.
+   Qualsiasi altro valore è ignorato e si usa il ritratto predefinito: nessun ritratto approvato viene mai sovrascritto o rimosso. */
+const PKEY = 'tva-draft-portraits-v1', PDEF = '../../assets/draft_portraits/';
+const portOk = (e) => !!e && e.auth === true && typeof e.src === 'string' && ((/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(e.src) && e.src.length <= 400000) || (e.src.startsWith(PDEF) && /^[a-z0-9/_.-]+\.(webp|png|jpg)$/.test(e.src) && !e.src.includes('..', PDEF.length)));
+function portMap() { try { const o = JSON.parse(localStorage.getItem(PKEY) || 'null'); return o && o.v === 1 && o.map && typeof o.map === 'object' ? o.map : {}; } catch (e) { return {}; } }
+function portUrl(id) { const e = portMap()[id]; return portOk(e) ? e.src : PDEF + id + '.webp'; }
+window.TvaDraftPortraits = {
+  get: (id) => portUrl(id),
+  set(id, src, credit) { if (!C.KIT[id]) return false; const m = portMap(), e = { src, auth: true, credit: String(credit || '').slice(0, 120) }; if (!portOk(e)) return false; m[id] = e; try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, map: m })); return true; } catch (er) { return false; } },
+  remove(id) { const m = portMap(); delete m[id]; try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, map: m })); return true; } catch (e) { return false; } },
+  list: () => Object.keys(portMap()).filter((k) => portOk(portMap()[k]))
+};
+const cardRec = (r) => { const k = C.KIT[r.id]; return Object.assign({}, r, { ab: k.p[1], abDesc: k.p[2], portrait: portUrl(r.id) }); };
 const miniCard = (r, o) => TC.create(cardRec(r), Object.assign({ mode: 'mini', base: '' }, o || {}));
 const clear = (n) => { while (n.firstChild) n.removeChild(n.firstChild); };
 const known = (i) => !!S.rec[i];
@@ -49,12 +64,20 @@ async function boot() {
     if (/[?&]pilota=1\b/.test(location.search)) { const P12 = 'spider-man-peter-parker hulk iron-man thor captain-america doctor-doom magneto doctor-strange thanos knull galactus deadpool'.split(' '); S.ids = S.ids.filter((i) => P12.indexOf(i) >= 0); S.pilot = true; }
   } catch (e) { app.textContent = 'Impossibile caricare i dati dello Scontro tattico.'; return; }
   try { const l = ST.load(localStorage, known); S.db = l.data; S.dbs = l.state; S.fixes = l.fixes || []; if (S.fixes.length && S.dbs !== 'future' && S.dbs !== 'nostorage') ST.save(localStorage, S.db, S.dbs); } catch (e) { S.db = ST.empty(); S.dbs = 'nostorage'; S.fixes = []; }
-  try { const m = ST.mpLoad(localStorage, known); S.mp = m.mp; S.mps = m.state; } catch (e) { S.mp = null; S.mps = 'nostorage'; }
+  try { const m = ST.mpLoad(localStorage, known); S.mp = m.mp; S.mps = m.state; S.mpKept = m.kept; } catch (e) { S.mp = null; S.mps = 'nostorage'; }
   if (S.db.last) { const l = S.db.last; S.team = l.team.filter((i) => S.rec[i] && S.ids.indexOf(i) >= 0).slice(0, 3); if (C.SCN[l.scn]) S.scn = l.scn; if (LVL[l.lvl]) S.lvl = l.lvl; S.mode = l.mode; S.opt = Object.assign({}, l.opt); }
   const m = (location.search.match(/[?&]m=(libero|draft|coppa|sim)\b/) || [])[1];
   if (m) enter(m); else renderHub();
 }
-function persist() { if (!S.db) return; if (S.dbs === 'corrupt') S.dbs = 'ok'; ST.save(localStorage, S.db, S.dbs); }
+/* errori di salvataggio: mai silenziosi. Un solo avviso persistente, aggiornato, con motivo e conseguenza. */
+const WHY = { nostorage: 'il browser non consente il salvataggio locale', future: 'nel dispositivo c’è un salvataggio di una versione più recente, che non viene toccato', invalid: 'lo stato della partita non ha superato i controlli di coerenza', size: 'lo stato è troppo grande', quota: 'la memoria del browser è piena o non scrivibile' };
+function warn(what, why) {
+  const key = what + '|' + why; S.wd = S.wd || {}; if (S.wd[key] && document.getElementById('svw') === null) return; S.wd[key] = 1;
+  let n = document.getElementById('svw'); if (!n) { n = $('div', 'svw'); n.id = 'svw'; n.setAttribute('role', 'alert'); document.body.append(n); }
+  clear(n); const t = $('span', null, what + ' — ' + (WHY[why] || why || 'motivo non noto') + '.'), x = $('button', 'chip', 'Ho capito'); x.type = 'button'; x.onclick = () => n.remove(); n.append(t, x); S.lastWarn = { what, why };
+}
+function unwarn() { const n = document.getElementById('svw'); if (n) n.remove(); }
+function persist() { if (!S.db) return false; if (S.dbs === 'corrupt') S.dbs = 'ok'; if (S.dbs === 'future' || S.dbs === 'nostorage') { warn('Statistiche e storico non salvati', S.dbs === 'future' ? 'l’archivio è di una versione più recente e non viene sovrascritto' : 'nostorage'); return false; } const ok = ST.save(localStorage, S.db, S.dbs); if (!ok) warn('Statistiche e storico non salvati', 'quota'); return ok; }
 function remember() { if (!S.db) return; const keep = S.gm === 'draft' ? (S.db.last ? S.db.last.team : []) : S.team.slice(0, 3); S.db.last = { team: keep, scn: S.scn, lvl: S.lvl, mode: S.mode, opt: { free: !!S.opt.free, en: S.opt.en, rounds: S.opt.rounds } }; persist(); }
 function url(m) { try { history.replaceState(null, '', location.pathname + (m || S.pilot ? '?' + [m ? 'm=' + m : '', S.pilot ? 'pilota=1' : ''].filter(Boolean).join('&') : '')); } catch (e) { /* file:// */ } }
 function shell(title, sub, back) {
@@ -64,14 +87,15 @@ function shell(title, sub, back) {
 }
 
 /* ================= PARTITA IN CORSO: salvataggio e ripresa ================= */
-function snap(stage, res) {
-  if (!S.db || S.dbs === 'future' || S.dbs === 'nostorage') return false;
+function snap(stage, res, extra) {
+  if (!S.db) return false;
+  if (S.dbs === 'nostorage' || S.mps === 'nostorage') { if (!S.lastWarn || S.lastWarn.what !== 'Partita non salvabile') warn('Partita non salvabile', 'nostorage'); return false; }
   const c = { scn: S.scn, lvl: S.lvl, mode: S.mode, opt: { free: !!S.opt.free, en: S.opt.en, rounds: S.opt.rounds }, team: S.team.slice(0, 3), cpuIds: S.cpuIds.slice(0, 3), cpuOrd: S.cpuOrd.slice(0, 3), order: S.order.slice(0, 3), duels: S.duels | 0, kinds: (S.kinds || []).slice(), cup: !!S.cupOn };
-  const mp = { v: 1, rules: ST.RULES, rev: C.REV, t: new Date().toISOString(), gm: S.gm === 'sim' ? 'libero' : S.gm, stage, cfg: c, rng: { seed: S.seed, n: S.rng ? S.rng.count() : 0 }, log: (S.log || []).slice(-60).map((l) => ({ s: l.s === 0 || l.s === 1 ? l.s : 2, text: String(l.text).slice(0, 300), hd: l.hd ? 1 : 0 })) };
+  const mp = { v: 1, rules: ST.RULES, rev: C.REV, t: new Date().toISOString(), gm: S.gm === 'sim' ? 'libero' : S.gm, stage, cfg: c, rng: { seed: S.seed, n: S.rng ? S.rng.count() : 0 }, log: (S.log || []).concat(extra || []).slice(-60).map((l) => ({ s: l.s === 0 || l.s === 1 ? l.s : 2, text: String(l.text).slice(0, 300), hd: l.hd ? 1 : 0 })) };
   if (stage === 'recruit') mp.rec = S.R; if (stage === 'duel' || stage === 'between') mp.M = S.M; if (res) mp.res = res;
-  const ok = ST.mpSave(localStorage, mp, known); if (ok) { S.mp = mp; S.mps = 'ok'; } return ok;
+  const ok = ST.mpSave(localStorage, mp, known); if (ok) { S.mp = mp; S.mps = S.mps === 'future' ? 'future' : 'ok'; if (S.lastWarn && S.lastWarn.what === 'Partita non salvata') unwarn(); } else { S.mpFail = ST.why(); warn('Partita non salvata', S.mpFail); } return ok;
 }
-function dropMp() { ST.mpClear(localStorage); S.mp = null; S.mps = 'none'; }
+function dropMp() { const ok = ST.mpClear(localStorage); S.mp = null; if (S.mps !== 'future') S.mps = 'none'; return ok; }
 const STG = { recruit: 'reclutamento', order: 'ordine di schieramento', duel: 'duello in corso', between: 'tra due duelli' };
 function mpInfo(mp) { const c = mp.cfg, mn = GMN[mp.gm] || 'Partita', d = mp.M && mp.M.duel ? ' · duello ' + ((c.duels | 0) + (mp.stage === 'between' ? 0 : 1)) + ' di 3+' + ' · round ' + Math.min(mp.M.duel.round, mp.M.opt.rounds) + '/' + mp.M.opt.rounds : ''; return mn + ' · ' + C.SCN[c.scn].n + ' · CPU ' + LVL[c.lvl] + ' · ' + (STG[mp.stage] || '') + d; }
 function applyMp(mp) {
@@ -108,6 +132,10 @@ function renderHub(msg) {
   if (msg) w.append($('p', 'note warn', msg));
   if (S.dbs === 'corrupt' || S.dbs === 'future' || S.dbs === 'nostorage') w.append($('p', 'note', S.dbs === 'corrupt' ? 'L’archivio locale dello Scontro tattico non era leggibile: l’originale è conservato e ne parte uno nuovo. Classica e altri progressi non sono toccati.' : S.dbs === 'future' ? 'L’archivio proviene da una versione più recente: lo Scontro tattico lavora senza salvare, per non sovrascriverlo.' : 'Il browser non permette il salvataggio locale: statistiche, Coppa e partita in corso non verranno conservate.'));
   if (S.fixes && S.fixes.length) w.append($('p', 'note', S.fixes.indexOf('cup') >= 0 ? 'La Coppa salvata conteneva combattenti che non esistono più nel roster ed è stata chiusa senza toccare statistiche e storico (l’originale è conservato).' : 'Alcuni combattenti dell’ultima squadra non esistono più nel roster e sono stati tolti dalla selezione.'));
+  if (S.mps === 'future') {
+    const p = $('section', 'panel mpb'); p.setAttribute('aria-label', 'Partita di una versione più recente'); p.append($('p', 'lbl', 'Partita salvata da una versione più recente'), $('p', 'note', 'Nel dispositivo c’è una partita in corso creata da una revisione dello Scontro tattico più recente di questa (' + REVS + '). Non viene ripresa né modificata. Finché resta lì, le nuove partite si giocano ma NON vengono salvate per la ripresa.'));
+    const r = $('div', 'chips'), d = $('button', 'chip', 'Elimina quella partita (ne conservo una copia)'); d.type = 'button'; d.onclick = () => { if (ST.mpForceClear(localStorage)) { S.mps = 'none'; unwarn(); renderHub('Partita eliminata: una copia è conservata nel dispositivo.'); } else warn('Eliminazione non riuscita', 'quota'); }; r.append(d); p.append(r); w.append(p);
+  } else if (S.mps === 'corrupt') w.append($('p', 'note', 'Una partita in corso salvata non superava i controlli di coerenza' + (S.mpKept === false ? ' (e non è stato possibile conservarne una copia)' : ': l’originale è conservato') + ' e non è stata ripresa. Archivio, statistiche e Coppa non sono toccati.'));
   if (S.mp) {
     const p = $('section', 'panel mpb'); p.setAttribute('aria-label', 'Partita in corso'); p.append($('p', 'lbl', 'Partita in corso'), $('p', null, mpInfo(S.mp)), $('p', 'note', 'Salvata il ' + new Date(S.mp.t).toLocaleString('it-IT') + '. Si riprende esattamente da qui, anche dopo aver chiuso l’app.'));
     const r = $('div', 'chips'), a = $('button', 'btn', 'Riprendi'), b = $('button', 'btn sec', 'Abbandona'); a.type = b.type = 'button'; a.onclick = resume;
@@ -205,6 +233,7 @@ function cupPanel() {
   const p = $('div', 'panel'), st = S.db.stats; p.append($('p', 'lbl', 'Coppa Battleworld'));
   p.append($('p', 'note', S.cupOn ? 'Coppa in corso: squadra e difficoltà sono fissate; lo scenario cambia a ogni incontro e si prosegue solo vincendo. Incontri superati: ' + S.db.cup.n + ' su 3.' : 'Tre scontri consecutivi, uno per scenario a rotazione, con la squadra scelta: si prosegue solo vincendo. Non dà XP né ricompense.'));
   p.append($('p', 'note', st.played ? 'Partite ' + st.played + ' · vinte ' + st.won + ' · perse ' + st.lost + ' · pari ' + st.draw + ' · serie attuale ' + st.streak + ' (migliore ' + st.best + ') · Coppe vinte ' + st.champ + '/' + st.cups : 'Ancora nessuna partita registrata. I risultati restano su questo dispositivo, separati da Classica e dagli altri salvataggi del Draft.'));
+  p.append(bracket(S.cupOn ? S.db.cup : null));
   const row = $('div', 'chips'); const sb = $('button', 'chip', 'Statistiche e storico'); sb.type = 'button'; sb.onclick = statsSheet; row.append(sb);
   if (S.cupOn) { const ab = $('button', 'chip', 'Abbandona la Coppa'); ab.type = 'button'; ab.onclick = () => { S.db.cup = null; S.cupOn = false; S.db.stats.cups++; persist(); S.team = S.db.last ? S.db.last.team.filter(known) : []; fillPool(); paintAll(); }; row.append(ab); }
   p.append(row); return p;
@@ -287,7 +316,7 @@ function statsSheet() {
 /* scheda tattica di un combattente (Dossier interattivo G1.7) */
 function sheet(id, live) {
   const r = S.rec[id], k = C.KIT[id], dx = C.DOSS[id] || {}, o = $('div', 'ov'), s = $('div', 'sheet'); o.onclick = (e) => { if (e.target === o) o.remove(); }; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Dossier tattico di ' + r.name);
-  const top = $('div', 'dtop'); const im = $('img'); im.src = PORT + id + '.webp'; im.alt = ''; im.width = 72; im.height = 72; const hd = $('div'); hd.append($('h3', null, r.name), $('div', 'sub', r.group + ' · ' + r.cls + ' · ' + r.clsName)); top.append(im, hd); s.append(top);
+  const top = $('div', 'dtop'); const im = $('img'); im.src = portUrl(id); im.alt = ''; im.width = 72; im.height = 72; const hd = $('div'); hd.append($('h3', null, r.name), $('div', 'sub', r.group + ' · ' + r.cls + ' · ' + r.clsName)); top.append(im, hd); s.append(top);
   const pr = $('div'); [['Costo ' + C.costOf(r), ''], ['Valore ' + r.power, ''], ['Ruolo ideale ' + (ROLES[r.ideal] || r.ideal), ''], ['Danno ' + (k.atk || 'fisico'), '']].forEach(([t]) => pr.append($('span', 'pill', t))); s.append(pr);
   if (r.version && r.base && S.rec[r.base]) { const b = $('p', 'note', 'Trasformazione di ' + S.rec[r.base].name + ': costa di più e non può stare nella stessa squadra del personaggio base.'); s.append(b); }
   if (dx.role) s.append($('h4', null, 'Ruolo tattico · ' + dx.role), $('p', null, dx.strat || ''));
@@ -312,6 +341,7 @@ function sheet(id, live) {
 
 /* ================= DRAFT TATTICO: reclutamento alternato ================= */
 function startRecruit() {
+  S.pendingSave = false; S.wd = {};
   S.seed = newSeed(); S.rng = mkRng(S.seed, 0); S.cupOn = false; S.team = []; S.cpuIds = []; S.cpuOrd = []; S.order = []; S.log = []; S.kinds = []; S.duels = 0; S.M = null; S.recorded = false; S.cupMsg = null;
   S.R = RC.start(S.ids, S.rec, S.seed, S.lvl); remember(); snap('recruit'); renderRecruit();
 }
@@ -429,6 +459,7 @@ function renderOrder() {
   snap('order');
 }
 function startMatch() {
+  S.pendingSave = false; S.wd = {};
   const mine = S.order.map((i) => S.team[i]);
   const ord = C.cpuOrder(S.cpuIds, S.team, S.rec, S.scn, S.lvl, S.rng); S.cpuOrd = ord.map((i) => S.cpuIds[i]);
   S.M = C.newMatch(mine, S.cpuOrd, S.rec, S.scn, { free: !!S.opt.free, en: S.opt.en, rounds: S.opt.rounds }); S.duels = 0; S.log = []; S.kinds = []; S.recorded = false; S.cupMsg = null; if (S.gm !== 'draft') remember(); C.advance(S.M); renderBattle();
@@ -452,7 +483,7 @@ function renderBattle(resumed) {
   const M = S.M, w = shell(GMN[S.gm] || 'Scontro tattico', C.SCN[S.scn].n + ' · CPU ' + LVL[S.lvl]); S.w = w; S.screen = 'battle'; if (!S.log) S.log = [];
   const bt = $('div', 'bt'); bt.append(teamBar(0), centerBar(), teamBar(1));
   const ar = $('div', 'arena scn-' + S.scn); ar.style.setProperty('--bgimg', 'url(' + IMG + SCNBG[S.scn] + '.webp)'); ar.setAttribute('role', 'group'); ar.setAttribute('aria-label', 'Arena: ' + C.SCN[S.scn].n);
-  const bg = $('div', 'abg'); const mo = $('div', 'amo'); ar.append(bg, mo, buildSide(0), $('div', 'vs', 'VS'), buildSide(1));
+  const bg = $('div', 'abg'); const mo = $('div', 'amo'); ar.append(bg, mo, buildSide(0), $('div', 'vs', 'VS'), buildSide(1)); arenaDust(ar);
   const scn = $('div', 'scn'); scn.append($('b', null, C.SCN[S.scn].n + ' — '), document.createTextNode(C.SCN[S.scn].d));
   const lw = $('section', 'logw'); lw.setAttribute('aria-label', 'Registro dello scontro');
   const lh = $('div', 'logh'), lt = $('b', null, 'Cronaca'), lb = $('button', 'link', 'Registro completo ▾'); lb.type = 'button'; lb.setAttribute('aria-expanded', 'false'); lh.append(lt, lb);
@@ -462,11 +493,11 @@ function renderBattle(resumed) {
   w.append(bt, ar, scn, ac, hint, lw); document.body.append(pv);
   S.ui = { bt, ar, lg, lw, ac, hint, scn, pv, rnd: bt.querySelector('.cb') };
   S.disp = [C.cur(M, 0).pv, C.cur(M, 1).pv]; S.cur = [M.teams[0].cur, M.teams[1].cur];
-  if (!resumed) logPush({ s: 2, text: 'Duello ' + (S.duels + 1) + ': ' + C.cur(M, 0).name + ' contro ' + C.cur(M, 1).name, hd: 1 }); paintLog(); sync(); if (!resumed || !M.duel.done) buildActions(); else { clear(S.ui.ac); S.ui.hint.textContent = ''; } if (!resumed) snap('duel'); watchPortraits(w); sr('Duello ' + (S.duels + 1) + ': ' + C.cur(M, 0).name + ' contro ' + C.cur(M, 1).name);
+  if (!resumed) logPush({ s: 2, text: 'Duello ' + (S.duels + 1) + ': ' + C.cur(M, 0).name + ' contro ' + C.cur(M, 1).name, hd: 1 }); paintLog(); sync(); if (!resumed || !M.duel.done) buildActions(); else { clear(S.ui.ac); S.ui.hint.textContent = ''; } if (!resumed) snap('duel'); watchPortraits(w); if (!resumed) vsIntro(); sr('Duello ' + (S.duels + 1) + ': ' + C.cur(M, 0).name + ' contro ' + C.cur(M, 1).name);
 }
 function teamBar(s) {
   const d = $('div', 'tb tb' + s); d.setAttribute('aria-label', s === 0 ? 'La tua squadra' : 'Squadra CPU'); S.tbs = S.tbs || [];
-  S.M.teams[s].fs.forEach((f, i) => { const c = $('div', 'tm'); const im = $('img'); im.src = PORT + f.id + '.webp'; im.alt = ''; im.width = 34; im.height = 34; const b = $('i'), bi = $('u'); b.append(bi); c.append(im, b, $('span', null, f.name.split(' ')[0])); c.dataset.i = i; d.append(c); });
+  S.M.teams[s].fs.forEach((f, i) => { const c = $('div', 'tm'); const im = $('img'); im.src = portUrl(f.id); im.alt = ''; im.width = 34; im.height = 34; const b = $('i'), bi = $('u'); b.append(bi); c.append(im, b, $('span', null, f.name.split(' ')[0])); c.dataset.i = i; d.append(c); });
   return d;
 }
 function centerBar() { const c = $('div', 'cb'); c.setAttribute('aria-label', 'Round'); return c; }
@@ -571,12 +602,44 @@ async function play(a) {
   const rn = M.duel.round, r = C.resolve(M, a, b);
   if (r.rejected) { S.ui.hint.textContent = 'Azione non valida: ' + r.error; S.busy = false; buildActions(); return; }
   logPush({ s: 2, hd: 1, text: 'Round ' + rn + ' — tu: ' + C.AN[a] + ' · CPU: ' + C.AN[b] });
+  /* G1.9: il round è già risolto nello stato (RNG incluso) → SALVATO PRIMA delle animazioni. Chiudere l'app durante l'animazione non perde il round né lo fa rigiocare. */
+  const lines = r.events.map(evLine).filter(Boolean);
+  let res = null, endTxt = null;
+  if (r.done) { res = { winner: r.res.winner, ko: !!r.res.ko }; endTxt = duelCount(r); lines.push({ s: 2, text: endTxt }); }
+  S.endMsg = endTxt; snap(r.done ? 'between' : 'duel', res, lines);
   await animate([a, b], r.events); S.disp = [Math.max(0, C.cur(M, 0).pv), Math.max(0, C.cur(M, 1).pv)]; sync();
   if (r.done) { await endDuel(r); S.busy = false; return; }
-  snap('duel'); buildActions(); S.busy = false;
+  buildActions(); S.busy = false;
 }
 /* ---- effetti ---- */
 function rect(el, ref) { const a = el.getBoundingClientRect(), b = ref.getBoundingClientRect(); return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 }; }
+
+/* ---- G1.9: effetti originali per tipo di danno/abilità, presentazione del duello, tabellone ---- */
+const FXOK = typeof window.TvaFx === 'object';
+function fx(s, tag, kind, big) {
+  if (!FXOK || RM || S.fast || !P[s] || !P[s].fx) return; let o; try { o = window.TvaFx.make(tag, kind, big); } catch (e) { return; }
+  o.el.style.setProperty('--c', TAGC[tag] || '#ecd2a2'); P[s].fx.append(o.el); setTimeout(() => o.el.remove(), o.ms + 100);
+}
+function vsIntro() {
+  if (RM || S.fast || !S.ui || !S.ui.ar) return; const a = C.cur(S.M, 0), b = C.cur(S.M, 1); const n = $('div', 'vsintro'); const w = $('div'); w.append($('b', null, 'VS'), $('small', null, a.name + ' · ' + b.name)); n.append(w); S.ui.ar.append(n); setTimeout(() => n.remove(), 1200);
+}
+function arenaDust(ar) { const d = $('div', 'dust'); for (let i = 0; i < 9; i++) { const e = $('i'); e.style.setProperty('--x', (6 + i * 11) + '%'); e.style.setProperty('--dl', (i * 1.1) + 's'); d.append(e); } ar.append(d); }
+function duelBanner(res) {
+  if (!S.ui || !S.ui.ar) return; S.ui.ar.querySelectorAll('.duelbn').forEach((x) => x.remove());
+  const w = res.winner, n = $('div', 'duelbn ' + (w === 0 ? 'win' : w === 1 ? 'lose' : 'draw')); n.append($('b', null, w === 0 ? 'Duello vinto' : w === 1 ? 'Duello perso' : 'Doppio KO'), $('small', null, res.ko ? 'KO' : 'Vittoria ai punti')); S.ui.ar.append(n); setTimeout(() => n.remove(), 2300);
+}
+/* tabellone della Coppa: stato letto da S.db.cup {n,res,team,scn,lvl,seed}; nessuna scrittura */
+function bracket(cup, endWin) {
+  const wrap = $('div', 'brk'); wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'Tabellone della Coppa Battleworld'); const rs = (cup && cup.res) || []; let cur = cup ? Math.min(2, cup.n) : -1;
+  const SCNN = (i) => cup ? C.SCN[ST.cupScn({ scn: cup.scn, n: i })].n : '—';
+  for (let i = 0; i < 3; i++) {
+    const won = i < rs.length && rs[i] === 1; const lost = endWin === 'lost' && i === cur; const isCur = !!cup && i === cur && !lost && !(endWin === 'won' && i >= rs.length);
+    const d = $('div', 'rd ' + (won || (endWin === 'won' && i === cur) ? 'won' : lost ? 'lost' : isCur ? 'cur' : 'todo')); d.append($('b', null, 'Incontro ' + (i + 1)), $('span', null, SCNN(i)), $('i', null, won || (endWin === 'won' && i === cur) ? 'Vinto' : lost ? 'Perso' : isCur ? 'In corso' : 'Da giocare'));
+    wrap.append(d); if (i < 2) { const l = $('div', 'ln' + (won || (endWin === 'won' && i === cur) ? ' on' : '')); wrap.append(l); }
+  }
+  const champ = endWin === 'champ' || (cup && rs.length >= 3); const tr = $('div', 'tr' + (champ ? ' on' : '')); const ln = $('div', 'ln' + (champ ? ' on' : '')); wrap.insertBefore(ln, null); const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true'); const pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 20h8M10 17h4'); sv.append(pth); tr.append(sv, $('small', null, champ ? 'Campione' : 'Trofeo')); wrap.append(tr);
+  return wrap;
+}
 function floatText(s, txt, cls, col) { const n = $('div', 'fxn ' + (cls || ''), txt); if (col) n.style.setProperty('--c', col); P[s].fx.append(n); setTimeout(() => n.remove(), 1100); }
 function burst(s, cls, col) { const n = $('div', cls); if (col) n.style.setProperty('--c', col); P[s].fx.append(n); setTimeout(() => n.remove(), 900); }
 function anim(s, cls, ms) { const e = P[s].cw; e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); setTimeout(() => e.classList.remove(cls), ms || 600); }
@@ -587,6 +650,12 @@ async function projectile(from, to, col) {
   const a = rect(P[from].cw, ar), b = rect(P[to].cw, ar); const an = p.animate([{ transform: 'translate(' + (a.x - 23) + 'px,' + (a.y - 23) + 'px) scale(.6)', opacity: 0.9 }, { transform: 'translate(' + (b.x - 23) + 'px,' + (b.y - 23) + 'px) scale(1.3)', opacity: 1 }], { duration: 380, easing: 'ease-in' });
   await an.finished.catch(() => {}); p.remove();
 }
+function evLine(e) { const s = e.s; if (!e.text || e.t === 'end' || e.t === 'act') return null; return { s: s === 0 || s === 1 ? s : 2, text: (s === 0 ? 'Tu · ' : s === 1 ? 'CPU · ' : '') + e.text + (e.v && e.t !== 'dmg' ? ' (' + e.v + ')' : e.t === 'dmg' ? ' −' + e.v + ' PV' : ''), why: e.why }; }
+/* conteggio del duello (una sola volta, PRIMA delle animazioni) e testo di chiusura */
+function duelCount(r) {
+  const M = S.M, F = [C.cur(M, 0), C.cur(M, 1)]; S.duels++; (S.kinds = S.kinds || []).push(r.res.ko ? 'ko' : 'punti');
+  return r.res.winner < 0 ? 'Duello senza vincitori: entrambi fuori.' : (r.res.winner === 0 ? 'Hai vinto il duello! ' : 'Duello perso. ') + F[r.res.winner].name + ' resta in campo' + (r.res.ko ? ' (KO).' : ' (ai punti: più PV in percentuale, non è un KO).') + (r.res.winner >= 0 && !M.over ? ' Recupera il 20% dei PV mancanti.' : '');
+}
 async function animate(acts, evs) {
   const ui = S.ui; ui.ar.querySelectorAll('.badge').forEach((x) => x.remove());
   [0, 1].forEach((s) => { const b = $('div', 'badge'); b.append(svgI(ICON[acts[s]]), document.createTextNode(C.AN[acts[s]])); P[s].fp.append(b); });
@@ -596,25 +665,23 @@ async function animate(acts, evs) {
   await sleep(220);
   for (const e of evs) {
     const s = e.s, col = TAGC[e.tag] || '#ecd2a2';
-    if (e.t === 'special' && e.fx === 'cast') { const nm = (e.text || '').replace(/^.* usa /, ''); toast(s, nm); banner(s, nm, col); burst(s, 'fxr', col); await projectile(s, 1 - s, col); }
-    else if (e.t === 'dmg') { if (e.fx === 'haz') { floatText(s, '−' + e.v, 'sm', '#d9b36a'); } else { burst(s, 'fxf', col); if (e.fx === 'special') { burst(s, 'fxr', col); burst(s, 'fxa', col); } anim(s, 'shk', 450); floatText(s, '−' + e.v, '', col); } S.disp[s] = Math.max(0, S.disp[s] - e.v); P[s].fl.style.width = (100 * S.disp[s] / P[s].f.pvMax) + '%'; P[s].gh.style.width = P[s].fl.style.width; }
-    else if (e.t === 'heal') { floatText(s, '+' + e.v, 'heal', '#ecd2a2'); burst(s, 'fxs'); anim(s, 'glow', 800); S.disp[s] = Math.min(P[s].f.pvMax, S.disp[s] + e.v); P[s].fl.style.width = (100 * S.disp[s] / P[s].f.pvMax) + '%'; P[s].gh.style.width = P[s].fl.style.width; }
-    else if (e.t === 'shield') { burst(s, 'fxs'); if (e.v) floatText(s, '+' + e.v + ' Scudo', 'sm heal'); }
-    else if (e.t === 'absorb') { burst(s, 'fxs'); floatText(s, 'assorbe ' + e.v, 'sm heal'); }
-    else if (e.t === 'miss') { P[s].cw.style.setProperty('--dx', (s === 0 ? -42 : 42) + 'px'); anim(s, 'dodge', 550); toast(s, 'Evitato!'); }
-    else if (e.t === 'status') { toast(s, C.ST[e.st] ? C.ST[e.st].n : 'Stato'); burst(s, 'fxr', '#a8324a'); }
+    if (e.t === 'special' && e.fx === 'cast') { const nm = (e.text || '').replace(/^.* usa /, ''); toast(s, nm); banner(s, nm, col); burst(s, 'fxr', col); await projectile(s, 1 - s, col); fx(1 - s, e.tag, 'cast', true); }
+    else if (e.t === 'dmg') { if (e.fx === 'haz') { floatText(s, '−' + e.v, 'sm', '#d9b36a'); } else { burst(s, 'fxf', col); fx(s, e.tag, 'hit', e.fx === 'special' || e.v >= P[s].f.pvMax * 0.25); if (e.fx === 'special') { burst(s, 'fxr', col); burst(s, 'fxa', col); } anim(s, e.v >= P[s].f.pvMax * 0.25 ? 'shkb' : 'shk', 550); floatText(s, '−' + e.v, '', col); } S.disp[s] = Math.max(0, S.disp[s] - e.v); P[s].fl.style.width = (100 * S.disp[s] / P[s].f.pvMax) + '%'; P[s].gh.style.width = P[s].fl.style.width; }
+    else if (e.t === 'heal') { floatText(s, '+' + e.v, 'heal', '#ecd2a2'); burst(s, 'fxs'); fx(s, null, 'heal'); anim(s, 'glow', 800); S.disp[s] = Math.min(P[s].f.pvMax, S.disp[s] + e.v); P[s].fl.style.width = (100 * S.disp[s] / P[s].f.pvMax) + '%'; P[s].gh.style.width = P[s].fl.style.width; }
+    else if (e.t === 'shield') { burst(s, 'fxs'); fx(s, null, 'shield'); if (e.v) floatText(s, '+' + e.v + ' Scudo', 'sm heal'); }
+    else if (e.t === 'absorb') { burst(s, 'fxs'); fx(s, null, 'shield'); floatText(s, 'assorbe ' + e.v, 'sm heal'); }
+    else if (e.t === 'miss') { P[s].cw.style.setProperty('--dx', (s === 0 ? -42 : 42) + 'px'); anim(s, 'dodge', 550); toast(s, 'Evitato!'); fx(s, null, 'miss'); }
+    else if (e.t === 'status') { toast(s, C.ST[e.st] ? C.ST[e.st].n : 'Stato'); burst(s, 'fxr', '#a8324a'); fx(s, null, 'status'); }
     else if (e.t === 'note') { if (e.fx === 'dodgefail') toast(s, 'Schivata fallita'); else if (e.fx === 'cancel') toast(s, 'Recupero interrotto'); else { const t = (e.text || '').split(':')[1]; toast(s, (t || e.text || '').trim().slice(0, 30)); } }
     else if (e.t === 'en') { floatText(s, (e.v > 0 ? '+' : '') + e.v + ' En', 'sm', '#ddbb82'); }
-    if (e.text && e.t !== 'end' && e.t !== 'act') { logPush({ s: s === 0 || s === 1 ? s : 2, text: (s === 0 ? 'Tu · ' : s === 1 ? 'CPU · ' : '') + e.text + (e.v && e.t !== 'dmg' ? ' (' + e.v + ')' : e.t === 'dmg' ? ' −' + e.v + ' PV' : ''), why: e.why }); paintLog(); }
+    { const l = evLine(e); if (l) { logPush(l); paintLog(); } }
     const ms = e.t === 'dmg' || e.t === 'special' ? 520 : e.t === 'note' || e.t === 'status' ? 330 : 220; await sleep(ms);
   }
   ui.ar.querySelectorAll('.badge').forEach((x) => x.remove());
 }
 async function endDuel(r) {
-  const M = S.M, F = [C.cur(M, 0), C.cur(M, 1)], ac = S.ui.ac; S.duels++; (S.kinds = S.kinds || []).push(r.res.ko ? 'ko' : 'punti');
-  [0, 1].forEach((s) => { const c = P[s].cw.querySelector('.tc'); if (r.res.winner === s) c && c.classList.add('win'); else c && c.classList.add('lose'); });
-  const msg = r.res.winner < 0 ? 'Duello senza vincitori: entrambi fuori.' : (r.res.winner === 0 ? 'Hai vinto il duello! ' : 'Duello perso. ') + F[r.res.winner].name + ' resta in campo' + (r.res.ko ? ' (KO).' : ' (ai punti: più PV in percentuale, non è un KO).') + (r.res.winner >= 0 && !M.over ? ' Recupera il 20% dei PV mancanti.' : '');
-  say([{ s: 2, text: msg }]); sr(msg); snap('between', { winner: r.res.winner, ko: !!r.res.ko }); showEnd();
+  [0, 1].forEach((x) => { const c = P[x].cw.querySelector('.tc'); if (r.res.winner === x) c && c.classList.add('win'); else c && c.classList.add('lose'); });
+  const msg = S.endMsg || ''; say([{ s: 2, text: msg }]); sr(msg); duelBanner(r.res); showEnd();
 }
 function showEnd() {
   const M = S.M, ac = S.ui.ac; clear(ac); S.ui.hint.textContent = ''; S.ui.pv.hidden = true;
@@ -626,7 +693,7 @@ function nextDuel() {
   if (!(need0 && M.opt.free)) { go(null); return; }
   const ac = S.ui.ac; clear(ac); S.ui.hint.textContent = 'Il tuo combattente è fuori: scegli chi entra. La CPU sceglie senza conoscere la tua scelta.';
   const wrap = $('div', 'chg'); wrap.style.gridColumn = '1 / -1'; wrap.append($('p', 'lbl', 'Scegli chi entra in campo'));
-  const row = $('div', 'chr'); M.teams[0].fs.forEach((f, i) => { if (f.out || f.pv <= 0) return; const b = $('button', 'chb'); b.type = 'button'; const im = $('img'); im.src = PORT + f.id + '.webp'; im.alt = ''; im.width = 44; im.height = 44; const t = $('span'); t.append($('b', null, f.name), $('small', null, r0(f.pv) + '/' + f.pvMax + ' PV · Energia ' + f.en + ' · ' + f.sp.n + (f.uses > 0 ? ' (' + f.uses + ')' : ' (esaurito)'))); b.append(im, t); b.onclick = () => go(i); row.append(b); });
+  const row = $('div', 'chr'); M.teams[0].fs.forEach((f, i) => { if (f.out || f.pv <= 0) return; const b = $('button', 'chb'); b.type = 'button'; const im = $('img'); im.src = portUrl(f.id); im.alt = ''; im.width = 44; im.height = 44; const t = $('span'); t.append($('b', null, f.name), $('small', null, r0(f.pv) + '/' + f.pvMax + ' PV · Energia ' + f.en + ' · ' + f.sp.n + (f.uses > 0 ? ' (' + f.uses + ')' : ' (esaurito)'))); b.append(im, t); b.onclick = () => go(i); row.append(b); });
   wrap.append(row); ac.append(wrap); const fb = row.querySelector('button'); if (fb) fb.focus({ preventScroll: true });
 }
 /* ================= ESITO ================= */
@@ -635,17 +702,28 @@ function renderResult() {
   const M = S.M, w = shell('Esito dello scontro', GMN[S.gm] + ' · ' + C.SCN[S.scn].n + ' · CPU ' + LVL[S.lvl]); const r = $('div', 'res');
   const win = M.winner;
   const wv = win === 0 ? 1 : win === 1 ? -1 : 0, kd = S.kinds || [];
-  if (!S.recorded) { S.recorded = true; let cupNote = null;
+  /* identificativo stabile della partita: seme + conteggio RNG a fine partita + duelli (identico alla ripresa da «tra due duelli») */
+  const rid = S.seed + ':' + (S.rng ? S.rng.count() : 0) + ':' + (S.kinds || []).length + ':' + S.gm;
+  if (!S.recorded && ST.doneHas(localStorage, rid)) { S.recorded = true; S.cupMsg = 'Questo esito era già stato registrato: statistiche e Coppa non sono stati aggiornati una seconda volta.'; dropMp(); }
+  if (!S.recorded) { S.recorded = true; let cupNote = null; 
     S.db = ST.record(S.db, { w: wv, scn: S.scn, lvl: S.lvl, team: S.team.slice(), cpu: S.cpuIds.slice(), duels: kd.length, ko: kd.filter((x) => x === 'ko').length, kind: S.cupOn ? 'cup' : 'match' });
     if (S.cupOn) { const st = ST.cupStep(S.db, wv); S.db = st.o; S.cupOn = !st.done && !!S.db.cup; cupNote = st.done ? (st.champion ? 'Campione della Coppa Battleworld! Tre vittorie consecutive.' : 'Coppa terminata: il percorso si ferma qui.') : 'Coppa: incontro superato. Prossimo scenario: ' + C.SCN[ST.cupScn(S.db.cup)].n + '.'; if (S.cupOn) S.scn = ST.cupScn(S.db.cup); }
-    S.cupMsg = cupNote; persist(); dropMp(); }
-  r.append($('div', 'big', win === 0 ? 'Vittoria' : win === 1 ? 'Sconfitta' : 'Pareggio'));
-  r.append($('p', 'sub', win === 0 ? 'La tua squadra ha eliminato tutti gli avversari.' : win === 1 ? 'La CPU ha eliminato tutta la tua squadra.' : 'Le due squadre si sono eliminate a vicenda.'));
+    S.cupMsg = cupNote; const saved = persist();
+    if (saved) { ST.doneAdd(localStorage, rid); dropMp(); }
+    else { S.pendingSave = true; S.cupMsg = (S.cupMsg ? S.cupMsg + ' ' : '') + 'ATTENZIONE: l’esito NON è stato salvato (statistiche e Coppa non aggiornati). La partita resta ripristinabile: usa «Riprova a salvare».'; } }
+  { const hero = $('div', 'hero ' + (win === 0 ? 'v' : win === 1 ? 'd' : 'p'));
+    if (win === 0 && !RM) for (let i = 0; i < 14; i++) { const k = $('i', 'spark'); k.style.setProperty('--x', (4 + i * 7) + '%'); k.style.setProperty('--dl', ((i % 5) * 0.18) + 's'); k.style.setProperty('--cc', i % 3 === 0 ? '#ecd2a2' : i % 3 === 1 ? '#a8324a' : '#ddbb82'); hero.append(k); }
+    hero.append($('div', 'big', win === 0 ? 'Vittoria' : win === 1 ? 'Sconfitta' : 'Pareggio'), $('p', 'sub', win === 0 ? 'La tua squadra ha eliminato tutti gli avversari.' : win === 1 ? 'La CPU ha eliminato tutta la tua squadra.' : 'Le due squadre si sono eliminate a vicenda.'));
+    const kk = S.kinds || [], nko = kk.filter((x) => x === 'ko').length; const chips = $('div', 'tots'); chips.append($('span', 'pill', kk.length + (kk.length === 1 ? ' duello' : ' duelli')), $('span', 'pill', nko + ' KO'), $('span', 'pill', C.SCN[S.scn].n), $('span', 'pill', 'CPU ' + LVL[S.lvl])); hero.append(chips); r.append(hero); }
+  if (S.gm === 'coppa' && S.db && (S.db.cup || S.cupMsg)) { const cp = S.db.cup; r.append(bracket(cp, cp ? (win === 0 ? 'won' : win === 1 ? 'lost' : null) : (win === 0 ? 'champ' : null))); }
   const sm = C.summary(M), pan = $('div', 'panel sm'); pan.append($('p', 'lbl', 'Rendimento dei combattenti'));
   const tw = $('div', 'tblw'), tb = $('table', 'tbl'); const th = $('tr'); ['Combattente', 'PV finali', 'Danni inflitti', 'Danni subiti', 'Curati', 'Speciali', 'Schivate', 'Guardie', 'KO'].forEach((h) => th.append($('th', null, h))); tb.append(th);
   const best = { d: 0, id: null }; sm.forEach((T) => T.forEach((x) => { if (x.dealt > best.d) best.d = x.dealt, best.id = x.id; }));
-  sm.forEach((T, s) => T.forEach((x) => { const tr = $('tr', (s === 0 ? 'me' : 'foe') + (x.out ? ' out' : '')); const c0 = $('td'); const im = $('img'); im.src = PORT + x.id + '.webp'; im.alt = ''; im.width = 28; im.height = 28; c0.append(im, $('span', null, (s === 0 ? 'Tu · ' : 'CPU · ') + x.name + (x.id === best.id ? ' ★' : ''))); tr.append(c0);
+  sm.forEach((T, s) => T.forEach((x) => { const tr = $('tr', (s === 0 ? 'me' : 'foe') + (x.out ? ' out' : '')); const c0 = $('td'); const im = $('img'); im.src = portUrl(x.id); im.alt = ''; im.width = 28; im.height = 28; c0.append(im, $('span', null, (s === 0 ? 'Tu · ' : 'CPU · ') + x.name + (x.id === best.id ? ' ★' : ''))); tr.append(c0);
     [x.out ? 'fuori' : r0(x.pv) + '/' + x.pvMax, r0(x.dealt), r0(x.taken), r0(x.heal), x.spec, x.dodge, x.guard, x.kos].forEach((v) => tr.append($('td', null, String(v)))); tb.append(tr); }));
+  { const mv = best.id ? sm.flat().find((x) => x.id === best.id) : null; const mside = mv ? (sm[0].includes(mv) ? 0 : 1) : 0;
+    if (mv && S.rec[mv.id]) { const m = $('div', 'mvp'); const cw = $('div'); try { cw.append(miniCard(S.rec[mv.id])); } catch (e) { /* ritratto/scheda non disponibile */ } const t = $('div'); t.append($('h4', null, 'Miglior combattente'), $('div', 'nm2', mv.name), $('p', null, (mside === 0 ? 'Della tua squadra' : 'Della CPU') + ' · danni inflitti ' + r0(mv.dealt) + ' · KO ' + mv.kos), $('p', null, 'Speciali ' + mv.spec + ' · schivate ' + mv.dodge + ' · guardie ' + mv.guard)); m.append(cw, t); pan.append(m); }
+    const ind = $('div', 'ind'); sm.forEach((T, s) => T.forEach((x) => { const c = $('div', 'ic ' + (s === 0 ? 'me' : 'foe') + (x.out ? ' out' : '')); const im = $('img'); im.src = portUrl(x.id); im.alt = ''; im.width = 44; im.height = 44; const t = $('div'); const bar = $('span', 'bar'), u = $('u'); u.style.width = (x.out ? 0 : Math.max(0, Math.min(100, 100 * x.pv / x.pvMax))) + '%'; bar.append(u); t.append($('b', null, x.name + (x.id === best.id ? ' ★' : '')), $('span', null, x.out ? 'Fuori · KO subiti' : r0(x.pv) + '/' + x.pvMax + ' PV'), $('span', null, 'Inflitti ' + r0(x.dealt) + ' · KO ' + x.kos), bar); c.append(im, t); ind.append(c); })); pan.append($('p', 'lbl', 'Risultati individuali'), ind); }
   tw.append(tb); pan.append(tw, $('p', 'note', '★ = più danni inflitti. Danni e cure sono conteggiati su tutta la partita; PV finali dopo l’eventuale recupero del 20% tra duelli.'));
   const tot = $('div', 'tots'); [0, 1].forEach((s) => { const a = sm[s].reduce((q, x) => q + x.dealt, 0), b = sm[s].reduce((q, x) => q + x.taken, 0); tot.append($('span', 'pill', (s === 0 ? 'Tu' : 'CPU') + ': inflitti ' + r0(a) + ' · subiti ' + r0(b))); }); pan.append(tot);
   { const k = S.kinds || [], nk = k.filter((x) => x === 'ko').length; pan.append($('p', 'note', 'Duelli giocati: ' + k.length + ' · chiusi per KO: ' + nk + ' · chiusi ai punti (più PV in percentuale, non KO): ' + (k.length - nk) + ' · modalità ' + S.mode + ' · ' + S.opt.rounds + ' round.')); }
@@ -655,6 +733,7 @@ function renderResult() {
   a.onclick = () => { S.log = []; S.recorded = false; S.cupMsg = null; if (S.cupOn) pickCpu(); else renderOrder(); };
   const b = $('button', 'btn sec'); b.type = 'button'; b.textContent = S.gm === 'draft' ? 'Nuovo reclutamento' : 'Nuova squadra'; b.onclick = () => { S.log = []; S.recorded = false; S.cupMsg = null; if (S.gm === 'draft') { S.team = []; guardMp(startRecruit); } else { if (S.gm !== 'coppa') S.team = []; S.tab = 'cat'; renderSetup(); } };
   const c = $('button', 'btn sec', 'Modalità'); c.type = 'button'; c.onclick = () => { S.log = []; S.recorded = false; renderHub(); };
+  if (S.pendingSave) { const rt = $('button', 'btn', 'Riprova a salvare'); rt.type = 'button'; rt.id = 'retry'; rt.onclick = () => { if (persist()) { ST.doneAdd(localStorage, rid); dropMp(); S.pendingSave = false; unwarn(); renderResult(); } }; row.append(rt); }
   row.append(a, b, c); r.append(row); w.append(r); sr('Esito: ' + (win === 0 ? 'vittoria' : win === 1 ? 'sconfitta' : 'pareggio'));
 }
 boot();

@@ -70,10 +70,37 @@ function validM(M, k) {
     for (let i = 0; i < 3; i++) { const f = T.fs[i]; if (!f || f.id !== T.ids[i] || !fin(f.pv) || !fin(f.pvMax) || f.pvMax <= 0 || f.pv > f.pvMax + 1 || !fin(f.en) || !fin(f.uses) || !f.st || typeof f.st !== 'object' || !fin(f.shield)) return false; }
   }
   if (M.duel !== null && (typeof M.duel !== 'object' || !isInt(M.duel.round, 0, 8) || typeof M.duel.done !== 'boolean')) return false;
+  /* G1.9: validazione profonda (valori numerici nei limiti, stati noti, coerenza di esito e squadre) */
+  if (!isInt(M.n, 0, 40) || !Array.isArray(M.log) || M.log.length > 2000) return false;
+  const ALIVE = (T) => T.fs.filter((f) => f.pv > 0 && !f.out).length;
+  for (const T of M.teams) {
+    for (const f of T.fs) {
+      if (f.pv < -400 || f.pv > f.pvMax || f.pvMax > 400 || f.en < 0 || f.en > 12 || !isInt(f.uses, 0, 9) || f.shield < 0 || f.shield > 400) return false;
+      if (f.out !== undefined && typeof f.out !== 'boolean') return false;
+      for (const k of Object.keys(f.st)) if (!STNAMES.includes(k) || !isInt(f.st[k], 0, 9)) return false;
+      if (f.stat && (typeof f.stat !== 'object' || Object.values(f.stat).some((x) => !fin(x) || x < 0))) return false;
+    }
+  }
+  const a0 = ALIVE(M.teams[0]), a1 = ALIVE(M.teams[1]);
+  if (M.over) { if (a0 > 0 && a1 > 0) return false; if (M.winner === 0 && !(a0 > 0 && a1 === 0)) return false; if (M.winner === 1 && !(a1 > 0 && a0 === 0)) return false; if (M.winner === -1 && !(a0 === 0 && a1 === 0)) return false; }
+  else if (a0 === 0 || a1 === 0) return false;
   return true;
+}
+const STNAMES = ['stordito', 'esposto', 'rallentato', 'sigillato', 'furia', 'ardente', 'indebolito'];
+/* impronta di integrità (FNV-1a su stringa canonica): scarta file troncati o modificati a mano */
+function ck(o) { const j = JSON.stringify([o.cfg, o.rng, o.stage, o.M || null, o.rec || null, o.res || null]); let h = 2166136261; for (let i = 0; i < j.length; i++) { h ^= j.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16); }
+/* revisioni future: un salvataggio di una versione più recente NON è corrotto e non va toccato */
+const REVMAX = [4, 1];
+function mpFuture(o) {
+  if (!o || typeof o !== 'object') return false;
+  if (typeof o.v === 'number' && o.v > MPV) return true;
+  if (typeof o.rules === 'string' && parseInt(o.rules, 10) > 4) return true;
+  if (typeof o.rev === 'string') { const m = /^(\d+)\.(\d+)/.exec(o.rev); if (m && (+m[1] > REVMAX[0] || (+m[1] === REVMAX[0] && +m[2] > REVMAX[1]))) return true; }
+  return false;
 }
 function validMp(o, known) {
   const k = knows(known);
+  if (o && typeof o === 'object' && o.ck !== undefined && o.ck !== ck(o)) return false;
   if (!o || typeof o !== 'object' || o.v !== MPV || o.rules !== RULES || !GM.includes(o.gm) || !STAGES.includes(o.stage) || typeof o.t !== 'string') return false;
   const c = o.cfg; if (!c || typeof c !== 'object' || !SC.includes(c.scn) || !LV.includes(c.lvl) || !MODES.includes(c.mode) || !c.opt || typeof c.opt.free !== 'boolean' || !['persist', 'reset'].includes(c.opt.en) || ![4, 6].includes(c.opt.rounds)) return false;
   const part = (a) => Array.isArray(a) && a.length <= 3 && a.every((x) => typeof x === 'string' && ID.test(x) && k(x)) && new Set(a).size === a.length;
@@ -87,7 +114,11 @@ function validMp(o, known) {
   if (o.stage === 'order') return true;
   if (!Array.isArray(c.cpuOrd) || !ids(c.cpuOrd, 3) || !c.cpuOrd.every(k) || !Array.isArray(c.order) || c.order.length !== 3) return false;
   if (!validM(o.M, k)) return false;
-  if (o.stage === 'between') return !!o.res && typeof o.res === 'object' && [-1, 0, 1].includes(o.res.winner);
+  const sameSet = (a, b) => a.length === b.length && [...a].sort().join() === [...b].sort().join();
+  if (!sameSet(o.M.teams[0].ids, c.team) || !sameSet(o.M.teams[1].ids, c.cpuIds) || [...c.order].sort().join() !== '0,1,2' || !sameSet(c.cpuOrd, c.cpuIds)) return false;
+  if (o.M.opt.rounds !== c.opt.rounds) return false;
+  if (o.stage === 'duel' && (!o.M.duel || o.M.duel.round < 1 || o.M.duel.round > o.M.opt.rounds || o.M.teams.some((T) => !(T.fs[T.cur].pv > 0) || T.fs[T.cur].out))) return false;
+  if (o.stage === 'between') return !!o.res && typeof o.res === 'object' && [-1, 0, 1].includes(o.res.winner) && typeof o.res.ko === 'boolean';
   return !!o.M.duel && !o.M.duel.done && !o.M.over;
 }
 /* stati: none · ok · corrupt (originale conservato in `…-mp-corrupt`, mai cancellato in silenzio) · nostorage */
@@ -95,12 +126,29 @@ function mpLoad(st, known) {
   let raw = null; try { raw = st.getItem(MPKEY); } catch (e) { return { mp: null, state: 'nostorage' }; }
   if (raw == null) return { mp: null, state: 'none' };
   let o = null; try { o = JSON.parse(raw); } catch (e) { o = null; }
+  if (mpFuture(o)) return { mp: null, state: 'future', rev: o.rev || null }; /* mai spostato, mai cancellato */
   if (o && validMp(o, known)) return { mp: o, state: 'ok' };
-  try { if (st.getItem(MPKEY + '-corrupt') == null) st.setItem(MPKEY + '-corrupt', raw.slice(0, 200000)); st.removeItem(MPKEY); } catch (e) { /* quota */ }
-  return { mp: null, state: 'corrupt' };
+  let kept = true; try { if (st.getItem(MPKEY + '-corrupt') == null) st.setItem(MPKEY + '-corrupt', raw.slice(0, 200000)); st.removeItem(MPKEY); } catch (e) { kept = false; }
+  return { mp: null, state: 'corrupt', kept };
 }
-function mpSave(st, o, known) { if (!validMp(o, known)) return false; try { const j = JSON.stringify(o); if (j.length > 400000) return false; st.setItem(MPKEY, j); return true; } catch (e) { return false; } }
-function mpClear(st) { try { st.removeItem(MPKEY); return true; } catch (e) { return false; } }
-const api = { KEY, MPKEY, V, RULES, SC, LV, empty, valid, load, save, record, cupNew, cupScn, cupStep, day, repair, mpLoad, mpSave, mpClear, validMp };
+/* mpWhy: motivo dell'ultimo rifiuto (nostorage | future | invalid | size | quota) — mai un fallimento silenzioso */
+let mpWhy = null;
+function existingFuture(st) { try { const r = st.getItem(MPKEY); if (r == null) return false; return mpFuture(JSON.parse(r)); } catch (e) { return false; } }
+function mpSave(st, o, known) {
+  mpWhy = null;
+  if (existingFuture(st)) { mpWhy = 'future'; return false; }
+  o.ck = ck(o);
+  if (!validMp(o, known)) { mpWhy = 'invalid'; return false; }
+  try { const j = JSON.stringify(o); if (j.length > 400000) { mpWhy = 'size'; return false; } st.setItem(MPKEY, j); if (st.getItem(MPKEY) !== j) { mpWhy = 'quota'; return false; } return true; } catch (e) { mpWhy = 'quota'; return false; }
+}
+function mpClear(st) { if (existingFuture(st)) { mpWhy = 'future'; return false; } try { st.removeItem(MPKEY); return true; } catch (e) { return false; } }
+/* eliminazione ESPLICITA di un salvataggio futuro (scelta dell'utente): conserva prima una copia */
+function mpForceClear(st) { try { const r = st.getItem(MPKEY); if (r != null) st.setItem(MPKEY + '-future-bak', r.slice(0, 200000)); st.removeItem(MPKEY); return true; } catch (e) { return false; } }
+/* registro degli esiti già registrati (anti-doppia registrazione): ultimi 40 identificativi di partita, chiave separata dall'archivio */
+const DONEKEY = KEY + '-done';
+function doneList(st) { try { const a = JSON.parse(st.getItem(DONEKEY) || '[]'); return Array.isArray(a) ? a.filter((x) => typeof x === 'string').slice(-40) : []; } catch (e) { return []; } }
+function doneHas(st, rid) { return doneList(st).includes(rid); }
+function doneAdd(st, rid) { try { const a = doneList(st); if (!a.includes(rid)) a.push(rid); st.setItem(DONEKEY, JSON.stringify(a.slice(-40))); return st.getItem(DONEKEY) != null; } catch (e) { return false; } }
+const api = { DONEKEY, doneHas, doneAdd, KEY, MPKEY, V, RULES, SC, LV, empty, valid, load, save, record, cupNew, cupScn, cupStep, day, repair, mpLoad, mpSave, mpClear, mpForceClear, validMp, mpFuture, ck, why: () => mpWhy };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TvaTattico4Store = api;
 })(typeof self !== 'undefined' ? self : this);
