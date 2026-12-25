@@ -151,7 +151,7 @@ with sync_playwright() as p:
     pg, errs, c = page(1180, 820, q='?m=libero'); pg.wait_for_selector('.pool .pc'); pg.locator('.psearch').fill('Hela'); pg.wait_for_timeout(100); pg.locator('.pw .dsr').first.click(); pg.wait_for_selector('.sheet')
     sx = pg.locator('.sheet').inner_text(); t('dossier: sinergia narrativa con fonte documentata (Hela–Thor)', 'legame documentato nel registro' in sx.lower() and 'Thor' in sx, sx[-300:]); c.close()
     # ---------- ritratti: ripetizione dopo richiesta fallita
-    c = b.new_context(viewport={'width': 390, 'height': 844}); pg = c.new_page(); seen = {}
+    c = b.new_context(viewport={'width': 390, 'height': 844}); pg = c.new_page(); seen = {}; pg.add_init_script("localStorage.setItem('tva-dux-v1','{\"view\":\"cards\"}')")  # G1.11: vista a schede (l'elenco compatto non carica le carte)
     def rt(route):
         u = route.request.url.split('?')[0]
         if u.endswith('/iron-man.webp') and seen.get(u, 0) < 1: seen[u] = seen.get(u, 0) + 1; route.abort()
@@ -160,7 +160,7 @@ with sync_playwright() as p:
     ims = pg.evaluate("[...document.querySelectorAll('.pool img')].filter(i=>/iron-man\\.webp/.test(i.src)).map(i=>[i.complete,i.naturalWidth])"); t('ritratti: richiesta fallita → ripetuta e caricata', ims and all(x[0] and x[1] > 0 for x in ims), ims); c.close()
     # ---------- scorrimento: nessuna immagine vuota
     for nm, w, h in (('iPhone', 390, 844), ('iPad', 820, 1180)):
-        c = b.new_context(viewport={'width': w, 'height': h}); pg = c.new_page(); pg.goto(ROOT + '?m=libero'); pg.wait_for_selector('.pool .pc'); H = pg.evaluate('document.documentElement.scrollHeight'); y = 0
+        c = b.new_context(viewport={'width': w, 'height': h}); pg = c.new_page(); pg.add_init_script("localStorage.setItem('tva-dux-v1','{\"view\":\"cards\"}')"); pg.goto(ROOT + '?m=libero'); pg.wait_for_selector('.pool .pc'); H = pg.evaluate('document.documentElement.scrollHeight'); y = 0
         while y < H: pg.evaluate('window.scrollTo(0,%d)' % y); pg.wait_for_timeout(80); y += int(h * 0.7)
         pg.wait_for_timeout(1500); bad_i = pg.evaluate("[...document.querySelectorAll('.pool img')].filter(i=>!(i.complete&&i.naturalWidth>0)).length"); t('ritratti %s: dopo lo scorrimento nessuna immagine incompleta' % nm, bad_i == 0, bad_i); c.close()
     # ---------- responsive: hub, catalogo, configurazione, reclutamento

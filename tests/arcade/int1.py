@@ -38,11 +38,11 @@ with sync_playwright() as p:
     # I2 navigazione
     pg.click('#hhPlayArcade'); pg.wait_for_url('**/arcade/', timeout=10000); pg.wait_for_selector('a.ab-g', timeout=10000)
     cards = pg.evaluate("[...document.querySelectorAll('nav.ab-games a.ab-g')].map(a=>[a.getAttribute('href'), a.querySelector('.ab-name').textContent])")
-    rec('I2 hub (D-ARC-1): tre card (Quiz Marvel, Who Am I?, Secret Wars Draft) con i link corretti', [c[1] for c in cards] == ['Quiz Marvel', 'Who Am I?', 'Secret Wars Draft'] and [c[0] for c in cards] == ['../quiz/?from=arcade', 'who-am-i/', 'draft/'], cards)
+    rec('I2 hub (D-ARC-1): tre card (Quiz Marvel, Who Am I?, Secret Wars Draft) con i link corretti', [c[1] for c in cards] == ['Quiz Marvel', 'Who Am I?', 'Secret Wars Draft'] and [c[0] for c in cards] == ['../quiz/?from=arcade', 'who-am-i/', 'draft/tattico/'], cards)
     allok = True; det = []
     for href, name in cards:
         pg.goto(ROOT + 'arcade/' + href, wait_until='domcontentloaded'); pg.wait_for_timeout(900)
-        nav = pg.evaluate("(()=>{var a=document.querySelector('#tva-arcade-nav a, #tvaBackApp, .tvaexit a');return a?[a.textContent.trim(),a.getAttribute('href'),Math.round(a.getBoundingClientRect().height)]:null})()")
+        nav = pg.evaluate("(()=>{var a=document.querySelector('#tva-arcade-nav a, #tvaBackApp, .tvaexit a, .top a[href="../../index.html"]');return a?[a.textContent.trim(),a.getAttribute('href'),Math.round(a.getBoundingClientRect().height)]:null})()")
         vp = pg.evaluate("!!document.querySelector('head meta[name=viewport]')")
         ov = pg.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
         ok = bool(nav) and ov and (vp or 'quiz' in href); allok &= ok; det.append((name, nav, vp, ov))

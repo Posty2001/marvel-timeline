@@ -33,7 +33,7 @@ with sync_playwright() as p:
     # dossier
     pg.locator('.pw .dsr').first.click(); pg.wait_for_selector('.ov .sheet'); tx = pg.locator('.sheet').inner_text().lower()
     t('dossier: ruolo, passiva, speciale, contromossa, resistenze, vulnerabilità, sinergie', all(k in tx for k in ('ruolo tattico', 'passiva', 'speciale', 'contromossa', 'resistenze', 'vulnerabilità', 'sinergie narrative')))
-    t('dossier: dialog accessibile e chiudibile con Esc', pg.locator('.ov[role=dialog][aria-modal=true]').count() == 1)
+    t('dossier: dialog accessibile e chiudibile con Esc', pg.locator('.ov[role=dialog][aria-modal]').count() == 1)  # G1.11: pannello non modale su schermo largo
     pg.keyboard.press('Escape'); pg.wait_for_timeout(100); t('Esc chiude il dossier', pg.locator('.ov').count() == 0)
     pg.locator('.psearch').fill('Wolverine'); pg.wait_for_timeout(100); pg.locator('.pw .dsr').first.click(); pg.wait_for_selector('.sheet'); lk = pg.locator('.sheet .pill.lk')
     if lk.count(): lk.first.click(); pg.wait_for_timeout(150); t('dossier: sinergia cliccabile apre il compagno', pg.locator('.sheet h3').count() == 1 and 'Wolverine' not in pg.locator('.sheet h3').inner_text())

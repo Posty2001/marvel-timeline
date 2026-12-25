@@ -36,7 +36,7 @@ with sync_playwright() as p:
     href = ev(pg, "document.getElementById('tva-resume-link').getAttribute('href')"); full = ev(pg, "document.getElementById('tva-resume-link').href")
     st = urllib.request.urlopen(full).status
     ok = []
-    for g, h in {'quiz': '../quiz/?from=arcade', 'who': 'who-am-i/', 'time': 'time-crisis/', 'draft': 'draft/', 'escape': 'escape/'}.items():
+    for g, h in {'quiz': '../quiz/?from=arcade', 'who': 'who-am-i/', 'time': 'time-crisis/', 'draft': 'draft/tattico/', 'escape': 'escape/'}.items():
         ev(pg, "localStorage.setItem('tva-arcade-last-visited-v1',JSON.stringify({game:'%s',date:new Date().toISOString()}))" % g); pg.reload(); pg.wait_for_selector('a.ab-g'); ev(pg, "document.querySelectorAll('.sec2').forEach(d=>d.open=true)")
         u = ev(pg, "document.getElementById('tva-resume-link').href"); ok.append(urllib.request.urlopen(u).status == 200)
     rec('H2 «Riapri gioco» punta ai percorsi reali (5/5 raggiungibili, nessun 404)', all(ok) and st == 200, (href, ok))
