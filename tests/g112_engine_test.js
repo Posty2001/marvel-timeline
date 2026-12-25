@@ -1,3 +1,4 @@
+process.env.TVA_PILOT_ONLY = '1';
 /* G1.12 — test del motore prototipo 4.2 (Node). Uso: node tests/g112_engine_test.js */
 const C = require('../arcade/draft/tattico/g112/combat12.js'), R = require('../arcade/draft/tattico/roster12.json');
 const recs = {}; R.forEach((r) => { recs[r.id] = r; }); const ids = R.map((r) => r.id);

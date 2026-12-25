@@ -1,3 +1,4 @@
+process.env.TVA_PILOT_ONLY = '1';
 /* G1.12.1 — logica pura del reclutamento (Node). Uso: node tests/g1121_recruit_test.js */
 const C = require('../arcade/draft/tattico/g112/combat12.js'), R = require('../arcade/draft/tattico/g112/recruit12.js'), STR = require('../arcade/draft/tattico/g112/strength12.js');
 const roster = require('../arcade/draft/tattico/roster12.json'); const recs = {}; roster.forEach((r) => { recs[r.id] = r; }); const ids = roster.map((r) => r.id);

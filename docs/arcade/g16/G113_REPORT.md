@@ -1,0 +1,26 @@
+# Secret Wars Draft — G1.13 «Cinematic Evolution» (build `20261226-0200-g113`)
+
+**Stato: IN TEST, in attesa di collaudo umano e approvazione. NON approvata, NON completata. Nessun deploy, nessun costo. R-001 APERTA.**
+Riferimento stabile G1.12.1: tag `release/draft-g1121-ref` (pagina `g112.html`, 12 pilota, intatta e ancora testata).
+
+## Cosa è stato fatto
+1. **Roster completo a 120** (`g113.html`, motore 4.2 `4.2.0-g112`): 108 nuovi kit generati da `tools/g113/gen_kits.js` dai dati 4.1 già approvati (`kits120.json`: passiva, speciale, contromossa, dossier) → 4 mosse + Suprema + passiva per ciascuno. Nessun potere inventato: ogni descrizione è generata dai parametri reali. Libreria generica di passive (`f.g`: Furia, Apertura, Caccia, Catena, Rigenerazione, Corazza, Batteria, Fortifica, Guardia, Schivata, Perforazione, Vampirismo, Tenacia, Immunità…). 78 sinergie 4.1 convertite (con `doc` e condizione d'ingresso) + 7 pilota = 84 (1 duplicato escluso). I 12 pilota restano invariati (`TVA_PILOT_ONLY` mantiene valido il riferimento G1.12.1).
+2. **Schermata finale cinematografica** (`g112/finale.js` + `endMatch()` in `arena.js`, CSS in `arena.css`): tre presentazioni (Vittoria con coriandoli CSS / Sconfitta / Pareggio); **MVP** con formula dichiarata e mostrabile (`danni + 0,5·PV curati + 30·K.O. + 12·contromosse + 8·passive + 10·Suprema`, parità risolta in modo deterministico); confronto grafico delle due squadre su 7 voci; sei schede individuali con cornice per classe; «momenti decisivi» (colpo più pesante, Suprema, primo K.O., K.O. decisivo) **solo da eventi del registro reale**; analisi breve con soli numeri reali; Rivincita / Cambia squadra / Modalità; tabella e registro come approfondimento chiuso. Rispetta `prefers-reduced-motion`.
+3. **Reclutamento a 120**: ricerca/filtri/catalogo completo, massimo 3 consigli, squadra e budget sempre visibili, composizione automatica, ordine di schieramento (stessa UI della G1.12.1). Tabella di forza dei 120 (`strength113.js`) da simulazione. `autoComplete` riscritto senza allocazioni.
+4. **Ingresso**: scheda «Arena 4.2 · 120 combattenti» nell'hub dello Scontro tattico (`tattico.js`, additiva), pagina nel precache del Service Worker.
+
+## Bilanciamento (`tools/g113/calibrate.js`, `simulate.js`; risultati `G113_SIM_RESULTS.json`)
+- Potenza d'attacco dei 108 calibrata per simulazione (5 iterazioni, errore medio 0,19 → 0,048 rispetto ai target di classe); **statistiche e ritratti non alterati**; ricalibrati solo i **costi** di 12 combattenti (Hulk +3, Captain America +2, Galactus/Thanos/Odin/Phoenix/Spider-Man (Peter) +1, Spider-Man 2099/Deadpool/Mephisto/Domino −1).
+- 7.140 duelli 1c1 (campione trasversale, 4 scenari, due lati) — vittorie medie per classe: D 0,36 · C 0,42 · B 0,47 · A 0,51 · S 0,59 · S+ 0,65 (gerarchia rispettata). Squadre casuali legali (3.000 partite): lato A 0,425 / lato B 0,430 / pareggi 0,145 (nessun vantaggio di lato); squadra migliore 0,738 (era 0,793 prima dei costi); con sinergia 0,593 vs senza 0,497.
+- CPU: Agente batte Recluta 0,77; Stratega batte Agente 0,577. Tempi (Node): 4,5 ms/duello, decisione CPU ≤ 0,35 ms, composizione automatica ≈ 0,65 s sui 120.
+- **Criticità aperte, non nascoste**: Hulk (0,86 in 1c1; 0,74 in squadra), Galactus (0,85 in 1c1, ora fuori dai primi 8 in squadra grazie al costo), Doctor Strange, Thanos e Phoenix restano forti in 1c1; Spider-Man (Peter) 0,71 e Captain America 0,72 in 1c1; 49 mosse scelte meno del 4% dalla CPU; uso mosse CPU: Attacco 45%, Difesa 15%, Suprema 16,5%, Controllo 11%, Carica 12%. Le sinergie spostano di circa +10 punti la vittoria: da valutare con partite umane. Nessuna statistica modificata per correggerli (decisione del collaudo).
+
+## Verifiche eseguite (Chromium emulato, NON Safari/iPad reali)
+`g113_engine_test` 1129/0 (120 kit legali, Suprema unica, 84 sinergie simmetriche, ogni mossa risolvibile) · `g113_finale_test` 601/0 · `g113_ui_test` 38/38 (320/390/820/1440, CSP reale, partita completa, numeri delle schede = statistiche del motore, reduced-motion, Rivincita) · `g112_engine` 174/174 · `g1121_recruit` 26/26 · `g112_ui` 73/73 · `g1121_ui` 166/166 · `f_arcade_csp` 0 violazioni · `e3_palette` · T0 79/0 + censimento · Arcade draft3 97 / hub 13 / offline 10 / ux 20 · `release_packaging_test` 21. Anteprime in `docs/arcade/g16/g113/`.
+
+## NON fatto (dichiarato)
+- **Integrazione nelle modalità principali** (Scontro libero, Draft tattico a reclutamento alternato, Coppa Battleworld, Simulatore) con ripresa, statistiche, storico, salvataggio a metà partita, anti-doppia registrazione e backup Arcade: **NON eseguita**. Arena 4.2 è una partita singola senza salvataggio; il motore 4.1 e le modalità attuali sono invariati.
+- **Battaglia cinematografica** (sfondi originali nuovi per scenario, sequenze speciali per le Supreme, sequenze VS/KO dedicate, effetti sonori): **non ampliata**; restano gli effetti e gli sfondi della G1.12/G1.9.
+- Cornici differenziate per classe nella carta di battaglia (presenti solo nella schermata finale), Card System definitivo, ritratti autorizzati dei 120 (la maggior parte resta manichino).
+- Collaudo su iPhone/iPad reali; taratura su partite umane.
+- Sinergie: verificata la **simmetria dello stato iniziale** (squadre invertite, 2 scenari) per tutte e 84; l'equilibrio effettivo in partita resta da osservare (vedi +10 punti).

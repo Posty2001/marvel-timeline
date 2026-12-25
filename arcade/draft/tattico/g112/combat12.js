@@ -170,7 +170,7 @@ function makeFighter(rec) {
   const s = rec.stats, pvMax = r1(60 + 0.5 * s.durability + 0.4 * s.power);
   return { id: rec.id, name: rec.name, cls: rec.cls, power: rec.power, ideal: rec.ideal, st0: s, pvMax, pv: pvMax,
     A: (12 + 0.38 * s.power) * DMGK * (k.pw || 1), spd0: s.speed + (k.spd || 0), spd: s.speed + (k.spd || 0), en: EN0, shield: 0, shLife: 0, st: {}, fl: {}, mfl: {},
-    m: Object.assign({}, k.res), vul: Object.assign({}, k.vul), used: {}, last: null, lastSty: null, gem: 0,
+    g: k.p.g || null, m: Object.assign({}, k.res), vul: Object.assign({}, k.vul), used: {}, last: null, lastSty: null, gem: 0,
     stat: { dealt: 0, taken: 0, heal: 0, ult: 0, counters: 0, passives: 0, duels: 0, kos: 0, rounds: 0 } };
 }
 function teamInfo(ids) { const syn = SYN.filter((s) => s.ids.every((i) => ids.indexOf(i) >= 0)); return { syn: syn.slice(0, 2), cost: 0 }; }
@@ -188,16 +188,19 @@ function startDuel(M, ia, ib) {
   /* Fase 1: inizializzazione di ENTRAMBI i combattenti. Fase 2: sinergie (possono toccare anche il nemico, quindi mai prima del reset di entrambi). */
   F.forEach((f) => {
     f.st = {}; f.fl = {}; f.shield = 0; f.shLife = 0; f.m = Object.assign({}, KIT[f.id].res); f.spd = f.spd0; f.en = EN0; f.used = {}; f.last = null; f.lastSty = null; f.gem = 0; f.stat.duels++;
+    if (f.g) { if (f.g.corazza) { f.shield = f.g.corazza; f.shLife = 2; } if (f.g.batteria) f.en = Math.min(ENMAX, f.en + f.g.batteria); }
   });
   F.forEach((f, i) => {
     const fallen = T[i].fs.some((x) => x !== f && x.out), foe = F[1 - i];
     for (const sy of T[i].info.syn) {
       if (sy.ids.indexOf(f.id) < 0) continue;
       if (sy.on === 'mod' && sy.who === f.id) f.fl[sy.flag] = 1;
+      if (sy.m) for (const t in sy.m) f.m[t] = (f.m[t] || 1) * sy.m[t];
       if (sy.on === 'enter' && fallen) {
         if (sy.st) for (const e of sy.st) f.st[e[0]] = e[1];
         if (sy.en) f.en = Math.min(ENMAX, f.en + sy.en);
         if (sy.sh) { f.shield += sy.sh; f.shLife = 2; }
+        if (sy.spd) { f.spd += sy.spd; }
         if (sy.flag) f.fl[sy.flag] = 1;
         if (sy.foeSt) for (const e of sy.foeSt) foe.st[e[0]] = Math.max(foe.st[e[0]] || 0, e[1]);
         f.fl.synEnter = sy.n; f.fl.synEnterD = sy.d;
@@ -231,6 +234,14 @@ function outDmg(M, f, foe, m, ctx) {
   if (k.p.id === 'titano' && foe.pv / foe.pvMax < 0.5) { a *= 1.15; note.push({ p: 'titano' }); }
   if (k.p.id === 'fame') a *= 1 + Math.min(0.32, 0.08 * (D.round - 1));
   if (k.p.id === 'comando' && f.fl.cmd && m.sty === 'A') { a *= 1.25; note.push({ p: 'comando' }); }
+  const g = f.g;
+  if (g) {
+    if (g.furia) a *= 1 + Math.min(g.furia.max, g.furia.k * (1 - f.pv / f.pvMax));
+    if (g.apertura && f.last == null) { a *= 1 + g.apertura; note.push({ p: 'apertura' }); }
+    if (g.caccia && foe.pv / foe.pvMax < g.caccia.thr) { a *= 1 + g.caccia.x; note.push({ p: 'caccia' }); }
+    if (g.catena && f.lastSty === 'A' && m.sty === 'A') { a *= 1 + g.catena; note.push({ p: 'catena' }); }
+    if (g.finale && BAD.some((b) => foe.st[b] > 0)) { a *= 1 + g.finale; note.push({ p: 'finale' }); }
+  }
   if (m.ult && f.gem) a *= 1 + 0.15 * f.gem;
   if (m.exec && foe.pv / foe.pvMax < m.exec) { a *= 1.9; ctx.exec = true; }
   if (f.fl.prepActive && (m.sty === 'A' || m.sty === 'C')) { a *= 1.3; ctx.prep = true; }
@@ -253,6 +264,8 @@ function resolve(M, idA, idB) {
     f.en = Math.min(ENMAX, f.en + 1 + (sc.en || 0));
     if (K[i].p.id === 'fame' && D.round % 2 === 0) f.en = Math.min(ENMAX, f.en + 1);
     if (K[i].p.id === 'rigen' && !(f.st.esposto > 0)) { const h = Math.min(f.pvMax - f.pv, r1(f.pvMax * 0.04)); if (h > 0) { f.pv += h; f.stat.heal += h; say(i, 'heal', { v: h, src: 'passive', pid: 'rigen' }); say(i, 'passive', { id: 'rigen', n: K[i].p.n }); } }
+    if (f.g && f.g.regen && !(f.st.esposto > 0)) { const h = Math.min(f.pvMax - f.pv, r1(f.pvMax * f.g.regen)); if (h > 0) { f.pv += h; f.stat.heal += h; say(i, 'heal', { v: h, src: 'passive', pid: 'regen' }); say(i, 'passive', { id: 'regen', n: K[i].p.n }); f.stat.passives++; } }
+    if (f.g && f.g.ritmo && D.round % f.g.ritmo.every === 0) { f.en = Math.min(ENMAX, f.en + f.g.ritmo.n); say(i, 'passive', { id: 'ritmo', n: K[i].p.n }); f.stat.passives++; }
     if (sc.haz && D.round >= 2) { const d = r1(f.pvMax * sc.haz); f.pv -= d; say(i, 'dmg', { v: d, fx: 'haz' }); }
     if (f.st.ardente > 0) { const d = r1(f.pvMax * 0.05); f.pv -= d; say(i, 'dmg', { v: d, fx: 'burn' }); }
   });
@@ -270,7 +283,7 @@ function resolve(M, idA, idB) {
   const cut = [false, false];   /* mossa Controllo interrotta da un Attacco avversario */
   for (let i = 0; i < 2; i++) if (sty[i] === 'C' && sty[1 - i] === 'A' && !mv[i].unint && wins[1 - i]) cut[i] = true;
   const warded = [false, false]; /* Controllo annullato da una Difesa che batte il Controllo */
-  for (let i = 0; i < 2; i++) if (sty[i] === 'C' && sty[1 - i] === 'D' && wins[1 - i]) warded[i] = true;
+  for (let i = 0; i < 2; i++) if (sty[i] === 'C' && sty[1 - i] === 'D' && (wins[1 - i] || mv[1 - i].wardC)) warded[i] = true;
   const surp = [false, false];  /* Carica sorpresa da un Attacco o un Controllo */
   for (let i = 0; i < 2; i++) if (sty[i] === 'S' && (sty[1 - i] === 'A' || sty[1 - i] === 'C') && (mv[1 - i].dmg > 0)) surp[i] = true;
   /* le Cariche con Scudo si proteggono PRIMA di ricevere il colpo (sono mosse «in guardia») */
@@ -307,18 +320,20 @@ function resolve(M, idA, idB) {
     /* Difesa */
     if (dm.sty === 'D' && m.sty === 'A') {
       const red = (dm.red == null ? 0.5 : dm.red) * (dm.id === d.last ? 0.5 : 1);
-      const speedOk = dm.evade && !m.unavoid && (dm.always || (effSpd(d) + 10 + (sc.dodge || 0) >= effSpd(a) - 15)) && !(d.st.stordito > 0);
+      const speedOk = dm.evade && !m.unavoid && (dm.always || (effSpd(d) + 10 + (sc.dodge || 0) + ((d.g && d.g.schiva) || 0) >= effSpd(a) - 15)) && !(d.st.stordito > 0);
       if (dm.evade && speedOk) {
         dodged[j] = true; W.out = 'evitato'; say(j, 'miss', { fx: 'dodge', n: dm.n }); guarded[j] = true;
         if (dm.react && dm.react.on.indexOf(m.sty) >= 0) counter[j] += d.A * dm.react.dmg * (dm.id === d.last ? REP : 1) * (dm.react.pierce ? 1 : 1); if (dm.react) say(j, 'counter', { n: dm.react.n || dm.n, tag: dm.react.tag }), d.stat.counters++;
         continue;
       }
       const eff = dm.evade ? red * 0.5 : red;   /* schivata fallita: parata dimezzata */
-      const pr = m.pierce || 0, gx = 1 - eff * (1 - pr);
+      const pr = Math.min(1, (m.pierce || 0) + ((a.g && a.g.perfora) || 0)), gx = Math.min(1, (1 - eff * (1 - pr)) * ((d.g && d.g.guardia) || 1));
       mul('Difesa ' + dm.n + (pr > 0 ? ' (ne ignora il ' + r1(pr * 100) + '%)' : ''), gx, 'guard'); guarded[j] = true; d.stat.guard = (d.stat.guard || 0) + 1;
       if (dm.react && dm.react.on.indexOf(m.sty) >= 0 && !(dm.evade && !speedOk)) { counter[j] += d.A * dm.react.dmg * (dm.id === d.last ? REP : 1); say(j, 'counter', { n: dm.react.n || dm.n, tag: dm.react.tag }); d.stat.counters++; }
     } else if (dm.sty === 'D' && m.sty === 'C' && warded[i]) { guarded[j] = true; if (dm.react && dm.react.on.indexOf('C') >= 0) { counter[j] += d.A * dm.react.dmg; say(j, 'counter', { n: dm.react.n || dm.n, tag: dm.react.tag }); d.stat.counters++; } }
     else if (dm.sty === 'D') { /* Controllo/Carica contro Difesa non parante */ }
+    /* passive difensive generiche */
+    if (d.g && d.g.fortifica && d.pv / d.pvMax > d.g.fortifica.thr && dmg > 0) { mul(K[j].p.n, 1 - d.g.fortifica.r, 'pas'); d.stat.passives++; }
     /* passive difensive */
     if (K[j].p.id === 'tempo' && !d.fl.tempo && dmg > 0.2 * d.pvMax) { d.fl.tempo = 1; mul('Manipolazione temporale', 0.5, 'pas'); say(j, 'passive', { id: 'tempo', n: K[j].p.n }); d.stat.passives++; }
     /* Scudo */
@@ -337,7 +352,8 @@ function resolve(M, idA, idB) {
   for (let j = 0; j < 2; j++) {
     const d = F[j], x = r1(taken[j]); if (x <= 0) continue;
     let hit = x;
-    d.pv -= hit; dealt[1 - j] = hit; F[1 - j].stat.dealt += hit; d.stat.taken += hit;
+    d.pv -= hit; dealt[1 - j] = hit;
+    if (d.pv <= 0 && d.g && d.g.tenacia && !d.fl.ten) { d.fl.ten = 1; d.pv = 1; say(j, 'passive', { id: 'tenacia', n: K[j].p.n }); d.stat.passives++; } F[1 - j].stat.dealt += hit; d.stat.taken += hit;
     say(j, 'dmg', { v: hit, fx: mv[1 - j].ult ? 'ult' : 'hit', tag: mv[1 - j].tag || null, by: 1 - j, crit: hit >= d.pvMax * 0.2 });
     if (K[j].p.id === 'rabbia' && hit >= d.pvMax * 0.12) { d.en = Math.min(ENMAX, d.en + 1); say(j, 'passive', { id: 'rabbia', n: K[j].p.n }); d.stat.passives++; }
   }
@@ -347,6 +363,7 @@ function resolve(M, idA, idB) {
     const k = e[0];
     if (k === 'st') {
       if (K[s].p.id === 'rigen' && !t.fl.quarta && ['stordito', 'sigillato', 'rallentato', 'esposto', 'indebolito', 'ardente'].indexOf(e[1]) >= 0 && F[1 - s]) { t.fl.quarta = 1; say(s, 'passive', { id: 'quarta', n: 'Quarta parete' }); t.stat.passives++; return; }
+      if (t.g && t.g.immune && t.g.immune.indexOf(e[1]) >= 0) { say(s, 'passive', { id: 'immune', n: K[s].p.n }); t.stat.passives++; return; }
       if (t.fl.arcane && e[1] === 'sigillato') { say(s, 'passive', { id: 'arcane', n: 'Mistica e tuono' }); return; }
       let dur = e[2]; if (K[s].p.id === 'fame') { dur -= 1; if (dur <= 0) { say(s, 'passive', { id: 'fame', n: 'Fame di mondi' }); return; } }
       t.st[e[1]] = Math.max(t.st[e[1]] || 0, dur); t.fl.newst = (t.fl.newst || []).concat(e[1]); say(s, 'status', { st: e[1], dur });
@@ -384,6 +401,11 @@ function resolve(M, idA, idB) {
     if (m.sty === 'S' && sty[1 - i] === 'D') { dE[i] += 1; say(i, 'note', { t2: 'tempo', n: m.n });
     }
     if (m.drain && dealt[i] > 0) dH[i] += r1(dealt[i] * m.drain);
+    if (f.g && dealt[i] > 0) {
+      if (f.g.vampiro) { dH[i] += r1(dealt[i] * f.g.vampiro); say(i, 'passive', { id: 'vampiro', n: K[i].p.n }); f.stat.passives++; }
+      if (f.g.colpisce && m.sty === 'A' && !f.fl.hit1 && !dodged[1 - i]) { f.fl.hit1 = 1; apply(o, 1 - i, ['st', f.g.colpisce.st, f.g.colpisce.dur]); say(i, 'passive', { id: 'colpisce', n: K[i].p.n }); f.stat.passives++; }
+    }
+    if (counter[i] > 0 && m.react) { if (m.react.foe) for (const e of m.react.foe) apply(o, 1 - i, e); if (m.react.self) for (const e of m.react.self) apply(f, i, e); if (m.react.en) dE[i] += m.react.en; }
     if (K[i].p.id === 'simbionte' && dealt[i] > 0) { dH[i] += r1(dealt[i] * 0.25); say(i, 'passive', { id: 'simbionte', n: K[i].p.n }); f.stat.passives++; }
     if (m.sty === 'A' && K[i].p.id === 'comando' && f.fl.cmd) { /* il bonus si consuma */ }
   }
@@ -392,6 +414,7 @@ function resolve(M, idA, idB) {
     if (dH[i] > 0) { const sc2 = sc.rec || 1; let x = Math.min(f.pvMax - f.pv, r1(dH[i] * ((mv[i].sty === 'S' || mv[i].sty === 'D') ? sc2 : 1))); if (x > 0) { f.pv += x; f.stat.heal += x; say(i, 'heal', { v: x }); } }
     if (dE[i]) { const before = f.en; f.en = clamp(f.en + dE[i], 0, ENMAX); if (f.en !== before) say(i, 'en', { v: f.en - before }); }
     if (K[i].p.id === 'comando' && f.fl.cmd && mv[i].sty === 'A') f.fl.cmd = 0; else if (f.fl.cmd) f.fl.cmd--;
+    if (f.g && f.g.ultimo && !f.fl.ult2 && f.pv > 0 && f.pv / f.pvMax < f.g.ultimo.thr) { f.fl.ult2 = 1; f.shield += f.g.ultimo.sh; f.shLife = 2; BAD.forEach((b) => delete f.st[b]); say(i, 'passive', { id: 'ultimo', n: K[i].p.n }); say(i, 'shield', { v: f.g.ultimo.sh }); f.stat.passives++; }
     /* Piano di riserva */
     if (K[i].p.id === 'piano' && !f.fl.piano && f.pv > 0 && f.pv / f.pvMax < 0.4) { f.fl.piano = 1; f.shield += 25; f.shLife = 2; BAD.forEach((b) => delete f.st[b]); say(i, 'passive', { id: 'piano', n: K[i].p.n }); say(i, 'shield', { v: 25 }); f.stat.passives++; }
     /* Armatura adattiva: primo colpo di un tipo */
@@ -460,7 +483,7 @@ function preview(M, s, moveId) {
 }
 
 /* ---------- Testo generato dai parametri (mai in disaccordo col motore) ---------- */
-const TAGN = { fisico: 'Fisico', tuono: 'Tuono', magia: 'Magia', tecnologia: 'Tecnologia', magnetismo: 'Magnetismo', cosmico: 'Cosmico', abisso: 'Abisso' };
+const TAGN = { fisico: 'Fisico', tuono: 'Tuono', magia: 'Magia', tecnologia: 'Tecnologia', magnetismo: 'Magnetismo', cosmico: 'Cosmico', abisso: 'Abisso', energia: 'Energia', psichico: 'Psichico', fuoco: 'Fuoco', elettrico: 'Elettrico', gelo: 'Gelo', veleno: 'Veleno', sonico: 'Sonico' };
 function describe(m) {
   const l = [];
   if (m.dmg > 0) l.push('Danno ×' + String(m.dmg).replace('.', ',') + ' (' + (TAGN[m.tag] || m.tag) + ')' + (m.unavoid ? ', non schivabile' : '') + (m.pierce ? ', ignora il ' + r1(m.pierce * 100) + '% della Difesa' : ''));
@@ -518,6 +541,15 @@ function pick(M, s, level, rnd, memo) {
 }
 function mkRng(seed, n) { let a = (seed >>> 0) + (n || 0) * 0x9E3779B9; const f = () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; return f; }
 
+/* G1.13 — kit dei 108 combattenti restanti (generati da tools/g113/gen_kits.js): fusione idempotente nel registro dei kit, delle sinergie e dei costi. */
+(function () {
+  if (typeof process !== 'undefined' && process.env && process.env.TVA_PILOT_ONLY) return;   /* riferimento stabile G1.12.1: solo i 12 pilota (test e generatori di forza) */
+  let X = null; try { X = typeof module !== 'undefined' && module.exports ? require('./kits108.js') : root.TvaKits108; } catch (e) { X = null; }
+  if (!X) return;
+  for (const id in X.KIT) if (!KIT[id]) { KIT[id] = X.KIT[id]; ULT_COST[id] = X.KIT[id].u.cost; }
+  for (const id in (X.COSTADJ || {})) COSTADJ[id] = X.COSTADJ[id];   /* G1.13: ricalibrazione dei soli costi (statistiche mai alterate) sul roster completo */
+  for (const sy of (X.SYN || [])) if (!SYN.some((o) => o.ids.length === sy.ids.length && o.ids.every((i) => sy.ids.indexOf(i) >= 0))) SYN.push(sy);
+})();
 const api = { RULES, REV, ROUNDS, ENMAX, EN0, BUDGET, STY, BEATS, ST, BAD, SCN, KIT, SYN, COST, COSTADJ, ULT_COST, costOf, tcost, makeFighter, newMatch, startDuel, advance, resolve, legal, why, moveOf, allMoves, needsPick, nextIdx, alive, cur, effSpd,
   preview, sim, lclone, describe, matrix, nash, pick, evalSide, mkRng, REP, TAGN };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TvaCombat12 = api;

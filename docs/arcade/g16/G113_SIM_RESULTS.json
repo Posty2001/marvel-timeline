@@ -1,0 +1,754 @@
+{
+ "rules": "4.2-proto",
+ "rev": "4.2.0-g112",
+ "fighters": {
+  "iron-man": {
+   "cls": "A",
+   "wr": 0.618,
+   "pilota": true
+  },
+  "captain-america": {
+   "cls": "C",
+   "wr": 0.717,
+   "pilota": true
+  },
+  "thor": {
+   "cls": "S",
+   "wr": 0.719,
+   "pilota": true
+  },
+  "hulk": {
+   "cls": "A",
+   "wr": 0.858,
+   "pilota": true
+  },
+  "black-widow": {
+   "cls": "D",
+   "wr": 0.343,
+   "pilota": false
+  },
+  "hawkeye": {
+   "cls": "D",
+   "wr": 0.367,
+   "pilota": false
+  },
+  "scarlet-witch": {
+   "cls": "S",
+   "wr": 0.511,
+   "pilota": false
+  },
+  "vision": {
+   "cls": "A",
+   "wr": 0.425,
+   "pilota": false
+  },
+  "doctor-strange": {
+   "cls": "S",
+   "wr": 0.784,
+   "pilota": true
+  },
+  "captain-marvel": {
+   "cls": "S",
+   "wr": 0.517,
+   "pilota": false
+  },
+  "black-panther": {
+   "cls": "C",
+   "wr": 0.419,
+   "pilota": false
+  },
+  "ant-man": {
+   "cls": "B",
+   "wr": 0.492,
+   "pilota": false
+  },
+  "wasp": {
+   "cls": "B",
+   "wr": 0.545,
+   "pilota": false
+  },
+  "falcon": {
+   "cls": "D",
+   "wr": 0.342,
+   "pilota": false
+  },
+  "war-machine": {
+   "cls": "B",
+   "wr": 0.503,
+   "pilota": false
+  },
+  "she-hulk": {
+   "cls": "A",
+   "wr": 0.6,
+   "pilota": false
+  },
+  "luke-cage": {
+   "cls": "B",
+   "wr": 0.354,
+   "pilota": false
+  },
+  "iron-fist": {
+   "cls": "B",
+   "wr": 0.458,
+   "pilota": false
+  },
+  "daredevil": {
+   "cls": "C",
+   "wr": 0.39,
+   "pilota": false
+  },
+  "ms-marvel-kamala-khan": {
+   "cls": "B",
+   "wr": 0.433,
+   "pilota": false
+  },
+  "quicksilver": {
+   "cls": "B",
+   "wr": 0.486,
+   "pilota": false
+  },
+  "hercules": {
+   "cls": "A",
+   "wr": 0.425,
+   "pilota": false
+  },
+  "rune-king-thor": {
+   "cls": "S+",
+   "wr": 0.68,
+   "pilota": false
+  },
+  "winter-soldier": {
+   "cls": "C",
+   "wr": 0.517,
+   "pilota": false
+  },
+  "captain-britain": {
+   "cls": "A",
+   "wr": 0.497,
+   "pilota": false
+  },
+  "punisher": {
+   "cls": "D",
+   "wr": 0.325,
+   "pilota": false
+  },
+  "mr-fantastic": {
+   "cls": "B",
+   "wr": 0.41,
+   "pilota": false
+  },
+  "invisible-woman": {
+   "cls": "A",
+   "wr": 0.458,
+   "pilota": false
+  },
+  "human-torch": {
+   "cls": "A",
+   "wr": 0.48,
+   "pilota": false
+  },
+  "the-thing": {
+   "cls": "A",
+   "wr": 0.6,
+   "pilota": false
+  },
+  "wolverine": {
+   "cls": "B",
+   "wr": 0.531,
+   "pilota": false
+  },
+  "jean-grey": {
+   "cls": "A",
+   "wr": 0.483,
+   "pilota": false
+  },
+  "cyclops": {
+   "cls": "B",
+   "wr": 0.52,
+   "pilota": false
+  },
+  "storm": {
+   "cls": "A",
+   "wr": 0.475,
+   "pilota": false
+  },
+  "magneto": {
+   "cls": "A",
+   "wr": 0.638,
+   "pilota": true
+  },
+  "professor-x": {
+   "cls": "A",
+   "wr": 0.342,
+   "pilota": false
+  },
+  "rogue": {
+   "cls": "A",
+   "wr": 0.399,
+   "pilota": false
+  },
+  "gambit": {
+   "cls": "B",
+   "wr": 0.583,
+   "pilota": false
+  },
+  "nightcrawler": {
+   "cls": "B",
+   "wr": 0.489,
+   "pilota": false
+  },
+  "colossus": {
+   "cls": "A",
+   "wr": 0.542,
+   "pilota": false
+  },
+  "mystique": {
+   "cls": "C",
+   "wr": 0.357,
+   "pilota": false
+  },
+  "deadpool": {
+   "cls": "B",
+   "wr": 0.508,
+   "pilota": true
+  },
+  "cable": {
+   "cls": "A",
+   "wr": 0.441,
+   "pilota": false
+  },
+  "psylocke": {
+   "cls": "B",
+   "wr": 0.475,
+   "pilota": false
+  },
+  "apocalypse": {
+   "cls": "S",
+   "wr": 0.593,
+   "pilota": false
+  },
+  "phoenix": {
+   "cls": "S+",
+   "wr": 0.758,
+   "pilota": false
+  },
+  "beast": {
+   "cls": "C",
+   "wr": 0.365,
+   "pilota": false
+  },
+  "iceman": {
+   "cls": "A",
+   "wr": 0.55,
+   "pilota": false
+  },
+  "archangel": {
+   "cls": "B",
+   "wr": 0.399,
+   "pilota": false
+  },
+  "emma-frost": {
+   "cls": "A",
+   "wr": 0.575,
+   "pilota": false
+  },
+  "jubilee": {
+   "cls": "B",
+   "wr": 0.517,
+   "pilota": false
+  },
+  "bishop": {
+   "cls": "B",
+   "wr": 0.567,
+   "pilota": false
+  },
+  "havok": {
+   "cls": "A",
+   "wr": 0.48,
+   "pilota": false
+  },
+  "sabretooth": {
+   "cls": "B",
+   "wr": 0.483,
+   "pilota": false
+  },
+  "juggernaut": {
+   "cls": "A",
+   "wr": 0.48,
+   "pilota": false
+  },
+  "magik": {
+   "cls": "A",
+   "wr": 0.475,
+   "pilota": false
+  },
+  "x-23": {
+   "cls": "B",
+   "wr": 0.517,
+   "pilota": false
+  },
+  "domino": {
+   "cls": "C",
+   "wr": 0.333,
+   "pilota": false
+  },
+  "cannonball": {
+   "cls": "B",
+   "wr": 0.539,
+   "pilota": false
+  },
+  "legion": {
+   "cls": "S+",
+   "wr": 0.492,
+   "pilota": false
+  },
+  "spider-man-peter-parker": {
+   "cls": "B",
+   "wr": 0.713,
+   "pilota": true
+  },
+  "spider-man-miles-morales": {
+   "cls": "B",
+   "wr": 0.508,
+   "pilota": false
+  },
+  "spider-gwen": {
+   "cls": "B",
+   "wr": 0.376,
+   "pilota": false
+  },
+  "venom": {
+   "cls": "A",
+   "wr": 0.508,
+   "pilota": false
+  },
+  "carnage": {
+   "cls": "A",
+   "wr": 0.525,
+   "pilota": false
+  },
+  "green-goblin": {
+   "cls": "C",
+   "wr": 0.442,
+   "pilota": false
+  },
+  "doctor-octopus": {
+   "cls": "C",
+   "wr": 0.413,
+   "pilota": false
+  },
+  "mysterio": {
+   "cls": "C",
+   "wr": 0.4,
+   "pilota": false
+  },
+  "black-cat": {
+   "cls": "D",
+   "wr": 0.317,
+   "pilota": false
+  },
+  "knull": {
+   "cls": "S+",
+   "wr": 0.717,
+   "pilota": true
+  },
+  "spider-man-2099": {
+   "cls": "B",
+   "wr": 0.275,
+   "pilota": false
+  },
+  "spider-woman-jessica-drew": {
+   "cls": "B",
+   "wr": 0.475,
+   "pilota": false
+  },
+  "scarlet-spider-ben-reilly": {
+   "cls": "B",
+   "wr": 0.497,
+   "pilota": false
+  },
+  "silk": {
+   "cls": "B",
+   "wr": 0.383,
+   "pilota": false
+  },
+  "agent-venom": {
+   "cls": "B",
+   "wr": 0.413,
+   "pilota": false
+  },
+  "anti-venom": {
+   "cls": "A",
+   "wr": 0.575,
+   "pilota": false
+  },
+  "kingpin": {
+   "cls": "D",
+   "wr": 0.382,
+   "pilota": false
+  },
+  "sandman": {
+   "cls": "B",
+   "wr": 0.425,
+   "pilota": false
+  },
+  "electro": {
+   "cls": "B",
+   "wr": 0.413,
+   "pilota": false
+  },
+  "kraven-the-hunter": {
+   "cls": "C",
+   "wr": 0.4,
+   "pilota": false
+  },
+  "thanos": {
+   "cls": "S",
+   "wr": 0.775,
+   "pilota": true
+  },
+  "loki": {
+   "cls": "S",
+   "wr": 0.6,
+   "pilota": false
+  },
+  "hela": {
+   "cls": "S",
+   "wr": 0.657,
+   "pilota": false
+  },
+  "doctor-doom": {
+   "cls": "A",
+   "wr": 0.592,
+   "pilota": true
+  },
+  "ultron": {
+   "cls": "A",
+   "wr": 0.447,
+   "pilota": false
+  },
+  "silver-surfer": {
+   "cls": "S",
+   "wr": 0.475,
+   "pilota": false
+  },
+  "galactus": {
+   "cls": "S+",
+   "wr": 0.848,
+   "pilota": true
+  },
+  "adam-warlock": {
+   "cls": "S",
+   "wr": 0.65,
+   "pilota": false
+  },
+  "star-lord": {
+   "cls": "D",
+   "wr": 0.435,
+   "pilota": false
+  },
+  "gamora": {
+   "cls": "B",
+   "wr": 0.358,
+   "pilota": false
+  },
+  "rocket-raccoon": {
+   "cls": "D",
+   "wr": 0.371,
+   "pilota": false
+  },
+  "groot": {
+   "cls": "B",
+   "wr": 0.417,
+   "pilota": false
+  },
+  "drax": {
+   "cls": "B",
+   "wr": 0.556,
+   "pilota": false
+  },
+  "nebula": {
+   "cls": "C",
+   "wr": 0.383,
+   "pilota": false
+  },
+  "mantis": {
+   "cls": "B",
+   "wr": 0.36,
+   "pilota": false
+  },
+  "shang-chi": {
+   "cls": "C",
+   "wr": 0.283,
+   "pilota": false
+  },
+  "moon-knight": {
+   "cls": "C",
+   "wr": 0.402,
+   "pilota": false
+  },
+  "ghost-rider": {
+   "cls": "S",
+   "wr": 0.508,
+   "pilota": false
+  },
+  "namor": {
+   "cls": "A",
+   "wr": 0.447,
+   "pilota": false
+  },
+  "sentry": {
+   "cls": "S",
+   "wr": 0.558,
+   "pilota": false
+  },
+  "zarathos": {
+   "cls": "S+",
+   "wr": 0.581,
+   "pilota": false
+  },
+  "nova-richard-rider": {
+   "cls": "S",
+   "wr": 0.5,
+   "pilota": false
+  },
+  "beta-ray-bill": {
+   "cls": "S",
+   "wr": 0.461,
+   "pilota": false
+  },
+  "black-bolt": {
+   "cls": "A",
+   "wr": 0.442,
+   "pilota": false
+  },
+  "ronan-the-accuser": {
+   "cls": "A",
+   "wr": 0.511,
+   "pilota": false
+  },
+  "annihilus": {
+   "cls": "A",
+   "wr": 0.592,
+   "pilota": false
+  },
+  "gladiator-kallark": {
+   "cls": "S",
+   "wr": 0.553,
+   "pilota": false
+  },
+  "hyperion": {
+   "cls": "S",
+   "wr": 0.633,
+   "pilota": false
+  },
+  "odin": {
+   "cls": "S+",
+   "wr": 0.671,
+   "pilota": false
+  },
+  "doctor-voodoo": {
+   "cls": "A",
+   "wr": 0.583,
+   "pilota": false
+  },
+  "dormammu": {
+   "cls": "S+",
+   "wr": 0.635,
+   "pilota": false
+  },
+  "baron-mordo": {
+   "cls": "A",
+   "wr": 0.417,
+   "pilota": false
+  },
+  "mephisto": {
+   "cls": "S+",
+   "wr": 0.483,
+   "pilota": false
+  },
+  "enchantress": {
+   "cls": "A",
+   "wr": 0.408,
+   "pilota": false
+  },
+  "kang-the-conqueror": {
+   "cls": "A",
+   "wr": 0.447,
+   "pilota": false
+  },
+  "red-skull": {
+   "cls": "D",
+   "wr": 0.367,
+   "pilota": false
+  },
+  "surtur": {
+   "cls": "S",
+   "wr": 0.632,
+   "pilota": false
+  },
+  "abomination": {
+   "cls": "A",
+   "wr": 0.633,
+   "pilota": false
+  },
+  "gorr-the-god-butcher": {
+   "cls": "S",
+   "wr": 0.475,
+   "pilota": false
+  },
+  "ikaris": {
+   "cls": "A",
+   "wr": 0.367,
+   "pilota": false
+  }
+ },
+ "classi": {
+  "D": {
+   "n": 9,
+   "media": 0.361,
+   "min": 0.317,
+   "max": 0.435
+  },
+  "C": {
+   "n": 14,
+   "media": 0.416,
+   "min": 0.283,
+   "max": 0.717
+  },
+  "B": {
+   "n": 34,
+   "media": 0.47,
+   "min": 0.275,
+   "max": 0.713
+  },
+  "A": {
+   "n": 36,
+   "media": 0.509,
+   "min": 0.342,
+   "max": 0.858
+  },
+  "S": {
+   "n": 18,
+   "media": 0.589,
+   "min": 0.461,
+   "max": 0.784
+  },
+  "S+": {
+   "n": 9,
+   "media": 0.652,
+   "min": 0.483,
+   "max": 0.848
+  }
+ },
+ "scenari": {},
+ "squadre": {
+  "partite": 3000,
+  "latoA": 0.425,
+  "latoB": 0.43,
+  "pareggi": 0.145,
+  "roundMediPerPartita": 17.5,
+  "conSinergia": 0.593,
+  "senzaSinergia": 0.497,
+  "nConSinergia": 209,
+  "top": [
+   "hulk 0.738",
+   "doctor-strange 0.709",
+   "thanos 0.682",
+   "captain-america 0.670",
+   "spider-man-peter-parker 0.657",
+   "knull 0.617",
+   "thor 0.612",
+   "hela 0.612"
+  ],
+  "bottom": [
+   "cable 0.411",
+   "black-widow 0.398",
+   "nebula 0.396",
+   "agent-venom 0.393",
+   "professor-x 0.390",
+   "gorr-the-god-butcher 0.388",
+   "rocket-raccoon 0.386",
+   "legion 0.382"
+  ]
+ },
+ "cpu": {
+  "agente_vs_recluta": 0.77,
+  "stratega_vs_agente": 0.577
+ },
+ "tempi": {
+  "duelli1c1": 7140,
+  "msPerDuello": 4.51,
+  "roundMedi": 4.93,
+  "pick_recluta_ms": 0,
+  "pick_agente_ms": 0.3,
+  "pick_stratega_ms": 0.35,
+  "autoCompleteEquilibrio_ms": 654,
+  "autoComplete": [
+   "doctor-strange",
+   "domino",
+   "thor"
+  ]
+ },
+ "outlier": [
+  "hulk 0.858",
+  "doctor-strange 0.784",
+  "phoenix 0.758",
+  "thanos 0.775",
+  "galactus 0.848"
+ ],
+ "attenzione": [
+  "spider-man-peter-parker 0.713",
+  "captain-america 0.717",
+  "deadpool 0.508",
+  "galactus 0.848",
+  "silver-surfer 0.475",
+  "odin 0.671",
+  "phoenix 0.758",
+  "dormammu 0.635",
+  "mephisto 0.483",
+  "sentry 0.558",
+  "legion 0.492",
+  "surtur 0.632"
+ ],
+ "mosseQuasiMaiScelte": 49,
+ "mosseQuasiMaiScelteEsempi": [
+  "hulk:incassa 2.7%",
+  "black-widow:c 3.4%",
+  "vision:d 3.5%",
+  "ant-man:c 3.1%",
+  "wasp:s 3.4%",
+  "falcon:c 3.0%",
+  "daredevil:c 3.4%",
+  "captain-britain:c 2.1%",
+  "jean-grey:s 2.2%",
+  "magneto:attrae 3.8%",
+  "magneto:polarita 3.6%",
+  "professor-x:s 3.6%",
+  "rogue:c 2.6%",
+  "cable:d 3.6%",
+  "apocalypse:d 3.8%",
+  "phoenix:d 3.3%",
+  "beast:c 2.2%",
+  "emma-frost:s 3.8%",
+  "jubilee:c 3.2%",
+  "magik:s 3.0%",
+  "legion:s 3.7%",
+  "spider-man-peter-parker:salto 0.6%",
+  "carnage:c 3.6%",
+  "green-goblin:s 3.3%",
+  "mysterio:c 1.7%",
+  "anti-venom:s 1.1%",
+  "kraven-the-hunter:s 3.6%",
+  "thanos:gemma 3.3%",
+  "loki:s 0.4%",
+  "doctor-doom:piano 2.9%"
+ ],
+ "usoMosse": {
+  "a": 0.454,
+  "c": 0.112,
+  "d": 0.148,
+  "s": 0.122,
+  "u": 0.165
+ }
+}

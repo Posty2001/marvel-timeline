@@ -79,7 +79,6 @@ function recommend(sel, n, recs, max) {
 }
 
 /* ---- composizione automatica ---- */
-function combos(arr, k) { if (k === 0) return [[]]; if (arr.length < k) return []; const [h, ...t] = arr; return combos(t, k - 1).map((c) => [h].concat(c)).concat(combos(t, k)); }
 const STRATS = { potenza: 'Potenza', equilibrio: 'Equilibrio', sinergie: 'Sinergie' };
 function scoreTeam(team, strat) {
   const sum = team.reduce((a, i) => a + strength(i), 0), ns = synOf(team).length, rc = rolesCovered(team).length, wc = weaknessCover(team);
@@ -87,11 +86,16 @@ function scoreTeam(team, strat) {
   if (strat === 'sinergie') return ns * 3 + sum * 0.4;
   return rc * 0.9 + (wc.total ? wc.covered / wc.total : 1) * 0.6 + sum * 0.7 + ns * 0.25; /* equilibrio */
 }
+/* G1.13: enumerazione senza allocazioni (fino a 120 combattenti: ~270k combinazioni di 3) con potatura per budget; punteggio identico a scoreTeam. */
 function autoComplete(sel, n, recs, strat) {
   strat = STRATS[strat] ? strat : 'equilibrio'; const need = n - sel.length; if (need <= 0) return { ids: sel.slice(), strat, note: 'Squadra già completa.', added: [] };
-  const used = sel.reduce((a, i) => a + cost(recs[i]), 0), pool = Object.keys(recs).filter((i) => sel.indexOf(i) < 0).sort();
+  const used = sel.reduce((a, i) => a + cost(recs[i]), 0), pool = Object.keys(recs).filter((i) => sel.indexOf(i) < 0).sort(), cs = pool.map((i) => cost(recs[i]));
   let best = null, bs = -1e9;
-  combos(pool, need).forEach((c) => { const tot = used + c.reduce((a, i) => a + cost(recs[i]), 0); if (tot > BUDGET) return; const team = sel.concat(c), s = scoreTeam(team, strat) - tot * 1e-6; if (s > bs + 1e-12) { bs = s; best = c; } });
+  const test = (idx) => { const tot = used + idx.reduce((a, k) => a + cs[k], 0); if (tot > BUDGET) return; const c = idx.map((k) => pool[k]), s = scoreTeam(sel.concat(c), strat) - tot * 1e-6; if (s > bs + 1e-12) { bs = s; best = c; } };
+  const P = pool.length;
+  if (need === 1) { for (let a = 0; a < P; a++) test([a]); }
+  else if (need === 2) { for (let a = 0; a < P; a++) { if (used + cs[a] > BUDGET) continue; for (let b = a + 1; b < P; b++) { if (used + cs[a] + cs[b] > BUDGET) continue; test([a, b]); } } }
+  else { for (let a = 0; a < P; a++) { if (used + cs[a] > BUDGET) continue; for (let b = a + 1; b < P; b++) { if (used + cs[a] + cs[b] > BUDGET) continue; for (let c = b + 1; c < P; c++) { if (used + cs[a] + cs[b] + cs[c] > BUDGET) continue; test([a, b, c]); } } } }
   if (!best) return { ids: sel.slice(), strat, note: 'Nessuna squadra completabile con il budget rimasto.', added: [] };
   const team = sel.concat(best); let note = '';
   if (strat === 'sinergie' && !synOf(team).length) note = 'Con le scelte attuali nessuna sinergia è possibile: ho scelto i più forti.';

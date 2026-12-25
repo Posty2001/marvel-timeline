@@ -23,6 +23,7 @@ const icon = (k) => { const s = sv('svg', { viewBox: '0 0 24 24', class: 'i', 'a
 const sKey = (m) => (m.ult ? 'U' : m.sty);
 const fnm = (id) => (REC[id] ? REC[id].name.replace(/ \(.*\)$/, '') : id);
 const f1 = (n) => String(n).replace('.', ',');
+const SCNN = (k) => (C.SCN[k] ? C.SCN[k].n : '');
 /* ---- sfondi di scenario (SVG originali, solo transform/opacity) ---- */
 function backdrop(scn) {
   const w = $('div', 'bd'); const s = sv('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' }, w); const d = sv('defs', {}, s);
@@ -289,6 +290,51 @@ async function newDuel(first) {
   say('Duello: ' + fnm(a.id) + ' contro ' + fnm(b.id));
 }
 function endMatch() {
+  if (!window.TvaFinale) return endMatchLegacy();
+  S.screen = 'end'; const a = clear(app()); const FN = window.TvaFinale; const A = FN.analyze(S.M, S.log, fnm); const sc = $('div', 'scr fin f' + A.result); a.append(topbar('Fine partita')); a.append(sc);
+  S.fin = A; const cls = (c) => 'k' + String(c || 'D').replace('+', 'p');
+  /* 1) esito: tre presentazioni diverse */
+  const H = $('header', 'fh');
+  const T = { win: ['Vittoria', 'La tua squadra resta in piedi.'], lose: ['Sconfitta', 'La CPU chiude la partita.'], draw: ['Pareggio', 'Nessuno ha prevalso.'] }[A.result];
+  H.append($('small', 'k', SCNN(A.scn)), $('h2', null, T[0]), $('p', null, T[1] + ' ' + A.duelsWon[0] + '–' + A.duelsWon[1] + ' nei duelli.'));
+  if (A.result === 'win' && !RM) { const cf = $('div', 'fconf'); cf.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 18; i++) { const x = $('i'); x.style.setProperty('--x', (i * 5.6 + (i % 3) * 2) + '%'); x.style.setProperty('--d', (i % 6) * 0.18 + 's'); cf.append(x); } H.append(cf); }
+  sc.append(H);
+  /* 2) protagonista (MVP) */
+  const mv = A.mvp; if (mv) {
+    const P1 = $('section', 'fmvp ' + cls(mv.cls)); const im = $('img'); im.alt = ''; im.src = portUrl(mv.id); im.addEventListener('error', () => { im.remove(); P1.classList.add('noimg'); });
+    const tx = $('div', 'mt'); tx.append($('small', 'k', mv.s === 0 ? 'Il tuo MVP' : 'MVP della CPU'), $('h3', null, mv.name), $('p', 'fmc', 'Classe ' + mv.cls + ' · punteggio ' + f1(mv.score)));
+    const why = $('ul', 'mw'); mv.why.forEach((w) => why.append($('li', null, w.n + ' ' + w.label + ' (+' + f1(Math.round(w.pts * 10) / 10) + ')'))); tx.append(why);
+    const fm = $('details', 'fm'); fm.append($('summary', null, 'Come si calcola l’MVP')); const fl = $('p', null, 'Punteggio = ' + A.formula.map((x) => (x.w === 1 ? '' : f1(x.w) + '× ') + x.label).join(' + ') + '. A parità vince chi ha giocato per primo nella lista.'); fm.append(fl); tx.append(fm);
+    P1.append(im, tx); sc.append(P1);
+  }
+  /* 3) confronto squadre */
+  const CM = $('section', 'cmp'); CM.append($('h3', null, 'Le due squadre'));
+  const rows = [['Danni inflitti', 'dealt'], ['Danni subiti', 'taken'], ['PV curati', 'heal'], ['K.O.', 'kos'], ['Suprema', 'ult'], ['Passive', 'passives'], ['Contromosse', 'counters']];
+  rows.forEach(([lab, k]) => { const x = A.team[0][k], y = A.team[1][k], m = Math.max(1, x, y); const r = $('div', 'cr'); const bl = $('div', 'bl'); const bi = $('i'); bi.style.width = (x / m * 100) + '%'; bl.append(bi); const br = $('div', 'br'); const bj = $('i'); bj.style.width = (y / m * 100) + '%'; br.append(bj); r.append($('b', null, String(x)), bl, $('span', null, lab), br, $('b', null, String(y))); r.setAttribute('role', 'img'); r.setAttribute('aria-label', lab + ': tu ' + x + ', CPU ' + y); CM.append(r); });
+  const lg0 = $('div', 'cl'); lg0.append($('em', null, 'Tu'), $('em', null, 'CPU')); CM.append(lg0); sc.append(CM);
+  /* 4) i sei combattenti */
+  const SX = $('section', 'six'); SX.append($('h3', null, 'I sei combattenti'));
+  const grid = $('div', 'sg'); A.fighters.forEach((f) => {
+    const c = $('article', 'sf ' + cls(f.cls) + (f.s === 1 ? ' ffoe' : '') + (f.out ? ' fko' : '') + (mv && mv.id === f.id && mv.s === f.s ? ' fmv' : '')); const im = $('img'); im.alt = ''; im.src = portUrl(f.id); im.loading = 'lazy'; im.addEventListener('error', () => im.remove());
+    const hd = $('div', 'sh2'); hd.append($('b', null, f.name), $('small', null, (f.s === 0 ? 'Tu' : 'CPU') + ' · ' + f.cls + (f.out ? ' · K.O.' : ' · ' + f.pvPct + '% PV')));
+    const st = $('dl', 'ss'); [['Danni', f.dealt], ['Subiti', f.taken], ['Cure', f.heal], ['K.O.', f.kos], ['Passive', f.passives], ['Contro.', f.counters], ['Suprema', f.ult]].forEach(([k, v]) => { const d = $('div'); d.append($('dt', null, k), $('dd', null, String(v))); st.append(d); });
+    c.append(im, hd, st); grid.append(c);
+  }); SX.append(grid); sc.append(SX);
+  /* 5) momenti decisivi (solo dal registro reale) */
+  if (A.moments.length) { const MS = $('section', 'mom'); MS.append($('h3', null, 'Momenti decisivi')); const ol = $('ol'); A.moments.forEach((m) => { const li = $('li', m.s === 0 ? 'me' : 'ffoe'); li.append($('small', null, 'Round ' + m.rn), $('span', null, m.text)); ol.append(li); }); MS.append(ol); sc.append(MS); }
+  /* 6) analisi breve */
+  const AN = $('section', 'ana'); AN.append($('h3', null, 'Analisi della partita')); A.analysis.forEach((t) => AN.append($('p', null, t))); sc.append(AN);
+  /* 7) azioni */
+  const cta = $('div', 'cta fcta'); const rr = $('button', 'btn pri', 'Rivincita'); rr.type = 'button'; rr.addEventListener('click', startMatch);
+  const mm = $('button', 'btn sec', 'Cambia squadra'); mm.type = 'button'; mm.addEventListener('click', () => { S.sel = []; renderRecruit(); });
+  const bk = $('button', 'btn sec', 'Modalità'); bk.type = 'button'; bk.addEventListener('click', renderMenu); cta.append(rr, mm, bk); sc.append(cta);
+  /* 8) approfondimenti secondari */
+  const dp = $('details', 'deep'); dp.append($('summary', null, 'Tabella dettagliata e registro')); const tb = $('div', 'ftb'); const h = $('div', 'h'); ['Combattente', 'Danni', 'Subiti', 'Passive', 'Contro.'].forEach((x) => h.append($('span', null, x))); tb.append(h);
+  A.fighters.forEach((f) => { const d = $('div'); d.append($('b', null, (f.s === 0 ? '' : '[CPU] ') + f.name)); [f.dealt, f.taken, f.passives, f.counters].forEach((x) => d.append($('span', null, String(x)))); tb.append(d); }); dp.append(tb);
+  const lgb = $('button', 'btn sec', 'Apri il registro dei round'); lgb.type = 'button'; lgb.addEventListener('click', logSheet); dp.append(lgb); sc.append(dp);
+  say(T[0] + '. ' + (mv ? 'MVP ' + mv.name + '.' : ''));
+}
+function endMatchLegacy() {
   const a = clear(app()); const won = S.M.winner === 0; const sc = $('div', 'scr'); a.append(topbar('Fine partita')); a.append(sc); const e = $('div', 'end ' + (won ? 'w' : 'l')); e.append($('h2', null, S.M.winner < 0 ? 'Pareggio' : won ? 'Vittoria' : 'Sconfitta'));
   let best = null; S.M.teams[0].ids.forEach((i) => { const s = S.stats[0][i]; if (!best || s.dealt > best.s.dealt) best = { i, s }; }); if (best) e.append($('p', null, 'Miglior combattente: ' + fnm(best.i) + ' (' + Math.round(best.s.dealt) + ' danni)'));
   const tb = $('div', 'tb'); const h = $('div', 'h'); ['Combattente', 'Danni', 'Subiti', 'Passive', 'Contromosse'].forEach((x) => h.append($('span', null, x))); tb.append(h); [0, 1].forEach((s) => S.M.teams[s].ids.forEach((i) => { const t = S.stats[s][i], d = $('div'); d.append($('b', null, (s === 0 ? '' : '[CPU] ') + fnm(i))); [Math.round(t.dealt), Math.round(t.taken), t.pas, t.cnt].forEach((x) => d.append($('span', null, String(x)))); tb.append(d); })); e.append(tb);
@@ -310,7 +356,7 @@ function logSheet() {
 }
 /* ---- avvio ---- */
 async function boot() {
-  try { const r = await fetch('roster12.json'); const j = await r.json(); j.forEach((x) => { REC[x.id] = x; }); IDS = j.map((x) => x.id); } catch (e) { clear(app()).append($('p', 'str', 'Impossibile caricare i combattenti.')); return; }
+  try { const r = await fetch(window.TVA_ROSTER || 'roster12.json'); const j = await r.json(); j.forEach((x) => { REC[x.id] = x; }); IDS = j.map((x) => x.id); } catch (e) { clear(app()).append($('p', 'str', 'Impossibile caricare i combattenti.')); return; }
   if (TP && TP.ready) { try { await Promise.race([TP.ready, new Promise((r) => setTimeout(r, 1500))]); } catch (e) { /* manichini */ } }
   renderMenu();
 }

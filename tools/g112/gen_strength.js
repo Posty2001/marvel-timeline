@@ -1,3 +1,4 @@
+process.env.TVA_PILOT_ONLY = '1';
 /* G1.12.1 — genera arcade/draft/tattico/g112/strength12.js: forza 1c1 di ciascun pilota (vittorie % nei duelli round-robin, livello Agente, 4 scenari, entrambi i lati).
  * Uso: node tools/g112/gen_strength.js [--check]. --check confronta con il file esistente (guardia di coerenza se i kit cambiano). Deterministico. */
 const fs = require('fs'), path = require('path');

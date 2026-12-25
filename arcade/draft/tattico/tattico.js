@@ -171,6 +171,7 @@ function renderHub(msg) {
     mcard('draft', 'Draft tattico', 'Recluta a turni con la CPU da un mercato di 8 offerte, poi combatti.', '6 scelte a serpente · offerte in scadenza', () => enter('draft'), 'pri'),
     mcard('coppa', 'Coppa Battleworld', 'Tre incontri di fila in tre scenari: si prosegue solo vincendo.', S.db.cup ? 'In corso: incontro ' + (S.db.cup.n + 1) + ' di 3' : 'Coppe vinte ' + st.champ + ' su ' + st.cups, () => enter('coppa')),
     mcard('sim', 'Simulatore', 'Due squadre una contro l’altra, giocate dalla CPU. Nessun salvataggio.', 'Solo analisi · nessun XP', () => enter('sim')),
+    (() => { const a = $('a', 'mcard cl'); a.href = 'g113.html'; a.dataset.m = 'arena42'; a.append($('b', null, 'Arena 4.2 · 120 combattenti'), $('span', null, 'Nuovo sistema di combattimento: 4 mosse, Suprema e passiva per ogni combattente, schermata finale con MVP. In collaudo.'), $('em', null, 'Partita singola · nessun salvataggio')); return a; })(),
     (() => { const a = $('a', 'mcard cl'); a.href = '../index.html'; a.dataset.m = 'classica'; a.append($('b', null, 'Modalità classiche'), $('span', null, 'Draft Classica e Tattico precedente (G1.2), con salvataggi e Carriera propri.'), $('em', null, 'Apre le versioni storiche')); return a; })());
   w.append(g);
   const row = $('div', 'chips'); const sb = $('button', 'chip', 'Statistiche e storico'); sb.type = 'button'; sb.onclick = statsSheet; row.append(sb, portChip());
