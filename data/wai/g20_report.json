@@ -1,44 +1,47 @@
 {
- "casi": 767,
+ "casi": 786,
  "doc": 649,
  "cur": 44,
- "storici": 74,
- "storici_esclusi": [
-  "spider-man-peter-parker",
-  "spider-gwen",
-  "drax",
-  "elektra",
-  "morbius",
-  "kitty-pryde"
- ],
+ "storici": 80,
+ "storici_esclusi": [],
  "candidati_db": 699,
  "scarti": {
-  "indizi puliti insufficienti": 332
+  "indizi puliti insufficienti": 326,
+  "supplemento: storico gia presente (stessa identita)": 15
  },
  "famiglie": 50,
  "famiglie_multiverso": 13,
  "incarnazioni_multiverso": 40,
  "per_difficolta": {
-  "1": 97,
-  "4": 436,
-  "3": 139,
-  "2": 95
+  "1": 172,
+  "4": 173,
+  "3": 220,
+  "2": 221
  },
  "per_tema": {
-  "guardiani": 7,
-  "avengers": 25,
-  "villain": 135,
-  "mutanti": 82,
-  "simbionti": 4,
-  "cosmiche": 10,
-  "spiderverse": 6
+  "cosmiche": 15,
+  "guardiani": 16,
+  "avengers": 27,
+  "villain": 136,
+  "mutanti": 83,
+  "simbionti": 11,
+  "spiderverse": 13
  },
- "nomi": 2064,
+ "nomi": 2070,
  "soglie_notorieta": [
-  9,
   5,
-  3
+  1,
+  0
  ],
- "bytes": 974339,
- "sha256": "2f7164ce29157f4423882fb90ab24e701f559eee4e2cd990e47a45a9f976f33e"
+ "primo_indizio": {
+  "storia": 163,
+  "origine": 163,
+  "affiliazione": 163,
+  "apparizioni": 149,
+  "poteri": 148
+ },
+ "editoriali_g21": 13,
+ "con_identikit": 80,
+ "bytes": 1021065,
+ "sha256": "d31335a4196bea89f73be5170825c4ed14af43d44da8a4eb9209ee1ff5c88af4"
 }

@@ -42,8 +42,14 @@
     var id = W.canon(ix, p.answerId);
     return ix.by[id] ? id : (ix.by[p.answerId] ? p.answerId : null);
   }
+  /* G2.1: memoria breve dei personaggi già visti nella sessione del browser (sessionStorage, fuori da backup e sincronizzazione) */
+  function recent() { try { var v = JSON.parse(root.sessionStorage.getItem('tva-who-v2-recent') || '[]'); return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string'; }).slice(-60) : []; } catch (e) { return []; } }
+  function saveRecent(a) { try { root.sessionStorage.setItem('tva-who-v2-recent', JSON.stringify((a || []).slice(-60))); } catch (e) { /* nulla */ } }
+  /* tutorial: solo preferenza di interfaccia, mai nelle statistiche né nei record */
+  function tutorialDone() { return get('tva-who-v2-tut') !== null; }
+  function setTutorial(v) { return put('tva-who-v2-tut', v === 'skip' ? 'skip' : 'done'); }
   function lastError() { return err; }
 
   root.TvaWaiStore = { today: today, stats: stats, saveStats: saveStats, loadRun: loadRun, saveRun: saveRun, clearRun: clearRun, hasRun: hasRun,
-    dailyRecord: dailyRecord, writeDaily: writeDaily, legacyDailyAnswer: legacyDailyAnswer, lastError: lastError, KEYS: { stats: K_STATS, run: K_RUN } };
+    dailyRecord: dailyRecord, writeDaily: writeDaily, legacyDailyAnswer: legacyDailyAnswer, lastError: lastError, recent: recent, saveRecent: saveRecent, tutorialDone: tutorialDone, setTutorial: setTutorial, KEYS: { stats: K_STATS, run: K_RUN } };
 })(typeof self !== 'undefined' ? self : this);

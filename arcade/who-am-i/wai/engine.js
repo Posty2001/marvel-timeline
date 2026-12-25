@@ -5,7 +5,7 @@
   'use strict';
 
   var RULES = {
-    version: 2, MAX: 1000, FLOOR: 100, CLUE_COST: 100, WRONG_COST: 80, PARTIAL_COST: 40, CLUES_MAX: 6,
+    version: 2, MAX: 1000, FLOOR: 100, CLUE_COST: 100, IK_COST: 100, RECENT_MAX: 60, FAM_WINDOW: 6, WRONG_COST: 80, PARTIAL_COST: 40, CLUES_MAX: 6,
     DIFF: {
       recluta: { label: 'Recluta', tries: 7, pool: [1, 2] },
       agente: { label: 'Agente', tries: 6, pool: [1, 2, 3] },
@@ -145,10 +145,29 @@
   function pickCase(ix, run) {
     var f = { mode: run.mode, levels: levelsFor(run), theme: run.mode === 'tematiche' ? run.theme : null };
     var pool = poolFor(ix, f);
-    var left = pool.filter(function (id) { return run.played.indexOf(id) < 0; });
-    if (!left.length) left = pool;
+    var left = freshPool(ix, run, pool);
     if (!left.length) return null;
     return left[Math.floor(rng(run.seed, run.n) * left.length)];
+  }
+  /* G2.1: nessun personaggio ripetuto nella stessa sessione né ravvicinato tra sessioni.
+     Tre gradini di rilassamento: (1) identità canonica e famiglia recente nuove, (2) solo identità nuova, (3) intero insieme. */
+  function keyOf(ix, id) { return canon(ix, id); }
+  function freshPool(ix, run, pool) {
+    if (run.mode === 'multiverso') {
+      var l0 = pool.filter(function (id) { return run.played.indexOf(id) < 0; });
+      return l0.length ? l0 : pool;
+    }
+    var seen = {}, fams = {};
+    run.played.forEach(function (id) { seen[keyOf(ix, id)] = 1; });
+    (run.rc || []).forEach(function (k) { seen[k] = 1; });
+    run.played.slice(-RULES.FAM_WINDOW).forEach(function (id) { var f = famOf(ix, id); if (f) fams[f] = 1; });
+    var t1 = pool.filter(function (id) { var f = famOf(ix, id); return !seen[keyOf(ix, id)] && !(f && fams[f]); });
+    if (t1.length) return t1;
+    var t2 = pool.filter(function (id) { return !seen[keyOf(ix, id)]; });
+    if (t2.length) return t2;
+    var played = {}; run.played.forEach(function (id) { played[keyOf(ix, id)] = 1; });
+    var t3 = pool.filter(function (id) { return !played[keyOf(ix, id)]; });
+    return t3.length ? t3 : pool;
   }
   function levelsFor(run) {
     if (run.mode === 'sopravvivenza') {
@@ -170,8 +189,9 @@
     var n0 = run.mode === 'tempo' ? RULES.TIMED.startClues : 1;
     var tries = run.mode === 'tempo' ? RULES.TIMED.tries : run.mode === 'sopravvivenza' ? RULES.SURV.tries : (RULES.DIFF[run.diff] || RULES.DIFF.agente).tries;
     var cl = cluesOf(ix, run.mode, id);
-    run.cur = { id: id, k: Math.min(n0, cl.length), tries: tries, hist: [], wrong: 0, partial: 0, clar: 0, done: null };
+    run.cur = { id: id, k: Math.min(n0, cl.length), tries: tries, hist: [], wrong: 0, partial: 0, clar: 0, ik: 0, done: null };
     run.played.push(id);
+    if (run.mode !== 'multiverso') { run.rc = (run.rc || []).concat([keyOf(ix, id)]).slice(-RULES.RECENT_MAX); }
     return true;
   }
   function newRun(ix, o) {
@@ -182,6 +202,7 @@
       n: 0, date: o.date || null, score: 0, solved: 0, failed: 0, streak: 0, bestStreak: 0, lives: o.mode === 'sopravvivenza' ? RULES.SURV.lives : 0,
       tleft: o.mode === 'tempo' ? RULES.TIMED.total : 0, played: [], log: [], over: false, cur: null
     };
+    if (Array.isArray(o.recent)) run.rc = o.recent.filter(function (x) { return typeof x === 'string'; }).slice(-RULES.RECENT_MAX);
     if (o.mode === 'tematiche' && !RULES.THEMES[run.theme]) return null;
     var forced = o.mode === 'giornaliera' ? ((o.forced && ix.by[o.forced]) ? o.forced : dailyCase(ix, o.date)) : null;
     if (o.mode === 'giornaliera' && !forced) return null;
@@ -190,7 +211,7 @@
   function caseView(ix, run) {
     var c = run.cur; if (!c) return null;
     var cl = cluesOf(ix, run.mode, c.id);
-    return { id: c.id, shown: cl.slice(0, c.k), total: cl.length, canReveal: !c.done && c.k < cl.length && !run.over, tries: c.tries, hist: c.hist, done: c.done };
+    return { id: c.id, ik: ikOf(ix, run), ikUsed: !!c.ik, shown: cl.slice(0, c.k), total: cl.length, canReveal: !c.done && c.k < cl.length && !run.over, tries: c.tries, hist: c.hist, done: c.done };
   }
   function revealClue(ix, run) {
     var c = run.cur; if (!c || c.done || run.over) return { ok: false };
@@ -200,9 +221,21 @@
     if (run.mode === 'tempo') run.tleft = Math.max(0, run.tleft - RULES.TIMED.extra);
     return { ok: true, clue: cl[c.k - 1], timeOver: run.mode === 'tempo' && run.tleft <= 0 && (endRun(run, 'tempo'), true) };
   }
+  /* Identikit facoltativo: disponibile solo se il caso ha un'immagine utilizzabile (campo `ik`, mai nel multiverso). */
+  function ikOf(ix, run) {
+    var c = run.cur; if (!c || run.mode === 'multiverso') return null;
+    var cs = ix.by[c.id]; return cs && cs.ik ? cs.ik : null;
+  }
+  function revealIdentikit(ix, run) {
+    var c = run.cur; if (!c || c.done || run.over || !ikOf(ix, run)) return { ok: false };
+    if (c.ik) return { ok: true, already: true, ik: ikOf(ix, run) };
+    c.ik = 1;
+    if (run.mode === 'tempo') run.tleft = Math.max(0, run.tleft - RULES.TIMED.extra);
+    return { ok: true, ik: ikOf(ix, run), timeOver: run.mode === 'tempo' && run.tleft <= 0 && (endRun(run, 'tempo'), true) };
+  }
   function casePoints(c, won) {
     if (!won) return 0;
-    var p = RULES.MAX - RULES.CLUE_COST * Math.max(0, c.k - 1) - RULES.WRONG_COST * c.wrong - RULES.PARTIAL_COST * c.partial;
+    var p = RULES.MAX - RULES.CLUE_COST * Math.max(0, c.k - 1) - RULES.WRONG_COST * c.wrong - RULES.PARTIAL_COST * c.partial - (c.ik ? RULES.IK_COST : 0);
     return Math.max(RULES.FLOOR, p);
   }
   function endRun(run, why) { run.over = true; run.why = why; if (run.cur && !run.cur.done) run.cur.done = { won: false, points: 0, why: why }; }
@@ -210,7 +243,7 @@
     var c = run.cur, pts = casePoints(c, won);
     c.done = { won: won, points: pts, why: why || (won ? 'ok' : 'tentativi') };
     run.score += pts;
-    run.log.push({ id: c.id, won: won, points: pts, clues: c.k, wrong: c.wrong, partial: c.partial });
+    run.log.push({ id: c.id, won: won, points: pts, clues: c.k, wrong: c.wrong, partial: c.partial, ik: c.ik ? 1 : 0 });
     if (won) { run.solved++; run.streak++; if (run.streak > run.bestStreak) run.bestStreak = run.streak; }
     else { run.failed++; run.streak = 0; }
     if (run.mode === 'tempo') {
@@ -289,7 +322,8 @@
       var cl = cluesOf(ix, run.mode, c.id);
       if (!cl.length) return false;
       if (!int(c.k, 1, cl.length) || !int(c.tries, 0, 7) || !Array.isArray(c.hist) || c.hist.length > 7) return false;
-      if (!int(c.wrong, 0, 7) || !int(c.partial, 0, 7) || !int(c.clar, 0, 1)) return false;
+      if (!int(c.wrong, 0, 7) || !int(c.partial, 0, 7) || !int(c.clar, 0, 1) || (c.ik !== undefined && !int(c.ik, 0, 1))) return false;
+      if (run.rc !== undefined && (!Array.isArray(run.rc) || run.rc.length > RULES.RECENT_MAX || run.rc.some(function (x) { return typeof x !== 'string'; }))) return false;
       if (c.hist.some(function (h) { return !h || typeof h.g !== 'string' || ['wrong', 'partial', 'win'].indexOf(h.k) < 0; })) return false;
       if (run.mode !== 'multiverso' && !ix.by[c.id]) return false;
       if (run.mode === 'multiverso' && !(ix.data.mvc && ix.data.mvc[c.id])) return false;
@@ -351,7 +385,7 @@
 
   var api = {
     RULES: RULES, norm: norm, hash: hash, rng: rng, makeIndex: makeIndex, canon: canon, sameIdentity: sameIdentity, sameFamily: sameFamily,
-    resolve: resolve, compare: compare, poolFor: poolFor, dailyCase: dailyCase, newRun: newRun, caseView: caseView, revealClue: revealClue,
+    resolve: resolve, compare: compare, poolFor: poolFor, dailyCase: dailyCase, newRun: newRun, caseView: caseView, revealClue: revealClue, revealIdentikit: revealIdentikit, ikOf: ikOf,
     guess: guess, tick: tick, next: next, summary: summary, validateRun: validateRun, casePoints: casePoints, cluesOf: cluesOf,
     emptyStats: emptyStats, applyResult: applyResult, applyDaily: applyDaily, validateStats: validateStats, levelsFor: levelsFor
   };

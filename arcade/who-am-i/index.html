@@ -14,11 +14,14 @@
 </div></section>
 <section id="game" hidden>
 <div class="fasc" id="cluep"><div id="gbar" class="bar" aria-live="off"></div><ol id="clues" class="clues" aria-live="polite"></ol>
-<div class="row mt10"><button id="more" type="button">Rivela un altro indizio</button><button id="leave" type="button" class="ghost" hidden>Esci</button></div></div>
-<div class="panel" id="answerp"><label class="fl" for="guess">La tua risposta</label><div class="arow"><input id="guess" type="text" placeholder="Nome del personaggio" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="sug" aria-autocomplete="list"><button id="ask" class="pri" type="button">Verifica</button><ul id="sug" class="sug" role="listbox" hidden></ul></div>
-<p id="tries" class="note"></p><div id="amb" class="amb" hidden></div><p id="msg" class="msg" role="status" aria-live="polite"></p><ul id="hist" class="hist"></ul></div>
+<figure id="ikf" class="ikf" hidden><img id="ikimg" alt="Identikit astratto: solo un suggerimento visivo, non un ritratto" width="160" height="160"><figcaption>Identikit astratto: un suggerimento visivo, non il ritratto del personaggio.</figcaption></figure>
+<div class="row mt10"><button id="leave" type="button" class="ghost" hidden>Esci</button><button id="tutb" type="button" class="ghost">Come si gioca</button></div></div>
+<ul id="hist" class="hist"></ul>
+<div class="panel" id="answerp"><div class="acts2"><button id="more" type="button">Rivela un altro indizio</button><button id="ikb" type="button" hidden>Identikit</button></div><label class="fl" for="guess">La tua risposta</label><div class="arow"><input id="guess" type="text" placeholder="Nome del personaggio" autocomplete="off" autocapitalize="words" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="sug" aria-autocomplete="list"><button id="ask" class="pri" type="button">Verifica</button><ul id="sug" class="sug" role="listbox" hidden></ul></div>
+<p id="tries" class="note"></p><div id="amb" class="amb" hidden></div><p id="msg" class="msg" role="status" aria-live="polite"></p></div>
 <div id="reveal" class="reveal" hidden></div></section>
 <section id="final" class="panel" hidden></section>
 </main>
+<div id="tut" class="tut" role="dialog" aria-modal="false" aria-labelledby="tut-t" hidden><div class="tutbox"><p class="tutk" id="tut-n"></p><p class="tutt" id="tut-t"></p><p id="tut-x"></p><div class="acts"><button id="tut-skip" class="ghost" type="button">Salta</button><button id="tut-next" class="pri" type="button">Avanti</button></div></div></div>
 <div id="tva-dlg" role="alertdialog" aria-modal="true" aria-labelledby="tva-dlg-t"><div class="box"><p id="tva-dlg-t"></p><div class="acts"><button id="tva-dlg-no" class="ghost" type="button">Annulla</button><button id="tva-dlg-ok" class="pri" type="button">Conferma</button></div></div></div>
 <script src="wai/engine.js"></script><script src="wai/store.js"></script><script src="wai/ui.js"></script></body></html>

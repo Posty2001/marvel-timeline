@@ -1,0 +1,146 @@
+{
+ "schema": "wai-editoriale/1",
+ "nota": "G2.1: indizi EDITORIALI (dichiarati come tali, verifica primaria in sospeso) per personaggi molto riconoscibili che nell'Atlante non hanno campi strutturati. Ogni voce e' ancorata a un'identita' esistente; gli indizi documentati (interpreti, relazioni verificate, continuita') sono aggiunti dal generatore. Nessun nome o alias compare negli indizi (filtro anti-rivelazione).",
+ "voci": [
+  {"i":"id-miles-morales-earth-616","t":["spiderverse"],"nt":14,"ed":{
+   "origine":"Ragazzo di Brooklyn, figlio di un poliziotto e di un'infermiera, con radici afroamericane e portoricane.",
+   "gruppo":"Frequenta una scuola d'élite a cui è stato ammesso per sorteggio.",
+   "poteri":"Può mimetizzarsi con l'ambiente e scaricare energia bioelettrica con il tocco.",
+   "storia":"Prende il posto di un eroe più anziano dopo la sua morte nella realtà in cui vive."}},
+  {"i":"id-spider-man-noir-earth-616","t":["spiderverse"],"nt":10,"ed":{
+   "origine":"Vive nella New York degli anni Trenta, durante la Grande Depressione.",
+   "gruppo":"Lavora nell'ombra come detective, in una versione cupa e in bianco e nero della città.",
+   "poteri":"Combatte con un abito scuro, una maschera da aviatore e metodi da investigatore.",
+   "storia":"Nel suo mondo dominano gangster e un boss mascherato da goblin."}},
+  {"i":"id-spider-man-2099-earth-616","t":["spiderverse"],"nt":11,"ed":{
+   "origine":"Viene dal futuro: la sua storia è ambientata nell'anno 2099.",
+   "gruppo":"Lavora per una potente corporazione, l'Alchemax, finché non si ribella.",
+   "poteri":"Ha artigli retrattili, zanne e una vista potenziata.",
+   "storia":"Un esperimento di ingegneria genetica finito male gli ha dato i poteri."}},
+  {"i":"id-spider-punk","t":["spiderverse"],"nt":9,"ed":{
+   "origine":"Proviene da una Terra in cui un regime autoritario governa gli Stati Uniti.",
+   "gruppo":"È un musicista e un ribelle politico.",
+   "poteri":"Usa la sua chitarra come strumento di lotta oltre che di musica.",
+   "storia":"Guida la resistenza contro un governo oppressivo nella sua realtà."}},
+  {"i":"id-jessica-drew-earth-616","t":["spiderverse","avengers"],"nt":11,"ed":{
+   "origine":"Ha ottenuto i poteri grazie a un siero che l'ha salvata da un avvelenamento da uranio.",
+   "gruppo":"È stata agente dell'Hydra, poi dello S.H.I.E.L.D. e infine una Vendicatrice.",
+   "poteri":"Proietta scariche bioelettriche e usa feromoni per influenzare le persone.",
+   "storia":"Ha dovuto fingere di servire l'Hydra mentre tradiva l'organizzazione."}},
+  {"i":"id-spider-girl","t":["spiderverse"],"nt":8,"ed":{
+   "origine":"Vive in un futuro alternativo ed è figlia di due eroi molto noti.",
+   "gruppo":"È una studentessa che nasconde la sua identità alla famiglia.",
+   "poteri":"Ha riflessi, forza e senso del pericolo ereditati dal padre.",
+   "storia":"I genitori hanno lasciato la vita da eroi per proteggerla, ma lei sceglie di seguirne le orme."}},
+  {"i":"id-cindy-moon","t":["spiderverse"],"nt":9,"ed":{
+   "origine":"Ragazza di origini coreano-americane morsa dallo stesso insetto di un celebre eroe.",
+   "gruppo":"Dopo anni di isolamento, lavora come giornalista e vigilante.",
+   "poteri":"Produce filamenti dai polsi ed è dotata di un senso del pericolo molto sviluppato.",
+   "storia":"È rimasta chiusa in un bunker per anni prima di tornare al mondo."}},
+  {"i":"id-kaine-earth-616","t":["spiderverse"],"nt":8,"ed":{
+   "origine":"È un clone imperfetto di un eroe, nato in laboratorio.",
+   "gruppo":"Agisce come giustiziere mascherato, da solo e spesso fuori dalla legge.",
+   "poteri":"Ha forza e riflessi potenziati, ma le sue cellule si deteriorano.",
+   "storia":"Fu creato da uno scienziato soprannominato Sciacallo."}},
+  {"i":"id-ben-reilly-earth-616","t":["spiderverse"],"nt":10,"ed":{
+   "origine":"È un clone creato in laboratorio, convinto per anni di essere l'originale.",
+   "gruppo":"Ha agito per un periodo con il nome in codice «Scarlet Spider».",
+   "poteri":"Condivide gli stessi poteri dell'eroe da cui è stato copiato.",
+   "storia":"Dopo anni di vagabondaggio torna a New York scoprendo la verità sulla sua origine."}},
+  {"i":"id-venom-earth-616","t":["simbionti","villain"],"nt":16,"ed":{
+   "origine":"È un alieno parassita che si lega a un ospite umano.",
+   "gruppo":"I suoi ospiti più noti sono stati un giornalista e un mercenario.",
+   "poteri":"Dà forza e agilità sovrumane, aderisce alle pareti e cambia forma.",
+   "storia":"Il suo legame più celebre nasce dal rancore verso un eroe che aveva smascherato un cronista."}},
+  {"i":"id-eddie-brock-earth-616","t":["simbionti"],"nt":13,"ed":{
+   "origine":"Giornalista caduto in disgrazia dopo aver pubblicato una notizia sbagliata.",
+   "gruppo":"Si lega a un alieno nero e diventa un antieroe protettore dei più deboli.",
+   "poteri":"Grazie al legame ottiene forza e agilità sovrumane.",
+   "storia":"Il suo odio per un eroe lo ha spinto a diventare nemico e poi alleato di quest'ultimo."}},
+  {"i":"id-carnage-earth-616","t":["simbionti","villain"],"nt":13,"ed":{
+   "origine":"Simbionte rosso, nato da un altro simbionte.",
+   "gruppo":"Il suo ospite più noto è un serial killer evaso da un istituto psichiatrico.",
+   "poteri":"Può trasformare le braccia in armi da taglio e generare tentacoli.",
+   "storia":"Nasce durante la detenzione del suo ospite e vive solo per seminare il caos."}},
+  {"i":"id-cletus-kasady-earth-616","t":["simbionti","villain"],"nt":10,"ed":{
+   "origine":"Serial killer con una lunga storia di omicidi, rinchiuso in un istituto psichiatrico.",
+   "gruppo":"In prigione ha condiviso la cella con un giornalista.",
+   "poteri":"Il legame con un alieno rosso gli dà forza, rigenerazione e armi organiche.",
+   "storia":"Il suo compagno di cella lo ha messo in contatto con la creatura che lo trasforma."}},
+  {"i":"id-toxin","t":["simbionti"],"nt":7,"ed":{
+   "origine":"Simbionte di terza generazione, discendente di un mostro rosso.",
+   "gruppo":"Il suo ospite è un poliziotto di New York.",
+   "poteri":"È più forte e più veloce dei suoi predecessori.",
+   "storia":"Combatte per proteggere la gente comune, contrariamente a chi gli ha dato origine."}},
+  {"i":"id-knull-earth-616","t":["simbionti","cosmiche","villain"],"nt":9,"ed":{
+   "origine":"È una divinità del vuoto e il creatore dei simbionti.",
+   "gruppo":"Regna sull'oscurità che precede le stelle e comanda un esercito di mostri.",
+   "poteri":"Impugna una spada nera dai poteri necrotici.",
+   "storia":"Ha liberato la sua furia sull'universo dopo essere stato imprigionato per eoni."}},
+  {"i":"id-star-lord-earth-616","t":["guardiani"],"nt":14,"ed":{
+   "origine":"Terrestre rapito da bambino e cresciuto tra mercenari spaziali.",
+   "gruppo":"Guida una squadra di eroi sgangherati in missioni cosmiche.",
+   "poteri":"Si affida a pistole, a un casco multifunzione e a un'astuzia fuori dal comune.",
+   "storia":"Porta con sé una vecchia cassetta musicale come ricordo della madre."}},
+  {"i":"id-gamora-earth-616","t":["guardiani","cosmiche"],"nt":13,"ed":{
+   "origine":"Ultima superstite della sua razza, allevata da un tiranno cosmico.",
+   "gruppo":"È definita la donna più pericolosa della galassia.",
+   "poteri":"È un'assassina addestrata, dotata di forza e velocità superiori.",
+   "storia":"Ha voltato le spalle al suo padre adottivo e si è unita a una squadra di eroi."}},
+  {"i":"id-rocket-raccoon-earth-616","t":["guardiani"],"nt":14,"ed":{
+   "origine":"Animale geneticamente modificato e potenziato da esperimenti.",
+   "gruppo":"È l'esperto di armi e di meccanica della squadra.",
+   "poteri":"È un abile ingegnere, pilota e tiratore.",
+   "storia":"Ha un carattere irascibile e odia essere chiamato con il nome del suo animale."}},
+  {"i":"id-groot-earth-616","t":["guardiani"],"nt":15,"ed":{
+   "origine":"Creatura vegetale proveniente da un altro pianeta.",
+   "gruppo":"È il compagno inseparabile di un amico dalla pelliccia.",
+   "poteri":"Allunga le braccia e rigenera il proprio corpo dai rami.",
+   "storia":"Si esprime sempre con le stesse tre parole."}},
+  {"i":"id-nebula-earth-616","t":["guardiani","villain"],"nt":10,"ed":{
+   "origine":"Allevata da un tiranno cosmico insieme a una sorella adottiva con cui è in rivalità.",
+   "gruppo":"Ha numerose parti del corpo sostituite da impianti cibernetici.",
+   "poteri":"Combatte con armi, protesi potenziate e abilità marziali.",
+   "storia":"Prima alleata del padre adottivo, poi sua nemica."}},
+  {"i":"id-adam-warlock-earth-616","t":["guardiani","cosmiche"],"nt":9,"ed":{
+   "origine":"Essere artificiale creato in laboratorio per diventare l'uomo perfetto.",
+   "gruppo":"È legato a una delle gemme più potenti dell'universo.",
+   "poteri":"Manipola energia cosmica e può contare su una gemma magica.",
+   "storia":"È il rivale storico di un tiranno cosmico che vuole la sua gemma."}},
+  {"i":"id-cosmo-the-spacedog","t":["guardiani"],"nt":6,"ed":{
+   "origine":"Cane sovietico mandato nello spazio, trasformato in un essere senziente.",
+   "gruppo":"È il capo della sicurezza di una stazione cosmica.",
+   "poteri":"Possiede telepatia e telecinesi.",
+   "storia":"Nacque come cane astronauta di un programma spaziale sovietico."}},
+  {"i":"id-galactus-earth-616","t":["cosmiche","villain"],"nt":14,"ed":{
+   "origine":"Nacque in un universo precedente al nostro.",
+   "gruppo":"Si nutre dell'energia vitale di interi pianeti.",
+   "poteri":"Percepisce la vita su scala cosmica ed è praticamente invincibile.",
+   "storia":"Il suo araldo più noto viaggia su una tavola cosmica."}},
+  {"i":"id-silver-surfer-earth-616","t":["cosmiche"],"nt":13,"ed":{
+   "origine":"Era un astronomo di un pianeta pacifico, trasformato per salvare la sua gente.",
+   "gruppo":"È l'ex araldo di un divoratore di mondi.",
+   "poteri":"Assorbe e proietta energia cosmica e viaggia su una tavola argentea.",
+   "storia":"Fu bandito sulla Terra come punizione per essersi ribellato al suo padrone."}},
+  {"i":"id-thanos-earth-616","t":["cosmiche","villain"],"nt":16,"ed":{
+   "origine":"Nato su una luna di Saturno, appartiene a una razza di giganti viola.",
+   "gruppo":"È devoto alla personificazione della morte.",
+   "poteri":"Ha forza e intelligenza superiori e cerca le gemme più potenti dell'universo.",
+   "storia":"Vuole dimezzare la vita nel cosmo per riportare l'equilibrio."}},
+  {"i":"id-uatu-earth-616","t":["cosmiche"],"nt":9,"ed":{
+   "origine":"Appartiene a una razza antichissima di osservatori.",
+   "gruppo":"Vive in una base sulla Luna e osserva la Terra.",
+   "poteri":"Vede passato, presente e futuro di ogni mondo.",
+   "storia":"Ha giurato di non intervenire mai negli eventi che osserva."}},
+  {"i":"id-mysterio-earth-616","t":["villain"],"nt":11,"ed":{
+   "origine":"Ex tecnico di effetti speciali del cinema, deluso dal mondo dello spettacolo.",
+   "gruppo":"È un nemico storico di un eroe di New York.",
+   "poteri":"Crea illusioni olografiche e usa gas allucinogeni da un casco a bolla.",
+   "storia":"Finge di essere un eroe per ingannare il pubblico."}},
+  {"i":"id-ultron-earth-616","t":["villain"],"nt":12,"ed":{
+   "origine":"Intelligenza artificiale creata per proteggere, che si ribella ai creatori.",
+   "gruppo":"Costruisce eserciti di robot per eliminare l'umanità.",
+   "poteri":"Si ricostruisce in nuovi corpi sempre più resistenti.",
+   "storia":"Ha concluso che per salvare il mondo bisogna eliminare chi lo abita."}}
+ ]
+}

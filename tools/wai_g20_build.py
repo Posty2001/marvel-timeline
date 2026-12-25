@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""G2.0 Who Am I? Evolution — generatore dei casi dai dati documentati dell'Atlante.
+"""G2.0/G2.1 Who Am I? — generatore dei casi dai dati documentati dell'Atlante.
 
 Uso:  python3 tools/wai_g20_build.py --scrivi | --verifica
 Scrive arcade/who-am-i/wai/data/casi.json (+ report in data/wai/g20_report.json).
@@ -11,6 +11,10 @@ Regole (specifica G2.0):
   * nessun testo inventato: solo etichette italiane fisse + valori citati dalla fonte;
   * 80 storiche mantengono gli stessi ID (record Daily compatibili); i loro indizi editoriali
     restano dichiarati come tali.
+G2.1 (rifinitura): sei storici ripristinati con indizi documentati; supplemento editoriale DICHIARATO
+(`data/wai/editoriale_g21.json`) per i temi poveri; temi da evidenze documentate (hub, specie, affiliazioni);
+difficolta' a quantili della notorieta' (22/28/28/22); primo indizio variabile per categoria (origine, affiliazione,
+poteri, storia, apparizioni; la continuita' non e' piu' il primo indizio); identikit solo dove esiste l'asset.
 Deterministico: stesso input -> stesso output.
 """
 import glob
@@ -25,6 +29,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'arcade/who-am-i/wai/data/casi.json'
 REP = ROOT / 'data/wai/g20_report.json'
+EDIT = ROOT / 'data/wai/editoriale_g21.json'
+# storici G2.0 esclusi: ancoraggio a identita' documentate (nessuna immagine/variante di altre continuita')
+LEG_ATL = {'spider-gwen': 'id-gwen-stacy-spider-woman', 'morbius': 'id-michael-morbius', 'kitty-pryde': 'id-kitty-pryde-earth-616', 'elektra': 'id-elektra-earth-616'}
+CONT_B = 6.5   # la continuita' e' un indizio tardivo, mai il primo
+CAT = {'identita': 'origine', 'profilo': 'origine', 'occupazione': 'affiliazione', 'luoghi': 'affiliazione', 'gruppi': 'affiliazione',
+       'poteri': 'poteri', 'vicende': 'storia', 'fumetti': 'storia', 'descrizione': 'storia', 'editoriale': 'storia', 'opere': 'apparizioni'}
 
 STOP = set('the of and for with from a an il lo la le i gli di da del della dei delle in su per con man woman boy girl lady mister miss mrs dr doctor captain king queen lord prince princess black white red green blue super ms mr agent sir'.split())
 
@@ -131,7 +141,9 @@ def build(MV=False):
     for i, v in IDX.items():
         NAME[i] = v['n']
     for i, r in R.items():
-        NAME[i] = r.get('it') or r['n']
+        nm_ = r.get('it') or r['n']
+        if nm_ != i or i not in NAME:      # G2.1: mai sovrascrivere il nome leggibile con un id grezzo (difetto G2.0: «org-x-men»)
+            NAME[i] = nm_
 
     REL_PHRASE = {
         'rivalita': 'Ha una rivalità documentata con {x}.',
@@ -156,15 +168,15 @@ def build(MV=False):
         full = [x for x in [name] + list(aliases) + list(realnames) if len(norm(x)) >= 5]
         label = cont_label or UNI0.get(uni, '')
         if label and source_kind != 'leg':
-            atoms = list(atoms) + [(7 if MV else 0, 'continuita', 'Appartiene alla continuità «' + label + '».', 'Atlante · continuità')]
+            atoms = list(atoms) + [(7 if MV else CONT_B, 'continuita', 'Appartiene alla continuità «' + label + '».', 'Atlante · continuità')]
         buckets = defaultdict(list)
         for (b, k, text, src) in atoms:
             if not text or (not MV and leaks(text, idt, full)):
                 continue
             buckets[b].append((k, text, src))
-        info = [b for b in buckets if b not in (0, 7)]
+        info = [b for b in buckets if b not in (0, 7, CONT_B)]
         need_info, need_tot = (2, 3) if MV else (4, 5)
-        if len(info) < need_info or len(buckets) < need_tot - (0 if (0 in buckets or 7 in buckets) else 0):
+        if len(info) < need_info or len(buckets) < need_tot:
             scartate['indizi puliti insufficienti' + (' (multiverso)' if MV else '')] += 1
             return None
         clues = []
@@ -260,7 +272,7 @@ def build(MV=False):
         for tipo, other, outgoing in VREL.get(iid, [])[:6]:
             ph = REL_PHRASE.get(tipo if tipo != 'famiglia_genitore' else ('famiglia_genitore_da' if outgoing else 'famiglia_genitore_a'))
             on = NAME.get(other)
-            if ph and on:
+            if ph and on and not re.match(r'^(org|id|hub|hubf|uni|var|op|cos)-', on):
                 rels.append(ph.format(x='«' + re.sub(r'\s*\(Earth-[^)]*\)', '', on) + '»'))
         for t in rels:
             atoms.append((6, 'relazioni', t, 'Relazione verificata dall\'Atlante'))
@@ -331,7 +343,7 @@ def build(MV=False):
         for tipo, other, outgoing in VREL.get(iid, [])[:6]:
             ph = REL_PHRASE.get(tipo if tipo != 'famiglia_genitore' else ('famiglia_genitore_da' if outgoing else 'famiglia_genitore_a'))
             on = NAME.get(other)
-            if ph and on:
+            if ph and on and not re.match(r'^(org|id|hub|hubf|uni|var|op|cos)-', on):
                 atoms.append((6, 'relazioni', ph.format(x='«' + re.sub(r'\s*\(Earth-[^)]*\)', '', on) + '»'), "Relazione verificata dall'Atlante"))
         attrs = {'g': '', 'sp': [], 'gr': [], 'po': []}
         c = make_case(iid, name, parts_name, [], uni, uni_name, atoms, attrs, 'cur', iid, [], notor=len(ap) * 2 + len(VREL.get(iid, [])))
@@ -340,10 +352,41 @@ def build(MV=False):
             cases[iid] = c
             n_cur += 1
 
+    def sh_atoms(aid, idt, full):
+        """G2.1: atomi documentati dalla scheda curata dell'Atlante (sezioni italiane), scartando quelli che rivelano il nome."""
+        d = SH.get(aid)
+        if not d:
+            return []
+        rows = {(s_, r_['l']): r_['t'] for s_, rr_ in (d.get('sec') or {}).items() for r_ in rr_}
+
+        def txt(key):
+            t = rows.get(key)
+            return ''.join(x if isinstance(x, str) else (x[2] if len(x) > 2 else '') for x in t) if t else ''
+        out = []
+        pw = first_sentence(txt(('poteri', 'Poteri')))
+        if pw and not leaks(pw, idt, full):
+            out.append((4.5, 'poteri', pw, 'Atlante · poteri e capacità'))
+        cm = first_sentence(txt(('storia', 'Nei fumetti')))
+        if cm and not leaks(cm, idt, full):
+            out.append((3.5, 'fumetti', cm, 'Atlante · storia nei fumetti'))
+        ap = d.get('app') or []
+        if ap:
+            titles = [a[1] for a in ap if not leaks(a[1], idt, full)]
+            if titles:
+                out.append((5, 'opere', 'Compare in %d %s della guida, tra cui: %s.' % (len(ap), 'opera' if len(ap) == 1 else 'opere', quote(titles[:3])), 'Atlante · apparizioni'))
+            else:
+                out.append((5, 'opere', 'Compare in %d %s della guida (N°%s).' % (len(ap), 'opera' if len(ap) == 1 else 'opere', ' e N°'.join(a[0] for a in ap[:3])), 'Atlante · apparizioni'))
+        cor = rows.get(('relazioni', 'Correlati'))
+        if cor:
+            names_ = [x[2] for x in cor if isinstance(x, list) and len(x) > 2 and not leaks(x[2], idt, full)]
+            if names_:
+                out.append((5.5, 'relazioni', 'Tra i personaggi collegati dall’Atlante: ' + quote(names_[:3]) + '.', 'Atlante · personaggi correlati'))
+        return out
+
     # ------------------------------------------------------------ 80 storiche (ID invariati)
     leg_out = {}
     for L in legacy:
-        a_id = (PM.get(L['id']) or {}).get('atlante_id')
+        a_id = LEG_ATL.get(L['id']) or (PM.get(L['id']) or {}).get('atlante_id')
         rec = R.get(a_id) or {}
         name = L['name']
         aliases = list(L.get('aliases') or [])
@@ -351,14 +394,23 @@ def build(MV=False):
         atoms = []
         for k, cl in enumerate(L['clues']):
             atoms.append((2 + k * 2 if k < 3 else 6, 'editoriale', cl, 'Indizio editoriale della guida (verifica primaria in sospeso)'))
-        # attributi editoriali di profilo
-        atoms.append((1, 'profilo', 'Profilo: ' + L['alignment'] + '; origine: ' + quote(cut(L.get('origin') or [], 2)) + '.', 'Scheda editoriale della guida'))
+        # attributi editoriali di profilo (G2.1: voce per voce, scartando quelle che rivelerebbero il nome)
+        idt_l = ident_tokens([name] + aliases + real)
+        full_l = [x for x in [name] + aliases + real if len(norm(x)) >= 5]
+        org_ok = [o for o in cut(L.get('origin') or [], 3) if not leaks(o, idt_l, full_l)][:2]
+        prof = 'Profilo: ' + L['alignment'] + '.' + (' Origine: ' + quote(org_ok) + '.' if org_ok else '')
+        atoms.append((1, 'profilo', prof, 'Scheda editoriale della guida'))
         if L.get('teams'):
             atoms.append((3, 'gruppi', 'Gruppi associati: ' + quote(cut(L['teams'], 2)) + '.', 'Scheda editoriale della guida'))
+        for at_ in sh_atoms(a_id, idt_l, full_l):
+            atoms.append(at_)
+        ipl = cut((R.get(a_id) or {}).get('ip') or [], 3)
+        if ipl:
+            atoms.append((6, 'interpreti', 'Interpretato sullo schermo da ' + ' e '.join(ipl) + '.', 'Atlante · interpreti documentati'))
         for tipo, other, outgoing in VREL.get(a_id, [])[:6]:
             ph = REL_PHRASE.get(tipo if tipo != 'famiglia_genitore' else ('famiglia_genitore_da' if outgoing else 'famiglia_genitore_a'))
             on = NAME.get(other)
-            if ph and on:
+            if ph and on and not re.match(r'^(org|id|hub|hubf|uni|var|op|cos)-', on):
                 atoms.append((5, 'relazioni', ph.format(x='«' + re.sub(r'\s*\(Earth-[^)]*\)', '', on) + '»'), "Relazione verificata dall'Atlante"))
         attrs = {'g': '', 'sp': [norm(x) for x in (L.get('origin') or [])][:3], 'gr': [norm(x) for x in (L.get('teams') or [])][:3],
                  'po': [norm(x) for x in (L.get('powers') or [])][:4], 'al': L.get('alignment', '')}
@@ -367,6 +419,37 @@ def build(MV=False):
         if c:
             c['c'] = 'Marvel Comics (profilo editoriale)'
             leg_out[L['id']] = c
+    # ------------------------------------------------------------ G2.1: supplemento editoriale dichiarato (temi poveri)
+    leg_atl_ids = {(LEG_ATL.get(L_['id']) or (PM.get(L_['id']) or {}).get('atlante_id')) for L_ in legacy} - {None, ''}
+    if not MV and EDIT.exists():
+        ED_CAT = {'origine': (1, 'identita'), 'gruppo': (2, 'luoghi'), 'poteri': (4, 'poteri'), 'storia': (3, 'vicende')}
+        for e in load_json(EDIT)['voci']:
+            iid = e['i']
+            if iid in cases or iid not in R:
+                scartate['supplemento: gia presente o inesistente'] += 1
+                continue
+            if iid in leg_atl_ids:
+                scartate['supplemento: storico gia presente (stessa identita)'] += 1
+                continue
+            r = R[iid]
+            name = re.sub(r'\s*\(.*?\)\s*$', '', r.get('it') or r['n']).strip()
+            aliases = list(r.get('al') or []) + [re.sub(r'\s*\(.*?\)\s*$', '', r['n']).strip()]
+            atoms = [(ED_CAT[k][0], ED_CAT[k][1], t, 'Indizio editoriale G2.1 (verifica primaria in sospeso)') for k, t in e['ed'].items()]
+            ip = cut(r.get('ip') or [], 3)
+            if ip:
+                atoms.append((6, 'interpreti', 'Interpretato sullo schermo da ' + ' e '.join(ip) + '.', 'Atlante · interpreti documentati'))
+            for tipo, other, outgoing in VREL.get(iid, [])[:4]:
+                ph = REL_PHRASE.get(tipo if tipo != 'famiglia_genitore' else ('famiglia_genitore_da' if outgoing else 'famiglia_genitore_a'))
+                on = NAME.get(other)
+                if ph and on and not re.match(r'^(org|id|hub|hubf|uni|var|op|cos)-', on):
+                    atoms.append((5, 'relazioni', ph.format(x='«' + re.sub(r'\s*\(Earth-[^)]*\)', '', on) + '»'), "Relazione verificata dall'Atlante"))
+            attrs = {'g': '', 'sp': [], 'gr': [], 'po': []}
+            c = make_case(iid, name, aliases, [], r.get('u') or '', '', atoms, attrs, 'ed', iid, e.get('t', []), notor=e.get('nt', 8))
+            if c:
+                c['ed'] = 1
+                cases[iid] = c
+            else:
+                scartate['supplemento: indizi puliti insufficienti'] += 1
     return cases, leg_out, n_cand, n_cur, scartate, R, IDX, NAME, VREL, AT
 
 
@@ -453,17 +536,21 @@ def finalize():
     mvc = {m: mvcases[m]['cl'] for f in mvfam.values() for m in f['m']}
     # --- difficoltà: notorietà documentata (apparizioni in narrativa/fumetti, interpreti, relazioni verificate)
     #     d1 >= 9 · d2 >= 5 · d3 >= 3 · d4 altrimenti (soglie fisse, riportate nel report)
-    q1, q2, q3 = 9, 5, 3
-    for c in pool.values():
-        n = c['nt']
-        c['d'] = 1 if n >= q1 else 2 if n >= q2 else 3 if n >= q3 else 4
-        if c['k'] == 'leg':
+    #     G2.1: quantili 22/28/28/22 sull'ordine di notorieta' (parita' risolte da un hash stabile dell'id)
+    order = sorted(pool.values(), key=lambda c: (-c['nt'], hashlib.md5(c['i'].encode()).hexdigest()))
+    N_ = len(order)
+    cut1, cut2, cut3 = int(N_ * .22), int(N_ * .50), int(N_ * .78)
+    q1 = q2 = q3 = None
+    for k_, c in enumerate(order):
+        c['d'] = 1 if k_ < cut1 else 2 if k_ < cut2 else 3 if k_ < cut3 else 4
+        if c['k'] in ('leg', 'ed'):
             c['d'] = min(c['d'], 2)
+    q1, q2, q3 = order[cut1 - 1]['nt'], order[cut2 - 1]['nt'], order[cut3 - 1]['nt']
     # --- temi su regole documentate
     for c in pool.values():
         tg = set(c['t'])
         nm = norm(c['n'] + ' ' + ' '.join(c['al']))
-        if re.search(r'\bspider\b|ragno|\bgwen\b|miles morales|\bvenom\b', nm) or (c.get('fam') or '').startswith('hub-peter'):
+        if re.search(r'\bspider\b|ragno|\bgwen\b|miles morales', nm) or (c.get('fam') or '').startswith('hub-peter'):
             tg.add('spiderverse')
         if c['k'] == 'leg':
             at = c['at']
@@ -481,7 +568,42 @@ def finalize():
                 tg.add('simbionti')
             if any(x in nm for x in ('galactus', 'silver surfer', 'thanos', 'adam warlock', 'knull', 'sentry')):
                 pass
+        # G2.1: evidenze documentate aggiuntive (hub dell'Atlante, nomi, appartenenze verificate)
+        fid = (c.get('fam') or '') + ' ' + (fam.get(c.get('fam') or '', {}).get('n') or '')
+        nmn = norm(c['n'] + ' ' + ' '.join(c['al']))
+        if re.search(r'spider|peter parker|gwen|miles|noir|2099|scarlet', norm(fid)) and 'simbion' not in norm(fid):
+            tg.add('spiderverse')
+        if re.search(r'\b(star lord|gamora|rocket raccoon|groot|drax|nebula|mantis|yondu|kraglin|cosmo|adam warlock)\b', nmn):
+            tg.add('guardiani')
+        if re.search(r'\b(galactus|silver surfer|thanos|knull|adam warlock|celestials?|eternity|watcher|uatu|living tribunal|beyonder|in betweener|master order|lord chaos)\b', nmn):
+            tg.add('cosmiche')
+        if c['k'] != 'leg' and 'cosmiche' in tg and re.search(r'earth \d|banner|beck', nmn + ' ' + norm(c['i'])):
+            tg.discard('cosmiche')
+        if re.search(r'simbion|eddie brock|cletus', norm(fid)) or re.search(r'\b(venom|carnage|toxin|knull|scream|riot|lasher|phage|agony|hybrid|mania|scorn)\b', nmn):
+            tg.add('simbionti')
+        if any(re.search(r'guardians of the galaxy|guardiani della galassia', norm(NAME.get(o, ''))) for _, o, _ in VREL.get(c['dz'] or c['i'], VREL.get(c['i'], []))):
+            tg.add('guardiani')
         c['t'] = sorted(tg)
+    # --- G2.1: primo indizio variabile (categoria meno usata tra quelle disponibili; la continuita' mai per prima)
+    used = Counter()
+    for c in sorted(pool.values(), key=lambda c: c['i']):
+        cats = {}
+        for k_, cl in enumerate(c['cl']):
+            cat = CAT.get(cl['k'])
+            if cat and cat not in cats:
+                cats[cat] = k_
+        if not cats:
+            c['f1'] = c['cl'][0]['k']
+            continue
+        best = sorted(cats, key=lambda x: (used[x], hashlib.md5((c['i'] + x).encode()).hexdigest()))[0]
+        used[best] += 1
+        k_ = cats[best]
+        c['cl'] = [c['cl'][k_]] + c['cl'][:k_] + c['cl'][k_ + 1:]
+        c['f1'] = best
+    # --- identikit: solo dove esiste l'asset astratto originale (storici); per gli altri decide l'interfaccia (ritratto privato)
+    for c in pool.values():
+        if c['k'] == 'leg' and (ROOT / 'arcade/assets/who_am_i_identikit' / (c['i'] + '.svg')).exists():
+            c['ik'] = c['i']
     # --- nomi accettabili (tutte le identità note, incluse quelle fuori pool)
     names = {}
     for iid, v in IDX.items():
@@ -504,7 +626,7 @@ def finalize():
     # legami legacy storica -> atlante (per dossier e "stesso personaggio")
     leg_link = {}
     for c in leg.values():
-        a_id = (PM.get(c['i']) or {}).get('atlante_id')
+        a_id = LEG_ATL.get(c['i']) or (PM.get(c['i']) or {}).get('atlante_id')
         if a_id:
             leg_link[c['i']] = a_id
     # --- compattazione output
@@ -527,7 +649,8 @@ def finalize():
         'storici': sum(1 for c in cl_sorted if c['k'] == 'leg'), 'storici_esclusi': [l['id'] for l in legacy if l['id'] not in leg],
         'candidati_db': n_cand, 'scarti': dict(scartate), 'famiglie': len(fam), 'famiglie_multiverso': len(mvfam), 'incarnazioni_multiverso': len(mvc),
         'per_difficolta': dict(Counter(c['d'] for c in cl_sorted)), 'per_tema': dict(Counter(t for c in cl_sorted for t in c['t'])),
-        'nomi': len(names), 'soglie_notorieta': [q1, q2, q3],
+        'nomi': len(names), 'soglie_notorieta': [q1, q2, q3], 'primo_indizio': dict(used),
+        'editoriali_g21': sum(1 for c in cl_sorted if c.get('ed')), 'con_identikit': sum(1 for c in cl_sorted if c.get('ik')),
     }
     return out, rep
 
@@ -543,9 +666,13 @@ def verifica(out):
         full = [x for x in [c['n']] + c['al'] if len(norm(x)) >= 5]
         if len(c['cl']) < 5:
             errs.append('meno di 5 indizi ' + c['i'])
-        bs = [x['b'] for x in c['cl']]
-        if bs != sorted(bs):
-            errs.append('bucket non ordinati ' + c['i'])
+        if c['cl'][0]['k'] not in CAT and not c.get('f1'):
+            errs.append('primo indizio non valido ' + c['i'])
+        if len({x['x'] for x in c['cl']}) != len(c['cl']):
+            errs.append('indizi duplicati ' + c['i'])
+        for cl in c['cl']:
+            if re.search(r'«(org|id|hub|hubf|uni|var|op|cos|char)-', cl['x']):
+                errs.append('id grezzo in un indizio ' + c['i'])
         for cl in c['cl']:
             if leaks(cl['x'], idt, full):
                 errs.append('rivela il nome: %s -> %s' % (c['i'], cl['x'][:60]))

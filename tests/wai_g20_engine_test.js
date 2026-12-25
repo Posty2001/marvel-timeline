@@ -7,7 +7,7 @@ let ok=0,fail=0;
 function t(n,f){try{f();ok++;}catch(e){fail++;console.log('FAIL',n,e.message);}}
 const R=W.RULES;
 t('norm',()=>assert.strictEqual(W.norm('  Éowyn—Black  Panther! '),'eowyn black panther'));
-t('indice',()=>assert(Object.keys(ix.by).length===767&&Object.keys(ix.labels).length>2000));
+t('indice',()=>assert(Object.keys(ix.by).length===786&&Object.keys(ix.labels).length>2000));
 t('etichette uniche',()=>{const s={};Object.values(ix.labels).forEach(l=>{assert(!s[l],'dup '+l);s[l]=1;});});
 t('resolve id',()=>{const c=data.casi[0];const r=W.resolve(ix,c.n);assert(r.kind==='id'||r.kind==='ambiguo');});
 t('resolve vuoto/nessuno',()=>{assert.strictEqual(W.resolve(ix,'  ').kind,'vuoto');assert.strictEqual(W.resolve(ix,'zzqqxx nessuno').kind,'nessuno');});

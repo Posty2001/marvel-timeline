@@ -14,6 +14,7 @@ def openp(b, vp, msgs, seed=None):
     pg = ctx.new_page()
     pg.on('console', lambda m: msgs.append(m.text[:160]) if ('Content Security' in m.text or 'Refused' in m.text) else None)
     pg.on('pageerror', lambda e: msgs.append('pageerror ' + str(e)[:200]))
+    pg.add_init_script("try{if(!localStorage.getItem('tva-who-v2-tut'))localStorage.setItem('tva-who-v2-tut','\"skip\"')}catch(e){}")
     if seed: pg.add_init_script(seed)
     pg.goto(URL); pg.wait_for_selector('#new', state='visible', timeout=9000)
     return ctx, pg

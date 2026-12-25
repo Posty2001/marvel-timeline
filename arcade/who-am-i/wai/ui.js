@@ -56,6 +56,7 @@
     });
     return PORT.p;
   }
+  function hasDossier(c) { return c.k !== 'leg' || !!(c.dz || (ST.ix.data.ll && ST.ix.data.ll[c.i])); }
   function atlasId(c) { return c.dz || (ST.ix.data.ll && ST.ix.data.ll[c.i]) || c.i; }
 
   /* ------------------------------------------------------------ avvio e dati */
@@ -124,14 +125,15 @@
     var saved = S.hasRun(m);
     (saved ? ask('Esiste una partita salvata in questa modalità. Iniziarne una nuova la sostituisce.', 'Sostituisci') : Promise.resolve(true)).then(function (ok) {
       if (!ok) return;
-      var o = { mode: m, diff: ST.diff, theme: ST.theme, date: S.today() };
+      var o = { mode: m, diff: ST.diff, theme: ST.theme, date: S.today(), recent: S.recent() };
       if (m === 'giornaliera') { var lg = S.legacyDailyAnswer(ST.ix); if (lg) o.forced = lg; }
       var run = W.newRun(ST.ix, o);
       if (!run) { say('Nessun fascicolo disponibile per questa selezione.'); return; }
-      S.saveRun(run); begin(run);
+      S.saveRun(run); S.saveRecent(run.rc); begin(run);
     });
   }
   function begin(run) {
+    if (!$('tut').hidden) tutClose('skip');
     ST.run = run; ST.pick = null; ST.last = root.performance.now();
     $('setup').hidden = true; $('game').hidden = false; $('final').hidden = true; say('');
     draw(); startTimer();
@@ -158,6 +160,11 @@
     ST.fresh = false;
     var cost = run.mode === 'tempo' ? '−5 secondi' : '−100 punti';
     $('more').textContent = 'Rivela un altro indizio (' + cost + ')'; $('more').disabled = !v.canReveal;
+    var ikb = $('ikb'), ikf = $('ikf'), live = !c.done && !run.over;
+    if (v.ik) {
+      ikb.hidden = !live || v.ikUsed; ikb.textContent = 'Identikit (' + (run.mode === 'tempo' ? '−5 secondi' : '−' + W.RULES.IK_COST + ' punti') + ')';
+      ikf.hidden = !v.ikUsed || !live; if (v.ikUsed && live && $('ikimg').getAttribute('data-k') !== v.ik) { $('ikimg').setAttribute('data-k', v.ik); $('ikimg').src = '../assets/who_am_i_identikit/' + encodeURIComponent(v.ik) + '.svg'; }
+    } else { ikb.hidden = true; ikf.hidden = true; }
     $('ask').disabled = !!c.done || run.over; $('guess').disabled = !!c.done || run.over;
     $('tries').textContent = c.done ? '' : 'Tentativi rimasti: ' + c.tries;
     var hs = clear($('hist'));
@@ -228,6 +235,7 @@
     S.saveRun(run);
     if (c.done || run.over) closeCase(); else draw();
   }
+  function revealIk() { var r = W.revealIdentikit(ST.ix, ST.run); if (!r.ok) return; S.saveRun(ST.run); if (ST.run.over) closeCase(); else { say('Identikit sbloccato: è solo un suggerimento visivo astratto.'); draw(); } }
   function reveal() { var r = W.revealClue(ST.ix, ST.run); if (!r.ok) return; ST.fresh = true; S.saveRun(ST.run); if (ST.run.over) closeCase(); else { say(''); draw(); } }
 
   /* ------------------------------------------------------------ chiusura caso */
@@ -267,7 +275,7 @@
       var li = el('li', i < c.k ? 'used' : ''); li.appendChild(D.createTextNode((i < c.k ? 'Indizio ' + (i + 1) + ' (rivelato) · ' : 'Indizio ' + (i + 1) + ' (non usato) · ') + (KL[cl.k] || cl.k) + ': ' + cl.x)); li.appendChild(el('small', '', 'Fonte: ' + (cl.s || 'Atlante TVA'))); wl.appendChild(li);
     }); body.appendChild(wl);
     var acts = el('div', 'acts');
-    var a = el('a', 'btn', 'Apri il dossier nell’Atlante'); a.href = '../../index.html#atl=' + encodeURIComponent(key); a.id = 'dossierlink'; acts.appendChild(a);
+    if (hasDossier(cs)) { var a = el('a', 'btn', 'Apri il dossier nell’Atlante'); a.href = '../../index.html#atl=' + encodeURIComponent(key); a.id = 'dossierlink'; acts.appendChild(a); }
     var single = run.mode === 'libera' || run.mode === 'multiverso' || run.mode === 'tematiche';
     if (!run.over && run.mode !== 'giornaliera') { var nx = el('button', 'pri', 'Prossimo fascicolo'); nx.type = 'button'; nx.id = 'nextcase'; nx.addEventListener('click', nextCase); acts.appendChild(nx); }
     var en = el('button', '', run.over ? 'Riepilogo' : (single ? 'Termina indagine' : 'Esci')); en.type = 'button'; en.id = 'endrun'; en.addEventListener('click', endRun); acts.appendChild(en);
@@ -277,7 +285,7 @@
   }
   function nextCase() {
     var run = ST.run; if (!W.next(ST.ix, run)) { endRun(); return; }
-    S.saveRun(run); $('reveal').hidden = true; $('answerp').hidden = false; say(''); ST.last = root.performance.now(); draw(); startTimer(); $('guess').focus();
+    S.saveRun(run); S.saveRecent(run.rc); $('reveal').hidden = true; $('answerp').hidden = false; say(''); ST.last = root.performance.now(); draw(); startTimer(); $('guess').focus();
   }
   function endRun() {
     var run = ST.run, st = S.stats();
@@ -297,7 +305,7 @@
     f.appendChild(el('h2', '', 'Sfida giornaliera · ' + rec.date));
     f.appendChild(el('p', '', rec.won ? 'Fascicolo di oggi risolto: ' + rec.points + ' punti. Torna domani per il prossimo.' : 'Il fascicolo di oggi non è stato risolto. Torna domani per il prossimo.'));
     var id = W.canon(ST.ix, rec.answer), c = ST.ix.by[id] || ST.ix.by[rec.answer], key = c ? atlasId(c) : id;
-    var acts = el('div', 'acts'), a = el('a', 'btn', 'Apri il dossier nell’Atlante'); a.href = '../../index.html#atl=' + encodeURIComponent(key); acts.appendChild(a);
+    var acts = el('div', 'acts'), a = el('a', 'btn', 'Apri il dossier nell’Atlante'); a.href = '../../index.html#atl=' + encodeURIComponent(key); if (!c || hasDossier(c)) acts.appendChild(a);
     var b = el('button', 'pri', 'Torna all’archivio'); b.type = 'button'; b.id = 'home'; b.addEventListener('click', home); acts.appendChild(b); f.appendChild(acts);
   }
 
@@ -315,11 +323,58 @@
   }
   function stopTimer() { if (ST.timer) { root.clearInterval(ST.timer); ST.timer = 0; } if (ST.run && ST.run.mode === 'tempo' && !ST.run.over) S.saveRun(ST.run); }
 
+  /* ------------------------------------------------------------ tutorial (G2.1)
+     Prova guidata su un caso di esempio: nessuna partita, nessuna statistica, nessun record, nessun salvataggio di gioco. */
+  var TUT = { i: 0, ex: null, shown: 1, done: false };
+  function tutorial(force) {
+    if (!force && S.tutorialDone()) return;
+    var ex = ST.ix.by['iron-man'] || ST.ix.data.casi.filter(function (c) { return c.k === 'leg'; })[0];
+    if (!ex) return;
+    TUT.i = 0; TUT.ex = ex; TUT.shown = 1; TUT.done = false; $('tut').hidden = false; tutDraw();
+  }
+  function tutClose(mark) { $('tut').hidden = true; clear($('tut-x')); if (mark) S.setTutorial(mark); }
+  function tutDraw() {
+    var ex = TUT.ex, x = clear($('tut-x')), nx = $('tut-next');
+    $('tut-n').textContent = 'Tutorial · passo ' + (TUT.i + 1) + ' di 3';
+    nx.disabled = false;
+    if (TUT.i === 0) {
+      $('tut-t').textContent = 'Scegli un’indagine';
+      x.appendChild(D.createTextNode('Sei modalità: Libera, Giornaliera, Contro il tempo, Sopravvivenza, Multiverso e Tematiche. Poi premi «Apri il fascicolo»: ti viene dato un personaggio da identificare.'));
+      nx.textContent = 'Avanti';
+    } else if (TUT.i === 1) {
+      $('tut-t').textContent = 'Gli indizi si pagano';
+      x.appendChild(D.createTextNode('Il primo indizio è gratuito. Ogni indizio in più costa 100 punti: prova con questo caso di esempio.'));
+      var ol = el('ol', 'clues'); for (var i = 0; i < TUT.shown && i < ex.cl.length; i++) { var li = el('li', 'clue'); li.appendChild(el('span', 'k', 'Indizio ' + (i + 1))); li.appendChild(D.createTextNode(ex.cl[i].x)); ol.appendChild(li); }
+      x.appendChild(ol);
+      var rb = el('button', '', 'Rivela un altro indizio (−100 punti)'); rb.type = 'button'; rb.disabled = TUT.shown >= Math.min(3, ex.cl.length);
+      rb.addEventListener('click', function () { TUT.shown++; tutDraw(); }); x.appendChild(rb);
+      x.appendChild(el('p', 'note', 'Con un indizio solo si ottengono 1.000 punti; con ' + TUT.shown + ' indizi ' + (1000 - 100 * (TUT.shown - 1)) + '. Gli errori costano 80 punti, le risposte parziali 40. In alcuni casi c’è anche un identikit facoltativo, che costa 100 punti.'));
+      nx.textContent = 'Avanti';
+    } else {
+      $('tut-t').textContent = 'Rispondi con il nome';
+      x.appendChild(D.createTextNode('Scrivi il nome e scegli dai suggerimenti. Prova ora: di chi parlano gli indizi?'));
+      var inp = el('input'); inp.type = 'text'; inp.id = 'tut-in'; inp.placeholder = 'Nome del personaggio'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Risposta di prova'); x.appendChild(inp);
+      var fb = el('p', 'note'); fb.id = 'tut-fb'; fb.setAttribute('role', 'status'); x.appendChild(fb);
+      nx.textContent = 'Verifica';
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nx.click(); } });
+    }
+  }
+  function tutNext() {
+    if (TUT.i < 2) { TUT.i++; tutDraw(); return; }
+    if (TUT.done) { tutClose('done'); return; }
+    var inp = $('tut-in'), fb = $('tut-fb'), r = W.resolve(ST.ix, inp ? inp.value : '');
+    if (r.kind === 'vuoto') { fb.textContent = 'Scrivi un nome.'; return; }
+    if (r.kind === 'nessuno' || r.kind === 'mantello') { fb.textContent = 'Nome non riconosciuto: scrivilo per esteso.'; return; }
+    if (r.ids.some(function (i) { return W.sameIdentity(ST.ix, i, TUT.ex.i); })) { fb.textContent = 'Esatto, è ' + (ST.ix.labels[TUT.ex.i] || TUT.ex.n) + '. Nella partita vera il caso si chiude e vedi la scheda.'; TUT.done = true; $('tut-next').textContent = 'Fine'; $('tut-skip').hidden = true; }
+    else fb.textContent = 'Non è lui: nella partita vera costerebbe 80 punti. Riprova.';
+  }
+
   /* ------------------------------------------------------------ init */
   function init() {
     $('new').addEventListener('click', start);
+    $('tut-next').addEventListener('click', tutNext); $('tut-skip').addEventListener('click', function () { tutClose('skip'); });
     $('diff').addEventListener('change', function () { ST.diff = $('diff').value; });
-    $('more').addEventListener('click', reveal);
+    $('more').addEventListener('click', reveal); $('ikb').addEventListener('click', revealIk); $('tutb').addEventListener('click', function () { tutorial(true); });
     $('ask').addEventListener('click', submit);
     $('leave').addEventListener('click', function () { ask('Interrompere l’indagine? La partita resta salvata e potrai riprenderla.', 'Esci').then(function (ok) { if (ok) { stopTimer(); if (ST.run && !ST.run.over) S.saveRun(ST.run); home(); } }); });
     var g = $('guess');
@@ -337,7 +392,7 @@
     g.addEventListener('blur', function () { root.setTimeout(function () { $('sug').hidden = true; }, 150); });
     D.addEventListener('visibilitychange', function () { if (D.hidden) { if (ST.run && !ST.run.over) S.saveRun(ST.run); } else ST.last = root.performance.now(); });
     root.addEventListener('pagehide', function () { if (ST.run && !ST.run.over) S.saveRun(ST.run); });
-    load().then(function () { drawSetup(); $('loading').hidden = true; $('setup').hidden = false; }).catch(function () { $('loading').textContent = 'Archivio non disponibile: ricarica la pagina.'; });
+    load().then(function () { drawSetup(); $('loading').hidden = true; $('setup').hidden = false; tutorial(false); }).catch(function () { $('loading').textContent = 'Archivio non disponibile: ricarica la pagina.'; });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
   root.TvaWaiUi = { state: ST };
