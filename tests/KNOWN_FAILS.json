@@ -124,5 +124,12 @@
    "motore Quiz non toccato (Q3)"
   ],
   "why": "guardia OBSOLETA dalla fase Q3: confronta quiz/index.html con la baseline Q1.1 (6398ebf), ma il motore è stato modificato legittimamente da Q3, Q4 e Q5 (già diverso al commit q4 dd8b8c4; `git diff 6398ebf HEAD -- quiz/index.html` ≠ 0). Tutte le altre verifiche del test passano; i nuclei protetti sono coperti da q2_freeze_test.py e q5_core_test.js."
+ },
+ "a3_test": {
+  "checks": [
+   "Home classica invariata (preferenza assente) + banner A3",
+   "ancora nessun dato A3 scaricato"
+  ],
+  "why": "AT1.2 (25/12/2026): il test verifica la Home CLASSICA con banner e preferenza assente; con il consolidamento il nuovo Atlante e' l'unico. Obsoleto per progetto, non una regressione: da riscrivere/ritirare dopo l'approvazione."
  }
 }

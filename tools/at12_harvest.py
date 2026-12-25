@@ -8,6 +8,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import db_w1b_harvest as B
 R = B.R; WD = 'https://www.wikidata.org/w/api.php'
 PROPS = {'P31': 'istanza', 'P1080': 'universo', 'P170': 'creatore', 'P463': 'membro_di', 'P1441': 'presente_in', 'P1344': 'partecipante', 'P3342': 'persona_significativa', 'P1038': 'parenti', 'P22': 'padre', 'P25': 'madre', 'P26': 'coniuge', 'P451': 'partner', 'P8345': 'franchise', 'P1889': 'diverso_da', 'P175': 'interprete', 'P2868': 'ruolo', 'P3373': 'fratelli'}
+# AT1.2 (passo 2): ricerche Wikidata mirate per i nomi ambigui (il solo nome restituisce omonimi non Marvel); nessun ID inventato: la scelta avviene in at12_build.py con regole sui dati
+WDQ = {'thor': ['Thor Marvel Comics', 'Thor Odinson'], 'vision': ['Vision Marvel Comics', 'Vision (Marvel Comics)'], 'rune-king-thor': ['Rune King Thor'], 'phoenix': ['Phoenix Force Marvel Comics', 'Jean Grey'], 'nova-richard-rider': ['Nova Richard Rider', 'Richard Rider'], 'odin': ['Odin Marvel Comics', 'Odin (Marvel Comics)'], 'drax': ['Drax the Destroyer'], 'doctor-doom': ['Doctor Doom'], 'knull': ['Knull'], 'spider-man-miles-morales': ['Miles Morales'], 'agent-venom': ['Flash Thompson', 'Agent Venom'], 'anti-venom': ['Anti-Venom'], 'archangel': ['Angel Warren Worthington III', 'Archangel Marvel Comics'], 'scarlet-spider-ben-reilly': ['Ben Reilly'], 'winter-soldier': ['Bucky Barnes'], 'spider-gwen': ['Spider-Gwen', 'Gwen Stacy Ghost-Spider'], 'zarathos': ['Zarathos'], 'captain-marvel': ['Carol Danvers'], 'doctor-voodoo': ['Brother Voodoo Jericho Drumm']}
 def targets():
     pm = json.load(open(R/'data/draft/portrait_map.json'))['voci']
     out = []
@@ -50,6 +52,9 @@ def main():
         except Exception: pass
     def salva(): json.dump(ck, open(out/'at12_checkpoint.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     T = targets()[:mx]; anom = []
+    if '--solo' in sys.argv: T = [t for t in T if t['k'] in WDQ]
+    for t in T:
+        if t['k'] in WDQ and ck['ricerca'].get(t['k'], {}).get('v') != 2: ck['ricerca'].pop(t['k'], None)
     for t in T:
         k = t['k']
         try:
@@ -62,8 +67,10 @@ def main():
                 if titolo and titolo not in cand: cand.insert(0, titolo)
                 mc = B.api(B.WIKI['mcuwiki'], {'action': 'query', 'list': 'search', 'srsearch': '"%s"' % t['nome'], 'srnamespace': 0, 'srlimit': 3})
                 mcu = [x['title'] for x in mc.get('query', {}).get('search', [])] if 'errore' not in mc else []
-                ids = wd_cerca(t['nome'])
-                ck['ricerca'][k] = {'md': cand[:4], 'mcu': mcu[:3], 'wd': ids}
+                ids = wd_cerca(t['nome']) or []
+                for q2 in WDQ.get(k, []):
+                    ids += [x for x in (wd_cerca(q2) or []) if x not in ids]
+                ck['ricerca'][k] = {'md': cand[:4], 'mcu': mcu[:3], 'wd': ids[:16], 'v': 2}
             rs = ck['ricerca'][k]
             for ti in rs['md'][:2]:
                 if ti not in ck['md']:
