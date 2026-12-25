@@ -95,10 +95,6 @@ on:
         description: 'CV-MD: pagine Marvel Database per le voci Comic Vine'
         type: boolean
         default: false
-      db_at12:
-        description: 'AT1.2 - arricchimento dei 120 combattenti del Draft (Marvel Database, MCU Wiki, Wikidata; solo fatti; branch db-raw)'
-        type: boolean
-        default: false
       db_w5b:
         description: 'DB Expansion W5.b - fumetti Marvel: fatti da Marvel Database (CC BY-SA, solo fatti; branch db-raw)'
         type: boolean
@@ -125,7 +121,7 @@ permissions:
 
 jobs:
   sync:
-    if: ${{ !inputs.db_at12 && !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_w5 && !inputs.db_w5b && !inputs.db_cvmd && !inputs.db_w8 && !inputs.db_w5c && !inputs.db_relv && !inputs.db_w6 && !inputs.db_rel && !inputs.mm_tmdb && !inputs.solo_atlante_pilot && inputs.atlante_job == '' && !((inputs.solo_live_build || inputs.live_recover_from != '') && inputs.live_commit) }}
+    if: ${{ inputs.atlante_job != 'at12' && !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_w5 && !inputs.db_w5b && !inputs.db_cvmd && !inputs.db_w8 && !inputs.db_w5c && !inputs.db_relv && !inputs.db_w6 && !inputs.db_rel && !inputs.mm_tmdb && !inputs.solo_atlante_pilot && inputs.atlante_job == '' && !((inputs.solo_live_build || inputs.live_recover_from != '') && inputs.live_commit) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -299,7 +295,7 @@ jobs:
 
   atlante-pilot:
     # Atlante A3.1 pilota: SOLO metadati (percorsi CDN, dimensioni, voti). La chiave resta nei Secret, mai nell output ne nel frontend.
-    if: ${{ !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_rel && !inputs.mm_tmdb && (inputs.solo_atlante_pilot || (inputs.atlante_job != '' && !startsWith(inputs.atlante_job, 'engine') && !startsWith(inputs.atlante_job, 'quiz-') && inputs.atlante_job != 'img-probe')) }}
+    if: ${{ !inputs.db_censimento && !inputs.db_w1 && !inputs.db_w1b && !inputs.db_w2 && !inputs.db_w3 && !inputs.db_w4 && !inputs.db_rel && !inputs.mm_tmdb && (inputs.solo_atlante_pilot || (inputs.atlante_job != '' && !startsWith(inputs.atlante_job, 'engine') && !startsWith(inputs.atlante_job, 'quiz-') && inputs.atlante_job != 'img-probe' && inputs.atlante_job != 'at12')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -1046,7 +1042,7 @@ jobs:
   db-at12:
     # AT1.2: 120 combattenti Draft - fatti (Marvel Database/MCU Wiki CC BY-SA, Wikidata CC0; branch db-raw). Scrive SOLO sul branch dati db-raw. Nessun Secret, nessun TMDB.
     # Indipendente dall'altro job; riprende dal checkpoint su db-raw; salva sempre i risultati parziali validi.
-    if: ${{ inputs.db_at12 && !inputs.db_censimento }}
+    if: ${{ inputs.atlante_job == 'at12' && !inputs.db_censimento }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
