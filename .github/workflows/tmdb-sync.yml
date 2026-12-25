@@ -1068,7 +1068,7 @@ jobs:
       - name: Raccolta
         id: raccolta
         continue-on-error: true
-        run: python3 tools/at12_harvest.py raw_out --solo
+        run: python3 tools/at12_harvest.py raw_out --md2
       - name: Salva sul branch dati db-raw (anche risultati parziali)
         if: always()
         env:

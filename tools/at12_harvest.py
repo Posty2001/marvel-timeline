@@ -43,6 +43,23 @@ def wd_entita(ids):
                       'a': {k: [y['value'] for y in x][:12] for k, x in e.get('aliases', {}).items()}, 'c': cl,
                       'sl': {k: x.get('title') for k, x in e.get('sitelinks', {}).items()}}
     return out
+def passo_md2(ck, T, anom):
+    """Passo 4: per i bersagli senza pagina Marvel Database coerente (il titolo dell'eroe spesso e' un redirect/disambigua e la pagina vera porta il nome civile),
+    nuova ricerca «<nome> Earth-616» e lettura di fino a 6 candidati di titolo semplice (solo '(Earth-616)'); la scelta resta in at12_build.scegli_md (alias/currentalias coerenti)."""
+    import at12_build as AB
+    for t in T:
+        k = t['k']; rs = ck['ricerca'].get(k)
+        if not rs or AB.scegli_md(rs, ck['md'], t['nome'], None): continue
+        try:
+            r = B.api(B.WIKI['marveldb'], {'action': 'query', 'list': 'search', 'srsearch': '%s Earth-616' % t['nome'], 'srnamespace': 0, 'srlimit': 12})
+            c = [x['title'] for x in r.get('query', {}).get('search', []) if x['title'].endswith('(Earth-616)') and x['title'].count('(') == 1] if 'errore' not in r else []
+            nuovi = [x for x in c if x not in rs['md']][:6]
+            if nuovi:
+                p = B.pagine('marveldb', nuovi) or {}
+                for ti in nuovi: ck['md'][ti] = p.get(ti)
+                rs['md'] = rs['md'] + nuovi
+            rs['md2'] = True
+        except Exception as e: anom.append('md2 %s: %s' % (k, str(e)[:100]))
 def main():
     out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     mx = int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 10**9
@@ -56,6 +73,8 @@ def main():
     for t in T:
         if t['k'] in WDQ and ck['ricerca'].get(t['k'], {}).get('v') != 2: ck['ricerca'].pop(t['k'], None)
     if '--solo' in sys.argv: T = targets()   # passo 3: tutti i bersagli, ma solo le pagine MCU Wiki mancanti vengono richieste
+    if '--md2' in sys.argv:
+        passo_md2(ck, T, anom); salva(); T = []
     for t in T:
         k = t['k']
         try:

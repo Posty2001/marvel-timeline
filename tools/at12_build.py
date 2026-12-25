@@ -66,7 +66,7 @@ def main():
     relby = collections.defaultdict(list)
     for r in rel: relby[r['da']].append(r); relby[r['a']].append(r)
     audit = {}; schede = {}; nuove = []; bridge = {}
-    nome_di = {i: c['nome'] for i, c in canon.items()}
+    nome_di = {i: c.get('nome') or i for i, c in canon.items()}
     for k, v in pm.items():
         rs = ric.get(k, {'md': [], 'mcu': [], 'wd': []}); nome = v['nome']
         mdt = scegli_md(rs, md, nome, v.get('atlante_nome')); mdp = md.get(mdt) if mdt else None
@@ -149,7 +149,7 @@ def main():
                 elif t.startswith('famiglia'): verif['famiglia'].append(nm)
         verif = {kk: list(dict.fromkeys(vv))[:10] for kk, vv in verif.items() if vv}
         if verif: af['relazioni_verificate'] = verif
-        C['affiliazioni'] = {'v': af, 'stato': ('verificata' if verif and (af.get('affiliazioni') or af.get('alleati') or af.get('nemici')) and False else ('documentata-fonte-singola' if af else 'nd')), 'fonti': [fandom] if af else [],
+        C['affiliazioni'] = {'v': af, 'stato': ('verificata' if verif and (af.get('affiliazioni') or af.get('alleati') or af.get('nemici')) and False else ('documentata-fonte-singola' if af else 'nd')), 'fonti': [fandom] if (af and fandom) else [],
                              'nota': 'le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell\'Atlante; le liste di infobox sono di una sola famiglia'}
         # trasformazioni e varianti
         tr = {}
@@ -189,6 +189,7 @@ def main():
         if w: fonti.append({'famiglia': 'wikidata', 'fonte': 'Wikidata (CC0)', 'url': 'https://www.wikidata.org/wiki/' + wq[0]})
         if w and w['sl'].get('enwiki'): fonti.append({'famiglia': 'wikipedia', 'fonte': 'Wikipedia EN (solo riferimento)', 'url': 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(w['sl']['enwiki'].replace(' ', '_'))})
         if w and w['sl'].get('itwiki'): fonti.append({'famiglia': 'wikipedia', 'fonte': 'Wikipedia IT (solo riferimento)', 'url': 'https://it.wikipedia.org/wiki/' + urllib.parse.quote(w['sl']['itwiki'].replace(' ', '_'))})
+        for x in C.values(): x['fonti'] = [f for f in x['fonti'] if f]
         a['campi'] = {c: {'stato': x['stato'], 'n_fonti': len(x['fonti']), 'famiglie': sorted({f['famiglia'] for f in x['fonti']})} for c, x in C.items()}
         a['famiglie_totali'] = sorted({f['famiglia'] for f in fonti})
         audit[k] = a
