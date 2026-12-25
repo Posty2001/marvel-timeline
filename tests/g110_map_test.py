@@ -17,7 +17,7 @@ auto = {}
 for k, v in M.items():
     if v['ponte'] == 'auto': auto.setdefault(v['atlante_id'], []).append(k)
 t('M6 nessuna identità Atlante condivisa da due combattenti con ponte automatico', all(len(x) == 1 for x in auto.values()), {a: x for a, x in auto.items() if len(x) > 1})
-t('M7 Miles Morales NON è agganciato a Peter Parker', M['spider-man-miles-morales']['atlante_id'] != M['spider-man-peter-parker']['atlante_id'] and M['spider-man-miles-morales']['ponte'] == 'no')
+t('M7 Miles Morales NON è agganciato a Peter Parker', M['spider-man-miles-morales']['atlante_id'] != M['spider-man-peter-parker']['atlante_id'] and M['spider-man-miles-morales']['ponte'] in ('no', 'conferma'))   # AT1.2: identità Terra-616 propria creata, sempre con conferma
 t('M8 abbinamenti editoriali (alias) sempre con conferma', all(M[i]['ponte'] == 'conferma' for i in ('captain-marvel', 'ms-marvel-kamala-khan', 'spider-man-peter-parker', 'spider-woman-jessica-drew', 'gladiator-kallark')))
 import collections
 UNI = collections.defaultdict(set)

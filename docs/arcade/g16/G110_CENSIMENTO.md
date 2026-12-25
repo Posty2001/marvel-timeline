@@ -6,14 +6,14 @@ Generato da `tools/g110_censimento.py` (solo metadati, deterministico). Immagini
 
 | Classe | N | Significato |
 |---|---|---|
-| esatta-616 | 110 | identità unica nella stessa continuità (Terra-616): il ponte di sola lettura può mostrare il ritratto privato già presente nell'Atlante |
+| esatta-616 | 115 | identità unica nella stessa continuità (Terra-616): il ponte di sola lettura può mostrare il ritratto privato già presente nell'Atlante |
 | ambigua-616 | 2 | più identità plausibili (es. Vision: id duplicati): nessun abbinamento automatico |
 | continuita-non-dichiarata | 0 | nel registro esiste un'identità con quel nome ma SENZA continuità dichiarata: non si presume Terra-616 |
 | continuita-in-conflitto | 0 | lo stesso id compare con continuità diverse (es. Juggernaut, Enchantress, Mephisto): da risolvere nel registro prima di usarlo |
-| solo-altra-continuita | 6 | esiste solo la versione MCU/animata/altra: **mai** assegnata in automatico |
+| solo-altra-continuita | 1 | esiste solo la versione MCU/animata/altra: **mai** assegnata in automatico |
 | nessuna-identita | 2 | nessuna scheda (es. Rune King Thor, Richard Rider) |
 
-Ponte Atlante: automatico = 86 · con conferma esplicita dell'utente = 17 · nessuno = 17. Varianti/trasformazioni con ritratto proprio obbligatorio: 9.
+Ponte Atlante: automatico = 90 · con conferma esplicita dell'utente = 18 · nessuno = 12. Varianti/trasformazioni con ritratto proprio obbligatorio: 9.
 
 Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per le identità abbinate: 55 — sono scene/foto di interpreti di altre continuità, quindi NON utilizzabili come ritratti Terra-616.
 
@@ -23,7 +23,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 |---|---|---|---|---|---|---|
 | iron-man | Iron Man | id-iron-man-earth-616 | esatta-616 | no | auto | MANCANTE |
 | captain-america | Captain America | id-captain-america-earth-616 | esatta-616 | no | auto | MANCANTE |
-| thor | Thor | — | solo-altra-continuita | no | no | MANCANTE |
+| thor | Thor | id-thor-earth-616 | esatta-616 | no | auto | MANCANTE |
 | hulk | Hulk | id-hulk-earth-616 | esatta-616 | no | auto | MANCANTE |
 | black-widow | Black Widow | id-black-widow-earth-616 | esatta-616 | no | auto | MANCANTE |
 | hawkeye | Hawkeye | id-hawkeye-earth-616 | esatta-616 | no | auto | MANCANTE |
@@ -82,7 +82,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | cannonball | Cannonball | id-cannonball | esatta-616 | no | conferma | MANCANTE |
 | legion | Legion | id-legion | esatta-616 | no | auto | MANCANTE |
 | spider-man-peter-parker | Spider-Man (Peter Parker) | id-spider-man-earth-616 | esatta-616 | no | conferma | MANCANTE |
-| spider-man-miles-morales | Spider-Man (Miles Morales) | — | solo-altra-continuita | no | no | MANCANTE |
+| spider-man-miles-morales | Spider-Man (Miles Morales) | id-miles-morales-earth-616 | esatta-616 | no | conferma | MANCANTE |
 | spider-gwen | Spider-Gwen | id-gwen-stacy-earth-616 | esatta-616 | sì | no | MANCANTE |
 | venom | Venom | id-venom-earth-616 | esatta-616 | no | auto | MANCANTE |
 | carnage | Carnage | id-carnage-earth-616 | esatta-616 | no | auto | MANCANTE |
@@ -90,7 +90,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | doctor-octopus | Doctor Octopus | id-doctor-octopus-earth-616 | esatta-616 | no | auto | MANCANTE |
 | mysterio | Mysterio | id-mysterio-earth-616 | esatta-616 | no | auto | MANCANTE |
 | black-cat | Black Cat | id-black-cat | esatta-616 | no | auto | MANCANTE |
-| knull | Knull | — | solo-altra-continuita | no | no | MANCANTE |
+| knull | Knull | id-knull-earth-616 | esatta-616 | no | auto | MANCANTE |
 | spider-man-2099 | Spider-Man 2099 | id-spider-man-2099-earth-616 | esatta-616 | no | auto | MANCANTE |
 | spider-woman-jessica-drew | Spider-Woman (Jessica Drew) | id-jessica-drew-earth-616 | esatta-616 | no | conferma | MANCANTE |
 | scarlet-spider-ben-reilly | Scarlet Spider (Ben Reilly) | id-ben-reilly-earth-616 | esatta-616 | sì | no | MANCANTE |
@@ -104,7 +104,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | thanos | Thanos | id-thanos-earth-616 | esatta-616 | no | auto | MANCANTE |
 | loki | Loki | id-loki-earth-616 | esatta-616 | no | auto | MANCANTE |
 | hela | Hela | id-hela-earth-616 | esatta-616 | no | auto | MANCANTE |
-| doctor-doom | Doctor Doom | — | solo-altra-continuita | no | no | MANCANTE |
+| doctor-doom | Doctor Doom | id-doctor-doom-earth-616 | esatta-616 | no | auto | MANCANTE |
 | ultron | Ultron | id-ultron-earth-616 | esatta-616 | no | auto | MANCANTE |
 | silver-surfer | Silver Surfer | id-silver-surfer-earth-616 | esatta-616 | no | auto | MANCANTE |
 | galactus | Galactus | id-galactus-earth-616 | esatta-616 | no | auto | MANCANTE |
@@ -129,7 +129,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | annihilus | Annihilus | id-annihilus | esatta-616 | no | auto | MANCANTE |
 | gladiator-kallark | Gladiator (Kallark) | id-gladiator | esatta-616 | no | conferma | MANCANTE |
 | hyperion | Hyperion | id-hyperion | esatta-616 | no | auto | MANCANTE |
-| odin | Odin | — | solo-altra-continuita | no | no | MANCANTE |
+| odin | Odin | id-odin-earth-616 | esatta-616 | no | auto | MANCANTE |
 | doctor-voodoo | Doctor Voodoo | id-brother-voodoo | esatta-616 | no | conferma | MANCANTE |
 | dormammu | Dormammu | id-dormammu-q2066394 | esatta-616 | no | auto | MANCANTE |
 | baron-mordo | Baron Mordo | id-baron-mordo-earth-616 | esatta-616 | no | auto | MANCANTE |

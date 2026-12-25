@@ -1,9 +1,9 @@
 {
- "voci_canoniche": 6869,
+ "voci_canoniche": 6874,
  "duplicati_id_scartati": 625,
  "duplicati_qid_scartati": 8,
  "per_categoria": {
-  "identita": 1976,
+  "identita": 1981,
   "hub": 3,
   "mantello": 2,
   "universo": 77,
@@ -24,9 +24,13 @@
  "per_livello": {
   "A": 422,
   "B": 403,
-  "C": 6036
+  "C": 6041
  },
  "per_ondata": {
+  "w10_at12_identita": {
+   "totale": 5,
+   "identita": 5
+  },
   "w1_mcu": {
    "totale": 1005,
    "creatore": 53,
@@ -136,10 +140,11 @@
  "note": "co-apparizioni e collegamenti editoriali NON sono relazioni narrative e non entrano nei conteggi",
  "stati_verifica": {
   "voci_canoniche_per_stato": {
-   "verificata": 6588,
-   "documentata-fonte-singola": 273
+   "verificata": 6592,
+   "documentata-fonte-singola": 274
   },
   "documentate_fonte_singola_per_tipo": {
+   "identita": 1,
    "variante": 239,
    "universo": 34
   },
@@ -177,7 +182,7 @@
   "identita": {
    "A": 422,
    "B": 183,
-   "C": 1371
+   "C": 1376
   },
   "luogo": {
    "B": 16,
@@ -212,8 +217,8 @@
   }
  },
  "conteggi_separati": {
-  "identita_canoniche": 1976,
-  "personaggi_distinti (identita che contano come personaggio)": 1976,
+  "identita_canoniche": 1981,
+  "personaggi_distinti (identita che contano come personaggio)": 1981,
   "varianti_verificate (>=2 fonti)": 0,
   "varianti_documentate_fonte_singola": 239,
   "varianti_storiche_marcate (variante_multiversale/copia_artificiale in identita.json)": 4,

@@ -352,8 +352,15 @@ try:
         t = t.replace("el('button', 'cen-dbtn', 'Dettagli')", "el('button', 'cen-dbtn', 'Dossier')").replace("b.textContent = open ? 'Chiudi' : 'Dettagli';", "b.textContent = open ? 'Chiudi dossier' : 'Dossier';")
         return t
     ok('G12 index.html: unica differenza ammessa da Consegna E2 = presentazione della Centrale (CSS, etichette Dettagli, clic sulla riga)', 'E2 \u00b7 pulsanti' in ni and erev(ni).count('E2 \u00b7 ') == 0 and "el('button', 'cen-dbtn', 'Dossier')" in erev(ni) and 'Chiudi dossier' in erev(ni) and erev(ni).count('tutta la riga') == 0)
-    def fuori13(t): return fuori(f13rev(carev(cbrev(ccrev(drev(erev(t)))))))
-    ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche dichiarate in G6/G8/G9)', fuori(oi) == fuori13(ni))
+    # Consegna AT1.2 (25/12/2026, autorizzata dall'utente): Atlante unico. Ammessi SOLO il blocco di bootstrap `tva-a3-boot` (nuova Home come unico ingresso) e le due righe del router tvaGo (uni/char -> nuovo dossier con ripiego classico).
+    def at12n(t):
+        t = _re.sub(r'<script id="tva-a3-boot">.*?</script>', '<script id="tva-a3-boot"></script>', t, count=1, flags=_re.S)
+        t = _re.sub(r"      if \(W\.tvaAtlas2\) \{ W\.tvaAtlas2\.openUni\(uid, true\); return true; \}\n", "      if (W.tvaAtlas2) { W.tvaAtlasOpen(uid, function (ok) { if (!ok) W.tvaAtlas2.openUni(uid, true); }); return true; }\n", t, count=1)
+        t = _re.sub(r"(push\(c\.name\.length > 22 \? c\.name\.slice\(0, 21\) \+ '…' : c\.name\);) return W\.tvaAtlas2\.openChar\(id, true\); \}", r"\1 if (W.tvaAtlasOpen && W.tvaAtlas2.enter) { W.tvaAtlasOpen(id, function (ok) { if (!ok) W.tvaAtlas2.openChar(id, true); }); return true; } return W.tvaAtlas2.openChar(id, true); }", t, count=1)
+        return t
+    ok('G13 index.html: unica differenza ammessa da AT1.2 = bootstrap tva-a3-boot (Atlante unico) + 2 righe del router tvaGo', 'function pref() { return \'v2\'; }' in ni and "W.tvaAtlasOpen(uid, function (ok)" in ni and 'a3-ban' not in ni.split('<script id="tva-a3-boot">')[1].split('</script>')[0] and at12n(ni).count('tva-a3-boot') >= 1)
+    def fuori13(t): return fuori(at12n(f13rev(carev(cbrev(ccrev(drev(erev(t))))))))
+    ok('G3 index.html fuori dal loader invariato (XP, ranghi, distintivi inclusi; escluso il numero di build e le modifiche dichiarate in G6/G8/G9)', fuori(at12n(oi)) == fuori13(ni))
     for f in ['tessera2/core.js', 'tessera2/sfondi.js', 'tessera2/scene5.js', 'tessera2/tessera2.css']:
         ok('G4 %s identico a %s' % (f, REF11), subprocess.run(['git', 'show', REF11 + ':' + f], cwd=ROOT, capture_output=True, text=True).stdout == open(os.path.join(ROOT, f)).read())
 except Exception as e:

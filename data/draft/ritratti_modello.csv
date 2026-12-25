@@ -1,7 +1,7 @@
 ﻿id;nome;gruppo;continuita;atlante_id;classe_abbinamento;variante;ponte_atlante;placeholder_attuale;stato_ritratto;file;autore_o_fonte;licenza_o_permesso;autorizzata(si/no)
 iron-man;Iron Man;Avengers e alleati;uni-earth-616;id-iron-man-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 captain-america;Captain America;Avengers e alleati;uni-earth-616;id-captain-america-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
-thor;Thor;Avengers e alleati;uni-earth-616;;solo-altra-continuita;no;no;test_stylized;MANCANTE;;;;
+thor;Thor;Avengers e alleati;uni-earth-616;id-thor-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 hulk;Hulk;Avengers e alleati;uni-earth-616;id-hulk-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 black-widow;Black Widow;Avengers e alleati;uni-earth-616;id-black-widow-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 hawkeye;Hawkeye;Avengers e alleati;uni-earth-616;id-hawkeye-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
@@ -60,7 +60,7 @@ domino;Domino;X-Men e mutanti;uni-earth-616;id-domino-earth-616;esatta-616;no;au
 cannonball;Cannonball;X-Men e mutanti;uni-earth-616;id-cannonball;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 legion;Legion;X-Men e mutanti;uni-earth-616;id-legion;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 spider-man-peter-parker;Spider-Man (Peter Parker);Spider-Verse e simbionti;uni-earth-616;id-spider-man-earth-616;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
-spider-man-miles-morales;Spider-Man (Miles Morales);Spider-Verse e simbionti;uni-earth-616;;solo-altra-continuita;no;no;test_stylized;MANCANTE;;;;
+spider-man-miles-morales;Spider-Man (Miles Morales);Spider-Verse e simbionti;uni-earth-616;id-miles-morales-earth-616;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 spider-gwen;Spider-Gwen;Spider-Verse e simbionti;uni-earth-616;id-gwen-stacy-earth-616;esatta-616;si;no;test_stylized;MANCANTE;;;;
 venom;Venom;Spider-Verse e simbionti;uni-earth-616;id-venom-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 carnage;Carnage;Spider-Verse e simbionti;uni-earth-616;id-carnage-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
@@ -68,7 +68,7 @@ green-goblin;Green Goblin;Spider-Verse e simbionti;uni-earth-616;id-green-goblin
 doctor-octopus;Doctor Octopus;Spider-Verse e simbionti;uni-earth-616;id-doctor-octopus-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 mysterio;Mysterio;Spider-Verse e simbionti;uni-earth-616;id-mysterio-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 black-cat;Black Cat;Spider-Verse e simbionti;uni-earth-616;id-black-cat;esatta-616;no;auto;test_stylized;MANCANTE;;;;
-knull;Knull;Spider-Verse e simbionti;uni-earth-616;;solo-altra-continuita;no;no;test_stylized;MANCANTE;;;;
+knull;Knull;Spider-Verse e simbionti;uni-earth-616;id-knull-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 spider-man-2099;Spider-Man 2099;Spider-Verse e simbionti;uni-earth-616;id-spider-man-2099-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 spider-woman-jessica-drew;Spider-Woman (Jessica Drew);Spider-Verse e simbionti;uni-earth-616;id-jessica-drew-earth-616;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 scarlet-spider-ben-reilly;Scarlet Spider (Ben Reilly);Spider-Verse e simbionti;uni-earth-616;id-ben-reilly-earth-616;esatta-616;si;no;test_stylized;MANCANTE;;;;
@@ -82,7 +82,7 @@ kraven-the-hunter;Kraven the Hunter;Spider-Verse e simbionti;uni-earth-616;id-kr
 thanos;Thanos;Cosmici e altri;uni-earth-616;id-thanos-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 loki;Loki;Cosmici e altri;uni-earth-616;id-loki-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 hela;Hela;Cosmici e altri;uni-earth-616;id-hela-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
-doctor-doom;Doctor Doom;Cosmici e altri;uni-earth-616;;solo-altra-continuita;no;no;test_stylized;MANCANTE;;;;
+doctor-doom;Doctor Doom;Cosmici e altri;uni-earth-616;id-doctor-doom-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 ultron;Ultron;Cosmici e altri;uni-earth-616;id-ultron-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 silver-surfer;Silver Surfer;Cosmici e altri;uni-earth-616;id-silver-surfer-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 galactus;Galactus;Cosmici e altri;uni-earth-616;id-galactus-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
@@ -107,7 +107,7 @@ ronan-the-accuser;Ronan the Accuser;Cosmici e altri;uni-earth-616;id-ronan-the-a
 annihilus;Annihilus;Cosmici e altri;uni-earth-616;id-annihilus;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 gladiator-kallark;Gladiator (Kallark);Cosmici e altri;uni-earth-616;id-gladiator;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 hyperion;Hyperion;Cosmici e altri;uni-earth-616;id-hyperion;esatta-616;no;auto;test_stylized;MANCANTE;;;;
-odin;Odin;Cosmici e altri;uni-earth-616;;solo-altra-continuita;no;no;test_stylized;MANCANTE;;;;
+odin;Odin;Cosmici e altri;uni-earth-616;id-odin-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 doctor-voodoo;Doctor Voodoo;Cosmici e altri;uni-earth-616;id-brother-voodoo;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 dormammu;Dormammu;Cosmici e altri;uni-earth-616;id-dormammu-q2066394;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 baron-mordo;Baron Mordo;Cosmici e altri;uni-earth-616;id-baron-mordo-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;

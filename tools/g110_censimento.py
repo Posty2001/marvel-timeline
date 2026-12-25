@@ -44,6 +44,11 @@ ALIAS = {'iron-man': ['tony stark'], 'captain-america': ['steve rogers'], 'hulk'
 # Correzioni editoriali verificate a mano sui nomi del registro (non inferenze): Draft id -> id Atlante Terra-616
 OVR = {'captain-marvel': 'id-carol-danvers-earth-616', 'ms-marvel-kamala-khan': 'id-kamala-khan-earth-616', 'spider-man-peter-parker': 'id-spider-man-earth-616',
        'spider-woman-jessica-drew': 'id-jessica-drew-earth-616', 'gladiator-kallark': 'id-gladiator'}   # sempre con CONFERMA dell'utente (ponte 'conferma')
+# AT1.2: abbinamenti risolti dall'arricchimento dei 120 combattenti (data/draft/at12_bridge.json): solo dove il censimento non aveva identita' e SEMPRE con conferma dell'utente
+_b12 = P('data/draft/at12_bridge.json')
+if os.path.exists(_b12):
+    for _k, _v in json.load(open(_b12)).items():
+        if _v.get('atlante_id') and not _v.get('prec') and _k not in OVR and _v['atlante_id'] in NOMI and (UNIV.get(_v['atlante_id']) or {'uni-earth-616'}) == {'uni-earth-616'}: OVR[_k] = _v['atlante_id']
 # Forme/trasformazioni/identita' d'azione: il ritratto e' PROPRIO della carta (mai quello dell'identita' civile in automatico)
 VARIANTI = {'phoenix': 'id-jean-grey-earth-616', 'rune-king-thor': None, 'zarathos': None, 'anti-venom': 'id-eddie-brock-earth-616',
             'agent-venom': 'id-flash-thompson', 'spider-gwen': 'id-gwen-stacy-earth-616', 'scarlet-spider-ben-reilly': 'id-ben-reilly-earth-616',

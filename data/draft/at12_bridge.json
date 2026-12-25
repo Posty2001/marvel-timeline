@@ -1,0 +1,962 @@
+{
+ "abomination": {
+  "atlante_id": "id-abomination-earth-616",
+  "creata": false,
+  "md": "Emil Blonsky (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-abomination-earth-616",
+  "wd": "Q60146"
+ },
+ "adam-warlock": {
+  "atlante_id": "id-adam-warlock-earth-616",
+  "creata": false,
+  "md": "Adam Warlock (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-adam-warlock-earth-616",
+  "wd": "Q1735229"
+ },
+ "agent-venom": {
+  "atlante_id": "id-flash-thompson-q552000",
+  "creata": false,
+  "md": "Eugene Thompson (Earth-616)",
+  "ponte": "conferma",
+  "prec": null,
+  "wd": "Q552000"
+ },
+ "annihilus": {
+  "atlante_id": "id-annihilus",
+  "creata": false,
+  "md": "Annihilus (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-annihilus",
+  "wd": "Q771247"
+ },
+ "ant-man": {
+  "atlante_id": "id-ant-man-earth-616",
+  "creata": false,
+  "md": "Scott Lang (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-ant-man-earth-616",
+  "wd": null
+ },
+ "anti-venom": {
+  "atlante_id": "id-eddie-brock-earth-616",
+  "creata": false,
+  "md": null,
+  "ponte": "no",
+  "prec": "id-eddie-brock-earth-616",
+  "wd": "Q9617362"
+ },
+ "apocalypse": {
+  "atlante_id": "id-apocalypse-earth-616",
+  "creata": false,
+  "md": "Harbinger of Apocalypse (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-apocalypse-earth-616",
+  "wd": null
+ },
+ "archangel": {
+  "atlante_id": "id-warren-worthington-iii",
+  "creata": false,
+  "md": "Warren Worthington III (Earth-616)",
+  "ponte": "no",
+  "prec": "id-warren-worthington-iii",
+  "wd": "Q770064"
+ },
+ "baron-mordo": {
+  "atlante_id": "id-baron-mordo-earth-616",
+  "creata": false,
+  "md": "Karl Mordo (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-baron-mordo-earth-616",
+  "wd": "Q2435970"
+ },
+ "beast": {
+  "atlante_id": "id-beast-earth-616",
+  "creata": false,
+  "md": "Man-Beast (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-beast-earth-616",
+  "wd": "Q302186"
+ },
+ "beta-ray-bill": {
+  "atlante_id": "id-beta-ray-bill",
+  "creata": false,
+  "md": "Beta Ray Bill (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-beta-ray-bill",
+  "wd": "Q1987662"
+ },
+ "bishop": {
+  "atlante_id": "id-bishop-earth-616",
+  "creata": false,
+  "md": "David Bishop (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-bishop-earth-616",
+  "wd": null
+ },
+ "black-bolt": {
+  "atlante_id": "id-black-bolt",
+  "creata": false,
+  "md": "Black Bolt (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-black-bolt",
+  "wd": "Q767453"
+ },
+ "black-cat": {
+  "atlante_id": "id-black-cat",
+  "creata": false,
+  "md": "Black Cat's Gang (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-black-cat",
+  "wd": "Q912640"
+ },
+ "black-panther": {
+  "atlante_id": "id-black-panther-earth-616",
+  "creata": false,
+  "md": "T'Challa (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-black-panther-earth-616",
+  "wd": "Q998220"
+ },
+ "black-widow": {
+  "atlante_id": "id-black-widow-earth-616",
+  "creata": false,
+  "md": "Natalia Romanova (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-black-widow-earth-616",
+  "wd": null
+ },
+ "cable": {
+  "atlante_id": "id-cable-earth-616",
+  "creata": false,
+  "md": "Nathan Summers (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-cable-earth-616",
+  "wd": "Q2267017"
+ },
+ "cannonball": {
+  "atlante_id": "id-cannonball",
+  "creata": false,
+  "md": "Cannonball (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-cannonball",
+  "wd": null
+ },
+ "captain-america": {
+  "atlante_id": "id-captain-america-earth-616",
+  "creata": false,
+  "md": "Steven Rogers (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-captain-america-earth-616",
+  "wd": "Q190679"
+ },
+ "captain-britain": {
+  "atlante_id": "id-captain-britain",
+  "creata": false,
+  "md": "Captain Britain (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-captain-britain",
+  "wd": null
+ },
+ "captain-marvel": {
+  "atlante_id": "id-carol-danvers-earth-616",
+  "creata": false,
+  "md": "Carol Danvers (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-carol-danvers-earth-616",
+  "wd": null
+ },
+ "carnage": {
+  "atlante_id": "id-carnage-earth-616",
+  "creata": false,
+  "md": "Carnage (Symbiote) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-carnage-earth-616",
+  "wd": "Q1753328"
+ },
+ "colossus": {
+  "atlante_id": "id-colossus-earth-616",
+  "creata": false,
+  "md": "Star Colossus (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-colossus-earth-616",
+  "wd": "Q60002"
+ },
+ "cyclops": {
+  "atlante_id": "id-cyclops-earth-616",
+  "creata": false,
+  "md": "Ghosts of Cyclops (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-cyclops-earth-616",
+  "wd": "Q857921"
+ },
+ "daredevil": {
+  "atlante_id": "id-daredevil-earth-616",
+  "creata": false,
+  "md": "Joe (Daredevil) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-daredevil-earth-616",
+  "wd": "Q327553"
+ },
+ "deadpool": {
+  "atlante_id": "id-deadpool-earth-616",
+  "creata": false,
+  "md": "Evil Deadpool (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-deadpool-earth-616",
+  "wd": "Q1631090"
+ },
+ "doctor-doom": {
+  "atlante_id": "id-doctor-doom-earth-616",
+  "creata": false,
+  "md": "Avengers (Doctor Doom) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-doctor-doom-earth-616",
+  "wd": "Q430178"
+ },
+ "doctor-octopus": {
+  "atlante_id": "id-doctor-octopus-earth-616",
+  "creata": false,
+  "md": "Otto Octavius (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-doctor-octopus-earth-616",
+  "wd": "Q578094"
+ },
+ "doctor-strange": {
+  "atlante_id": "id-doctor-strange-earth-616",
+  "creata": false,
+  "md": "Stephen Strange (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-doctor-strange-earth-616",
+  "wd": "Q907767"
+ },
+ "doctor-voodoo": {
+  "atlante_id": "id-brother-voodoo",
+  "creata": false,
+  "md": "Daniel Drumm (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-brother-voodoo",
+  "wd": "Q1149808"
+ },
+ "domino": {
+  "atlante_id": "id-domino-earth-616",
+  "creata": false,
+  "md": "Domino (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-domino-earth-616",
+  "wd": null
+ },
+ "dormammu": {
+  "atlante_id": "id-dormammu-q2066394",
+  "creata": false,
+  "md": "Dormammu (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-dormammu-q2066394",
+  "wd": "Q2066394"
+ },
+ "drax": {
+  "atlante_id": "id-drax-the-destroyer-earth-616",
+  "creata": false,
+  "md": "Arthur Douglas (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-drax-the-destroyer-earth-616",
+  "wd": "Q898039"
+ },
+ "electro": {
+  "atlante_id": "id-electro-earth-616",
+  "creata": false,
+  "md": "Emissaries of Evil (Electro) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-electro-earth-616",
+  "wd": null
+ },
+ "emma-frost": {
+  "atlante_id": "id-emma-frost",
+  "creata": false,
+  "md": "Emma Frost (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-emma-frost",
+  "wd": null
+ },
+ "enchantress": {
+  "atlante_id": "id-enchantress",
+  "creata": false,
+  "md": "Enchantress (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-enchantress",
+  "wd": "Q587036"
+ },
+ "falcon": {
+  "atlante_id": "id-falcon-earth-616",
+  "creata": false,
+  "md": "Flying Falcon (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-falcon-earth-616",
+  "wd": null
+ },
+ "galactus": {
+  "atlante_id": "id-galactus-earth-616",
+  "creata": false,
+  "md": "Heralds of Galactus (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-galactus-earth-616",
+  "wd": "Q1429836"
+ },
+ "gambit": {
+  "atlante_id": "id-gambit-earth-616",
+  "creata": false,
+  "md": "Remy LeBeau (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-gambit-earth-616",
+  "wd": "Q2639150"
+ },
+ "gamora": {
+  "atlante_id": "id-gamora-earth-616",
+  "creata": false,
+  "md": null,
+  "ponte": "conferma",
+  "prec": "id-gamora-earth-616",
+  "wd": "Q2721152"
+ },
+ "ghost-rider": {
+  "atlante_id": "id-ghost-rider-earth-616",
+  "creata": false,
+  "md": "Roberto Reyes (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-ghost-rider-earth-616",
+  "wd": "Q868958"
+ },
+ "gladiator-kallark": {
+  "atlante_id": "id-gladiator",
+  "creata": false,
+  "md": "Kallark (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-gladiator",
+  "wd": null
+ },
+ "gorr-the-god-butcher": {
+  "atlante_id": "id-gorr-the-god-butcher-earth-616",
+  "creata": false,
+  "md": "Gorr (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-gorr-the-god-butcher-earth-616",
+  "wd": "Q96379736"
+ },
+ "green-goblin": {
+  "atlante_id": "id-green-goblin-earth-616",
+  "creata": false,
+  "md": "Green Goblin (Construct) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-green-goblin-earth-616",
+  "wd": null
+ },
+ "groot": {
+  "atlante_id": "id-groot-earth-616",
+  "creata": false,
+  "md": "Groot (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-groot-earth-616",
+  "wd": "Q3116935"
+ },
+ "havok": {
+  "atlante_id": "id-havok",
+  "creata": false,
+  "md": "Alexander Summers (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-havok",
+  "wd": "Q849486"
+ },
+ "hawkeye": {
+  "atlante_id": "id-hawkeye-earth-616",
+  "creata": false,
+  "md": "Clinton Barton (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-hawkeye-earth-616",
+  "wd": null
+ },
+ "hela": {
+  "atlante_id": "id-hela-earth-616",
+  "creata": false,
+  "md": "Hela (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-hela-earth-616",
+  "wd": null
+ },
+ "hercules": {
+  "atlante_id": "id-hercules",
+  "creata": false,
+  "md": "Hercules Panhellenios (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-hercules",
+  "wd": null
+ },
+ "hulk": {
+  "atlante_id": "id-hulk-earth-616",
+  "creata": false,
+  "md": "Hell Hulk (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-hulk-earth-616",
+  "wd": "Q188760"
+ },
+ "human-torch": {
+  "atlante_id": "id-human-torch-earth-616",
+  "creata": false,
+  "md": "Jim Hammond (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-human-torch-earth-616",
+  "wd": "Q584585"
+ },
+ "hyperion": {
+  "atlante_id": "id-hyperion",
+  "creata": false,
+  "md": "Mark Milton (Mephisto's Simulacrum) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-hyperion",
+  "wd": null
+ },
+ "iceman": {
+  "atlante_id": "id-iceman",
+  "creata": false,
+  "md": "Iceman (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-iceman",
+  "wd": "Q838088"
+ },
+ "ikaris": {
+  "atlante_id": "id-ikaris-earth-616",
+  "creata": false,
+  "md": "Ikaris (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-ikaris-earth-616",
+  "wd": "Q2320351"
+ },
+ "invisible-woman": {
+  "atlante_id": "id-invisible-woman-earth-616",
+  "creata": false,
+  "md": "Susan Storm (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-invisible-woman-earth-616",
+  "wd": "Q510450"
+ },
+ "iron-fist": {
+  "atlante_id": "id-iron-fist-earth-616",
+  "creata": false,
+  "md": "Daniel Rand (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-iron-fist-earth-616",
+  "wd": "Q1194243"
+ },
+ "iron-man": {
+  "atlante_id": "id-iron-man-earth-616",
+  "creata": false,
+  "md": "Zola Iron Man (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-iron-man-earth-616",
+  "wd": "Q180704"
+ },
+ "jean-grey": {
+  "atlante_id": "id-jean-grey-earth-616",
+  "creata": false,
+  "md": "Jean Grey (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-jean-grey-earth-616",
+  "wd": "Q5350072"
+ },
+ "jubilee": {
+  "atlante_id": "id-jubilee",
+  "creata": false,
+  "md": "Jubilee (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-jubilee",
+  "wd": null
+ },
+ "juggernaut": {
+  "atlante_id": "id-juggernaut",
+  "creata": false,
+  "md": "Juggernaut (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-juggernaut",
+  "wd": "Q841372"
+ },
+ "kang-the-conqueror": {
+  "atlante_id": "id-kang-the-conqueror-earth-616",
+  "creata": false,
+  "md": "Nathaniel Richards (Heroes Reborn) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-kang-the-conqueror-earth-616",
+  "wd": "Q1982051"
+ },
+ "kingpin": {
+  "atlante_id": "id-kingpin-earth-616",
+  "creata": false,
+  "md": "Ozarks Kingpin (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-kingpin-earth-616",
+  "wd": null
+ },
+ "knull": {
+  "atlante_id": "id-knull-earth-616",
+  "creata": false,
+  "md": "Knull (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-knull-earth-616",
+  "wd": "Q85774745"
+ },
+ "kraven-the-hunter": {
+  "atlante_id": "id-kraven-the-hunter-earth-616",
+  "creata": false,
+  "md": "Sergei Kravinoff (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-kraven-the-hunter-earth-616",
+  "wd": "Q654588"
+ },
+ "legion": {
+  "atlante_id": "id-legion",
+  "creata": false,
+  "md": "David Haller (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-legion",
+  "wd": null
+ },
+ "loki": {
+  "atlante_id": "id-loki-earth-616",
+  "creata": false,
+  "md": "Loki Laufeyson (Kid Loki) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-loki-earth-616",
+  "wd": "Q1147326"
+ },
+ "luke-cage": {
+  "atlante_id": "id-luke-cage-earth-616",
+  "creata": false,
+  "md": "Lucas Cage (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-luke-cage-earth-616",
+  "wd": "Q2267760"
+ },
+ "magik": {
+  "atlante_id": "id-magik-earth-616",
+  "creata": false,
+  "md": "Illyana Rasputina (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-magik-earth-616",
+  "wd": "Q2651308"
+ },
+ "magneto": {
+  "atlante_id": "id-magneto-earth-616",
+  "creata": false,
+  "md": "Max Eisenhardt (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-magneto-earth-616",
+  "wd": "Q840291"
+ },
+ "mantis": {
+  "atlante_id": "id-mantis-earth-616",
+  "creata": false,
+  "md": "Mantis (Brandt) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-mantis-earth-616",
+  "wd": null
+ },
+ "mephisto": {
+  "atlante_id": "cos-mephisto",
+  "creata": false,
+  "md": "Mephisto (Earth-616)",
+  "ponte": "conferma",
+  "prec": "cos-mephisto",
+  "wd": "Q2418665"
+ },
+ "moon-knight": {
+  "atlante_id": "id-moon-knight-earth-616",
+  "creata": false,
+  "md": "Ravonna (Moon Knight) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-moon-knight-earth-616",
+  "wd": "Q1037532"
+ },
+ "mr-fantastic": {
+  "atlante_id": "id-mister-fantastic-earth-616",
+  "creata": false,
+  "md": "Reed Richards (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-mister-fantastic-earth-616",
+  "wd": "Q865017"
+ },
+ "ms-marvel-kamala-khan": {
+  "atlante_id": "id-kamala-khan-earth-616",
+  "creata": false,
+  "md": "Kamala Khan (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-kamala-khan-earth-616",
+  "wd": null
+ },
+ "mysterio": {
+  "atlante_id": "id-mysterio-earth-616",
+  "creata": false,
+  "md": "Quentin Beck (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-mysterio-earth-616",
+  "wd": "Q2283843"
+ },
+ "mystique": {
+  "atlante_id": "id-mystique-earth-616",
+  "creata": false,
+  "md": "Raven Darkhölme (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-mystique-earth-616",
+  "wd": "Q737236"
+ },
+ "namor": {
+  "atlante_id": "id-namor-earth-616",
+  "creata": false,
+  "md": "Cabal (Namor) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-namor-earth-616",
+  "wd": "Q613067"
+ },
+ "nebula": {
+  "atlante_id": "id-nebula-earth-616",
+  "creata": false,
+  "md": "Nebula (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-nebula-earth-616",
+  "wd": null
+ },
+ "nightcrawler": {
+  "atlante_id": "id-nightcrawler-earth-616",
+  "creata": false,
+  "md": "Kurt Wagner (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-nightcrawler-earth-616",
+  "wd": "Q5342183"
+ },
+ "nova-richard-rider": {
+  "atlante_id": "id-nova-q2356215",
+  "creata": false,
+  "md": "Nova Corps (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-nova-q2356215",
+  "wd": "Q2356215"
+ },
+ "odin": {
+  "atlante_id": "id-odin-earth-616",
+  "creata": false,
+  "md": "Odin Borson (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-odin-earth-616",
+  "wd": null
+ },
+ "phoenix": {
+  "atlante_id": "id-jean-grey-earth-616",
+  "creata": false,
+  "md": "Jean Grey (Earth-616)",
+  "ponte": "no",
+  "prec": "id-jean-grey-earth-616",
+  "wd": "Q5350072"
+ },
+ "professor-x": {
+  "atlante_id": "id-professor-x-earth-616",
+  "creata": false,
+  "md": "Charles Xavier (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-professor-x-earth-616",
+  "wd": "Q838076"
+ },
+ "psylocke": {
+  "atlante_id": "id-psylocke",
+  "creata": false,
+  "md": "Psylocke (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-psylocke",
+  "wd": null
+ },
+ "punisher": {
+  "atlante_id": "id-punisher-earth-616",
+  "creata": false,
+  "md": "Iron Punisher (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-punisher-earth-616",
+  "wd": "Q729150"
+ },
+ "quicksilver": {
+  "atlante_id": "id-quicksilver",
+  "creata": false,
+  "md": "Quicksilver (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-quicksilver",
+  "wd": "Q929273"
+ },
+ "red-skull": {
+  "atlante_id": "id-red-skull-earth-616",
+  "creata": false,
+  "md": "Johann Shmidt (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-red-skull-earth-616",
+  "wd": "Q2034529"
+ },
+ "rocket-raccoon": {
+  "atlante_id": "id-rocket-raccoon-earth-616",
+  "creata": false,
+  "md": "Rocket Raccoon (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-rocket-raccoon-earth-616",
+  "wd": null
+ },
+ "rogue": {
+  "atlante_id": "id-rogue-earth-616",
+  "creata": false,
+  "md": "Anna Marie LeBeau (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-rogue-earth-616",
+  "wd": "Q838097"
+ },
+ "ronan-the-accuser": {
+  "atlante_id": "id-ronan-the-accuser-earth-616",
+  "creata": false,
+  "md": "Ronan (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-ronan-the-accuser-earth-616",
+  "wd": "Q1772041"
+ },
+ "rune-king-thor": {
+  "atlante_id": "id-thor-earth-616",
+  "creata": false,
+  "md": null,
+  "ponte": "conferma",
+  "prec": "id-thor-earth-616",
+  "wd": null
+ },
+ "sabretooth": {
+  "atlante_id": "id-sabretooth-earth-616",
+  "creata": false,
+  "md": "Victor Creed (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-sabretooth-earth-616",
+  "wd": "Q431862"
+ },
+ "sandman": {
+  "atlante_id": "id-sandman-earth-616",
+  "creata": false,
+  "md": "William Baker (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-sandman-earth-616",
+  "wd": "Q1049890"
+ },
+ "scarlet-spider-ben-reilly": {
+  "atlante_id": "id-ben-reilly-earth-616",
+  "creata": false,
+  "md": null,
+  "ponte": "no",
+  "prec": "id-ben-reilly-earth-616",
+  "wd": null
+ },
+ "scarlet-witch": {
+  "atlante_id": "id-scarlet-witch",
+  "creata": false,
+  "md": "Wanda Maximoff (Onslaught Reborn) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-scarlet-witch",
+  "wd": "Q929285"
+ },
+ "sentry": {
+  "atlante_id": "id-sentry-earth-616",
+  "creata": false,
+  "md": "Super Sentry (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-sentry-earth-616",
+  "wd": null
+ },
+ "shang-chi": {
+  "atlante_id": "id-shang-chi-earth-616",
+  "creata": false,
+  "md": "Zheng Shang-Chi (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-shang-chi-earth-616",
+  "wd": "Q2262357"
+ },
+ "she-hulk": {
+  "atlante_id": "id-she-hulk-earth-616",
+  "creata": false,
+  "md": "Jennifer Walters (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-she-hulk-earth-616",
+  "wd": "Q677627"
+ },
+ "silk": {
+  "atlante_id": "id-silk",
+  "creata": false,
+  "md": "Cindy Moon (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-silk",
+  "wd": null
+ },
+ "silver-surfer": {
+  "atlante_id": "id-silver-surfer-earth-616",
+  "creata": false,
+  "md": "Norrin Radd (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-silver-surfer-earth-616",
+  "wd": "Q95153"
+ },
+ "spider-gwen": {
+  "atlante_id": "id-gwen-stacy-earth-616",
+  "creata": false,
+  "md": null,
+  "ponte": "no",
+  "prec": "id-gwen-stacy-earth-616",
+  "wd": "Q20979395"
+ },
+ "spider-man-2099": {
+  "atlante_id": "id-spider-man-2099-earth-616",
+  "creata": false,
+  "md": "Miguel Ravage (Warp World) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-spider-man-2099-earth-616",
+  "wd": "Q2092660"
+ },
+ "spider-man-miles-morales": {
+  "atlante_id": "id-miles-morales-earth-616",
+  "creata": false,
+  "md": "Miles Morales (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-miles-morales-earth-616",
+  "wd": "Q59826"
+ },
+ "spider-man-peter-parker": {
+  "atlante_id": "id-spider-man-earth-616",
+  "creata": false,
+  "md": "Spider-Man (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-spider-man-earth-616",
+  "wd": null
+ },
+ "spider-woman-jessica-drew": {
+  "atlante_id": "id-jessica-drew-earth-616",
+  "creata": false,
+  "md": "Jessica Drew (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-jessica-drew-earth-616",
+  "wd": "Q1188309"
+ },
+ "star-lord": {
+  "atlante_id": "id-star-lord-earth-616",
+  "creata": false,
+  "md": "Ship (Star-Lord) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-star-lord-earth-616",
+  "wd": "Q3496918"
+ },
+ "storm": {
+  "atlante_id": "id-storm",
+  "creata": false,
+  "md": "Storm (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-storm",
+  "wd": "Q632212"
+ },
+ "surtur": {
+  "atlante_id": "id-surtur",
+  "creata": false,
+  "md": "Surtur (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-surtur",
+  "wd": "Q3247771"
+ },
+ "thanos": {
+  "atlante_id": "id-thanos-earth-616",
+  "creata": false,
+  "md": "Zodiac (Thanos) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-thanos-earth-616",
+  "wd": "Q2276627"
+ },
+ "the-thing": {
+  "atlante_id": "id-thing-earth-616",
+  "creata": false,
+  "md": "War-Thing (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-thing-earth-616",
+  "wd": "Q910204"
+ },
+ "thor": {
+  "atlante_id": "id-thor-earth-616",
+  "creata": false,
+  "md": "Church of Thor (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-thor-earth-616",
+  "wd": "Q717588"
+ },
+ "ultron": {
+  "atlante_id": "id-ultron-earth-616",
+  "creata": false,
+  "md": "Ultron (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-ultron-earth-616",
+  "wd": "Q2474195"
+ },
+ "venom": {
+  "atlante_id": "id-venom-earth-616",
+  "creata": false,
+  "md": "Nan (Venom) (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-venom-earth-616",
+  "wd": "Q1621261"
+ },
+ "vision": {
+  "atlante_id": "id-vision-earth-616",
+  "creata": false,
+  "md": "Vision (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-vision-earth-616",
+  "wd": null
+ },
+ "war-machine": {
+  "atlante_id": "id-war-machine-earth-616",
+  "creata": false,
+  "md": "James Rhodes (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-war-machine-earth-616",
+  "wd": "Q616337"
+ },
+ "wasp": {
+  "atlante_id": "id-wasp-earth-616",
+  "creata": false,
+  "md": "Wonder Wasp (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-wasp-earth-616",
+  "wd": "Q648125"
+ },
+ "winter-soldier": {
+  "atlante_id": "id-bucky-barnes-earth-616",
+  "creata": false,
+  "md": "Bucky Barnes (Earth-616)",
+  "ponte": "no",
+  "prec": "id-bucky-barnes-earth-616",
+  "wd": null
+ },
+ "wolverine": {
+  "atlante_id": "id-wolverine-earth-616",
+  "creata": false,
+  "md": "James Howlett (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-wolverine-earth-616",
+  "wd": "Q186422"
+ },
+ "x-23": {
+  "atlante_id": "id-x-23-earth-616",
+  "creata": false,
+  "md": "X-23 (Earth-616)",
+  "ponte": "conferma",
+  "prec": "id-x-23-earth-616",
+  "wd": "Q1872439"
+ },
+ "zarathos": {
+  "atlante_id": "cos-zarathos",
+  "creata": false,
+  "md": "Zarathos (Earth-616)",
+  "ponte": "no",
+  "prec": "cos-zarathos",
+  "wd": null
+ }
+}

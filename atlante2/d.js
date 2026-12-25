@@ -128,7 +128,9 @@
     sitem('Ritratti privati', 'Importa e gestisci i ritratti locali', function () { go({ v: 'rit' }); });
     sitem('Come leggere i numeri', 'Conteggi, classificazioni e fonti', function () { go({ v: 'cls' }); });
     sitem('Animazioni: ' + (animOn() ? 'attive' : 'ridotte'), 'Preferenza locale della mappa', function () { try { W.localStorage.setItem('tva-atlante-d-anim', animOn() ? 'off' : 'on'); } catch (e) { /* ok */ } A3.render(); });
-    sitem('Interfaccia classica (a70)', 'Ripristina l’Atlas precedente', function () { setOn(false); A3.render(); });
+    /* AT1.2: l'Atlante è uno solo; le funzioni esclusive della versione precedente restano raggiungibili da qui, senza passaggi intermedi */
+    sitem('Archivi tematici', 'Poteri, Reliquiario, Attori, Eventi', function () { var a = c.api; if (a && a.nav) a.nav('catalogo'); });
+    sitem('Cronologie', 'Esplora nel tempo e universi paralleli', function () { var a = c.api; if (a && a.nav) a.nav('cronologie'); });
     sb.addEventListener('click', function () { var o = sm.hidden; sm.hidden = !o; sb.setAttribute('aria-expanded', String(o)); });
     D.addEventListener('keydown', function kd(e) { if (!sb.isConnected) { D.removeEventListener('keydown', kd); return; } if (e.key === 'Escape' && !sm.hidden) { sm.hidden = true; sb.setAttribute('aria-expanded', 'false'); sb.focus(); } });
     var sw = h('div', 'd-setwrap'); sw.appendChild(sb); sw.appendChild(sm); root.insertBefore(sw, root.firstChild);

@@ -1,7 +1,7 @@
 {
  "conteggi": {
-  "attivi": 7168,
-  "totale": 7184
+  "attivi": 7171,
+  "totale": 7187
  },
  "ids": {
   "art-absorbatron": {
@@ -27085,6 +27085,16 @@
    "stato": "attivo",
    "tipo": "identita"
   },
+  "id-doctor-doom-earth-616": {
+   "ids_esterni": {
+    "wikidata": "Q430178"
+   },
+   "ondata": "W0",
+   "origine": "AT12",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "identita"
+  },
   "id-doctor-druid": {
    "ids_esterni": {
     "wikidata": "Q3033512"
@@ -32529,6 +32539,16 @@
    "stato": "attivo",
    "tipo": "p"
   },
+  "id-knull-earth-616": {
+   "ids_esterni": {
+    "wikidata": "Q85774745"
+   },
+   "ondata": "W0",
+   "origine": "AT12",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "identita"
+  },
   "id-komodo": {
    "ids_esterni": {
     "wikidata": "Q3198564"
@@ -34763,6 +34783,16 @@
    "rif": "voce",
    "stato": "attivo",
    "tipo": "p"
+  },
+  "id-miles-morales-earth-616": {
+   "ids_esterni": {
+    "wikidata": "Q59826"
+   },
+   "ondata": "W0",
+   "origine": "AT12",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "identita"
   },
   "id-milla-donovan": {
    "ids_esterni": {
@@ -73771,7 +73801,7 @@
    "tipo": "variante"
   }
  },
- "ids_sha256": "f04fe9f70205534a86be2013c532768dbc162a00199a1658f175418e2d188170",
+ "ids_sha256": "249e6aa3f6a0e7c28631929b82d22e12cabe9f9bdf276c0b128ade561b53448e",
  "politica": "append-only; ID mai riusati; rimozioni solo come lapide con redirect",
  "versione": 1
 }

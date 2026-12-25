@@ -142,6 +142,18 @@ def main():
         out[i] = {'sezioni': [{'t': t, 'x': x} for t, x in S], 'q': {'sezioni': len(S), 'caratteri': car, 'campi': nf, 'relazioni_verificate': nver}, 'generato': 'da fatti verificati del canon (nessun testo copiato)'}
         stat[q] += 1
         if q in ('A', 'B') and r.get('livello') != 'A': liv[i] = q
+    # AT1.2: sezioni approfondite dei 120 combattenti del Draft (fatti strutturati, stato di verifica dichiarato per sezione)
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import at12_build as _A
+        _sc = json.load(open(E/'at12_schede.json'))['schede']
+        for i, sc in _sc.items():
+            S12 = _A.sezioni(sc)
+            if not S12: continue
+            o = out.setdefault(i, {'sezioni': [], 'q': {'sezioni': 0, 'caratteri': 0, 'campi': 0, 'relazioni_verificate': 0}, 'generato': 'AT1.2'})
+            if o['sezioni'] and o.get('generato') != 'AT1.2': o['sezioni'] = [x for x in o['sezioni'] if not x['t'].startswith(tuple(t for t, _ in _A.SEZ))] + [{'t': t, 'x': x} for t, x in S12]
+            else: o['sezioni'] = [{'t': t, 'x': x} for t, x in S12]
+            o['q']['sezioni'] = len(o['sezioni']); o['q']['caratteri'] = sum(len(x['x']) for x in o['sezioni']); o['generato'] = 'da fatti strutturati delle fonti indicate, con stato di verifica per sezione (nessun testo copiato)'
+    except FileNotFoundError: pass
     print(json.dumps({'dossier': len(out), 'qualita': dict(stat), 'promozioni': len(liv), 'identita': sum(1 for r in canon.values() if r['tipo'] == 'identita')}))
     if '--scrivi' in sys.argv:
         (E/'dossier_it.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
