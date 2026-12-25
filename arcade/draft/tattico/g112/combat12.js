@@ -178,7 +178,7 @@ const tcost = (ids, recs) => ids.reduce((a, i) => a + costOf(recs[i]), 0);
 
 function newMatch(idsA, idsB, recs, scn, opt) {
   const mk = (ids) => ({ ids: ids.slice(), info: teamInfo(ids), fs: ids.map((i) => makeFighter(recs[i])), cur: 0 });
-  return { rules: RULES, opt: Object.assign({ rounds: ROUNDS }, opt || {}), scn: scn || 'asgard', teams: [mk(idsA), mk(idsB)], duel: null, over: false, winner: -1, n: 0 };
+  return { rules: RULES, opt: Object.assign({ rounds: ROUNDS }, opt || {}), scn: scn || 'asgard', teams: [mk(idsA), mk(idsB)], duel: null, over: false, winner: -1, n: 0, last: [null, null] };
 }
 const alive = (T) => T.fs.map((f, i) => (f.pv > 0 && !f.out ? i : -1)).filter((i) => i >= 0);
 const cur = (M, s) => M.teams[s].fs[M.teams[s].cur];
@@ -190,13 +190,16 @@ function startDuel(M, ia, ib) {
     f.st = {}; f.fl = {}; f.shield = 0; f.shLife = 0; f.m = Object.assign({}, KIT[f.id].res); f.spd = f.spd0; f.en = EN0; f.used = {}; f.last = null; f.lastSty = null; f.gem = 0; f.stat.duels++;
     if (f.g) { if (f.g.corazza) { f.shield = f.g.corazza; f.shLife = 2; } if (f.g.batteria) f.en = Math.min(ENMAX, f.en + f.g.batteria); }
   });
+  /* G1.13b: una sinergia «a ingresso» vale SOLO per chi ENTRA in campo in questo duello (non per chi vi è rimasto dopo aver vinto) e solo se il COMPAGNO della sinergia è caduto. */
+  const prev = M.last || [null, null]; M.last = [T[0].cur, T[1].cur];
   F.forEach((f, i) => {
-    const fallen = T[i].fs.some((x) => x !== f && x.out), foe = F[1 - i];
+    const entering = !(M.n > 0 && prev[i] === T[i].cur), foe = F[1 - i];
     for (const sy of T[i].info.syn) {
       if (sy.ids.indexOf(f.id) < 0) continue;
+      const partnerOut = sy.ids.some((pid) => pid !== f.id && T[i].fs.some((x) => x.id === pid && x.out));
       if (sy.on === 'mod' && sy.who === f.id) f.fl[sy.flag] = 1;
       if (sy.m) for (const t in sy.m) f.m[t] = (f.m[t] || 1) * sy.m[t];
-      if (sy.on === 'enter' && fallen) {
+      if (sy.on === 'enter' && entering && partnerOut) {
         if (sy.st) for (const e of sy.st) f.st[e[0]] = e[1];
         if (sy.en) f.en = Math.min(ENMAX, f.en + sy.en);
         if (sy.sh) { f.shield += sy.sh; f.shLife = 2; }
@@ -454,7 +457,7 @@ function needsPick(M, s) { const T = M.teams[s], f = T.fs[T.cur]; return !M.over
  * Per ogni mossa legale del nemico si simula il round su una copia: l'intervallo min–max è quindi VALIDO per qualunque scelta del nemico e non dipende da quale scelga. */
 function lclone(M) {
   return { rules: M.rules, opt: M.opt, scn: M.scn, duel: clone(M.duel), over: M.over, winner: M.winner, n: M.n,
-    teams: M.teams.map((T) => ({ ids: T.ids, info: T.info, cur: T.cur, fs: T.fs.map((f, i) => (i === T.cur ? clone(f) : f)) })) };
+    last: M.last, teams: M.teams.map((T) => ({ ids: T.ids, info: T.info, cur: T.cur, fs: T.fs.map((f, i) => (i === T.cur ? clone(f) : f)) })) };
 }
 function sim(M, a, b) { const C = lclone(M); const r = resolve(C, a, b); return { C, r }; }
 function preview(M, s, moveId) {
@@ -550,7 +553,9 @@ function mkRng(seed, n) { let a = (seed >>> 0) + (n || 0) * 0x9E3779B9; const f 
   for (const id in (X.COSTADJ || {})) COSTADJ[id] = X.COSTADJ[id];   /* G1.13: ricalibrazione dei soli costi (statistiche mai alterate) sul roster completo */
   for (const sy of (X.SYN || [])) if (!SYN.some((o) => o.ids.length === sy.ids.length && o.ids.every((i) => sy.ids.indexOf(i) >= 0))) SYN.push(sy);
 })();
-const api = { RULES, REV, ROUNDS, ENMAX, EN0, BUDGET, STY, BEATS, ST, BAD, SCN, KIT, SYN, COST, COSTADJ, ULT_COST, costOf, tcost, makeFighter, newMatch, startDuel, advance, resolve, legal, why, moveOf, allMoves, needsPick, nextIdx, alive, cur, effSpd,
+/* stesso personaggio in due versioni (base + trasformazione): non possono stare nella stessa squadra */
+const sameChar = (a, b) => !!(a && b && a.id !== b.id && (a.base === b.id || b.base === a.id || (a.base && a.base === b.base)));
+const api = { sameChar, RULES, REV, ROUNDS, ENMAX, EN0, BUDGET, STY, BEATS, ST, BAD, SCN, KIT, SYN, COST, COSTADJ, ULT_COST, costOf, tcost, makeFighter, newMatch, startDuel, advance, resolve, legal, why, moveOf, allMoves, needsPick, nextIdx, alive, cur, effSpd,
   preview, sim, lclone, describe, matrix, nash, pick, evalSide, mkRng, REP, TAGN };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TvaCombat12 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

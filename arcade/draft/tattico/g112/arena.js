@@ -1,7 +1,7 @@
 /* G1.12 — Arena 4.2 (prototipo giocabile). Solo presentazione + flusso: tutte le regole stanno in combat12.js. Nessun salvataggio di partita; solo preferenze locali (tva-g112-v1). Niente innerHTML. */
 (function () {
 'use strict';
-const C = window.TvaCombat12, TP = window.TvaPortraits, FXOK = typeof window.TvaFx === 'object';
+const C = window.TvaCombat12, TP = window.TvaPortraits, FXOK = typeof window.TvaFx === 'object', CN = window.TvaCine || null;
 const NS = 'http://www.w3.org/2000/svg', PDEF = '../../assets/draft_portraits/', PKEY = 'tva-g112-v1';
 const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -11,14 +11,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, S.skip ? 0 : S.fast ? ms *
 const say = (t) => { const e = document.getElementById('sr'); if (e) e.textContent = t; };
 let REC = {}, IDS = [];
 const pref = (() => { try { const o = JSON.parse(localStorage.getItem(PKEY) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } })();
-const savePref = () => { try { localStorage.setItem(PKEY, JSON.stringify({ lvl: S.lvl, scn: S.scn, n: S.n, fast: S.fast, tut: pref.tut })); } catch (e) { /* ignorato */ } };
-const S = { screen: 'menu', lvl: pref.lvl || 'agente', scn: pref.scn || 'asgard', n: pref.n === 1 ? 1 : 3, fast: !!pref.fast, sel: [], M: null, rn: null, busy: false, pick: null, skip: false, log: [], stats: null };
+const savePref = () => { try { localStorage.setItem(PKEY, JSON.stringify({ lvl: S.lvl, scn: S.scn, n: S.nLib || S.n, fast: S.fast, tut: pref.tut })); } catch (e) { /* ignorato */ } };
+const S = { screen: 'menu', lvl: pref.lvl || 'agente', scn: pref.scn || 'asgard', n: pref.n === 1 ? 1 : 3, nLib: pref.n === 1 ? 1 : 3, fast: !!pref.fast, sel: [], M: null, rn: null, busy: false, pick: null, skip: false, log: [], stats: null };
 const TAGC = { fisico: '#ecd2a2', tuono: '#ffe27a', magia: '#d98aa0', tecnologia: '#9fc3d6', magnetismo: '#c4c7ce', cosmico: '#e0bb6c', abisso: '#9a6aa8' };
 const STN = { A: 'Attacco', D: 'Difesa', C: 'Controllo', S: 'Carica', U: 'Suprema' };
 const portUrl = (id) => { const u = TP && TP.url && TP.url(id); return u || PDEF + id + '.webp'; };
 /* ---- icone di stile ---- */
 const ICO = { A: ['M5 19 L17 7', 'M13 5 L19 11', 'M17 7 L21 3'], D: ['M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6 Z'], C: ['M3 12 C6 6 18 6 21 12 C18 18 6 18 3 12 Z', 'M12 9.5 a2.5 2.5 0 1 0 0.01 0'], S: ['M13 3 L5 14 H11 L10 21 L19 9 H13 Z'], U: ['M12 2 L14.5 9 L22 9.5 L16 14 L18 21.5 L12 17.5 L6 21.5 L8 14 L2 9.5 L9.5 9 Z'],
-  back: ['M15 5 L8 12 L15 19'], info: ['M12 11 V17', 'M12 7.2 V7.3', 'M12 3 a9 9 0 1 0 0.01 0'], log: ['M5 6 H19', 'M5 12 H19', 'M5 18 H13'], fast: ['M5 6 L12 12 L5 18', 'M13 6 L20 12 L13 18'], help: ['M9.5 9 a2.6 2.6 0 1 1 3.6 2.4 C12.4 11.8 12 12.4 12 13.5', 'M12 17 V17.1', 'M12 3 a9 9 0 1 0 0.01 0'], x: ['M6 6 L18 18', 'M18 6 L6 18'], up: ['M6 15 L12 9 L18 15'], down: ['M6 9 L12 15 L18 9'] };
+  back: ['M15 5 L8 12 L15 19'], info: ['M12 11 V17', 'M12 7.2 V7.3', 'M12 3 a9 9 0 1 0 0.01 0'], log: ['M5 6 H19', 'M5 12 H19', 'M5 18 H13'], fast: ['M5 6 L12 12 L5 18', 'M13 6 L20 12 L13 18'], snd: ['M4 10 H8 L13 6 V18 L8 14 H4 Z', 'M16 9 a4 4 0 0 1 0 6', 'M18.5 6.5 a8 8 0 0 1 0 11'], help: ['M9.5 9 a2.6 2.6 0 1 1 3.6 2.4 C12.4 11.8 12 12.4 12 13.5', 'M12 17 V17.1', 'M12 3 a9 9 0 1 0 0.01 0'], x: ['M6 6 L18 18', 'M18 6 L6 18'], up: ['M6 15 L12 9 L18 15'], down: ['M6 9 L12 15 L18 9'] };
 const icon = (k) => { const s = sv('svg', { viewBox: '0 0 24 24', class: 'i', 'aria-hidden': 'true', focusable: 'false' }); (ICO[k] || []).forEach((d) => sv('path', { d }, s)); return s; };
 const sKey = (m) => (m.ult ? 'U' : m.sty);
 const fnm = (id) => (REC[id] ? REC[id].name.replace(/ \(.*\)$/, '') : id);
@@ -68,6 +68,7 @@ function kitSheet(id, rc) {
 const app = () => document.getElementById('app');
 function topbar(title, back) { const t = $('div', 'top'); if (back) { const b = $('button', 'ic'); b.type = 'button'; b.setAttribute('aria-label', 'Indietro'); b.append(icon('back')); b.addEventListener('click', back); t.append(b); } t.append($('h1', null, title)); const h = $('button', 'ic'); h.type = 'button'; h.setAttribute('aria-label', 'Come si gioca'); h.append(icon('help')); h.addEventListener('click', rulesSheet); t.append(h); return t; }
 function renderMenu() {
+  if (FULL) { if (LS) MP = S42.mpLoad(LS, known); return renderMenuFull(); }
   S.screen = 'menu'; const a = clear(app()); a.append(topbar('Arena 4.2 · prototipo G1.12')); const sc = $('div', 'scr'); a.append(sc);
   const hero = $('div', 'hero'); hero.append($('h2', null, 'Secret Wars Draft'), $('p', null, 'Dodici combattenti, cinque mosse ciascuno. Semplice da imparare, difficile da padroneggiare.')); sc.append(hero);
   const grp = (title, opts, key, val) => { const g = $('div', 'grp'); g.append($('h3', null, title)); const o = $('div', 'opts'); opts.forEach((x) => { const b = $('button', 'opt' + (key === 'scn' ? ' scn' : ''), null); b.type = 'button'; b.setAttribute('aria-pressed', String(val === x[0])); if (key === 'scn') { const m = backdrop(x[0]); m.className = 'bdm'; b.append(m); } b.append($('b', null, x[1]), $('small', null, x[2])); b.addEventListener('click', () => { S[key] = x[0]; savePref(); renderMenu(); }); o.append(b); }); g.append(o); return g; };
@@ -170,12 +171,12 @@ function renderRecruit() {
   const sc = $('div', 'rcs'); sc.id = 'rcs'; a.append(sc);
   sc.append(squadPanel()); const m = $('p', 'rcm2', S.rcMsg || (S.n > 1 && S.sel.length >= S.n ? 'Squadra completa. Tocca un combattente per toglierlo, oppure passa all’ordine di schieramento.' : S.n > 1 ? 'Tocca un combattente per aggiungerlo. L’ordine di scelta sarà l’ordine di ingresso: potrai cambiarlo prima di combattere.' : 'Tocca un combattente per sceglierlo.')); m.id = 'rcm'; m.setAttribute('aria-live', 'polite'); sc.append(m); S.rcMsg = '';
   const lft = $('div', 'lft'), rgt = $('div', 'rgt'); lft.append(...sc.childNodes); const r = recCards(); if (r) lft.append(r); const au = autoRow(); if (au) lft.append(au); rgt.append(catalogue()); sc.append(lft, rgt);
-  const bar = $('div', 'sq'); const go = $('button', 'btn pri', S.n > 1 ? 'Ordina e combatti' : 'Via'); go.type = 'button'; go.id = 'vi'; go.disabled = S.sel.length < S.n;
-  go.addEventListener('click', () => (S.n > 1 ? renderOrder() : startMatch())); const rs = $('button', 'btn sec', 'Svuota'); rs.type = 'button'; rs.id = 'rst'; rs.disabled = !S.sel.length; rs.addEventListener('click', () => { S.sel = []; S.rcMsg = 'Squadra svuotata.'; renderRecruit(); }); bar.append(rs, go); a.append(bar);
+  const bar = $('div', 'sq'); const go = $('button', 'btn pri', S.gm === 'sim' ? 'Conferma la squadra A' : S.gm === 'coppa' ? 'Inizia la Coppa' : S.n > 1 ? 'Ordina e combatti' : 'Via'); go.type = 'button'; go.id = 'vi'; go.disabled = S.sel.length < S.n;
+  go.addEventListener('click', () => { if (FULL && S.gm === 'sim') { SIM.teamA = S.sel.slice(); return renderSim(); } if (FULL && S.gm === 'coppa') return startCup(false); return S.n > 1 ? renderOrder() : startMatch(); }); const rs = $('button', 'btn sec', 'Svuota'); rs.type = 'button'; rs.id = 'rst'; rs.disabled = !S.sel.length; rs.addEventListener('click', () => { S.sel = []; S.rcMsg = 'Squadra svuotata.'; renderRecruit(); }); bar.append(rs, go); a.append(bar);
 }
 /* ---- ordine di schieramento ---- */
 function renderOrder() {
-  S.screen = 'order'; const a = clear(app()); a.append(topbar('Ordine di schieramento', renderRecruit)); const sc = $('div', 'rcs'); sc.id = 'ordr'; a.append(sc);
+  S.screen = 'order'; if (FULL && !S.foe) S.foe = foeTeam(); if (FULL) persist('order'); const a = clear(app()); a.append(topbar('Ordine di schieramento', FULL && (S.gm === 'draft' || S.gm === 'coppa') ? renderMenu : renderRecruit)); const sc = $('div', 'rcs'); sc.id = 'ordr'; a.append(sc);
   sc.append($('p', 'rcm2', 'Chi sta in cima apre il combattimento. Quando un combattente cade, entra il successivo della lista.'));
   const lst = $('ol', 'ord'); S.sel.forEach((id, i) => {
     const li = $('li', 'oc'); li.dataset.id = id; li.append($('span', 'n', String(i + 1)), thumb(id), (() => { const t = $('span', 'tx'); t.append($('b', null, fnm(id)), $('span', 'sub', RC.roleOf(id) + ' · costo ' + cst(id))); return t; })());
@@ -187,27 +188,29 @@ function renderOrder() {
   const bar = $('div', 'sq'); const sg = $('button', 'btn sec', 'Ordine consigliato'); sg.type = 'button'; sg.id = 'sgo'; sg.addEventListener('click', () => { S.sel = RC.suggestOrder(S.sel); S.rcMsg = 'Ordine consigliato applicato.'; renderOrder(); });
   const go = $('button', 'btn pri', 'Combatti'); go.type = 'button'; go.id = 'go'; go.addEventListener('click', startMatch); bar.append(sg, go); a.append(bar);
 }
-function foeTeam() {
-  const rn = C.mkRng((Date.now() ^ 0x5bd1) & 0x7fffffff); if (S.n === 1) { const c = IDS.filter((i) => i !== S.sel[0]); return [c[Math.floor(rn() * c.length)]]; }
-  const all = []; for (let a = 0; a < 12; a++) for (let b = a + 1; b < 12; b++) for (let c = b + 1; c < 12; c++) { const t = [IDS[a], IDS[b], IDS[c]]; if (t.reduce((x, i) => x + C.costOf(REC[i]), 0) <= C.BUDGET && !t.some((i) => S.sel.indexOf(i) >= 0)) all.push(t); }
-  const t = (all.length ? all : [IDS.filter((i) => S.sel.indexOf(i) < 0).slice(0, 3)])[Math.floor(rn() * (all.length || 1))]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(rn() * (i + 1)); const x = t[i]; t[i] = t[j]; t[j] = x; } return t;
+function foeTeam() { /* G1.13b: campiona su TUTTO il roster (budget, identità, trasformazioni, difficoltà) — vedi TvaRecruit12.cpuTeam */
+  if (FULL && S.seed != null) { const c = S.gm === 'coppa' ? cupOf() : null; return RC.cpuTeam(IDS, REC, C.mkRng(c ? (c.seed + 7919 * c.n) & 0x7fffffff : S.seed ^ 0x5bd1, 0), S.lvl, S.sel, S.n); }
+  return RC.cpuTeam(IDS, REC, C.mkRng((Date.now() ^ 0x5bd1) & 0x7fffffff), S.lvl, S.sel, S.n);
 }
 function startMatch() {
-  const foe = foeTeam(); S.M = C.newMatch(S.sel, foe, REC, S.scn); S.rn = C.mkRng((Date.now() ^ 0x9e37) & 0x7fffffff); S.log = []; S.pick = null; S.busy = false;
-  S.stats = [0, 1].map((s) => { const o = {}; S.M.teams[s].ids.forEach((i) => { o[i] = { dealt: 0, taken: 0, pas: 0, cnt: 0, ult: 0 }; }); return o; }); savePref(); C.startDuel(S.M, 0, 0); S.screen = ''; newDuel(true);
+  if (FULL) {
+    if (S.seed == null || !S.rid) freshMatchIds(); const foe = S.foe && S.foe.length === S.n ? S.foe : foeTeam(); S.foe = foe;
+    S.M = C.newMatch(S.sel, foe, REC, S.scn); S.pick = null; S.busy = false; S.skip = false;
+  } else { const foe = foeTeam(); S.M = C.newMatch(S.sel, foe, REC, S.scn); S.rn = C.mkRng((Date.now() ^ 0x9e37) & 0x7fffffff); S.log = []; S.pick = null; S.busy = false; }
+  S.stats = [0, 1].map((s) => { const o = {}; S.M.teams[s].ids.forEach((i) => { o[i] = { dealt: 0, taken: 0, pas: 0, cnt: 0, ult: 0 }; }); return o; }); savePref(); if (FULL) saveLast(); C.startDuel(S.M, 0, 0); S.screen = ''; newDuel(true);
 }
 /* ---- battaglia ---- */
 const P = [null, null];
 const curF = (s) => C.cur(S.M, s);
 function card(s) {
   const c = $('div', 'fc s' + s); const cd = $('div', 'cd'); const im = $('img'); im.alt = ''; cd.append(im, $('div', 'sh')); const nm = $('div', 'nm'); nm.append($('em', 'who', s === 0 ? 'TU' : 'CPU'), $('span')); nm.firstChild.style.fontStyle = 'normal'; cd.append(nm);
-  const pas = $('div', 'pas'); cd.append(pas); const ft = $('div', 'ft'); const hp = $('div', 'hp'); const hi = $('i'), hu = $('u'), hb = $('b'); hp.append(hi, hu, hb); const pips = $('div', 'pips'); const stc = $('div', 'stc'); ft.append(hp, pips, stc); cd.append(ft); const fxl = $('div', 'fxl'); cd.append(fxl); c.append(cd);
-  P[s] = { c, cd, im, nm: nm.lastChild, hi, hu, hb, hp, pips, stc, fxl, pas }; return c;
+  const pas = $('div', 'pas'); cd.append(pas); const ft = $('div', 'ft'); const hp = $('div', 'hp'); const hi = $('i'), hu = $('u'), hb = $('b'), hs = $('s'); hp.append(hs, hi, hu, hb); const pips = $('div', 'pips'); const stc = $('div', 'stc'); ft.append(hp, pips, stc); cd.append(ft); const fxl = $('div', 'fxl'); cd.append(fxl); c.append(cd);
+  P[s] = { hs, en0: -1, c, cd, im, nm: nm.lastChild, hi, hu, hb, hp, pips, stc, fxl, pas }; return c;
 }
 function paint(s) {
-  const f = curF(s), p = P[s], k = C.KIT[f.id]; p.nm.textContent = fnm(f.id); if (p.im.getAttribute('data-id') !== f.id) { p.im.src = portUrl(f.id); p.im.setAttribute('data-id', f.id); }
-  const pc = Math.max(0, f.pv) / f.pvMax; p.hi.style.width = (pc * 100) + '%'; p.hu.style.width = Math.min(100, f.shield / f.pvMax * 100) + '%'; p.hu.style.display = f.shield > 0 ? '' : 'none'; p.hb.textContent = Math.max(0, Math.round(f.pv)) + '/' + f.pvMax + (f.shield > 0 ? ' · ◈' + Math.round(f.shield) : ''); p.hp.classList.toggle('lo', pc < 0.3);
-  clear(p.pips); for (let i = 0; i < C.ENMAX; i++) p.pips.append($('i', i < f.en ? 'on' : '')); p.pips.append($('span', null, f.en + ' En'));
+  const f = curF(s), p = P[s], k = C.KIT[f.id]; p.nm.textContent = fnm(f.id); if (CN) { if (!p.cb) { p.cb = $('em', 'cbadge'); p.nm.parentNode.append(p.cb); } p.cb.textContent = f.cls; p.cb.setAttribute('aria-label', 'Classe ' + f.cls); } if (p.im.getAttribute('data-id') !== f.id) { p.im.src = portUrl(f.id); p.im.setAttribute('data-id', f.id); }
+  const pc = Math.max(0, f.pv) / f.pvMax; p.hi.style.width = (pc * 100) + '%'; if (p.hs) p.hs.style.width = (pc * 100) + '%'; p.cd.dataset.cls = String(f.cls || 'D').replace('+', 'p'); p.hu.style.width = Math.min(100, f.shield / f.pvMax * 100) + '%'; p.hu.style.display = f.shield > 0 ? '' : 'none'; p.hb.textContent = Math.max(0, Math.round(f.pv)) + '/' + f.pvMax + (f.shield > 0 ? ' · ◈' + Math.round(f.shield) : ''); p.hp.classList.toggle('lo', pc < 0.3);
+  clear(p.pips); for (let i = 0; i < C.ENMAX; i++) p.pips.append($('i', i < f.en ? 'on' + (!RM && p.en0 >= 0 && i >= p.en0 && i < f.en ? ' gain' : '') : '')); p.en0 = f.en; p.pips.append($('span', null, f.en + ' En'));
   clear(p.stc); Object.keys(f.st).forEach((n) => { const d = C.ST[n]; if (!d) return; const i = $('i', C.BAD.indexOf(n) >= 0 ? '' : 'g', d.n + ' ' + f.st[n]); i.title = d.d; i.setAttribute('aria-label', d.n + ': ' + d.d); p.stc.append(i); });
   if (f.fl.prepActive) { const i = $('i', 'g', 'Preparazione'); i.title = 'La prossima mossa Attacco o Controllo fa +30%'; p.stc.append(i); }
   p.pas.textContent = k.p.n; p.pas.title = k.p.d; p.cd.classList.toggle('ko', f.pv <= 0);
@@ -216,10 +219,11 @@ function roundDots(a) { const h = $('div', 'rnd'); const r = S.M.duel ? S.M.duel
 function squadDots(s) { const w = $('div', 'sq3'); S.M.teams[s].fs.forEach((f, i) => w.append($('i', f.out || f.pv <= 0 ? 'out' : i === S.M.teams[s].cur ? 'cur on' : 'on'))); return w; }
 function renderBattle() {
   S.screen = 'battle'; const a = clear(app()); const bt = $('div', 'bt'); a.append(bt);
-  const hd = $('div', 'hd'); const bk = $('button', 'ic'); bk.type = 'button'; bk.setAttribute('aria-label', 'Esci dalla partita'); bk.append(icon('back')); bk.addEventListener('click', () => { if (!S.busy || S.M.over) renderMenu(); else renderMenu(); });
+  const hd = $('div', 'hd'); const bk = $('button', 'ic'); bk.type = 'button'; bk.setAttribute('aria-label', 'Esci dalla partita'); bk.append(icon('back')); const leave = () => { if (S.screen === 'end') return; if (S.busy && !S.M.over) { S.skip = true; say('Attendi la fine del round…'); setTimeout(leave, 150); } else renderMenu(); }; bk.addEventListener('click', () => (FULL ? leave() : renderMenu()));
   const sc = $('div', 'sc', C.SCN[S.M.scn].n); sc.title = C.SCN[S.M.scn].d; const rd = $('div'); rd.id = 'rd'; const lg = $('button', 'ic'); lg.type = 'button'; lg.setAttribute('aria-label', 'Registro della partita'); lg.append(icon('log')); lg.addEventListener('click', logSheet); const fs = $('button', 'ic'); fs.type = 'button'; fs.setAttribute('aria-label', 'Animazioni veloci'); fs.setAttribute('aria-pressed', String(S.fast)); fs.append(icon('fast')); fs.style.borderColor = S.fast ? 'var(--gold)' : ''; fs.addEventListener('click', () => { S.fast = !S.fast; savePref(); fs.setAttribute('aria-pressed', String(S.fast)); fs.style.borderColor = S.fast ? 'var(--gold)' : ''; });
-  hd.append(bk, sc); if (S.n > 1) { const t = $('div'); t.id = 'sqd'; hd.append(t); } hd.append(rd, fs, lg); bt.append(hd);
-  const ar = $('div', 'ar'); ar.id = 'ar'; ar.append(backdrop(S.M.scn)); const mid = $('div', 'mid'); mid.append($('span', 'vs', 'VS')); const m0 = $('div', 'mc'), m1 = $('div', 'mc'); m0.id = 'mc0'; m1.id = 'mc1'; mid.prepend(m0); mid.append(m1);
+  hd.append(bk, sc); if (S.n > 1) { const t = $('div'); t.id = 'sqd'; hd.append(t); } let sb = null; if (CN) { sb = $('button', 'ic snd'); sb.type = 'button'; sb.setAttribute('aria-label', 'Suoni'); sb.setAttribute('aria-pressed', String(!!CN.sound.on)); sb.append(icon('snd')); sb.addEventListener('click', () => { CN.setSound(!CN.sound.on); sb.setAttribute('aria-pressed', String(CN.sound.on)); sb.title = CN.sound.on ? 'Suoni attivi' : 'Suoni spenti'; }); sb.title = CN.sound.on ? 'Suoni attivi' : 'Suoni spenti'; }
+  hd.append(rd); if (sb) hd.append(sb); hd.append(fs, lg); bt.append(hd);
+  const ar = $('div', 'ar'); ar.id = 'ar'; ar.append(backdrop(S.M.scn)); if (CN && !RM) ar.append(CN.layers(S.M.scn)); const mid = $('div', 'mid'); mid.append($('span', 'vs', 'VS')); const m0 = $('div', 'mc'), m1 = $('div', 'mc'); m0.id = 'mc0'; m1.id = 'mc1'; mid.prepend(m0); mid.append(m1);
   ar.append(card(1), mid, card(0)); bt.append(ar); const st = $('div', 'str'); st.id = 'hint'; bt.append(st); const pv = $('div'); pv.id = 'pvw'; bt.append(pv); const dk = $('div', 'dock'); dk.id = 'dock'; bt.append(dk); refresh(); renderDock();
 }
 function refresh() { paint(0); paint(1); const rd = document.getElementById('rd'); if (rd) roundDots(rd); if (S.n > 1) { const q = document.getElementById('sqd'); if (q) { clear(q); const w = $('div', 'sq3'); S.M.teams[0].fs.forEach((f, i) => w.append($('i', f.out || f.pv <= 0 ? 'out' : i === S.M.teams[0].cur ? 'cur on' : 'on'))); q.append(w); } } }
@@ -240,7 +244,7 @@ function renderPreview() {
   const bt = $('div', 'bt2'); const go = $('button', 'btn pri', 'Conferma'); go.type = 'button'; go.addEventListener('click', () => commit(m.id)); const dt = $('button', 'btn sec'); dt.type = 'button'; dt.setAttribute('aria-label', 'Dettagli della mossa'); dt.append(icon('info')); dt.addEventListener('click', () => sheet((sh, close) => { sh.append($('h3', null, m.n), $('p', null, STN[k] + ' · ' + (m.cost ? 'costo ' + m.cost + ' Energia' : 'gratis'))); const ul = $('ul'); C.describe(m).forEach((l) => ul.append($('li', null, l))); sh.append(ul); if (m.f) sh.append($('p', null, m.f)); sh.append($('h4', null, 'Intervalli'), $('p', null, 'Danni e Energia sono calcolati su ogni possibile risposta del nemico: valgono qualunque cosa scelga.')); closeBtn(sh, close); })); bt.append(go, dt); w.append(bt);
 }
 /* ---- esecuzione del round ---- */
-function fxOn(s, tag, kind, big) { if (!FXOK || RM || !P[s]) return; try { const o = window.TvaFx.make(tag || 'fisico', kind, big); o.el.style.setProperty('--c', TAGC[tag] || '#ecd2a2'); P[s].fxl.append(o.el); setTimeout(() => o.el.remove(), o.ms + 120); } catch (e) { /* senza effetti */ } }
+function fxOn(s, tag, kind, big) { if (CN) CN.play(kind === 'hit' || kind === 'cast' ? 'hit' : kind, !!big); if (!FXOK || RM || !P[s]) return; try { const o = window.TvaFx.make(tag || 'fisico', kind, big); o.el.style.setProperty('--c', TAGC[tag] || '#ecd2a2'); P[s].fxl.append(o.el); setTimeout(() => o.el.remove(), o.ms + 120); } catch (e) { /* senza effetti */ } }
 function fnum(s, txt, cls) { const n = $('div', 'fn ' + (cls || ''), txt); P[s].fxl.append(n); setTimeout(() => n.remove(), 1200); }
 function callout(s, txt, pas) { const n = $('div', 'co' + (pas ? ' p' : ''), txt); P[s].cd.append(n); setTimeout(() => n.remove(), 1600); }
 function banner(t, sub) { const ar = document.getElementById('ar'); if (!ar) return; const n = $('div', 'rb'); n.append($('b', null, t)); if (sub) n.append($('small', null, sub)); ar.append(n); setTimeout(() => n.remove(), 1600); }
@@ -252,9 +256,10 @@ async function commit(myId) {
   const foeId = C.pick(S.M, 1, S.lvl, S.rn); const f0 = curF(0), f1 = curF(1), mm = [C.moveOf(f0, myId), C.moveOf(f1, foeId)];
   const pre = [f0.pv, f1.pv]; const r = C.resolve(S.M, myId, foeId); if (r.rejected) { S.busy = false; renderDock(); return; }
   renderDock(); document.getElementById('pvw') && clear(document.getElementById('pvw')); const rn = S.M.duel.done ? S.M.duel.res.round : S.M.duel.round - 1;
+  S.log.push({ dn: S.M.n, rn, a: myId, b: foeId, mm: [mm[0].n, mm[1].n], names: [fnm(f0.id), fnm(f1.id)], ev: r.events, scn: S.M.scn }); persist('duel');
   /* 1) rivelazione */ moveChip(0, mm[0]); await wait(260); moveChip(1, mm[1]); await wait(520);
   const rel = r.events.find((e) => e.t === 'rel'); const cutI = rel ? (rel.cut[0] ? 0 : rel.cut[1] ? 1 : -1) : -1;
-  if (mm[0].ult || mm[1].ult) { const u = mm[0].ult ? 0 : 1, x = $('div', 'ult'); const w = $('div'); w.append($('small', null, u === 0 ? 'SUPREMA' : 'SUPREMA DEL NEMICO'), $('b', null, mm[u].n)); x.append(w); if (ar) ar.append(x); setTimeout(() => x.remove(), 1300); await wait(900); }
+  if (mm[0].ult || mm[1].ult) { const u = mm[0].ult ? 0 : 1; if (CN && ar) { const uf = curF(u); const q = CN.ult(u, fnm(uf.id), mm[u].n, tagOf(mm[u]), portUrl(uf.id), uf.cls, { rm: RM }); ar.append(q.el); setTimeout(() => q.el.remove(), q.ms + 80); await wait(Math.min(q.ms, 1500)); } else { const x = $('div', 'ult'); const w = $('div'); w.append($('small', null, u === 0 ? 'SUPREMA' : 'SUPREMA DEL NEMICO'), $('b', null, mm[u].n)); x.append(w); if (ar) ar.append(x); setTimeout(() => x.remove(), 1300); await wait(900); } }
   /* 2) relazione tra gli stili */
   if (rel) { const who = rel.wins[0] ? 0 : rel.wins[1] ? 1 : -1; if (who >= 0) { const o = 1 - who; const t = cutI >= 0 ? 'INTERROTTO' : rel.warded[o] ? 'AGGIRATO' : mm[who].sty === 'D' ? 'PARATO' : rel.surp[o] ? 'SORPRESO' : mm[who].sty === 'C' ? 'AGGIRATO' : 'IN VANTAGGIO'; banner(t, STN[sKey(mm[who])] + ' batte ' + STN[sKey(mm[o])].toLowerCase()); await wait(700); } }
   /* 3) eventi */
@@ -272,24 +277,26 @@ async function commit(myId) {
     else if (e.t === 'note' && (e.t2 === 'fizzle' || e.t2 === 'surprised' || e.t2 === 'bypassed' || e.t2 === 'blocked')) { callout(e.s, ({ fizzle: 'INTERROTTA', surprised: 'SORPRESA', bypassed: 'AGGIRATA', blocked: 'PARATA' })[e.t2] + ' · ' + e.n, false); }
   }
   S.stats[0][f0.id].ult += mm[0].ult ? 1 : 0; S.stats[1][f1.id].ult += mm[1].ult ? 1 : 0;
-  refresh(); await wait(450); S.log.push({ rn, a: myId, b: foeId, mm: [mm[0].n, mm[1].n], names: [fnm(f0.id), fnm(f1.id)], ev: r.events, scn: S.M.scn }); if (ar) ar.removeEventListener('click', skip);
+  refresh(); await wait(450); if (ar) ar.removeEventListener('click', skip);
   [0, 1].forEach((s) => { const e = document.getElementById('mc' + s); if (e) e.className = 'mc'; });
   say('Round ' + rn + ': ' + fnm(f0.id) + ' ' + Math.round(f0.pv) + ' PV, ' + fnm(f1.id) + ' ' + Math.round(f1.pv) + ' PV');
   if (r.done) await endDuel(r.res); else { S.busy = false; renderDock(); }
 }
 async function endDuel(res) {
-  const ar = document.getElementById('ar'), w = res.winner; const st = $('div', 'stamp' + (w === 0 ? ' w' : '')); st.textContent = w < 0 ? 'DOPPIO KO' : res.ko ? 'K.O.' : 'AI PUNTI'; if (ar) ar.append(st); await wait(1300); st.remove();
+  const ar = document.getElementById('ar'), w = res.winner; const st = $('div', 'stamp' + (w === 0 ? ' w' : '')); st.textContent = w < 0 ? 'DOPPIO KO' : res.ko ? 'K.O.' : 'AI PUNTI'; if (CN && res.ko && ar) { const lo = res.winner === 0 ? 1 : 0; const q = CN.ko(lo, res.winner < 0 ? 'Doppio K.O.' : fnm(curF(lo).id), { rm: RM }); ar.append(q.el); setTimeout(() => q.el.remove(), q.ms + 80); } if (ar) ar.append(st); await wait(1300); st.remove();
   if (S.M.over) return endMatch();
   const nxt = [0, 1].map((s) => { const T = S.M.teams[s]; const al = T.fs.map((f, i) => (f.pv > 0 && !f.out ? i : -1)).filter((i) => i >= 0); return al.includes(T.cur) ? T.cur : al[0]; }); C.advance(S.M, nxt[0], nxt[1]); S.busy = false; S.pick = null; newDuel(false);
 }
 async function newDuel(first) {
   if (S.screen !== 'battle') renderBattle(); else { refresh(); renderDock(); }
   const ar = document.getElementById('ar'); refresh(); renderDock();
-  const a = curF(0), b = curF(1); const ov = $('div', 'vsi'); const w = $('div'); w.append($('b', null, 'VS'), $('p', null, fnm(a.id) + '  ·  ' + fnm(b.id))); const sy = S.M.duel.syn.filter(Boolean); if (sy.length) w.append($('small', null, '✦ Sinergia: ' + sy.join(', '))); ov.append(w); if (ar && !S.fast) { ar.append(ov); setTimeout(() => ov.remove(), 1700); }
+  const a = curF(0), b = curF(1); const sy = S.M.duel.syn.filter(Boolean);
+  if (ar && !S.fast) { if (CN) { const q = CN.vs({ name: fnm(a.id), cls: a.cls, url: portUrl(a.id) }, { name: fnm(b.id), cls: b.cls, url: portUrl(b.id) }, sy, { rm: RM }); ar.append(q.el); setTimeout(() => q.el.remove(), q.ms + 80); } else { const ov = $('div', 'vsi'); const w = $('div'); w.append($('b', null, 'VS'), $('p', null, fnm(a.id) + '  ·  ' + fnm(b.id))); if (sy.length) w.append($('small', null, '✦ Sinergia: ' + sy.join(', '))); ov.append(w); ar.append(ov); setTimeout(() => ov.remove(), 1700); } }
   if (sy.length) { S.M.duel.syn.forEach((n, s) => { if (n) setTimeout(() => callout(s, 'SINERGIA · ' + n, true), 400); }); }
-  say('Duello: ' + fnm(a.id) + ' contro ' + fnm(b.id));
+  say('Duello: ' + fnm(a.id) + ' contro ' + fnm(b.id)); persist('duel');
 }
 function endMatch() {
+  if (FULL) recordResult();
   if (!window.TvaFinale) return endMatchLegacy();
   S.screen = 'end'; const a = clear(app()); const FN = window.TvaFinale; const A = FN.analyze(S.M, S.log, fnm); const sc = $('div', 'scr fin f' + A.result); a.append(topbar('Fine partita')); a.append(sc);
   S.fin = A; const cls = (c) => 'k' + String(c || 'D').replace('+', 'p');
@@ -298,6 +305,8 @@ function endMatch() {
   const T = { win: ['Vittoria', 'La tua squadra resta in piedi.'], lose: ['Sconfitta', 'La CPU chiude la partita.'], draw: ['Pareggio', 'Nessuno ha prevalso.'] }[A.result];
   H.append($('small', 'k', SCNN(A.scn)), $('h2', null, T[0]), $('p', null, T[1] + ' ' + A.duelsWon[0] + '–' + A.duelsWon[1] + ' nei duelli.'));
   if (A.result === 'win' && !RM) { const cf = $('div', 'fconf'); cf.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 18; i++) { const x = $('i'); x.style.setProperty('--x', (i * 5.6 + (i % 3) * 2) + '%'); x.style.setProperty('--d', (i % 6) * 0.18 + 's'); cf.append(x); } H.append(cf); }
+  if (FULL && S.gm === 'coppa') { const c = cupOf(), cr = S.cupRes; const L = cr && cr.champion ? 'Campione di Battleworld! La Coppa è tua.' : cr && cr.done ? 'Eliminato: la Coppa finisce qui.' : c ? 'Incontro superato. Prossimo: incontro ' + (c.n + 1) + ' di 3.' : 'Coppa conclusa.'; H.append($('p', 'fcup', L)); }
+  if (FULL && S.saveFail) H.append($('p', 'str warn', 'Non è stato possibile registrare l’esito (archivio non disponibile o di una versione più recente): la partita resta salvata e non è stata contata.'));
   sc.append(H);
   /* 2) protagonista (MVP) */
   const mv = A.mvp; if (mv) {
@@ -321,13 +330,21 @@ function endMatch() {
     c.append(im, hd, st); grid.append(c);
   }); SX.append(grid); sc.append(SX);
   /* 5) momenti decisivi (solo dal registro reale) */
-  if (A.moments.length) { const MS = $('section', 'mom'); MS.append($('h3', null, 'Momenti decisivi')); const ol = $('ol'); A.moments.forEach((m) => { const li = $('li', m.s === 0 ? 'me' : 'ffoe'); li.append($('small', null, 'Round ' + m.rn), $('span', null, m.text)); ol.append(li); }); MS.append(ol); sc.append(MS); }
+  if (A.moments.length) { const MS = $('section', 'mom'); MS.append($('h3', null, 'Momenti decisivi')); const ol = $('ol'); A.moments.forEach((m) => { const li = $('li', m.s === 0 ? 'me' : 'ffoe'); li.append($('small', null, 'Duello ' + m.dn + ' · Round ' + m.rn), $('span', null, m.text)); ol.append(li); }); MS.append(ol); sc.append(MS); }
   /* 6) analisi breve */
   const AN = $('section', 'ana'); AN.append($('h3', null, 'Analisi della partita')); A.analysis.forEach((t) => AN.append($('p', null, t))); sc.append(AN);
   /* 7) azioni */
-  const cta = $('div', 'cta fcta'); const rr = $('button', 'btn pri', 'Rivincita'); rr.type = 'button'; rr.addEventListener('click', startMatch);
-  const mm = $('button', 'btn sec', 'Cambia squadra'); mm.type = 'button'; mm.addEventListener('click', () => { S.sel = []; renderRecruit(); });
-  const bk = $('button', 'btn sec', 'Modalità'); bk.type = 'button'; bk.addEventListener('click', renderMenu); cta.append(rr, mm, bk); sc.append(cta);
+  const cta = $('div', 'cta fcta'); const mkb = (cls, txt, fn, id) => { const b = $('button', cls, txt); b.type = 'button'; if (id) b.id = id; b.addEventListener('click', fn); return b; };
+  const bk = mkb('btn sec', 'Modalità', renderMenu);
+  if (!FULL) cta.append(mkb('btn pri', 'Rivincita', startMatch), mkb('btn sec', 'Cambia squadra', () => { S.sel = []; renderRecruit(); }), bk);
+  else {
+    S.foe = null;
+    if (S.gm === 'libero') cta.append(mkb('btn pri', 'Rivincita', () => { freshMatchIds(); startMatch(); }, 'again'), mkb('btn sec', 'Cambia squadra', () => { freshMatchIds(); S.sel = []; renderRecruit(); }), bk);
+    else if (S.gm === 'draft') cta.append(mkb('btn pri', 'Nuovo Draft', () => beginMode('draft'), 'again'), bk);
+    else if (S.gm === 'coppa') { const c = cupOf(); cta.append(c ? mkb('btn pri', 'Prossimo incontro', () => { freshMatchIds(); S.cupN = c.n; S.scn = S42.cupScn(c); S.sel = c.team.slice(); renderOrder(); }, 'again') : mkb('btn pri', 'Nuova Coppa', () => beginMode('coppa'), 'again'), bk); }
+    else cta.append(bk);
+  }
+  sc.append(cta);
   /* 8) approfondimenti secondari */
   const dp = $('details', 'deep'); dp.append($('summary', null, 'Tabella dettagliata e registro')); const tb = $('div', 'ftb'); const h = $('div', 'h'); ['Combattente', 'Danni', 'Subiti', 'Passive', 'Contro.'].forEach((x) => h.append($('span', null, x))); tb.append(h);
   A.fighters.forEach((f) => { const d = $('div'); d.append($('b', null, (f.s === 0 ? '' : '[CPU] ') + f.name)); [f.dealt, f.taken, f.passives, f.counters].forEach((x) => d.append($('span', null, String(x)))); tb.append(d); }); dp.append(tb);
@@ -351,14 +368,191 @@ function narr(e, names) {
 }
 function logSheet() {
   sheet((sh, close) => { sh.append($('h3', null, 'Registro')); const lg = $('div', 'lg'); sh.append(lg); if (!S.log.length) lg.append($('p', 'sys', 'Nessun round ancora.'));
-    S.log.forEach((L) => { lg.append($('p', 'sys', 'Round ' + L.rn + ' · ' + L.names[0] + ': ' + L.mm[0] + ' · ' + L.names[1] + ': ' + L.mm[1])); L.ev.forEach((e) => { const x = narr(e, L.names); if (!x) return; lg.append($('p', e.s === 0 ? 'me' : 'foe', x)); if (e.t === 'why' && e.why && e.why.steps.length) { const d = $('details'); d.append($('summary', null, 'Perché ' + e.why.final + ' danni?')); e.why.steps.forEach((s) => d.append($('div', null, s.lab + ' ×' + f1(Math.round(s.x * 100) / 100)))); lg.append(d); } }); });
+    S.log.forEach((L) => { lg.append($('p', 'sys', 'Duello ' + (L.dn || '?') + ' · Round ' + L.rn + ' · ' + L.names[0] + ': ' + L.mm[0] + ' · ' + L.names[1] + ': ' + L.mm[1])); L.ev.forEach((e) => { const x = narr(e, L.names); if (!x) return; lg.append($('p', e.s === 0 ? 'me' : 'foe', x)); if (e.t === 'why' && e.why && e.why.steps.length) { const d = $('details'); d.append($('summary', null, 'Perché ' + e.why.final + ' danni?')); e.why.steps.forEach((s) => d.append($('div', null, s.lab + ' ×' + f1(Math.round(s.x * 100) / 100)))); lg.append(d); } }); });
     const hb = $('button', 'btn sec', 'Come si gioca'); hb.type = 'button'; hb.style.cssText = 'margin-top:14px;width:100%'; hb.addEventListener('click', () => { close(); rulesSheet(); }); sh.append(hb); closeBtn(sh, close); });
 }
+/* ===== G1.13b — modalità integrate (Libero · Draft tattico · Coppa Battleworld · Simulatore) con archivio v42 e ripresa ===== */
+const S42 = window.TvaTattico42Store, RD0 = window.TvaRecruit, FULL = !!(window.TVA_ROSTER && S42 && RD0);
+const LS = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+let RD = null, DB = { data: S42 ? S42.empty() : null, state: 'nostorage', fixes: [] }, MP = { mp: null, state: 'none' };
+const known = (i) => !!REC[i];
+const GMN = { libero: 'Scontro libero', draft: 'Draft tattico', coppa: 'Coppa Battleworld', sim: 'Simulatore' };
+const counted = (seed) => { const r = C.mkRng(seed, 0); const f = () => { f.n++; return r(); }; f.n = 0; return f; };
+const resumedRng = (seed, n) => { const f = counted(seed); for (let i = 0; i < n; i++) f(); return f; };
+const newSeed = () => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] & 0x7fffffff; } catch (e) { return (Date.now() ^ (Math.random() * 0x7fffffff)) & 0x7fffffff; } };
+function loadDB() { if (!FULL || !LS) { DB.state = 'nostorage'; return; } DB = S42.load(LS, known); MP = S42.mpLoad(LS, known); }
+function notice(t) { S.note = t; const n = document.getElementById('note42'); if (n) n.textContent = t; say(t); }
+/* salva la partita in corso (dopo ogni round risolto e a ogni cambio di fase): la ripresa riparte da qui */
+function persist(stage) {
+  if (!FULL || !LS || !S.gm || S.gm === 'sim') return true;
+  const mp = { gm: S.gm, stage, cfg: { scn: S.scn, lvl: S.lvl, n: S.n, rid: S.rid, cupN: S.cupN || 0, fast: !!S.fast }, rng: { seed: S.seed, n: S.rn ? S.rn.n : 0 }, sel: S.sel.slice(), foe: (S.foe || []).slice(), log: S.log, t: new Date().toISOString() };
+  if (stage === 'duel') mp.M = S.M; if (stage === 'recruit') mp.rec = S.R;
+  const ok = S42.mpSave(LS, mp, known); if (!ok && !S.saveWarn) { S.saveWarn = 1; notice('Salvataggio della partita non riuscito (' + (S42.why() || 'errore') + '): se chiudi ora non potrai riprenderla.'); } if (ok) S.saveWarn = 0; return ok;
+}
+function saveLast() { if (!FULL || !LS || DB.state === 'future' || DB.state === 'nostorage') return; const l = { team: S.sel.filter(known).slice(0, 3), scn: S.scn, lvl: S.lvl, n: S.n === 1 ? 1 : 3, gm: S.gm || 'libero' }; const o = JSON.parse(JSON.stringify(DB.data)); o.last = l; if (S42.save(LS, o, DB.state)) { DB.data = o; if (DB.state === 'new' || DB.state === 'corrupt') DB.state = 'ok'; } }
+function freshMatchIds() { S.seed = newSeed(); S.rn = counted(S.seed); S.rid = 'm' + S.seed.toString(36) + Date.now().toString(36); S.log = []; S.saveWarn = 0; }
+/* squadra CPU: sul seme del match (ripetibile), su tutto il roster */
+function cpuFor(seed, lvl, avoid, n) { return RC.cpuTeam(IDS, REC, C.mkRng(seed, 0), lvl, avoid, n); }
+const cupOf = () => (DB.data && DB.data.cup) || null;
+/* ---- modalità: avvio ---- */
+function beginMode(gm) {
+  S.gm = gm; S.foe = null; S.R = null; S.sel = []; S.cupN = 0; freshMatchIds();
+  if (gm === 'libero') { S.n = S.nLib; renderRecruit(); }
+  else if (gm === 'draft') { S.n = 3; freshMatchIds(); RD = RD || RD0.create(C); S.R = RD.start(IDS, REC, S.seed, S.lvl); S.draftMsg = ''; persist('recruit'); renderDraft(); }
+  else if (gm === 'coppa') { S.n = 3; renderRecruit(); }
+  else if (gm === 'sim') { S.n = 3; renderSim(); }
+}
+function startCup(cont) {
+  const c = cupOf(); S.gm = 'coppa'; S.n = 3; S.foe = null;
+  if (cont && c) { S.sel = c.team.slice(); S.lvl = c.lvl; S.scn = S.cupScn0 = c.scn; S.cupN = c.n; renderOrder(); return; }
+  /* nuova Coppa: la squadra scelta e lo scenario di partenza vengono salvati subito (la Coppa si può riprendere) */
+  const o = JSON.parse(JSON.stringify(DB.data)); o.cup = S42.cupNew(S.sel, S.scn, S.lvl, newSeed());
+  if (!S42.save(LS, o, DB.state)) { notice('Impossibile salvare la Coppa: archivio non disponibile o di una versione più recente.'); return; }
+  DB.data = o; if (DB.state === 'new' || DB.state === 'corrupt') DB.state = 'ok'; S.cupN = 0; renderOrder();
+}
+/* ---- Draft tattico ---- */
+const SEQN = ['Tu', 'CPU', 'CPU', 'Tu', 'Tu', 'CPU'];
+async function draftLoop() {
+  while (RD && !RD.done(S.R) && RD.mover(S.R) === 1) {
+    renderDraft(); await wait(750); if (S.screen !== 'draft') return;
+    const id = RD.cpuPick(S.R, REC, S.lvl, 1); S.R = RD.pick(S.R, REC, 1, id); S.draftMsg = 'La CPU recluta ' + fnm(id) + '.'; persist('recruit');
+  }
+  if (S.screen !== 'draft') return; renderDraft();
+  if (RD.done(S.R)) { S.sel = S.R.me.slice(); S.foe = RC.suggestOrder(S.R.cpu); S.R = null; S.rcMsg = 'Draft concluso: scegli l’ordine di ingresso.'; renderOrder(); }
+}
+function renderDraft() {
+  S.screen = 'draft'; const a = clear(app()); a.append(topbar('Draft tattico', renderMenu)); const sc = $('div', 'scr'); sc.id = 'drs'; a.append(sc); const R = S.R;
+  const mine = RD.mover(R) === 0 && !RD.done(R);
+  const head = $('section', 'drh'); const t1 = $('b', null, RD.done(R) ? 'Draft concluso' : 'Scelta ' + (R.turn + 1) + ' di 6 · ' + (mine ? 'tocca a te' : 'tocca alla CPU')); head.append(t1);
+  const bud = (lab, side, ids) => { const d = $('div', 'drb'); d.append($('span', null, lab + ' · budget ' + R.b[side] + '/' + C.BUDGET)); const r = $('div', 'drt'); for (let i = 0; i < 3; i++) { if (ids[i]) r.append(thumb(ids[i])); else r.append($('i', 'drv', '·')); } d.append(r); return d; };
+  head.append(bud('Tu', 0, R.me), bud('CPU', 1, R.cpu)); sc.append(head);
+  const m = $('p', 'rcm2', S.draftMsg || (mine ? 'Scegli uno dei combattenti in offerta. Dopo ogni scelta il più vecchio scade e ne arriva uno nuovo.' : 'La CPU sta scegliendo…')); m.id = 'rcm'; m.setAttribute('aria-live', 'polite'); sc.append(m);
+  const g = $('div', 'opts drm'); g.id = 'market'; R.market.forEach((id) => {
+    const why = mine ? RD.why(R, REC, 0, id) : 'attendi'; const b = $('button', 'opt dro'); b.type = 'button'; b.dataset.id = id; b.disabled = !!why; b.append(thumb(id), $('b', null, fnm(id)), $('small', null, RC.roleOf(id) + ' · costo ' + cst(id)));
+    if (why && mine) b.append($('small', 'drw', why)); b.addEventListener('click', () => draftPick(id)); g.append(b);
+  }); sc.append(g);
+  if (R.exp.length) sc.append($('p', 'str', 'Scaduti: ' + R.exp.slice(-4).map(fnm).join(', ') + '.'));
+  if (RD.done(R)) { const go = $('button', 'btn pri', 'Ordina e combatti'); go.type = 'button'; go.addEventListener('click', () => draftLoop()); sc.append(go); }
+}
+function draftPick(id) {
+  if (!S.R || RD.mover(S.R) !== 0) return; const w = RD.why(S.R, REC, 0, id); if (w) { S.draftMsg = fnm(id) + ': ' + w + '.'; renderDraft(); return; }
+  S.R = RD.pick(S.R, REC, 0, id); S.draftMsg = fnm(id) + ' è tuo (costo ' + cst(id) + ').'; persist('recruit'); draftLoop();
+}
+/* ---- Simulatore (CPU contro CPU, nessun XP, nessuna statistica salvata) ---- */
+const SIM = { n: 100, la: 'agente', lb: 'agente', teamA: [], run: null };
+function renderSim() {
+  S.screen = 'sim'; const a = clear(app()); a.append(topbar('Simulatore', renderMenu)); const sc = $('div', 'scr'); a.append(sc);
+  sc.append($('p', 'rcm2', 'Due squadre CPU si sfidano più volte con il motore 4.2: serve a capire come rendono i combattenti. Non assegna XP e non modifica le tue statistiche.'));
+  const grp = (title, opts, get, set) => { const g = $('div', 'grp'); g.append($('h3', null, title)); const o = $('div', 'opts'); opts.forEach((x) => { const b = $('button', 'opt'); b.type = 'button'; b.setAttribute('aria-pressed', String(get() === x[0])); b.append($('b', null, x[1])); b.addEventListener('click', () => { set(x[0]); renderSim(); }); o.append(b); }); g.append(o); return g; };
+  sc.append(grp('Partite', [[50, '50'], [100, '100'], [300, '300'], [600, '600']], () => SIM.n, (v) => { SIM.n = v; }));
+  sc.append(grp('Scenario', Object.keys(C.SCN).map((k) => [k, C.SCN[k].n]), () => S.scn, (v) => { S.scn = v; savePref(); }));
+  const lv = [['recluta', 'Recluta'], ['agente', 'Agente'], ['stratega', 'Stratega']];
+  sc.append(grp('Livello squadra A', lv, () => SIM.la, (v) => { SIM.la = v; }), grp('Livello squadra B', lv, () => SIM.lb, (v) => { SIM.lb = v; }));
+  const ta = $('section', 'grp'); ta.append($('h3', null, 'Squadra A')); ta.append($('p', 'hint', SIM.teamA.length === 3 ? SIM.teamA.map(fnm).join(' · ') : 'Una squadra casuale diversa a ogni partita. Puoi scegliere tu la squadra A: la squadra B resta casuale.')); const row = $('div', 'cta');
+  const ch = $('button', 'btn sec', SIM.teamA.length === 3 ? 'Cambia squadra A' : 'Scegli la squadra A'); ch.type = 'button'; ch.addEventListener('click', () => { S.gm = 'sim'; S.n = 3; S.sel = SIM.teamA.slice(); renderRecruit(); }); row.append(ch);
+  if (SIM.teamA.length) { const cl = $('button', 'btn sec', 'Squadre casuali'); cl.type = 'button'; cl.addEventListener('click', () => { SIM.teamA = []; renderSim(); }); row.append(cl); } ta.append(row); sc.append(ta);
+  const go = $('button', 'btn pri', 'Avvia la simulazione'); go.type = 'button'; go.id = 'simgo'; go.addEventListener('click', runSim); sc.append(go);
+  const pr = $('p', 'str'); pr.id = 'simp'; sc.append(pr);
+}
+function runSim() {
+  const go = document.getElementById('simgo'); if (go) go.disabled = true; const pr = document.getElementById('simp'); const T = { n: 0, a: 0, b: 0, d: 0, dmg: [0, 0], rounds: 0, duels: 0, f: {} }; const N = SIM.n, seed0 = newSeed(); let i = 0, stop = false;
+  const st = $('button', 'btn sec', 'Annulla'); st.type = 'button'; st.addEventListener('click', () => { stop = true; }); if (pr) pr.append(st); S.simStop = () => { stop = true; };
+  const step = () => {
+    if (S.screen !== 'sim') return; const t0 = Date.now();
+    while (i < N && !stop && Date.now() - t0 < 40) {
+      const A = SIM.teamA.length === 3 ? SIM.teamA : cpuFor(seed0 + i * 2, SIM.la, [], 3), B = cpuFor(seed0 + i * 2 + 1, SIM.lb, A, 3);
+      const r = RC.simMatch(C, REC, RC.suggestOrder(A), RC.suggestOrder(B), S.scn, SIM.la, SIM.lb, C.mkRng(seed0 + i, 1), C.mkRng(seed0 + i, 2));
+      T.n++; if (r.w === 0) T.a++; else if (r.w === 1) T.b++; else T.d++; T.dmg[0] += r.dealt[0]; T.dmg[1] += r.dealt[1]; T.rounds += r.rounds; T.duels += r.duels;
+      r.fl.forEach((tm, s) => tm.forEach((x) => { const f = T.f[x.id] || (T.f[x.id] = { g: 0, w: 0, dealt: 0, kos: 0 }); f.g++; if (r.w === s) f.w++; f.dealt += x.dealt; f.kos += x.kos; })); i++;
+    }
+    if (i < N && !stop) { const p = document.getElementById('simp'); if (p && p.firstChild) p.firstChild.textContent = 'Simulate ' + i + ' di ' + N + '…'; else if (p) p.prepend(document.createTextNode('Simulate ' + i + ' di ' + N + '…')); setTimeout(step, 0); return; }
+    renderSimResult(T, stop);
+  }; if (pr) pr.prepend(document.createTextNode('Simulate 0 di ' + N + '…')); setTimeout(step, 0);
+}
+function renderSimResult(T, stopped) {
+  S.screen = 'sim'; const a = clear(app()); a.append(topbar('Risultati del simulatore', renderSim)); const sc = $('div', 'scr'); a.append(sc); const pc = (x) => (T.n ? Math.round(x / T.n * 1000) / 10 : 0);
+  sc.append($('p', 'rcm2', (stopped ? 'Interrotto dopo ' : '') + T.n + ' partite · ' + SCNN(S.scn) + ' · A ' + SIM.la + ' contro B ' + SIM.lb + '.'));
+  const g = $('section', 'cmp'); g.append($('h3', null, 'Esito')); [['Squadra A vince', T.a], ['Squadra B vince', T.b], ['Pareggi', T.d]].forEach(([lab, v]) => { const r = $('div', 'cr'); const bl = $('div', 'bl'); const bi = $('i'); bi.style.width = pc(v) + '%'; bl.append(bi); r.append($('b', null, f1(pc(v)) + '%'), bl, $('span', null, lab)); g.append(r); }); sc.append(g);
+  const avg = (x) => (T.n ? Math.round(x / T.n) : 0); sc.append($('p', 'str', 'Per partita: ' + f1(Math.round(T.rounds / Math.max(1, T.n) * 10) / 10) + ' round, ' + f1(Math.round(T.duels / Math.max(1, T.n) * 10) / 10) + ' duelli, danni A ' + avg(T.dmg[0]) + ' · danni B ' + avg(T.dmg[1]) + '.'));
+  const fl = Object.keys(T.f).map((id) => Object.assign({ id }, T.f[id])).filter((x) => x.g >= Math.max(5, T.n * 0.02)).sort((x, y) => y.w / y.g - x.w / x.g || y.g - x.g); const top = $('section', 'six'); top.append($('h3', null, 'Combattenti più efficaci (almeno ' + Math.max(5, Math.round(T.n * 0.02)) + ' partite)'));
+  const tb = $('div', 'ftb'); const h = $('div', 'h'); ['Combattente', 'Vittorie', 'Partite', 'Danni medi', 'K.O. medi'].forEach((x) => h.append($('span', null, x))); tb.append(h);
+  fl.slice(0, 10).concat(fl.length > 14 ? fl.slice(-4) : []).forEach((x) => { const d = $('div'); d.append($('b', null, fnm(x.id))); [f1(Math.round(x.w / x.g * 1000) / 10) + '%', String(x.g), String(Math.round(x.dealt / x.g)), f1(Math.round(x.kos / x.g * 10) / 10)].forEach((v) => d.append($('span', null, v))); tb.append(d); }); top.append(tb); sc.append(top);
+  const cta = $('div', 'cta'); const again = $('button', 'btn pri', 'Simula ancora'); again.type = 'button'; again.addEventListener('click', renderSim); const bk = $('button', 'btn sec', 'Modalità'); bk.type = 'button'; bk.addEventListener('click', renderMenu); cta.append(again, bk); sc.append(cta);
+}
+/* ---- statistiche e storico ---- */
+function statsSheet() {
+  sheet((sh, close) => {
+    const s = DB.data.stats; sh.append($('h3', null, 'Statistiche e storico')); if (DB.state === 'future') sh.append($('p', 'str', 'Archivio creato da una versione più recente: resta intatto e i nuovi risultati non vengono salvati.'));
+    const dl = $('dl', 'ss'); [['Partite', s.played], ['Vittorie', s.won], ['Sconfitte', s.lost], ['Pareggi', s.draw], ['Serie attuale', s.streak], ['Serie migliore', s.best], ['Coppe giocate', s.cups], ['Coppe vinte', s.champ], ['Duelli', s.duels], ['K.O.', s.ko]].forEach(([k, v]) => { const d = $('div'); d.append($('dt', null, k), $('dd', null, String(v))); dl.append(d); }); sh.append(dl);
+    const fl = Object.keys(s.f).map((id) => ({ id, g: s.f[id][0], w: s.f[id][1] })).filter((x) => REC[x.id]).sort((x, y) => y.g - x.g).slice(0, 6); if (fl.length) { sh.append($('h3', null, 'I più usati')); fl.forEach((x) => sh.append($('p', 'sys', fnm(x.id) + ' · ' + x.g + ' partite, ' + x.w + ' vinte'))); }
+    const hs = DB.data.hist.slice(0, 10); sh.append($('h3', null, 'Ultime partite')); if (!hs.length) sh.append($('p', 'sys', 'Ancora nessuna partita registrata.')); hs.forEach((h) => sh.append($('p', h.w === 1 ? 'me' : 'sys', h.t + ' · ' + ({ match: 'Libero', draft: 'Draft', cup: 'Coppa' })[h.kind] + ' · ' + SCNN(h.scn) + ' · ' + (h.w === 1 ? 'Vittoria' : h.w === -1 ? 'Sconfitta' : 'Pareggio') + ' · ' + h.team.map(fnm).join(', '))));
+    closeBtn(sh, close);
+  });
+}
+function confirmSheet(title, text, label, fn) { sheet((sh, close) => { sh.append($('h3', null, title), $('p', null, text)); const b = $('button', 'btn pri', label); b.type = 'button'; b.style.cssText = 'margin-top:14px;width:100%'; b.addEventListener('click', () => { close(); fn(); }); sh.append(b); closeBtn(sh, close); }); }
+/* ---- ripresa ---- */
+function resumeMp(mp) {
+  S.gm = mp.gm; S.scn = mp.cfg.scn; S.lvl = mp.cfg.lvl; S.n = mp.cfg.n; S.fast = mp.cfg.fast; S.rid = mp.cfg.rid; S.cupN = mp.cfg.cupN; S.seed = mp.rng.seed; S.rn = resumedRng(mp.rng.seed, mp.rng.n);
+  S.sel = mp.sel.slice(); S.foe = mp.foe.length ? mp.foe.slice() : null; S.log = mp.log; S.pick = null; S.busy = false; S.saveWarn = 0;
+  if (mp.stage === 'recruit') { RD = RD || RD0.create(C); S.R = mp.rec; S.draftMsg = 'Draft ripreso.'; return draftLoop(); }
+  if (mp.stage === 'order') return renderOrder();
+  S.M = mp.M; S.stats = [0, 1].map((s) => { const o = {}; S.M.teams[s].ids.forEach((i) => { o[i] = { dealt: 0, taken: 0, pas: 0, cnt: 0, ult: 0 }; }); return o; }); S.screen = '';
+  if (S.M.over) return endMatch();
+  if (S.M.duel && S.M.duel.done) { const nxt = [0, 1].map((s) => { const T = S.M.teams[s]; const al = T.fs.map((f, i) => (f.pv > 0 && !f.out ? i : -1)).filter((i) => i >= 0); return al.includes(T.cur) ? T.cur : al[0]; }); C.advance(S.M, nxt[0], nxt[1]); }
+  newDuel(false);
+}
+function menuExtras(sc) {
+  if (DB.state === 'future') sc.append($('p', 'str warn', 'L’archivio delle statistiche è stato creato da una versione più recente dell’app: resta intatto, ma le nuove partite non vengono registrate.'));
+  if (DB.state === 'corrupt') sc.append($('p', 'str warn', 'L’archivio delle statistiche non era leggibile: una copia è conservata e ne è stato creato uno nuovo.'));
+  if (DB.state === 'nostorage') sc.append($('p', 'str warn', 'Il salvataggio locale non è disponibile: puoi giocare, ma niente verrà ricordato.'));
+  if (DB.fixes && DB.fixes.length) sc.append($('p', 'str', 'Alcuni dati (Coppa o ultima squadra) facevano riferimento a combattenti non più presenti e sono stati messi da parte; statistiche e storico sono intatti.'));
+  if (MP.state === 'ok') { const mp = MP.mp, box = $('section', 'grp resume'); box.append($('h3', null, 'Partita in corso')); box.append($('p', null, GMN[mp.gm] + ' · ' + SCNN(mp.cfg.scn) + (mp.stage === 'duel' ? ' · duello ' + (mp.M.n || 1) : mp.stage === 'recruit' ? ' · scelta dei combattenti' : ' · ordine di ingresso') + (mp.cfg.cupN || mp.gm === 'coppa' ? ' · incontro ' + (mp.cfg.cupN + 1) + ' di 3' : '')));
+    const row = $('div', 'cta'); const r = $('button', 'btn pri', 'Riprendi'); r.type = 'button'; r.id = 'resume'; r.addEventListener('click', () => resumeMp(mp)); const d = $('button', 'btn sec', 'Scarta'); d.type = 'button'; d.addEventListener('click', () => confirmSheet('Scartare la partita?', 'La partita in corso andrà persa; le statistiche restano com’erano.', 'Scarta la partita', () => { S42.mpClear(LS); MP = { mp: null, state: 'none' }; renderMenu(); })); row.append(r, d); box.append(row); sc.prepend(box); }
+  if (MP.state === 'future') { const box = $('section', 'grp resume'); box.append($('p', 'str warn', 'Esiste una partita salvata da una versione più recente: non viene toccata né letta.')); const d = $('button', 'btn sec', 'Eliminala (conservo una copia)'); d.type = 'button'; d.addEventListener('click', () => confirmSheet('Eliminare il salvataggio?', 'Verrà conservata una copia di sicurezza.', 'Elimina', () => { S42.mpForceClear(LS); MP = { mp: null, state: 'none' }; renderMenu(); })); box.append(d); sc.prepend(box); }
+  if (MP.state === 'corrupt') sc.prepend($('p', 'str warn', 'Un salvataggio di partita non era valido: è stato messo da parte (copia conservata) e non viene ripreso.'));
+}
+function renderMenuFull() {
+  S.screen = 'menu'; const a = clear(app()); a.append(topbar('Secret Wars Draft · Scontro tattico 4.2')); const sc = $('div', 'scr'); a.append(sc);
+  const hero = $('div', 'hero'); hero.append($('h2', null, 'Scontro tattico 4.2'), $('p', null, '120 combattenti, quattro modalità. Semplice da imparare, difficile da padroneggiare.')); sc.append(hero);
+  const nt = $('p', 'str', S.note || ''); nt.id = 'note42'; sc.append(nt); S.note = '';
+  menuExtras(sc);
+  const tiles = $('div', 'opts gms'); const T = [['libero', 'Scontro libero', '1 contro 1 o squadra 3 contro 3: scegli tu i combattenti.'], ['draft', 'Draft tattico', 'Reclutamento alternato con la CPU: 6 scelte, budget 13, mercato che scade.'], ['coppa', 'Coppa Battleworld', 'Tre incontri di fila in scenari diversi: perdi e sei fuori.'], ['sim', 'Simulatore', 'CPU contro CPU, tante partite: scopri come rendono i combattenti.']];
+  T.forEach((x) => { const b = $('button', 'opt gm'); b.type = 'button'; b.dataset.gm = x[0]; b.append($('b', null, x[1]), $('small', null, x[2])); b.addEventListener('click', () => onMode(x[0])); tiles.append(b); }); sc.append(tiles);
+  const grp = (title, opts, key, val) => { const g = $('div', 'grp'); g.append($('h3', null, title)); const o = $('div', 'opts'); opts.forEach((x) => { const b = $('button', 'opt' + (key === 'scn' ? ' scn' : ''), null); b.type = 'button'; b.setAttribute('aria-pressed', String(val === x[0])); if (key === 'scn') { const m = backdrop(x[0]); m.className = 'bdm'; b.append(m); } b.append($('b', null, x[1]), $('small', null, x[2])); b.addEventListener('click', () => { S[key] = x[0]; if (key === 'nLib') S.n = x[0]; savePref(); renderMenu(); }); o.append(b); }); g.append(o); return g; };
+  sc.append(grp('Formato del Libero', [[1, 'Duello 1 contro 1', 'Un solo combattente'], [3, 'Squadra 3 contro 3', 'Budget 13, ordine, sinergie']], 'nLib', S.nLib));
+  sc.append(grp('Scenario', Object.keys(C.SCN).map((k) => [k, C.SCN[k].n, C.SCN[k].d.split('.')[0]]), 'scn', S.scn));
+  sc.append(grp('Avversario', [['recluta', 'Recluta', 'Istintivo e imperfetto'], ['agente', 'Agente', 'Legge le tue abitudini'], ['stratega', 'Stratega', 'Gioca in modo misto']], 'lvl', S.lvl));
+  const cta = $('div', 'cta'); const st = $('button', 'btn sec', 'Statistiche e storico'); st.type = 'button'; st.id = 'stbtn'; st.addEventListener('click', statsSheet); const rl = $('button', 'btn sec', 'Come si gioca'); rl.type = 'button'; rl.addEventListener('click', rulesSheet);
+  const hi = $('a', 'btn sec', 'Modalità storiche'); hi.href = 'index.html'; hi.style.textAlign = 'center'; hi.style.textDecoration = 'none'; const bk = $('a', 'btn sec', 'Torna al Draft'); bk.href = '../index.html'; bk.style.textAlign = 'center'; bk.style.textDecoration = 'none'; cta.append(st, rl, hi, bk); sc.append(cta);
+  sc.append($('p', 'str', 'Le partite si salvano da sole e si possono riprendere. Statistiche e storico di questa versione sono separati da quelli delle modalità storiche, che restano intatti.'));
+  if (!pref.tut) setTimeout(rulesSheet, 300);
+}
+function onMode(gm) {
+  if (gm === 'coppa') {
+    const c = cupOf(); if (!c) return beginMode('coppa');
+    return sheet((sh, close) => { sh.append($('h3', null, 'Coppa in corso'), $('p', null, 'Incontro ' + (c.n + 1) + ' di 3 · ' + SCNN(S42.cupScn(c)) + ' · ' + c.team.map(fnm).join(', ') + '.'));
+      const go = $('button', 'btn pri', 'Continua la Coppa'); go.type = 'button'; go.addEventListener('click', () => { close(); startCup(true); }); const nw = $('button', 'btn sec', 'Nuova Coppa (abbandona questa)'); nw.type = 'button'; nw.addEventListener('click', () => { close(); confirmSheet('Abbandonare la Coppa?', 'La Coppa in corso verrà chiusa senza esito: non conta come sconfitta.', 'Abbandona e ricomincia', () => { const o = JSON.parse(JSON.stringify(DB.data)); o.cup = null; if (S42.save(LS, o, DB.state)) DB.data = o; beginMode('coppa'); }); });
+      go.style.cssText = nw.style.cssText = 'margin-top:12px;width:100%'; sh.append(go, nw); closeBtn(sh, close); });
+  }
+  if (MP.state === 'ok' && gm !== 'sim') return confirmSheet('Esiste una partita in corso', 'Iniziarne una nuova la sostituisce. Puoi invece riprendere quella in corso dal riquadro in alto.', 'Inizia la nuova', () => { S42.mpClear(LS); MP = { mp: null, state: 'none' }; beginMode(gm); });
+  beginMode(gm);
+}
+/* ---- registrazione dell'esito (una sola volta) ---- */
+function recordResult() {
+  S.cupRes = null; S.saveFail = false; if (!FULL || !LS || !S.gm || S.gm === 'sim') return;
+  const M = S.M, w = M.winner === 0 ? 1 : M.winner === 1 ? -1 : 0;
+  const r = { w, scn: M.scn, lvl: S.lvl, team: M.teams[0].ids.slice(), cpu: M.teams[1].ids.slice(), duels: M.n, ko: M.teams[0].fs.reduce((x, f) => x + f.stat.kos, 0), kind: S.gm === 'coppa' ? 'cup' : S.gm === 'draft' ? 'draft' : 'match', t: S42.day() };
+  const res = S42.recordOnce(LS, DB.data, DB.state, S.rid, r);
+  if (res.applied) { DB.data = res.o; if (DB.state === 'new' || DB.state === 'corrupt') DB.state = 'ok'; S.cupRes = res.cup; S42.mpClear(LS); MP = { mp: null, state: 'none' }; }
+  else if (res.why === 'doppia') { S42.mpClear(LS); MP = { mp: null, state: 'none' }; const c = cupOf(); S.cupRes = c ? { done: false, champion: false } : null; }
+  else S.saveFail = true;
+}
+
 /* ---- avvio ---- */
 async function boot() {
   try { const r = await fetch(window.TVA_ROSTER || 'roster12.json'); const j = await r.json(); j.forEach((x) => { REC[x.id] = x; }); IDS = j.map((x) => x.id); } catch (e) { clear(app()).append($('p', 'str', 'Impossibile caricare i combattenti.')); return; }
   if (TP && TP.ready) { try { await Promise.race([TP.ready, new Promise((r) => setTimeout(r, 1500))]); } catch (e) { /* manichini */ } }
-  renderMenu();
+  loadDB(); renderMenu();
 }
 window.TvaG112 = { S, REC: () => REC };
 boot();

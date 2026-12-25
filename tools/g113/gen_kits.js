@@ -60,6 +60,15 @@ function pickCtl(s) { /* effetto di Controllo generico, scelto dalle statistiche
   const c = [['stordito', s.power], ['rallentato', s.speed], ['esposto', s.intelligence], ['indebolito', s.versatility]].sort((a, b) => b[1] - a[1])[0][0];
   return { st: c, dur: c === 'stordito' ? 1 : 2 };
 }
+/* G1.13b — varietà delle Cariche: tre varianti per archetipo (assegnate in modo deterministico da id e tipo d'attacco), tutte con effetti già previsti dal motore (Energia, Scudo, cura, stati). Nomi generici, nessun potere di lore. */
+const S_VAR = {
+  avanguardia: [{ n: 'Slancio', en: 2, sh: 12, self: [['st', 'furia', 3]] }, { n: 'Ricarica di forza', en: 2, sh: 10, self: [['st', 'furia', 2]] }, { n: 'Impeto', en: 2, sh: 8, foe: [['st', 'indebolito', 2]] }],
+  difensore: [{ n: 'Raccolta', en: 1, heal: 0.12 }, { n: 'Tempra', en: 1, sh: 16, self: [['cleanse']] }, { n: 'Respiro', en: 2, heal: 0.08, sh: 6 }],
+  ricognitore: [{ n: 'Scatto', en: 2, sh: 10 }, { n: 'Finta', en: 2, sh: 6, foe: [['st', 'rallentato', 1]] }, { n: 'Ritmo', en: 2, sh: 8, cost: 0 }],
+  stratega: [{ n: 'Piano', en: 3, sh: 8, cost: 0 }, { n: 'Analisi', en: 2, sh: 8, foe: [['st', 'indebolito', 1]] }, { n: 'Messa a punto', en: 2, heal: 0.06, self: [['cleanse']] }],
+  specialista: [{ n: 'Concentrazione', en: 2, sh: 10 }, { n: 'Sintonia', en: 2, heal: 0.1, sh: 6, self: [['cleanse']] }, { n: 'Focus', en: 2, sh: 8, self: [['st', 'furia', 2]] }]
+};
+const hid = (id) => { let h = 7; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h; };
 const S_BY = { avanguardia: { n: 'Slancio', en: 2, sh: 12, self: [['st', 'furia', 3]] }, difensore: { n: 'Raccolta', en: 1, heal: 0.12 }, ricognitore: { n: 'Scatto', en: 2, sh: 10 }, stratega: { n: 'Piano', en: 3, sh: 8, cost: 0 }, specialista: { n: 'Concentrazione', en: 2, sh: 10 } };
 const U_FOE = { magia: [['st', 'sigillato', 2]], psichico: [['st', 'sigillato', 2]], fuoco: [['st', 'ardente', 3]], gelo: [['st', 'rallentato', 2], ['st', 'esposto', 1]], elettrico: [['st', 'stordito', 1]], veleno: [['st', 'indebolito', 2], ['st', 'ardente', 2]], sonico: [['st', 'stordito', 1], ['st', 'rallentato', 1]], cosmico: [['st', 'esposto', 2]], abisso: [['st', 'esposto', 2], ['st', 'sigillato', 1]], tecnologia: [['st', 'esposto', 2]], energia: [['st', 'indebolito', 2]], tuono: [['st', 'stordito', 1]], magnetismo: [['st', 'esposto', 2]], fisico: [['st', 'stordito', 2]] };
 const U_BY = { avanguardia: { dmg: 2.5, unavoid: true, pierce: 0.5, foe: [['st', 'stordito', 2]] }, difensore: { dmg: 2.2, self: [['sh', 15]], foe: [['st', 'stordito', 1]] }, ricognitore: { dmg: 2.2, pierce: 0.5, foe: [['st', 'rallentato', 2], ['st', 'esposto', 1]] }, stratega: { dmg: 2.3, unavoid: true, pierce: 0.4, foe: [['st', 'esposto', 2]] }, specialista: { dmg: 2.3, pierce: 0.4 } };
@@ -73,13 +82,13 @@ for (const id of ids) {
   const hasCtl = !!(sp.foe && sp.foe.length) || (sp.dmg || 0) > 0;
   const mA = { id: 'a', n: nm.a, sty: 'A', cost: 0, dmg: { avanguardia: 1.05, difensore: 0.9, ricognitore: 0.95, stratega: 0.9, specialista: 0.95 }[ideal] || 0.95, tag, f: role + ': ' + FL.A };
   let mC, mS;
-  const sb = S_BY[ideal] || S_BY.specialista;
+  const vs = S_VAR[ideal] || S_VAR.specialista, sb = vs[(hid(id) + (['magia', 'psichico', 'abisso', 'cosmico'].indexOf(tag) >= 0 ? 1 : 0)) % vs.length];
   const mkS = (o) => Object.assign({ id: 's', sty: 'S', cost: sb.cost != null ? sb.cost : 1, f: FL.S }, o);
   if (hasCtl) {
     mC = { id: 'c', n: sp.n, sty: 'C', cost: sp.cost, dmg: sp.dmg, tag: sp.tag || tag, f: FL.C };
     if (sp.uses) mC.uses = sp.uses; if (!sp.evit) mC.unavoid = true; if (sp.pierce) mC.pierce = sp.pierce; if (s.speed >= 85) mC.unint = true;
     if (sp.foe && sp.foe.length) mC.foe = sp.foe.map((e) => e.slice()); if (sp.self && sp.self.length) mC.self = sp.self.map(selfMap);
-    mS = mkS({ n: sb.n, en: sb.en, sh: sb.sh, heal: sb.heal, self: sb.self });
+    mS = mkS({ n: sb.n, en: sb.en, sh: sb.sh, heal: sb.heal, self: sb.self, foe: sb.foe });
   } else { /* la speciale 4.1 è solo di supporto: diventa la Carica; il Controllo è generico, scelto dalle statistiche */
     const c = pickCtl(s);
     mC = { id: 'c', n: GEN_C[c.st], sty: 'C', cost: 1, dmg: 0.5, tag, foe: [['st', c.st, c.dur]], f: FL.C };

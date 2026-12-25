@@ -41,18 +41,23 @@ function weaknessCover(sel) { /* quante vulnerabilità della squadra sono copert
   let n = 0, t = 0; sel.forEach((i) => { const v = KIT[i].vul || {}; Object.keys(v).forEach((tag) => { t++; if (sel.some((j) => j !== i && (KIT[j].res || {})[tag] < 1)) n++; }); }); return { covered: n, total: t };
 }
 
+/* G1.13b: due versioni dello stesso personaggio (base + trasformazione) non possono stare nella stessa squadra */
+const clash = (sel, id, recs) => sel.find((i) => C.sameChar(recs[i], recs[id])) || null;
+const teamClash = (ids, recs) => { for (let a = 0; a < ids.length; a++) for (let b = a + 1; b < ids.length; b++) if (C.sameChar(recs[ids[a]], recs[ids[b]])) return true; return false; };
 /* ---- fattibilità e motivi di non selezionabilità ---- */
 function feasible(sel, id, n, recs) {
   if (n === 1) return sel.length === 0;
   if (sel.indexOf(id) >= 0 || sel.length >= n) return false;
+  if (clash(sel, id, recs)) return false;
   const used = sel.reduce((a, i) => a + cost(recs[i]), 0) + cost(recs[id]); if (used > BUDGET) return false;
-  const left = n - sel.length - 1, rest = Object.keys(recs).filter((i) => i !== id && sel.indexOf(i) < 0).map((i) => cost(recs[i])).sort((a, b) => a - b);
+  const left = n - sel.length - 1, rest = Object.keys(recs).filter((i) => i !== id && sel.indexOf(i) < 0 && !C.sameChar(recs[i], recs[id]) && !clash(sel, i, recs)).map((i) => cost(recs[i])).sort((a, b) => a - b);
   return rest.slice(0, left).reduce((a, b) => a + b, 0) <= BUDGET - used;
 }
 function why(sel, id, n, recs) { /* motivo leggibile per cui NON si può scegliere (null se selezionabile o già scelto) */
   if (sel.indexOf(id) >= 0 || feasible(sel, id, n, recs)) return null;
   if (n === 1) return 'Hai già scelto il combattente: toccalo per cambiarlo.';
   if (sel.length >= n) return 'Squadra completa (' + n + '/' + n + '): togli qualcuno per cambiare.';
+  const cl = clash(sel, id, recs); if (cl) return 'È la stessa persona di ' + recs[cl].name.replace(/ \(.*\)$/, '') + ': due versioni dello stesso personaggio non stanno nella stessa squadra.';
   const used = sel.reduce((a, i) => a + cost(recs[i]), 0), c = cost(recs[id]), left = BUDGET - used;
   if (c > left) return 'Costa ' + c + ' ma restano solo ' + left + ' di budget.';
   const slots = n - sel.length - 1, rest = Object.keys(recs).filter((i) => i !== id && sel.indexOf(i) < 0).map((i) => cost(recs[i])).sort((a, b) => a - b), need = rest.slice(0, slots).reduce((a, b) => a + b, 0);
@@ -91,7 +96,7 @@ function autoComplete(sel, n, recs, strat) {
   strat = STRATS[strat] ? strat : 'equilibrio'; const need = n - sel.length; if (need <= 0) return { ids: sel.slice(), strat, note: 'Squadra già completa.', added: [] };
   const used = sel.reduce((a, i) => a + cost(recs[i]), 0), pool = Object.keys(recs).filter((i) => sel.indexOf(i) < 0).sort(), cs = pool.map((i) => cost(recs[i]));
   let best = null, bs = -1e9;
-  const test = (idx) => { const tot = used + idx.reduce((a, k) => a + cs[k], 0); if (tot > BUDGET) return; const c = idx.map((k) => pool[k]), s = scoreTeam(sel.concat(c), strat) - tot * 1e-6; if (s > bs + 1e-12) { bs = s; best = c; } };
+  const test = (idx) => { const tot = used + idx.reduce((a, k) => a + cs[k], 0); if (tot > BUDGET) return; const c = idx.map((k) => pool[k]); if (teamClash(sel.concat(c), recs)) return; const s = scoreTeam(sel.concat(c), strat) - tot * 1e-6; if (s > bs + 1e-12) { bs = s; best = c; } };
   const P = pool.length;
   if (need === 1) { for (let a = 0; a < P; a++) test([a]); }
   else if (need === 2) { for (let a = 0; a < P; a++) { if (used + cs[a] > BUDGET) continue; for (let b = a + 1; b < P; b++) { if (used + cs[a] + cs[b] > BUDGET) continue; test([a, b]); } } }
@@ -100,6 +105,29 @@ function autoComplete(sel, n, recs, strat) {
   const team = sel.concat(best); let note = '';
   if (strat === 'sinergie' && !synOf(team).length) note = 'Con le scelte attuali nessuna sinergia è possibile: ho scelto i più forti.';
   return { ids: team, strat, note, added: best };
+}
+
+/* ---- squadra della CPU (G1.13b): campiona su TUTTO il roster, rispetta budget, identità e trasformazioni; la difficoltà cambia solo la QUALITÀ DELLA SCELTA
+ * (Recluta a caso, Agente il meglio di 6, Stratega il meglio di 24 secondo la stessa formula «equilibrio» offerta al giocatore): nessun bonus a statistiche o risorse. ---- */
+const TRIES = { recluta: 1, agente: 6, stratega: 24 };
+function cpuTeam(ids, recs, rn, level, avoid, n) {
+  n = n || 3; avoid = avoid || [];
+  const block = (i) => avoid.indexOf(i) >= 0 || avoid.some((a) => C.sameChar(recs[a], recs[i]));
+  const pool = ids.filter((i) => !block(i)).sort(); if (pool.length < n) return pool.slice(0, n);
+  const pick1 = () => pool[Math.floor(rn() * pool.length)];
+  if (n === 1) { let best = null, bs = -1; const k = TRIES[level] || 1; for (let t = 0; t < k; t++) { const c = pick1(), s = strength(c); if (s > bs) { bs = s; best = c; } } return [best]; }
+  let best = null, bs = -1e9, found = 0; const want = TRIES[level] || 1;
+  for (let t = 0; t < 4000 && found < want; t++) {
+    const a = pick1(), b = pick1(), c = pick1(); if (a === b || a === c || b === c) continue;
+    const tm = [a, b, c]; if (tm.reduce((x, i) => x + cost(recs[i]), 0) > BUDGET || teamClash(tm, recs)) continue;
+    found++; const s = want === 1 ? 0 : scoreTeam(tm, 'equilibrio'); if (s > bs) { bs = s; best = tm; }
+  }
+  if (!best) { /* ripiego deterministico: i tre più economici compatibili */
+    const cheap = pool.slice().sort((x, y) => cost(recs[x]) - cost(recs[y]) || (x < y ? -1 : 1)); const t = [];
+    for (const i of cheap) { if (t.length < 3 && !t.some((j) => C.sameChar(recs[j], recs[i]))) t.push(i); } best = t;
+  }
+  if (level === 'recluta') { const t = best.slice(); for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(rn() * (i + 1)); const x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+  return suggestOrder(best);
 }
 
 /* ---- ordine di schieramento ---- */
@@ -121,6 +149,19 @@ function orderAdvice(order, recs) {
   return { lines: L, opener: order[0], warn };
 }
 
-const api = { ROLES, ROLE_LABELS: ROLES.concat(['Versatile']), STRATS, roleOf, role: NORM, strength, synOf, rolesCovered, weaknessCover, feasible, why, reasons, recommend, autoComplete, scoreTeam, suggestOrder, orderAdvice, tagName };
+/* Simulatore (G1.13b): partita completa CPU contro CPU, pura, senza DOM né salvataggi. Ritorna esito e statistiche reali del motore 4.2. */
+function simMatch(C, recs, idsA, idsB, scn, la, lb, rA, rB, opt) {
+  const M = C.newMatch(idsA, idsB, recs, scn, opt), al = (T) => T.fs.some((f) => f.pv > 0 && !f.out); let guard = 0, rounds = 0;
+  const nxt = (s) => { const T = M.teams[s], a = T.fs.map((f, i) => (f.pv > 0 && !f.out ? i : -1)).filter((i) => i >= 0); return a.includes(T.cur) ? T.cur : a[0]; };
+  C.startDuel(M, 0, 0);
+  while (!M.over && guard++ < 40) {
+    let r = 0;
+    while (M.duel && !M.duel.done && r++ < 14) { const res = C.resolve(M, C.pick(M, 0, la, rA), C.pick(M, 1, lb, rB)); if (res.rejected) throw new Error('mossa non legale nel simulatore: ' + res.error); rounds++; }
+    if (!al(M.teams[0]) || !al(M.teams[1])) { M.over = true; M.winner = al(M.teams[0]) ? 0 : al(M.teams[1]) ? 1 : -1; } else C.advance(M, nxt(0), nxt(1));
+  }
+  const fl = M.teams.map((T) => T.fs.map((f) => ({ id: f.id, dealt: f.stat.dealt, kos: f.stat.kos, out: !!(f.out || f.pv <= 0) })));
+  return { w: M.winner, rounds, duels: M.n, dealt: fl.map((T) => T.reduce((a, x) => a + x.dealt, 0)), fl };
+}
+const api = { simMatch, ROLES, ROLE_LABELS: ROLES.concat(['Versatile']), STRATS, roleOf, role: NORM, strength, synOf, rolesCovered, weaknessCover, feasible, why, reasons, recommend, autoComplete, cpuTeam, clash, teamClash, scoreTeam, suggestOrder, orderAdvice, tagName };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TvaRecruit12 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

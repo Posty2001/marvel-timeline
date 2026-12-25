@@ -42,7 +42,7 @@ with sync_playwright() as p:
         t(f'{nm}: nessun errore JS/CSP', not errs, errs[:2]); c.close()
     # ---- C. hub e modalità classiche
     pg, errs, c = page(b, q='', init="localStorage.clear()"); pg.wait_for_selector('.mcard')
-    cards = pg.evaluate("[...document.querySelectorAll('.mcard')].map(e=>[e.dataset.m||'',e.className.includes('cl'),e.textContent.slice(0,30)])"); t('hub: 5 voci, la prima è Scontro libero, ultima «Modalità classiche» con link alla Classica', len(cards) == 5 and cards[0][0] == 'libero' and cards[4][1] and 'classiche' in cards[4][2].lower() and pg.locator('a.mcard.cl').get_attribute('href') == '../index.html', cards)
+    cards = pg.evaluate("[...document.querySelectorAll('.mcard')].map(e=>[e.dataset.m||'',e.className.includes('cl'),e.textContent.slice(0,30)])"); t('hub: 6 voci (5 + Arena 4.2 dalla G1.13), la prima è Scontro libero, ultima «Modalità classiche» con link alla Classica', len(cards) == 6 and cards[0][0] == 'libero' and cards[-1][1] and 'classiche' in cards[-1][2].lower() and any('arena 4.2' in c[2].lower() for c in cards) and pg.locator('a.mcard.cl[href="../index.html"]').count() == 1, cards)
     t('hub: link «← Arcade» e banner tutorial alla prima visita', pg.locator('.top a').first.get_attribute('href') == '../../index.html' and pg.locator('#tutgo').count() == 1); c.close()
     # ---- D. reclutamento compatto
     pg, errs, c = page(b, q='?m=draft', init="localStorage.clear()"); pg.wait_for_selector('#go'); pg.locator('#go').click(); pg.wait_for_selector('.rmarket .pc'); pg.wait_for_timeout(1200)

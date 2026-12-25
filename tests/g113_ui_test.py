@@ -11,8 +11,10 @@ def start(b, w, h, lvl='recluta', scn='asgard', rm=False):
     c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2 if w < 700 else 1, has_touch=w < 1000, reduced_motion='reduce' if rm else 'no-preference'); pg = c.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'Failed to load resource' not in m.text else None)
     pg.add_init_script(INIT % (lvl, scn)); pg.goto(URL); pg.wait_for_selector('.opt'); return pg, errs, c
+def libero(pg):
+    (pg.locator('.gm[data-gm=libero]') if pg.locator('.gm').count() else pg.get_by_text('Scegli i combattenti')).click()
 def play(pg, limit=1500):
-    pg.get_by_text('Scegli i combattenti').click(); pg.wait_for_selector('#sqp'); pg.locator('.au').first.click(); pg.wait_for_timeout(250)
+    libero(pg); pg.wait_for_selector('#sqp'); pg.locator('.au').first.click(); pg.wait_for_timeout(250)
     pg.locator('#vi').click(); pg.wait_for_selector('#go'); pg.locator('#go').click(); pg.wait_for_selector('.dock .mv')
     for i in range(limit):
         if pg.locator('.fin').count(): return True
@@ -29,7 +31,7 @@ with sync_playwright() as p:
     pg, errs, c = start(b, 390, 844)
     t('catalogo: 120 combattenti caricati', pg.evaluate("Object.keys(window.TvaG112.REC()).length") == 120)
     t('motore: kit completo per tutti i 120', pg.evaluate("Object.keys(window.TvaCombat12.KIT).length") == 120)
-    pg.get_by_text('Scegli i combattenti').click(); pg.wait_for_selector('#sqp')
+    libero(pg); pg.wait_for_selector('#sqp')
     t('reclutamento: massimo tre consigli, squadra e budget visibili', 1 <= pg.locator('.rcd').count() <= 3 and pg.locator('.sl').count() == 3 and 'Budget 0/13' in pg.locator('.sqs').inner_text())
     if pg.locator('#catT[aria-expanded=false]').count(): pg.locator('#catT').click()
     t('catalogo completo: 120 voci scorrevoli', pg.locator('.tl').count() >= 120, pg.locator('.tl').count())

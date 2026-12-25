@@ -19,22 +19,23 @@ function analyze(M, log, nameOf) {
   const mvp = order[0] ? Object.assign({}, order[0]) : null;
   if (mvp) mvp.why = Object.keys(MVPW).map((k) => ({ k, label: MVPL[k], n: mvp.br[k].n, pts: mvp.br[k].pts })).filter((x) => x.n > 0).sort((a, b) => b.pts - a.pts).slice(0, 3);
   const team = [0, 1].map((s) => { const L = fighters.filter((x) => x.s === s), sum = (k) => L.reduce((a, x) => a + x[k], 0); return { s, dealt: sum('dealt'), taken: sum('taken'), heal: sum('heal'), kos: sum('kos'), ult: sum('ult'), passives: sum('passives'), counters: sum('counters'), alive: L.filter((x) => !x.out).length, size: L.length }; });
-  /* momenti decisivi: SOLO eventi presenti nel registro */
-  const mom = []; let big = null, lastKo = null, firstKo = null, firstUlt = null;
+  /* momenti decisivi: SOLO eventi presenti nel registro. G1.13b: ogni danno è attribuito alla sua fonte reale tramite `by` (lato dell'attaccante) e ogni momento porta
+   * il numero del DUELLO (dn) oltre al round, così l'ordine cronologico è (duello, round) e non il solo round. */
+  const mom = []; let big = null, lastKo = null, firstKo = null; const ults = [];
   (log || []).forEach((L) => {
-    const rn = L.rn;
+    const rn = L.rn, dn = L.dn || 0;
     L.ev.forEach((e, ix) => {
-      if (e.t === 'dmg' && (e.fx === 'hit' || e.fx === 'ult') && e.by != null) { if (!big || e.v > big.v) big = { v: e.v, by: e.by, vs: 1 - e.by, a: L.names[e.by], b: L.names[1 - e.by], mv: L.mm[e.by], rn, ult: e.fx === 'ult' }; }
-      if (e.t === 'move' && e.ult && !firstUlt) { const d = L.ev.slice(ix).find((x) => x.t === 'dmg' && x.fx === 'ult'); firstUlt = { s: e.s, a: L.names[e.s], n: e.n, rn, v: d ? d.v : null }; }
-      if (e.t === 'end' && e.ko && e.s >= 0) { const k = { w: e.s, a: L.names[e.s], b: L.names[1 - e.s], rn }; if (!firstKo) firstKo = k; lastKo = k; }
+      if (e.t === 'dmg' && (e.fx === 'hit' || e.fx === 'ult') && e.by != null) { if (!big || e.v > big.v) big = { v: e.v, by: e.by, a: L.names[e.by], b: L.names[1 - e.by], mv: L.mm[e.by], rn, dn, ult: e.fx === 'ult' }; }
+      if (e.t === 'move' && e.ult) { const d = L.ev.slice(ix).find((x) => x.t === 'dmg' && x.fx === 'ult' && x.by === e.s); ults.push({ s: e.s, a: L.names[e.s], n: e.n, rn, dn, v: d ? d.v : null }); }
+      if (e.t === 'end' && e.ko && e.s >= 0) { const k = { w: e.s, a: L.names[e.s], b: L.names[1 - e.s], rn, dn }; if (!firstKo) firstKo = k; lastKo = k; }
     });
   });
-  if (firstUlt) mom.push({ k: 'ult', rn: firstUlt.rn, s: firstUlt.s, text: firstUlt.a + ' scatena la Suprema «' + firstUlt.n + '»' + (firstUlt.v != null ? ': ' + firstUlt.v + ' danni' : '') + '.' });
-  if (big && !(firstUlt && big.ult && big.rn === firstUlt.rn && big.a === firstUlt.a)) mom.push({ k: 'hit', rn: big.rn, s: big.by, text: 'Colpo più pesante: ' + big.a + ' con «' + big.mv + '» infligge ' + big.v + ' danni a ' + big.b + '.' });
-  else if (big) mom.push({ k: 'hit', rn: big.rn, s: big.by, text: 'Colpo più pesante: ' + big.a + ' con «' + big.mv + '» infligge ' + big.v + ' danni a ' + big.b + '.' });
-  if (firstKo) mom.push({ k: 'ko', rn: firstKo.rn, s: firstKo.w, text: 'Primo K.O.: ' + firstKo.a + ' abbatte ' + firstKo.b + '.' });
-  if (lastKo && lastKo !== firstKo) mom.push({ k: 'last', rn: lastKo.rn, s: lastKo.w, text: 'K.O. decisivo: ' + lastKo.a + ' abbatte ' + lastKo.b + '.' });
-  const seen = {}, moments = mom.filter((m) => { const key = m.k + m.text; if (seen[key]) return false; seen[key] = 1; return true; }).slice(0, 4).sort((a, b) => a.rn - b.rn);
+  const firstUlt = ults[0] || null;
+  if (firstUlt) mom.push({ k: 'ult', dn: firstUlt.dn, rn: firstUlt.rn, s: firstUlt.s, text: firstUlt.a + ' scatena la Suprema «' + firstUlt.n + '»' + (firstUlt.v != null ? ': ' + firstUlt.v + ' danni' : ' (non va a segno)') + '.' });
+  if (big && !(firstUlt && big.ult && big.dn === firstUlt.dn && big.rn === firstUlt.rn && big.by === firstUlt.s)) mom.push({ k: 'hit', dn: big.dn, rn: big.rn, s: big.by, text: 'Colpo più pesante: ' + big.a + ' con «' + big.mv + '» infligge ' + big.v + ' danni a ' + big.b + '.' });
+  if (firstKo) mom.push({ k: 'ko', dn: firstKo.dn, rn: firstKo.rn, s: firstKo.w, text: 'Primo K.O.: ' + firstKo.a + ' abbatte ' + firstKo.b + '.' });
+  if (lastKo && lastKo !== firstKo) mom.push({ k: 'last', dn: lastKo.dn, rn: lastKo.rn, s: lastKo.w, text: 'K.O. decisivo: ' + lastKo.a + ' abbatte ' + lastKo.b + '.' });
+  const seen = {}, moments = mom.filter((m) => { const key = m.k + m.text + m.dn + '.' + m.rn; if (seen[key]) return false; seen[key] = 1; return true; }).slice(0, 4).sort((a, b) => a.dn - b.dn || a.rn - b.rn);
   /* analisi sintetica: solo numeri reali */
   const duelsWon = [0, 0]; (log || []).forEach((L) => L.ev.forEach((e) => { if (e.t === 'end' && e.s >= 0) duelsWon[e.s]++; }));
   const A = [], t0 = team[0], t1 = team[1];

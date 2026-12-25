@@ -1,0 +1,48 @@
+/* G1.13b — Cinematic: solo transform/opacity. Palette TVA (nero, oro, bordeaux, avorio, brace): nessuna tonalità fredda nell'interfaccia. */
+.ar{--cm:1}
+.cinel{position:absolute;inset:0;pointer-events:none;overflow:hidden}.cinel svg{width:100%;height:100%;display:block}
+.cinel .bif{opacity:.35;animation:cBif calc(4.2s / var(--cm)) ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}@keyframes cBif{0%,100%{opacity:.18}50%{opacity:.6}}
+.cinel .par{animation:cPar calc(26s / var(--cm)) linear infinite;transform-box:fill-box}.cinel .p2{animation-duration:calc(40s / var(--cm));animation-direction:reverse}@keyframes cPar{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+.cinel .ember{opacity:0;animation:cEm calc(var(--d,5s) / var(--cm)) linear infinite;animation-delay:var(--dl,0s)}@keyframes cEm{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}100%{transform:translate(var(--x,0),-95px);opacity:0}}
+.cinel .hx{opacity:.15;animation:cHx calc(3.4s / var(--cm)) ease-in-out infinite;animation-delay:var(--dl)}@keyframes cHx{0%,100%{opacity:.1}45%{opacity:.7}}
+.cinel .wring{transform-box:fill-box;transform-origin:center;opacity:0;animation:cWr calc(4.2s / var(--cm)) ease-out infinite;animation-delay:var(--dl)}@keyframes cWr{0%{transform:scale(1);opacity:.7}100%{transform:scale(6);opacity:0}}
+.cinel .spin{transform-box:view-box;transform-origin:50px 50px;animation:cSp calc(60s / var(--cm)) linear infinite}.cinel .s2{animation-direction:reverse;animation-duration:calc(90s / var(--cm))}@keyframes cSp{to{transform:rotate(360deg)}}
+.cinel .ribbon{animation:cRb calc(7s / var(--cm)) linear infinite;animation-delay:calc(var(--i) * -1.2s)}@keyframes cRb{to{stroke-dashoffset:-64}}
+.cinel .tw{opacity:.2;animation:cTw calc(2.8s / var(--cm)) ease-in-out infinite;animation-delay:var(--dl)}@keyframes cTw{0%,100%{opacity:.1}50%{opacity:.85}}
+.cinel .frag{transform-box:fill-box;transform-origin:center;animation:cFr calc(9s / var(--cm)) ease-in-out infinite;animation-delay:var(--dl)}.cinel .f1{animation-duration:calc(12s / var(--cm))}.cinel .f2{animation-duration:calc(15s / var(--cm))}@keyframes cFr{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(2deg)}}
+.cinel .crack{opacity:.25;animation:cCr calc(3.6s / var(--cm)) ease-in-out infinite;animation-delay:var(--dl)}@keyframes cCr{0%,100%{opacity:.15}50%{opacity:.85}}
+/* cornici di classe sulla carta di battaglia */
+.cd .cbadge{font:900 11px 'Space Grotesk',sans-serif;font-style:normal;padding:1px 6px;border-radius:7px;border:1px solid currentColor;background:rgba(8,8,10,.55)}
+.cd[data-cls=D]{border-color:#8a6a45}.cd[data-cls=C]{border-color:#a8a29a}.cd[data-cls=B]{border-color:#c9a36a}.cd[data-cls=A]{border-color:#c0455a}.cd[data-cls=S]{border-color:#e8d9a8;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(232,217,168,.35)}.cd[data-cls=Sp]{border-color:#f0c96a;box-shadow:0 10px 30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(240,201,106,.5),0 0 22px rgba(240,201,106,.25)}
+.cd[data-cls=S] .cbadge,.cd[data-cls=Sp] .cbadge{color:#f0c96a}.cd[data-cls=A] .cbadge{color:#e0788a}.cd[data-cls=D] .cbadge{color:#b08a5c}.cd[data-cls=B] .cbadge{color:#d9b985}.cd[data-cls=C] .cbadge{color:#c4beb4}
+.cd[data-cls=S]::after,.cd[data-cls=Sp]::after{content:'';position:absolute;inset:3px;border-radius:13px;border:1px solid rgba(240,201,106,.35);pointer-events:none}.cd[data-cls=Sp]::before{content:'';position:absolute;left:-30%;top:0;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.28),transparent);transform:translateX(0);animation:cSh calc(5s / var(--cm,1)) ease-in-out infinite;z-index:3;pointer-events:none}@keyframes cSh{0%,60%{transform:translateX(-20%)}100%{transform:translateX(520%)}}
+/* indicatori animati: scia dei PV, impulso dell'Energia guadagnata */
+.hp s{position:absolute;left:0;top:0;bottom:0;background:rgba(240,201,106,.7);transition:width .7s ease-out .25s;text-decoration:none}
+.pips i.gain{animation:cPip .7s ease-out}@keyframes cPip{0%{transform:scale(1.9);filter:brightness(2)}100%{transform:scale(1)}}
+/* VS */
+.cvs{position:absolute;inset:0;z-index:14;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:radial-gradient(circle at 50% 50%,rgba(60,20,28,.85),rgba(6,5,7,.96) 75%);pointer-events:none;animation:cFade calc(1.9s / var(--cm,1)) ease-in-out forwards;overflow:hidden}
+@keyframes cFade{0%{opacity:0}12%,82%{opacity:1}100%{opacity:0}}
+.cvs .cbar{position:absolute;left:0;right:0;height:11%;background:#050405}.cvs .top{top:0;animation:cBarT .5s ease-out both}.cvs .bot{bottom:0;animation:cBarB .5s ease-out both}@keyframes cBarT{from{transform:translateY(-100%)}}@keyframes cBarB{from{transform:translateY(100%)}}
+.cside{display:grid;justify-items:center;gap:6px;padding:0 6px;animation:cInL .65s cubic-bezier(.2,.8,.2,1) both}.cside.r{animation-name:cInR}@keyframes cInL{from{transform:translateX(-60%);opacity:0}}@keyframes cInR{from{transform:translateX(60%);opacity:0}}
+.cpt{width:min(34vw,170px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:2px solid #c9a36a;background:#17181c;position:relative}.cpt img{width:100%;height:100%;object-fit:cover;display:block}.cpt.noimg::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#3a2d17,#17181c)}
+.cside.r .cpt{border-color:#a8324a}.cpt.kS,.cpt.kSp{border-color:#f0c96a;box-shadow:0 0 22px rgba(240,201,106,.35)}.cpt.kA{border-color:#c0455a}.cpt.kD{border-color:#8a6a45}
+.cn{font:800 clamp(14px,3.6vw,22px) Spectral,Georgia,serif;color:#f3ead7;text-align:center;text-shadow:0 2px 8px #000}.cclass{font:700 11px 'Space Grotesk',sans-serif;color:#ddbb82;letter-spacing:.06em}
+.cmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.cv{font:900 clamp(46px,14vw,92px) Spectral,Georgia,serif;color:#a8324a;text-shadow:0 0 28px rgba(168,50,74,.7);animation:cVs .6s cubic-bezier(.2,1.6,.4,1) .35s both}@keyframes cVs{from{transform:scale(3);opacity:0}}
+.csy{position:absolute;left:0;right:0;bottom:14%;text-align:center;font:800 13px 'Space Grotesk',sans-serif;color:#f0c96a;padding:0 12px;animation:cInL .5s ease-out .7s both}
+/* Suprema */
+.cult{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 50%,rgba(70,28,12,.82),rgba(6,5,7,.94) 78%);pointer-events:none;animation:cFade calc(1.7s / var(--cm,1)) ease-in-out forwards;overflow:hidden}
+.cult.foe{flex-direction:row-reverse}.cult .cpt{width:min(30vw,150px);animation:cZoom 1.7s ease-out both}@keyframes cZoom{from{transform:scale(.8) translateX(-30px)}to{transform:scale(1.08)}}.cult.foe .cpt{animation-name:cZoomF}@keyframes cZoomF{from{transform:scale(.8) translateX(30px)}to{transform:scale(1.08)}}
+.cult .ctx{display:grid;gap:2px;text-align:left}.cult.foe .ctx{text-align:right}.cwho{font:700 12px 'Space Grotesk',sans-serif;color:#ddbb82;letter-spacing:.08em}.ctit{font:900 clamp(22px,7vw,40px) Spectral,Georgia,serif;color:#f0c96a;letter-spacing:.12em;text-shadow:0 0 18px rgba(240,201,106,.6)}.cmv{font:800 clamp(16px,4.6vw,26px) Spectral,Georgia,serif;color:#f3ead7;animation:cMv .5s ease-out .35s both}@keyframes cMv{from{transform:translateY(10px);opacity:0}}
+.cstr{position:absolute;left:-20%;width:140%;height:3px;background:linear-gradient(90deg,transparent,var(--sc,#f0c96a),transparent);opacity:.8;animation:cStr calc(.9s / var(--cm,1)) ease-out both}.cstr.a{top:30%;transform:rotate(-8deg)}.cstr.b{top:52%;transform:rotate(-8deg);animation-delay:.1s}.cstr.c{top:72%;transform:rotate(-8deg);animation-delay:.2s}@keyframes cStr{from{transform:translateX(-60%) rotate(-8deg);opacity:0}}
+.cult.t-tuono{--sc:#ffe27a}.cult.t-magia{--sc:#d98aa0}.cult.t-tecnologia{--sc:#ecd2a2}.cult.t-magnetismo{--sc:#c4c7ce}.cult.t-cosmico{--sc:#e0bb6c}.cult.t-abisso{--sc:#a8324a}.cult.t-fisico{--sc:#f0c96a}
+/* K.O. */
+.cko{position:absolute;inset:0;z-index:15;display:grid;place-items:center;pointer-events:none;animation:cFade calc(1.4s / var(--cm,1)) ease-in-out forwards;background:radial-gradient(circle,rgba(0,0,0,.2),rgba(0,0,0,.72))}.cflash{position:absolute;inset:0;background:#fff;animation:cFl .35s ease-out forwards}@keyframes cFl{from{opacity:.85}to{opacity:0}}
+.ckt{font:900 clamp(60px,22vw,150px) Spectral,Georgia,serif;color:#f3ead7;text-shadow:0 0 30px rgba(168,50,74,.9);letter-spacing:.06em;animation:cKo .55s cubic-bezier(.2,1.5,.4,1) both}.cks{position:absolute;bottom:26%;font:800 clamp(14px,4vw,22px) Spectral,Georgia,serif;color:#ddbb82}@keyframes cKo{from{transform:scale(2.6) rotate(-6deg);opacity:0}}
+.cd.ko{animation:cFall .9s ease-in forwards}@keyframes cFall{to{transform:translateY(14px) rotate(-3deg)}}
+/* interruttore audio */
+.ic.snd[aria-pressed=true]{border-color:#ddbb82;color:#ecd2a2}
+@media (prefers-reduced-motion:reduce){
+  .cinel *,.cvs,.cvs *,.cult,.cult *,.cko,.cko *,.cd[data-cls=Sp]::before,.pips i.gain{animation:none!important}
+  .cvs,.cult,.cko{opacity:1}.cinel .bif,.cinel .hx,.cinel .crack,.cinel .tw{opacity:.4}.cinel .ember,.cinel .wring{display:none}
+  .hp s{transition:none}
+}
