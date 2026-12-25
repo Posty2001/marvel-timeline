@@ -510,6 +510,7 @@
         cards.sort(function (a, b) { return +a.m.n - +b.m.n; });
         if (ap) { var cf = c.h('div', 'd-conf'); cf.appendChild(c.h('span', '', cnt.r + ' apparizioni confermate (uscita documentata)')); if (cnt.f) cf.appendChild(c.h('span', 'f', cnt.f + ' titoli non ancora usciti o annunciati')); if (cnt.q) cf.appendChild(c.h('span', 'q', cnt.q + ' con uscita non documentata: da verificare')); ap.insertBefore(cf, ap.children[1] || null); }
         if (cards.length && hd.parentNode) { var film = c.h('div', 'd-film'); cards.slice(0, 16).forEach(function (x) { var b = c.btn('d-pst', null, function () { pt.set('app', true); }, { 'aria-label': 'N°' + x.m.n + ' ' + x.m.t }); if (x.m.img) { var im = D.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = x.m.img; im.addEventListener('error', function () { im.remove(); }); b.appendChild(im); } else b.appendChild(c.h('span', 'emb', '◈')); b.appendChild(c.h('span', 'n', 'N°' + x.m.n)); if (x.s !== 'r') b.appendChild(c.h('i', x.s === 'q' ? 'q' : '', x.s === 'q' ? 'Da verificare' : 'In arrivo')); b.appendChild(c.h('b', '', x.m.t)); film.appendChild(b); }); film.dataset.pane = 'pano'; hd.parentNode.insertBefore(film, hd.nextSibling); }
+        d.app.forEach(function (a) { if (a[2]) notes.push('N°' + a[0] + ' (' + (a[1] || '') + '): ' + a[2]); });   /* AT1.3b: natura/stato dichiarati dall'overlay */
         if (cnt.q) notes.push(cnt.q + ' apparizione/i dell’anno in corso senza data di uscita documentata nel Nastro: non vengono contate come confermate.');
       }
       if (!(d.sec && d.sec.equipaggiamento && d.sec.equipaggiamento.length) && (v.t === 'p')) notes.push('Equipaggiamento: nessun dato presente nei registri; nulla è stato inventato.');
@@ -531,6 +532,14 @@
           vs.slice(0, N).forEach(function (id, i) { var an = i / N * 2 * Math.PI - Math.PI / 2, x = 200 + 150 * Math.cos(an), y = 130 + 92 * Math.sin(an); sv('line', { x1: 200, y1: 130, x2: x, y2: y, stroke: '#ddbb82', 'stroke-opacity': .25 }, svg); var ci = sv('circle', { cx: x, cy: y, r: 9, fill: '#781f32', stroke: '#ddbb82', tabindex: 0, role: 'button', 'aria-label': c.BY[id].n }, svg); sv('title', {}, ci).textContent = c.BY[id].n; ci.addEventListener('click', function () { c.openId(id); }); ci.addEventListener('keydown', function (e) { if (e.key === 'Enter') c.openId(id); }); var tx = sv('text', { x: x, y: y + (y < 130 ? -14 : 22), 'text-anchor': 'middle' }, svg); tx.textContent = c.BY[id].n.length > 22 ? c.BY[id].n.slice(0, 21) + '…' : c.BY[id].n; });
           cs.appendChild(svg); if (vs.length > N) cs.appendChild(c.h('p', 'd-empty', 'Mostrate ' + N + ' di ' + vs.length + ' voci collegate: le altre sono nella sezione «Tutte le varianti».'));
         } else empty(cs, 'Nessuna variante o controparte documentata per questa voce.');
+        if (vs.length && hd.parentNode && !root.querySelector('.d-vsw')) {   /* AT1.3b: navigazione rapida tra varianti e incarnazioni della stessa identità */
+          var nv = c.h('nav', 'd-vsw', null, { 'aria-label': 'Varianti e incarnazioni' }); nv.appendChild(c.h('span', 'k', 'Varianti'));
+          [st.id].concat(vs).slice(0, 16).forEach(function (id) {
+            var m = c.BY[id]; if (!m) return; var lab = m.u ? c.uniNome(m.u).replace(/^Terra-/, 'T-') : m.n, cur = id === st.id;
+            var b2 = c.btn('d-vsb' + (cur ? ' on' : ''), lab, function () { if (!cur) c.openId(id); }, { 'aria-label': m.n + (cur ? ' (scheda corrente)' : '') }); if (cur) b2.setAttribute('aria-current', 'true'); nv.appendChild(b2);
+          });
+          if (nv.childNodes.length > 2) hd.parentNode.insertBefore(nv, hd.nextSibling);
+        }
         var rs = sect('Relazioni documentate (TVA Nexus)', '', 'rel'); rs.appendChild(c.h('p', 'd-empty', 'Caricamento…'));
         loadG(c, function () {
           rs.textContent = ''; rs.classList.remove('d-isempty'); rs.appendChild(c.h('h3', '', 'Relazioni documentate (TVA Nexus)')); var ids = ADJ[st.id] || [], by = {}, nC = 0, nE = 0;

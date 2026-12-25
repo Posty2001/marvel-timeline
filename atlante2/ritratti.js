@@ -335,6 +335,44 @@
   }
 
   /* ---------- gestione (elenco del pilota + esporta/importa) ---------- */
+  /* AT1.3b — Diagnostica ritratti duplicati: SOLA LETTURA finché l'utente non sceglie. Raggruppa le identità che mostrano la stessa immagine
+     (stessa scena di riferimento oppure stesso file), con confronto visivo. Nessuna cancellazione o sovrascrittura automatica. */
+  function fnv(buf) { var u = new Uint8Array(buf), x = 2166136261; for (var i = 0; i < u.length; i++) { x ^= u[i]; x = (x * 16777619) >>> 0; } return x.toString(16) + ':' + u.length; }
+  function impronta(rec) {
+    if (rec.kind === 'ref' && rec.scena && rec.scena.p) return Promise.resolve('r:' + rec.scena.p);
+    if (rec.kind === 'copy' && rec.blob && rec.blob.arrayBuffer) return rec.blob.arrayBuffer().then(function (b) { return 'c:' + fnv(b); }).catch(function () { return null; });
+    return Promise.resolve(null);
+  }
+  function duplicati() {
+    return all().then(function (l) {
+      return Promise.all(l.map(function (r) { return impronta(r).then(function (k) { return { rec: r, k: k }; }); })).then(function (z) {
+        var g = {}; z.forEach(function (x) { if (x.k) (g[x.k] = g[x.k] || []).push(x.rec); });
+        return Object.keys(g).filter(function (k) { return g[k].length > 1; }).map(function (k) { return { k: k, recs: g[k] }; });
+      });
+    });
+  }
+  function diagnostica(host, known) {
+    host.textContent = ''; host.appendChild(h('p', 'a3r-info', 'Analisi in corso…'));
+    duplicati().then(function (gr) {
+      host.textContent = '';
+      if (!gr.length) { host.appendChild(h('p', 'a3r-info', 'Nessun ritratto duplicato: ogni identità ha un’immagine propria.')); return; }
+      host.appendChild(h('p', 'a3r-info', gr.length + ' gruppi di identità con la stessa immagine. Confronta e scegli tu: nulla viene modificato in automatico. «Rimuovi» cancella soltanto l’associazione di quella identità (puoi annullare subito); gli altri ritratti restano.'));
+      gr.forEach(function (g) {
+        var box = h('section', 'a3r-dup'); box.appendChild(h('h4', '', 'Stessa immagine su ' + g.recs.length + ' identità')); var cmp = h('div', 'a3r-cmp'); box.appendChild(cmp);
+        g.recs.forEach(function (rec) {
+          var c = h('div', 'a3r-cc'), th = h('span', 'a3r-mini'), n = node(rec, false); if (n) th.appendChild(n); c.appendChild(th);
+          var nm = known && known(rec.id); c.appendChild(h('b', '', typeof nm === 'string' && nm ? nm : rec.id)); c.appendChild(h('small', '', rec.id));
+          var act = h('div', 'a3r-ca'), rm = btn('a3r-b', 'Rimuovi da questa identità', function () {
+            rm.textContent = 'Conferma rimozione'; rm.classList.add('arm'); rm.onclick = function () {
+              var copia = rec; delRec(rec.id).then(function () { changed(rec.id); act.textContent = ''; act.appendChild(h('span', 'a3r-info', 'Associazione rimossa. ')); act.appendChild(btn('a3r-b pri', 'Annulla', function () { putRec(copia).then(function () { changed(copia.id); diagnostica(host, known); }); })); });
+            };
+          });
+          act.appendChild(rm); c.appendChild(act); cmp.appendChild(c);
+        });
+        host.appendChild(box);
+      });
+    }).catch(function () { host.textContent = ''; host.appendChild(h('p', 'a3r-msg bad', 'Diagnostica non disponibile.')); });
+  }
   function renderManager(host, known) {
     host.textContent = ''; var root = h('div', 'a3r-mgr'); host.appendChild(root);
     root.appendChild(h('p', 'a3r-info', 'Ritratti privati: restano solo su questo dispositivo (archivio separato dai backup e dalla sincronizzazione). Nessuna immagine protetta è nel repository, nello ZIP o sul sito.'));
@@ -349,7 +387,8 @@
     row.appendChild(btn('a3r-b', 'Importa da file', function () { var f = h('input', '', null, { type: 'file', accept: 'application/json,.json' }); f.addEventListener('change', function () { var file = f.files && f.files[0]; if (!file) return; file.text().then(function (t) { return importJson(t, { known: function (id) { return !!(known && known(id)); }, sovrascrivi: cb.checked }); }).then(function (r) { res.hidden = false; res.className = 'a3r-msg' + (r.errori.length && !r.importati ? ' bad' : ''); res.textContent = 'Importati ' + r.importati + ', saltati ' + r.saltati + (r.errori.length ? ' — ' + r.errori.slice(0, 3).join('; ') : '') + '.'; list(); }); }); f.click(); }));
     row.appendChild(btn('a3r-b', 'Esporta valutazioni (solo metadati)', function () { valutazioni().then(function (o) { downloadJson('tva-valutazioni-' + new Date().toISOString().slice(0, 10) + '.json', o); res.hidden = false; res.className = 'a3r-msg'; res.textContent = 'Valutazioni esportate: ' + o.totale + ' ritratti (' + o.da_proposta + ' da proposta, prima: ' + o.rk1 + ', entro la 3ª: ' + o.rk3 + '; ' + o.scene_manuali + ' scene manuali; ' + o.file_locali + ' da file locale).'; }); }));
     var rv = btn('a3r-b pri', 'Revisione rapida…', function () { revisione(known); }); row.appendChild(rv);
-    root.appendChild(row); root.appendChild(ow); root.appendChild(res);
+    var dg = h('div', 'a3r-diag'); dg.hidden = true; row.appendChild(btn('a3r-b', 'Diagnostica duplicati', function () { dg.hidden = false; diagnostica(dg, known); }));
+    root.appendChild(row); root.appendChild(ow); root.appendChild(res); root.appendChild(dg);
     var cnt = h('p', 'a3r-info a3r-cnt'); var sol = h('label', 'a3r-ck'); var cb2 = h('input', '', null, { type: 'checkbox' }); sol.appendChild(cb2); sol.appendChild(D.createTextNode(' solo identità senza ritratto')); cb2.addEventListener('change', function () { list(); }); root.appendChild(cnt); root.appendChild(sol);
     var lh = h('div', 'a3r-list'); root.appendChild(lh); root.appendChild(h('p', 'a3r-fine', ATTR));
     function list() {
@@ -366,5 +405,5 @@
     list(); WAIT.push(function () { /* aggiornamento dell'elenco alla modifica */ if (root.isConnected) list(); });
   }
 
-  W.tvaRit = { conteggio: conteggio, revisione: revisione, valutazioni: valutazioni, paint: paint, ids: ids, get: getRec, put: putRec, del: delRec, all: all, openEditor: openEditor, renderManager: renderManager, exportAll: exportAll, importJson: importJson, refStyle: refStyle, clamp: clamp, cropBlob: cropBlob, persisted: persisted, usingMemory: function () { return USING_MEM; }, _v: 1 };
+  W.tvaRit = { conteggio: conteggio, revisione: revisione, valutazioni: valutazioni, paint: paint, ids: ids, get: getRec, put: putRec, del: delRec, all: all, openEditor: openEditor, renderManager: renderManager, duplicati: duplicati, diagnostica: diagnostica, exportAll: exportAll, importJson: importJson, refStyle: refStyle, clamp: clamp, cropBlob: cropBlob, persisted: persisted, usingMemory: function () { return USING_MEM; }, _v: 1 };
 })();

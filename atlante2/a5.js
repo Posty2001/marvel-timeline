@@ -37,7 +37,7 @@
     if (st.ric[key]) return false; var today = dayStr(now); st.ric[key] = { xp: xp, ts: now, d: today }; if (xp > 0) schedule(st, xp, today); return true;
   }
   /* ---- conteggi: solo dossier EFFETTIVI e documentati: esclusi copie, hub, mantelli e voci «in verifica» (segnaposto/da verificare non danno ricompense) ---- */
-  function eligible(v) { return !!v && v.k !== 'c' && v.t !== 'h' && v.t !== 'm' && !v.s && !v.sv && (!v.db || v.lv === 'A' || v.lv === 'B' || v.lv === 'C'); }   /* deroga D12: le voci «documentata da fonte singola» (v.sv) non danno mai XP/completamenti */   /* le voci del database esteso VERIFICATE (canon: Livello B/C; mai staging, alias o segnaposto) partecipano con le stesse regole; ricompense già ottenute mai revocate */
+  function eligible(v) { return !!v && !v.al && v.k !== 'c' && v.t !== 'h' && v.t !== 'm' && !v.s && !v.sv && (!v.db || v.lv === 'A' || v.lv === 'B' || v.lv === 'C'); }   /* deroga D12: le voci «documentata da fonte singola» (v.sv) non danno mai XP/completamenti */   /* le voci del database esteso VERIFICATE (canon: Livello B/C; mai staging, alias o segnaposto) partecipano con le stesse regole; ricompense già ottenute mai revocate */
   function canon(id, BY, red) { var r = red && red[id]; return r && BY[r] ? r : id; }   /* alias/unificazioni: un'identità vale una sola volta, anche se l'id storico viene reindirizzato */
   function exploredSet(st, BY, red) { var o = {}; Object.keys(st.esp).forEach(function (id) { var c = canon(id, BY, red); if (eligible(BY[c])) o[c] = 1; }); return o; }
   function counts(st, BY, red) {
@@ -165,9 +165,12 @@
   }
   function favBtn(id) {
     var b = btn('a5-act a5-fav', null, null, { 'aria-label': 'Preferito', 'aria-pressed': 'false' });
-    function paint() { var on = !!S.fav[id]; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'); b.title = b.getAttribute('aria-label'); b.textContent = on ? '★ Preferito' : '☆ Preferito'; b.classList.toggle('on', on); }
-    b.addEventListener('click', function () { S = read(); var on = Core.toggleFav(S, id, Date.now()); write(); paint(); toast(on ? 'Aggiunto ai preferiti' : 'Rimosso dai preferiti'); }); paint(); return b;
+    function paint() { var on = favOn(id); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'); b.title = b.getAttribute('aria-label'); b.textContent = on ? '★ Preferito' : '☆ Preferito'; b.classList.toggle('on', on); }
+    b.addEventListener('click', function () { S = read(); var on; if (!S.fav[id] && favOn(id)) { aliasIds(id).forEach(function (a) { delete S.fav[a]; }); on = false; } else { on = Core.toggleFav(S, id, Date.now()); } write(); paint(); toast(on ? 'Aggiunto ai preferiti' : 'Rimosso dai preferiti'); }); paint(); return b;
   }
+  /* AT1.3b: un preferito salvato con un ID storico (alias) vale per l'identità canonica; nessun dato viene riscritto finché l'utente non lo cambia */
+  function aliasIds(id) { var red = (C.IDX && C.IDX.redirect) || {}; return Object.keys(red).filter(function (a) { return red[a] === id && BY[a] && BY[a].al === id; }); }
+  function favOn(id) { return !!S.fav[id] || aliasIds(id).some(function (a) { return !!S.fav[a]; }); }
   function colBtn(id) {
     return btn('a5-act a5-col', '▤ Raccolte', function () { sheet(id); }, { 'aria-label': 'Aggiungi a una raccolta', title: 'Raccolte' });
   }
@@ -191,7 +194,7 @@
     C.frame(); api.setTitle('Preferiti e raccolte', 'TVA Atlas'); S = read();
     var root = h('div', 'pad a5-root'); body.appendChild(root); root.appendChild(h('h1', '', 'Preferiti e raccolte'));
     root.appendChild(h('p', 'soft', 'Salvati solo su questo dispositivo, separati dagli altri progressi.'));
-    var favs = Object.keys(S.fav).sort(function (a, b) { return S.fav[b] - S.fav[a]; }).filter(function (i) { return BY[i]; });
+    var favs = Object.keys(S.fav).sort(function (a, b) { return S.fav[b] - S.fav[a]; }).filter(function (i) { return BY[i]; }).map(function (i) { return BY[i].al || i; }).filter(function (i, k, a) { return a.indexOf(i) === k; });
     root.appendChild(h('h2', '', 'Preferiti (' + favs.length + ')')); root.appendChild(favs.length ? listOf(favs) : h('p', 'soft', 'Tocca ☆ in un dossier per salvarlo qui.'));
     var cids = Object.keys(S.col); root.appendChild(h('h2', '', 'Raccolte (' + cids.length + ')'));
     cids.forEach(function (cid) {

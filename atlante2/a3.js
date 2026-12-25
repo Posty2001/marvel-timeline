@@ -30,7 +30,13 @@
   var IC = { star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', chev: 'M9 5l7 7-7 7', nexus: 'M12 9a3 3 0 1 0 0 .01M5 19a2.5 2.5 0 1 0 0 .01M19 19a2.5 2.5 0 1 0 0 .01M5 5a2.5 2.5 0 1 0 0 .01M19 5a2.5 2.5 0 1 0 0 .01M10 10.5L6.6 6.6M14 10.5l3.4-3.9M10.2 14l-3.8 3.6M13.8 14l3.8 3.6', route: 'M5 18a2 2 0 1 0 0 .01M19 6a2 2 0 1 0 0 .01M7 18h6a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h6', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', grid3: 'M3 4h4.5v4.5H3zM9.7 4h4.5v4.5H9.7zM16.5 4H21v4.5h-4.5zM3 10h4.5v4.5H3zM9.7 10h4.5v4.5H9.7zM16.5 10H21v4.5h-4.5zM3 16h4.5v4.5H3zM9.7 16h4.5v4.5H9.7zM16.5 16H21v4.5h-4.5z', filter: 'M4 6h16M7 12h10M10 18h4', edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', list: 'M4 6h16M4 12h16M4 18h16', arrow: 'M9 5l7 7-7 7', orbit: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 12m-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0M18 5.5l.01 0' };
   function norm(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   function hash(s) { var x = 2166136261; for (var i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; }
-  function get(path) { return fetch(BASE + path, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }); }
+  function get(path) { return fetch(BASE + path, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }).then(function (d) { return AT && /(^|\/)db\/rel\.json$|nexus\/g\.json$/.test(path) ? remapRel(d) : d; }); }
+  /* AT1.3b: i nodi del Nexus seguono gli alias (un'identità = un nodo); le relazioni che diventano un anello su se stesse o doppie vengono scartate */
+  function remapRel(d) {
+    if (!d || !d.r || !AT.alias) return d; var seen = {}, out = [];
+    d.r.forEach(function (r) { var a = AT.alias[r[0]] || r[0], b = AT.alias[r[1]] || r[1]; if (a === b) return; var k = a + '|' + b + '|' + r[2]; if (seen[k]) return; seen[k] = 1; var x = r.slice(); x[0] = a; x[1] = b; out.push(x); });
+    d.r = out; return d;
+  }
   function save(k, v) { try { W.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage non disponibile: nessun effetto */ } }
   function load(k) { try { return JSON.parse(W.localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   /* ritratti privati (A3.1): modulo lazy, archivio locale; nessun effetto se non ci sono ritratti */
@@ -39,7 +45,7 @@
     if (W.tvaRit) return fn(W.tvaRit); RITQ.push(fn); if (RITL) return; RITL = 1;
     var s = D.createElement('script'); s.src = BASE + 'ritratti.js'; s.async = true; s.onload = function () { var q = RITQ.splice(0); q.forEach(function (f) { f(W.tvaRit); }); }; s.onerror = function () { RITL = 0; RITQ.length = 0; }; D.head.appendChild(s);
   }
-  function paintRit(el, id, big) { withRit(function (r) { r.paint(el, id, big); }); }
+  function paintRit(el, id, big) { withRit(function (r) { var al = ATM[id]; if (!al || !al.length) return r.paint(el, id, big); r.ids().then(function (k) { var u = k[id] ? id : (al.filter(function (a) { return k[a]; })[0] || id); r.paint(el, u, big); }, function () { r.paint(el, id, big); }); }); }   /* AT1.3b: ritratto salvato con un ID storico mostrato in sola lettura sul canonico (mai copiato né sovrascritto) */
   var PK = null;   // chiavi dei ritratti salvati (id identità), per filtro e contatore
   function loadKeys(cb) { withRit(function (r) { r.ids().then(function (k) { PK = k; cb(k); }, function () { PK = {}; cb(PK); }); }); }
   /* hub e mantelli: composizione dei ritratti delle rispettive varianti/titolari (nessuna immagine nuova: solo i ritratti già salvati dall'utente) */
@@ -60,7 +66,7 @@
     if (IDX) return cb();
     get('data/index.json').then(function (d) {
       IDX = d; d.voci.forEach(function (v) { BY[v.i] = v; (ORD[v.t] = ORD[v.t] || []).push(v); });
-      mergeDb(cb);
+      mergeDb(function () { at13(cb); });
     }).catch(function () { body.className = 'a2-scroll a3'; body.textContent = ''; body.appendChild(h('div', 'empty', 'Dati di TVA Atlas non disponibili offline. Puoi usare l’Atlante classico.')); });
   }
   /* Integrazione NATIVA del database esteso: le voci entrano nei cataloghi, nella ricerca, nel Multiverso e nel Nexus come tutte le altre.
@@ -80,14 +86,56 @@
       cb();
     }).catch(function () { cb(); });
   }
+  /* AT1.3b — overlay editoriale additivo (atlante2/data/at13.json, generato da tools/at13_applica.py): alias degli ID, riclassificazioni,
+     campi separati (universo/affiliazione/luogo), hub di famiglia. Nessun ID o dato salvato viene modificato: gli ID storici restano validi come alias. */
+  var AT = null, ATM = {};
+  function at13(cb) {
+    get('data/at13.json').then(function (o) {
+      AT = o; var al = o.alias || {}, tch = { p: 1, o: 1, S: 1, h: 1 };
+      Object.keys(al).forEach(function (old) {
+        var c = al[old], vo = BY[old], vc = BY[c]; if (!vo || !vc) return;
+        IDX.redirect[old] = c; vo.al = c; (ATM[c] = ATM[c] || []).push(old); vc.q += ' ' + vo.q + ' ' + norm(vo.n);
+      });
+      Object.keys(o.tipo || {}).forEach(function (id) { var v = BY[id]; if (v && !v.al) { tch[v.t] = 1; v.t = o.tipo[id]; tch[v.t] = 1; } });
+      Object.keys(o.nome || {}).forEach(function (id) { var v = BY[id], x = o.nome[id]; if (v && !v.al) { v.q += ' ' + norm(v.n) + ' ' + norm(x.al || ''); v.n = x.n; } });
+      Object.keys(o.hub || {}).forEach(function (hid) {
+        if (BY[hid]) return; var x = o.hub[hid], mem = x.membri.filter(function (i) { return BY[i] && !BY[i].al; }); if (mem.length < 2) return;
+        var v = { i: hid, n: x.n, t: 'h', k: 'h', u: '', a: 0, q: norm(x.n + ' famiglia varianti'), pg: [], s: 0, sh: -1, fam: 1 }; BY[hid] = v; IDX.voci.push(v);
+      });
+      IDX.voci = IDX.voci.filter(function (v) { return !v.al; }); Object.keys(ORD).forEach(function (k) { delete ORD[k]; }); IDX.voci.forEach(function (v) { (ORD[v.t] = ORD[v.t] || []).push(v); });
+      Object.keys(tch).forEach(function (t) { if (ORD[t] && t !== 'p') ORD[t].sort(function (a, b) { var x = norm(a.n), y = norm(b.n); return x < y ? -1 : x > y ? 1 : 0; }); });
+      cb();
+    }).catch(function () { cb(); });
+  }
+  function canonId(id) { return (AT && AT.alias && AT.alias[id]) || id; }
   var DBD = {}, NK = null;
   /* omonimi nella stessa continuità: voci DISTINTE (ID/QID diversi), mai unificate; il dossier le segnala per non confonderle */
   function omonimi(v) {
     if (!NK) { NK = {}; IDX.voci.forEach(function (x) { if (x.t === 'p' && x.u) { var k = x.u + '|' + norm(x.n.replace(/\s*\([^)]*\)\s*$/, '')); (NK[k] = NK[k] || []).push(x.i); } }); }
     var l = v.t === 'p' && v.u ? (NK[v.u + '|' + norm(v.n.replace(/\s*\([^)]*\)\s*$/, ''))] || []) : []; return l.filter(function (i) { return i !== v.i; });
   }
-  function dossier(id, cb0) {
+  function natLabel(s) { return /unreleased|upcoming|announced/i.test(s) ? ' — annunciata, non ancora uscita' : /post-credits|mid-credits|credits scene|cameo/i.test(s) ? ' — cameo o scena nei titoli' : /archive|archival|footage/i.test(s) ? ' — materiale d’archivio' : ''; }
+  function riga(sec, l, t) { var a = sec.identita = sec.identita || []; for (var i = 0; i < a.length; i++) if (a[i].l === l) { a[i].t = [t]; return; } a.push({ l: l, t: [t] }); }
+  function at13Dec(id, d, cb) {
+    if (!AT || !d || d.at13) return cb(d); d.at13 = 1; var o = AT, c = o.campi && o.campi[id], ap = o.app && o.app[id], hb = o.hub && o.hub[id], al = ATM[id] || [], n = al.length;
+    d.sec = d.sec || {};
+    if (c) { if (c.universo) riga(d.sec, 'Universo di provenienza', c.universo); if (c.affiliazione) riga(d.sec, 'Affiliazione', c.affiliazione); if (c.luogo) riga(d.sec, 'Luogo narrativo', c.luogo); }
+    if (ap) { d.app = d.app || []; ap.forEach(function (a) { if (!d.app.some(function (x) { return x[0] === a[0]; })) d.app.push(a); }); d.app.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; }); }
+    if (hb) { d.membri = hb.membri.filter(function (i) { return BY[i] && !BY[i].al; }); d.ruoli = hb.ruoli || {}; d.esclusi = hb.esclusi || {}; d.nota = hb.nota || 'Famiglia di varianti documentate: raccoglie identità distinte che condividono il personaggio; non le unifica.'; d.fonti = d.fonti || []; }
+    if (!n) return cb(d);
+    var done = 0; al.forEach(function (old) {
+      dossierRaw(old, function (ad) {
+        if (ad && ad.sec) Object.keys(ad.sec).forEach(function (k) { if (!d.sec[k]) d.sec[k] = ad.sec[k]; });
+        if (ad && ad.app) { d.app = d.app || []; ad.app.forEach(function (a) { if (!d.app.some(function (x) { return x[0] === a[0]; })) d.app.push(a); }); }
+        if (ad && ad.fl && ad.fl.length) { d.fl = d.fl || []; ad.fl.forEach(function (f) { if (!d.fl.some(function (x) { return x[1] === f[1]; })) d.fl.push(f); }); }
+        if (++done === n) { riga(d.sec, 'Altre schede unificate', al.map(function (i) { return (BY[i] && BY[i].n) + ' (' + i + ')'; }).join(', ')); cb(d); }
+      });
+    });
+  }
+  function dossier(id, cb0) { id = canonId(id); dossierRaw(id, function (d) { at13Dec(id, d, cb0); }); }
+  function dossierRaw(id, cb0) {
     var v = BY[id]; if (!v) return cb0(null);
+    if (v.fam) return cb0({ sec: {}, p: [], fonti: [], fl: [], sx: [] });   /* hub di famiglia (AT1.3b): membri e ruoli dall'overlay */
     var cb = function (d) { if (d && !d.omn) { d.omn = 1; var o = omonimi(v); if (o.length) { d.var = (d.var || []).concat([{ ruolo: 'omonimi', membri: o }]); } } cb0(d); };
     if (v.db) {   // voce del database esteso: stesso dossier delle schede curate, costruito SOLO dai campi presenti (vedi dbDossier)
       if (DBD[id]) return cb(DBD[id]);
@@ -204,7 +252,7 @@
   function uniNome(u) { var x = IDX.meta.universi[u]; return x ? x.n.replace(/^Earth-(\w+) — /, 'Terra-$1 · ') : ''; }
   function uniCont(u) { var x = IDX.meta.universi[u]; return x ? x.c : ''; }
   function openId(id, push) {
-    var v = BY[id]; if (!v) return false;
+    id = canonId(id); var v = BY[id]; if (!v) return false;
     save(LASTKEY, { id: id, n: v.n, t: v.t });
     var p = { v: v.t === 'h' || v.t === 'm' ? 'hub' : 'dos', id: id }; if (push === false) { ST.a3 = p; api.draw(); api.setScroll(0); } else api.nav('a3', { a3: p });
     return true;
@@ -213,7 +261,7 @@
   function resolve(pageId, fromPages) {
     if (!IDX) return null;
     if (fromPages) for (var i = 0; i < fromPages.length; i++) { var k = IDX.lnk[fromPages[i] + '>' + pageId]; if (k && BY[k]) return k; }
-    var r = IDX.redirect[pageId]; if (r && BY[r]) return r; return BY[pageId] ? pageId : null;
+    var r = IDX.redirect[pageId]; if (r && BY[r]) return r; return BY[pageId] ? canonId(pageId) : null;
   }
   function badge(v) { return v.s ? 'In verifica' : (KIND[v.k] || ''); }
 
@@ -407,7 +455,7 @@
     row('identita', 'Alias e denominazioni', r.al && r.al.length ? r.al.join(', ') : ''); row('identita', /^uni-earth-\d+$/.test(r.u || '') ? 'Interpretato in altre produzioni da' : 'Interpreti', r.ip && r.ip.length ? r.ip.join(', ') : '');   /* AT1.1: la continuità dei fumetti (Terra-NNN) non ha interpreti propri */
     if (r.u && BY[r.u]) row('identita', 'Continuità', [[r.u, null, BY[r.u].n]]);
     if (r.cg && r.cg.length > 1) row('identita', 'Categorie', r.cg.map(function (x) { return CATN[x] || x; }).join(', '));
-    DBFLD.forEach(function (e) { var v = F[e[0]]; if (v == null || (v.length === 0)) return; row(e[2], e[1], txt(v) + (FF[e[0]] >= 2 ? ' · confermato da due fonti' : FF[e[0]] === 1 ? ' · una fonte' : '')); });
+    DBFLD.forEach(function (e) { var v = F[e[0]]; if (v == null || (v.length === 0)) return; if (/^apparizioni/.test(e[0]) && Array.isArray(v)) v = v.map(function (x) { return x + natLabel(String(x)); }); row(e[2], e[1], txt(v) + (FF[e[0]] >= 2 ? ' · confermato da due fonti' : FF[e[0]] === 1 ? ' · una fonte' : '')); });
     if (r.vd && BY[r.vd]) d.var = [{ ruolo: 'rel', tipo: 'variante_di', id: r.vd }];
     if (r.va && r.va.length) { var vm = r.va.filter(function (i) { return BY[i]; }); if (vm.length) (d.var = d.var || []).push({ ruolo: 'versioni', membri: vm }); }   /* AT1.1: versioni dello stesso personaggio in altre continuità */
     (r.dz || []).forEach(function (x) { if (x && x[0] && x[1]) row('sintesi', x[0], x[1]); });
@@ -470,7 +518,7 @@
   }
   function appsBlock(d) {
     var w = h('div', 'a3-apps'); d.app.forEach(function (a) {
-      var r = nBtn(a[0]), row = h('div', 'a3-app'); row.appendChild(h('span', 'n', 'N°' + a[0])); row.appendChild(h('span', 'tt', a[1] || 'Titolo non indicato nella scheda'));
+      var r = nBtn(a[0]), row = h('div', 'a3-app'); row.appendChild(h('span', 'n', 'N°' + a[0])); row.appendChild(h('span', 'tt', a[1] || 'Titolo non indicato nella scheda')); if (a[2]) row.appendChild(h('span', 'soft', a[2]));
       if (r.ok) { row.appendChild(btn('', 'Scheda', function () { W.tvaGo('item', r.id); }, { 'aria-label': 'Apri la scheda di ' + (a[1] || a[0]) })); row.appendChild(btn('', 'Timeline', function () { W.tvaGo('item', r.id, { scheda: true }); }, { 'aria-label': 'Mostra nella Timeline: ' + (a[1] || a[0]) })); }
       w.appendChild(row);
     }); return w;
@@ -528,7 +576,9 @@
     api.setTitle(v.n, 'Dossier');
     var root = h('div', 't-' + v.t); body.appendChild(root); var hd = h('header', 'a3-dh'); var em = h('div', 'em'); em.appendChild(emblem(v, true)); hd.appendChild(em); paintAny(em, v, true);
     var t = h('div', 't'); t.appendChild(h('span', 'kick', SING[v.t] || '')); t.appendChild(h('h1', '', v.n));
-    var bds = h('div', 'a3-bds'); if (v.s) bds.appendChild(h('span', 'a3-bd warn', badge(v))); if (v.u) { bds.appendChild(h('span', 'a3-bd', uniNome(v.u))); var c = uniCont(v.u); if (c) bds.appendChild(h('span', 'a3-bd', c)); } t.appendChild(bds);
+    var bds = h('div', 'a3-bds'); if (v.s) bds.appendChild(h('span', 'a3-bd warn', badge(v))); var cmp = AT && AT.campi && AT.campi[s.id];   /* AT1.3b: universo di provenienza, affiliazione e luogo narrativo sono campi distinti */
+    if (cmp) { if (cmp.universo) bds.appendChild(h('span', 'a3-bd', cmp.universo)); if (cmp.affiliazione) bds.appendChild(h('span', 'a3-bd', cmp.affiliazione)); if (cmp.luogo) bds.appendChild(h('span', 'a3-bd', 'Luogo: ' + cmp.luogo)); }
+    else if (v.u) { bds.appendChild(h('span', 'a3-bd', uniNome(v.u))); var c = uniCont(v.u); if (c) bds.appendChild(h('span', 'a3-bd', c)); } t.appendChild(bds);
     var rb = btn('a3-ritbtn', null, function () { withRit(function (r) { r.openEditor(v.i, v.n, function (i) { return BY[i] && BY[i].n; }); }); }, { 'aria-label': 'Ritratto privato di ' + v.n, title: 'Ritratto privato' }); rb.appendChild(svg(IC.edit)); hd.appendChild(rb); if (v.t === 'p' || v.t === 'o') { var nxb = btn('a3-ritbtn a4-nxb', 'TVA Nexus', function () { api.nav('a3', { a3: { v: 'nx', c: v.i } }); }, { 'aria-label': 'Apri ' + v.n + ' in TVA Nexus' }); hd.appendChild(nxb); } hd.appendChild(t); root.appendChild(hd); parallax(em);
     if (v.t === 'U' && A && A.openUni) { var tb = btn('btn ghost a3-titoli', 'Titoli e progresso di visione', function () { A.openUni(v.i, false); }); tb.style.margin = '8px 0'; root.appendChild(tb); }
     var acts = h('div', 'a5-slot'); root.appendChild(acts); withA5(function (m) { if (!root.isConnected || ST.a3 !== s) return; acts.appendChild(m.acts(s.id)); tr5 = m.track(s.id, s); });
@@ -569,14 +619,15 @@
     dossier(s.id, function (d) {
       if (ST.a3 !== s || !root.isConnected) return; holder.remove();
       if (!d) { root.appendChild(h('div', 'empty', 'Dossier non disponibile.')); return; }
-      var note = h('p', 'a3-note', v.t === 'h' ? 'L’hub non è un personaggio e non aggiunge relazioni narrative: raccoglie le identità che condividono il nome. Le co-apparizioni non sono relazioni.' : 'Un mantello è un titolo: i suoi titolari sono identità distinte e non vengono unificate.'); root.appendChild(note);
+      var note = h('p', 'a3-note', v.fam && d.nota ? d.nota : v.t === 'h' ? 'L’hub non è un personaggio e non aggiunge relazioni narrative: raccoglie le identità che condividono il nome. Le co-apparizioni non sono relazioni.' : 'Un mantello è un titolo: i suoi titolari sono identità distinte e non vengono unificate.'); root.appendChild(note);
       var ids = (v.t === 'h' ? d.membri : d.titolari.map(function (x) { return x.identita; })).slice(); if (v.t === 'h') ids.sort(function (a, b) { return (BY[a] ? 0 : 1) - (BY[b] ? 0 : 1); });
       var wrap = h('div', 'a3-hubs'); root.appendChild(wrap);
       ids.forEach(function (id, i) {
         var m = BY[id], c = m ? btn('a3-hc rev t-' + m.t, null, function () { openId(id); }) : h('div', 'a3-hc off');
         if (m) { var hm = h('span', 'a3-hm'); hm.appendChild(emblem(m, false)); c.appendChild(hm); paintRit(hm, id, false); }
         if (v.t === 'm') c.appendChild(h('span', 'kick', (i + 1) + '° titolare')); c.appendChild(h('b', '', m ? m.n : 'Scheda non ancora disponibile'));
-        if (m) { c.appendChild(h('span', 'soft', (m.u ? uniNome(m.u) + ' · ' : '') + m.a + ' apparizioni')); var line = h('span', 'soft'); c.appendChild(line); dossier(id, function (dd) { if (!dd) return; var idf = (dd.sec.identita || []).filter(function (f) { return f.l === 'Interpreti'; })[0]; if (idf) line.textContent = 'Interprete: ' + idf.t.join(''); }); }
+        if (m && d.ruoli && d.ruoli[id]) c.appendChild(h('span', 'soft', d.ruoli[id]));
+        if (m) { c.appendChild(h('span', 'soft', (m.u ? uniNome(m.u) + ' · ' : '') + m.a + (m.a === 1 ? ' apparizione' : ' apparizioni'))); var line = h('span', 'soft'); c.appendChild(line); dossier(id, function (dd) { if (!dd) return; var idf = (dd.sec.identita || []).filter(function (f) { return f.l === 'Interpreti'; })[0]; if (idf) line.textContent = 'Interprete: ' + idf.t.join(''); }); }
         else c.appendChild(h('span', 'soft', 'Segnaposto previsto, nessun dato verificato.'));
         wrap.appendChild(c);
       });

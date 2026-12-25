@@ -296,3 +296,14 @@ html:has(#atlas2Toggle:checked + #atlas2 .a3) #mmFab:focus-visible, html:has(#at
 .a3-dbtile { min-height: 54px; text-align: left; }
 .a3-dbopen { margin-top: 14px; }
 /* dossier discorsivo db */ .a3-dz{display:flex;flex-direction:column;gap:12px;margin:10px 0}.a3-dz h3{margin:0 0 4px;font-size:.95rem}.a3-dz p{margin:0;line-height:1.5}
+
+/* AT1.3b — diagnostica ritratti duplicati: confronto affiancato */
+.a3r-diag { flex: 1 1 100%; }
+.a3r-dup { margin: 10px 0; padding: 10px; border: 1px solid rgba(221, 187, 130, .25); border-radius: 12px; }
+.a3r-dup h4 { margin: 0 0 8px; font-size: 14px; }
+.a3r-cmp { display: flex; flex-wrap: wrap; gap: 12px; }
+.a3r-cc { flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.a3r-cc .a3r-mini { width: 100%; max-width: 160px; aspect-ratio: 3 / 4; display: block; overflow: hidden; border-radius: 8px; position: relative; }
+.a3r-cc small { opacity: .7; overflow-wrap: anywhere; }
+.a3r-ca { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.a3r-b.arm { outline: 2px solid #c0392b; }

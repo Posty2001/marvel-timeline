@@ -647,3 +647,20 @@ html[data-tva-resolved="light"] .d-sph.sel .d-lbl { fill: #352006; }
   html.tva-d-full .d-insp .d-sheet-body { padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .d-fill .d-app .d-insp { transition: none !important; } }
+
+/* AT1.3b — navigazione tra varianti, filtri leggibili e intestazione compatta su smartphone */
+.d-vsw { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding: 8px 16px; border-bottom: 1px solid rgba(221, 187, 130, .18); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
+.d-vsw::-webkit-scrollbar { display: none; }
+.d-vsw .k { flex: none; font-size: 12px; opacity: .7; }
+.d-vsb { flex: none; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--d-gold3, rgba(221, 187, 130, .4)); background: none; color: inherit; font: inherit; font-size: 13px; }
+.d-vsb.on { background: rgba(221, 187, 130, .22); border-color: var(--d-gold, #ddbb82); }
+@media (max-width: 600px) {
+  .a3 .chips { padding-right: 36px; scroll-padding-inline: 16px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .d-dos .d-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .d-dos .d-acts .a5-acts { display: contents; }
+  .d-dos .d-acts .a5-mm { grid-column: 1 / -1; order: 9; }
+  .d-dos .d-acts button, .d-dos .d-acts .a4-nxb, .d-dos .d-acts button.a4-nxb { width: 100% !important; }
+  .d-dos .d-acts button, .d-dos .d-acts .a3-ritbtn, .d-dos .d-acts .a4-nxb, .d-dos .d-acts button.a4-nxb { min-height: 38px; padding: 6px 8px !important; font-size: 12.5px; line-height: 1.15; white-space: normal; text-align: center; }
+  .d-dos .a3-dh .a3-bds { display: flex; flex-wrap: wrap; gap: 4px; }
+  .d-dos .a3-dh .a3-bd { font-size: 11.5px; padding: 3px 9px; }
+}

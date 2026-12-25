@@ -1,0 +1,115 @@
+{
+ "v": 1,
+ "nota": "Overlay editoriale AT1.3b: ogni voce approvata/verificata singolarmente (stessa continuita', stesso nome normalizzato, tipo gruppo/squadra con descrizione o QID coerenti). Mai fusioni su solo nome, traduzione o QID. Gli ID storici restano validi come alias.",
+ "alias": {
+  "id-agents-of-atlas": "org-agents-of-atlas",
+  "id-all-winners-squad": "org-all-winners-squad",
+  "id-alpha-squadron": "org-alpha-squadron",
+  "id-winter-guard": "org-winter-guard",
+  "id-wrecking-crew": "org-wrecking-crew",
+  "id-x-statix": "org-x-statix",
+  "id-u-foes": "org-u-foes",
+  "id-new-warriors": "org-new-warriors",
+  "id-nova-corps": "org-nova-corps",
+  "id-pride": "org-pride",
+  "id-salem-s-seven": "org-salem-s-seven",
+  "id-savage-land-mutates": "org-savage-land-mutates",
+  "id-circus-of-crime": "org-circus-of-crime",
+  "id-dora-milaje": "org-dora-milaje",
+  "id-elders-of-the-universe": "org-elders-of-the-universe",
+  "id-femme-fatales": "org-femme-fatales",
+  "id-invaders": "org-invaders",
+  "id-lady-liberators": "org-lady-liberators",
+  "id-scourge-of-the-underworld": "org-scourge-of-the-underworld",
+  "id-daughters-of-the-dragon": "org-daughters-of-the-dragon",
+  "id-great-lakes-avengers": "org-great-lakes-avengers",
+  "id-odin": "id-odino",
+  "id-robert-downey-jr-dottor-destino": "id-doctor-doom",
+  "id-guardiani-della-galassia": "org-guardians-of-the-galaxy"
+ },
+ "tipo": {
+  "id-west-coast-avengers": "o",
+  "id-secret-avengers": "o",
+  "id-the-new-avengers": "o",
+  "id-uncanny-avengers": "o",
+  "id-howling-commandos": "o",
+  "id-legion-of-the-unliving": "o",
+  "id-skrull": "S",
+  "id-asgardian": "S",
+  "id-chitauri": "S",
+  "id-kree": "S",
+  "id-inhumans": "S"
+ },
+ "campi": {
+  "id-mobius": {
+   "universo": "Terra-199999 · MCU (continuità della serie Loki)",
+   "luogo": "TVA — fuori dal tempo",
+   "affiliazione": "TVA (Time Variance Authority)"
+  },
+  "id-ravonna-renslayer": {
+   "universo": "Terra-199999 · MCU (continuità della serie Loki)",
+   "luogo": "TVA — fuori dal tempo",
+   "affiliazione": "TVA (Time Variance Authority), giudice"
+  },
+  "id-he-who-remains": {
+   "universo": "Terra-199999 · MCU (continuità della serie Loki)",
+   "luogo": "Cittadella alla Fine del Tempo (TVA — fuori dal tempo)",
+   "affiliazione": "Fondatore della TVA"
+  },
+  "id-sylvie": {
+   "universo": "Terra-199999 · MCU (continuità della serie Loki)",
+   "luogo": "TVA — fuori dal tempo"
+  },
+  "id-victor-timely-variante-kang": {
+   "universo": "Terra-199999 · MCU (continuità della serie Loki)",
+   "luogo": "TVA — fuori dal tempo"
+  }
+ },
+ "nome": {
+  "id-doctor-doom": {
+   "n": "Dottor Destino (MCU)",
+   "al": "Doctor Doom Victor von Doom Robert Downey Jr"
+  },
+  "org-guardians-of-the-galaxy": {
+   "n": "Guardiani della Galassia (MCU)",
+   "al": "Guardians of the Galaxy"
+  }
+ },
+ "app": {
+  "id-he-who-remains": [
+   [
+    "112",
+    "Loki S2 · ep. 6 «Glorioso proposito»",
+    "Indicata dall'utente (25/12/2026): compare durante i viaggi temporali di Loki. Fonte singola, non verificata in modo indipendente."
+   ]
+  ]
+ },
+ "hub": {
+  "hubf-kang": {
+   "n": "Kang",
+   "membri": [
+    "id-he-who-remains",
+    "id-kang-il-conquistatore",
+    "id-victor-timely-variante-kang",
+    "id-nathaniel-richards",
+    "id-immortus",
+    "id-iron-lad",
+    "id-kang-the-conqueror-earth-616"
+   ],
+   "ruoli": {
+    "id-he-who-remains": "MCU · Loki S1 e S2 · è la variante da cui discendono le altre in questa continuità (Loki S1, ep. 6)",
+    "id-kang-il-conquistatore": "MCU · variante di He Who Remains",
+    "id-victor-timely-variante-kang": "MCU · Loki S2 · variante di Kang, identità distinta",
+    "id-nathaniel-richards": "Terra-616 · identità storica da cui prendono nome le incarnazioni dei fumetti",
+    "id-immortus": "Terra-616 · incarnazione distinta",
+    "id-iron-lad": "Terra-616 · incarnazione distinta (Kang giovane)",
+    "id-kang-the-conqueror-earth-616": "Terra-616 · Kang il Conquistatore dei fumetti"
+   },
+   "esclusi": {
+    "id-ravonna-renslayer": "Ravonna Renslayer: personaggio distinto, non una variante di Kang",
+    "id-kangaroo": "Kangaroo: personaggio distinto (omonimia parziale del nome)"
+   },
+   "nota": "Hub di famiglia: raccoglie identita' documentate come incarnazioni o varianti di Kang. Non e' un personaggio e non unifica le identita': ciascuna ha dossier, ritratto e apparizioni propri."
+  }
+ }
+}
