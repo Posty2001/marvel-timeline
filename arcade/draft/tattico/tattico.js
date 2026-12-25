@@ -266,8 +266,8 @@ function cupPanel() {
 function slotsBar(ids, rem, onclick, remove) {
   const d = $('div', 'sq-slots'); d.setAttribute('role', 'list');
   for (let i = 0; i < 3; i++) {
-    const id = ids[i], s = $('div', 'sq-s' + (id ? ' full' : ''));  s.setAttribute('role', 'listitem');
-    if (id) { const b = $('button', 'sq-b'); b.type = 'button'; b.setAttribute('aria-label', S.rec[id].name + ', costo ' + C.costOf(S.rec[id]) + ': apri il dossier'); b.append(thumb(id, 38), $('span', 'sq-n', short(id)), $('em', 'sq-c', String(C.costOf(S.rec[id])))); b.onclick = () => onclick(id); s.append(b);
+    const id = ids[i], s = $('div', 'sq-s' + (id ? ' full' : ''));  s.setAttribute('role', 'listitem'); s.append($('span', 'sq-no', String(i + 1)));
+    if (id) { const b = $('button', 'sq-b'); b.type = 'button'; b.setAttribute('aria-label', S.rec[id].name + ', costo ' + C.costOf(S.rec[id]) + ': apri il dossier'); b.append(thumb(id, 36), $('span', 'sq-n', short(id)), $('em', 'sq-c', String(C.costOf(S.rec[id])))); b.onclick = () => onclick(id); s.append(b);
       if (remove) { const x = $('button', 'sq-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Rimuovi ' + S.rec[id].name + ' dalla squadra'); x.disabled = S.cupOn; x.onclick = () => remove(id); s.append(x); } }
     else { s.append($('span', 'sq-e', '+'), $('span', 'sq-n', 'Posto libero')); }
     d.append(s);
@@ -435,7 +435,7 @@ function startRecruit() {
 }
 function renderRecruit() {
   S.screen = 'recruit'; const R = S.R, my = RC.mover(R) === 0 && !RC.done(R);
-  const w = shell('Draft tattico', 'Reclutamento · ' + (RC.done(R) ? 'completato' : 'scelta ' + (R.turn + 1) + ' di 6') + ' · CPU ' + LVL[S.lvl], null, true); mpBanner(w);
+  const w = shell('Draft tattico', 'Reclutamento · ' + (RC.done(R) ? 'completato' : 'scelta ' + (R.turn + 1) + ' di 6') + ' · CPU ' + LVL[S.lvl], null, true);
   /* barra fissa: ordine delle scelte, la tua squadra e quella CPU, budget residuo e posti liberi */
   const head = $('div', 'stk rec rhead'); const seq = $('div', 'rseq'); seq.setAttribute('role', 'img'); seq.setAttribute('aria-label', 'Ordine delle scelte: ' + RC.SEQ.map((s, i) => (s === 0 ? 'tu' : 'CPU') + (i === R.turn ? ' (ora)' : '')).join(', '));
   RC.SEQ.forEach((s, i) => seq.append($('i', (s === 0 ? 'me' : 'foe') + (i < R.turn ? ' dn' : i === R.turn ? ' cur' : ''), s === 0 ? 'Tu' : 'CPU')));
@@ -444,11 +444,10 @@ function renderRecruit() {
   head.append(seq, side('Tu', R.me, R.b[0], 'me'), mt, side('CPU', R.cpu, R.b[1], 'foe')); w.append(head);
   const mk = $('section', 'panel rmarket'); mk.setAttribute('aria-label', 'Mercato delle offerte');
   const last = R.hist[R.hist.length - 1];
-  mk.append($('p', 'lbl', RC.done(R) ? 'Reclutamento concluso' : my ? 'Tocca a te: scegli un’offerta' : 'La CPU sta scegliendo…'));
-  if (last) mk.append($('p', 'note rlast', (last.s === 0 ? 'Hai reclutato ' : 'La CPU ha reclutato ') + S.rec[last.id].name + ' (costo ' + last.c + ').'));
+  mk.append($('p', 'lbl', (RC.done(R) ? 'Reclutamento concluso' : my ? 'Tocca a te: scegli un’offerta' : 'La CPU sta scegliendo…') + (last ? ' · ' + (last.s === 0 ? 'hai preso ' : 'la CPU ha preso ') + S.rec[last.id].name : '')));
   if (!RC.done(R)) {
     const leftAfter = Math.max(0, 2 - R.me.length);
-    mk.append($('p', 'note', 'Budget residuo ' + R.b[0] + (my ? ' · per questa scelta al massimo ' + (R.b[0] - R.minc * leftAfter) : '') + ' · la prima offerta scade a ogni scelta.'));
+    mk.append($('p', 'note', (my ? 'Per questa scelta al massimo ' + (R.b[0] - R.minc * leftAfter) + ' · ' : '') + 'la prima offerta scade a ogni scelta.'));
     const opts = my ? RC.options(R, S.rec, 0) : []; let rec = null, rv = -1e9; opts.forEach((id) => { const v = RC.rate(R, S.rec, 0, id, 'agente'); if (v > rv) { rv = v; rec = id; } });
     const grid = $('div', 'pool rpool'); grid.dataset.v = S.view;
     R.market.forEach((id, i) => {
@@ -511,7 +510,7 @@ function tutSync() {
 
 /* ================= SIMULATORE ================= */
 function renderSim() {
-  S.screen = 'sim'; const w = shell('Simulatore', 'CPU contro CPU · nessun salvataggio · nessun XP'); mpBanner(w);
+  S.screen = 'sim'; const w = shell('Simulatore', 'CPU contro CPU · nessun salvataggio · nessun XP');
   const sim = S.sim || (S.sim = { a: (S.db.last && S.db.last.team.filter(known).length === 3 ? S.db.last.team.filter(known) : []), b: [], scn: 'all', la: 'agente', lb: 'agente', n: 50, rounds: 6, res: null, run: false });
   const rnd = C.rng(newSeed()); const randTeam = () => C.randomTeam(S.ids, S.rec, C.BUDGET, rnd);
   if (sim.a.length !== 3) sim.a = randTeam(); if (sim.b.length !== 3) sim.b = randTeam();

@@ -1,0 +1,27 @@
+/* G1.12 — correzioni di presentazione emerse dal collaudo G1.11 su iPhone (solo CSS; nessuna regola del motore) */
+/* barra squadra: numero d'ordine, costo e «×» senza sovrapposizioni */
+.sq-s{padding:5px 6px 4px;min-height:54px;align-items:center;justify-content:flex-start}
+.sq-no{position:absolute;left:-5px;top:-8px;z-index:2;width:20px;height:20px;border-radius:50%;background:var(--s3);border:1px solid var(--line);color:var(--mut);font:900 12px/18px 'Space Grotesk',sans-serif;text-align:center}
+.sq-s.full .sq-no{background:var(--gold);border-color:var(--gold2);color:#241a08}
+.sq-b{display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;row-gap:1px;align-items:center;padding:0;min-height:44px}
+.sq-b .th{grid-row:1 / span 2}.sq-b .sq-n{align-self:end;padding-right:20px;font-size:12px}.sq-b .sq-c{grid-column:2;margin:0;justify-self:start;align-self:start}
+.sq-x{top:2px;right:2px;width:22px;height:22px;font-size:14px}.sq-x::after{inset:-11px}
+.sq-s:not(.full){justify-content:center}
+.sq-r2{gap:4px 8px}.stk .sq-m{font-size:12px}
+/* reclutamento compatto */
+@media(max-width:700px){
+  .top{padding:6px 10px 4px;gap:8px}.top .sub.rv{display:none}.top .ttl{font-size:18px;line-height:1.15}.top .sub{font-size:12px}
+  .rhead{gap:5px;margin-bottom:6px;padding:6px 8px}.rseq{gap:4px}.rseq i{padding:1px 0;font-size:10.5px;border-radius:6px}
+  .rside{gap:3px}.rhead .sq-s{min-height:46px}.rhead .sq-b{min-height:38px}.rhead .th{--px:30px}.rhead .sq-b{grid-template-columns:30px minmax(0,1fr)}
+  .rmarket{padding:10px}.rmarket .lbl{margin:0 0 4px}.rmarket .note{margin:0 0 6px;font-size:12.5px}.pview{margin:0 0 6px}
+  .pool[data-v=list] .pw .dsr{top:28px}
+}
+/* Safari: barre dinamiche e area sicura */
+html,body{min-height:100%}.stk{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+@supports (height:100dvh){.rmarket,.pool{scroll-padding-bottom:calc(var(--abh,76px) + 16px)}}
+/* barra squadra del Draft libero su telefono: slot a tutta larghezza, azioni sotto */
+@media(max-width:700px){
+  .stk>.sq-r1{flex-wrap:wrap;gap:6px}.stk>.sq-r1 .sq-slots{flex:1 1 100%}
+  .stk>.sq-r1>.btn{flex:1 1 auto;order:3}
+  .stk>.sq-r2{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}.stk>.sq-r2 .sq-t{flex:1;min-width:0;font-size:12px}
+}

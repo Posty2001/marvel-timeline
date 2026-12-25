@@ -1,0 +1,225 @@
+/* G1.12 — Arena 4.2 (prototipo giocabile). Solo presentazione + flusso: tutte le regole stanno in combat12.js. Nessun salvataggio di partita; solo preferenze locali (tva-g112-v1). Niente innerHTML. */
+(function () {
+'use strict';
+const C = window.TvaCombat12, TP = window.TvaPortraits, FXOK = typeof window.TvaFx === 'object';
+const NS = 'http://www.w3.org/2000/svg', PDEF = '../../assets/draft_portraits/', PKEY = 'tva-g112-v1';
+const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const clear = (e) => { while (e.firstChild) e.removeChild(e.firstChild); return e; };
+const sv = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+const wait = (ms) => new Promise((r) => setTimeout(r, S.skip ? 0 : S.fast ? ms * 0.4 : ms));
+const say = (t) => { const e = document.getElementById('sr'); if (e) e.textContent = t; };
+let REC = {}, IDS = [];
+const pref = (() => { try { const o = JSON.parse(localStorage.getItem(PKEY) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } })();
+const savePref = () => { try { localStorage.setItem(PKEY, JSON.stringify({ lvl: S.lvl, scn: S.scn, n: S.n, fast: S.fast, tut: pref.tut })); } catch (e) { /* ignorato */ } };
+const S = { screen: 'menu', lvl: pref.lvl || 'agente', scn: pref.scn || 'asgard', n: pref.n === 1 ? 1 : 3, fast: !!pref.fast, sel: [], M: null, rn: null, busy: false, pick: null, skip: false, log: [], stats: null };
+const TAGC = { fisico: '#ecd2a2', tuono: '#ffe27a', magia: '#d98aa0', tecnologia: '#9fc3d6', magnetismo: '#c4c7ce', cosmico: '#e0bb6c', abisso: '#9a6aa8' };
+const STN = { A: 'Attacco', D: 'Difesa', C: 'Controllo', S: 'Carica', U: 'Suprema' };
+const portUrl = (id) => { const u = TP && TP.url && TP.url(id); return u || PDEF + id + '.webp'; };
+/* ---- icone di stile ---- */
+const ICO = { A: ['M5 19 L17 7', 'M13 5 L19 11', 'M17 7 L21 3'], D: ['M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6 Z'], C: ['M3 12 C6 6 18 6 21 12 C18 18 6 18 3 12 Z', 'M12 9.5 a2.5 2.5 0 1 0 0.01 0'], S: ['M13 3 L5 14 H11 L10 21 L19 9 H13 Z'], U: ['M12 2 L14.5 9 L22 9.5 L16 14 L18 21.5 L12 17.5 L6 21.5 L8 14 L2 9.5 L9.5 9 Z'],
+  back: ['M15 5 L8 12 L15 19'], info: ['M12 11 V17', 'M12 7.2 V7.3', 'M12 3 a9 9 0 1 0 0.01 0'], log: ['M5 6 H19', 'M5 12 H19', 'M5 18 H13'], fast: ['M5 6 L12 12 L5 18', 'M13 6 L20 12 L13 18'], help: ['M9.5 9 a2.6 2.6 0 1 1 3.6 2.4 C12.4 11.8 12 12.4 12 13.5', 'M12 17 V17.1', 'M12 3 a9 9 0 1 0 0.01 0'], x: ['M6 6 L18 18', 'M18 6 L6 18'] };
+const icon = (k) => { const s = sv('svg', { viewBox: '0 0 24 24', class: 'i', 'aria-hidden': 'true', focusable: 'false' }); (ICO[k] || []).forEach((d) => sv('path', { d }, s)); return s; };
+const sKey = (m) => (m.ult ? 'U' : m.sty);
+const fnm = (id) => (REC[id] ? REC[id].name.replace(/ \(.*\)$/, '') : id);
+const f1 = (n) => String(n).replace('.', ',');
+/* ---- sfondi di scenario (SVG originali, solo transform/opacity) ---- */
+function backdrop(scn) {
+  const w = $('div', 'bd'); const s = sv('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' }, w); const d = sv('defs', {}, s);
+  const lg = (id, a, b) => { const g = sv('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, d); sv('stop', { offset: 0, 'stop-color': a }, g); sv('stop', { offset: 1, 'stop-color': b }, g); };
+  if (scn === 'asgard') { lg('bg' + scn, '#2a1d10', '#0d0a08'); sv('rect', { width: 100, height: 100, fill: 'url(#bg' + scn + ')' }, s);
+    for (let i = 0; i < 4; i++) sv('path', { d: 'M-10 ' + (62 - i * 7) + ' Q50 ' + (8 + i * 6) + ' 110 ' + (62 - i * 7), fill: 'none', stroke: ['#ddbb82', '#a8324a', '#ecd2a2', '#c9923a'][i], 'stroke-width': 1.1, opacity: 0.32 - i * 0.04, class: 'dr' }, s);
+    for (let i = 0; i < 9; i++) sv('path', { d: 'M' + (i * 12 - 4) + ' 100 V' + (74 - (i % 3) * 7) + ' L' + (i * 12 + 2) + ' ' + (66 - (i % 3) * 7) + ' L' + (i * 12 + 8) + ' ' + (74 - (i % 3) * 7) + ' V100 Z', fill: '#0a0807', opacity: 0.9 }, s);
+    for (let i = 0; i < 18; i++) sv('circle', { cx: (i * 37) % 100, cy: (i * 23) % 50, r: 0.35, fill: '#fff', opacity: 0.5 }, s); }
+  else if (scn === 'wakanda') { lg('bg' + scn, '#12261e', '#07100c'); sv('rect', { width: 100, height: 100, fill: 'url(#bg' + scn + ')' }, s);
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) { const x = c * 13 + (r % 2) * 6.5, y = r * 11.3; sv('polygon', { points: [0, 1, 2, 3, 4, 5].map((k) => (x + 6.2 * Math.cos(k * Math.PI / 3 + 0.52)).toFixed(1) + ',' + (y + 6.2 * Math.sin(k * Math.PI / 3 + 0.52)).toFixed(1)).join(' '), fill: 'none', stroke: '#6fa88a', 'stroke-width': 0.25, opacity: 0.35 }, s); }
+    sv('circle', { cx: 50, cy: 50, r: 30, fill: 'none', stroke: '#ddbb82', 'stroke-width': 0.4, opacity: 0.4, class: 'sp' }, s); [20, 50, 80].forEach((x, i) => sv('rect', { x: x - 2, y: 55 + i * 3, width: 4, height: 45, fill: '#ddbb82', opacity: 0.1, class: 'dr' }, s)); }
+  else if (scn === 'quantum') { lg('bg' + scn, '#241018', '#0a0508'); sv('rect', { width: 100, height: 100, fill: 'url(#bg' + scn + ')' }, s);
+    const g = sv('g', { class: 'sp' }, s); for (let i = 1; i < 8; i++) sv('circle', { cx: 50, cy: 50, r: i * 7.5, fill: 'none', stroke: i % 2 ? '#d98aa0' : '#ecd2a2', 'stroke-width': 0.35, 'stroke-dasharray': i * 2 + ' ' + (i + 3), opacity: 0.4 }, g);
+    for (let i = 0; i < 30; i++) sv('circle', { cx: (i * 41) % 100, cy: (i * 29) % 100, r: 0.5, fill: '#ecd2a2', opacity: 0.45, class: 'dr' }, s); }
+  else { lg('bg' + scn, '#2a0e0e', '#0b0505'); sv('rect', { width: 100, height: 100, fill: 'url(#bg' + scn + ')' }, s);
+    [[8, 20, 20, 12], [60, 14, 30, 14], [30, 58, 26, 16], [70, 62, 24, 12], [4, 74, 16, 10]].forEach((p, i) => sv('path', { d: 'M' + p[0] + ' ' + p[1] + ' l' + p[2] + ' ' + (p[3] * 0.4) + ' l-' + (p[2] * 0.3) + ' ' + p[3] + ' l-' + (p[2] * 0.8) + ' -' + (p[3] * 0.5) + ' Z', fill: '#1a0c0b', stroke: '#a8324a', 'stroke-width': 0.4, opacity: 0.95, class: 'dr', style: 'animation-delay:' + (i * 0.7) + 's' }, s));
+    for (let i = 0; i < 14; i++) sv('path', { d: 'M' + ((i * 53) % 100) + ' 100 q4 -10 ' + (i % 2 ? 5 : -5) + ' -22', fill: 'none', stroke: '#d46a40', 'stroke-width': 0.35, opacity: 0.35 }, s); }
+  return w;
+}
+/* ---- fogli ---- */
+function sheet(build, onclose) { const ov = $('div', 'ov'); const sh = $('div', 'shx'); ov.append(sh); const close = () => { ov.remove(); if (onclose) onclose(); }; ov.addEventListener('click', (e) => { if (e.target === ov) close(); }); build(sh, close); document.body.append(ov); const b = sh.querySelector('button'); if (b) b.focus(); return close; }
+function closeBtn(sh, close) { const b = $('button', 'btn sec', 'Chiudi'); b.type = 'button'; b.style.marginTop = '14px'; b.style.width = '100%'; b.addEventListener('click', close); sh.append(b); }
+function rulesSheet() {
+  sheet((sh, close) => { sh.append($('h3', null, 'Come si gioca'), $('p', null, 'Ogni round scegli una mossa; il nemico sceglie in segreto. Le mosse hanno uno stile, e gli stili si battono a vicenda.'));
+    const L = $('div', 'legend'); [['A', 'Attacco', 'Interrompe il Controllo e sorprende la Carica. Perde contro la Difesa.'], ['C', 'Controllo', 'Aggira la Difesa e blocca la Carica. Se subisce un Attacco viene interrotto.'], ['D', 'Difesa', 'Para o schiva l’Attacco e può contrattaccare. Il Controllo la aggira.'], ['S', 'Carica', 'Dà Energia e un po’ di Scudo, e rende più forte la mossa dopo (+30%). Se sei sorpreso perdi metà dell’effetto.']].forEach((r) => { const d = $('div'); d.className = 's' + r[0]; d.style.setProperty('--k', 'var(--' + r[0] + ')'); d.append(icon(r[0]), (() => { const x = $('div'); x.append($('b', null, r[1] + ' · '), document.createTextNode(r[2])); return x; })()); L.append(d); }); sh.append(L);
+    sh.append($('h4', null, 'Energia e Suprema'), $('p', null, 'Hai da 0 a 6 Energia: +1 a ogni round. Le mosse forti costano Energia. La Suprema si usa una sola volta per duello e costa 4–5.'), $('h4', null, 'Ripetersi non paga'), $('p', null, 'Usare due volte di fila la stessa mossa la indebolisce del 20%. Cambiare mossa è sempre un’opzione.'), $('h4', null, 'Squadra'), $('p', null, 'Con budget 13 scegli tre combattenti: scendono in campo nell’ordine 1, 2, 3. Alcune coppie hanno una sinergia che si attiva quando il secondo entra dopo la caduta del compagno.'));
+    closeBtn(sh, close); try { pref.tut = 1; savePref(); } catch (e) { /* */ } });
+}
+function kitSheet(id) {
+  const k = C.KIT[id], r = REC[id]; sheet((sh, close) => { sh.append($('h3', null, r.name), $('p', null, r.clsName + ' · costo ' + C.costOf(r)));
+    const st = $('div', 'stat'); sh.append(st); [['Potenza', r.stats.power], ['Intelletto', r.stats.intelligence], ['Velocità', r.stats.speed], ['Resistenza', r.stats.durability], ['Versatilità', r.stats.versatility]].forEach((x) => { st.append($('span', null, x[0])); const b = $('i'); b.style.width = x[1] + '%'; st.append(b); });
+    sh.append($('h4', null, 'Passiva · ' + k.p.n), $('p', null, k.p.d), $('h4', null, 'Mosse')); const kv = $('div', 'kv'); sh.append(kv);
+    C.allMoves({ id }).forEach((m) => { const d = $('div', 'm s' + sKey(m)); d.style.setProperty('--k', 'var(--' + sKey(m) + ')'); d.append(icon(sKey(m))); const x = $('div'); const t = $('b', null, m.n); t.append($('small', null, STN[sKey(m)] + ' · ' + (m.cost ? m.cost + ' En' : 'gratis'))); x.append(t); C.describe(m).forEach((l) => x.append($('p', null, '· ' + l))); if (m.f) x.append($('p', null, m.f)); d.append(x); kv.append(d); });
+    sh.append($('h4', null, 'Punto debole'), $('p', null, k.w)); const sy = C.SYN.filter((s) => s.ids.indexOf(id) >= 0); if (sy.length) { sh.append($('h4', null, 'Sinergie')); sy.forEach((s) => sh.append($('p', null, '· ' + s.n + ' (con ' + s.ids.filter((x) => x !== id).map(fnm).join(', ') + '): ' + s.d))); }
+    closeBtn(sh, close); });
+}
+/* ---- schermate ---- */
+const app = () => document.getElementById('app');
+function topbar(title, back) { const t = $('div', 'top'); if (back) { const b = $('button', 'ic'); b.type = 'button'; b.setAttribute('aria-label', 'Indietro'); b.append(icon('back')); b.addEventListener('click', back); t.append(b); } t.append($('h1', null, title)); const h = $('button', 'ic'); h.type = 'button'; h.setAttribute('aria-label', 'Come si gioca'); h.append(icon('help')); h.addEventListener('click', rulesSheet); t.append(h); return t; }
+function renderMenu() {
+  S.screen = 'menu'; const a = clear(app()); a.append(topbar('Arena 4.2 · prototipo G1.12')); const sc = $('div', 'scr'); a.append(sc);
+  const hero = $('div', 'hero'); hero.append($('h2', null, 'Secret Wars Draft'), $('p', null, 'Dodici combattenti, cinque mosse ciascuno. Semplice da imparare, difficile da padroneggiare.')); sc.append(hero);
+  const grp = (title, opts, key, val) => { const g = $('div', 'grp'); g.append($('h3', null, title)); const o = $('div', 'opts'); opts.forEach((x) => { const b = $('button', 'opt' + (key === 'scn' ? ' scn' : ''), null); b.type = 'button'; b.setAttribute('aria-pressed', String(val === x[0])); if (key === 'scn') { const m = backdrop(x[0]); m.className = 'bdm'; b.append(m); } b.append($('b', null, x[1]), $('small', null, x[2])); b.addEventListener('click', () => { S[key] = x[0]; savePref(); renderMenu(); }); o.append(b); }); g.append(o); return g; };
+  sc.append(grp('Modalità', [[1, 'Duello 1 contro 1', 'Un solo combattente, subito in campo'], [3, 'Squadra 3 contro 3', 'Budget 13, ordine di schieramento, sinergie']], 'n', S.n));
+  sc.append(grp('Scenario', Object.keys(C.SCN).map((k) => [k, C.SCN[k].n, C.SCN[k].d.split('.')[0]]), 'scn', S.scn));
+  sc.append(grp('Avversario', [['recluta', 'Recluta', 'Istintivo e imperfetto'], ['agente', 'Agente', 'Legge le tue abitudini'], ['stratega', 'Stratega', 'Gioca in modo misto, difficile da prevedere']], 'lvl', S.lvl));
+  const cta = $('div', 'cta'); const go = $('button', 'btn pri', 'Scegli i combattenti'); go.type = 'button'; go.addEventListener('click', () => { S.sel = []; renderRecruit(); }); const rl = $('button', 'btn sec', 'Come si gioca'); rl.type = 'button'; rl.addEventListener('click', rulesSheet); const bk = $('a', 'btn sec', 'Torna al Draft'); bk.href = 'index.html'; bk.style.textAlign = 'center'; bk.style.textDecoration = 'none'; cta.append(go, rl, bk); sc.append(cta);
+  sc.append($('p', 'str', 'Prototipo di prova: i salvataggi, le statistiche e i progressi del Draft non vengono toccati.'));
+  if (!pref.tut) setTimeout(rulesSheet, 300);
+}
+const synOf = (ids) => C.SYN.filter((s) => s.ids.every((i) => ids.indexOf(i) >= 0));
+function feasible(id) { /* si può ancora completare la squadra dopo questa scelta? */
+  if (S.n === 1) return true; const left = S.n - S.sel.length - 1, bud = C.BUDGET - S.sel.reduce((a, i) => a + C.costOf(REC[i]), 0) - C.costOf(REC[id]); if (bud < 0) return false;
+  const rest = IDS.filter((i) => i !== id && S.sel.indexOf(i) < 0).map((i) => C.costOf(REC[i])).sort((a, b) => a - b); return rest.slice(0, left).reduce((a, b) => a + b, 0) <= bud;
+}
+function renderRecruit() {
+  S.screen = 'recruit'; const a = clear(app()); a.append(topbar(S.n === 1 ? 'Scegli il combattente' : 'Scegli la squadra', renderMenu));
+  const used = S.sel.reduce((x, i) => x + C.costOf(REC[i]), 0); if (S.n > 1) { const h = $('div', 'rc-h'); const b = $('div', 'bud'); for (let i = 0; i < C.BUDGET; i++) b.append($('i', i < used ? 'on' : '')); b.append($('span', null, used + '/' + C.BUDGET + ' budget')); h.append(b); a.append(h); }
+  const sy = synOf(S.sel); if (sy.length) { const d = $('div', 'syn'); sy.forEach((s) => { const i = $('i', null, '✦ ' + s.n); i.title = s.d; d.append(i); }); a.append(d); }
+  const pool = $('div', 'pool'); IDS.forEach((id) => { const r = REC[id], pos = S.sel.indexOf(id), sel = pos >= 0, ok = sel || (S.sel.length < S.n && feasible(id));
+    const b = $('button', 'tl' + (sel ? ' sel' : '') + (ok ? '' : ' off')); b.type = 'button'; b.setAttribute('aria-pressed', String(sel)); b.setAttribute('aria-label', r.name + ', costo ' + C.costOf(r) + (sel ? ', posizione ' + (pos + 1) : '') + (ok ? '' : ', non selezionabile: budget'));
+    const im = $('img'); im.src = portUrl(id); im.alt = ''; im.loading = 'lazy'; b.append(im, $('div', 'sh')); if (!(TP && TP.has && TP.has(id))) b.append($('div', 'mn', 'RITRATTO MANCANTE'));
+    if (S.n > 1) b.append($('div', 'cs', String(C.costOf(r)))); if (sel && S.n > 1) b.append($('div', 'nb', String(pos + 1))); b.append($('div', 'nm', fnm(id)));
+    const inf = $('span', 'ri', 'i'); inf.setAttribute('role', 'button'); inf.setAttribute('aria-label', 'Dettagli di ' + r.name); inf.addEventListener('click', (e) => { e.stopPropagation(); kitSheet(id); }); b.append(inf);
+    b.addEventListener('click', () => { if (sel) S.sel.splice(pos, 1); else if (ok) S.sel.push(id); else return; renderRecruit(); }); pool.append(b); }); a.append(pool);
+  const bar = $('div', 'sq'); const sl = $('div', 'slots'); sl.style.setProperty('--n', S.n); for (let i = 0; i < S.n; i++) { const d = $('div', 'slot' + (S.sel[i] ? ' full' : '')); d.append($('span', 'n', String(i + 1))); d.append($('span', null, S.sel[i] ? fnm(S.sel[i]) : 'libero')); sl.append(d); } bar.append(sl);
+  const au = $('button', 'btn sec', 'Auto'); au.type = 'button'; au.setAttribute('aria-label', 'Completa la squadra automaticamente'); au.addEventListener('click', () => { const rn = C.mkRng(Date.now() & 0xffff); while (S.sel.length < S.n) { const c = IDS.filter((i) => S.sel.indexOf(i) < 0 && feasible(i)); if (!c.length) break; S.sel.push(c[Math.floor(rn() * c.length)]); } renderRecruit(); });
+  const go = $('button', 'btn pri', 'Via'); go.type = 'button'; go.disabled = S.sel.length < S.n; go.addEventListener('click', startMatch); bar.append(au, go); a.append(bar);
+}
+function foeTeam() {
+  const rn = C.mkRng((Date.now() ^ 0x5bd1) & 0x7fffffff); if (S.n === 1) { const c = IDS.filter((i) => i !== S.sel[0]); return [c[Math.floor(rn() * c.length)]]; }
+  const all = []; for (let a = 0; a < 12; a++) for (let b = a + 1; b < 12; b++) for (let c = b + 1; c < 12; c++) { const t = [IDS[a], IDS[b], IDS[c]]; if (t.reduce((x, i) => x + C.costOf(REC[i]), 0) <= C.BUDGET && !t.some((i) => S.sel.indexOf(i) >= 0)) all.push(t); }
+  const t = (all.length ? all : [IDS.filter((i) => S.sel.indexOf(i) < 0).slice(0, 3)])[Math.floor(rn() * (all.length || 1))]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(rn() * (i + 1)); const x = t[i]; t[i] = t[j]; t[j] = x; } return t;
+}
+function startMatch() {
+  const foe = foeTeam(); S.M = C.newMatch(S.sel, foe, REC, S.scn); S.rn = C.mkRng((Date.now() ^ 0x9e37) & 0x7fffffff); S.log = []; S.pick = null; S.busy = false;
+  S.stats = [0, 1].map((s) => { const o = {}; S.M.teams[s].ids.forEach((i) => { o[i] = { dealt: 0, taken: 0, pas: 0, cnt: 0, ult: 0 }; }); return o; }); savePref(); C.startDuel(S.M, 0, 0); S.screen = ''; newDuel(true);
+}
+/* ---- battaglia ---- */
+const P = [null, null];
+const curF = (s) => C.cur(S.M, s);
+function card(s) {
+  const c = $('div', 'fc s' + s); const cd = $('div', 'cd'); const im = $('img'); im.alt = ''; cd.append(im, $('div', 'sh')); const nm = $('div', 'nm'); nm.append($('em', 'who', s === 0 ? 'TU' : 'CPU'), $('span')); nm.firstChild.style.fontStyle = 'normal'; cd.append(nm);
+  const pas = $('div', 'pas'); cd.append(pas); const ft = $('div', 'ft'); const hp = $('div', 'hp'); const hi = $('i'), hu = $('u'), hb = $('b'); hp.append(hi, hu, hb); const pips = $('div', 'pips'); const stc = $('div', 'stc'); ft.append(hp, pips, stc); cd.append(ft); const fxl = $('div', 'fxl'); cd.append(fxl); c.append(cd);
+  P[s] = { c, cd, im, nm: nm.lastChild, hi, hu, hb, hp, pips, stc, fxl, pas }; return c;
+}
+function paint(s) {
+  const f = curF(s), p = P[s], k = C.KIT[f.id]; p.nm.textContent = fnm(f.id); if (p.im.getAttribute('data-id') !== f.id) { p.im.src = portUrl(f.id); p.im.setAttribute('data-id', f.id); }
+  const pc = Math.max(0, f.pv) / f.pvMax; p.hi.style.width = (pc * 100) + '%'; p.hu.style.width = Math.min(100, f.shield / f.pvMax * 100) + '%'; p.hu.style.display = f.shield > 0 ? '' : 'none'; p.hb.textContent = Math.max(0, Math.round(f.pv)) + '/' + f.pvMax + (f.shield > 0 ? ' · ◈' + Math.round(f.shield) : ''); p.hp.classList.toggle('lo', pc < 0.3);
+  clear(p.pips); for (let i = 0; i < C.ENMAX; i++) p.pips.append($('i', i < f.en ? 'on' : '')); p.pips.append($('span', null, f.en + ' En'));
+  clear(p.stc); Object.keys(f.st).forEach((n) => { const d = C.ST[n]; if (!d) return; const i = $('i', C.BAD.indexOf(n) >= 0 ? '' : 'g', d.n + ' ' + f.st[n]); i.title = d.d; i.setAttribute('aria-label', d.n + ': ' + d.d); p.stc.append(i); });
+  if (f.fl.prepActive) { const i = $('i', 'g', 'Preparazione'); i.title = 'La prossima mossa Attacco o Controllo fa +30%'; p.stc.append(i); }
+  p.pas.textContent = k.p.n; p.pas.title = k.p.d; p.cd.classList.toggle('ko', f.pv <= 0);
+}
+function roundDots(a) { const h = $('div', 'rnd'); const r = S.M.duel ? S.M.duel.round : 1; for (let i = 1; i <= (S.M.opt.rounds || 6); i++) h.append($('i', i < r ? 'on' : i === r ? 'cur' : '')); a.replaceChildren ? a.replaceChildren(h) : (clear(a), a.append(h)); }
+function squadDots(s) { const w = $('div', 'sq3'); S.M.teams[s].fs.forEach((f, i) => w.append($('i', f.out || f.pv <= 0 ? 'out' : i === S.M.teams[s].cur ? 'cur on' : 'on'))); return w; }
+function renderBattle() {
+  S.screen = 'battle'; const a = clear(app()); const bt = $('div', 'bt'); a.append(bt);
+  const hd = $('div', 'hd'); const bk = $('button', 'ic'); bk.type = 'button'; bk.setAttribute('aria-label', 'Esci dalla partita'); bk.append(icon('back')); bk.addEventListener('click', () => { if (!S.busy || S.M.over) renderMenu(); else renderMenu(); });
+  const sc = $('div', 'sc', C.SCN[S.M.scn].n); sc.title = C.SCN[S.M.scn].d; const rd = $('div'); rd.id = 'rd'; const lg = $('button', 'ic'); lg.type = 'button'; lg.setAttribute('aria-label', 'Registro della partita'); lg.append(icon('log')); lg.addEventListener('click', logSheet); const fs = $('button', 'ic'); fs.type = 'button'; fs.setAttribute('aria-label', 'Animazioni veloci'); fs.setAttribute('aria-pressed', String(S.fast)); fs.append(icon('fast')); fs.style.borderColor = S.fast ? 'var(--gold)' : ''; fs.addEventListener('click', () => { S.fast = !S.fast; savePref(); fs.setAttribute('aria-pressed', String(S.fast)); fs.style.borderColor = S.fast ? 'var(--gold)' : ''; });
+  hd.append(bk, sc); if (S.n > 1) { const t = $('div'); t.id = 'sqd'; hd.append(t); } hd.append(rd, fs, lg); bt.append(hd);
+  const ar = $('div', 'ar'); ar.id = 'ar'; ar.append(backdrop(S.M.scn)); const mid = $('div', 'mid'); mid.append($('span', 'vs', 'VS')); const m0 = $('div', 'mc'), m1 = $('div', 'mc'); m0.id = 'mc0'; m1.id = 'mc1'; mid.prepend(m0); mid.append(m1);
+  ar.append(card(1), mid, card(0)); bt.append(ar); const st = $('div', 'str'); st.id = 'hint'; bt.append(st); const pv = $('div'); pv.id = 'pvw'; bt.append(pv); const dk = $('div', 'dock'); dk.id = 'dock'; bt.append(dk); refresh(); renderDock();
+}
+function refresh() { paint(0); paint(1); const rd = document.getElementById('rd'); if (rd) roundDots(rd); if (S.n > 1) { const q = document.getElementById('sqd'); if (q) { clear(q); const w = $('div', 'sq3'); S.M.teams[0].fs.forEach((f, i) => w.append($('i', f.out || f.pv <= 0 ? 'out' : i === S.M.teams[0].cur ? 'cur on' : 'on'))); q.append(w); } } }
+function relOf(m, sty) { const beats = m.beats || C.BEATS[m.sty] || ''; const loses = Object.keys(C.BEATS).filter((x) => C.BEATS[x].indexOf(m.sty) >= 0 && x !== m.sty); return { beats: beats.split('').map((x) => C.STY[x]), loses: loses.map((x) => C.STY[x]) }; }
+function renderDock() {
+  const dk = document.getElementById('dock'), f = curF(0); if (!dk) return; clear(dk); dk.classList.toggle('busy', S.busy); const hint = document.getElementById('hint');
+  if (hint) hint.textContent = S.busy ? '' : S.pick ? '' : 'Scegli una mossa: il nemico sceglie in segreto.';
+  C.allMoves(f).forEach((m) => { const why = C.why(S.M, 0, m), k = sKey(m); const b = $('button', 'mv s' + k); b.type = 'button'; b.disabled = !!why || S.busy; b.setAttribute('aria-pressed', String(S.pick === m.id)); b.setAttribute('aria-label', STN[k] + ': ' + m.n + ', costo ' + m.cost + (why ? ', non disponibile: ' + why : ''));
+    b.append(icon(k), $('b', null, m.n)); const cp = $('div', 'cp'); if (why) cp.append($('em', null, why === 'Energia insufficiente' ? 'serve ' + m.cost + ' En' : why === 'Suprema già usata' ? 'già usata' : why.toLowerCase())); else if (m.cost) for (let i = 0; i < m.cost; i++) cp.append($('i')); else cp.append($('em', null, 'gratis')); b.append(cp); b.addEventListener('click', () => { S.pick = S.pick === m.id ? null : m.id; renderDock(); renderPreview(); }); dk.append(b); });
+  renderPreview();
+}
+function renderPreview() {
+  const w = document.getElementById('pvw'); if (!w) return; clear(w); w.className = ''; if (!S.pick || S.busy) return; const f = curF(0), m = C.moveOf(f, S.pick); if (!m) return; const pr = C.preview(S.M, 0, m.id), k = sKey(m), rl = relOf(m); w.className = 'pvw'; w.style.setProperty('--k', 'var(--' + k + ')');
+  const t = $('div', 't'); t.append(icon(k), $('b', null, m.n), $('small', null, STN[k] + ' · ' + (m.cost ? m.cost + ' En' : 'gratis'))); w.append(t);
+  const r = $('div', 'rel'); r.append(document.createTextNode('Batte: ')); r.append($('em', null, rl.beats.length ? rl.beats.join(', ') : 'nessuno (ma dà Energia)')); r.append(document.createTextNode(' · Perde con: ')); r.append($('em', null, rl.loses.length ? rl.loses.join(', ') : '—')); w.append(r);
+  const rg = (a) => (a[0] === a[1] ? String(Math.round(a[0])) : Math.round(a[0]) + '–' + Math.round(a[1])); const n = $('div', 'nums');
+  const c1 = $('div', 'd'); c1.append($('b', null, rg(pr.dealt)), $('small', null, 'danno al nemico')); const c2 = $('div'); c2.append($('b', null, rg(pr.taken)), $('small', null, 'danno subito')); const c3 = $('div', 'e'); const ea = [f.en + pr.en[0], f.en + pr.en[1]]; c3.append($('b', null, rg(ea)), $('small', null, 'Energia dopo')); n.append(c1, c2, c3); w.append(n);
+  const bt = $('div', 'bt2'); const go = $('button', 'btn pri', 'Conferma'); go.type = 'button'; go.addEventListener('click', () => commit(m.id)); const dt = $('button', 'btn sec'); dt.type = 'button'; dt.setAttribute('aria-label', 'Dettagli della mossa'); dt.append(icon('info')); dt.addEventListener('click', () => sheet((sh, close) => { sh.append($('h3', null, m.n), $('p', null, STN[k] + ' · ' + (m.cost ? 'costo ' + m.cost + ' Energia' : 'gratis'))); const ul = $('ul'); C.describe(m).forEach((l) => ul.append($('li', null, l))); sh.append(ul); if (m.f) sh.append($('p', null, m.f)); sh.append($('h4', null, 'Intervalli'), $('p', null, 'Danni e Energia sono calcolati su ogni possibile risposta del nemico: valgono qualunque cosa scelga.')); closeBtn(sh, close); })); bt.append(go, dt); w.append(bt);
+}
+/* ---- esecuzione del round ---- */
+function fxOn(s, tag, kind, big) { if (!FXOK || RM || !P[s]) return; try { const o = window.TvaFx.make(tag || 'fisico', kind, big); o.el.style.setProperty('--c', TAGC[tag] || '#ecd2a2'); P[s].fxl.append(o.el); setTimeout(() => o.el.remove(), o.ms + 120); } catch (e) { /* senza effetti */ } }
+function fnum(s, txt, cls) { const n = $('div', 'fn ' + (cls || ''), txt); P[s].fxl.append(n); setTimeout(() => n.remove(), 1200); }
+function callout(s, txt, pas) { const n = $('div', 'co' + (pas ? ' p' : ''), txt); P[s].cd.append(n); setTimeout(() => n.remove(), 1600); }
+function banner(t, sub) { const ar = document.getElementById('ar'); if (!ar) return; const n = $('div', 'rb'); n.append($('b', null, t)); if (sub) n.append($('small', null, sub)); ar.append(n); setTimeout(() => n.remove(), 1600); }
+function shake(s) { if (RM) return; P[s].cd.classList.remove('shake'); void P[s].cd.offsetWidth; P[s].cd.classList.add('shake'); setTimeout(() => P[s].cd.classList.remove('shake'), 420); }
+function moveChip(s, m) { const e = document.getElementById('mc' + s); if (!e) return; clear(e); const k = sKey(m); e.className = 'mc on s' + k; e.append(icon(k), $('span', null, m.n)); }
+const tagOf = (m) => m.tag || 'fisico';
+async function commit(myId) {
+  if (S.busy || !S.M || S.M.over || S.M.duel.done) return; S.busy = true; S.pick = null; S.skip = false; const ar = document.getElementById('ar'); const skip = () => { S.skip = true; }; if (ar) ar.addEventListener('click', skip, { once: true });
+  const foeId = C.pick(S.M, 1, S.lvl, S.rn); const f0 = curF(0), f1 = curF(1), mm = [C.moveOf(f0, myId), C.moveOf(f1, foeId)];
+  const pre = [f0.pv, f1.pv]; const r = C.resolve(S.M, myId, foeId); if (r.rejected) { S.busy = false; renderDock(); return; }
+  renderDock(); document.getElementById('pvw') && clear(document.getElementById('pvw')); const rn = S.M.duel.done ? S.M.duel.res.round : S.M.duel.round - 1;
+  /* 1) rivelazione */ moveChip(0, mm[0]); await wait(260); moveChip(1, mm[1]); await wait(520);
+  const rel = r.events.find((e) => e.t === 'rel'); const cutI = rel ? (rel.cut[0] ? 0 : rel.cut[1] ? 1 : -1) : -1;
+  if (mm[0].ult || mm[1].ult) { const u = mm[0].ult ? 0 : 1, x = $('div', 'ult'); const w = $('div'); w.append($('small', null, u === 0 ? 'SUPREMA' : 'SUPREMA DEL NEMICO'), $('b', null, mm[u].n)); x.append(w); if (ar) ar.append(x); setTimeout(() => x.remove(), 1300); await wait(900); }
+  /* 2) relazione tra gli stili */
+  if (rel) { const who = rel.wins[0] ? 0 : rel.wins[1] ? 1 : -1; if (who >= 0) { const o = 1 - who; const t = cutI >= 0 ? 'INTERROTTO' : rel.warded[o] ? 'AGGIRATO' : mm[who].sty === 'D' ? 'PARATO' : rel.surp[o] ? 'SORPRESO' : mm[who].sty === 'C' ? 'AGGIRATO' : 'IN VANTAGGIO'; banner(t, STN[sKey(mm[who])] + ' batte ' + STN[sKey(mm[o])].toLowerCase()); await wait(700); } }
+  /* 3) eventi */
+  const ev = r.events, ents = [];
+  for (const e of ev) {
+    if (e.t === 'move') { const m = mm[e.s]; if (m.sty === 'S' || m.sty === 'D') fxOn(e.s, m.sty === 'D' ? 'tecnologia' : 'magia', m.sty === 'D' ? 'shield' : 'cast', false); }
+    else if (e.t === 'dmg') { const att = e.by != null ? e.by : 1 - e.s; if (e.fx === 'burn' || e.fx === 'haz') { fnum(e.s, '−' + e.v, 't'); shake(e.s); } else { fxOn(e.s, e.tag || tagOf(mm[att]), 'hit', !!e.crit || e.fx === 'ult'); fnum(e.s, '−' + e.v, e.crit || e.fx === 'ult' ? 'big' : ''); shake(e.s); S.stats[att][curF(att).id].dealt += e.v; S.stats[e.s][curF(e.s).id].taken += e.v; } await wait(430); }
+    else if (e.t === 'heal') { fxOn(e.s, 'magia', 'heal'); fnum(e.s, '+' + e.v, 'heal'); await wait(300); }
+    else if (e.t === 'shield') { fxOn(e.s, 'tecnologia', 'shield'); fnum(e.s, '+' + e.v + ' Scudo', 'sh t'); await wait(240); }
+    else if (e.t === 'status') { const d = C.ST[e.st]; if (d) { fxOn(e.s, 'abisso', 'status'); callout(e.s, d.n.toUpperCase(), C.BAD.indexOf(e.st) < 0); await wait(240); } }
+    else if (e.t === 'passive') { callout(e.s, 'PASSIVA · ' + e.n, true); S.stats[e.s][curF(e.s).id].pas++; await wait(520); }
+    else if (e.t === 'counter') { callout(e.s, 'CONTROMOSSA · ' + e.n, false); S.stats[e.s][curF(e.s).id].cnt++; await wait(520); }
+    else if (e.t === 'miss') { fnum(e.s, 'SCHIVATA', 't'); await wait(380); }
+    else if (e.t === 'absorb') { fnum(e.s, '◈ ' + e.v, 'sh t'); }
+    else if (e.t === 'note' && (e.t2 === 'fizzle' || e.t2 === 'surprised' || e.t2 === 'bypassed' || e.t2 === 'blocked')) { callout(e.s, ({ fizzle: 'INTERROTTA', surprised: 'SORPRESA', bypassed: 'AGGIRATA', blocked: 'PARATA' })[e.t2] + ' · ' + e.n, false); }
+  }
+  S.stats[0][f0.id].ult += mm[0].ult ? 1 : 0; S.stats[1][f1.id].ult += mm[1].ult ? 1 : 0;
+  refresh(); await wait(450); S.log.push({ rn, a: myId, b: foeId, mm: [mm[0].n, mm[1].n], names: [fnm(f0.id), fnm(f1.id)], ev: r.events, scn: S.M.scn }); if (ar) ar.removeEventListener('click', skip);
+  [0, 1].forEach((s) => { const e = document.getElementById('mc' + s); if (e) e.className = 'mc'; });
+  say('Round ' + rn + ': ' + fnm(f0.id) + ' ' + Math.round(f0.pv) + ' PV, ' + fnm(f1.id) + ' ' + Math.round(f1.pv) + ' PV');
+  if (r.done) await endDuel(r.res); else { S.busy = false; renderDock(); }
+}
+async function endDuel(res) {
+  const ar = document.getElementById('ar'), w = res.winner; const st = $('div', 'stamp' + (w === 0 ? ' w' : '')); st.textContent = w < 0 ? 'DOPPIO KO' : res.ko ? 'K.O.' : 'AI PUNTI'; if (ar) ar.append(st); await wait(1300); st.remove();
+  if (S.M.over) return endMatch();
+  const nxt = [0, 1].map((s) => { const T = S.M.teams[s]; const al = T.fs.map((f, i) => (f.pv > 0 && !f.out ? i : -1)).filter((i) => i >= 0); return al.includes(T.cur) ? T.cur : al[0]; }); C.advance(S.M, nxt[0], nxt[1]); S.busy = false; S.pick = null; newDuel(false);
+}
+async function newDuel(first) {
+  if (S.screen !== 'battle') renderBattle(); else { refresh(); renderDock(); }
+  const ar = document.getElementById('ar'); refresh(); renderDock();
+  const a = curF(0), b = curF(1); const ov = $('div', 'vsi'); const w = $('div'); w.append($('b', null, 'VS'), $('p', null, fnm(a.id) + '  ·  ' + fnm(b.id))); const sy = S.M.duel.syn.filter(Boolean); if (sy.length) w.append($('small', null, '✦ Sinergia: ' + sy.join(', '))); ov.append(w); if (ar && !S.fast) { ar.append(ov); setTimeout(() => ov.remove(), 1700); }
+  if (sy.length) { S.M.duel.syn.forEach((n, s) => { if (n) setTimeout(() => callout(s, 'SINERGIA · ' + n, true), 400); }); }
+  say('Duello: ' + fnm(a.id) + ' contro ' + fnm(b.id));
+}
+function endMatch() {
+  const a = clear(app()); const won = S.M.winner === 0; const sc = $('div', 'scr'); a.append(topbar('Fine partita')); a.append(sc); const e = $('div', 'end ' + (won ? 'w' : 'l')); e.append($('h2', null, S.M.winner < 0 ? 'Pareggio' : won ? 'Vittoria' : 'Sconfitta'));
+  let best = null; S.M.teams[0].ids.forEach((i) => { const s = S.stats[0][i]; if (!best || s.dealt > best.s.dealt) best = { i, s }; }); if (best) e.append($('p', null, 'Miglior combattente: ' + fnm(best.i) + ' (' + Math.round(best.s.dealt) + ' danni)'));
+  const tb = $('div', 'tb'); const h = $('div', 'h'); ['Combattente', 'Danni', 'Subiti', 'Passive', 'Contromosse'].forEach((x) => h.append($('span', null, x))); tb.append(h); [0, 1].forEach((s) => S.M.teams[s].ids.forEach((i) => { const t = S.stats[s][i], d = $('div'); d.append($('b', null, (s === 0 ? '' : '[CPU] ') + fnm(i))); [Math.round(t.dealt), Math.round(t.taken), t.pas, t.cnt].forEach((x) => d.append($('span', null, String(x)))); tb.append(d); })); e.append(tb);
+  const cta = $('div', 'cta'); cta.style.width = '100%'; const rr = $('button', 'btn pri', 'Rivincita'); rr.type = 'button'; rr.addEventListener('click', startMatch); const mm = $('button', 'btn sec', 'Cambia squadra'); mm.type = 'button'; mm.addEventListener('click', () => { S.sel = []; renderRecruit(); }); const lg = $('button', 'btn sec', 'Registro'); lg.type = 'button'; lg.addEventListener('click', logSheet); cta.append(rr, mm, lg); e.append(cta); sc.append(e);
+}
+function narr(e, names) {
+  const n = (s) => names[s], t = e.t;
+  if (t === 'move') return n(e.s) + ' usa ' + e.n + (e.ult ? ' (Suprema)' : '') + (e.rep ? ' — ripetuta, −20%' : '');
+  if (t === 'dmg') return e.fx === 'burn' ? n(e.s) + ' brucia: −' + e.v : e.fx === 'haz' ? n(e.s) + ' è colpito dai frammenti: −' + e.v : n(e.s) + ' subisce ' + e.v + ' danni';
+  if (t === 'heal') return n(e.s) + ' recupera ' + e.v + ' PV'; if (t === 'shield') return n(e.s) + ' guadagna Scudo ' + e.v; if (t === 'status') return n(e.s) + ': ' + (C.ST[e.st] ? C.ST[e.st].n : e.st) + ' per ' + e.dur + ' round';
+  if (t === 'passive') return 'Passiva di ' + n(e.s) + ': ' + e.n; if (t === 'counter') return 'Contromossa di ' + n(e.s) + ': ' + e.n; if (t === 'miss') return n(e.s) + ' schiva'; if (t === 'absorb') return 'Lo Scudo di ' + n(e.s) + ' assorbe ' + e.v;
+  if (t === 'note') return ({ fizzle: 'interrotta', surprised: 'sorpresa', bypassed: 'aggirata', blocked: 'parata', repeat: 'ripetuta', tempo: 'tempo guadagnato' })[e.t2] ? n(e.s) + ': ' + e.n + ' ' + ({ fizzle: 'interrotta', surprised: 'sorpresa', bypassed: 'aggirata', blocked: 'parata', repeat: 'ripetuta', tempo: 'dà tempo' })[e.t2] : null;
+  if (t === 'en' && e.v) return n(e.s) + ' ' + (e.v > 0 ? '+' : '') + e.v + ' Energia'; if (t === 'end') return e.s < 0 ? 'Doppio KO' : n(e.s) + ' vince il duello'; return null;
+}
+function logSheet() {
+  sheet((sh, close) => { sh.append($('h3', null, 'Registro')); const lg = $('div', 'lg'); sh.append(lg); if (!S.log.length) lg.append($('p', 'sys', 'Nessun round ancora.'));
+    S.log.forEach((L) => { lg.append($('p', 'sys', 'Round ' + L.rn + ' · ' + L.names[0] + ': ' + L.mm[0] + ' · ' + L.names[1] + ': ' + L.mm[1])); L.ev.forEach((e) => { const x = narr(e, L.names); if (!x) return; lg.append($('p', e.s === 0 ? 'me' : 'foe', x)); if (e.t === 'why' && e.why && e.why.steps.length) { const d = $('details'); d.append($('summary', null, 'Perché ' + e.why.final + ' danni?')); e.why.steps.forEach((s) => d.append($('div', null, s.lab + ' ×' + f1(Math.round(s.x * 100) / 100)))); lg.append(d); } }); });
+    const hb = $('button', 'btn sec', 'Come si gioca'); hb.type = 'button'; hb.style.cssText = 'margin-top:14px;width:100%'; hb.addEventListener('click', () => { close(); rulesSheet(); }); sh.append(hb); closeBtn(sh, close); });
+}
+/* ---- avvio ---- */
+async function boot() {
+  try { const r = await fetch('roster12.json'); const j = await r.json(); j.forEach((x) => { REC[x.id] = x; }); IDS = j.map((x) => x.id); } catch (e) { clear(app()).append($('p', 'str', 'Impossibile caricare i combattenti.')); return; }
+  if (TP && TP.ready) { try { await Promise.race([TP.ready, new Promise((r) => setTimeout(r, 1500))]); } catch (e) { /* manichini */ } }
+  renderMenu();
+}
+window.TvaG112 = { S, REC: () => REC };
+boot();
+})();
