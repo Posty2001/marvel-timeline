@@ -1,0 +1,2724 @@
+[
+ {
+  "id": "iron-man",
+  "name": "Iron Man",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [
+   "Iron Man"
+  ],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Stati Uniti",
+   "tecnologia"
+  ],
+  "powers": [
+   "armatura",
+   "volo",
+   "repulsori"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Ha costruito la propria reputazione attraverso invenzioni e imprese tecnologiche.",
+   "Combatte utilizzando tecnologia avanzata.",
+   "La sua armatura dispone di repulsori e capacità di volo."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "real_name": "Tony Stark",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/iron-man.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/iron-man.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "captain-america",
+  "name": "Captain America",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Brooklyn",
+   "super-soldato"
+  ],
+  "powers": [
+   "scudo",
+   "forza potenziata"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Un volontario della Seconda guerra mondiale riceve un siero sperimentale.",
+   "Il suo equipaggiamento più celebre è uno scudo circolare.",
+   "È stato ritrovato dopo un lungo periodo trascorso nel ghiaccio."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/captain-america.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Steve Rogers",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/captain-america.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "thor",
+  "name": "Thor",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [
+   "Thor"
+  ],
+  "teams": [
+   "Avengers",
+   "Asgard"
+  ],
+  "origin": [
+   "Asgard"
+  ],
+  "powers": [
+   "fulmine",
+   "forza",
+   "resistenza"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È legato a un regno mitologico in molte delle sue avventure.",
+   "Ha un rapporto familiare complesso con Loki.",
+   "È il dio del tuono e brandisce Mjolnir."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "real_name": "Thor Odinson",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/thor.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/thor.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "hulk",
+  "name": "Hulk",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "scienziato",
+   "radiazioni gamma"
+  ],
+  "powers": [
+   "forza",
+   "rigenerazione"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Un incidente scientifico altera radicalmente il suo corpo.",
+   "Le emozioni possono innescare una trasformazione di enorme potenza.",
+   "La sua origine è legata ai raggi gamma."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/hulk.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Bruce Banner",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/hulk.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "black-widow",
+  "name": "Black Widow",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Russia",
+   "spionaggio"
+  ],
+  "powers": [
+   "arti marziali",
+   "infiltrazione"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "Ha ricevuto un addestramento da agente segreto.",
+   "Compensa l’assenza di superpoteri con infiltrazione e combattimento.",
+   "È stata associata al programma della Stanza Rossa."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/black-widow.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Natasha Romanoff",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/black-widow.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "hawkeye",
+  "name": "Hawkeye",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Stati Uniti",
+   "addestramento"
+  ],
+  "powers": [
+   "arco",
+   "precisione"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Combatte con abilità umane portate a livelli eccezionali.",
+   "È specializzato nell’uso di proiettili con funzioni differenti.",
+   "Il suo equipaggiamento distintivo è un arco usato con precisione eccezionale."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/hawkeye.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Clint Barton",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/hawkeye.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "scarlet-witch",
+  "name": "Scarlet Witch",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Europa orientale",
+   "magia"
+  ],
+  "powers": [
+   "magia del caos",
+   "alterazione realtà"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "Le sue capacità possono influenzare probabilità e realtà.",
+   "Ha una storia strettamente legata a Pietro Maximoff.",
+   "È conosciuta per la magia del caos."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/scarlet-witch.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Wanda Maximoff",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/scarlet-witch.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "vision",
+  "name": "Vision",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "androide",
+   "intelligenza artificiale"
+  ],
+  "powers": [
+   "intangibilità",
+   "volo"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "La sua natura è artificiale ma sviluppa un’identità personale.",
+   "Può modificare la densità del proprio corpo fino ad attraversare oggetti solidi.",
+   "È un sintezoide legato alla storia degli Avengers."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/vision.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Vision",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/vision.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "doctor-strange",
+  "name": "Doctor Strange",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Defenders"
+  ],
+  "origin": [
+   "New York",
+   "arti mistiche"
+  ],
+  "powers": [
+   "magia",
+   "portali"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Prima di praticare le arti mistiche esercitava una professione medica.",
+   "Difende la Terra da minacce soprannaturali.",
+   "Il suo luogo più famoso è il Sanctum Sanctorum."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/doctor-strange.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Stephen Strange",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/doctor-strange.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "captain-marvel",
+  "name": "Captain Marvel",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "pilota potenziata da energia cosmica"
+  ],
+  "powers": [
+   "volo",
+   "energia cosmica"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È un’eroina legata a eventi cosmici.",
+   "Ha un passato nell’aviazione e un legame con i Kree.",
+   "Carol Danvers ha assunto un titolo precedentemente utilizzato da Mar-Vell."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/captain-marvel.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "editorial_note_28": "Indizi revisionati per distinguere identità o continuità; verifica primaria ancora necessaria.",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/captain-marvel.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "black-panther",
+  "name": "Black Panther",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Wakanda",
+   "regalità"
+  ],
+  "powers": [
+   "agilità",
+   "tecnologia vibranio"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È legato alla tradizione regale di una nazione africana immaginaria.",
+   "La sua tecnologia utilizza un metallo straordinario.",
+   "Indossa un costume ispirato a un felino nero."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/black-panther.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "T’Challa",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/black-panther.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "ant-man",
+  "name": "Ant-Man",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Stati Uniti",
+   "scienza"
+  ],
+  "powers": [
+   "variazione dimensioni",
+   "comunicazione insetti"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Utilizza una tecnologia che altera la propria dimensione.",
+   "Il titolo eroico è stato adottato da più personaggi.",
+   "Le particelle Pym sono fondamentali per il suo equipaggiamento."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/ant-man.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Hank Pym",
+  "editorial_note_28": "Indizi revisionati per distinguere identità o continuità; verifica primaria ancora necessaria.",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/ant-man.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "wasp",
+  "name": "Wasp",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "tecnologia delle particelle Pym"
+  ],
+  "powers": [
+   "miniaturizzazione",
+   "volo"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È un’eroina associata agli Avengers.",
+   "È in grado di ridurre le proprie dimensioni e di volare durante i combattimenti.",
+   "Il nome eroico è stato utilizzato sia da Janet van Dyne sia da Hope van Dyne in continuità differenti."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/wasp.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "editorial_note_28": "Indizi revisionati per distinguere identità o continuità; verifica primaria ancora necessaria.",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/wasp.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "falcon",
+  "name": "Falcon",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "alleato di Captain America"
+  ],
+  "powers": [
+   "ali tecnologiche",
+   "volo"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un eroe che ha collaborato a lungo con Steve Rogers.",
+   "Può volare grazie a un equipaggiamento alare ed è legato a un falco chiamato Redwing.",
+   "Ha assunto anche il ruolo di Captain America, portandone lo scudo."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/falcon.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/falcon.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "war-machine",
+  "name": "War Machine",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "militare con armatura Stark"
+  ],
+  "powers": [
+   "armatura",
+   "armi pesanti"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un alleato di lunga data di Tony Stark.",
+   "La sua armatura privilegia potenza di fuoco e protezione.",
+   "È un ex militare che combatte con una versione pesantemente armata della tecnologia Stark."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/war-machine.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/war-machine.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "spider-man-peter-parker",
+  "name": "Spider-Man (Peter Parker)",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [
+   "Uomo Ragno",
+   "Spider-Man"
+  ],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Queens",
+   "morso ragno"
+  ],
+  "powers": [
+   "ragnatele",
+   "senso di ragno"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Da giovane combina studi e responsabilità da vigilante.",
+   "Il suo senso speciale lo avverte dei pericoli.",
+   "Un morso di ragno è centrale nella sua origine."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "real_name": "Peter Parker",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/spider-man-peter-parker.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "clue_provenance": "hand_curated_v23",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/spider-man-peter-parker.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "spider-man-miles-morales",
+  "name": "Spider-Man (Miles Morales)",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Champions"
+  ],
+  "origin": [
+   "Brooklyn",
+   "morso ragno"
+  ],
+  "powers": [
+   "mimetizzazione",
+   "scarica bioelettrica"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un giovane eroe di Brooklyn in molte delle sue avventure.",
+   "Oltre ad abilità aracnidi può diventare invisibile.",
+   "La sua scarica bioelettrica viene spesso chiamata venom blast."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/spider-man-miles-morales.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Miles Morales",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/spider-man-miles-morales.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "spider-gwen",
+  "name": "Spider-Gwen",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Spider-Army"
+  ],
+  "origin": [
+   "Terra-65"
+  ],
+  "powers": [
+   "ragnatele",
+   "agilità"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "La sua realtà ribalta un celebre destino legato a un ragno.",
+   "È una batterista e vigilante della Terra-65.",
+   "In Terra-65, Gwen Stacy acquisisce poteri aracnidi anziché Peter Parker."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/spider-gwen.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/spider-gwen.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "venom",
+  "name": "Venom",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "nessuna squadra fissa"
+  ],
+  "origin": [
+   "simbionte alieno",
+   "giornalismo"
+  ],
+  "powers": [
+   "simbionte",
+   "rigenerazione"
+  ],
+  "alignment": "antieroe",
+  "clues": [
+   "Un organismo extraterrestre si lega a un ospite umano.",
+   "Ha una relazione tormentata con un eroe dalle capacità aracnidi.",
+   "Il suo aspetto è caratterizzato da fauci e una lunga lingua."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/venom.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Eddie Brock",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/venom.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "carnage",
+  "name": "Carnage",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "nessuna squadra fissa"
+  ],
+  "origin": [
+   "simbionte alieno",
+   "criminalità"
+  ],
+  "powers": [
+   "armi simbiontiche",
+   "rigenerazione"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "Un criminale violento diventa ospite di un organismo alieno.",
+   "Il suo simbionte genera lame e armi dal corpo.",
+   "È associato a un simbionte di colore rosso."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/carnage.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Cletus Kasady",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/carnage.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "green-goblin",
+  "name": "Green Goblin",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "nessuna squadra fissa"
+  ],
+  "origin": [
+   "industria",
+   "esperimenti chimici"
+  ],
+  "powers": [
+   "forza potenziata",
+   "armi tecnologiche"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "È un industriale con una doppia vita criminale.",
+   "Utilizza ordigni a forma di zucca in molte delle sue avventure.",
+   "Si muove spesso su un aliante in molte delle sue avventure."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/green-goblin.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Norman Osborn",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/green-goblin.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "doctor-octopus",
+  "name": "Doctor Octopus",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Sinister Six"
+  ],
+  "origin": [
+   "scienza",
+   "incidente di laboratorio"
+  ],
+  "powers": [
+   "tentacoli meccanici",
+   "genio scientifico"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "È uno scienziato la cui invenzione diventa parte della sua identità.",
+   "Può manipolare oggetti usando quattro appendici artificiali.",
+   "È uno storico avversario dell’eroe aracnide."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/doctor-octopus.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Otto Octavius",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/doctor-octopus.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "mysterio",
+  "name": "Mysterio",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Sinister Six"
+  ],
+  "origin": [
+   "Quentin Beck ed effetti speciali"
+  ],
+  "powers": [
+   "illusioni",
+   "ologrammi"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "Ha lavorato nel mondo degli effetti speciali.",
+   "Usa illusioni e inganni per affrontare un eroe aracnide.",
+   "Indossa un casco che ricorda una sfera di vetro opaca."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/mysterio.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/mysterio.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "black-cat",
+  "name": "Black Cat",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "alleati Spider-Man"
+  ],
+  "origin": [
+   "Felicia Hardy e furti"
+  ],
+  "powers": [
+   "acrobazia",
+   "abilità furtive"
+  ],
+  "alignment": "antieroina",
+  "clues": [
+   "Si muove tra furti e alleanze con un supereroe di New York.",
+   "È nota per la sua agilità e per i suoi colpi audaci.",
+   "Il suo costume felino bianco e nero è legato alla sua identità di ladra."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/black-cat.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/black-cat.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "knull",
+  "name": "Knull",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "simbionti"
+  ],
+  "origin": [
+   "divinità primordiale dell'oscurità"
+  ],
+  "powers": [
+   "controllo simbionti",
+   "necrosword"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "È una presenza primordiale collegata all'oscurità cosmica.",
+   "Ha un rapporto originario con i simbionti e la necrospada.",
+   "È il dio oscuro che ha dato origine ai simbionti."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/knull.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/knull.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "wolverine",
+  "name": "Wolverine",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [
+   "Wolverine"
+  ],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "mutante",
+   "Canada"
+  ],
+  "powers": [
+   "fattore rigenerante",
+   "artigli"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Ha un passato lungo e frammentato in molte delle sue avventure.",
+   "Il suo scheletro è stato rivestito di adamantio.",
+   "Estrae artigli dalle mani in molte delle sue avventure."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "real_name": "Logan",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/wolverine.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "clue_provenance": "hand_curated_v23",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/wolverine.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "jean-grey",
+  "name": "Jean Grey",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "mutante telepate e Fenice"
+  ],
+  "powers": [
+   "telepatia",
+   "telecinesi"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È una delle prime allieve di una scuola per mutanti.",
+   "Telepatia e telecinesi si intrecciano con una forza cosmica.",
+   "Il suo legame con la Forza Fenice la rende centrale in una delle saghe degli X-Men."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/jean-grey.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/jean-grey.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "cyclops",
+  "name": "Cyclops",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Scott Summers e visiera"
+  ],
+  "powers": [
+   "raggi ottici",
+   "leadership"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un leader storico della scuola per giovani mutanti.",
+   "Le sue scariche ottiche sono difficili da controllare senza un dispositivo speciale.",
+   "Indossa un visore con lenti di quarzo rubino."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/cyclops.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/cyclops.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "storm",
+  "name": "Storm",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "mutante",
+   "Kenya"
+  ],
+  "powers": [
+   "controllo meteo",
+   "volo"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È una leader mutante con legami profondi con l’Africa.",
+   "Può alterare vento e pressione atmosferica.",
+   "I suoi poteri controllano i fenomeni meteorologici."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/storm.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Ororo Munroe",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/storm.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "magneto",
+  "name": "Magneto",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Brotherhood of Mutants"
+  ],
+  "origin": [
+   "mutante",
+   "Europa"
+  ],
+  "powers": [
+   "magnetismo",
+   "campi di forza"
+  ],
+  "alignment": "antagonista",
+  "clues": [
+   "La sua visione politica è segnata da persecuzioni storiche.",
+   "Può influenzare i metalli e generare campi magnetici.",
+   "È spesso raffigurato con un elmo che protegge la mente."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/magneto.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Max Eisenhardt",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/magneto.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "professor-x",
+  "name": "Professor X",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "mutante",
+   "scuola"
+  ],
+  "powers": [
+   "telepatia",
+   "controllo mentale"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Ha fondato una scuola per giovani con abilità speciali.",
+   "Il suo principale talento riguarda la mente.",
+   "Utilizza Cerebro per individuare altri mutanti."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/professor-x.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Charles Xavier",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/professor-x.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "rogue",
+  "name": "Rogue",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Anna Marie e contatto fisico"
+  ],
+  "powers": [
+   "assorbimento poteri",
+   "memorie"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "Il contatto fisico può essere pericoloso per chi la incontra.",
+   "Assorbe ricordi e capacità altrui attraverso la pelle.",
+   "Per lungo tempo ha evitato il contatto diretto per non assorbire i poteri altrui."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/rogue.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/rogue.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "gambit",
+  "name": "Gambit",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Remy LeBeau e New Orleans"
+  ],
+  "powers": [
+   "carte cinetiche",
+   "agilità"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un mutante con trascorsi da ladro e un forte accento cajun.",
+   "Può caricare oggetti di energia cinetica.",
+   "Combatte spesso lanciando carte da gioco esplosive."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/gambit.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/gambit.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "nightcrawler",
+  "name": "Nightcrawler",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Kurt Wagner e aspetto blu"
+  ],
+  "powers": [
+   "teletrasporto",
+   "acrobazia"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un mutante dall’aspetto demoniaco ma di indole spesso gentile.",
+   "È un acrobata esperto e usa il teletrasporto.",
+   "Ha pelle blu, coda prensile e scompare in una nuvola di fumo."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/nightcrawler.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/nightcrawler.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "colossus",
+  "name": "Colossus",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Piotr Rasputin e Russia"
+  ],
+  "powers": [
+   "pelle metallica",
+   "forza"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Proviene da una famiglia russa ed è legato agli X-Men.",
+   "La sua mutazione gli conferisce grande forza e resistenza.",
+   "Trasforma il proprio corpo in acciaio organico."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/colossus.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/colossus.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "mystique",
+  "name": "Mystique",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Brotherhood"
+  ],
+  "origin": [
+   "Raven Darkhölme e infiltrazione"
+  ],
+  "powers": [
+   "mutaforma",
+   "travestimento"
+  ],
+  "alignment": "antagonista",
+  "clues": [
+   "È una mutante spesso impegnata in missioni di infiltrazione.",
+   "Ha legami complessi con la Confraternita dei Mutanti e con alcuni X-Men.",
+   "Può imitare l’aspetto di altre persone cambiando forma."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/mystique.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/mystique.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "deadpool",
+  "name": "Deadpool",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "X-Force"
+  ],
+  "origin": [
+   "esperimenti",
+   "mercenario"
+  ],
+  "powers": [
+   "rigenerazione",
+   "armi da fuoco"
+  ],
+  "alignment": "antieroe",
+  "clues": [
+   "È un mercenario dal linguaggio irriverente.",
+   "È famoso per rompere la quarta parete.",
+   "Il suo fattore rigenerante gli permette di sopravvivere a gravi ferite."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/deadpool.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Wade Wilson",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/deadpool.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "cable",
+  "name": "Cable",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Force"
+  ],
+  "origin": [
+   "Nathan Summers e futuro"
+  ],
+  "powers": [
+   "telecinesi",
+   "tecnologia futura"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un soldato segnato da guerre in un futuro distopico.",
+   "Viaggia nel tempo ed è spesso associato a una tecnologia avanzata.",
+   "Ha un braccio cibernetico e un legame familiare con il leader degli X-Men."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/cable.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/cable.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "psylocke",
+  "name": "Psylocke",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Kwannon e addestramento"
+  ],
+  "powers": [
+   "lama psichica",
+   "telepatia"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È associata agli X-Men e a poteri psionici.",
+   "Il suo nome eroico è stato portato da più di una persona.",
+   "Betsy Braddock e Kwannon hanno entrambe utilizzato questo nome in momenti diversi."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/psylocke.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "editorial_note_28": "Indizi revisionati per distinguere identità o continuità; verifica primaria ancora necessaria.",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/psylocke.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "apocalypse",
+  "name": "Apocalypse",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Four Horsemen"
+  ],
+  "origin": [
+   "En Sabah Nur e antico Egitto"
+  ],
+  "powers": [
+   "mutazione",
+   "tecnologia celestiale"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "È uno dei mutanti più antichi della Terra.",
+   "Crede nella sopravvivenza del più forte.",
+   "Raduna quattro potenti seguaci conosciuti come i suoi Cavalieri."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/apocalypse.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/apocalypse.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "thanos",
+  "name": "Thanos",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Titano"
+  ],
+  "origin": [
+   "Titano e Gemme dell'Infinito"
+  ],
+  "powers": [
+   "forza cosmica",
+   "intelletto"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "È un conquistatore cosmico che cerca un potere assoluto.",
+   "Nei fumetti è legato a Titano e alle Gemme dell'Infinito.",
+   "Il Titano Folle è ossessionato dalle Gemme dell’Infinito e, nei fumetti, dalla personificazione della Morte."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/thanos.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/thanos.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "loki",
+  "name": "Loki",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Asgard"
+  ],
+  "origin": [
+   "Asgard",
+   "giganti di ghiaccio"
+  ],
+  "powers": [
+   "illusioni",
+   "magia"
+  ],
+  "alignment": "antieroe",
+  "clues": [
+   "È legato alla corte di Asgard da una complessa storia familiare.",
+   "Preferisce inganno e trasformazioni al combattimento diretto.",
+   "È noto come dio degli inganni in molte delle sue avventure."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/loki.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Loki Laufeyson",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/loki.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "hela",
+  "name": "Hela",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Asgard"
+  ],
+  "origin": [
+   "dea della morte"
+  ],
+  "powers": [
+   "necromanzia",
+   "energia oscura"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "È una figura legata al regno dei morti della mitologia asgardiana Marvel.",
+   "Nei fumetti governa Hel e Niflheim.",
+   "Il suo rapporto di parentela con Thor cambia tra fumetti e MCU."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/hela.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "editorial_note_28": "Indizi revisionati per distinguere identità o continuità; verifica primaria ancora necessaria.",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/hela.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "doctor-doom",
+  "name": "Doctor Doom",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [
+   "Dottor Destino",
+   "Doctor Doom"
+  ],
+  "teams": [
+   "Latveria"
+  ],
+  "origin": [
+   "Latveria",
+   "scienza e magia"
+  ],
+  "powers": [
+   "tecnologia",
+   "magia",
+   "armatura"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "È un sovrano europeo, geniale scienziato e praticante di arti mistiche.",
+   "Considera Reed Richards uno dei suoi principali rivali.",
+   "Governa Latveria dietro una maschera metallica."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "real_name": "Victor von Doom",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/doctor-doom.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/doctor-doom.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "ultron",
+  "name": "Ultron",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "nessuna squadra fissa"
+  ],
+  "origin": [
+   "intelligenza artificiale",
+   "robotica"
+  ],
+  "powers": [
+   "robotica",
+   "trasferimento coscienza"
+  ],
+  "alignment": "villain",
+  "clues": [
+   "Una creazione tecnologica si rivolta contro i suoi creatori.",
+   "Può utilizzare molteplici corpi artificiali.",
+   "È una delle più persistenti minacce robotiche degli Avengers."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/ultron.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Ultron",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/ultron.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "silver-surfer",
+  "name": "Silver Surfer",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "araldi di Galactus"
+  ],
+  "origin": [
+   "Norrin Radd e Zenn-La"
+  ],
+  "powers": [
+   "potere cosmico",
+   "tavola volante"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un viaggiatore cosmico dalla natura tragica.",
+   "Ha servito un divoratore di mondi per salvare il proprio pianeta.",
+   "Attraversa lo spazio su una tavola argentea."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/silver-surfer.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/silver-surfer.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "galactus",
+  "name": "Galactus",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "entità cosmiche"
+  ],
+  "origin": [
+   "cosmo",
+   "universo precedente"
+  ],
+  "powers": [
+   "potere cosmico",
+   "consumo energia planetaria"
+  ],
+  "alignment": "entità",
+  "clues": [
+   "Esiste su una scala molto superiore a quella degli eroi terrestri.",
+   "È spesso accompagnato da un araldo.",
+   "Consuma l’energia dei pianeti in molte delle sue avventure."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/galactus.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Galan",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/galactus.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "adam-warlock",
+  "name": "Adam Warlock",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Guardians of the Galaxy"
+  ],
+  "origin": [
+   "essere artificiale cosmico"
+  ],
+  "powers": [
+   "energia cosmica",
+   "volo"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un essere artificiale con un ruolo centrale nelle saghe cosmiche.",
+   "È legato alla Gemma dell’Anima in molte delle sue avventure.",
+   "Fu inizialmente conosciuto come Him e affrontò più volte il Titano Folle."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/adam-warlock.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/adam-warlock.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "star-lord",
+  "name": "Star-Lord",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Guardians of the Galaxy"
+  ],
+  "origin": [
+   "Peter Quill e spazio"
+  ],
+  "powers": [
+   "armi elementali",
+   "tattica"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Ha origini terrestri ma vive molte avventure nello spazio.",
+   "Combatte con blaster elementali in molte delle sue avventure.",
+   "È spesso il leader dei Guardiani della Galassia."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/star-lord.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/star-lord.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "gamora",
+  "name": "Gamora",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Guardians of the Galaxy"
+  ],
+  "origin": [
+   "assassina addestrata da Thanos"
+  ],
+  "powers": [
+   "armi bianche",
+   "agilità"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È stata allevata per diventare un'assassina formidabile.",
+   "La sua storia è profondamente intrecciata a Thanos.",
+   "È chiamata spesso la donna più pericolosa della galassia."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/gamora.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/gamora.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "rocket-raccoon",
+  "name": "Rocket Raccoon",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Guardians of the Galaxy"
+  ],
+  "origin": [
+   "esperimenti genetici",
+   "spazio"
+  ],
+  "powers": [
+   "armi da fuoco",
+   "ingegneria"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un esperto di armi e tecnologia spaziale.",
+   "Fa parte di una squadra di avventurieri cosmici.",
+   "Ha l’aspetto di un piccolo mammifero terrestre antropomorfo."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/rocket-raccoon.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Rocket",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/rocket-raccoon.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "groot",
+  "name": "Groot",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Guardians of the Galaxy"
+  ],
+  "origin": [
+   "flora colossale",
+   "spazio"
+  ],
+  "powers": [
+   "crescita vegetale",
+   "rigenerazione"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un membro vegetale di una squadra cosmica.",
+   "Può far crescere rami e ricostruire parti del corpo.",
+   "Il suo linguaggio è estremamente ripetitivo."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/groot.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Groot",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/groot.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "drax",
+  "name": "Drax",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Guardians of the Galaxy"
+  ],
+  "origin": [
+   "Drax il Distruttore"
+  ],
+  "powers": [
+   "forza",
+   "resistenza"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un combattente cosmico ossessionato dalla vendetta.",
+   "La sua origine nei fumetti coinvolge la trasformazione di un uomo terrestre.",
+   "È conosciuto come il Distruttore ed è spesso associato ai Guardiani della Galassia."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/drax.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/drax.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "nebula",
+  "name": "Nebula",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Guardians of the Galaxy"
+  ],
+  "origin": [
+   "cyborg e rivalità con Gamora"
+  ],
+  "powers": [
+   "cibernetica",
+   "armi"
+  ],
+  "alignment": "antieroina",
+  "clues": [
+   "È coinvolta in numerosi conflitti cosmici.",
+   "La sua storia con il Titano Folle cambia notevolmente tra fumetti e cinema.",
+   "Nel MCU è una figlia adottiva di Thanos e una rivale di Gamora."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/nebula.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "editorial_note_28": "Indizi revisionati per distinguere identità o continuità; verifica primaria ancora necessaria.",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/nebula.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "mantis",
+  "name": "Mantis",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Guardians of the Galaxy"
+  ],
+  "origin": [
+   "empatia e Guardiani"
+  ],
+  "powers": [
+   "empatia",
+   "percezione"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "Il personaggio ha una lunga storia nei fumetti cosmici Marvel.",
+   "La sua formazione e le sue abilità non coincidono completamente tra fumetti e MCU.",
+   "Nei fumetti è stata chiamata Madonna Celestiale."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/mantis.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "editorial_note_28": "Indizi revisionati per distinguere identità o continuità; verifica primaria ancora necessaria.",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/mantis.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "shang-chi",
+  "name": "Shang-Chi",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "maestro del kung fu"
+  ],
+  "powers": [
+   "arti marziali",
+   "chi"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È cresciuto nell'ombra di una famiglia pericolosa.",
+   "È tra i più grandi esperti di arti marziali della Marvel.",
+   "Il suo stile di combattimento si basa soprattutto su disciplina e abilità marziali."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/shang-chi.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/shang-chi.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "moon-knight",
+  "name": "Moon Knight",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Midnight Sons"
+  ],
+  "origin": [
+   "Marc Spector e Khonshu"
+  ],
+  "powers": [
+   "combattimento",
+   "armi"
+  ],
+  "alignment": "antieroe",
+  "clues": [
+   "Combatte il crimine con un costume bianco e simboli lunari.",
+   "La sua storia comprende più identità e un passato da mercenario.",
+   "È legato al dio egizio Khonshu in molte delle sue avventure."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/moon-knight.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/moon-knight.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "ghost-rider",
+  "name": "Ghost Rider",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Midnight Sons"
+  ],
+  "origin": [
+   "Johnny Blaze e patto soprannaturale"
+  ],
+  "powers": [
+   "fuoco infernale",
+   "catena"
+  ],
+  "alignment": "antieroe",
+  "clues": [
+   "Il suo potere è legato a una maledizione soprannaturale.",
+   "Punisce i colpevoli con fiamme infernali e uno sguardo di penitenza.",
+   "Viaggia spesso su una motocicletta avvolta dal fuoco con un teschio fiammeggiante."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/ghost-rider.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/ghost-rider.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "namor",
+  "name": "Namor",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Atlantide"
+  ],
+  "origin": [
+   "sovrano sottomarino"
+  ],
+  "powers": [
+   "volo",
+   "forza subacquea"
+  ],
+  "alignment": "antieroe",
+  "clues": [
+   "È un sovrano dei mari con un carattere orgoglioso.",
+   "Ha combattuto sia contro sia al fianco degli eroi di superficie.",
+   "È il principe di Atlantide e possiede piccole ali alle caviglie."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/namor.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/namor.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "sentry",
+  "name": "Sentry",
+  "continuity": "Marvel Comics - versione giocabile da specificare",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Robert Reynolds e Void"
+  ],
+  "powers": [
+   "volo",
+   "superforza"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un eroe con poteri immensi e una mente tormentata.",
+   "La sua storia è intrecciata a ricordi cancellati e identità nascoste.",
+   "Ha un alter ego oscuro noto come Void."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/sentry.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/sentry.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "ms-marvel-kamala-khan",
+  "name": "Ms. Marvel (Kamala Khan)",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "Champions"
+  ],
+  "origin": [
+   "Kamala Khan e Jersey City"
+  ],
+  "powers": [
+   "poteri mutanti",
+   "costrutti luminosi"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È una giovane eroina originaria del New Jersey.",
+   "La sua storia fumettistica e quella del MCU presentano origini e poteri differenti.",
+   "Ha adottato un nome eroico precedentemente usato da Carol Danvers."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/ms-marvel-kamala-khan.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "editorial_note_28": "Indizi revisionati per distinguere identità o continuità; verifica primaria ancora necessaria.",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/ms-marvel-kamala-khan.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "she-hulk",
+  "name": "She-Hulk",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "Avengers"
+  ],
+  "origin": [
+   "Jennifer Walters e Bruce Banner"
+  ],
+  "powers": [
+   "forza gamma",
+   "resistenza"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "Ha una carriera professionale fuori dai combattimenti.",
+   "È imparentata con un famoso scienziato trasformato dai raggi gamma.",
+   "È un’avvocata dalla pelle verde che conserva spesso lucidità durante la trasformazione."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/she-hulk.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/she-hulk.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "daredevil",
+  "name": "Daredevil",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Defenders"
+  ],
+  "origin": [
+   "Hell’s Kitchen",
+   "incidente chimico"
+  ],
+  "powers": [
+   "sensi amplificati",
+   "arti marziali"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Di giorno esercita la professione legale.",
+   "Un incidente gli ha tolto la vista potenziando altri sensi.",
+   "Protegge soprattutto Hell’s Kitchen."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/daredevil.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Matt Murdock",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/daredevil.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "elektra",
+  "name": "Elektra",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "The Hand"
+  ],
+  "origin": [
+   "Elektra Natchios e assassini"
+  ],
+  "powers": [
+   "sai",
+   "arti marziali"
+  ],
+  "alignment": "antieroina",
+  "clues": [
+   "È un’assassina addestrata nelle arti marziali.",
+   "Il suo passato è intrecciato con un vigilante cieco di Hell’s Kitchen.",
+   "Combatte spesso con due sai in molte delle sue avventure."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/elektra.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/elektra.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "punisher",
+  "name": "Punisher",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "vigilanti"
+  ],
+  "origin": [
+   "Frank Castle e vendetta"
+  ],
+  "powers": [
+   "armi da fuoco",
+   "tattica"
+  ],
+  "alignment": "antieroe",
+  "clues": [
+   "È un ex militare che conduce una guerra personale contro il crimine.",
+   "Usa soprattutto armi convenzionali e tattiche letali.",
+   "Il suo simbolo più riconoscibile è un grande teschio bianco sul petto."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/punisher.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/punisher.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "jessica-jones",
+  "name": "Jessica Jones",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "Defenders"
+  ],
+  "origin": [
+   "investigatrice privata"
+  ],
+  "powers": [
+   "superforza",
+   "investigazione"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È un’investigatrice privata dal carattere disilluso.",
+   "Ha un passato da supereroina e poteri sovrumani.",
+   "Gestisce un’agenzia investigativa chiamata Alias Investigations."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/jessica-jones.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/jessica-jones.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "luke-cage",
+  "name": "Luke Cage",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "Defenders"
+  ],
+  "origin": [
+   "Harlem ed esperimento carcerario"
+  ],
+  "powers": [
+   "pelle indistruttibile",
+   "forza"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un eroe di strada legato a Harlem.",
+   "La sua pelle è quasi invulnerabile.",
+   "È conosciuto anche come Power Man e collabora spesso con Iron Fist."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/luke-cage.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/luke-cage.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "iron-fist",
+  "name": "Iron Fist",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "Defenders"
+  ],
+  "origin": [
+   "Danny Rand e K'un-Lun"
+  ],
+  "powers": [
+   "chi",
+   "pugno di ferro"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un artista marziale cresciuto in una città mistica.",
+   "Concentra il proprio chi per potenziare i colpi.",
+   "Il suo pugno può brillare come ferro incandescente."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/iron-fist.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/iron-fist.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "blade",
+  "name": "Blade",
+  "continuity": "Marvel Comics (profilo editoriale di riferimento)",
+  "aliases": [],
+  "teams": [
+   "Midnight Sons"
+  ],
+  "origin": [
+   "vampirismo",
+   "Londra"
+  ],
+  "powers": [
+   "combattimento",
+   "fisiologia ibrida"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Dà la caccia a creature soprannaturali.",
+   "Possiede capacità che derivano da una natura ibrida.",
+   "È conosciuto come il cacciatore di vampiri."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "hand_curated_v23",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "editorial_reference_not_source_verified",
+  "reveal_card": "assets/who_am_i_reveal_cards/blade.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "real_name": "Eric Brooks",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/blade.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "morbius",
+  "name": "Morbius",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "antieroi"
+  ],
+  "origin": [
+   "Michael Morbius ed esperimento medico"
+  ],
+  "powers": [
+   "pseudo-vampirismo",
+   "volo"
+  ],
+  "alignment": "antieroe",
+  "clues": [
+   "È uno scienziato che cerca una cura per una malattia del sangue.",
+   "Un esperimento lo trasforma in una creatura assetata di sangue.",
+   "È chiamato il vampiro vivente, pur non essendo un vampiro soprannaturale."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/morbius.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/morbius.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "kate-bishop",
+  "name": "Kate Bishop",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "Young Avengers"
+  ],
+  "origin": [
+   "arciera e Hawkeye"
+  ],
+  "powers": [
+   "arco",
+   "arti marziali"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È una giovane eroina associata agli Young Avengers.",
+   "Combatte senza superpoteri con notevole abilità nel tiro.",
+   "Condivide il nome eroico e l’arma distintiva di Clint Barton."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/kate-bishop.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/kate-bishop.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "america-chavez",
+  "name": "America Chavez",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "Young Avengers"
+  ],
+  "origin": [
+   "viaggiatrice interdimensionale"
+  ],
+  "powers": [
+   "portali stellari",
+   "forza"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È un’eroina associata a viaggi tra realtà differenti.",
+   "È stata membro degli Young Avengers.",
+   "È nota per aprire portali a forma di stella."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/america-chavez.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "editorial_note_28": "Indizi revisionati per distinguere identità o continuità; verifica primaria ancora necessaria.",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/america-chavez.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "wiccan",
+  "name": "Wiccan",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "Young Avengers"
+  ],
+  "origin": [
+   "Billy Kaplan e magia"
+  ],
+  "powers": [
+   "magia",
+   "energia"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un giovane eroe legato agli Young Avengers.",
+   "Usa potenti capacità magiche e ha una storia familiare complessa.",
+   "È uno dei figli di Wanda Maximoff nella continuità fumettistica."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/wiccan.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/wiccan.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "speed",
+  "name": "Speed",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "Young Avengers"
+  ],
+  "origin": [
+   "Tommy Shepherd e velocità"
+  ],
+  "powers": [
+   "supervelocità",
+   "accelerazione"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È un giovane eroe associato agli Young Avengers.",
+   "La sua abilità principale gli permette di muoversi a velocità straordinaria.",
+   "È uno dei figli di Wanda Maximoff nella continuità fumettistica."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/speed.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/speed.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "iceman",
+  "name": "Iceman",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Bobby Drake e ghiaccio"
+  ],
+  "powers": [
+   "criocinesi",
+   "corpo ghiacciato"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È tra i primi mutanti a entrare nella squadra originale degli X-Men.",
+   "Può abbassare la temperatura e generare strutture ghiacciate.",
+   "Può trasformare il proprio corpo in ghiaccio."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/iceman.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/iceman.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "beast",
+  "name": "Beast",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Hank McCoy e scienza"
+  ],
+  "powers": [
+   "agilità",
+   "intelletto"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "È uno dei membri fondatori della prima formazione degli X-Men.",
+   "È uno scienziato brillante con capacità acrobatiche sovrumane.",
+   "In molte storie presenta una folta pelliccia blu."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/beast.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/beast.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "kitty-pryde",
+  "name": "Kitty Pryde",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Kitty Pryde e Shadowcat"
+  ],
+  "powers": [
+   "intangibilità",
+   "attraversamento"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È entrata molto giovane negli X-Men.",
+   "Può attraversare pareti e oggetti solidi.",
+   "Il suo potere principale è l’intangibilità, ed è nota anche come Shadowcat."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/kitty-pryde.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/kitty-pryde.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "emma-frost",
+  "name": "Emma Frost",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men",
+   "Hellfire Club"
+  ],
+  "origin": [
+   "Regina Bianca e mutanti"
+  ],
+  "powers": [
+   "telepatia",
+   "forma diamante"
+  ],
+  "alignment": "antieroina",
+  "clues": [
+   "Ha guidato studenti mutanti ed è stata alleata e avversaria degli X-Men.",
+   "Possiede capacità telepatiche con cui può comunicare e influenzare altre menti.",
+   "Può trasformare il corpo in diamante organico."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/emma-frost.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/emma-frost.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "jubilee",
+  "name": "Jubilee",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Jubilation Lee e X-Men"
+  ],
+  "powers": [
+   "scariche pirotecniche",
+   "energia"
+  ],
+  "alignment": "eroina",
+  "clues": [
+   "È una giovane mutante legata agli X-Men.",
+   "È spesso rappresentata con un impermeabile giallo.",
+   "Genera esplosioni luminose simili a fuochi d’artificio."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/jubilee.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/jubilee.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ },
+ {
+  "id": "bishop",
+  "name": "Bishop",
+  "continuity": "Marvel Comics - da specificare",
+  "aliases": [],
+  "teams": [
+   "X-Men"
+  ],
+  "origin": [
+   "Lucas Bishop e futuro"
+  ],
+  "powers": [
+   "assorbimento energia",
+   "scariche"
+  ],
+  "alignment": "eroe",
+  "clues": [
+   "Proviene da un futuro in cui i mutanti sono perseguitati.",
+   "È un combattente esperto e un viaggiatore temporale.",
+   "Assorbe energia e può reindirizzarla in potenti scariche."
+  ],
+  "portrait": null,
+  "status": "editorial_curated_pending_external_factcheck",
+  "clue_provenance": "manual_editorial_trait_draft",
+  "portrait_fallback": "assets/who_am_i_hub.webp",
+  "continuity_status": "needs_editorial_validation",
+  "reveal_card": "assets/who_am_i_reveal_cards/bishop.webp",
+  "reveal_card_kind": "generic_silhouette_with_name_not_character_portrait",
+  "canon_verification": "pending_primary_source_review",
+  "editorial_continuity": "Marvel Comics baseline; verify exceptions and cross-media statements",
+  "identikit_card": "assets/who_am_i_identikit/bishop.svg",
+  "identikit_kind": "abstract_visual_hint_not_character_portrait"
+ }
+]

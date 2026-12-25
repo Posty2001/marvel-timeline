@@ -19,7 +19,7 @@ with sync_playwright() as p:
     rec('O0 service worker attivo e in controllo', ev(pg, "!!navigator.serviceWorker.controller"))
     for g in ('', 'who-am-i/', 'time-crisis/', 'draft/', 'escape/'):
         pg.goto(ROOT + 'arcade/' + g); pg.wait_for_timeout(5000)
-    pg.goto(ROOT + 'arcade/who-am-i/'); pg.wait_for_selector('#new'); pg.click('#new'); pg.click('#identikit'); pg.fill('#guess', ev(pg, 'state.answer.name')); pg.click('#confirm'); pg.wait_for_timeout(1500)
+    pg.goto(ROOT + 'arcade/who-am-i/'); pg.wait_for_selector('#new'); pg.click('#new'); pg.wait_for_selector('#clues .clue'); pg.wait_for_timeout(1500)
     ctx.set_offline(True)
     for g, sel, name in (('', 'a.ab-g', 'hub'), ('who-am-i/', '#new', 'Who Am I?'), ('time-crisis/', '#start', 'Time Crisis'), ('draft/', '#new', 'Draft'), ('escape/', '#tabs button', 'Escape')):
         try:
@@ -41,7 +41,7 @@ with sync_playwright() as p:
         for r in ev(pg, 'cur().rooms.map(r=>r.id)'):
             ev(pg, "roomId='%s';render()" % r); pg.wait_for_timeout(80); allimg.append(ev(pg, "document.querySelector('.scene img').complete&&document.querySelector('.scene img').naturalWidth>0"))
     rec('O3 Escape offline: tutte le 13 scene visibili', all(allimg) and len(allimg) == 13, allimg)
-    pg.goto(ROOT + 'arcade/who-am-i/'); pg.wait_for_selector('#new'); pg.click('#new'); pg.click('#identikit'); pg.wait_for_timeout(400)
-    rec('O4 Who Am I offline: identikit caricato', ev(pg, "(()=>{const i=document.querySelector('#identikit_view img');return !!i&&i.complete&&i.naturalWidth>0})()"))
+    pg.goto(ROOT + 'arcade/who-am-i/'); pg.wait_for_selector('#new', state='visible'); ev(pg, "Object.keys(localStorage).filter(k=>k.startsWith('tva-who-v2-run-')).forEach(k=>localStorage.removeItem(k))"); pg.click('#new'); pg.wait_for_selector('#clues .clue'); pg.wait_for_timeout(400)
+    rec('O4 Who Am I offline: fascicolo e indizi caricati dalla cache', ev(pg, "document.querySelectorAll('#clues .clue').length>=1&&TvaWaiUi.state.ix.data.casi.length>700"))
     rec('O5 nessun errore JS offline', not errs, errs[:3]); br.close()
 print('TOTALE %d test, %d PASS, %d FAIL' % (len(RES), sum(RES), len(RES) - sum(RES)))

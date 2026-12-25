@@ -22,17 +22,16 @@ with sync_playwright() as p:
     ctx, pg = pg_(390, 844, 'arcade/'); pg.wait_for_selector('a.ab-g'); pg.click('summary:has-text("Backup")'); pg.click('summary:has-text("progressi")'); rec('U1c sezioni secondarie apribili (backup + progressi) senza overflow', ev(pg, "document.getElementById('backup-export').getBoundingClientRect().height>=44&&document.documentElement.scrollWidth<=innerWidth")); ctx.close()
     # WHO
     for w, h in ((390, 844), (320, 568), (430, 932)):
-        ctx, pg = pg_(w, h, 'arcade/who-am-i/'); pg.wait_for_selector('#new'); pg.click('#new')
-        r = ev(pg, "(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {inp:Math.round(q('#guess').bottom),conf:Math.round(q('#confirm').bottom),h:innerHeight,help:Math.round(q('.helps').bottom)}})()")
+        ctx, pg = pg_(w, h, 'arcade/who-am-i/'); pg.wait_for_selector('#new', state='visible'); pg.click('#new'); pg.wait_for_selector('#clues .clue')
+        r = ev(pg, "(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {inp:Math.round(q('#guess').bottom),conf:Math.round(q('#ask').bottom),h:innerHeight,help:Math.round(q('#more').bottom)}})()")
         rec('U2 Who %dx%d: indizi, aiuti e campo risposta visibili senza scroll' % (w, h), r['conf'] <= r['h'] and r['inp'] <= r['h'], r)
         # tastiera aperta: viewport ridotto (~ -336px) + focus
         ctx.close()
-    ctx, pg = pg_(390, 844, 'arcade/who-am-i/'); pg.wait_for_selector('#new'); pg.click('#new'); pg.click('#identikit')
+    ctx, pg = pg_(390, 844, 'arcade/who-am-i/'); pg.wait_for_selector('#new', state='visible'); pg.click('#new'); pg.wait_for_selector('#clues .clue')
     pg.set_viewport_size({'width': 390, 'height': 500}); pg.focus('#guess'); pg.wait_for_timeout(900)
-    r = ev(pg, "(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {inpT:Math.round(q('#guess').top),inpB:Math.round(q('#guess').bottom),cB:Math.round(q('#confirm').bottom),h:innerHeight}})()")
+    r = ev(pg, "(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();return {inpT:Math.round(q('#guess').top),inpB:Math.round(q('#guess').bottom),cB:Math.round(q('#ask').bottom),h:innerHeight}})()")
     rec('U3 Who con tastiera aperta (viewport 390x500): campo e Conferma raggiungibili', r['inpT'] >= 0 and r['cB'] <= r['h'], r)
-    cap = ev(pg, "document.querySelector('#identikit_view figcaption').textContent"); alt = ev(pg, "document.querySelector('#identikit_view img').alt")
-    rec('U4 identikit presentato come traccia astratta, non ritratto (didascalia + alt)', 'non è un ritratto' in cap and 'non un ritratto' in alt and 'identikit' not in ev(pg, 'document.body.innerText').lower().replace('identikit_view', ''), (cap, alt)); ctx.close()
+    rec('U4 G2.0: nessuna immagine e nessun nome della risposta nella pagina durante il gioco', ev(pg, "!document.querySelector('#reveal img')&&!document.querySelector('#reveal .hd')"), None); ctx.close()
     # DRAFT
     for w, h in ((390, 844), (320, 568), (430, 932)):
         ctx, pg = pg_(w, h, 'arcade/draft/'); pg.wait_for_selector('#new'); pg.click('#new')

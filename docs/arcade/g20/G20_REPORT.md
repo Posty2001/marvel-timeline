@@ -1,0 +1,22 @@
+# Who Am I? · G2.0 «Evolution» — report (25/12/2026, build `20261225-1500-g20`)
+
+**Stato:** IN TEST, in attesa di collaudo reale e approvazione. NON completata. R-001 APERTA. Nessun deploy, nessun costo, nessun nuovo XP/PC/ricompensa. Atlante, Draft, Quiz, Tessera, Friends: non modificati (lettura sola).
+
+## Realizzato
+- **Modalità:** Indagine libera, Sfida giornaliera, Contro il tempo (120 s), Sopravvivenza (3 vite, difficoltà crescente ogni 4 casi), Multiverso (esatta incarnazione), Indagini tematiche (Spider-Verse, Mutanti, Simbionti, Entità cosmiche, Avengers, Villain, Guardiani).
+- **Regole** (motore puro `arcade/who-am-i/wai/engine.js`): indizi progressivi (primo gratuito, −100 ciascuno), errore −80, parziale −40, minimo 100 se risolto; Recluta/Agente/Archivista/Custode = 7/6/5/4 tentativi; risposte parziali (altra incarnazione della stessa famiglia, mantello condiviso) con confronto a chip (continuità, genere, specie, gruppi, poteri) tra risposta e identità cercata; omonimi → scelta senza consumare tentativi; mantelli (es. «Capitan America») con chiarimento gratuito una volta; alias/redirect risolti solo tramite collegamenti documentati (mai per solo nome o QID).
+- **Dati** (`tools/wai_g20_build.py`, `data/wai/legacy_80.json` → `wai/data/casi.json`, 974 KB): **767 casi** (649 da identità documentate dell'Atlante, 44 da schede curate, 74 dei 80 storici con stessi ID), 50 famiglie, 13 famiglie Multiverso / 40 incarnazioni, 2.064 nomi risolvibili. Filtro anti-rivelazione (nome/alias nei testi degli indizi), nessun indizio inventato: ogni indizio ha campo e fonte; i 332 candidati con indizi insufficienti sono scartati; gli indizi editoriali degli storici sono marcati «verifica primaria in sospeso». Solo continuità unica per caso.
+- **Persistenza** (`store.js`): `tva-who-v2-stats`, `tva-who-v2-run-<modalità>` (una partita riprendibile per modalità, validata a ogni lettura; il timer non scorre a pagina nascosta); alla sfida giornaliera si scrive ancora `tva-who-daily-v1-<data>` (stessa forma, mai sovrascritto) → Missioni, dashboard e backup invariati; record v1 di oggi rispettato; partita v1 in corso riusa lo stesso personaggio. Backup Arcade: prefisso `tva-who-v2-` + validazione di forma (additivo).
+- **Interfaccia:** fascicolo classificato TVA, indizi oscurati, cronologia con esiti, schermata di rivelazione con spiegazione per indizio (campo + fonte, usati/non usati), link al dossier dell'Atlante (`#atl=`), ritratto personale privato letto in SOLA LETTURA e solo alla rivelazione (mai creato il DB dell'Atlante, mai copiato), per gli storici la scheda illustrata, altrimenti segnaposto. Palette Arcade (nessuna tonalità fredda), iPhone/iPad prioritari (2 colonne ≥768 px), CSP più stretta (`script-src 'self'; style-src 'self'`, niente inline), tastiera/ARIA, reduced-motion.
+- **SW/precache:** engine, store, ui, css e `casi.json` in `ARCADE_FILES`; offline verificato.
+
+## Verifiche eseguite (Chromium emulato, NON Safari/iPad reali)
+`node tests/wai_g20_engine_test.js` 29/29 · `python3 tests/wai_g20_ui_test.py` 34/34 (CSP reale, 320→2560 px, ripresa, giornaliera+compat, tempo, ritratto privato) · `python3 tools/wai_g20_build.py --verifica` OK · `f_arcade_csp` 0 violazioni · `e3_palette` 0 · `b4_arcade` 0 FAIL · `tests/arcade/{hub 13, ux 20, offline 10, int1 13}` PASS · `m3_core_test` 19/0 · T0 79/0 + censimento · `release_packaging_test` 21 · `sw_cold_offline` · `f13_open`.
+Test adeguati alla nuova pagina: `tests/arcade/ux.py` (U2/U3 su `#ask`, U4 sostituito) e `offline.py` (O4).
+
+## Limiti e decisioni aperte (da non dichiarare risolti)
+- **Sostituiti dalla nuova meccanica:** crediti-aiuto («Profilo/Dossier −1 credito») e «Traccia astratta» (identikit): gli asset restano nel repository ma non sono più usati; il Tempo/Sopravvivenza non esistevano. Decisione dell'utente se reintrodurre l'identikit.
+- 6 storici esclusi dal filtro anti-rivelazione/indizi insufficienti (spider-man-peter-parker, spider-gwen, drax, elektra, morbius, kitty-pryde): gli ID vecchi si risolvono comunque; ripristinabili con indizi rivisti.
+- Difficoltà da notorietà documentata: 436/767 casi nel livello 4 (sbilanciato; taratura dopo partite reali). Temi: Simbionti 4 casi, Guardiani 7.
+- Alcuni valori citati dalle fonti restano in inglese. Il primo indizio dei casi comuni è la continuità.
+- Non eseguiti: Safari/iPad reali, due account, ritratti personali reali, locandine TMDB.

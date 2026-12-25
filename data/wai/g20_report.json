@@ -1,0 +1,44 @@
+{
+ "casi": 767,
+ "doc": 649,
+ "cur": 44,
+ "storici": 74,
+ "storici_esclusi": [
+  "spider-man-peter-parker",
+  "spider-gwen",
+  "drax",
+  "elektra",
+  "morbius",
+  "kitty-pryde"
+ ],
+ "candidati_db": 699,
+ "scarti": {
+  "indizi puliti insufficienti": 332
+ },
+ "famiglie": 50,
+ "famiglie_multiverso": 13,
+ "incarnazioni_multiverso": 40,
+ "per_difficolta": {
+  "1": 97,
+  "4": 436,
+  "3": 139,
+  "2": 95
+ },
+ "per_tema": {
+  "guardiani": 7,
+  "avengers": 25,
+  "villain": 135,
+  "mutanti": 82,
+  "simbionti": 4,
+  "cosmiche": 10,
+  "spiderverse": 6
+ },
+ "nomi": 2064,
+ "soglie_notorieta": [
+  9,
+  5,
+  3
+ ],
+ "bytes": 974339,
+ "sha256": "2f7164ce29157f4423882fb90ab24e701f559eee4e2cd990e47a45a9f976f33e"
+}
