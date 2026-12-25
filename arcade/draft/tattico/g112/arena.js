@@ -389,7 +389,7 @@ function persist(stage) {
   if (stage === 'duel') mp.M = S.M; if (stage === 'recruit') mp.rec = S.R;
   const ok = S42.mpSave(LS, mp, known); if (!ok && !S.saveWarn) { S.saveWarn = 1; notice('Salvataggio della partita non riuscito (' + (S42.why() || 'errore') + '): se chiudi ora non potrai riprenderla.'); } if (ok) S.saveWarn = 0; return ok;
 }
-function saveLast() { if (!FULL || !LS || DB.state === 'future' || DB.state === 'nostorage') return; const l = { team: S.sel.filter(known).slice(0, 3), scn: S.scn, lvl: S.lvl, n: S.n === 1 ? 1 : 3, gm: S.gm || 'libero' }; const o = JSON.parse(JSON.stringify(DB.data)); o.last = l; if (S42.save(LS, o, DB.state)) { DB.data = o; if (DB.state === 'new' || DB.state === 'corrupt') DB.state = 'ok'; } }
+function saveLast() { if (!FULL || !LS || DB.state === 'future' || DB.state === 'nostorage' || DB.state === 'protected') return; const l = { team: S.sel.filter(known).slice(0, 3), scn: S.scn, lvl: S.lvl, n: S.n === 1 ? 1 : 3, gm: S.gm || 'libero' }; const o = JSON.parse(JSON.stringify(DB.data)); o.last = l; if (S42.save(LS, o, DB.state)) { DB.data = o; if (DB.state === 'new' || DB.state === 'corrupt') DB.state = 'ok'; } }
 function freshMatchIds() { S.seed = newSeed(); S.rn = counted(S.seed); S.rid = 'm' + S.seed.toString(36) + Date.now().toString(36); S.log = []; S.saveWarn = 0; }
 /* squadra CPU: sul seme del match (ripetibile), su tutto il roster */
 function cpuFor(seed, lvl, avoid, n) { return RC.cpuTeam(IDS, REC, C.mkRng(seed, 0), lvl, avoid, n); }
@@ -404,7 +404,7 @@ function beginMode(gm) {
 }
 function startCup(cont) {
   const c = cupOf(); S.gm = 'coppa'; S.n = 3; S.foe = null;
-  if (cont && c) { S.sel = c.team.slice(); S.lvl = c.lvl; S.scn = S.cupScn0 = c.scn; S.cupN = c.n; renderOrder(); return; }
+  if (cont && c) { freshMatchIds(); S.sel = c.team.slice(); S.lvl = c.lvl; S.cupScn0 = c.scn; S.scn = S42.cupScn(c); S.cupN = c.n; renderOrder(); return; }
   /* nuova Coppa: la squadra scelta e lo scenario di partenza vengono salvati subito (la Coppa si può riprendere) */
   const o = JSON.parse(JSON.stringify(DB.data)); o.cup = S42.cupNew(S.sel, S.scn, S.lvl, newSeed());
   if (!S42.save(LS, o, DB.state)) { notice('Impossibile salvare la Coppa: archivio non disponibile o di una versione più recente.'); return; }
@@ -494,7 +494,7 @@ function confirmSheet(title, text, label, fn) { sheet((sh, close) => { sh.append
 function resumeMp(mp) {
   S.gm = mp.gm; S.scn = mp.cfg.scn; S.lvl = mp.cfg.lvl; S.n = mp.cfg.n; S.fast = mp.cfg.fast; S.rid = mp.cfg.rid; S.cupN = mp.cfg.cupN; S.seed = mp.rng.seed; S.rn = resumedRng(mp.rng.seed, mp.rng.n);
   S.sel = mp.sel.slice(); S.foe = mp.foe.length ? mp.foe.slice() : null; S.log = mp.log; S.pick = null; S.busy = false; S.saveWarn = 0;
-  if (mp.stage === 'recruit') { RD = RD || RD0.create(C); S.R = mp.rec; S.draftMsg = 'Draft ripreso.'; return draftLoop(); }
+  if (mp.stage === 'recruit') { RD = RD || RD0.create(C); S.R = mp.rec; S.draftMsg = 'Draft ripreso.'; S.screen = 'draft'; return draftLoop(); }
   if (mp.stage === 'order') return renderOrder();
   S.M = mp.M; S.stats = [0, 1].map((s) => { const o = {}; S.M.teams[s].ids.forEach((i) => { o[i] = { dealt: 0, taken: 0, pas: 0, cnt: 0, ult: 0 }; }); return o; }); S.screen = '';
   if (S.M.over) return endMatch();
@@ -504,6 +504,7 @@ function resumeMp(mp) {
 function menuExtras(sc) {
   if (DB.state === 'future') sc.append($('p', 'str warn', 'L’archivio delle statistiche è stato creato da una versione più recente dell’app: resta intatto, ma le nuove partite non vengono registrate.'));
   if (DB.state === 'corrupt') sc.append($('p', 'str warn', 'L’archivio delle statistiche non era leggibile: una copia è conservata e ne è stato creato uno nuovo.'));
+  if (DB.state === 'protected') sc.append($('p', 'str warn', 'L’archivio delle statistiche non è leggibile e non è stato possibile conservarne una copia (spazio esaurito?): resta com’è, intatto, e le nuove partite non vengono registrate finché non si libera spazio.'));
   if (DB.state === 'nostorage') sc.append($('p', 'str warn', 'Il salvataggio locale non è disponibile: puoi giocare, ma niente verrà ricordato.'));
   if (DB.fixes && DB.fixes.length) sc.append($('p', 'str', 'Alcuni dati (Coppa o ultima squadra) facevano riferimento a combattenti non più presenti e sono stati messi da parte; statistiche e storico sono intatti.'));
   if (MP.state === 'ok') { const mp = MP.mp, box = $('section', 'grp resume'); box.append($('h3', null, 'Partita in corso')); box.append($('p', null, GMN[mp.gm] + ' · ' + SCNN(mp.cfg.scn) + (mp.stage === 'duel' ? ' · duello ' + (mp.M.n || 1) : mp.stage === 'recruit' ? ' · scelta dei combattenti' : ' · ordine di ingresso') + (mp.cfg.cupN || mp.gm === 'coppa' ? ' · incontro ' + (mp.cfg.cupN + 1) + ' di 3' : '')));
@@ -527,15 +528,22 @@ function renderMenuFull() {
   sc.append($('p', 'str', 'Le partite si salvano da sole e si possono riprendere. Statistiche e storico di questa versione sono separati da quelli delle modalità storiche, che restano intatti.'));
   if (!pref.tut) setTimeout(rulesSheet, 300);
 }
+/* una partita salvata in corso non viene mai sostituita in silenzio: serve una conferma esplicita, che poi la elimina davvero */
+function otherGameGuard(gm, fn) {
+  if (MP.state !== 'ok' || gm === 'sim') return fn();
+  confirmSheet('Esiste una partita in corso', 'Iniziarne una nuova la sostituisce. Puoi invece riprendere quella in corso dal riquadro in alto.', 'Inizia la nuova', () => { if (!S42.mpClear(LS)) { notice('Impossibile eliminare la partita in corso: non è stata sostituita.'); return; } MP = { mp: null, state: 'none' }; fn(); });
+}
 function onMode(gm) {
   if (gm === 'coppa') {
-    const c = cupOf(); if (!c) return beginMode('coppa');
+    const c = cupOf(); if (!c) return otherGameGuard('coppa', () => beginMode('coppa'));
+    /* la partita salvata appartiene a QUESTA Coppa (stesso incontro): si riprende quella, senza aprirne un'altra */
+    const mine = MP.state === 'ok' && MP.mp.gm === 'coppa' && MP.mp.cfg.cupN === c.n && MP.mp.sel.join() === c.team.join() ? MP.mp : null;
     return sheet((sh, close) => { sh.append($('h3', null, 'Coppa in corso'), $('p', null, 'Incontro ' + (c.n + 1) + ' di 3 · ' + SCNN(S42.cupScn(c)) + ' · ' + c.team.map(fnm).join(', ') + '.'));
-      const go = $('button', 'btn pri', 'Continua la Coppa'); go.type = 'button'; go.addEventListener('click', () => { close(); startCup(true); }); const nw = $('button', 'btn sec', 'Nuova Coppa (abbandona questa)'); nw.type = 'button'; nw.addEventListener('click', () => { close(); confirmSheet('Abbandonare la Coppa?', 'La Coppa in corso verrà chiusa senza esito: non conta come sconfitta.', 'Abbandona e ricomincia', () => { const o = JSON.parse(JSON.stringify(DB.data)); o.cup = null; if (S42.save(LS, o, DB.state)) DB.data = o; beginMode('coppa'); }); });
+      const go = $('button', 'btn pri', mine ? 'Riprendi l’incontro' : 'Continua la Coppa'); go.type = 'button'; go.addEventListener('click', () => { close(); if (mine) return resumeMp(mine); otherGameGuard('coppa', () => startCup(true)); });
+      const nw = $('button', 'btn sec', 'Nuova Coppa (abbandona questa)'); nw.type = 'button'; nw.addEventListener('click', () => { close(); confirmSheet('Abbandonare la Coppa?', 'La Coppa in corso verrà chiusa senza esito: non conta come sconfitta.', 'Abbandona e ricomincia', () => { const o = JSON.parse(JSON.stringify(DB.data)); o.cup = null; if (!S42.save(LS, o, DB.state)) { notice('Impossibile chiudere la Coppa: archivio non disponibile o protetto.'); return; } DB.data = o; if (MP.state === 'ok' && MP.mp.gm === 'coppa') { if (S42.mpClear(LS)) MP = { mp: null, state: 'none' }; } otherGameGuard('coppa', () => beginMode('coppa')); }); });
       go.style.cssText = nw.style.cssText = 'margin-top:12px;width:100%'; sh.append(go, nw); closeBtn(sh, close); });
   }
-  if (MP.state === 'ok' && gm !== 'sim') return confirmSheet('Esiste una partita in corso', 'Iniziarne una nuova la sostituisce. Puoi invece riprendere quella in corso dal riquadro in alto.', 'Inizia la nuova', () => { S42.mpClear(LS); MP = { mp: null, state: 'none' }; beginMode(gm); });
-  beginMode(gm);
+  otherGameGuard(gm, () => beginMode(gm));
 }
 /* ---- registrazione dell'esito (una sola volta) ---- */
 function recordResult() {
@@ -544,7 +552,7 @@ function recordResult() {
   const r = { w, scn: M.scn, lvl: S.lvl, team: M.teams[0].ids.slice(), cpu: M.teams[1].ids.slice(), duels: M.n, ko: M.teams[0].fs.reduce((x, f) => x + f.stat.kos, 0), kind: S.gm === 'coppa' ? 'cup' : S.gm === 'draft' ? 'draft' : 'match', t: S42.day() };
   const res = S42.recordOnce(LS, DB.data, DB.state, S.rid, r);
   if (res.applied) { DB.data = res.o; if (DB.state === 'new' || DB.state === 'corrupt') DB.state = 'ok'; S.cupRes = res.cup; S42.mpClear(LS); MP = { mp: null, state: 'none' }; }
-  else if (res.why === 'doppia') { S42.mpClear(LS); MP = { mp: null, state: 'none' }; const c = cupOf(); S.cupRes = c ? { done: false, champion: false } : null; }
+  else if (res.why === 'doppia') { DB.data = res.o; S42.mpClear(LS); MP = { mp: null, state: 'none' }; const c = cupOf(); S.cupRes = c ? { done: false, champion: false } : null; }
   else S.saveFail = true;
 }
 

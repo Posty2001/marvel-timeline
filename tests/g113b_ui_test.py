@@ -46,7 +46,7 @@ with sync_playwright() as p:
     begin_libero(pg); t('libero: partita avviata e salvata (mp)', lsj(pg, MP) is not None and lsj(pg, MP)['stage'] == 'duel')
     t('libero: finisce con la schermata finale', finish(pg))
     a = lsj(pg, K); t('libero: esito registrato una sola volta', a and a['stats']['played'] == 1 and len(a['hist']) == 1 and a['hist'][0]['kind'] == 'match', a)
-    t('libero: salvataggio in corso rimosso a fine partita', ls(pg, MP) is None); done = lsj(pg, DONE); t('libero: identificativo nel registro anti-doppia', done and len(done) == 1)
+    t('libero: salvataggio in corso rimosso a fine partita', ls(pg, MP) is None); done = (lsj(pg, K) or {}).get('done'); t('libero: identificativo nel registro anti-doppia (dentro l\'archivio, un solo salvataggio)', done and len(done) == 1 and ls(pg, DONE) is None)
     t('libero: archivio 4.1 e Carriera intatti', ls(pg, V4) == 'SENTINELLA-4.1' and ls(pg, 'tva-draft-career-v1') == 'SENTINELLA-CAR')
     pg.reload(); pg.wait_for_selector('.gm'); t('libero: dopo il ricaricamento nulla cambia', lsj(pg, K)['stats']['played'] == 1)
     pg.locator('#stbtn').click(); pg.wait_for_selector('.shx'); t('statistiche: foglio con partite e storico', 'Partite' in pg.locator('.shx').inner_text() and 'Ultime partite' in pg.locator('.shx').inner_text()); pg.locator('.shx button:has-text("Chiudi")').click()
@@ -62,9 +62,9 @@ with sync_playwright() as p:
     t('ripresa: la partita ripresa arriva alla fine', finish(pg)); a = lsj(pg, K); t('ripresa: esito registrato una sola volta', a['stats']['played'] == 1 and len(a['hist']) == 1)
     t('ripresa: nessun errore JS', not errs, errs[:3]); c.close()
     # ---- doppia registrazione: rientro su una partita già conclusa ----
-    pg, errs, c = page(b); begin_libero(pg); finish(pg); first = lsj(pg, K); rid = lsj(pg, DONE)[0]
+    pg, errs, c = page(b); begin_libero(pg); finish(pg); first = lsj(pg, K); rid = lsj(pg, K)['done'][0]
     # ricostruisce un mp «partita conclusa» con lo stesso rid, come dopo una chiusura prima della pulizia
-    mp = pg.evaluate("""()=>{const S=window.TvaG112.S;return JSON.stringify({gm:S.gm,stage:'duel',cfg:{scn:S.scn,lvl:S.lvl,n:S.n,rid:S.rid,cupN:0,fast:true},rng:{seed:S.seed,n:S.rn.n},sel:S.sel,foe:S.foe||S.M.teams[1].ids,M:S.M,log:S.log,t:'x',v:1,rules:'4.2'})}""")
+    mp = pg.evaluate("""()=>{const S=window.TvaG112.S;const o={gm:S.gm,stage:'duel',cfg:{scn:S.scn,lvl:S.lvl,n:S.n,rid:S.rid,cupN:0,fast:true},rng:{seed:S.seed,n:S.rn.n},sel:S.sel,foe:S.foe||S.M.teams[1].ids,M:S.M,log:S.log,t:'x',v:1,rules:'4.2'};o.ck=window.TvaTattico42Store.ck(o);return JSON.stringify(o)}""")
     pg.evaluate("([k,v])=>localStorage.setItem(k,v)", [MP, mp]); st = pg.evaluate("window.TvaG112.S.M.over"); t('doppia: la partita simulata è conclusa', st is True)
     pg.reload(); pg.wait_for_selector('.gm')
     t('doppia: il riquadro di ripresa compare', pg.locator('#resume').count() == 1)

@@ -19,7 +19,7 @@ def play(pg, limit=1500):
     for i in range(limit):
         if pg.locator('.fin').count(): return True
         if pg.locator('.dock:not(.busy) .mv').count():
-            pg.locator('.dock .mv').nth(i % 4).click()
+            en = pg.locator('.dock .mv:not([disabled])'); en.nth(i % max(1, en.count())).click()
             if pg.get_by_text('Conferma').count(): pg.get_by_text('Conferma').first.click()
         else:
             bt = pg.locator('.btn.pri:visible')
