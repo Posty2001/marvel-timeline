@@ -32139,7 +32139,7 @@ window.addEventListener('load', function() {
     function goUni(uid, opt) {
       if (!UNI[uid] || !$(uid)) return false;
       if (!(opt && opt.nopush)) push(UNI[uid].nome ? UNI[uid].nome.replace(/^Earth-(\w+) — /, 'E-$1 ') : 'Universo');
-      if (W.tvaAtlas2) { W.tvaAtlas2.openUni(uid, true); return true; }
+      if (W.tvaAtlas2) { W.tvaAtlasOpen(uid, function (ok) { if (!ok) W.tvaAtlas2.openUni(uid, true); }); return true; }
       W.marvelChiudiOverlay();
       var t = $('tvaArchivesToggle'); if (t) t.checked = true;
       var tab = $('dbtab-uni'); if (tab) tab.checked = true;
@@ -32151,7 +32151,7 @@ window.addEventListener('load', function() {
     function goChar(id) {
       var c = CH[id]; if (!c) return false;
       // scheda nativa dell'Atlante (nessun passaggio dall'archivio classico)
-      if (W.tvaAtlas2 && W.tvaAtlas2.openChar) { push(c.name.length > 22 ? c.name.slice(0, 21) + '…' : c.name); return W.tvaAtlas2.openChar(id, true); }
+      if (W.tvaAtlas2 && W.tvaAtlas2.openChar) { push(c.name.length > 22 ? c.name.slice(0, 21) + '…' : c.name); if (W.tvaAtlasOpen && W.tvaAtlas2.enter) { W.tvaAtlasOpen(id, function (ok) { if (!ok) W.tvaAtlas2.openChar(id, true); }); return true; } return W.tvaAtlas2.openChar(id, true); }
       push(c.name.length > 22 ? c.name.slice(0, 21) + '…' : c.name);
       W.marvelChiudiOverlay();
       var t = $('tvaArchivesToggle'); if (t) t.checked = true;
@@ -35561,7 +35561,8 @@ window.addEventListener('load', function() {
   'use strict';
   var W = window, D = document, A = W.tvaAtlas2, X = A && A.ext, api = X && X.api; if (!api || W.__tvaA3Boot) return; W.__tvaA3Boot = true;
   var BASE = 'atlante2/', waiting = null;
-  function pref() { try { return W.localStorage.getItem('tva-atlante-ui'); } catch (e) { return null; } }
+  /* Consolidamento (25/12/2026): la nuova Home è l'unico ingresso. La chiave legacy tva-atlante-ui resta leggibile ma non seleziona più alcun Atlante classico. */
+  function pref() { return 'v2'; }
   function loadA3(cb) {
     if (W.tvaA3 && W.tvaA3.render) return cb(true);
     if (waiting) { waiting.push(cb); return; } waiting = [cb];
@@ -35582,30 +35583,19 @@ window.addEventListener('load', function() {
     body.textContent = ''; var p = D.createElement('p'); p.className = 'a3-load'; p.style.cssText = 'padding:40px 16px;text-align:center;color:#b8a888'; p.textContent = 'Caricamento di TVA Atlas…'; body.appendChild(p);
     var st = api.ST.a3; loadA3(function (ok) {
       if (api.ST.screen !== 'a3' || api.ST.a3 !== st) return;
-      if (ok) W.tvaA3.render(); else { p.textContent = 'TVA Atlas non disponibile: apro l’Atlante classico.'; setTimeout(function () { api.ST.screen = 'home'; W.__a3Classic = true; api.draw(); }, 900); }
+      if (ok) W.tvaA3.render(); else {
+        p.textContent = 'TVA Atlas non si è caricato. Controlla la connessione e riprova.'; var rb = D.createElement('button'); rb.type = 'button'; rb.className = 'btn fill'; rb.textContent = 'Riprova'; rb.style.cssText = 'display:block;margin:12px auto';
+        rb.addEventListener('click', function () { api.draw(); }); p.appendChild(rb);
+      }
     });
   }
   X.screens.a3 = a3Screen;
   (function () { var sr = api.body.parentNode && api.body.parentNode.querySelector('.a2-srch'); if (sr) sr.addEventListener('click', function (ev) { if (api.ST.screen !== 'a3') return; ev.stopImmediatePropagation(); if (api.ST.a3 && api.ST.a3.v === 'search') return; api.nav('a3', { a3: { v: 'search', q: '' } }); }, true); })();
   var prevLabel = X.label; X.label = function (s) { if (s.screen === 'a3') return (W.tvaA3 && W.tvaA3.label) ? W.tvaA3.label(s) : 'TVA Atlas'; return prevLabel ? prevLabel(s) : null; };
-  function banner() {
-    var b = api.body, first = b.firstChild; if (!b.classList.contains('a2-home') || b.querySelector('.a3-ban')) return;
-    var c = D.createElement('button'); c.type = 'button'; c.className = 'a3-ban'; c.setAttribute('aria-label', 'Apri TVA Atlas');
-    c.style.cssText = 'margin:12px 16px;display:flex;gap:12px;align-items:center;width:calc(100% - 32px);padding:14px;border-radius:18px;border:1px solid #6a5636;background:linear-gradient(120deg,#2b1d0a,#17120c);text-align:left;color:#ede0c0;font:inherit;cursor:pointer;min-height:64px';
-    var t = D.createElement('span'); var k = D.createElement('small'); k.textContent = 'NUOVO'; k.style.cssText = 'display:block;letter-spacing:.18em;font-size:11px;color:#F59A23';
-    var n = D.createElement('b'); n.textContent = 'TVA Atlas'; n.style.cssText = 'display:block;font-family:Spectral,Georgia,serif;font-size:17px;color:#fff';
-    var d = D.createElement('span'); d.textContent = 'Home immersiva, catalogo illustrato, ricerca e dossier a sezioni.'; d.style.cssText = 'font-size:12px;color:#c8b890';
-    t.appendChild(k); t.appendChild(n); t.appendChild(d); c.appendChild(t);
-    c.addEventListener('click', function () { api.nav('a3', { a3: { v: 'home' } }); });
-    b.insertBefore(c, first);
-  }
   X.over = X.over || {};
-  X.over.home = function (orig) {
-    if (W.__a3Classic) { W.__a3Classic = false; orig(); banner(); return; }
-    if (pref() === 'v2') { api.ST.screen = 'a3'; if (!api.ST.a3 || api.ST.a3.v !== 'home') api.ST.a3 = { v: 'home' }; a3Screen(); return; }
-    orig(); banner();
-  };
-  W.tvaAtlasOpen = function (pid, cb) { if (pref() !== 'v2') { if (cb) cb(false); return false; } loadA3(function (ok) { if (!ok) { if (cb) cb(false); return; } W.tvaA3.go(pid, cb); }); return true; };
+  X.over.home = function () { api.ST.screen = 'a3'; if (!api.ST.a3 || api.ST.a3.v !== 'home') api.ST.a3 = { v: 'home' }; a3Screen(); };
+  W.tvaA3Load = loadA3;
+  W.tvaAtlasOpen = function (pid, cb) { loadA3(function (ok) { if (!ok) { if (cb) cb(false); return; } if (!api.tog.checked) api.show(); W.tvaA3.go(pid, function (r) { if (!r && api.tog.checked && api.ST.screen === 'home') { /* nessuna scheda: resta sulla nuova Home */ } if (cb) cb(r); }); }); return true; };
   W.tvaA3Boot = function () {};
 })();
 </script>

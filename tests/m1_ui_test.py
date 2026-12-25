@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     p.evaluate("(n)=>{var c=document.querySelector('.watch-check[data-item=\"'+n+'\"]');var d=c.closest('li.card-wrap').querySelector('details.card');var s=d.querySelector('summary');s.click()}", sel['nonIniz']); p.wait_for_timeout(3000)
     chk('10 apertura reale scheda di saga mai iniziata → T6 compiuto', xp(p) - x0 == 10, xp(p) - x0)
     p.evaluate("()=>{if(window.tvaBack)tvaBack()}"); p.wait_for_timeout(500); p.evaluate("()=>document.getElementById('appTabAtlante').click()"); p.wait_for_timeout(800)
-    p.evaluate("()=>document.getElementById('a2Entry').click()"); p.wait_for_timeout(800); p.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); p.wait_for_function("window.tvaA3Ctx&&window.tvaA3Ctx().api", timeout=30000)
+    p.evaluate("()=>document.getElementById('a2Entry').click()"); p.wait_for_timeout(800); p.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); p.wait_for_function("window.tvaA3Ctx&&window.tvaA3Ctx().api", timeout=30000)
     p.evaluate("()=>{var C=window.tvaA3Ctx();C.api.nav('a3',{a3:{v:'hub',id:'hub-groot'}})}"); p.wait_for_timeout(4500)
     chk('11 hub aperto da meno di 10 s: nessun credito (definizione provvisoria rispettata)', xp(p) - x0 == 10, xp(p) - x0)
     for _ in range(34):   # attesa a polling (max ~25 s dopo gli ~4,5 s): il credito scatta a ≥10 s di osservazione reale; senza tempi fissi fragili su macchine cariche

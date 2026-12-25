@@ -19,7 +19,7 @@ def boot(b, vw, vh):
     ctx = b.new_context(viewport={'width': vw, 'height': vh}, device_scale_factor=2, is_mobile=True, has_touch=True, service_workers='block')
     pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(U); pg.wait_for_timeout(1500)
     pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(600)
-    go(pg, "()=>document.getElementById('a2Entry').click()"); go(pg, "()=>document.querySelector('#atlas2 .a3-ban').click()", 1500); return pg
+    go(pg, "()=>document.getElementById('a2Entry').click()"); go(pg, "()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()", 1500); return pg
 def run(vw, vh):
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = boot(b, vw, vh); T = '[%d] ' % vw

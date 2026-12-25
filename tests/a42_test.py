@@ -29,7 +29,7 @@ def run(vw, vh):
         pg.goto(U); pg.wait_for_timeout(1500)
         pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(600)
         pg.evaluate("()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(900)
-        pg.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(1500)
         pg.evaluate("()=>document.querySelector('#atlas2 [data-portal=mv]').click()"); pg.wait_for_timeout(1800)
         # tap reale (touch) su un universo: deve aprire la scheda
         box = pg.evaluate("()=>{const n=[...document.querySelectorAll('#atlas2 .a4-vp .a4-n')].find(x=>!x.classList.contains('tva')&&!x.classList.contains('sun')); const r=n.querySelector('.em').getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2,id:n.dataset.id}}")

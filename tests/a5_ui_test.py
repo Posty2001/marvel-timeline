@@ -16,7 +16,7 @@ def boot(ctx, init=None):
     if init: ctx.add_init_script(init)
     pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e))); pg.goto(U); pg.wait_for_timeout(3000)
     pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(600)
-    go(pg, "()=>document.getElementById('a2Entry').click()"); go(pg, "()=>document.querySelector('#atlas2 .a3-ban').click()", 1500); return pg
+    go(pg, "()=>document.getElementById('a2Entry').click()"); go(pg, "()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()", 1500); return pg
 XPJS = "()=>window.marvelXpInfo&&window.marvelXpInfo.xp"
 with sync_playwright() as p:
     b = p.chromium.launch(); ctx = b.new_context(viewport={'width': 390, 'height': 800}, is_mobile=True, has_touch=True, service_workers='block')
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg.evaluate("(i)=>window.tvaA3.open(i)", ids[0]); pg.wait_for_timeout(1800)
     ok('Dossier: pulsanti Preferito e Raccolte', pg.evaluate("()=>!!document.querySelector('#atlas2 .a5-fav')&&!!document.querySelector('#atlas2 .a5-col')"))
     ok('A6: pulsante «Chiedi a Miss Minutes», host.ask e tvaAtlasOpen presenti', pg.evaluate("()=>!!document.querySelector('#atlas2 .a5-mm')&&typeof window.tvaMissMinutesHost.ask==='function'&&typeof window.tvaAtlasOpen==='function'"))
-    ok('A6: senza preferenza v2 host.open(atl:) rifiuta (fallback classico)', pg.evaluate("(i)=>window.tvaMissMinutesHost.open('atl:'+i)", ids[5]) is False)
+    ok('A6 (AT1.2): host.open(atl:) apre sempre il nuovo Atlante (nessun Atlante classico)', pg.evaluate("(i)=>window.tvaMissMinutesHost.open('atl:'+i)", ids[5]) is not False)
     pg.evaluate("()=>localStorage.setItem('tva-atlante-ui','v2')")
     pg.evaluate("(i)=>window.tvaMissMinutesHost.open('atl:'+i)", ids[5]); pg.wait_for_timeout(2200)
     ok('A6: con preferenza v2 host.open(atl:<id>) apre il dossier', pg.evaluate("(i)=>(window.tvaA3.ctx().api.ST.a3||{}).id===i", ids[5]))

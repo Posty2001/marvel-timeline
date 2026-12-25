@@ -34,7 +34,7 @@ with sync_playwright() as p:
     pg.goto('http://127.0.0.1:%d/index.html' % port); pg.wait_for_timeout(1200)
     pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(300)
     pg.evaluate("()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(600)
-    pg.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(1200)
+    pg.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(1200)
     pg.evaluate("()=>tvaA3.open('id-iron-man')"); pg.wait_for_timeout(1500); pg.evaluate("()=>document.querySelector('#atlas2 .a3-ritbtn').click()"); pg.wait_for_timeout(900)
     # ritratto già salvato dall'utente per l'identità 1: non deve mai essere toccato
     pg.evaluate("""async()=>{await tvaRit.put({id:'id-bb-due',kind:'ref',fonte:'tmdb-scena',titolo:'SCELTO DALL UTENTE',scena:{p:'/sceltoUtente.jpg',w:1920,h:1080,num:'001'},crop:{z:1.2,cx:.5,cy:.5},ts:111,v:1})}""")

@@ -19,7 +19,7 @@ with sync_playwright() as p:
     pg.goto(U); pg.wait_for_timeout(1500)
     pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(600)
     pg.evaluate("()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(900)
-    pg.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(2000)
+    pg.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(2000)
     pg.evaluate("()=>tvaAtlas2.ext.api.nav('a3',{a3:{v:'search',q:''}})"); pg.wait_for_timeout(600)
     pg.fill('#atlas2 .a3-in', nome); pg.wait_for_timeout(1000)
     ok('nessun gruppo separato «Archivio esteso» nella ricerca', not pg.evaluate("()=>!!document.querySelector('#atlas2 .a3-dbg')"))

@@ -54,7 +54,7 @@ with sync_playwright() as p:
         pg.goto(U); pg.wait_for_timeout(1500)
         pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(400)
         pg.evaluate("()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(700)
-        pg.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(1500)
         def apri(i, tab=None):
             pg.evaluate("(i)=>tvaAtlas2.ext.api.nav('a3',{a3:{v:'dos',id:i}})", i); pg.wait_for_timeout(1000)
             if tab: pg.evaluate("(t)=>{const e=[...document.querySelectorAll('#atlas2 button, #atlas2 a')].find(x=>x.innerText.trim()===t); if(e) e.click()}", tab); pg.wait_for_timeout(500)

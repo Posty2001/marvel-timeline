@@ -28,7 +28,7 @@ def run(vw, vh):
         pg.goto(U); pg.wait_for_timeout(1500)
         pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(600)
         pg.evaluate("()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(900)
-        pg.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(1500)
+        pg.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(1500)
         T = '[%d] ' % vw
         # Osservatorio: scheda Terra-828 senza parole spezzate
         pg.evaluate("()=>document.querySelector('#atlas2 [data-portal=mv]').click()"); pg.wait_for_timeout(1800)

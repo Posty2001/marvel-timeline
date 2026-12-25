@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     xp0 = lambda: sum((e.get('xp') or 0) for k, e in (ls(p, P + 'missioni-v2') or {}).get('ric', {}).items() if e.get('src') == 'v2' and not k.startswith(('evo-', 'camp-', 'cap-', 'arc-', 'stg-')))   # solo consultazioni rinnovabili (R1–R4/Ordini): Campagne/Evolution/Archivio/Stagioni hanno suite proprie
     x0 = xp0(); idd = D['elig'][0]
     p.evaluate("()=>document.getElementById('appTabAtlante').click()"); p.wait_for_timeout(800)
-    p.evaluate("()=>document.getElementById('a2Entry').click()"); p.wait_for_timeout(800); p.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); p.wait_for_function("window.tvaA3Ctx&&window.tvaA3Ctx().api", timeout=30000)
+    p.evaluate("()=>document.getElementById('a2Entry').click()"); p.wait_for_timeout(800); p.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); p.wait_for_function("window.tvaA3Ctx&&window.tvaA3Ctx().api", timeout=30000)
     p.evaluate("(id)=>{var C=window.tvaA3Ctx();C.api.nav('a3',{a3:{v:'dos',id:id}})}", idd); p.wait_for_timeout(4500)
     chk('8 dossier riaperto da meno di 10 s: nessun credito', xp0() == x0, xp0() - x0)
     p.wait_for_timeout(7500)

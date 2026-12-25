@@ -25,7 +25,7 @@ with sync_playwright() as p:
     pg.goto('http://127.0.0.1:%d/index.html' % port); pg.wait_for_timeout(1200)
     pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(300)
     pg.evaluate("()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(600)
-    pg.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(1200)
+    pg.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(1200)
     pg.evaluate("()=>tvaA3.open('id-iron-man')"); pg.wait_for_timeout(1200)
     pg.evaluate("()=>document.querySelector('#atlas2 .a3-ritbtn').click()"); pg.wait_for_timeout(900)
     pg.evaluate("()=>[...document.querySelectorAll('.a3r .a3r-b')].find(b=>/scena TMDB/.test(b.textContent)).click()"); pg.wait_for_timeout(1500)

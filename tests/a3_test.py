@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(900)
     ok('Home classica invariata (preferenza assente) + banner A3', pg.evaluate("()=>!!document.querySelector('#atlas2 .hm-hero')") and pg.evaluate("()=>!!document.querySelector('#atlas2 .a3-ban')"))
     ok('ancora nessun dato A3 scaricato', not any('atlante2/data' in r for r in reqs))
-    pg.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(1500)
+    pg.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(1500)
     s = a3(pg)
     ok('banner -> Home Atlante 2.0', s['screen'] == 'a3' and s['a3']['v'] == 'home', s)
     ok('Home: hero + categorie + hub', pg.evaluate("()=>!!document.querySelector('#atlas2 .a3-hero') && document.querySelectorAll('#atlas2 .a3-cat').length>=8 && document.querySelectorAll('#atlas2 .a3-hc').length==3"))

@@ -27,7 +27,7 @@ with sync_playwright() as p:
         pg.goto(U); pg.wait_for_timeout(1500)
         pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(500)
         pg.evaluate("()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(800)
-        pg.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(1800)
+        pg.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(1800)
         sigs = {}
         for i in ['id-mystica'] + picks:
             pg.evaluate("(i)=>tvaAtlas2.ext.api.nav('a3',{a3:{v:'dos',id:i}})", i); pg.wait_for_timeout(900)

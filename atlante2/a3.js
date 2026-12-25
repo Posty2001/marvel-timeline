@@ -307,6 +307,8 @@
       var hw = h('div', 'a3-hubs'); hubs.forEach(function (v) { var c = btn('a3-hc rev t-h', null, function () { openId(v.i); }); c.appendChild(h('span', 'kick', 'Hub')); c.appendChild(h('b', '', v.n)); c.appendChild(h('span', 'soft', v.a + ' voci collegate')); hw.appendChild(c); }); sh.appendChild(hw); body.appendChild(sh);
     }
     var cl = btn('btn ghost a3-classic', 'Atlante classico', function () { W.__a3Classic = true; A.openHome(); }); body.appendChild(cl);
+    body.appendChild(btn('a3-ritlink', 'Archivi tematici: Poteri, Reliquiario, Attori, Eventi', function () { api.nav('catalogo'); }));
+    body.appendChild(btn('a3-ritlink', 'Cronologie: esplora nel tempo, universi paralleli', function () { api.nav('cronologie'); }));
     body.appendChild(btn('a3-ritlink', 'Ritratti privati: scene, importazione, esportazione', function () { api.nav('a3', { a3: { v: 'rit' } }); }));
     body.appendChild(h('p', 'a3-note', 'L’Atlante classico resta disponibile e invariato. I ritratti compariranno solo quando disponibili e utilizzabili; fino ad allora ogni voce mostra un emblema. Fonti: dati dell’Atlante e fonti secondarie dichiarate nella scheda.'));
     reveal(body); parallax(bg);
@@ -528,6 +530,7 @@
     var t = h('div', 't'); t.appendChild(h('span', 'kick', SING[v.t] || '')); t.appendChild(h('h1', '', v.n));
     var bds = h('div', 'a3-bds'); if (v.s) bds.appendChild(h('span', 'a3-bd warn', badge(v))); if (v.u) { bds.appendChild(h('span', 'a3-bd', uniNome(v.u))); var c = uniCont(v.u); if (c) bds.appendChild(h('span', 'a3-bd', c)); } t.appendChild(bds);
     var rb = btn('a3-ritbtn', null, function () { withRit(function (r) { r.openEditor(v.i, v.n, function (i) { return BY[i] && BY[i].n; }); }); }, { 'aria-label': 'Ritratto privato di ' + v.n, title: 'Ritratto privato' }); rb.appendChild(svg(IC.edit)); hd.appendChild(rb); if (v.t === 'p' || v.t === 'o') { var nxb = btn('a3-ritbtn a4-nxb', 'TVA Nexus', function () { api.nav('a3', { a3: { v: 'nx', c: v.i } }); }, { 'aria-label': 'Apri ' + v.n + ' in TVA Nexus' }); hd.appendChild(nxb); } hd.appendChild(t); root.appendChild(hd); parallax(em);
+    if (v.t === 'U' && A && A.openUni) { var tb = btn('btn ghost a3-titoli', 'Titoli e progresso di visione', function () { A.openUni(v.i, false); }); tb.style.margin = '8px 0'; root.appendChild(tb); }
     var acts = h('div', 'a5-slot'); root.appendChild(acts); withA5(function (m) { if (!root.isConnected || ST.a3 !== s) return; acts.appendChild(m.acts(s.id)); tr5 = m.track(s.id, s); });
     var holder = h('div', 'a3-load', 'Caricamento del dossier…'); root.appendChild(holder);
     dossier(s.id, function (d) {

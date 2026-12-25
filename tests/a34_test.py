@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.goto('http://127.0.0.1:%d/index.html' % port); pg.wait_for_timeout(1200)
     J(pg, "()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(300)
     J(pg, "()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(600)
-    J(pg, "()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(1200)
+    J(pg, "()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(1200)
     J(pg, "()=>tvaA3.open('id-iron-man')"); pg.wait_for_timeout(1200); J(pg, "()=>document.querySelector('#atlas2 .a3-ritbtn').click()"); pg.wait_for_timeout(900); J(pg, "()=>document.querySelector('.a3r .a3r-x').click()")
     for r in (rec('id-peter-parker-mcu', '/aaaaaaaa1.jpg', 1), rec('id-peter-parker-raimi', '/aaaaaaaa2.jpg', 4), rec('id-iron-man', '/aaaaaaaa3.jpg', 2), rec('id-thor', '/aaaaaaaa4.jpg'), rec('id-loki', None, None, True)):
         J(pg, "async(r)=>{await tvaRit.put(r)}".replace('(r)=>', '()=>').replace('tvaRit.put(r)', 'tvaRit.put(' + json.dumps(r) + ')'))
@@ -39,7 +39,7 @@ with sync_playwright() as p:
     br2 = ctx.new_page()
     br2.goto('http://127.0.0.1:%d/index.html' % port); br2.wait_for_timeout(1200)
     br2.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); br2.wait_for_timeout(300)
-    br2.evaluate("()=>document.getElementById('a2Entry').click()"); br2.wait_for_timeout(600); br2.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); br2.wait_for_timeout(1200)
+    br2.evaluate("()=>document.getElementById('a2Entry').click()"); br2.wait_for_timeout(600); br2.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); br2.wait_for_timeout(1200)
     br2.evaluate("()=>[...document.querySelectorAll('#atlas2 .btn')].find(b=>/Esplora il catalogo/.test(b.textContent)).click()"); br2.wait_for_timeout(1200)
     # nel nuovo contesto pagina l'IndexedDB è la stessa origine: i 4 ritratti con scena + 1 locale sono presenti
     c = br2.evaluate("()=>document.querySelector('#atlas2 .a3-count').textContent")

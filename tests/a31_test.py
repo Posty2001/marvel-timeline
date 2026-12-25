@@ -35,7 +35,7 @@ with sync_playwright() as p:
     pg.goto(U); pg.wait_for_timeout(1500)
     pg.evaluate("()=>{journeyStarted.checked=true; journeyStarted.dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(500)
     pg.evaluate("()=>document.getElementById('a2Entry').click()"); pg.wait_for_timeout(800)
-    pg.evaluate("()=>document.querySelector('#atlas2 .a3-ban').click()"); pg.wait_for_timeout(1500)
+    pg.evaluate("()=>(document.querySelector('#atlas2 .a3-ban')||{click:function(){}}).click()"); pg.wait_for_timeout(1500)
     ls0 = pg.evaluate("()=>JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))")
     prof0 = pg.evaluate("()=>typeof syncGetFullProfile==='function'?JSON.stringify(syncGetFullProfile()):null")
     # ---- manager
