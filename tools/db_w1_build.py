@@ -367,11 +367,8 @@ IT = {'alive': 'In vita', 'deceased': 'Deceduto', 'dead': 'Deceduto', 'unknown':
       'shield': 'Scudo', 'sword': 'Spada', 'armor': 'Armatura', 'armour': 'Armatura', 'hammer': 'Martello', 'bow': 'Arco', 'suit': 'Costume', 'magic': 'Magia'}
 def it(v): return IT.get(v.lower().strip(), v)
 
-def costruisci_runtime():
-    canon, arr = [], []
-    for f in sorted((E/'canon').glob('w*_*.jsonl')):
-        rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
-        (arr if 'arricchimenti' in f.name else canon).extend(rows)
+def dedup_canon(canon):
+    """Unisce i record canonici con lo STESSO ID (stesso criterio per runtime, dossier e archivio Miss Minutes): livello piu' alto, poi piu' fatti; alias, interpreti, fatti e fonti si uniscono; l'universo dichiarato non si perde mai."""
     # deduplica per ID: la stessa entita' puo' ricorrere in piu' ondate (stesso QID/ID): si tiene un solo record (livello piu' alto, poi piu' fatti) e si uniscono alias, interpreti, fatti e fonti
     dd = {}
     for c in canon:
@@ -379,6 +376,7 @@ def costruisci_runtime():
         if not a: dd[c['id']] = c; continue
         base, altro = (c, a) if (c.get('livello') == 'B' and a.get('livello') != 'B') or (c.get('livello') == a.get('livello') and len(c.get('fatti', {})) > len(a.get('fatti', {}))) else (a, c)
         base = dict(base)
+        if not base.get('universo') and altro.get('universo'): base['universo'] = altro['universo']   # AT1.1: un record senza universo non deve cancellare quello dichiarato dall'altro
         for k in ('alias', 'interpreti'): base[k] = sorted(set(base.get(k, [])) | set(altro.get(k, [])))
         ft = {k: (list(v) if isinstance(v, list) else v) for k, v in base.get('fatti', {}).items()}
         for k, v in altro.get('fatti', {}).items():
@@ -387,16 +385,27 @@ def costruisci_runtime():
         if ft: base['fatti'] = ft
         base['fonti'] = base.get('fonti', []) + [f for f in altro.get('fonti', []) if f not in base.get('fonti', [])]
         dd[c['id']] = base
-    canon = list(dd.values())
+    return list(dd.values())
+
+def costruisci_runtime():
+    canon, arr = [], []
+    for f in sorted((E/'canon').glob('w*_*.jsonl')):
+        rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
+        (arr if 'arricchimenti' in f.name else canon).extend(rows)
+    canon = dedup_canon(canon)
     import shutil
     if OUTRT.exists(): shutil.rmtree(OUTRT)
     (OUTRT/'n').mkdir(parents=True); (OUTRT/'t').mkdir()
+    rev = {}   # AT1.1: elenco inverso delle varianti (genitore -> varianti di continuita'), per il blocco «Versioni in altre continuita'» del dossier
+    for c in canon:
+        if c.get('variante_di'): rev.setdefault(c['variante_di'], []).append(c['id'])
     recs = []
     for c in sorted(canon, key=lambda x: x['id']):
         recs.append({'i': c['id'], 'n': c['nome'], 'it': c.get('nome_it'), 't': c['tipo'], 'al': c.get('alias', []), 'd': (c.get('descrizione', {}).get('it') or c.get('descrizione', {}).get('en')),
                      'u': c.get('universo'), 'ip': c.get('interpreti', []), 'wd': c['ids_esterni'].get('wikidata'), 'cv': next((x['url'] for x in c['fonti'] if x['fonte'] == 'Comic Vine'), None), 'wp': c.get('wikipedia', {}).get('en'), 'lv': LIV8.get(c['id'], c['livello']), 'sv': ('d' if c.get('stato_verifica') == 'documentata-fonte-singola' else None), 'cg': c.get('categorie') or None, 'vd': c.get('variante_di'), 'cn': c.get('continuita_nota') if c.get('stato_verifica') == 'documentata-fonte-singola' else None,
                      'f': {k: ([it(x) for x in v] if isinstance(v, list) else it(v)) for k, v in c.get('fatti', {}).items() if k not in ('interpreti_fonte', 'parenti', 'alias_fonte', 'creatori_fonte', 'relazioni_fonte')} or None,
                      'ff': {k: len(set(v)) for k, v in c.get('fatti_fonti', {}).items()} or None, 'xs': [[x['fonte'].split(' (')[0], x['url']] for x in c['fonti'] if x.get('licenza') == 'CC BY-SA 3.0']})
+        if c['id'] in rev: recs[-1]['va'] = sorted(rev[c['id']])
     for a in arr:  # alias/interpreti di voci GIA' esistenti: servono solo alla ricerca (aprono la scheda esistente)
         recs.append({'i': a['id'], 'x': a['id'], 'n': a['id'], 't': 'x', 'al': a['alias_nuovi'] + a['interpreti'], 'wd': a['wikidata']})
     dz = json.load(open(E/'dossier_it.json')) if (E/'dossier_it.json').exists() else {}
@@ -424,12 +433,28 @@ def costruisci_runtime():
             for x in sorted(l): dl.append(x - prev); prev = x
             d[t] = dl
         (OUTRT/'t'/f'{s}.json').write_text(json.dumps(d, separators=(',', ':')))
+    # AT1.1: omonimi nella STESSA continuita' (stesso nome, ID Wikidata diversi): mai fusi; il nome mostrato riceve un descrittore ricavato SOLO da fonti presenti
+    # (titolo dell'articolo Wikipedia tra parentesi, oppure un alias privo di token in comune col nome). Senza descrittore verificabile resta il nome originale (da disambiguare con fonti aggiuntive).
+    GEN = {'marvel comics', 'comics', 'comic', 'comic book', 'character', 'marvel', 'story', 'comics character', 'marvel character', 'fictional character'}
+    gru = {}
+    for r in recs:
+        if r['t'] in ('identita', 'variante') and r.get('u'): gru.setdefault((norm(r['n']), r['u']), []).append(r)
+    for chiave, mem in gru.items():
+        if len({m.get('wd') or m['i'] for m in mem}) < 2: continue
+        for r in mem:
+            m_ = re.search(r'\(([^)]+)\)\s*$', r.get('wp') or ''); ds = None
+            if m_ and norm(m_.group(1)) not in GEN and not set(norm(m_.group(1)).split()) <= set(norm(r['n']).split()): ds = m_.group(1).strip()
+            if not ds:
+                altri = {norm(a) for o in mem if o is not r for a in o.get('al', [])} | {norm(o['n']) for o in mem}
+                for a in r.get('al', []):
+                    if norm(a) not in altri and not (set(norm(a).split()) & set(norm(r['n']).split())): ds = a; break
+            if ds: r['ds'] = ds
     LET = {'variante': 'p', 'identita': 'p', 'entita-cosmica': 'p', 'organizzazione': 'o', 'artefatto': 'a', 'luogo': 'l', 'pianeta': 'P', 'evento': 'e', 'battaglia': 'e', 'universo': 'U', 'attore': 't', 'opera': 'O', 'creatore': 'C', 'specie': 'S', 'civilta': 'S'}
     stub = {'v': 1, 'r': [], 'x': {}, 'uni': {}}
     for o, r in enumerate(recs):
         if r['t'] == 'x': stub['x'][r['x']] = ' '.join(dict.fromkeys(norm(a) for a in r['al'] if a))[:160]; continue
         q = ' '.join(dict.fromkeys(w for w in norm(' '.join([r.get('it') or ''] + r['al'][:6] + r.get('ip', [])[:3])).split() if w))[:140]
-        stub['r'].append([r['i'], r['n'], LET.get(r['t'], 'p'), r.get('u') or '', r['lv'], o, q, r.get('sv') or ''])
+        stub['r'].append([r['i'], (re.sub(r'\s*\(Earth-\d+\)\s*$', '', r['n']) + ' (' + r['ds'] + ')') if r.get('ds') else r['n'], LET.get(r['t'], 'p'), r.get('u') or '', r['lv'], o, q, r.get('sv') or ''])
         if r['t'] == 'universo': stub['uni'][r['i']] = {'n': r['n'], 'c': 'Universo documentato da fonte singola' if r.get('sv') else 'Luogo narrativo'}
     (OUTRT/'stub.json').write_text(json.dumps(stub, ensure_ascii=False, separators=(',', ':')))
     (OUTRT/'pre.json').write_text(json.dumps({p: sorted(l)[:300] for p, l in pre.items()}, separators=(',', ':')))

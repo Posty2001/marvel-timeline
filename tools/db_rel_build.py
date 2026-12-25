@@ -211,6 +211,9 @@ def runtime(g):
     rows = [[x['da'], x['a'], tipi.index(x['tipo']), 'c' if x['classe'] == 'controparte' else 'n', V[x['verifica']], x['qualifica'] or '', 0] for x in g['relazioni']]
     return {'v': 1, 'tipi': tipi, 'r': rows}
 def main():
+    if '--da-registro' in sys.argv:   # senza la raccolta grezza (branch db-raw): rigenera SOLO rel.json dal registro committato relazioni_db.json (le relazioni non cambiano)
+        g = json.load(open(E / 'relazioni_db.json')); (R / 'atlante2/data/db').mkdir(parents=True, exist_ok=True)
+        (R / 'atlante2/data/db/rel.json').write_text(json.dumps(runtime(g), ensure_ascii=False, separators=(',', ':')) + '\n'); print('rel.json rigenerato dal registro (%d relazioni)' % len(g['relazioni'])); return
     raw = json.load(open(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else str(R / 'data/atlante/espansione/raw/rel_wikidata.json'))); g = costruisci(raw)
     vf = R / 'data/atlante/espansione/raw/relverify2.json'
     if vf.exists(): g['conteggi']['confermate_wikipedia'] = applica_verifica(g, json.load(open(vf))['esiti']); g['conteggi']['verificate'] = sum(1 for x in g['relazioni'] if x['verifica'] == 'verificata')

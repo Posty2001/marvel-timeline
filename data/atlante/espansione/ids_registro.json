@@ -1,7 +1,7 @@
 {
  "conteggi": {
-  "attivi": 7100,
-  "totale": 7116
+  "attivi": 7168,
+  "totale": 7184
  },
  "ids": {
   "art-absorbatron": {
@@ -71375,6 +71375,126 @@
    "stato": "attivo",
    "tipo": "U"
   },
+  "var-ajax-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q4699585"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-alphonso-mackenzie-mcu": {
+   "ids_esterni": {
+    "wikidata": "Q16386826"
+   },
+   "ondata": "W0",
+   "origine": "W1",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-azazel-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2642022"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-beautiful-dreamer-the-gifted-verse": {
+   "ids_esterni": {
+    "wikidata": "Q722277"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-bedlam-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2893582"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-ben-urich-daredevil-elektra-verse": {
+   "ids_esterni": {
+    "wikidata": "Q1150975"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-betsy-braddock-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q973050"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-black-tom-cassidy-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2236431"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-blackheart-ghost-rider-verse": {
+   "ids_esterni": {
+    "wikidata": "Q1839684"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-blink-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2624390"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-blink-the-gifted-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2624390"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-bob-agent-of-hydra-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q3545619"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
   "var-brock-rumlow-earth-12041": {
    "ids_esterni": {
     "marveldb": "Brock Rumlow (Earth-12041)"
@@ -71495,6 +71615,26 @@
    "stato": "attivo",
    "tipo": "variante"
   },
+  "var-burglar-raimi-verse": {
+   "ids_esterni": {
+    "wikidata": "Q606569"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-caliban-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2624756"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
   "var-cameron-hodge-earth-161": {
    "ids_esterni": {
     "marveldb": "Cameron Hodge (Earth-161)"
@@ -71555,12 +71695,104 @@
    "stato": "attivo",
    "tipo": "variante"
   },
+  "var-cannonball-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q1194236"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-chemistro-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q2962576"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-christine-palmer-rami-di-what-if": {
+   "ids_esterni": {
+    "mcuwiki": "Christine Palmer",
+    "wikidata": "Q26224467"
+   },
+   "ondata": "W0",
+   "origine": "W4b",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-copycat-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2916404"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-daimon-hellstrom-mcu": {
+   "ids_esterni": {
+    "wikidata": "Q3012120"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
   "var-death-earth-2149": {
    "ids_esterni": {
     "marveldb": "Death (Earth-2149)"
    },
    "ondata": "W0",
    "origine": "W9",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-demon-bear-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q5256192"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-destroyer-mcu": {
+   "ids_esterni": {
+    "mcuwiki": "Destroyer",
+    "wikidata": "Q2473486"
+   },
+   "ondata": "W0",
+   "origine": "W1",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-diamondback-mcu": {
+   "ids_esterni": {
+    "wikidata": "Q43073416"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-donald-pierce-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2741605"
+   },
+   "ondata": "W0",
+   "origine": "W2",
    "rif": "canon",
    "stato": "attivo",
    "tipo": "variante"
@@ -71885,6 +72117,26 @@
    "stato": "attivo",
    "tipo": "variante"
   },
+  "var-emma-frost-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q1995969"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-enchantress-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q587036"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
   "var-fandral-earth-12041": {
    "ids_esterni": {
     "marveldb": "Fandral (Earth-12041)"
@@ -72051,6 +72303,16 @@
    },
    "ondata": "W0",
    "origine": "W9",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-hammerhead-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q2719607"
+   },
+   "ondata": "W0",
+   "origine": "W4",
    "rif": "canon",
    "stato": "attivo",
    "tipo": "variante"
@@ -72295,6 +72557,47 @@
    "stato": "attivo",
    "tipo": "variante"
   },
+  "var-hope-summers-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2398372"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-howard-the-duck-q2708105-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "mcuwiki": "Howard the Duck",
+    "wikidata": "Q2708105"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-iceman-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q838088"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-jack-murdock-daredevil-elektra-verse": {
+   "ids_esterni": {
+    "wikidata": "Q21188801"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
   "var-janet-van-dyne-earth-12041": {
    "ids_esterni": {
     "marveldb": "Janet Van Dyne (Earth-12041)"
@@ -72485,6 +72788,77 @@
    "stato": "attivo",
    "tipo": "variante"
   },
+  "var-jubilee-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q59665"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-juggernaut-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q841372"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-juggernaut-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q841372"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-kestrel-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2400241"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-kraglin-rami-di-what-if": {
+   "ids_esterni": {
+    "wikidata": "Q29842885"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-lady-deathstrike-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2448071"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-lance-hunter-mcu": {
+   "ids_esterni": {
+    "mcuwiki": "Lance Hunter",
+    "wikidata": "Q6483429"
+   },
+   "ondata": "W0",
+   "origine": "W1",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
   "var-leonard-samson-earth-12041": {
    "ids_esterni": {
     "marveldb": "Leonard Samson (Earth-12041)"
@@ -72601,6 +72975,26 @@
    },
    "ondata": "W0",
    "origine": "W9",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-maggie-murdock-daredevil-elektra-verse": {
+   "ids_esterni": {
+    "wikidata": "Q23306601"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-mephisto-ghost-rider-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2418665"
+   },
+   "ondata": "W0",
+   "origine": "W2",
    "rif": "canon",
    "stato": "attivo",
    "tipo": "variante"
@@ -72725,6 +73119,126 @@
    "stato": "attivo",
    "tipo": "variante"
   },
+  "var-microchip-mcu": {
+   "ids_esterni": {
+    "wikidata": "Q978786"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-mister-sinister-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q302534"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-mockingbird-mcu": {
+   "ids_esterni": {
+    "wikidata": "Q73544"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-morgan-le-fay-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q645718"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-new-warriors-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q2731643"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-nico-minoru-mcu": {
+   "ids_esterni": {
+    "wikidata": "Q9049926"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-nuke-mcu": {
+   "ids_esterni": {
+    "wikidata": "Q944173"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-orka-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q3356429"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-phyla-vell-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q1235121"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-polaris-the-gifted-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2071256"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-red-lotus-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q3837487"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-robert-kelly-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q662139"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
   "var-ronan-earth-12041": {
    "ids_esterni": {
     "marveldb": "Ronan (Earth-12041)"
@@ -72841,6 +73355,136 @@
    },
    "ondata": "W0",
    "origine": "W9",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-rusty-collins-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q3453575"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-sage-the-gifted-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2258275"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-satana-mcu": {
+   "ids_esterni": {
+    "wikidata": "Q3473863"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-sauron-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q2915564"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-shatterstar-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2275950"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-shingen-yashida-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q7497450"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-spider-punk-marvel-animation-universe-2006-2017": {
+   "ids_esterni": {
+    "wikidata": "Q63975143"
+   },
+   "ondata": "W0",
+   "origine": "W4",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-spyke-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2679732"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-storm-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q632212"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-sunspot-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q601199"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-thunderbird-the-gifted-verse": {
+   "ids_esterni": {
+    "wikidata": "Q546340"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-toad-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q2377661"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-vanisher-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q1168830"
+   },
+   "ondata": "W0",
+   "origine": "W2",
    "rif": "canon",
    "stato": "attivo",
    "tipo": "variante"
@@ -72965,6 +73609,36 @@
    "stato": "attivo",
    "tipo": "variante"
   },
+  "var-ward-meachum-mcu": {
+   "ids_esterni": {
+    "wikidata": "Q28403782"
+   },
+   "ondata": "W0",
+   "origine": "W3",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-weasel-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q1403772"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
+  "var-wolfsbane-fox-verse": {
+   "ids_esterni": {
+    "wikidata": "Q996154"
+   },
+   "ondata": "W0",
+   "origine": "W2",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
+  },
   "var-zabu-earth-12041": {
    "ids_esterni": {
     "marveldb": "Zabu (Earth-12041)"
@@ -73084,9 +73758,20 @@
    "rif": "canon",
    "stato": "attivo",
    "tipo": "variante"
+  },
+  "var-zeke-stane-mcu": {
+   "ids_esterni": {
+    "mcuwiki": "Ezekiel Stane",
+    "wikidata": "Q2790757"
+   },
+   "ondata": "W0",
+   "origine": "W1",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "variante"
   }
  },
- "ids_sha256": "2c721204813819061a993a8a380e86b23b2c969bc9d6622194be9371cd7258d3",
+ "ids_sha256": "f04fe9f70205534a86be2013c532768dbc162a00199a1658f175418e2d188170",
  "politica": "append-only; ID mai riusati; rimozioni solo come lapide con redirect",
  "versione": 1
 }

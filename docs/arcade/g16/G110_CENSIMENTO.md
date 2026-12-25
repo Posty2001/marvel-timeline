@@ -6,14 +6,14 @@ Generato da `tools/g110_censimento.py` (solo metadati, deterministico). Immagini
 
 | Classe | N | Significato |
 |---|---|---|
-| esatta-616 | 101 | identità unica nella stessa continuità (Terra-616): il ponte di sola lettura può mostrare il ritratto privato già presente nell'Atlante |
+| esatta-616 | 110 | identità unica nella stessa continuità (Terra-616): il ponte di sola lettura può mostrare il ritratto privato già presente nell'Atlante |
 | ambigua-616 | 2 | più identità plausibili (es. Vision: id duplicati): nessun abbinamento automatico |
 | continuita-non-dichiarata | 0 | nel registro esiste un'identità con quel nome ma SENZA continuità dichiarata: non si presume Terra-616 |
-| continuita-in-conflitto | 9 | lo stesso id compare con continuità diverse (es. Juggernaut, Enchantress, Mephisto): da risolvere nel registro prima di usarlo |
+| continuita-in-conflitto | 0 | lo stesso id compare con continuità diverse (es. Juggernaut, Enchantress, Mephisto): da risolvere nel registro prima di usarlo |
 | solo-altra-continuita | 6 | esiste solo la versione MCU/animata/altra: **mai** assegnata in automatico |
 | nessuna-identita | 2 | nessuna scheda (es. Rune King Thor, Richard Rider) |
 
-Ponte Atlante: automatico = 86 · con conferma esplicita dell'utente = 8 · nessuno = 26. Varianti/trasformazioni con ritratto proprio obbligatorio: 9.
+Ponte Atlante: automatico = 86 · con conferma esplicita dell'utente = 17 · nessuno = 17. Varianti/trasformazioni con ritratto proprio obbligatorio: 9.
 
 Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per le identità abbinate: 55 — sono scene/foto di interpreti di altre continuità, quindi NON utilizzabili come ritratti Terra-616.
 
@@ -41,7 +41,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | iron-fist | Iron Fist | id-iron-fist-earth-616 | esatta-616 | no | auto | MANCANTE |
 | daredevil | Daredevil | id-daredevil-earth-616 | esatta-616 | no | auto | MANCANTE |
 | ms-marvel-kamala-khan | Ms. Marvel (Kamala Khan) | id-kamala-khan-earth-616 | esatta-616 | no | conferma | MANCANTE |
-| quicksilver | Quicksilver | — | continuita-in-conflitto | no | no | MANCANTE |
+| quicksilver | Quicksilver | id-quicksilver | esatta-616 | no | conferma | MANCANTE |
 | hercules | Hercules | id-hercules | esatta-616 | no | auto | MANCANTE |
 | rune-king-thor | Rune King Thor | — | nessuna-identita | sì | no | MANCANTE |
 | winter-soldier | Winter Soldier | id-bucky-barnes-earth-616 | esatta-616 | sì | no | MANCANTE |
@@ -54,7 +54,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | wolverine | Wolverine | id-wolverine-earth-616 | esatta-616 | no | auto | MANCANTE |
 | jean-grey | Jean Grey | id-jean-grey-earth-616 | esatta-616 | no | auto | MANCANTE |
 | cyclops | Cyclops | id-cyclops-earth-616 | esatta-616 | no | auto | MANCANTE |
-| storm | Storm | — | continuita-in-conflitto | no | no | MANCANTE |
+| storm | Storm | id-storm | esatta-616 | no | conferma | MANCANTE |
 | magneto | Magneto | id-magneto-earth-616 | esatta-616 | no | auto | MANCANTE |
 | professor-x | Professor X | id-professor-x-earth-616 | esatta-616 | no | auto | MANCANTE |
 | rogue | Rogue | id-rogue-earth-616 | esatta-616 | no | auto | MANCANTE |
@@ -68,18 +68,18 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | apocalypse | Apocalypse | id-apocalypse-earth-616 | esatta-616 | no | auto | MANCANTE |
 | phoenix | Phoenix | id-jean-grey-earth-616 | ambigua-616 | sì | no | MANCANTE |
 | beast | Beast | id-beast-earth-616 | esatta-616 | no | auto | MANCANTE |
-| iceman | Iceman | — | continuita-in-conflitto | no | no | MANCANTE |
+| iceman | Iceman | id-iceman | esatta-616 | no | conferma | MANCANTE |
 | archangel | Archangel | id-warren-worthington-iii | esatta-616 | sì | no | MANCANTE |
-| emma-frost | Emma Frost | — | continuita-in-conflitto | no | no | MANCANTE |
-| jubilee | Jubilee | — | continuita-in-conflitto | no | no | MANCANTE |
+| emma-frost | Emma Frost | id-emma-frost | esatta-616 | no | conferma | MANCANTE |
+| jubilee | Jubilee | id-jubilee | esatta-616 | no | conferma | MANCANTE |
 | bishop | Bishop | id-bishop-earth-616 | esatta-616 | no | auto | MANCANTE |
 | havok | Havok | id-havok | esatta-616 | no | auto | MANCANTE |
 | sabretooth | Sabretooth | id-sabretooth-earth-616 | esatta-616 | no | auto | MANCANTE |
-| juggernaut | Juggernaut | — | continuita-in-conflitto | no | no | MANCANTE |
+| juggernaut | Juggernaut | id-juggernaut | esatta-616 | no | conferma | MANCANTE |
 | magik | Magik | id-magik-earth-616 | esatta-616 | no | auto | MANCANTE |
 | x-23 | X-23 | id-x-23-earth-616 | esatta-616 | no | auto | MANCANTE |
 | domino | Domino | id-domino-earth-616 | esatta-616 | no | auto | MANCANTE |
-| cannonball | Cannonball | — | continuita-in-conflitto | no | no | MANCANTE |
+| cannonball | Cannonball | id-cannonball | esatta-616 | no | conferma | MANCANTE |
 | legion | Legion | id-legion | esatta-616 | no | auto | MANCANTE |
 | spider-man-peter-parker | Spider-Man (Peter Parker) | id-spider-man-earth-616 | esatta-616 | no | conferma | MANCANTE |
 | spider-man-miles-morales | Spider-Man (Miles Morales) | — | solo-altra-continuita | no | no | MANCANTE |
@@ -133,8 +133,8 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | doctor-voodoo | Doctor Voodoo | id-brother-voodoo | esatta-616 | no | conferma | MANCANTE |
 | dormammu | Dormammu | id-dormammu-q2066394 | esatta-616 | no | auto | MANCANTE |
 | baron-mordo | Baron Mordo | id-baron-mordo-earth-616 | esatta-616 | no | auto | MANCANTE |
-| mephisto | Mephisto | — | continuita-in-conflitto | no | no | MANCANTE |
-| enchantress | Enchantress | — | continuita-in-conflitto | no | no | MANCANTE |
+| mephisto | Mephisto | cos-mephisto | esatta-616 | no | conferma | MANCANTE |
+| enchantress | Enchantress | id-enchantress | esatta-616 | no | conferma | MANCANTE |
 | kang-the-conqueror | Kang the Conqueror | id-kang-the-conqueror-earth-616 | esatta-616 | no | auto | MANCANTE |
 | red-skull | Red Skull | id-red-skull-earth-616 | esatta-616 | no | auto | MANCANTE |
 | surtur | Surtur | id-surtur | esatta-616 | no | auto | MANCANTE |

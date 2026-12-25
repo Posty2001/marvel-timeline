@@ -83,8 +83,8 @@
   var DBD = {}, NK = null;
   /* omonimi nella stessa continuità: voci DISTINTE (ID/QID diversi), mai unificate; il dossier le segnala per non confonderle */
   function omonimi(v) {
-    if (!NK) { NK = {}; IDX.voci.forEach(function (x) { if (x.t === 'p' && x.u) { var k = x.u + '|' + norm(x.n); (NK[k] = NK[k] || []).push(x.i); } }); }
-    var l = v.t === 'p' && v.u ? (NK[v.u + '|' + norm(v.n)] || []) : []; return l.filter(function (i) { return i !== v.i; });
+    if (!NK) { NK = {}; IDX.voci.forEach(function (x) { if (x.t === 'p' && x.u) { var k = x.u + '|' + norm(x.n.replace(/\s*\([^)]*\)\s*$/, '')); (NK[k] = NK[k] || []).push(x.i); } }); }
+    var l = v.t === 'p' && v.u ? (NK[v.u + '|' + norm(v.n.replace(/\s*\([^)]*\)\s*$/, ''))] || []) : []; return l.filter(function (i) { return i !== v.i; });
   }
   function dossier(id, cb0) {
     var v = BY[id]; if (!v) return cb0(null);
@@ -402,11 +402,12 @@
     function txt(v) { return Array.isArray(v) ? v.join(', ') : String(v); }
     if (r.it && r.it !== r.n) row('identita', 'In italiano', r.it);
     if (r.d) row('identita', 'In breve', r.d.charAt(0).toUpperCase() + r.d.slice(1) + '.');
-    row('identita', 'Alias e denominazioni', r.al && r.al.length ? r.al.join(', ') : ''); row('identita', 'Interpreti', r.ip && r.ip.length ? r.ip.join(', ') : '');
+    row('identita', 'Alias e denominazioni', r.al && r.al.length ? r.al.join(', ') : ''); row('identita', /^uni-earth-\d+$/.test(r.u || '') ? 'Interpretato in altre produzioni da' : 'Interpreti', r.ip && r.ip.length ? r.ip.join(', ') : '');   /* AT1.1: la continuità dei fumetti (Terra-NNN) non ha interpreti propri */
     if (r.u && BY[r.u]) row('identita', 'Continuità', [[r.u, null, BY[r.u].n]]);
     if (r.cg && r.cg.length > 1) row('identita', 'Categorie', r.cg.map(function (x) { return CATN[x] || x; }).join(', '));
     DBFLD.forEach(function (e) { var v = F[e[0]]; if (v == null || (v.length === 0)) return; row(e[2], e[1], txt(v) + (FF[e[0]] >= 2 ? ' · confermato da due fonti' : FF[e[0]] === 1 ? ' · una fonte' : '')); });
     if (r.vd && BY[r.vd]) d.var = [{ ruolo: 'rel', tipo: 'variante_di', id: r.vd }];
+    if (r.va && r.va.length) { var vm = r.va.filter(function (i) { return BY[i]; }); if (vm.length) (d.var = d.var || []).push({ ruolo: 'versioni', membri: vm }); }   /* AT1.1: versioni dello stesso personaggio in altre continuità */
     (r.dz || []).forEach(function (x) { if (x && x[0] && x[1]) row('sintesi', x[0], x[1]); });
     if (d.sec.sintesi) d.sx.push(['sintesi', 'Sintesi del dossier']);
     var notes = [];
@@ -481,6 +482,7 @@
     d.var.forEach(function (x) {
       var b = h('div', 'a3-vb');
       if (x.ruolo === 'hub') { b.appendChild(h('h3', '', 'Hub di identità: ' + x.n)); b.appendChild(h('p', '', 'Questa identità appartiene a un hub che raccoglie le sue controparti. L’appartenenza all’hub non è una relazione narrativa.')); b.appendChild(btn('chip t-h', 'Apri l’hub', function () { openId(x.id); })); if (x.membri.length) { b.appendChild(h('p', '', 'Altre voci dell’hub')); b.appendChild(chipsFor(x.membri)); } }
+      else if (x.ruolo === 'versioni') { b.appendChild(h('h3', '', 'Versioni in altre continuità')); b.appendChild(h('p', '', 'Stesso personaggio in un’altra continuità: interpreti, serie e dati restano separati dalla scheda principale e non sono verificati in modo indipendente.')); b.appendChild(chipsFor(x.membri)); }
       else if (x.ruolo === 'omonimi') { b.appendChild(h('h3', '', 'Omonimi nella stessa continuità')); b.appendChild(h('p', '', 'Voci distinte con lo stesso nome: non sono la stessa persona e non sono state unificate.')); b.appendChild(chipsFor(x.membri)); }
       else if (x.ruolo === 'mantello') { b.appendChild(h('h3', '', 'Mantello: ' + x.n)); b.appendChild(h('p', '', 'Titolo portato da più identità distinte: non sono la stessa persona.')); b.appendChild(btn('chip t-m', 'Apri il mantello', function () { openId(x.id); })); if (x.membri.length) b.appendChild(chipsFor(x.membri)); }
       else if (x.ruolo === 'rel') { b.appendChild(h('h3', '', RELT[x.tipo] || x.tipo.replace(/_/g, ' '))); b.appendChild(chipsFor([x.id])); if (x.nota) b.appendChild(h('p', '', x.nota)); if (x.verifica) b.appendChild(h('p', '', 'Verifica: ' + x.verifica)); }

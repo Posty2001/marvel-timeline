@@ -22,11 +22,12 @@ def guardia():
 def main():
     if '--verifica' in sys.argv:
         run('python3', 'tools/db_ids.py', '--verifica'); guardia(); run('python3', 'tools/db_conteggi.py'); return
+    run('python3', 'tools/at11_correggi_canon.py', '--scrivi')   # AT1.1: separa le continuita' dello stesso ID (idempotente; riapplica la correzione se un'ondata rigenera i canon)
     if '--solo-derivati' not in sys.argv: run('python3', 'tools/db_ids.py', '--scrivi')
     guardia()
     run('python3', 'tools/db_dossier.py', '--scrivi', ok=(0, 1))   # BrokenPipe in stampa non e' un errore
     run('python3', 'tools/db_w1_build.py', '--solo-runtime')
-    run('python3', 'tools/db_rel_build.py', '--scrivi')
+    run('python3', 'tools/db_rel_build.py', '--scrivi' if (R / 'data/atlante/espansione/raw/rel_wikidata.json').exists() else '--da-registro')
     run('python3', 'tools/mm_atlas_db.py', '--scrivi')
     run('python3', 'tools/db_conteggi.py', '--scrivi')
     run('python3', 'tools/db_ritratti_prep.py', '--scrivi')

@@ -54,7 +54,8 @@ chk(len(mod) == 2 and '!v.sv' in mod[1], 'XP/regole a5.js: unica modifica = escl
 # deroga D12: tre stati, nessuna voce a fonte singola nella progressione
 sv = [r for r in voci if r.get('sv')]
 chk(len(sv) > 100 and all(r['t'] in ('variante', 'universo') for r in sv), 'deroga D12: solo varianti/universi a fonte singola (%d)' % len(sv))
-chk(all(canon[r['i']]['stato_verifica'] == 'documentata-fonte-singola' and len(canon[r['i']]['fonti']) == 1 for r in sv), 'fonte singola = esattamente una fonte, stato dichiarato')
+AT11 = set(json.load(open(E / 'at11_registro.json'))['voci'] and [v for x in json.load(open(E / 'at11_registro.json'))['voci'].values() for v in x.get('varianti', [])])
+chk(all(canon[r['i']]['stato_verifica'] == 'documentata-fonte-singola' and (len(canon[r['i']]['fonti']) == 1 or r['i'] in AT11) for r in sv), 'fonte singola = esattamente una fonte, stato dichiarato (le varianti AT1.1 conservano le fonti d\'origine, mai «verificata»)')
 chk(all(r.get('vd') in canon for r in sv if r['t'] == 'variante') and all(r.get('u') for r in sv if r['t'] == 'variante'), 'varianti: identita base e universo documentati')
 chk(not any(r.get('sv') and r.get('dz') for r in voci), 'nessun dossier verificato per voci a fonte singola')
 # classificazione: Doctor Doom e Mephisto non sono entita cosmiche; nessuna scheda duplicata

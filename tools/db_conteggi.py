@@ -14,7 +14,7 @@ def main():
             r = json.loads(l)
             if r['id'] in ids: dup_id += 1; continue
             ids.add(r['id']); q = (r.get('ids_esterni') or {}).get('wikidata')
-            if q:
+            if q and not (r['tipo'] == 'variante' and r.get('variante_di')):   # AT1.1: una variante di continuita' condivide per costruzione il QID del genitore: non e' un duplicato
                 if q in qid: dup_q += 1; continue
                 qid[q] = r['id']
             per_t[r['tipo']] += 1; stati[r.get('stato_verifica','verificata')] += 1; per_w[f.stem][r['tipo']] += 1; lv = LIV.get(r['id'], r.get('livello', '?')); livelli[lv] += 1; matrice[r['tipo']][lv] += 1; recs.append(r)

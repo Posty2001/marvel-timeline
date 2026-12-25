@@ -3,17 +3,20 @@
 NON modifica motore, gateway ne' quote: e' solo un file di dati letto dal caricatore (miss-minutes/knowledge/atlas_db.json). Kind «scheda» (nessuna fusione con i personaggi dell'app);
 continuita' sempre esplicita nel campo `universe` e nel nome (omonimi mai fusi). Testi: sintesi originali in italiano composte da fatti verificati; descrizione Wikidata (CC0) in lingua originale.
 Uso: python3 tools/mm_atlas_db.py [--scrivi|--verifica]"""
+import sys, pathlib as _pl; sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from db_w1_build import dedup_canon
 import json, pathlib, sys, re
 R = pathlib.Path(__file__).resolve().parent.parent; E = R/'data/atlante/espansione'; OUT = R/'miss-minutes/knowledge/atlas_db.json'
 TIPO = {'identita': 'un personaggio', 'organizzazione': 'un\'organizzazione', 'artefatto': 'un oggetto o artefatto', 'luogo': 'un luogo', 'pianeta': 'un pianeta', 'evento': 'un evento o una saga', 'battaglia': 'una battaglia',
         'specie': 'una specie', 'civilta': 'una civiltà', 'opera': 'un\'opera (film, serie, testata o fumetto)', 'attore': 'un interprete', 'creatore': 'un autore o creatore', 'universo': 'un universo o una dimensione', 'entita-cosmica': 'un\'entità cosmica', 'variante': 'una variante'}
 def costruisci():
     idx = json.load(open(R/'atlante2/data/index.json')); un = {k: v['n'] for k, v in idx['meta']['universi'].items()}
-    canon = {}; dz = json.load(open(E/'dossier_it.json')) if (E/'dossier_it.json').exists() else {}
+    canon = {}; _righe = []; dz = json.load(open(E/'dossier_it.json')) if (E/'dossier_it.json').exists() else {}
     for f in sorted((E/'canon').glob('w*_*.jsonl')):
         if 'arricch' in f.name: continue
         for l in f.read_text().splitlines():
-            if l.strip(): r = json.loads(l); canon.setdefault(r['id'], r)
+            if l.strip(): _righe.append(json.loads(l))
+    canon = {r['id']: r for r in dedup_canon(_righe)}   # AT1.1: stessa unione del runtime (nessun universo perso, nessun ID mescolato tra continuita' dopo la correzione)
     for i, r in canon.items():
         if r['tipo'] == 'universo': un.setdefault(i, r['nome'])
     out = []

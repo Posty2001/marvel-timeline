@@ -1,0 +1,724 @@
+{
+ "nota": "Append-only. Correzioni AT1.1 di continuita' sullo stesso ID.",
+ "schema": "at11/1",
+ "voci": {
+  "cos-blackheart": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-blackheart-ghost-rider-verse": {
+     "interpreti": [
+      "Wes Bentley"
+     ],
+     "universo": "uni-ghost-rider-verse"
+    }
+   }
+  },
+  "cos-demon-bear": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-demon-bear-fox-verse": {
+     "interpreti": [],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "cos-mephisto": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-mephisto-ghost-rider-verse": {
+     "interpreti": [
+      "Peter Fonda"
+     ],
+     "universo": "uni-ghost-rider-verse"
+    }
+   }
+  },
+  "id-ajax": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-ajax-fox-verse": {
+     "interpreti": [
+      "Ed Skrein"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-alphonso-mackenzie": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-alphonso-mackenzie-mcu": {
+     "interpreti": [],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-azazel": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-azazel-fox-verse": {
+     "interpreti": [
+      "Jason Flemyng"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-beautiful-dreamer": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-beautiful-dreamer-the-gifted-verse": {
+     "interpreti": [
+      "Elena Satine"
+     ],
+     "universo": "uni-the-gifted-verse"
+    }
+   }
+  },
+  "id-bedlam": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-bedlam-fox-verse": {
+     "interpreti": [],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-ben-urich": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-ben-urich-daredevil-elektra-verse": {
+     "interpreti": [
+      "Joe Pantoliano"
+     ],
+     "universo": "uni-daredevil-elektra-verse"
+    }
+   }
+  },
+  "id-betsy-braddock": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-betsy-braddock-fox-verse": {
+     "interpreti": [
+      "Meiling Melançon",
+      "Olivia Munn"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-black-tom-cassidy": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-black-tom-cassidy-fox-verse": {
+     "interpreti": [
+      "Jack Kesy"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-blink": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-blink-fox-verse": {
+     "interpreti": [
+      "Fan Bingbing",
+      "Jamie Chung"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    },
+    "var-blink-the-gifted-verse": {
+     "interpreti": [],
+     "universo": "uni-the-gifted-verse"
+    }
+   }
+  },
+  "id-bob-agent-of-hydra": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-bob-agent-of-hydra-fox-verse": {
+     "interpreti": [],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-burglar": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-burglar-raimi-verse": {
+     "interpreti": [
+      "Leif Gantvoort",
+      "Michael Papajohn"
+     ],
+     "universo": "uni-earth-96283-raimi-verse"
+    }
+   }
+  },
+  "id-caliban": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-caliban-fox-verse": {
+     "interpreti": [
+      "Stephen Merchant",
+      "Tómas Lemarquis"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-cannonball": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-cannonball-fox-verse": {
+     "interpreti": [
+      "Charlie Heaton"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-chemistro": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-chemistro-marvel-animation-universe-2006-2017": {
+     "interpreti": [],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-christine-palmer": {
+   "universo_primario": "uni-earth-199999-mcu",
+   "varianti": {
+    "var-christine-palmer-rami-di-what-if": {
+     "interpreti": [],
+     "universo": "uni-rami-di-what-if"
+    }
+   }
+  },
+  "id-copycat": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-copycat-fox-verse": {
+     "interpreti": [
+      "Morena Baccarin"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-daimon-hellstrom": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-daimon-hellstrom-mcu": {
+     "interpreti": [],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-destroyer": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-destroyer-mcu": {
+     "interpreti": [],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-diamondback": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-diamondback-mcu": {
+     "interpreti": [],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-donald-pierce": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-donald-pierce-fox-verse": {
+     "interpreti": [
+      "Boyd Holbrook"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-emma-frost": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-emma-frost-fox-verse": {
+     "interpreti": [
+      "Finola Hughes",
+      "January Jones",
+      "Tahyna Tozzi"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-enchantress": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-enchantress-marvel-animation-universe-2006-2017": {
+     "interpreti": [],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-hammerhead": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-hammerhead-marvel-animation-universe-2006-2017": {
+     "interpreti": [
+      "Dee Bradley Baker",
+      "Jim Cummings",
+      "John DiMaggio",
+      "Jon Polito"
+     ],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-hope-summers": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-hope-summers-fox-verse": {
+     "interpreti": [],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-howard-the-duck-q2708105": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-howard-the-duck-q2708105-marvel-animation-universe-2006-2017": {
+     "interpreti": [
+      "Chip Zien",
+      "Ed Gale",
+      "Jordan Prentice",
+      "Kevin Michael Richardson",
+      "Peter Baird",
+      "Seth Green",
+      "Timothy M. Rose"
+     ],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-iceman": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-iceman-fox-verse": {
+     "interpreti": [
+      "Shawn Ashmore"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-jack-murdock": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-jack-murdock-daredevil-elektra-verse": {
+     "interpreti": [
+      "David Keith"
+     ],
+     "universo": "uni-daredevil-elektra-verse"
+    }
+   }
+  },
+  "id-jubilee": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-jubilee-fox-verse": {
+     "interpreti": [
+      "Heather McComb",
+      "Katrina Florece",
+      "Kea Wong",
+      "Lana Condor"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-juggernaut": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-juggernaut-fox-verse": {
+     "interpreti": [
+      "Ryan Reynolds",
+      "Vinnie Jones"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    },
+    "var-juggernaut-marvel-animation-universe-2006-2017": {
+     "interpreti": [],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-kestrel": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-kestrel-fox-verse": {
+     "interpreti": [
+      "will.i.am"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-kraglin": {
+   "universo_primario": "uni-earth-199999-mcu",
+   "varianti": {
+    "var-kraglin-rami-di-what-if": {
+     "interpreti": [],
+     "universo": "uni-rami-di-what-if"
+    }
+   }
+  },
+  "id-lady-deathstrike": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-lady-deathstrike-fox-verse": {
+     "interpreti": [
+      "Kelly Hu"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-lance-hunter": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-lance-hunter-mcu": {
+     "interpreti": [],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-maggie-murdock": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-maggie-murdock-daredevil-elektra-verse": {
+     "interpreti": [],
+     "universo": "uni-daredevil-elektra-verse"
+    }
+   }
+  },
+  "id-microchip": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-microchip-mcu": {
+     "interpreti": [
+      "Ebon Moss-Bachrach",
+      "Wayne Knight"
+     ],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-mister-sinister": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-mister-sinister-fox-verse": {
+     "interpreti": [
+      "Jon Hamm"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-mockingbird": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-mockingbird-mcu": {
+     "interpreti": [],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-morgan-le-fay": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-morgan-le-fay-marvel-animation-universe-2006-2017": {
+     "interpreti": [],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-new-warriors": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-new-warriors-marvel-animation-universe-2006-2017": {
+     "interpreti": [],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-nico-minoru": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-nico-minoru-mcu": {
+     "interpreti": [],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-nuke": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-nuke-mcu": {
+     "interpreti": [
+      "Wil Traval"
+     ],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-orka": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-orka-marvel-animation-universe-2006-2017": {
+     "interpreti": [],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-phyla-vell": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-phyla-vell-marvel-animation-universe-2006-2017": {
+     "interpreti": [],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-polaris": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-polaris-the-gifted-verse": {
+     "interpreti": [
+      "Emma Dumont"
+     ],
+     "universo": "uni-the-gifted-verse"
+    }
+   }
+  },
+  "id-quicksilver": {
+   "confluiti": {
+    "id-peter-maximoff": "uni-earth-10005-fox-verse"
+   },
+   "universo_primario": "uni-earth-616"
+  },
+  "id-red-lotus": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-red-lotus-fox-verse": {
+     "interpreti": [
+      "Andrew Stehlin"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-robert-kelly": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-robert-kelly-fox-verse": {
+     "interpreti": [
+      "Bruce Davison"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-rusty-collins": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-rusty-collins-fox-verse": {
+     "interpreti": [
+      "Julian Dennison",
+      "Sala Baker"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-sage": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-sage-the-gifted-verse": {
+     "interpreti": [
+      "Hayley Lovitt"
+     ],
+     "universo": "uni-the-gifted-verse"
+    }
+   }
+  },
+  "id-satana": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-satana-mcu": {
+     "interpreti": [],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-sauron": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-sauron-marvel-animation-universe-2006-2017": {
+     "interpreti": [],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-shatterstar": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-shatterstar-fox-verse": {
+     "interpreti": [
+      "Lewis Tan"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-shingen-yashida": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-shingen-yashida-fox-verse": {
+     "interpreti": [
+      "Hiroyuki Sanada"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-spider-punk": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-spider-punk-marvel-animation-universe-2006-2017": {
+     "interpreti": [],
+     "universo": "uni-marvel-animation-universe-2006-2017"
+    }
+   }
+  },
+  "id-spyke": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-spyke-fox-verse": {
+     "interpreti": [
+      "Lance Gibson",
+      "Neil Denis"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-storm": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-storm-fox-verse": {
+     "interpreti": [
+      "Alexandra Shipp",
+      "Halle Berry",
+      "Maya Boyd"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-sunspot": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-sunspot-fox-verse": {
+     "interpreti": [
+      "Adán Canto",
+      "Henry Zaga"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-thunderbird": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-thunderbird-the-gifted-verse": {
+     "interpreti": [
+      "Blair Redford"
+     ],
+     "universo": "uni-the-gifted-verse"
+    }
+   }
+  },
+  "id-toad": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-toad-fox-verse": {
+     "interpreti": [
+      "Evan Jonigkeit",
+      "Ray Park"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-vanisher": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-vanisher-fox-verse": {
+     "interpreti": [
+      "Brad Pitt"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-ward-meachum": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-ward-meachum-mcu": {
+     "interpreti": [
+      "Tom Pelphrey"
+     ],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  },
+  "id-weasel": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-weasel-fox-verse": {
+     "interpreti": [
+      "T. J. Miller"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-wolfsbane": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-wolfsbane-fox-verse": {
+     "interpreti": [
+      "Maisie Williams"
+     ],
+     "universo": "uni-earth-10005-fox-verse"
+    }
+   }
+  },
+  "id-zeke-stane": {
+   "universo_primario": "uni-earth-616",
+   "varianti": {
+    "var-zeke-stane-mcu": {
+     "interpreti": [],
+     "universo": "uni-earth-199999-mcu"
+    }
+   }
+  }
+ }
+}

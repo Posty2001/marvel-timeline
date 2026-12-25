@@ -13,6 +13,8 @@ def full(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
 roster = json.load(open(P('arcade/draft/tattico/roster120.json')))
+_at = P('data/atlante/espansione/at11_registro.json')
+AT11 = set(json.load(open(_at))['voci']) if os.path.exists(_at) else set()
 # --- sorgenti di identita' (solo metadati)
 recs = []   # (id, nome, universo, origine)
 for i in json.load(open(P('data/atlante/identita.json')))['identita']:
@@ -89,6 +91,7 @@ for r in roster:
     if cls == 'esatta-616' and not var and r['id'] in OVR: brg = 'conferma'
     elif cls == 'esatta-616' and not var: brg = 'auto' if (full(NOMI.get(tgt, '')).replace(' earth 616', '') == full(r['name']) or norm(NOMI.get(tgt, '')) == norm(r['name'])) else 'conferma'
     elif cls == 'esatta-616' and var and tgt: brg = 'no'
+    if brg == 'auto' and tgt in AT11: brg = 'conferma'   # AT1.1: identita' la cui continuita' e' stata ripulita dalla contaminazione: il ritratto privato gia' salvato sull'ID potrebbe riferirsi a un'altra versione -> mai in automatico
     stat[cls] += 1
     out[r['id']] = {'nome': r['name'], 'gruppo': r['group'], 'versione': r['version'], 'continuita': 'uni-earth-616',
                     'classe': cls, 'atlante_id': tgt, 'atlante_nome': NOMI.get(tgt), 'variante': var, 'ponte': brg,

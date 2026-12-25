@@ -1,6 +1,6 @@
 {
- "voci_canoniche": 6801,
- "duplicati_id_scartati": 697,
+ "voci_canoniche": 6869,
+ "duplicati_id_scartati": 625,
  "duplicati_qid_scartati": 8,
  "per_categoria": {
   "identita": 1976,
@@ -15,16 +15,16 @@
   "creatore": 458,
   "attore": 979,
   "opera": 1579,
+  "variante": 239,
   "specie": 29,
   "battaglia": 20,
   "pianeta": 11,
-  "entita-cosmica": 22,
-  "variante": 171
+  "entita-cosmica": 22
  },
  "per_livello": {
-  "A": 449,
-  "B": 469,
-  "C": 5875
+  "A": 422,
+  "B": 403,
+  "C": 6036
  },
  "per_ondata": {
   "w1_mcu": {
@@ -33,7 +33,8 @@
    "artefatto": 85,
    "attore": 163,
    "opera": 39,
-   "identita": 223,
+   "variante": 4,
+   "identita": 219,
    "luogo": 363,
    "specie": 8,
    "universo": 10,
@@ -42,30 +43,33 @@
    "pianeta": 11
   },
   "w2_pre_mcu": {
-   "totale": 591,
+   "totale": 590,
    "creatore": 60,
    "attore": 455,
    "opera": 21,
-   "identita": 48,
+   "variante": 38,
    "organizzazione": 5,
+   "identita": 9,
    "luogo": 1,
    "artefatto": 1
   },
   "w3_tv_live_action": {
-   "totale": 433,
+   "totale": 436,
    "attore": 341,
    "creatore": 44,
-   "identita": 21,
+   "identita": 11,
+   "variante": 13,
    "opera": 25,
    "organizzazione": 1,
    "luogo": 1
   },
   "w4_animazione": {
-   "totale": 110,
+   "totale": 132,
    "creatore": 24,
    "attore": 20,
    "opera": 32,
-   "identita": 33,
+   "identita": 42,
+   "variante": 13,
    "organizzazione": 1
   },
   "w5_cv": {
@@ -75,9 +79,9 @@
    "opera": 1336
   },
   "w5_fumetti_entita": {
-   "totale": 1207,
+   "totale": 1251,
    "artefatto": 12,
-   "identita": 1094,
+   "identita": 1138,
    "organizzazione": 72,
    "luogo": 14,
    "opera": 7,
@@ -133,11 +137,11 @@
  "stati_verifica": {
   "voci_canoniche_per_stato": {
    "verificata": 6588,
-   "documentata-fonte-singola": 205
+   "documentata-fonte-singola": 273
   },
   "documentate_fonte_singola_per_tipo": {
-   "universo": 34,
-   "variante": 171
+   "variante": 239,
+   "universo": 34
   },
   "staging_da_verificare_per_tipo": {
    "variante": 2520,
@@ -171,9 +175,9 @@
    "B": 3
   },
   "identita": {
-   "A": 449,
-   "B": 249,
-   "C": 1278
+   "A": 422,
+   "B": 183,
+   "C": 1371
   },
   "luogo": {
    "B": 16,
@@ -204,14 +208,14 @@
    "C": 50
   },
   "variante": {
-   "C": 171
+   "C": 239
   }
  },
  "conteggi_separati": {
   "identita_canoniche": 1976,
   "personaggi_distinti (identita che contano come personaggio)": 1976,
   "varianti_verificate (>=2 fonti)": 0,
-  "varianti_documentate_fonte_singola": 171,
+  "varianti_documentate_fonte_singola": 239,
   "varianti_storiche_marcate (variante_multiversale/copia_artificiale in identita.json)": 4,
   "varianti_in_staging (da-verificare)": 2520,
   "incarnazioni_documentate": 7,

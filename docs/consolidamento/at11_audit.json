@@ -1,0 +1,1820 @@
+{
+ "schema": "at11-audit/1",
+ "conflitti_identita_corretti": 0,
+ "conflitti_residui_per_tipo": {
+  "artefatto": 25,
+  "luogo": 23,
+  "universo": 1,
+  "specie": 1,
+  "pianeta": 1,
+  "organizzazione": 6
+ },
+ "conflitti_residui_non_identita": {
+  "artefatto": [
+   "art-asgardian-armor",
+   "art-asgardian-skiff",
+   "art-black-widow-s-bite",
+   "art-captain-america-s-uniform",
+   "art-casket-of-ancient-winters",
+   "art-colantotte-bracelets",
+   "art-cosmic-cube",
+   "art-dark-matter-dagger",
+   "art-einherjar-shield",
+   "art-fake-infinity-gauntlet",
+   "art-iron-man-s-armor",
+   "art-johann-schmidt-s-coupe",
+   "art-johann-schmidt-s-prosthetic-mask",
+   "art-reality-stone",
+   "art-sif-s-sword-and-shield",
+   "art-sonic-taser",
+   "art-space-stone",
+   "art-stark-industries-fragmentation-shell",
+   "art-terrigen-mist",
+   "art-tesseract-cradle",
+   "art-thanos-armor",
+   "art-tony-stark-s-new-element",
+   "art-uru",
+   "art-vita-radiation",
+   "art-zip-line-gun"
+  ],
+  "luogo": [
+   "luo-baxter-building",
+   "luo-camp-lehigh",
+   "luo-castle-de-krake",
+   "luo-citadel",
+   "luo-city-of-the-dead",
+   "luo-collector-s-museum",
+   "luo-culver-university",
+   "luo-drone-command-center",
+   "luo-grand-arena",
+   "luo-isabela-s-diner",
+   "luo-joint-dark-energy-mission-facility",
+   "luo-pet-palace",
+   "luo-puente-antiguo",
+   "luo-rainbow-bridge",
+   "luo-royal-palace-of-valaskjalf",
+   "luo-s-h-i-e-l-d-crater-investigation-site",
+   "luo-stark-expo",
+   "luo-stark-industries-headquarters",
+   "luo-strategic-scientific-reserve-brooklyn-facility",
+   "luo-ten-rings-base",
+   "luo-wheaton",
+   "luo-whip-fiddle",
+   "luo-willowdale"
+  ],
+  "universo": [
+   "uni-quantum-realm"
+  ],
+  "specie": [
+   "sp-sakaarans"
+  ],
+  "pianeta": [
+   "pia-contraxia"
+  ],
+  "organizzazione": [
+   "org-fenris",
+   "org-nightstalkers",
+   "org-reavers",
+   "org-sentinel",
+   "org-stepford-cuckoos",
+   "org-x-force"
+  ]
+ },
+ "identita_senza_universo": 40,
+ "draft": {
+  "conteggi": {
+   "esatta-616": 110,
+   "solo-altra-continuita": 6,
+   "ambigua-616": 2,
+   "nessuna-identita": 2
+  },
+  "voci": [
+   {
+    "draft": "iron-man",
+    "nome": "Iron Man",
+    "classe": "esatta-616",
+    "atlante_id": "id-iron-man-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "captain-america",
+    "nome": "Captain America",
+    "classe": "esatta-616",
+    "atlante_id": "id-captain-america-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "thor",
+    "nome": "Thor",
+    "classe": "solo-altra-continuita",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": [
+     "classe:solo-altra-continuita"
+    ]
+   },
+   {
+    "draft": "hulk",
+    "nome": "Hulk",
+    "classe": "esatta-616",
+    "atlante_id": "id-hulk-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "black-widow",
+    "nome": "Black Widow",
+    "classe": "esatta-616",
+    "atlante_id": "id-black-widow-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "hawkeye",
+    "nome": "Hawkeye",
+    "classe": "esatta-616",
+    "atlante_id": "id-hawkeye-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "scarlet-witch",
+    "nome": "Scarlet Witch",
+    "classe": "esatta-616",
+    "atlante_id": "id-scarlet-witch",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "vision",
+    "nome": "Vision",
+    "classe": "ambigua-616",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": [
+     "classe:ambigua-616"
+    ]
+   },
+   {
+    "draft": "doctor-strange",
+    "nome": "Doctor Strange",
+    "classe": "esatta-616",
+    "atlante_id": "id-doctor-strange-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "captain-marvel",
+    "nome": "Captain Marvel",
+    "classe": "esatta-616",
+    "atlante_id": "id-carol-danvers-earth-616",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": [
+     "nome-diverso"
+    ]
+   },
+   {
+    "draft": "black-panther",
+    "nome": "Black Panther",
+    "classe": "esatta-616",
+    "atlante_id": "id-black-panther-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "ant-man",
+    "nome": "Ant-Man",
+    "classe": "esatta-616",
+    "atlante_id": "id-ant-man-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "wasp",
+    "nome": "Wasp",
+    "classe": "esatta-616",
+    "atlante_id": "id-wasp-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "falcon",
+    "nome": "Falcon",
+    "classe": "esatta-616",
+    "atlante_id": "id-falcon-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "war-machine",
+    "nome": "War Machine",
+    "classe": "esatta-616",
+    "atlante_id": "id-war-machine-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "she-hulk",
+    "nome": "She-Hulk",
+    "classe": "esatta-616",
+    "atlante_id": "id-she-hulk-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "luke-cage",
+    "nome": "Luke Cage",
+    "classe": "esatta-616",
+    "atlante_id": "id-luke-cage-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "iron-fist",
+    "nome": "Iron Fist",
+    "classe": "esatta-616",
+    "atlante_id": "id-iron-fist-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "daredevil",
+    "nome": "Daredevil",
+    "classe": "esatta-616",
+    "atlante_id": "id-daredevil-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "ms-marvel-kamala-khan",
+    "nome": "Ms. Marvel (Kamala Khan)",
+    "classe": "esatta-616",
+    "atlante_id": "id-kamala-khan-earth-616",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "quicksilver",
+    "nome": "Quicksilver",
+    "classe": "esatta-616",
+    "atlante_id": "id-quicksilver",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "hercules",
+    "nome": "Hercules",
+    "classe": "esatta-616",
+    "atlante_id": "id-hercules",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "rune-king-thor",
+    "nome": "Rune King Thor",
+    "classe": "nessuna-identita",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": [
+     "classe:nessuna-identita"
+    ]
+   },
+   {
+    "draft": "winter-soldier",
+    "nome": "Winter Soldier",
+    "classe": "esatta-616",
+    "atlante_id": "id-bucky-barnes-earth-616",
+    "ponte": "no",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "captain-britain",
+    "nome": "Captain Britain",
+    "classe": "esatta-616",
+    "atlante_id": "id-captain-britain",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "punisher",
+    "nome": "Punisher",
+    "classe": "esatta-616",
+    "atlante_id": "id-punisher-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(4)"
+    ]
+   },
+   {
+    "draft": "mr-fantastic",
+    "nome": "Mr. Fantastic",
+    "classe": "esatta-616",
+    "atlante_id": "id-mister-fantastic-earth-616",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "invisible-woman",
+    "nome": "Invisible Woman",
+    "classe": "esatta-616",
+    "atlante_id": "id-invisible-woman-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(5)"
+    ]
+   },
+   {
+    "draft": "human-torch",
+    "nome": "Human Torch",
+    "classe": "esatta-616",
+    "atlante_id": "id-human-torch-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "the-thing",
+    "nome": "The Thing",
+    "classe": "esatta-616",
+    "atlante_id": "id-thing-earth-616",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(4)"
+    ]
+   },
+   {
+    "draft": "wolverine",
+    "nome": "Wolverine",
+    "classe": "esatta-616",
+    "atlante_id": "id-wolverine-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "jean-grey",
+    "nome": "Jean Grey",
+    "classe": "esatta-616",
+    "atlante_id": "id-jean-grey-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(4)",
+     "id-condiviso"
+    ]
+   },
+   {
+    "draft": "cyclops",
+    "nome": "Cyclops",
+    "classe": "esatta-616",
+    "atlante_id": "id-cyclops-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "storm",
+    "nome": "Storm",
+    "classe": "esatta-616",
+    "atlante_id": "id-storm",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "magneto",
+    "nome": "Magneto",
+    "classe": "esatta-616",
+    "atlante_id": "id-magneto-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(6)"
+    ]
+   },
+   {
+    "draft": "professor-x",
+    "nome": "Professor X",
+    "classe": "esatta-616",
+    "atlante_id": "id-professor-x-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "rogue",
+    "nome": "Rogue",
+    "classe": "esatta-616",
+    "atlante_id": "id-rogue-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "gambit",
+    "nome": "Gambit",
+    "classe": "esatta-616",
+    "atlante_id": "id-gambit-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "nightcrawler",
+    "nome": "Nightcrawler",
+    "classe": "esatta-616",
+    "atlante_id": "id-nightcrawler-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "colossus",
+    "nome": "Colossus",
+    "classe": "esatta-616",
+    "atlante_id": "id-colossus-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "mystique",
+    "nome": "Mystique",
+    "classe": "esatta-616",
+    "atlante_id": "id-mystique-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "deadpool",
+    "nome": "Deadpool",
+    "classe": "esatta-616",
+    "atlante_id": "id-deadpool-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(6)"
+    ]
+   },
+   {
+    "draft": "cable",
+    "nome": "Cable",
+    "classe": "esatta-616",
+    "atlante_id": "id-cable-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "psylocke",
+    "nome": "Psylocke",
+    "classe": "esatta-616",
+    "atlante_id": "id-psylocke",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "apocalypse",
+    "nome": "Apocalypse",
+    "classe": "esatta-616",
+    "atlante_id": "id-apocalypse-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "phoenix",
+    "nome": "Phoenix",
+    "classe": "ambigua-616",
+    "atlante_id": "id-jean-grey-earth-616",
+    "ponte": "no",
+    "universo": "uni-earth-616",
+    "flag": [
+     "id-condiviso",
+     "classe:ambigua-616"
+    ]
+   },
+   {
+    "draft": "beast",
+    "nome": "Beast",
+    "classe": "esatta-616",
+    "atlante_id": "id-beast-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(4)"
+    ]
+   },
+   {
+    "draft": "iceman",
+    "nome": "Iceman",
+    "classe": "esatta-616",
+    "atlante_id": "id-iceman",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "archangel",
+    "nome": "Archangel",
+    "classe": "esatta-616",
+    "atlante_id": "id-warren-worthington-iii",
+    "ponte": "no",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "emma-frost",
+    "nome": "Emma Frost",
+    "classe": "esatta-616",
+    "atlante_id": "id-emma-frost",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "jubilee",
+    "nome": "Jubilee",
+    "classe": "esatta-616",
+    "atlante_id": "id-jubilee",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "bishop",
+    "nome": "Bishop",
+    "classe": "esatta-616",
+    "atlante_id": "id-bishop-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "havok",
+    "nome": "Havok",
+    "classe": "esatta-616",
+    "atlante_id": "id-havok",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "sabretooth",
+    "nome": "Sabretooth",
+    "classe": "esatta-616",
+    "atlante_id": "id-sabretooth-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "juggernaut",
+    "nome": "Juggernaut",
+    "classe": "esatta-616",
+    "atlante_id": "id-juggernaut",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "magik",
+    "nome": "Magik",
+    "classe": "esatta-616",
+    "atlante_id": "id-magik-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "x-23",
+    "nome": "X-23",
+    "classe": "esatta-616",
+    "atlante_id": "id-x-23-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(4)"
+    ]
+   },
+   {
+    "draft": "domino",
+    "nome": "Domino",
+    "classe": "esatta-616",
+    "atlante_id": "id-domino-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "cannonball",
+    "nome": "Cannonball",
+    "classe": "esatta-616",
+    "atlante_id": "id-cannonball",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "legion",
+    "nome": "Legion",
+    "classe": "esatta-616",
+    "atlante_id": "id-legion",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "spider-man-peter-parker",
+    "nome": "Spider-Man (Peter Parker)",
+    "classe": "esatta-616",
+    "atlante_id": "id-spider-man-earth-616",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "spider-man-miles-morales",
+    "nome": "Spider-Man (Miles Morales)",
+    "classe": "solo-altra-continuita",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": [
+     "classe:solo-altra-continuita"
+    ]
+   },
+   {
+    "draft": "spider-gwen",
+    "nome": "Spider-Gwen",
+    "classe": "esatta-616",
+    "atlante_id": "id-gwen-stacy-earth-616",
+    "ponte": "no",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "venom",
+    "nome": "Venom",
+    "classe": "esatta-616",
+    "atlante_id": "id-venom-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(5)"
+    ]
+   },
+   {
+    "draft": "carnage",
+    "nome": "Carnage",
+    "classe": "esatta-616",
+    "atlante_id": "id-carnage-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "green-goblin",
+    "nome": "Green Goblin",
+    "classe": "esatta-616",
+    "atlante_id": "id-green-goblin-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "doctor-octopus",
+    "nome": "Doctor Octopus",
+    "classe": "esatta-616",
+    "atlante_id": "id-doctor-octopus-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "mysterio",
+    "nome": "Mysterio",
+    "classe": "esatta-616",
+    "atlante_id": "id-mysterio-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "black-cat",
+    "nome": "Black Cat",
+    "classe": "esatta-616",
+    "atlante_id": "id-black-cat",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "knull",
+    "nome": "Knull",
+    "classe": "solo-altra-continuita",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": [
+     "classe:solo-altra-continuita"
+    ]
+   },
+   {
+    "draft": "spider-man-2099",
+    "nome": "Spider-Man 2099",
+    "classe": "esatta-616",
+    "atlante_id": "id-spider-man-2099-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "spider-woman-jessica-drew",
+    "nome": "Spider-Woman (Jessica Drew)",
+    "classe": "esatta-616",
+    "atlante_id": "id-jessica-drew-earth-616",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "scarlet-spider-ben-reilly",
+    "nome": "Scarlet Spider (Ben Reilly)",
+    "classe": "esatta-616",
+    "atlante_id": "id-ben-reilly-earth-616",
+    "ponte": "no",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "silk",
+    "nome": "Silk",
+    "classe": "esatta-616",
+    "atlante_id": "id-silk",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "agent-venom",
+    "nome": "Agent Venom",
+    "classe": "esatta-616",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": []
+   },
+   {
+    "draft": "anti-venom",
+    "nome": "Anti-Venom",
+    "classe": "esatta-616",
+    "atlante_id": "id-eddie-brock-earth-616",
+    "ponte": "no",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "kingpin",
+    "nome": "Kingpin",
+    "classe": "esatta-616",
+    "atlante_id": "id-kingpin-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "sandman",
+    "nome": "Sandman",
+    "classe": "esatta-616",
+    "atlante_id": "id-sandman-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "electro",
+    "nome": "Electro",
+    "classe": "esatta-616",
+    "atlante_id": "id-electro-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(4)"
+    ]
+   },
+   {
+    "draft": "kraven-the-hunter",
+    "nome": "Kraven the Hunter",
+    "classe": "esatta-616",
+    "atlante_id": "id-kraven-the-hunter-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "thanos",
+    "nome": "Thanos",
+    "classe": "esatta-616",
+    "atlante_id": "id-thanos-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "loki",
+    "nome": "Loki",
+    "classe": "esatta-616",
+    "atlante_id": "id-loki-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "hela",
+    "nome": "Hela",
+    "classe": "esatta-616",
+    "atlante_id": "id-hela-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "doctor-doom",
+    "nome": "Doctor Doom",
+    "classe": "solo-altra-continuita",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": [
+     "classe:solo-altra-continuita"
+    ]
+   },
+   {
+    "draft": "ultron",
+    "nome": "Ultron",
+    "classe": "esatta-616",
+    "atlante_id": "id-ultron-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "silver-surfer",
+    "nome": "Silver Surfer",
+    "classe": "esatta-616",
+    "atlante_id": "id-silver-surfer-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(4)"
+    ]
+   },
+   {
+    "draft": "galactus",
+    "nome": "Galactus",
+    "classe": "esatta-616",
+    "atlante_id": "id-galactus-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "adam-warlock",
+    "nome": "Adam Warlock",
+    "classe": "esatta-616",
+    "atlante_id": "id-adam-warlock-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "star-lord",
+    "nome": "Star-Lord",
+    "classe": "esatta-616",
+    "atlante_id": "id-star-lord-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "gamora",
+    "nome": "Gamora",
+    "classe": "esatta-616",
+    "atlante_id": "id-gamora-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "rocket-raccoon",
+    "nome": "Rocket Raccoon",
+    "classe": "esatta-616",
+    "atlante_id": "id-rocket-raccoon-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(3)"
+    ]
+   },
+   {
+    "draft": "groot",
+    "nome": "Groot",
+    "classe": "esatta-616",
+    "atlante_id": "id-groot-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(4)"
+    ]
+   },
+   {
+    "draft": "drax",
+    "nome": "Drax",
+    "classe": "solo-altra-continuita",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": [
+     "classe:solo-altra-continuita"
+    ]
+   },
+   {
+    "draft": "nebula",
+    "nome": "Nebula",
+    "classe": "esatta-616",
+    "atlante_id": "id-nebula-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "mantis",
+    "nome": "Mantis",
+    "classe": "esatta-616",
+    "atlante_id": "id-mantis-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "shang-chi",
+    "nome": "Shang-Chi",
+    "classe": "esatta-616",
+    "atlante_id": "id-shang-chi-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "moon-knight",
+    "nome": "Moon Knight",
+    "classe": "esatta-616",
+    "atlante_id": "id-moon-knight-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "ghost-rider",
+    "nome": "Ghost Rider",
+    "classe": "esatta-616",
+    "atlante_id": "id-ghost-rider-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "namor",
+    "nome": "Namor",
+    "classe": "esatta-616",
+    "atlante_id": "id-namor-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "sentry",
+    "nome": "Sentry",
+    "classe": "esatta-616",
+    "atlante_id": "id-sentry-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "zarathos",
+    "nome": "Zarathos",
+    "classe": "esatta-616",
+    "atlante_id": "cos-zarathos",
+    "ponte": "no",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "nova-richard-rider",
+    "nome": "Nova (Richard Rider)",
+    "classe": "nessuna-identita",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": [
+     "classe:nessuna-identita"
+    ]
+   },
+   {
+    "draft": "beta-ray-bill",
+    "nome": "Beta Ray Bill",
+    "classe": "esatta-616",
+    "atlante_id": "id-beta-ray-bill",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "black-bolt",
+    "nome": "Black Bolt",
+    "classe": "esatta-616",
+    "atlante_id": "id-black-bolt",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "ronan-the-accuser",
+    "nome": "Ronan the Accuser",
+    "classe": "esatta-616",
+    "atlante_id": "id-ronan-the-accuser-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "annihilus",
+    "nome": "Annihilus",
+    "classe": "esatta-616",
+    "atlante_id": "id-annihilus",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "gladiator-kallark",
+    "nome": "Gladiator (Kallark)",
+    "classe": "esatta-616",
+    "atlante_id": "id-gladiator",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "hyperion",
+    "nome": "Hyperion",
+    "classe": "esatta-616",
+    "atlante_id": "id-hyperion",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "odin",
+    "nome": "Odin",
+    "classe": "solo-altra-continuita",
+    "atlante_id": null,
+    "ponte": "no",
+    "universo": null,
+    "flag": [
+     "classe:solo-altra-continuita"
+    ]
+   },
+   {
+    "draft": "doctor-voodoo",
+    "nome": "Doctor Voodoo",
+    "classe": "esatta-616",
+    "atlante_id": "id-brother-voodoo",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "dormammu",
+    "nome": "Dormammu",
+    "classe": "esatta-616",
+    "atlante_id": "id-dormammu-q2066394",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "baron-mordo",
+    "nome": "Baron Mordo",
+    "classe": "esatta-616",
+    "atlante_id": "id-baron-mordo-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "mephisto",
+    "nome": "Mephisto",
+    "classe": "esatta-616",
+    "atlante_id": "cos-mephisto",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "enchantress",
+    "nome": "Enchantress",
+    "classe": "esatta-616",
+    "atlante_id": "id-enchantress",
+    "ponte": "conferma",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "kang-the-conqueror",
+    "nome": "Kang the Conqueror",
+    "classe": "esatta-616",
+    "atlante_id": "id-kang-the-conqueror-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "red-skull",
+    "nome": "Red Skull",
+    "classe": "esatta-616",
+    "atlante_id": "id-red-skull-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(1)"
+    ]
+   },
+   {
+    "draft": "surtur",
+    "nome": "Surtur",
+    "classe": "esatta-616",
+    "atlante_id": "id-surtur",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "abomination",
+    "nome": "Abomination",
+    "classe": "esatta-616",
+    "atlante_id": "id-abomination-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": [
+     "interpreti-su-identita-fumetti(2)"
+    ]
+   },
+   {
+    "draft": "gorr-the-god-butcher",
+    "nome": "Gorr the God Butcher",
+    "classe": "esatta-616",
+    "atlante_id": "id-gorr-the-god-butcher-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   },
+   {
+    "draft": "ikaris",
+    "nome": "Ikaris",
+    "classe": "esatta-616",
+    "atlante_id": "id-ikaris-earth-616",
+    "ponte": "auto",
+    "universo": "uni-earth-616",
+    "flag": []
+   }
+  ],
+  "problemi": [
+   [
+    "thor",
+    [
+     "classe:solo-altra-continuita"
+    ]
+   ],
+   [
+    "vision",
+    [
+     "classe:ambigua-616"
+    ]
+   ],
+   [
+    "captain-marvel",
+    [
+     "nome-diverso"
+    ]
+   ],
+   [
+    "rune-king-thor",
+    [
+     "classe:nessuna-identita"
+    ]
+   ],
+   [
+    "jean-grey",
+    [
+     "interpreti-su-identita-fumetti(4)",
+     "id-condiviso"
+    ]
+   ],
+   [
+    "phoenix",
+    [
+     "id-condiviso",
+     "classe:ambigua-616"
+    ]
+   ],
+   [
+    "spider-man-miles-morales",
+    [
+     "classe:solo-altra-continuita"
+    ]
+   ],
+   [
+    "knull",
+    [
+     "classe:solo-altra-continuita"
+    ]
+   ],
+   [
+    "doctor-doom",
+    [
+     "classe:solo-altra-continuita"
+    ]
+   ],
+   [
+    "drax",
+    [
+     "classe:solo-altra-continuita"
+    ]
+   ],
+   [
+    "nova-richard-rider",
+    [
+     "classe:nessuna-identita"
+    ]
+   ],
+   [
+    "odin",
+    [
+     "classe:solo-altra-continuita"
+    ]
+   ]
+  ]
+ },
+ "omonimi": [
+  {
+   "nome": "white tiger",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-white-tiger",
+    "id-white-tiger-q15114910"
+   ],
+   "descrittori": {
+    "id-white-tiger": "White Tiger (Hector Ayala)",
+    "id-white-tiger-q15114910": "White Tiger (Ava Ayala)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "whizzer",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-whizzer",
+    "id-whizzer-q3999771"
+   ],
+   "descrittori": {
+    "id-whizzer": "Whizzer (Robert Frank)",
+    "id-whizzer-q3999771": null
+   },
+   "risolto": false,
+   "possibile_duplicato": [
+    "trottola"
+   ]
+  },
+  {
+   "nome": "wraith",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-wraith",
+    "id-wraith-q104840678"
+   ],
+   "descrittori": {
+    "id-wraith": "Wraith (Spettro)",
+    "id-wraith-q104840678": "Wraith (Hector Rendoza)"
+   },
+   "risolto": true,
+   "possibile_duplicato": [
+    "hector rendoza"
+   ]
+  },
+  {
+   "nome": "yellowjacket",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-yellowjacket",
+    "id-yellowjacket-q18157108"
+   ],
+   "descrittori": {
+    "id-yellowjacket": "Yellowjacket (Rita DeMara)",
+    "id-yellowjacket-q18157108": "Yellowjacket (Calabrone)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "nick fury earth 616",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-nick-fury-earth-616",
+    "id-nick-fury-earth-616-q7880226"
+   ],
+   "descrittori": {
+    "id-nick-fury-earth-616": null,
+    "id-nick-fury-earth-616-q7880226": "Nick Fury (Ultimate Marvel character)"
+   },
+   "risolto": false,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "nova",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-nova-q2356215",
+    "id-nova-q7063995"
+   ],
+   "descrittori": {
+    "id-nova-q2356215": "Nova (Richard Rider)",
+    "id-nova-q7063995": "Nova (Sam Alexander)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "scorpion",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-scorpion",
+    "id-scorpion-q9697486"
+   ],
+   "descrittori": {
+    "id-scorpion": "Scorpion (Mac Gargan)",
+    "id-scorpion-q9697486": "Scorpion (Carmilla Black)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "sentry earth 616",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-sentry-earth-616",
+    "id-sentry-earth-616-q16961733"
+   ],
+   "descrittori": {
+    "id-sentry-earth-616": "Sentry (Robert Reynolds)",
+    "id-sentry-earth-616-q16961733": null
+   },
+   "risolto": false,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "spider woman earth 616",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-spider-woman-earth-616",
+    "id-spider-woman-earth-616-q20979395"
+   ],
+   "descrittori": {
+    "id-spider-woman-earth-616": "Spider-Woman (Donna Ragno)",
+    "id-spider-woman-earth-616-q20979395": "Spider-Woman (Gwen Stacy)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "thunderbird",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-thunderbird",
+    "id-thunderbird-q3874075"
+   ],
+   "descrittori": {
+    "id-thunderbird": "Thunderbird (John Proudstar)",
+    "id-thunderbird-q3874075": "Thunderbird (Neal Shaara)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "thunderstrike",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-thunderstrike",
+    "id-thunderstrike-q17033514"
+   ],
+   "descrittori": {
+    "id-thunderstrike": "Thunderstrike (Kevin Masterson)",
+    "id-thunderstrike-q17033514": "Thunderstrike (Eric Masterson)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "viper earth 616",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-viper-earth-616",
+    "id-viper-earth-616-q3560542"
+   ],
+   "descrittori": {
+    "id-viper-earth-616": "Viper (Madame Hydra)",
+    "id-viper-earth-616-q3560542": null
+   },
+   "risolto": false,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "baron zemo",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-baron-zemo",
+    "id-baron-zemo-q30315324"
+   ],
+   "descrittori": {
+    "id-baron-zemo": null,
+    "id-baron-zemo-q30315324": null
+   },
+   "risolto": false,
+   "possibile_duplicato": [
+    "heinrich zemo"
+   ]
+  },
+  {
+   "nome": "black knight",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-black-knight",
+    "id-black-knight-q4921112",
+    "id-black-knight-q4921115"
+   ],
+   "descrittori": {
+    "id-black-knight": "Black Knight (Dane Whitman)",
+    "id-black-knight-q4921112": "Black Knight (Sir Percy)",
+    "id-black-knight-q4921115": "Black Knight (Nathan Garrett)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "black widow earth 616",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-black-widow-earth-616",
+    "id-black-widow-earth-616-q3544992",
+    "id-black-widow-earth-616-q369197"
+   ],
+   "descrittori": {
+    "id-black-widow-earth-616": null,
+    "id-black-widow-earth-616-q3544992": "Black Widow (Claire Voyant)",
+    "id-black-widow-earth-616-q369197": "Black Widow (Natasha Romanova)"
+   },
+   "risolto": false,
+   "possibile_duplicato": [
+    "vedova nera"
+   ]
+  },
+  {
+   "nome": "crimson dynamo",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-crimson-dynamo",
+    "id-crimson-dynamo-q3549645"
+   ],
+   "descrittori": {
+    "id-crimson-dynamo": "Crimson Dynamo (Dinamo Cremisi)",
+    "id-crimson-dynamo-q3549645": "Crimson Dynamo (Airstrike)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "diamondback",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-diamondback",
+    "id-diamondback-q2555973"
+   ],
+   "descrittori": {
+    "id-diamondback": "Diamondback (Willis Stryker)",
+    "id-diamondback-q2555973": "Diamondback (Rachel Leighton)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "gladiator",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-gladiator",
+    "id-gladiator-q2671468"
+   ],
+   "descrittori": {
+    "id-gladiator": "Gladiator (Kallark)",
+    "id-gladiator-q2671468": "Gladiator (Melvin Potter)"
+   },
+   "risolto": true,
+   "possibile_duplicato": [
+    "gladiatore"
+   ]
+  },
+  {
+   "nome": "gorgon",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-gorgon",
+    "id-gorgon-q3111031"
+   ],
+   "descrittori": {
+    "id-gorgon": "Gorgon (Inhuman)",
+    "id-gorgon-q3111031": "Gorgon (Tomi Shishido)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  },
+  {
+   "nome": "hawkeye earth 616",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-hawkeye-earth-616",
+    "id-hawkeye-earth-616-q5685072"
+   ],
+   "descrittori": {
+    "id-hawkeye-earth-616": "Hawkeye (Clint Barton)",
+    "id-hawkeye-earth-616-q5685072": "Hawkeye (Kate Bishop)"
+   },
+   "risolto": true,
+   "possibile_duplicato": [
+    "kate bishop"
+   ]
+  },
+  {
+   "nome": "human torch earth 616",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-human-torch-earth-616",
+    "id-human-torch-earth-616-q1004568"
+   ],
+   "descrittori": {
+    "id-human-torch-earth-616": "Human Torch (Jonathan Lowell Spencer Storm)",
+    "id-human-torch-earth-616-q1004568": "Human Torch (android)"
+   },
+   "risolto": true,
+   "possibile_duplicato": [
+    "torcia umana"
+   ]
+  },
+  {
+   "nome": "mastermind",
+   "universo": "uni-earth-616",
+   "membri": [
+    "id-mastermind",
+    "id-mastermind-q1101078"
+   ],
+   "descrittori": {
+    "id-mastermind": "Mastermind (Jason Wyngarde)",
+    "id-mastermind-q1101078": "Mastermind (Martinique Jason)"
+   },
+   "risolto": true,
+   "possibile_duplicato": []
+  }
+ ],
+ "interpreti_su_identita_fumetti": 157,
+ "completezza": {
+  "2-3": 739,
+  "0-1": 394,
+  "4+": 767
+ },
+ "draft_con_pochi_campi": [
+  "id-iron-man-earth-616",
+  "id-captain-america-earth-616",
+  "id-hulk-earth-616",
+  "id-black-widow-earth-616",
+  "id-hawkeye-earth-616",
+  "id-scarlet-witch",
+  "id-doctor-strange-earth-616",
+  "id-carol-danvers-earth-616",
+  "id-black-panther-earth-616",
+  "id-ant-man-earth-616",
+  "id-wasp-earth-616",
+  "id-falcon-earth-616",
+  "id-war-machine-earth-616",
+  "id-she-hulk-earth-616",
+  "id-luke-cage-earth-616",
+  "id-iron-fist-earth-616",
+  "id-daredevil-earth-616",
+  "id-kamala-khan-earth-616",
+  "id-quicksilver",
+  "id-hercules",
+  "id-bucky-barnes-earth-616",
+  "id-captain-britain",
+  "id-punisher-earth-616",
+  "id-mister-fantastic-earth-616",
+  "id-invisible-woman-earth-616",
+  "id-human-torch-earth-616",
+  "id-thing-earth-616",
+  "id-wolverine-earth-616",
+  "id-jean-grey-earth-616",
+  "id-cyclops-earth-616",
+  "id-storm",
+  "id-magneto-earth-616",
+  "id-professor-x-earth-616",
+  "id-rogue-earth-616",
+  "id-gambit-earth-616",
+  "id-nightcrawler-earth-616",
+  "id-colossus-earth-616",
+  "id-mystique-earth-616",
+  "id-deadpool-earth-616",
+  "id-cable-earth-616",
+  "id-psylocke",
+  "id-apocalypse-earth-616",
+  "id-jean-grey-earth-616",
+  "id-beast-earth-616",
+  "id-iceman",
+  "id-warren-worthington-iii",
+  "id-emma-frost",
+  "id-jubilee",
+  "id-bishop-earth-616",
+  "id-havok",
+  "id-sabretooth-earth-616",
+  "id-juggernaut",
+  "id-magik-earth-616",
+  "id-cannonball",
+  "id-legion",
+  "id-spider-man-earth-616",
+  "id-gwen-stacy-earth-616",
+  "id-venom-earth-616",
+  "id-carnage-earth-616",
+  "id-green-goblin-earth-616",
+  "id-doctor-octopus-earth-616",
+  "id-mysterio-earth-616",
+  "id-black-cat",
+  "id-spider-man-2099-earth-616",
+  "id-jessica-drew-earth-616",
+  "id-ben-reilly-earth-616",
+  "id-silk",
+  "id-eddie-brock-earth-616",
+  "id-kingpin-earth-616",
+  "id-sandman-earth-616",
+  "id-electro-earth-616",
+  "id-kraven-the-hunter-earth-616",
+  "id-thanos-earth-616",
+  "id-loki-earth-616",
+  "id-hela-earth-616",
+  "id-ultron-earth-616",
+  "id-silver-surfer-earth-616",
+  "id-galactus-earth-616",
+  "id-adam-warlock-earth-616",
+  "id-star-lord-earth-616",
+  "id-gamora-earth-616",
+  "id-rocket-raccoon-earth-616",
+  "id-groot-earth-616",
+  "id-nebula-earth-616",
+  "id-mantis-earth-616",
+  "id-shang-chi-earth-616",
+  "id-moon-knight-earth-616",
+  "id-ghost-rider-earth-616",
+  "id-namor-earth-616",
+  "id-sentry-earth-616",
+  "cos-zarathos",
+  "id-beta-ray-bill",
+  "id-black-bolt",
+  "id-ronan-the-accuser-earth-616",
+  "id-annihilus",
+  "id-gladiator",
+  "id-hyperion",
+  "id-brother-voodoo",
+  "id-dormammu-q2066394",
+  "id-baron-mordo-earth-616",
+  "cos-mephisto",
+  "id-enchantress",
+  "id-kang-the-conqueror-earth-616",
+  "id-red-skull-earth-616",
+  "id-surtur",
+  "id-abomination-earth-616",
+  "id-gorr-the-god-butcher-earth-616",
+  "id-ikaris-earth-616"
+ ]
+}

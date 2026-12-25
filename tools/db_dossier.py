@@ -3,6 +3,8 @@
 Frasi originali costruite da modelli fissi; i termini tecnici non tradotti (poteri, ruoli, titoli) restano nella lingua originale tra virgolette. Un dossier si genera solo se ci sono almeno 3 sezioni con dati.
 Selezione dei «personaggi principali»: identita' di Livello B + identita' con >= 3 relazioni narrative verificate oppure ordinate tra le prime fasce di rilevanza (fumetti 40+/20-40 collegamenti Wikipedia).
 Uso: python3 tools/db_dossier.py [--scrivi]  ->  data/atlante/espansione/dossier_it.json"""
+import sys, pathlib as _pl; sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from db_w1_build import dedup_canon
 import json, pathlib, re, sys, collections
 R = pathlib.Path(__file__).resolve().parent.parent; E = R/'data/atlante/espansione'
 GEN = {'male': 'maschile', 'female': 'femminile'}
@@ -98,11 +100,12 @@ def main():
     rels = collections.defaultdict(list); nomi = {}
     for x in json.load(open(E/'relazioni_db.json'))['relazioni']:
         if x['verifica'] == 'verificata' and x['classe'] == 'narrativa': rels[x['da']].append((x['tipo'], x['da'], x['a'])); rels[x['a']].append((x['tipo'], x['da'], x['a']))
-    canon = {}
+    canon = {}; _righe = []
     for f in sorted((E/'canon').glob('w*_*.jsonl')):
         if 'arricch' in f.name: continue
         for l in f.read_text().splitlines():
-            if l.strip(): r = json.loads(l); canon.setdefault(r['id'], r)
+            if l.strip(): _righe.append(json.loads(l))
+    canon = {r['id']: r for r in dedup_canon(_righe)}   # AT1.1: stessa unione del runtime (nessun universo perso, nessun ID mescolato tra continuita' dopo la correzione)
     idxj = json.load(open(R/'atlante2/data/index.json')); idx = {v['i']: v['n'] for v in idxj['voci']}
     uni = {k: v['n'] for k, v in idxj['meta']['universi'].items()}
     for i, r in canon.items():
