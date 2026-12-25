@@ -33,3 +33,13 @@ Vedi la tabella nel messaggio finale e `/tmp` log delle guardie. Test nuovo: `py
 ## Note di integrità
 - `id-peter-parker-earth-616` e il preesistente `id-spider-man-earth-616` condividono il QID Wikidata Q79037 (stesso personaggio / mantello): NON fusi (regola «nessuna fusione solo per QID»), entrambi mantenuti; nessun ID del runtime perso (confronto HEAD vs ora: 0 ID persi, +4 nuovi).
 - Verifiche NON eseguite: Safari/iPad reali, due account, locandine TMDB reali (403 in sandbox).
+
+## Correzione preliminare AT1.3d.1 (25/12/2026, autorizzata dall'utente) — build `20261225-1400-at13d1`
+- `id-peter-parker-earth-616` e `id-spider-man-earth-616`: stesso individuo, stessa continuità (Terra-616), stesso nome civile e stesso QID Wikidata (Q79037). **Canonico = `id-spider-man-earth-616`** (ID storico del Draft/ponte ritratti, invariato); `id-peter-parker-earth-616` = **alias** (overlay `data/atlante/at13/overlay.json`, 25 alias). Entrambi gli ID restano registrati (append-only) e validi come riferimenti; ritratti, preferiti, raccolte, progressi e ricompense non riscritti né duplicati (alias risolto in lettura, come per gli altri alias).
+- Hub «Peter Parker / Spider-Man»: membro 616 = ID canonico; scheda duplicata rimossa dall'archivio di Miss Minutes (nome mantenuto come alias di ricerca, `tools/mm_atlas_db.py --scrivi`).
+- Test: at13d 47/47 (A1b/A5 aggiornati), at13c 39/39, at13b/at13/at12/at11/a3_unif/g110_map 14/0/d 70/70/f13 98/0/T0 79/0+censimento/packaging 21/21/`at13_applica --verifica` 25 alias.
+
+## Lacune residue registrate (nessuna espansione avviata)
+- Peter Parker 616/1610/1048: 0 apparizioni documentate collegate; nessun interprete per le identità scisse; Terra-1048 senza QID Wikidata (fonti secondarie); Ben Reilly/Kaine Terra-1610 solo in staging; 12 violazioni dell'invariante apparizioni-universo fuori dalla famiglia solo documentate.
+- **Test prestazionale a7 ancora APERTO:** `a7_test` 109/110, unico FAIL «nessun long task > 700 ms dopo l'apertura del catalogo» (764 e 1075 ms); riprodotto identico sul commit AT1.3c, sensibile al carico della sandbox, causa non accertata, NON dichiarato risolto (da misurare su dispositivo reale).
+- Safari/iPad reali, due account, locandine TMDB reali NON eseguiti; approvazione definitiva subordinata al collaudo reale.

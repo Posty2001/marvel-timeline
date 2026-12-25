@@ -25,7 +25,8 @@
   "id-great-lakes-avengers": "org-great-lakes-avengers",
   "id-odin": "id-odino",
   "id-robert-downey-jr-dottor-destino": "id-doctor-doom",
-  "id-guardiani-della-galassia": "org-guardians-of-the-galaxy"
+  "id-guardiani-della-galassia": "org-guardians-of-the-galaxy",
+  "id-peter-parker-earth-616": "id-spider-man-earth-616"
  },
  "tipo": {
   "id-west-coast-avengers": "o",
@@ -254,7 +255,7 @@
   "hub-peter-parker": {
    "n": "Peter Parker / Spider-Man",
    "membri": [
-    "id-peter-parker-earth-616",
+    "id-spider-man-earth-616",
     "id-peter-parker-earth-1610",
     "id-peter-parker-earth-1048",
     "id-peter-parker-mcu",
@@ -264,14 +265,14 @@
     "id-peter-b-parker"
    ],
    "ruoli": {
-    "id-peter-parker-earth-616": "Terra-616 · fumetti (voce del database esteso, verificata)",
     "id-peter-parker-earth-1610": "Terra-1610 · Ultimate Marvel (voce del database esteso, verificata)",
     "id-peter-parker-earth-1048": "Terra-1048 · Marvel's Spider-Man, Insomniac (documentata da fonti secondarie)",
     "id-peter-parker-mcu": "MCU",
     "id-peter-parker-raimi": "Raimi-Verse",
     "id-peter-parker-garfield": "Garfield-Verse",
     "id-peter-parker-ynfsm": "Your Friendly Neighborhood Spider-Man",
-    "id-peter-b-parker": "Spider-Verse Sony (animato)"
+    "id-peter-b-parker": "Spider-Verse Sony (animato)",
+    "id-spider-man-earth-616": "Terra-616 · fumetti (voce del database esteso, verificata)"
    },
    "esclusi": {
     "char-peter": "Peter (franchise Deadpool): altro personaggio, creato per il film Deadpool 2 (2018)",
@@ -280,7 +281,7 @@
     "id-kaine-earth-616": "Kaine: persona distinta (clone di Peter Parker), ha il proprio dossier",
     "id-miles-morales": "Miles Morales: persona distinta"
    },
-   "nota": "L'hub elenca identita' autonome (biografia, poteri, apparizioni, relazioni e continuita' propri); non ha biografia propria e non le unifica. AT1.3d: aggiunte le versioni Terra-616, Terra-1610 e Terra-1048 da fonti documentate."
+   "nota": "L'hub elenca identita' autonome (biografia, poteri, apparizioni, relazioni e continuita' propri); non ha biografia propria e non le unifica. AT1.3d: aggiunte le versioni Terra-616, Terra-1610 e Terra-1048 da fonti documentate. AT1.3d.1: Peter Parker Terra-616 e Spider-Man Terra-616 (ID storico usato dal Draft, canonico) sono lo stesso individuo; id-peter-parker-earth-616 resta valido come alias."
   },
   "hubf-scarlet-spider": {
    "n": "Scarlet Spider (mantello)",

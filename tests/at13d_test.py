@@ -18,12 +18,12 @@ reg = J('data/atlante/espansione/ids_registro.json'); reg = reg.get('ids', reg)
 for i, u, st in (('id-peter-parker-earth-616', 'uni-earth-616', 'verificata'), ('id-peter-parker-earth-1610', 'uni-earth-1610', 'verificata'), ('id-peter-parker-earth-1048', 'uni-earth-1048', 'documentata-fonte-singola')):
     r = canon.get(i)
     ok('A1 %s: esiste, universo %s, stato %s, fonti dichiarate' % (i, u, st), r and r['universo'] == u and r['stato_verifica'] == st and len(r['fonti']) >= 2 and r['tipo'] == 'identita', r)
-    ok('A1b %s: ID registrato (append-only) e nessuna fusione/alias' % i, i in reg and i not in alias and i not in alias.values())
+    ok('A1b %s: ID registrato (append-only); solo il 616 e\' alias dell\'ID storico del Draft (AT1.3d.1), gli altri nessuna fusione' % i, i in reg and ((alias.get(i) == 'id-spider-man-earth-616' and 'id-spider-man-earth-616' in reg) if i.endswith('616') else (i not in alias and i not in alias.values())))
 ok('A2 universo Earth-1048 creato con fonti dichiarate (documentata, mai XP)', canon.get('uni-earth-1048', {}).get('stato_verifica') == 'documentata-fonte-singola' and 'uni-earth-1048' in reg)
 ok('A3 il segnaposto seg-peter-parker-616 resta (ID non perso)', any(s['id'] == 'seg-peter-parker-616' for s in J('data/atlante/identita.json')['segnaposto']))
 ok('A4 nessuna apparizione inventata per le tre identita\' (nessun campo apparizioni nel canone)', all(not canon[i].get('apparizioni') for i in ('id-peter-parker-earth-616', 'id-peter-parker-earth-1610', 'id-peter-parker-earth-1048')))
 hp = at['hub']['hub-peter-parker']
-ok('A5 hub Peter Parker: 8 membri, tutte le continuita\' distinte', len(hp['membri']) == 8 and {'id-peter-parker-earth-616', 'id-peter-parker-earth-1610', 'id-peter-parker-earth-1048'} <= set(hp['membri']), hp['membri'])
+ok('A5 hub Peter Parker: 8 membri, tutte le continuita\' distinte', len(hp['membri']) == 8 and {'id-spider-man-earth-616', 'id-peter-parker-earth-1610', 'id-peter-parker-earth-1048'} <= set(hp['membri']) and 'id-peter-parker-earth-616' not in hp['membri'] and at['alias'].get('id-peter-parker-earth-616') == 'id-spider-man-earth-616', hp['membri'])
 ok('A6 Kaine e Ben Reilly: hub «Scarlet Spider» con le due persone distinte, il mantello e il Ben Reilly Noir esclusi', at['hub']['hubf-scarlet-spider']['membri'] == ['id-ben-reilly-earth-616', 'id-kaine-earth-616'] and 'id-scarlet-spider' in at['hub']['hubf-scarlet-spider']['esclusi'] and 'id-ben-reilly-the-spider' in at['hub']['hubf-scarlet-spider']['esclusi'])
 ok('A7 hub «Ben Reilly»: 616 + Spider-Noir-verse come varianti omonime (nessuna fusione)', at['hub']['hubf-ben-reilly']['membri'] == ['id-ben-reilly-earth-616', 'id-ben-reilly-the-spider'] and 'id-ben-reilly-earth-616' not in alias)
 # ---------- B. le 12 contaminazioni ----------
@@ -67,7 +67,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     # ---------- D. Peter Parker: hub -> identita' -> hub ----------
     ctx, pg = apri(b, 'hub-peter-parker'); r = pg.evaluate(ST2)
-    ok('D1 hub Peter Parker: 8 membri elencati con le tre nuove versioni', r['v'] == 'hub' and all(x in r['t'] for x in ('Peter Parker (Earth-616)', 'Peter Parker (Earth-1610)', 'Peter Parker (Earth-1048)')), r['t'][:300])
+    ok('D1 hub Peter Parker: 8 membri elencati con le tre nuove versioni', r['v'] == 'hub' and all(x in r['t'] for x in ('Spider-Man (Earth-616)', 'Peter Parker (Earth-1610)', 'Peter Parker (Earth-1048)')), r['t'][:300])
     ok('D2 dall\'hub si apre l\'identita\' Earth-1610', clicca(pg, 'Peter Parker (Earth-1610)'))
     pg.wait_for_timeout(900); r = pg.evaluate(ST2)
     ok('D2b scheda Earth-1610: aperta, con fonti e senza apparizioni inventate', r['id'] == 'id-peter-parker-earth-1610' and 'Fonti' in r['t'] and 'N°' not in r['t'].split('Fonti')[0][-400:], (r['id'], r['t'][:200]))
