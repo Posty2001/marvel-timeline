@@ -31,13 +31,31 @@ def famiglie(ids, esclusi_alias):
         nome = re.sub(r'\s*\([^)]*\)\s*$', '', ids[vs[0]]['n']).strip()
         out['hubf-' + base] = {'n': nome, 'membri': membri}
     return out, dubbi
+def app_shard():
+    m = {}
+    for f in glob.glob(R + 'd/*.json'):
+        for k, v in json.load(open(f)).items():
+            if v.get('app'): m[k] = v['app']
+    return m
+def derivate(ov, app):
+    """Apparizioni di una squadra dedotte SOLO da fatti documentati: l'opera porta il nome della squadra nel titolo e vi compare almeno un'identità membro con quell'apparizione. Mai aggiunte opere senza questo doppio riscontro."""
+    out = {}
+    for org, cfg in (ov.get('derivate') or {}).items():
+        gia = {a[0] for a in app.get(org, [])} | {a[0] for a in ov['app'].get(org, [])}; righe = {}
+        for m in cfg['membri']:
+            for a in app.get(m, []):
+                if cfg['titolo'].lower() in (a[1] or '').lower() and a[0] not in gia: righe.setdefault(a[0], [a[0], a[1], '', []])[3].append(m)
+        out[org] = [[n, t, 'Dedotta dal titolo e dalle apparizioni documentate dei membri (%d): non da una fonte propria della squadra.' % len(ms)] for n, t, _, ms in sorted(righe.values())]
+    return out
 def costruisci():
     ov, ids = carica()
     fam, dubbi = famiglie(ids, set(ov['alias']))
     for k in ov['hub']: fam.pop(k, None)
     fam.pop('hubf-kang', None)
     hub = dict(fam); hub.update(ov['hub'])
-    return {'v': 1, 'alias': ov['alias'], 'tipo': ov['tipo'], 'campi': ov['campi'], 'nome': ov['nome'], 'app': ov['app'], 'hub': hub, 'omonimie_escluse': dubbi}, ids, ov
+    appfin = {k: list(v) for k, v in ov['app'].items()}
+    for k, v in derivate(ov, app_shard()).items(): appfin[k] = appfin.get(k, []) + v
+    return {'v': 1, 'alias': ov['alias'], 'tipo': ov['tipo'], 'campi': ov['campi'], 'nome': ov['nome'], 'app': appfin, 'hub': hub, 'omonimie_escluse': dubbi}, ids, ov
 def verifica(o, ids, ov):
     err = []
     for a, c in o['alias'].items():

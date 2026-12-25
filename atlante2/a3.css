@@ -307,3 +307,6 @@ html:has(#atlas2Toggle:checked + #atlas2 .a3) #mmFab:focus-visible, html:has(#at
 .a3r-cc small { opacity: .7; overflow-wrap: anywhere; }
 .a3r-ca { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .a3r-b.arm { outline: 2px solid #c0392b; }
+
+/* AT1.3c: locandina nelle righe delle apparizioni */
+.a3-app .a3-ap { flex: none; width: 34px; height: 51px; object-fit: cover; border-radius: 4px; border: 1px solid var(--a3-line, #2f2619); background: #15120d; }

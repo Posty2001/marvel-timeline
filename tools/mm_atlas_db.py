@@ -34,6 +34,15 @@ def costruisci():
         out.append({'id': 'db:' + i, 'name': nome, 'aliases': ([nome] + r.get('alias', []))[:6], 'category': 'scheda',
                     'universe': u, 'text': t[:620], 'source': 'TVA Atlas · Database Expansion (' + ('Wikidata CC0' if any(x['fonte'] == 'Wikidata' for x in r.get('fonti', [])) else 'Comic Vine (solo ID) + Marvel Database') + ('; MCU Wiki/Marvel Database CC BY-SA, fatti' if any('CC BY-SA' in (x.get('licenza') or '') for x in r.get('fonti', [])) else '') + ')',
                     'spoiler': bool(f.get('morte')), 'verification': ('documentata da fonte singola (non verificata)' if r.get('stato_verifica') == 'documentata-fonte-singola' else 'verificata')})
+    # AT1.3c: le schede che l'Atlante ha unificato via alias (data/at13.json) non compaiono due volte: resta la canonica, il nome dell'alias diventa un suo alias di ricerca
+    try:
+        al = json.load(open(R/'atlante2/data/at13.json')).get('alias', {}); byid = {x['id']: x for x in out}; drop = set()
+        for a, c in al.items():
+            A, C = byid.get('db:' + a), byid.get('db:' + c)
+            if A and C and A is not C:
+                C['aliases'] = list(dict.fromkeys(C['aliases'] + A['aliases']))[:8]; drop.add('db:' + a)
+        out = [x for x in out if x['id'] not in drop]
+    except (OSError, ValueError): pass
     return {'schema': 'knowledge-db-1', 'note': 'Voci del canon della Database Expansion; dati pubblici, nessun dato personale; omonimi mai fusi (continuita\' nel campo universe).', 'records': out}
 def main():
     d = costruisci(); ids = [r['id'] for r in d['records']]; ok = len(ids) == len(set(ids)) and all(r['text'] and r['verification'] in ('verificata', 'documentata da fonte singola (non verificata)') for r in d['records'])

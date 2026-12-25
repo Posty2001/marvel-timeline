@@ -38,7 +38,8 @@
   "id-asgardian": "S",
   "id-chitauri": "S",
   "id-kree": "S",
-  "id-inhumans": "S"
+  "id-inhumans": "S",
+  "id-symbiote": "S"
  },
  "campi": {
   "id-mobius": {
@@ -110,6 +111,149 @@
     "id-kangaroo": "Kangaroo: personaggio distinto (omonimia parziale del nome)"
    },
    "nota": "Hub di famiglia: raccoglie identita' documentate come incarnazioni o varianti di Kang. Non e' un personaggio e non unifica le identita': ciascuna ha dossier, ritratto e apparizioni propri."
+  },
+  "hubf-miles-morales": {
+   "n": "Miles Morales",
+   "membri": [
+    "id-miles-morales",
+    "id-miles-morales-earth-616"
+   ],
+   "ruoli": {
+    "id-miles-morales": "Spider-Verse Sony (animato) · N°025 e N°026",
+    "id-miles-morales-earth-616": "Terra-616 · voce del database esteso (fumetti)"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce è una versione distinta (altra continuità o altra incarnazione); l'appartenenza all'hub non è una relazione narrativa né una fusione."
+  },
+  "hubf-spider-man-noir": {
+   "n": "Spider-Man Noir",
+   "membri": [
+    "id-spider-man-noir",
+    "id-spider-man-noir-earth-616"
+   ],
+   "ruoli": {
+    "id-spider-man-noir": "Spider-Verse Sony (animato) · N°025",
+    "id-spider-man-noir-earth-616": "Terra-616 · voce del database esteso (fumetti)"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce è una versione distinta (altra continuità o altra incarnazione); l'appartenenza all'hub non è una relazione narrativa né una fusione.",
+   "esclusi": {
+    "id-ben-reilly-the-spider": "Ben Reilly/The Spider (Spider-Noir-verse, N°039): personaggio distinto, non una versione di Spider-Man Noir"
+   }
+  },
+  "hubf-spider-man-2099": {
+   "n": "Spider-Man 2099 (Miguel O'Hara)",
+   "membri": [
+    "id-miguel-o-hara-spider-man-2099",
+    "id-spider-man-2099-earth-616"
+   ],
+   "ruoli": {
+    "id-miguel-o-hara-spider-man-2099": "Spider-Verse Sony (animato) · N°026",
+    "id-spider-man-2099-earth-616": "Terra-616 · voce del database esteso (fumetti)"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce è una versione distinta (altra continuità o altra incarnazione); l'appartenenza all'hub non è una relazione narrativa né una fusione."
+  },
+  "hubf-eddie-brock": {
+   "n": "Eddie Brock / Venom",
+   "membri": [
+    "id-eddie-brock-venom",
+    "id-eddie-brock-venom-ssu",
+    "id-eddie-brock-earth-616"
+   ],
+   "ruoli": {
+    "id-eddie-brock-venom": "Raimi-Verse · Spider-Man 3 (N°003)",
+    "id-eddie-brock-venom-ssu": "Sony's Spider-Man Universe · N°006, N°007, N°011",
+    "id-eddie-brock-earth-616": "Terra-616 · voce del database esteso (fumetti)"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce è una versione distinta (altra continuità o altra incarnazione); l'appartenenza all'hub non è una relazione narrativa né una fusione.",
+   "esclusi": {
+    "id-venom-earth-616": "Venom (Earth-616): identità del simbionte/personaggio Venom nei fumetti, distinta dalla persona Eddie Brock; altri ospiti hanno portato il nome Venom",
+    "id-mac-gargan-earth-616": "Mac Gargan ha portato il nome Venom: persona differente che condivide il mantello",
+    "id-flash-thompson": "Flash Thompson: altra persona (altri ospiti del simbionte)"
+   }
+  },
+  "hubf-gwen-stacy": {
+   "n": "Gwen Stacy",
+   "membri": [
+    "id-gwen-stacy-garfield",
+    "id-gwen-stacy-spider-woman",
+    "id-gwen-stacy-earth-616"
+   ],
+   "ruoli": {
+    "id-gwen-stacy-garfield": "Garfield-Verse · The Amazing Spider-Man e The Amazing Spider-Man 2 (N°004, N°005)",
+    "id-gwen-stacy-spider-woman": "Spider-Verse Sony (animato) · Spider-Woman/Spider-Gwen (N°025, N°026)",
+    "id-gwen-stacy-earth-616": "Terra-616 · voce del database esteso (fumetti)"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce è una versione distinta (altra continuità o altra incarnazione); l'appartenenza all'hub non è una relazione narrativa né una fusione.",
+   "esclusi": {
+    "id-spider-woman-earth-616-q20979395": "Spider-Woman (Gwen Stacy), voce del database etichettata Terra-616: continuità non verificata (nei fumetti Spider-Gwen è di Earth-65), lasciata separata",
+    "id-spider-woman-earth-616": "Spider-Woman (Jessica Drew): altra persona che condivide il mantello"
+   }
+  },
+  "hubf-norman-osborn": {
+   "n": "Norman Osborn / Green Goblin",
+   "membri": [
+    "id-norman-osborn-green-goblin",
+    "id-norman-osborn-ynfsm",
+    "id-norman-osborn-earth-616"
+   ],
+   "ruoli": {
+    "id-norman-osborn-green-goblin": "Raimi-Verse · N°001 e N°099",
+    "id-norman-osborn-ynfsm": "Your Friendly Neighborhood Spider-Man-verse · N°120",
+    "id-norman-osborn-earth-616": "Terra-616 · voce del database esteso (fumetti)"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce è una versione distinta (altra continuità o altra incarnazione); l'appartenenza all'hub non è una relazione narrativa né una fusione."
+  },
+  "hubf-cletus-kasady": {
+   "n": "Cletus Kasady / Carnage",
+   "membri": [
+    "id-cletus-kasady-carnage",
+    "id-cletus-kasady-earth-616"
+   ],
+   "ruoli": {
+    "id-cletus-kasady-carnage": "Sony's Spider-Man Universe · N°007",
+    "id-cletus-kasady-earth-616": "Terra-616 · voce del database esteso (fumetti)"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce è una versione distinta (altra continuità o altra incarnazione); l'appartenenza all'hub non è una relazione narrativa né una fusione.",
+   "esclusi": {
+    "id-carnage-earth-616": "Carnage (Earth-616): identità del simbionte/alter ego Carnage; resta separata dalla persona Cletus Kasady"
+   }
+  },
+  "hubf-simbionti": {
+   "n": "Simbionti di Spider-Man (Venom, Carnage e discendenti)",
+   "membri": [
+    "id-venom-earth-616",
+    "id-carnage-earth-616",
+    "id-toxin",
+    "id-scream",
+    "id-riot-earth-616",
+    "id-hybrid"
+   ],
+   "ruoli": {
+    "id-venom-earth-616": "Terra-616 · Venom (alias registrati: Eddie Brock, Simbionte)",
+    "id-carnage-earth-616": "Terra-616 · Carnage (alias registrato: Cletus Kasady)",
+    "id-toxin": "Terra-616 · Wikidata: «parte dei simbionti della famiglia di Venom»",
+    "id-scream": "Terra-616 · voce del database esteso",
+    "id-riot-earth-616": "Terra-616 · voce del database esteso",
+    "id-hybrid": "Terra-616 · voce del database esteso"
+   },
+   "nota": "Raccolta di identità della continuità dei fumetti legate al simbionte Venom, documentate nel database esteso. Non descrive parentele né sostituisce le relazioni narrative del Nexus: si basa solo sui nomi, sugli alias registrati e sulle descrizioni Wikidata.",
+   "esclusi": {
+    "id-symbiote": "Symbiote: la specie (Klyntar), riclassificata come specie e non come personaggio",
+    "id-knull-earth-616": "Knull: divinità/creatore dei simbionti, personaggio distinto",
+    "id-carlton-drake-riot": "Carlton Drake/Riot (SSU): continuità diversa (Sony's Spider-Man Universe)"
+   }
+  }
+ },
+ "derivate": {
+  "org-guardians-of-the-galaxy": {
+   "titolo": "Guardians of the Galaxy",
+   "membri": [
+    "id-peter-quill-star-lord",
+    "id-rocket",
+    "id-gamora",
+    "id-drax",
+    "id-nebula",
+    "id-mantis"
+   ]
   }
  }
 }

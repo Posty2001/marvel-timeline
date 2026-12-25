@@ -1,7 +1,7 @@
 {
  "conteggi": {
-  "attivi": 7171,
-  "totale": 7187
+  "attivi": 7174,
+  "totale": 7190
  },
  "ids": {
   "art-absorbatron": {
@@ -27554,6 +27554,16 @@
    "stato": "attivo",
    "tipo": "p"
   },
+  "id-eddie-brock-venom-ssu": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-eddie-brock-venom"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
+  },
   "id-edwin-jarvis": {
    "ondata": "W0",
    "origine": "registro-storico",
@@ -29450,6 +29460,16 @@
    "rif": "canon",
    "stato": "attivo",
    "tipo": "identita"
+  },
+  "id-gwen-stacy-garfield": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-gwen-stacy-spider-woman"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
   },
   "id-gwen-stacy-spider-woman": {
    "ondata": "W0",
@@ -35895,6 +35915,16 @@
    "tipo": "identita"
   },
   "id-norman-osborn-green-goblin": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-norman-osborn-green-goblin"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
+  },
+  "id-norman-osborn-ynfsm": {
    "ondata": "W0",
    "origine": "registro-storico",
    "pagine": [
@@ -73801,7 +73831,7 @@
    "tipo": "variante"
   }
  },
- "ids_sha256": "249e6aa3f6a0e7c28631929b82d22e12cabe9f9bdf276c0b128ade561b53448e",
+ "ids_sha256": "ed6b9afb8201c67c12f6ad917ec2eb41986e088455f5b6af083871ea0e79c500",
  "politica": "append-only; ID mai riusati; rimozioni solo come lapide con redirect",
  "versione": 1
 }

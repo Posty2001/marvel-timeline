@@ -35,7 +35,12 @@
   function remapRel(d) {
     if (!d || !d.r || !AT.alias) return d; var seen = {}, out = [];
     d.r.forEach(function (r) { var a = AT.alias[r[0]] || r[0], b = AT.alias[r[1]] || r[1]; if (a === b) return; var k = a + '|' + b + '|' + r[2]; if (seen[k]) return; seen[k] = 1; var x = r.slice(); x[0] = a; x[1] = b; out.push(x); });
-    d.r = out; return d;
+    d.r = out;
+    if (d.app && typeof d.app === 'object') {   /* AT1.3c: anche le co-apparizioni seguono gli alias (nessun nodo fantasma); unione senza doppioni */
+      var na = {}; Object.keys(d.app).forEach(function (k) { var c = AT.alias[k] || k, cur = na[c] || (na[c] = []); (d.app[k] || []).forEach(function (n) { if (cur.indexOf(n) < 0) cur.push(n); }); });
+      d.app = na;
+    }
+    return d;
   }
   function save(k, v) { try { W.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage non disponibile: nessun effetto */ } }
   function load(k) { try { return JSON.parse(W.localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -516,9 +521,17 @@
     var FV = W.marvelIdDaNumeroVisibile, id = 'item-' + (FV ? FV(n) : n); var ok = !!(W.tvaIdx && W.tvaIdx.titoli && W.tvaIdx.titoli[id]);
     return { id: id, ok: ok };
   }
+  /* AT1.3c: locandina dell'opera dai riferimenti già presenti (Timeline/TMDB), solo URL; senza locandina la riga resta solo testo */
+  function posterEl(itemId) {
+    try {
+      var t = W.tvaIdx && W.tvaIdx.titoli && W.tvaIdx.titoli[itemId], src = '', P = t && W.tvaTmdb && W.tvaTmdb.poster ? W.tvaTmdb.poster(t.num, 'thumb') : null;
+      if (P && P.src && P.kind !== 'tv-anim') src = P.src; else { var im0 = t && t.li && t.li.querySelector('img'); if (im0) src = im0.currentSrc || im0.src || ''; }
+      if (!src) return null; var im = D.createElement('img'); im.className = 'a3-ap'; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.referrerPolicy = 'no-referrer'; im.src = src; im.addEventListener('error', function () { im.remove(); }); return im;
+    } catch (e) { return null; }
+  }
   function appsBlock(d) {
     var w = h('div', 'a3-apps'); d.app.forEach(function (a) {
-      var r = nBtn(a[0]), row = h('div', 'a3-app'); row.appendChild(h('span', 'n', 'N°' + a[0])); row.appendChild(h('span', 'tt', a[1] || 'Titolo non indicato nella scheda')); if (a[2]) row.appendChild(h('span', 'soft', a[2]));
+      var r = nBtn(a[0]), row = h('div', 'a3-app'); var pe = posterEl(r.id); if (pe) row.appendChild(pe); row.appendChild(h('span', 'n', 'N°' + a[0])); row.appendChild(h('span', 'tt', a[1] || 'Titolo non indicato nella scheda')); if (a[2]) row.appendChild(h('span', 'soft', a[2]));
       if (r.ok) { row.appendChild(btn('', 'Scheda', function () { W.tvaGo('item', r.id); }, { 'aria-label': 'Apri la scheda di ' + (a[1] || a[0]) })); row.appendChild(btn('', 'Timeline', function () { W.tvaGo('item', r.id, { scheda: true }); }, { 'aria-label': 'Mostra nella Timeline: ' + (a[1] || a[0]) })); }
       w.appendChild(row);
     }); return w;

@@ -100,10 +100,7 @@
    "sorgente_identita": "id-eddie-brock-venom",
    "sorgente_universo": "uni-earth-96283-raimi-verse",
    "sorgente_apparizioni": [
-    "003",
-    "006",
-    "007",
-    "011"
+    "003"
    ],
    "identita": "id-peter-parker-raimi",
    "proposta_universo": "uni-earth-96283-raimi-verse",
@@ -155,21 +152,16 @@
    "a_pagina": "char-peter-parker",
    "origine": "link scheda",
    "sorgente_identita": "id-gwen-stacy-spider-woman",
-   "sorgente_universo": "uni-earth-120703-garfield-verse",
+   "sorgente_universo": "uni-spider-verse-sony-animato",
    "sorgente_apparizioni": [
-    "004",
-    "005",
     "025",
     "026"
    ],
    "identita": "id-peter-parker-garfield",
    "proposta_universo": "uni-earth-120703-garfield-verse",
-   "apparizioni_comuni": [
-    "004",
-    "005"
-   ],
-   "esito": "verificata",
-   "prova": "stesso universo (uni-earth-120703-garfield-verse); apparizioni comuni: N°004, N°005"
+   "apparizioni_comuni": [],
+   "esito": "non confermata",
+   "prova": ""
   },
   {
    "da": "char-karen-page",
@@ -446,8 +438,7 @@
    "sorgente_universo": "uni-earth-96283-raimi-verse",
    "sorgente_apparizioni": [
     "001",
-    "099",
-    "120"
+    "099"
    ],
    "identita": "id-peter-parker-raimi",
    "proposta_universo": "uni-earth-96283-raimi-verse",
@@ -524,10 +515,7 @@
    "sorgente_identita": "id-eddie-brock-venom",
    "sorgente_universo": "uni-earth-96283-raimi-verse",
    "sorgente_apparizioni": [
-    "003",
-    "006",
-    "007",
-    "011"
+    "003"
    ],
    "identita": "id-peter-parker-raimi",
    "proposta_universo": "uni-earth-96283-raimi-verse",
@@ -543,21 +531,16 @@
    "a_pagina": "char-peter-parker",
    "origine": "grafo (titolo)",
    "sorgente_identita": "id-gwen-stacy-spider-woman",
-   "sorgente_universo": "uni-earth-120703-garfield-verse",
+   "sorgente_universo": "uni-spider-verse-sony-animato",
    "sorgente_apparizioni": [
-    "004",
-    "005",
     "025",
     "026"
    ],
    "identita": "id-peter-parker-garfield",
    "proposta_universo": "uni-earth-120703-garfield-verse",
-   "apparizioni_comuni": [
-    "004",
-    "005"
-   ],
-   "esito": "verificata",
-   "prova": "stesso universo (uni-earth-120703-garfield-verse); apparizioni comuni: N°004, N°005"
+   "apparizioni_comuni": [],
+   "esito": "non confermata",
+   "prova": ""
   },
   {
    "da": "char-curt-connors-lizard",
@@ -1016,6 +999,48 @@
    "regola": "R5"
   },
   {
+   "da": "char-gwen-stacy-spider-woman",
+   "da_nome": "Gwen Stacy/Spider-Woman",
+   "a_pagina": "char-peter-parker",
+   "origine": "link scheda",
+   "sorgente_identita": "id-gwen-stacy-spider-woman",
+   "sorgente_universo": "uni-spider-verse-sony-animato",
+   "sorgente_apparizioni": [
+    "025",
+    "026"
+   ],
+   "continuita": "Spider-Verse Sony (animato) · Universo autonomo",
+   "possibili": [
+    {
+     "id": "id-peter-parker-mcu",
+     "nome": "Peter Parker (MCU)",
+     "universo": "uni-earth-199999-mcu",
+     "comuni": []
+    },
+    {
+     "id": "id-peter-parker-raimi",
+     "nome": "Peter Parker (Raimi-Verse)",
+     "universo": "uni-earth-96283-raimi-verse",
+     "comuni": []
+    },
+    {
+     "id": "id-peter-parker-garfield",
+     "nome": "Peter Parker (Garfield-Verse)",
+     "universo": "uni-earth-120703-garfield-verse",
+     "comuni": []
+    },
+    {
+     "id": "id-peter-parker-ynfsm",
+     "nome": "Peter Parker (Your Friendly Neighborhood Spider-Man)",
+     "universo": "uni-your-friendly-neighborhood-spider-man-verse",
+     "comuni": []
+    }
+   ],
+   "raccomandato": "hub-peter-parker",
+   "motivo": "nessuna continuita' dimostrata per la scheda sorgente: collegamento all'hub, nessuna relazione narrativa attribuita",
+   "stato": "da decidere"
+  },
+  {
    "da": "char-harry-osborn-green-goblin",
    "da_nome": "Harry Osborn/Green Goblin",
    "a_pagina": "char-peter-parker",
@@ -1132,8 +1157,7 @@
    "sorgente_universo": "uni-earth-96283-raimi-verse",
    "sorgente_apparizioni": [
     "001",
-    "099",
-    "120"
+    "099"
    ],
    "continuita": "Earth-96283 — Raimi-Verse",
    "possibili": [
@@ -1166,9 +1190,7 @@
      "id": "id-peter-parker-ynfsm",
      "nome": "Peter Parker (Your Friendly Neighborhood Spider-Man)",
      "universo": "uni-your-friendly-neighborhood-spider-man-verse",
-     "comuni": [
-      "120"
-     ]
+     "comuni": []
     }
    ],
    "raccomandato": "id-peter-parker-raimi",
@@ -1309,8 +1331,7 @@
    "sorgente_universo": "uni-earth-96283-raimi-verse",
    "sorgente_apparizioni": [
     "001",
-    "099",
-    "120"
+    "099"
    ],
    "continuita": "Earth-96283 — Raimi-Verse",
    "possibili": [
@@ -1343,9 +1364,7 @@
      "id": "id-peter-parker-ynfsm",
      "nome": "Peter Parker (Your Friendly Neighborhood Spider-Man)",
      "universo": "uni-your-friendly-neighborhood-spider-man-verse",
-     "comuni": [
-      "120"
-     ]
+     "comuni": []
     }
    ],
    "raccomandato": "id-peter-parker-raimi",
@@ -1400,6 +1419,48 @@
    "motivo": "stesso universo (uni-earth-96283-raimi-verse) di una sola identita' candidata",
    "stato": "risolto",
    "regola": "R1"
+  },
+  {
+   "da": "char-gwen-stacy-spider-woman",
+   "da_nome": "Gwen Stacy/Spider-Woman",
+   "a_pagina": "char-peter-parker",
+   "origine": "grafo (titolo)",
+   "sorgente_identita": "id-gwen-stacy-spider-woman",
+   "sorgente_universo": "uni-spider-verse-sony-animato",
+   "sorgente_apparizioni": [
+    "025",
+    "026"
+   ],
+   "continuita": "Spider-Verse Sony (animato) · Universo autonomo",
+   "possibili": [
+    {
+     "id": "id-peter-parker-mcu",
+     "nome": "Peter Parker (MCU)",
+     "universo": "uni-earth-199999-mcu",
+     "comuni": []
+    },
+    {
+     "id": "id-peter-parker-raimi",
+     "nome": "Peter Parker (Raimi-Verse)",
+     "universo": "uni-earth-96283-raimi-verse",
+     "comuni": []
+    },
+    {
+     "id": "id-peter-parker-garfield",
+     "nome": "Peter Parker (Garfield-Verse)",
+     "universo": "uni-earth-120703-garfield-verse",
+     "comuni": []
+    },
+    {
+     "id": "id-peter-parker-ynfsm",
+     "nome": "Peter Parker (Your Friendly Neighborhood Spider-Man)",
+     "universo": "uni-your-friendly-neighborhood-spider-man-verse",
+     "comuni": []
+    }
+   ],
+   "raccomandato": "hub-peter-parker",
+   "motivo": "nessuna continuita' dimostrata per la scheda sorgente: collegamento all'hub, nessuna relazione narrativa attribuita",
+   "stato": "da decidere"
   },
   {
    "da": "char-matt-murdock-daredevil",

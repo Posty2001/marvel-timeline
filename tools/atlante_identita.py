@@ -201,6 +201,30 @@ def costruisci():
                    note="Separato dalle identita' Raimi e Webb per decisione dell'utente (25/11/2026). I campi della scheda condivisa restano attribuiti all'identita' Raimi."))
     rel('id-harry-osborn-green-goblin', 'id-harry-osborn-ynfsm', 'stessa_scheda_atlante', 'stessa_scheda_atlante', False, ['int-identita', 'int-mv'], "dati interni: la scheda char-harry-osborn-green-goblin copre piu' continuita'; nessuna parentela narrativa dichiarata", "Continuita' distinte: identita' distinte, non unificate.")
     rel('id-harry-osborn-webb', 'id-harry-osborn-ynfsm', 'stessa_scheda_atlante', 'stessa_scheda_atlante', False, ['int-identita', 'int-mv'], "dati interni: la scheda char-harry-osborn-green-goblin copre piu' continuita'; nessuna parentela narrativa dichiarata", "Continuita' distinte: identita' distinte, non unificate.")
+    # AT1.3c — caso di riferimento Spider-Man: tre identita' che riunivano PERSONE/continuita' diverse (invariante «ogni apparizione appartiene all'universo dell'identita'»,
+    # verificato con mvMapData e col campo UNIVERSI della scheda). Stesso schema di Harry Osborn: l'ID esistente resta (ritratti, preferiti, progressi, stessa pagina canonica)
+    # e tiene la continuita' coerente col suo nome; le apparizioni delle altre continuita' passano a una nuova identita', tracciate in apparizioni_spostate. Nessun interprete aggiunto
+    # se non documentato nella scheda; nessuna fusione.
+    def scindi(base, nuovo, nome_nuovo, uni_nuovo, spostate, nome_base=None, uni_base=None, nota_base='', nota_nuovo='', interpreti_base=None):
+        b = next(i for i in I if i['id'] == base); T = titoli(uni_nuovo)
+        assert all(n in b['apparizioni'] and n in T for n in spostate), (base, spostate)
+        b['apparizioni'] = [n for n in b['apparizioni'] if n not in spostate]; b['apparizioni_spostate'] = dict(b.get('apparizioni_spostate') or {}, **{n: nuovo for n in spostate})
+        if nome_base: b['alias'] = sorted(set(b['alias']) | {b['nome']}); b['nome'] = nome_base
+        if uni_base: b['universo'] = uni_base
+        if interpreti_base: b['interpreti'] = interpreti_base
+        b['nota'] = nota_base
+        I.append(ident(nuovo, nome_nuovo, 'identita', uni_nuovo, b['pagine'], b['pagina_principale'], [], ['int-identita', 'int-mv'], apparizioni=list(spostate),
+                       verifica="parziale: continuita' dichiarata da mvMapData (N°" + ', '.join(spostate) + " in " + uni_nuovo + ") e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito", note=nota_nuovo))
+        rel(base, nuovo, 'stessa_scheda_atlante', 'stessa_scheda_atlante', False, ['int-identita', 'int-mv'], "dati interni: la scheda " + b['pagina_principale'] + " copre piu' continuita'; nessuna parentela narrativa dichiarata", "Continuita' distinte: identita' distinte, non unificate.")
+    scindi('id-eddie-brock-venom', 'id-eddie-brock-venom-ssu', 'Eddie Brock/Venom (SSU)', 'uni-sony-s-spider-man-universe-ssu', ['006', '007', '011'], nome_base='Eddie Brock/Venom (Raimi)',
+           nota_base="N°003 (Spider-Man 3, Raimi-Verse). Le apparizioni N°006, N°007 e N°011 appartengono a Sony's Spider-Man Universe e sono in id-eddie-brock-venom-ssu (AT1.3c).",
+           nota_nuovo="Separato da id-eddie-brock-venom (Raimi): la scheda condivisa riporta insieme Earth-96283 e Sony's Spider-Man Universe. Identita' distinte, non unificate (AT1.3c).")
+    scindi('id-gwen-stacy-spider-woman', 'id-gwen-stacy-garfield', 'Gwen Stacy (Garfield-Verse)', 'uni-earth-120703-garfield-verse', ['004', '005'], nome_base='Gwen Stacy/Spider-Woman (Spider-Verse)', uni_base='uni-spider-verse-sony-animato',
+           nota_base="Il nome e il ritratto storico di questo ID sono quelli di Spider-Woman/Spider-Gwen: restano qui con N°025 e N°026 (Spider-Verse Sony, animato). N°004 e N°005 (Garfield-Verse) sono in id-gwen-stacy-garfield (AT1.3c). Nei fumetti Spider-Gwen e' di Earth-65: nessuna unificazione con altre continuita'.",
+           nota_nuovo="Separata da id-gwen-stacy-spider-woman: la scheda condivisa riporta insieme Earth-120703 e il Spider-Verse animato Sony, che sono persone diverse in continuita' diverse. Identita' distinte, non unificate (AT1.3c).")
+    scindi('id-norman-osborn-green-goblin', 'id-norman-osborn-ynfsm', 'Norman Osborn/Green Goblin (Your Friendly Neighborhood Spider-Man)', 'uni-your-friendly-neighborhood-spider-man-verse', ['120'], nome_base='Norman Osborn/Green Goblin (Raimi)',
+           nota_base="N°001 e N°099 (Raimi-Verse; la scheda indica Willem Dafoe). N°120 (Your Friendly Neighborhood Spider-Man) appartiene a un'altra continuita' ed e' in id-norman-osborn-ynfsm (AT1.3c).",
+           nota_nuovo="Separato da id-norman-osborn-green-goblin (Raimi): N°120 e' in una continuita' diversa (campo UNIVERSI della scheda). Identita' distinte, non unificate (AT1.3c).", interpreti_base=['Willem Dafoe'])
     # Matt Murdock: Ben Affleck (Daredevil 2003) e Charlie Cox (MCU: Netflix + Marvel Studios) in due identita' (richiesta dell'utente, 26/11/2026).
     # Stesso schema di Wolverine/Harry: id-matt-murdock-daredevil resta (stesso ID, stessa pagina canonica; le immagini candidate e gli eventuali ritratti salvati
     # sono legati a questo ID e alla sola N°035) e rappresenta la continuita' del film 2003; le apparizioni MCU passano a id-matt-murdock-mcu, tracciate in apparizioni_spostate.

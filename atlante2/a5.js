@@ -99,17 +99,20 @@
     (recs || []).forEach(function (r) { var k = relKey(r); if (!k || st.rel[k]) return; var xp = relDayCount(st, day) < REL_DAY_MAX ? REW.rel : 0; st.rel[k] = { ts: now, d: day, xp: xp }; if (xp) award(st, 'rel:' + k, xp, now); added++; });
     return { added: added, badges: added ? evaluate(st, BY || {}, now, ex) : [] };
   }
-  function checkCollection(st, now) { if (st.ric['prima-raccolta']) return false; var ok = Object.keys(st.col).some(function (c) { return st.col[c].ids.length >= COLL_MIN; }); return ok ? award(st, 'prima-raccolta', REW.raccolta, now) : false; }
+  function cn(red, i) { return (red && red[i]) || i; }
+  /* AT1.3c: alias e identità canonica contano UNA volta (raccolte e ricompensa); i dati salvati non vengono riscritti */
+  function colDistinct(c, red) { var m = {}; c.ids.forEach(function (i) { m[cn(red, i)] = 1; }); return Object.keys(m); }
+  function checkCollection(st, now, red) { if (st.ric['prima-raccolta']) return false; var ok = Object.keys(st.col).some(function (c) { return colDistinct(st.col[c], red).length >= COLL_MIN; }); return ok ? award(st, 'prima-raccolta', REW.raccolta, now) : false; }
   function isExplored(m, total) { var T = THR.dossier, need = total == null ? T.sez : Math.min(T.sez, total); return need >= 1 && m.ms >= T.s && m.scroll >= T.scroll && m.sec >= need; }
   /* ---- preferiti e raccolte ---- */
   function toggleFav(st, id, now) { if (st.fav[id]) { delete st.fav[id]; return false; } st.fav[id] = now; return true; }
   function newCol(st, name, now) { name = String(name || '').trim().slice(0, 40); if (!name) return null; var id = 'c' + now.toString(36) + Math.floor(Math.random() * 1e4).toString(36); st.col[id] = { n: name, ids: [], ts: now }; return id; }
   function renameCol(st, id, name) { name = String(name || '').trim().slice(0, 40); if (!st.col[id] || !name) return false; st.col[id].n = name; return true; }
   function delCol(st, id) { if (!st.col[id]) return false; delete st.col[id]; return true; }
-  function colHas(st, cid, id) { return !!(st.col[cid] && st.col[cid].ids.indexOf(id) >= 0); }
-  function colToggle(st, cid, id) { var c = st.col[cid]; if (!c) return false; var i = c.ids.indexOf(id); if (i >= 0) { c.ids.splice(i, 1); return false; } c.ids.push(id); return true; }
+  function colHas(st, cid, id, red) { var c = st.col[cid]; return !!(c && c.ids.some(function (i) { return cn(red, i) === cn(red, id); })); }
+  function colToggle(st, cid, id, red) { var c = st.col[cid]; if (!c) return false; var t = cn(red, id), n = c.ids.length; c.ids = c.ids.filter(function (i) { return cn(red, i) !== t; }); if (c.ids.length < n) return false; c.ids.push(id); return true; }
   var Core = { KEY: KEY, CAP: CAP, BADGE_XP: BADGE_XP, REW: REW, REL_DAY_MAX: REL_DAY_MAX, COLL_MIN: COLL_MIN, BADGES: BADGES, canon: canon, exploredSet: exploredSet, uniMembers: uniMembers, hubEff: hubEff, relKey: relKey, relTotal: relTotal, checkCompletion: checkCompletion, onConfronto: onConfronto, onRelation: onRelation, checkCollection: checkCollection, THR: THR, empty: empty, sane: sane, dayStr: dayStr, addDays: addDays, schedule: schedule, creditedUntil: creditedUntil, pendingAfter: pendingAfter, award: award,
-    eligible: eligible, counts: counts, regCounts: regCounts, badgeStatus: badgeStatus, evaluate: evaluate, markExplored: markExplored, isExplored: isExplored, toggleFav: toggleFav, newCol: newCol, renameCol: renameCol, delCol: delCol, colHas: colHas, colToggle: colToggle };
+    eligible: eligible, counts: counts, regCounts: regCounts, badgeStatus: badgeStatus, evaluate: evaluate, markExplored: markExplored, isExplored: isExplored, toggleFav: toggleFav, newCol: newCol, renameCol: renameCol, delCol: delCol, colDistinct: colDistinct, colHas: colHas, colToggle: colToggle };
   if (typeof module !== 'undefined' && module.exports) { module.exports = Core; return; }
 
   /* ================= interfaccia ================= */
@@ -136,6 +139,7 @@
     var done = false; function relDone(g) { if (done) return; done = true; try { ex.relTot = Core.relTotal(g); } catch (e) { ex.relTot = null; } one(); }
     try { C.get('data/nexus/g.json').then(relDone, function () { relDone(null); }); } catch (e) { relDone(null); }
   }
+  function RED() { return (C.IDX && C.IDX.redirect) || {}; }
   function canonical(id) { var r = C.IDX && C.IDX.redirect && C.IDX.redirect[id]; return r && BY[r] ? r : id; }
 
   /* tracker del dossier: stessa apertura, tempo visibile attivo + scorrimento + sezioni consultate */
@@ -180,9 +184,9 @@
     function draw() {
       S = read(); box.textContent = ''; box.appendChild(h('h2', '', 'Raccolte'));
       var ids = Object.keys(S.col); if (!ids.length) box.appendChild(h('p', 'soft', 'Non hai ancora raccolte: creane una qui sotto.'));
-      ids.forEach(function (cid) { var row = btn('a5-row', null, function () { S = read(); Core.colToggle(S, cid, id); if (Core.checkCollection(S, Date.now())) toast('Prima raccolta con 3 schede (+' + Core.REW.raccolta + ' XP)'); write(); draw(); }, { role: 'checkbox', 'aria-checked': Core.colHas(S, cid, id) ? 'true' : 'false' }); row.appendChild(h('span', 'a5-chk', Core.colHas(S, cid, id) ? '✓' : '')); row.appendChild(h('span', '', S.col[cid].n + ' (' + S.col[cid].ids.length + ')')); box.appendChild(row); });
+      ids.forEach(function (cid) { var row = btn('a5-row', null, function () { S = read(); Core.colToggle(S, cid, id, RED()); if (Core.checkCollection(S, Date.now(), RED())) toast('Prima raccolta con 3 schede (+' + Core.REW.raccolta + ' XP)'); write(); draw(); }, { role: 'checkbox', 'aria-checked': Core.colHas(S, cid, id, RED()) ? 'true' : 'false' }); row.appendChild(h('span', 'a5-chk', Core.colHas(S, cid, id, RED()) ? '✓' : '')); row.appendChild(h('span', '', S.col[cid].n + ' (' + S.col[cid].ids.length + ')')); box.appendChild(row); });
       var inp = h('input', 'a5-inp', null, { type: 'text', maxlength: '40', placeholder: 'Nome della nuova raccolta', 'aria-label': 'Nome della nuova raccolta' });
-      var add = btn('btn fill', 'Crea e aggiungi', function () { S = read(); var cid = Core.newCol(S, inp.value, Date.now()); if (!cid) { inp.focus(); return; } Core.colToggle(S, cid, id); if (Core.checkCollection(S, Date.now())) toast('Prima raccolta con 3 schede (+' + Core.REW.raccolta + ' XP)'); write(); draw(); });
+      var add = btn('btn fill', 'Crea e aggiungi', function () { S = read(); var cid = Core.newCol(S, inp.value, Date.now()); if (!cid) { inp.focus(); return; } Core.colToggle(S, cid, id, RED()); if (Core.checkCollection(S, Date.now(), RED())) toast('Prima raccolta con 3 schede (+' + Core.REW.raccolta + ' XP)'); write(); draw(); });
       var cl = btn('btn ghost', 'Chiudi', close); box.appendChild(inp); var r2 = h('div', 'a5-btns'); r2.appendChild(add); r2.appendChild(cl); box.appendChild(r2);
     }
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); }); draw(); (D.documentElement || D.body).appendChild(ov);
@@ -198,10 +202,10 @@
     root.appendChild(h('h2', '', 'Preferiti (' + favs.length + ')')); root.appendChild(favs.length ? listOf(favs) : h('p', 'soft', 'Tocca ☆ in un dossier per salvarlo qui.'));
     var cids = Object.keys(S.col); root.appendChild(h('h2', '', 'Raccolte (' + cids.length + ')'));
     cids.forEach(function (cid) {
-      var c = S.col[cid], card = h('section', 'a5-colcard'), hd = h('div', 'a5-colhd'); hd.appendChild(h('b', '', c.n + ' · ' + c.ids.filter(function (i) { return BY[i]; }).length));
+      var c = S.col[cid], card = h('section', 'a5-colcard'), hd = h('div', 'a5-colhd'); hd.appendChild(h('b', '', c.n + ' · ' + Core.colDistinct(c, RED()).filter(function (i) { return BY[i]; }).length));
       hd.appendChild(btn('a5-mini', 'Rinomina', function () { var inp = h('input', 'a5-inp', null, { type: 'text', maxlength: '40', value: c.n, 'aria-label': 'Nuovo nome' }); var ok = btn('a5-mini', 'Salva', function () { S = read(); if (Core.renameCol(S, cid, inp.value)) { write(); viewPF(); } }); hd.textContent = ''; hd.appendChild(inp); hd.appendChild(ok); inp.focus(); }));
       var del = btn('a5-mini warn', 'Elimina', function () { del.textContent = 'Conferma eliminazione'; del.classList.add('arm'); del.onclick = function () { S = read(); Core.delCol(S, cid); write(); viewPF(); }; setTimeout(function () { if (del.isConnected) { del.textContent = 'Elimina'; del.classList.remove('arm'); del.onclick = null; } }, 4000); }); hd.appendChild(del);
-      card.appendChild(hd); card.appendChild(c.ids.length ? listOf(c.ids) : h('p', 'soft', 'Raccolta vuota: aggiungi voci dal pulsante ▤ di un dossier.')); root.appendChild(card);
+      card.appendChild(hd); card.appendChild(c.ids.length ? listOf(Core.colDistinct(c, RED())) : h('p', 'soft', 'Raccolta vuota: aggiungi voci dal pulsante ▤ di un dossier.')); root.appendChild(card);
     });
     var inp = h('input', 'a5-inp', null, { type: 'text', maxlength: '40', placeholder: 'Nuova raccolta', 'aria-label': 'Nome della nuova raccolta' });
     var mk = btn('btn fill', 'Crea raccolta', function () { S = read(); if (Core.newCol(S, inp.value, Date.now())) { write(); viewPF(); } else inp.focus(); }); var row = h('div', 'a5-btns'); row.appendChild(inp); row.appendChild(mk); root.appendChild(row);

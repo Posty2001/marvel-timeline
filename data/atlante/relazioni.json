@@ -1040,18 +1040,18 @@
    "controversa": false
   },
   {
-   "id": "rel-5f7d0868e0",
+   "id": "rel-25262d7e94",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-anne-weying",
-   "a": "id-eddie-brock-venom",
+   "a": "id-eddie-brock-venom-ssu",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-anne-weying (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-sony-s-spider-man-universe-ssu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -2700,18 +2700,18 @@
    "controversa": false
   },
   {
-   "id": "rel-a42b9eea54",
+   "id": "rel-95e9961b6e",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-capitano-stacy",
-   "a": "id-gwen-stacy-spider-woman",
+   "a": "id-gwen-stacy-garfield",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-capitano-stacy (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-120703-garfield-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -2760,18 +2760,18 @@
    "controversa": false
   },
   {
-   "id": "rel-8d0e257a15",
+   "id": "rel-0f47f53481",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-carlton-drake-riot",
-   "a": "id-eddie-brock-venom",
+   "a": "id-eddie-brock-venom-ssu",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-carlton-drake-riot (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-sony-s-spider-man-universe-ssu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -3405,18 +3405,18 @@
    "controversa": false
   },
   {
-   "id": "rel-17ab8d3444",
+   "id": "rel-b11ac5f86d",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-cletus-kasady-carnage",
-   "a": "id-eddie-brock-venom",
+   "a": "id-eddie-brock-venom-ssu",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-cletus-kasady-carnage (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-sony-s-spider-man-universe-ssu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -3885,18 +3885,18 @@
    "controversa": false
   },
   {
-   "id": "rel-44ae6ec302",
+   "id": "rel-b922ed95f5",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-curt-connors-lizard",
-   "a": "id-gwen-stacy-spider-woman",
+   "a": "id-gwen-stacy-garfield",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-curt-connors-lizard (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-120703-garfield-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5016,7 +5016,7 @@
     "scheda char-eddie-brock-venom (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-96283-raimi-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5056,7 +5056,7 @@
     "scheda char-eddie-brock-venom (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-96283-raimi-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5896,7 +5896,7 @@
     "scheda char-flint-marko-sandman (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-96283-raimi-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -6045,18 +6045,18 @@
    "controversa": false
   },
   {
-   "id": "rel-9420129f34",
+   "id": "rel-29b6af8fac",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-frances-barrison-shriek",
-   "a": "id-eddie-brock-venom",
+   "a": "id-eddie-brock-venom-ssu",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-frances-barrison-shriek (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-sony-s-spider-man-universe-ssu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7106,10 +7106,10 @@
    "controversa": false
   },
   {
-   "id": "rel-695dc28b63",
+   "id": "rel-ffed0bed72",
    "tipo": "correlato",
    "classe": "editoriale",
-   "da": "id-gwen-stacy-spider-woman",
+   "da": "id-gwen-stacy-garfield",
    "a": "id-capitano-stacy",
    "simmetrica": false,
    "qualifica": null,
@@ -7117,7 +7117,7 @@
     "scheda char-gwen-stacy-spider-woman (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-120703-garfield-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7126,10 +7126,10 @@
    "controversa": false
   },
   {
-   "id": "rel-9b1cf5bc16",
+   "id": "rel-ea4189e034",
    "tipo": "correlato",
    "classe": "editoriale",
-   "da": "id-gwen-stacy-spider-woman",
+   "da": "id-gwen-stacy-garfield",
    "a": "id-curt-connors-lizard",
    "simmetrica": false,
    "qualifica": null,
@@ -7137,7 +7137,7 @@
     "scheda char-gwen-stacy-spider-woman (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-120703-garfield-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7146,10 +7146,10 @@
    "controversa": false
   },
   {
-   "id": "rel-47e508f0c5",
+   "id": "rel-7c97b6ec87",
    "tipo": "correlato",
    "classe": "editoriale",
-   "da": "id-gwen-stacy-spider-woman",
+   "da": "id-gwen-stacy-garfield",
    "a": "id-harry-osborn-webb",
    "simmetrica": false,
    "qualifica": null,
@@ -7166,10 +7166,10 @@
    "controversa": false
   },
   {
-   "id": "rel-d6ddeeaccf",
+   "id": "rel-6c4af3c03f",
    "tipo": "correlato",
    "classe": "editoriale",
-   "da": "id-gwen-stacy-spider-woman",
+   "da": "id-gwen-stacy-garfield",
    "a": "id-peter-parker-garfield",
    "simmetrica": false,
    "qualifica": null,
@@ -7377,7 +7377,7 @@
     "scheda char-harry-osborn-green-goblin (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-96283-raimi-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-96283-raimi-verse; N° 001)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7418,6 +7418,26 @@
    ],
    "verifica": "guida",
    "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-120703-garfield-verse; N° 005)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-04c8542448",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-harry-osborn-ynfsm",
+   "a": "id-norman-osborn-ynfsm",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-harry-osborn-green-goblin (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-your-friendly-neighborhood-spider-man-verse; N° 120)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -9977,7 +9997,7 @@
     "scheda char-kingpin (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-spider-verse-sony-animato)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -10086,18 +10106,18 @@
    "controversa": false
   },
   {
-   "id": "rel-d8b6d80b4d",
+   "id": "rel-861b212a4d",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-knull",
-   "a": "id-eddie-brock-venom",
+   "a": "id-eddie-brock-venom-ssu",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-knull (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-sony-s-spider-man-universe-ssu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -11318,7 +11338,7 @@
     "scheda char-mary-jane-watson (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-96283-raimi-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -11548,18 +11568,18 @@
    "controversa": false
   },
   {
-   "id": "rel-31712588e6",
+   "id": "rel-36f1249722",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-max-dillon-electro",
-   "a": "id-gwen-stacy-spider-woman",
+   "a": "id-gwen-stacy-garfield",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-max-dillon-electro (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-120703-garfield-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -11939,7 +11959,7 @@
     "scheda char-miguel-o-hara-spider-man-2099 (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-spider-verse-sony-animato)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -11979,7 +11999,7 @@
     "scheda char-miles-morales (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-spider-verse-sony-animato)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -12388,18 +12408,18 @@
    "controversa": false
   },
   {
-   "id": "rel-92e6381e11",
+   "id": "rel-f492ec7599",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-mrs-chen",
-   "a": "id-eddie-brock-venom",
+   "a": "id-eddie-brock-venom-ssu",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-mrs-chen (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-sony-s-spider-man-universe-ssu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -13279,7 +13299,7 @@
     "scheda char-norman-osborn-green-goblin (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-96283-raimi-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-96283-raimi-verse; N° 001)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -13299,7 +13319,7 @@
     "scheda char-norman-osborn-green-goblin (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-96283-raimi-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -13319,7 +13339,47 @@
     "scheda char-norman-osborn-green-goblin (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-96283-raimi-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-96283-raimi-verse; N° 001, 099)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-6f9b5e7268",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-norman-osborn-ynfsm",
+   "a": "id-harry-osborn-ynfsm",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-norman-osborn-green-goblin (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-your-friendly-neighborhood-spider-man-verse; N° 120)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-c76acbe59c",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-norman-osborn-ynfsm",
+   "a": "id-peter-parker-ynfsm",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-norman-osborn-green-goblin (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-your-friendly-neighborhood-spider-man-verse; N° 120)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -13779,7 +13839,7 @@
     "scheda char-peni-parker (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-spider-verse-sony-animato)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -14019,7 +14079,7 @@
     "scheda char-peter-b-parker (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-spider-verse-sony-animato)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -14260,7 +14320,7 @@
     "scheda char-peter-parker-holland-maguire-garfield (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-96283-raimi-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-96283-raimi-verse; N° 001, 099)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -14274,6 +14334,26 @@
    "classe": "editoriale",
    "da": "id-peter-parker-ynfsm",
    "a": "id-harry-osborn-ynfsm",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-peter-parker (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-your-friendly-neighborhood-spider-man-verse; N° 120)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-021d8ea0ac",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-peter-parker-ynfsm",
+   "a": "id-norman-osborn-ynfsm",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
@@ -16766,7 +16846,7 @@
     "scheda char-spider-ham (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-spider-verse-sony-animato)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -16846,7 +16926,7 @@
     "scheda char-spider-man-noir (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-spider-verse-sony-animato)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -20443,6 +20523,50 @@
    "controversa": false
   },
   {
+   "id": "rel-9d810558b4",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-eddie-brock-venom",
+   "a": "id-eddie-brock-venom-ssu",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-eddie-brock-venom copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-255d0dfad5",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-gwen-stacy-spider-woman",
+   "a": "id-gwen-stacy-garfield",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-gwen-stacy-spider-woman copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
    "id": "rel-a6e1305885",
    "tipo": "stessa_scheda",
    "classe": "editoriale",
@@ -20593,6 +20717,28 @@
     "A2:identita"
    ],
    "verifica_originale": "dati interni: la scheda char-matt-murdock-daredevil copre due continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-0d6818e317",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-norman-osborn-green-goblin",
+   "a": "id-norman-osborn-ynfsm",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-norman-osborn-green-goblin copre piu' continuita'; nessuna parentela narrativa dichiarata",
    "approvazione": "non_richiesta",
    "controversa": false
   },
@@ -26748,10 +26894,10 @@
  ],
  "proposte": [],
  "conteggi": {
-  "relazioni_totali": 1277,
+  "relazioni_totali": 1284,
   "per_classe": {
    "controparte": 5,
-   "editoriale": 1027,
+   "editoriale": 1034,
    "narrativa": 245
   },
   "per_tipo": {
@@ -26760,7 +26906,7 @@
    "appartenenza": 52,
    "controparte": 5,
    "copia": 1,
-   "correlato": 1005,
+   "correlato": 1009,
    "famiglia_coniugi": 4,
    "famiglia_discendente": 1,
    "famiglia_fratelli": 8,
@@ -26770,13 +26916,13 @@
    "partner": 19,
    "rivalita": 48,
    "segnaposto": 1,
-   "stessa_scheda": 20,
+   "stessa_scheda": 23,
    "successione": 3,
    "tradimento": 7
   },
   "per_verifica": {
-   "da verificare": 56,
-   "guida": 1009,
+   "da verificare": 59,
+   "guida": 1013,
    "verificata": 212
   },
   "narrative": 245,

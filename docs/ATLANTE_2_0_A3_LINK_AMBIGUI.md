@@ -6,7 +6,7 @@ Generato da `tools/atlante_a3.py`. I collegamenti originali restano invariati ne
 
 Criterio: la scheda sorgente ha un'identità nello stesso universo della proposta **oppure** apparizioni in comune con essa.
 
-Esito: 42 verificate, 2 non confermate (passate alla tabella degli ambigui).
+Esito: 40 verificate, 4 non confermate (passate alla tabella degli ambigui).
 
 | # | Origine | Destinazione (pagina) | Identità applicata | Prova | Esito |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Esito: 42 verificate, 2 non confermate (passate alla tabella degli ambigui).
 | 6 | Eddie Brock/Venom (link scheda) | char-peter-parker | id-peter-parker-raimi | stesso universo (uni-earth-96283-raimi-verse); apparizioni comuni: N°003 | verificata |
 | 7 | Flint Marko/Sandman (link scheda) | char-peter-parker | id-peter-parker-raimi | stesso universo (uni-earth-96283-raimi-verse); apparizioni comuni: N°003 | verificata |
 | 8 | Foggy Nelson (link scheda) | char-wilson-fisk-kingpin | id-fisk-mcu | stesso universo (uni-earth-199999-mcu); apparizioni comuni: N°060 | verificata |
-| 9 | Gwen Stacy/Spider-Woman (link scheda) | char-peter-parker | id-peter-parker-garfield | stesso universo (uni-earth-120703-garfield-verse); apparizioni comuni: N°004, N°005 | verificata |
+| 9 | Gwen Stacy/Spider-Woman (link scheda) | char-peter-parker | id-peter-parker-garfield | — | non confermata |
 | 10 | Karen Page (link scheda) | char-wilson-fisk-kingpin | id-fisk-mcu | stesso universo (uni-earth-199999-mcu); apparizioni comuni: N°060, N°082, N°122 | verificata |
 | 11 | Kate Bishop (link scheda) | char-wilson-fisk-kingpin | id-fisk-mcu | — | non confermata |
 | 12 | MJ (link scheda) | char-peter-parker | id-peter-parker-mcu | stesso universo (uni-earth-199999-mcu); apparizioni comuni: N°090, N°132 | verificata |
@@ -37,7 +37,7 @@ Esito: 42 verificate, 2 non confermate (passate alla tabella degli ambigui).
 | 25 | Otto Octavius/Doc Ock (grafo (titolo)) | char-peter-parker | id-peter-parker-raimi | stesso universo (uni-earth-96283-raimi-verse); apparizioni comuni: N°002 | verificata |
 | 26 | Flint Marko/Sandman (grafo (titolo)) | char-peter-parker | id-peter-parker-raimi | stesso universo (uni-earth-96283-raimi-verse); apparizioni comuni: N°003 | verificata |
 | 27 | Eddie Brock/Venom (grafo (titolo)) | char-peter-parker | id-peter-parker-raimi | stesso universo (uni-earth-96283-raimi-verse); apparizioni comuni: N°003 | verificata |
-| 28 | Gwen Stacy/Spider-Woman (grafo (titolo)) | char-peter-parker | id-peter-parker-garfield | stesso universo (uni-earth-120703-garfield-verse); apparizioni comuni: N°004, N°005 | verificata |
+| 28 | Gwen Stacy/Spider-Woman (grafo (titolo)) | char-peter-parker | id-peter-parker-garfield | — | non confermata |
 | 29 | Curt Connors/Lizard (grafo (titolo)) | char-peter-parker | id-peter-parker-garfield | stesso universo (uni-earth-120703-garfield-verse); apparizioni comuni: N°004 | verificata |
 | 30 | capitano Stacy (grafo (titolo)) | char-peter-parker | id-peter-parker-garfield | stesso universo (uni-earth-120703-garfield-verse); apparizioni comuni: N°004 | verificata |
 | 31 | Max Dillon/Electro (grafo (titolo)) | char-peter-parker | id-peter-parker-garfield | stesso universo (uni-earth-120703-garfield-verse); apparizioni comuni: N°005 | verificata |
@@ -55,7 +55,7 @@ Esito: 42 verificate, 2 non confermate (passate alla tabella degli ambigui).
 | 43 | Quentin Beck/Mysterio (grafo (titolo)) | char-peter-parker | id-peter-parker-mcu | stesso universo (uni-earth-199999-mcu); apparizioni comuni: N°090 | verificata |
 | 44 | Bonnie Lopez (grafo (titolo)) | char-wilson-fisk-kingpin | id-fisk-mcu | stesso universo (uni-earth-199999-mcu); apparizioni comuni: N°116 | verificata |
 
-## 2. Collegamenti esaminati (34): 34 risolti con evidenza univoca, 0 realmente controversi
+## 2. Collegamenti esaminati (36): 34 risolti con evidenza univoca, 2 realmente controversi
 
 Regole: R1 stesso universo di una sola identità candidata · R2 scheda interprete → variante interpretata · R3 una sola candidata con apparizioni in comune. Dove due o più candidate restano compatibili la decisione è controversa e spetta all'utente; nel frattempo vale l'hub/scheda storica (nessuna relazione narrativa attribuita).
 
@@ -102,3 +102,5 @@ Regole: R1 stesso universo di una sola identità candidata · R2 scheda interpre
 
 | # | Origine | Destinazione | Continuità sorgente | Identità possibili | Soluzione provvisoria |
 |---|---|---|---|---|---|
+| 1 | Gwen Stacy/Spider-Woman (link scheda) | char-peter-parker | Spider-Verse Sony (animato) · Universo autonomo | Peter Parker (MCU); Peter Parker (Raimi-Verse); Peter Parker (Garfield-Verse); Peter Parker (Your Friendly Neighborhood Spider-Man) | `hub-peter-parker` — nessuna continuita' dimostrata per la scheda sorgente: collegamento all'hub, nessuna relazione narrativa attribuita |
+| 2 | Gwen Stacy/Spider-Woman (grafo (titolo)) | char-peter-parker | Spider-Verse Sony (animato) · Universo autonomo | Peter Parker (MCU); Peter Parker (Raimi-Verse); Peter Parker (Garfield-Verse); Peter Parker (Your Friendly Neighborhood Spider-Man) | `hub-peter-parker` — nessuna continuita' dimostrata per la scheda sorgente: collegamento all'hub, nessuna relazione narrativa attribuita |

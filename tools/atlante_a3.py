@@ -26,6 +26,7 @@ HUB = {x['id']: x for x in IDT['hub']}
 MAN = {x['id']: x for x in IDT['mantelli']}
 SEG = {x['id']: x for x in IDT['segnaposto']}
 RED = IDT['redirect']
+AT13C_PREF = {'id-gwen-stacy-spider-woman', 'id-eddie-brock-venom', 'id-norman-osborn-green-goblin'}
 SOSP = set(IDT['sospese'])
 MV = jl('blob/mvMapData.json')['universi']
 ATL = jl('blob/atlasData.json')
@@ -163,7 +164,9 @@ def build():
                'u': x.get('universo') or '', 'a': len(apps), 'q': norm(' '.join([x['nome']] + (x.get('alias') or []) + (x.get('interpreti') or []))), 'pg': pages}
         if d.get('sosp'): row['s'] = 1
         entries.append((row, d))
-        for p in pages: redir.setdefault(p, iid)
+        for p in pages:
+            if iid in AT13C_PREF and (RED.get(p) or {}).get('verso', [None])[0] == iid: redir[p] = iid   # AT1.3c: per le pagine Spider-Man scisse, la destinazione dichiarata prevale sull'ordine di iterazione (le altre pagine restano invariate)
+            else: redir.setdefault(p, iid)
     # --- hub
     for hid, h in HUB.items():
         d = {'i': hid, 'n': h['nome'], 'k': 'hub', 'p': h.get('pagine_hub', []), 'membri': h['membri'], 'esclusi': h.get('esclusi', {}), 'nota': h.get('nota', ''), 'sec': {}, 'fonti': h.get('fonte', [])}

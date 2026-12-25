@@ -1,3 +1,4 @@
+import json
 """AT1.3b - bonifica strutturale: alias degli ID, riclassificazioni, campi separati, hub Kang, Loki S2 per He Who Remains, progressione senza doppi conteggi.
 Dati reali, Chromium emulato. Uso: python3 tests/at13b_test.py"""
 import sys, socket, threading, http.server, functools, pathlib, json, subprocess
@@ -18,8 +19,12 @@ k = rt['hub']['hubf-kang']
 ok('A5 Kang: Ravonna e Kangaroo esclusi, 5 incarnazioni principali presenti', 'id-ravonna-renslayer' not in k['membri'] and 'id-kangaroo' not in k['membri'] and {'id-he-who-remains', 'id-kang-il-conquistatore', 'id-victor-timely-variante-kang', 'id-immortus', 'id-iron-lad'} <= set(k['membri']))
 ok('A6 He Who Remains: Loki S2 ep.6 indicata', any(a[0] == '112' and 'ep. 6' in a[1] for a in rt['app']['id-he-who-remains']))
 ok('A7 nessuna catena di alias', not set(rt['alias']) & set(rt['alias'].values()))
-d = subprocess.run(['git', 'diff', '--stat', 'HEAD', '--', 'arcade/draft/tattico/roster120.json', 'arcade/draft/tattico/engine.js', 'arcade/draft/tattico/kits.json', 'data/atlante/espansione/ids_registro.json'], cwd=ROOT, capture_output=True, text=True).stdout
-ok('A8 motore Draft e registro ID invariati', d.strip() == '', d)
+d = subprocess.run(['git', 'diff', '--stat', 'HEAD', '--', 'arcade/draft/tattico/roster120.json', 'arcade/draft/tattico/engine.js', 'arcade/draft/tattico/kits.json'], cwd=ROOT, capture_output=True, text=True).stdout
+# AT1.3c: il registro ID e' append-only (nuove identita' ammesse, nessun ID tolto)
+_o = json.loads(subprocess.run(['git', 'show', 'HEAD:data/atlante/espansione/ids_registro.json'], cwd=ROOT, capture_output=True, text=True).stdout)
+_n = json.load(open(ROOT / 'data/atlante/espansione/ids_registro.json'))
+_ks = lambda x: set(x['ids']) if isinstance(x.get('ids'), (dict, list)) else set(x)
+ok('A8 motore Draft invariato e registro ID append-only', d.strip() == '' and _ks(_o) <= _ks(_n), d)
 def free():
     s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
 class Qh(http.server.SimpleHTTPRequestHandler):

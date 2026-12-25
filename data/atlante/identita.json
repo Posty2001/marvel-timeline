@@ -2900,7 +2900,7 @@
   },
   {
    "id": "id-eddie-brock-venom",
-   "nome": "Eddie Brock/Venom",
+   "nome": "Eddie Brock/Venom (Raimi)",
    "tipo": "identita",
    "categorie": [
     "personaggio"
@@ -2913,18 +2913,22 @@
    "pagina_principale": "char-eddie-brock-venom",
    "interpreti": [],
    "apparizioni": [
-    "003",
-    "006",
-    "007",
-    "011"
+    "003"
    ],
    "incarnazioni": [],
-   "alias": [],
+   "alias": [
+    "Eddie Brock/Venom"
+   ],
    "fonte": [
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "N°003 (Spider-Man 3, Raimi-Verse). Le apparizioni N°006, N°007 e N°011 appartengono a Sony's Spider-Man Universe e sono in id-eddie-brock-venom-ssu (AT1.3c).",
+   "apparizioni_spostate": {
+    "006": "id-eddie-brock-venom-ssu",
+    "007": "id-eddie-brock-venom-ssu",
+    "011": "id-eddie-brock-venom-ssu"
+   }
   },
   {
    "id": "id-edwin-jarvis",
@@ -3570,31 +3574,35 @@
   },
   {
    "id": "id-gwen-stacy-spider-woman",
-   "nome": "Gwen Stacy/Spider-Woman",
+   "nome": "Gwen Stacy/Spider-Woman (Spider-Verse)",
    "tipo": "identita",
    "categorie": [
     "personaggio"
    ],
    "conta_come_personaggio": true,
-   "universo": "uni-earth-120703-garfield-verse",
+   "universo": "uni-spider-verse-sony-animato",
    "pagine": [
     "char-gwen-stacy-spider-woman"
    ],
    "pagina_principale": "char-gwen-stacy-spider-woman",
    "interpreti": [],
    "apparizioni": [
-    "004",
-    "005",
     "025",
     "026"
    ],
    "incarnazioni": [],
-   "alias": [],
+   "alias": [
+    "Gwen Stacy/Spider-Woman"
+   ],
    "fonte": [
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "Il nome e il ritratto storico di questo ID sono quelli di Spider-Woman/Spider-Gwen: restano qui con N°025 e N°026 (Spider-Verse Sony, animato). N°004 e N°005 (Garfield-Verse) sono in id-gwen-stacy-garfield (AT1.3c). Nei fumetti Spider-Gwen e' di Earth-65: nessuna unificazione con altre continuita'.",
+   "apparizioni_spostate": {
+    "004": "id-gwen-stacy-garfield",
+    "005": "id-gwen-stacy-garfield"
+   }
   },
   {
    "id": "id-hank-pym",
@@ -5777,7 +5785,7 @@
   },
   {
    "id": "id-norman-osborn-green-goblin",
-   "nome": "Norman Osborn/Green Goblin",
+   "nome": "Norman Osborn/Green Goblin (Raimi)",
    "tipo": "identita",
    "categorie": [
     "personaggio"
@@ -5788,19 +5796,25 @@
     "char-norman-osborn-green-goblin"
    ],
    "pagina_principale": "char-norman-osborn-green-goblin",
-   "interpreti": [],
+   "interpreti": [
+    "Willem Dafoe"
+   ],
    "apparizioni": [
     "001",
-    "099",
-    "120"
+    "099"
    ],
    "incarnazioni": [],
-   "alias": [],
+   "alias": [
+    "Norman Osborn/Green Goblin"
+   ],
    "fonte": [
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "N°001 e N°099 (Raimi-Verse; la scheda indica Willem Dafoe). N°120 (Your Friendly Neighborhood Spider-Man) appartiene a un'altra continuita' ed e' in id-norman-osborn-ynfsm (AT1.3c).",
+   "apparizioni_spostate": {
+    "120": "id-norman-osborn-ynfsm"
+   }
   },
   {
    "id": "id-nyssa",
@@ -7993,6 +8007,93 @@
    "nota": "Separato dalle identita' Raimi e Webb per decisione dell'utente (25/11/2026). I campi della scheda condivisa restano attribuiti all'identita' Raimi."
   },
   {
+   "id": "id-eddie-brock-venom-ssu",
+   "nome": "Eddie Brock/Venom (SSU)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-sony-s-spider-man-universe-ssu",
+   "pagine": [
+    "char-eddie-brock-venom"
+   ],
+   "pagina_principale": "char-eddie-brock-venom",
+   "interpreti": [],
+   "apparizioni": [
+    "006",
+    "007",
+    "011"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Eddie Brock/Venom"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°006, 007, 011 in uni-sony-s-spider-man-universe-ssu) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separato da id-eddie-brock-venom (Raimi): la scheda condivisa riporta insieme Earth-96283 e Sony's Spider-Man Universe. Identita' distinte, non unificate (AT1.3c)."
+  },
+  {
+   "id": "id-gwen-stacy-garfield",
+   "nome": "Gwen Stacy (Garfield-Verse)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-earth-120703-garfield-verse",
+   "pagine": [
+    "char-gwen-stacy-spider-woman"
+   ],
+   "pagina_principale": "char-gwen-stacy-spider-woman",
+   "interpreti": [],
+   "apparizioni": [
+    "004",
+    "005"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Gwen Stacy/Spider-Woman"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°004, 005 in uni-earth-120703-garfield-verse) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separata da id-gwen-stacy-spider-woman: la scheda condivisa riporta insieme Earth-120703 e il Spider-Verse animato Sony, che sono persone diverse in continuita' diverse. Identita' distinte, non unificate (AT1.3c)."
+  },
+  {
+   "id": "id-norman-osborn-ynfsm",
+   "nome": "Norman Osborn/Green Goblin (Your Friendly Neighborhood Spider-Man)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-your-friendly-neighborhood-spider-man-verse",
+   "pagine": [
+    "char-norman-osborn-green-goblin"
+   ],
+   "pagina_principale": "char-norman-osborn-green-goblin",
+   "interpreti": [],
+   "apparizioni": [
+    "120"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Norman Osborn/Green Goblin"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°120 in uni-your-friendly-neighborhood-spider-man-verse) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separato da id-norman-osborn-green-goblin (Raimi): N°120 e' in una continuita' diversa (campo UNIVERSI della scheda). Identita' distinte, non unificate (AT1.3c)."
+  },
+  {
    "id": "id-matt-murdock-mcu",
    "nome": "Matt Murdock/Daredevil (MCU)",
    "tipo": "identita",
@@ -8867,6 +8968,45 @@
     "mvMapData (titoliIds per universo)"
    ],
    "verifica": "dati interni: la scheda char-harry-osborn-green-goblin copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-eddie-brock-venom",
+   "a": "id-eddie-brock-venom-ssu",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-eddie-brock-venom copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-gwen-stacy-spider-woman",
+   "a": "id-gwen-stacy-garfield",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-gwen-stacy-spider-woman copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-norman-osborn-green-goblin",
+   "a": "id-norman-osborn-ynfsm",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-norman-osborn-green-goblin copre piu' continuita'; nessuna parentela narrativa dichiarata",
    "nota": "Continuita' distinte: identita' distinte, non unificate."
   },
   {
@@ -11772,13 +11912,13 @@
  "conteggi": {
   "pagine_char": 304,
   "pagine_che_contavano": 300,
-  "identita_totali": 315,
-  "identita_che_contano": 315,
+  "identita_totali": 318,
+  "identita_che_contano": 318,
   "hub": 3,
   "mantelli": 2,
   "segnaposto": 7,
   "relazioni_narrative": 5,
-  "relazioni_non_narrative": 22,
+  "relazioni_non_narrative": 25,
   "collegamenti_da_classificare": 76,
   "di_cui_proposta_automatica": 44
  }
