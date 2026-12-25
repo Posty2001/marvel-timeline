@@ -46,9 +46,13 @@ OVR = {'captain-marvel': 'id-carol-danvers-earth-616', 'ms-marvel-kamala-khan': 
        'spider-woman-jessica-drew': 'id-jessica-drew-earth-616', 'gladiator-kallark': 'id-gladiator'}   # sempre con CONFERMA dell'utente (ponte 'conferma')
 # AT1.2: abbinamenti risolti dall'arricchimento dei 120 combattenti (data/draft/at12_bridge.json): solo dove il censimento non aveva identita' e SEMPRE con conferma dell'utente
 _b12 = P('data/draft/at12_bridge.json')
+_B12 = json.load(open(_b12)) if os.path.exists(_b12) else {}
 if os.path.exists(_b12):
     for _k, _v in json.load(open(_b12)).items():
         if _v.get('atlante_id') and not _v.get('prec') and _k not in OVR and _v['atlante_id'] in NOMI and (UNIV.get(_v['atlante_id']) or {'uni-earth-616'}) == {'uni-earth-616'}: OVR[_k] = _v['atlante_id']
+# AT1.3: Vision aveva due identita' Terra-616 (id-vision-earth-616 con alias e dati; id-vision senza alias ne' dati). Decisione documentata: si adotta quella esplicita; id-vision resta nel registro (nessuna fusione) ed e' segnalata come possibile duplicato.
+OVR.setdefault('vision', 'id-vision-earth-616')
+DUPLICATI_SEGNALATI = {'id-vision': 'id-vision-earth-616'}
 # Forme/trasformazioni/identita' d'azione: il ritratto e' PROPRIO della carta (mai quello dell'identita' civile in automatico)
 VARIANTI = {'phoenix': 'id-jean-grey-earth-616', 'rune-king-thor': None, 'zarathos': None, 'anti-venom': 'id-eddie-brock-earth-616',
             'agent-venom': 'id-flash-thompson', 'spider-gwen': 'id-gwen-stacy-earth-616', 'scarlet-spider-ben-reilly': 'id-ben-reilly-earth-616',
@@ -98,13 +102,18 @@ for r in roster:
     elif cls == 'esatta-616' and var and tgt: brg = 'no'
     if brg == 'auto' and tgt in AT11: brg = 'conferma'   # AT1.1: identita' la cui continuita' e' stata ripulita dalla contaminazione: il ritratto privato gia' salvato sull'ID potrebbe riferirsi a un'altra versione -> mai in automatico
     stat[cls] += 1
+    # AT1.3 — due collegamenti SEPARATI: (1) dossier = scheda dell'Atlante a cui il combattente rimanda SEMPRE (anche forme e mantelli); (2) ritratto = unica sorgente da cui un'immagine puo' essere letta (stessa incarnazione, mai automatica per forme/varianti)
+    d12 = _B12.get(r['id']) or {}; did = d12.get('atlante_id') or tgt
+    drel = 'identita' if (did and not var) else ('forma-o-mantello-di' if did else None)
+    ritr = {'fonte_id': tgt if brg != 'no' else None, 'ponte': brg, 'motivo': ('variante/forma/mantello: ritratto proprio, mai quello di un\'altra incarnazione' if var else ('identita\' Terra-616 esatta: lettura solo dopo conferma dell\'utente' if brg == 'conferma' else ('identita\' Terra-616 esatta con nome coincidente' if brg == 'auto' else 'nessuna identita\' Terra-616 univoca con ritratto assegnabile')))}
     out[r['id']] = {'nome': r['name'], 'gruppo': r['group'], 'versione': r['version'], 'continuita': 'uni-earth-616',
+                    'dossier': {'id': did, 'nome': NOMI.get(did), 'rel': drel}, 'ritratto': ritr,
                     'classe': cls, 'atlante_id': tgt, 'atlante_nome': NOMI.get(tgt), 'variante': var, 'ponte': brg,
                     'candidati_616': [c[0] for c in (c616 if cls == 'ambigua-616' else [])], 'punteggio': best, 'altre_continuita': [{'id': c[0], 'nome': c[1], 'universo': c[2]} for c in cvar][:6]}
-json.dump({'schema': 'tva-draft-portrait-map/1', 'nota': 'Solo metadati. atlante_id valorizzato SOLO con una identita\' unica nella stessa continuita\' (Terra-616). Le altre continuita\' non si assegnano mai in automatico.',
-           'conteggi': dict(stat), 'voci': out}, open(P('data/draft/portrait_map.json'), 'w'), ensure_ascii=False, indent=1)
+json.dump({'schema': 'tva-draft-portrait-map/2', 'nota': 'Solo metadati. dossier.id = scheda dell\'Atlante (sempre valorizzata per i 120); ritratto.fonte_id = unica identita\' da cui leggere un\'immagine (stessa incarnazione). atlante_id (compat.) = ritratto.fonte_id. Valorizzato SOLO con una identita\' unica nella stessa continuita\' (Terra-616). Le altre continuita\' non si assegnano mai in automatico.',
+           'conteggi': dict(stat), 'duplicati_segnalati': DUPLICATI_SEGNALATI, 'voci': out}, open(P('data/draft/portrait_map.json'), 'w'), ensure_ascii=False, indent=1)
 # copia di runtime (minima, solo metadati) letta dal gioco
-json.dump({'schema': 'tva-draft-portrait-map/1', 'voci': {k: {'nome': v['nome'], 'atlante_id': v['atlante_id'], 'ponte': v['ponte'], 'variante': v['variante'], 'classe': v['classe']} for k, v in out.items()}},
+json.dump({'schema': 'tva-draft-portrait-map/2', 'voci': {k: {'nome': v['nome'], 'dossier_id': v['dossier']['id'], 'dossier_nome': v['dossier']['nome'], 'dossier_rel': v['dossier']['rel'], 'ritratto_id': v['ritratto']['fonte_id'], 'atlante_id': v['atlante_id'], 'ponte': v['ponte'], 'variante': v['variante'], 'classe': v['classe']} for k, v in out.items()}},
           open(P('arcade/draft/tattico/portrait_map.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print(dict(stat)); print(collections.Counter(v['ponte'] for v in out.values()), 'varianti', sum(v['variante'] for v in out.values()))
 

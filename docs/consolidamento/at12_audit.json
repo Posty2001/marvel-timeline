@@ -56,7 +56,7 @@
    "wikipedia"
   ],
   "md": "Emil Blonsky (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q60146"
   ]
@@ -118,7 +118,7 @@
    "wikipedia"
   ],
   "md": "Adam Warlock (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1735229"
   ]
@@ -239,7 +239,7 @@
    "wikipedia"
   ],
   "md": "Annihilus (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q771247"
   ]
@@ -249,10 +249,8 @@
   "atlante_id_precedente": "id-ant-man-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
@@ -261,11 +259,9 @@
     "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [],
@@ -274,18 +270,15 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
-    ],
-    "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [
-     "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -294,12 +287,12 @@
    }
   },
   "famiglie_totali": [
-   "fandom"
+   "wikidata",
+   "wikipedia"
   ],
-  "md": "Scott Lang (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
-   "Q81787",
    "Q2420783"
   ]
  },
@@ -360,25 +353,19 @@
   "atlante_id_precedente": "id-apocalypse-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -389,27 +376,32 @@
    },
    "identita": {
     "famiglie": [
+     "fandom",
+     "wikidata"
+    ],
+    "n_fonti": 2,
+    "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [
      "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
    },
-   "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
-   },
    "trasformazioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    }
   },
   "famiglie_totali": [
    "fandom"
   ],
-  "md": "Harbinger of Apocalypse (Earth-616)",
-  "ponte": "conferma",
+  "md": "En Sabah Nur (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "archangel": {
@@ -436,11 +428,9 @@
     "stato": "documentata-fonte-singola"
    },
    "cinema": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "identita": {
     "famiglie": [
@@ -531,7 +521,7 @@
    "wikipedia"
   ],
   "md": "Karl Mordo (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2435970"
   ]
@@ -541,25 +531,19 @@
   "atlante_id_precedente": "id-beast-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -570,18 +554,15 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
-    ],
-    "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [
-     "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -594,8 +575,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Man-Beast (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
    "Q302186"
   ]
@@ -655,7 +636,7 @@
    "wikipedia"
   ],
   "md": "Beta Ray Bill (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1987662"
   ]
@@ -665,36 +646,28 @@
   "atlante_id_precedente": "id-bishop-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "identita": {
     "famiglie": [
-     "fandom"
+     "wikidata"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
@@ -705,18 +678,14 @@
     "stato": "nd"
    },
    "trasformazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    }
   },
-  "famiglie_totali": [
-   "fandom"
-  ],
-  "md": "David Bishop (Earth-616)",
-  "ponte": "conferma",
+  "famiglie_totali": [],
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": []
  },
  "black-bolt": {
@@ -776,7 +745,7 @@
    "wikipedia"
   ],
   "md": "Black Bolt (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q767453"
   ]
@@ -786,18 +755,14 @@
   "atlante_id_precedente": "id-black-cat",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [],
@@ -811,10 +776,9 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
     ],
-    "n_fonti": 2,
+    "n_fonti": 1,
     "stato": "documentata-fonte-singola"
    },
    "poteri": {
@@ -829,12 +793,11 @@
    }
   },
   "famiglie_totali": [
-   "fandom",
    "wikidata",
    "wikipedia"
   ],
-  "md": "Black Cat's Gang (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
    "Q912640"
   ]
@@ -896,7 +859,7 @@
    "wikipedia"
   ],
   "md": "T'Challa (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q998220"
   ]
@@ -950,7 +913,7 @@
    "fandom"
   ],
   "md": "Natalia Romanova (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "cable": {
@@ -1010,7 +973,7 @@
    "wikipedia"
   ],
   "md": "Nathan Summers (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2267017"
   ]
@@ -1130,7 +1093,7 @@
    "wikipedia"
   ],
   "md": "Steven Rogers (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q190679"
   ]
@@ -1188,7 +1151,7 @@
    "fandom"
   ],
   "md": "Captain Britain (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2405949",
    "Q113988109"
@@ -1287,7 +1250,7 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
+    "stato": "verificata"
    },
    "poteri": {
     "famiglie": [
@@ -1309,8 +1272,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Carnage (Symbiote) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Cletus Kasady (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1753328"
   ]
@@ -1320,25 +1283,19 @@
   "atlante_id_precedente": "id-colossus-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -1349,10 +1306,9 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
     ],
-    "n_fonti": 2,
+    "n_fonti": 1,
     "stato": "documentata-fonte-singola"
    },
    "poteri": {
@@ -1371,8 +1327,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Star Colossus (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
    "Q60002"
   ]
@@ -1389,131 +1345,9 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "biografia": {
     "famiglie": [],
     "n_fonti": 0,
     "stato": "nd"
-   },
-   "cinema": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "identita": {
-    "famiglie": [
-     "fandom",
-     "wikidata"
-    ],
-    "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
-   },
-   "trasformazioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
-   }
-  },
-  "famiglie_totali": [
-   "fandom",
-   "wikidata",
-   "wikipedia"
-  ],
-  "md": "Ghosts of Cyclops (Earth-616)",
-  "ponte": "conferma",
-  "wd_candidati": [
-   "Q857921"
-  ]
- },
- "daredevil": {
-  "atlante_id": "id-daredevil-earth-616",
-  "atlante_id_precedente": "id-daredevil-earth-616",
-  "campi": {
-   "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "biografia": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
-   },
-   "cinema": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "identita": {
-    "famiglie": [
-     "fandom",
-     "wikidata"
-    ],
-    "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
-   },
-   "trasformazioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
-   }
-  },
-  "famiglie_totali": [
-   "fandom",
-   "wikidata",
-   "wikipedia"
-  ],
-  "md": "Joe (Daredevil) (Earth-616)",
-  "ponte": "conferma",
-  "wd_candidati": [
-   "Q327553"
-  ]
- },
- "deadpool": {
-  "atlante_id": "id-deadpool-earth-616",
-  "atlante_id_precedente": "id-deadpool-earth-616",
-  "campi": {
-   "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
    },
    "biografia": {
     "famiglie": [
@@ -1545,9 +1379,11 @@
     "stato": "documentata-fonte-singola"
    },
    "trasformazioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    }
   },
   "famiglie_totali": [
@@ -1555,29 +1391,25 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Evil Deadpool (Earth-616)",
-  "ponte": "conferma",
+  "md": "Scott Summers (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
-   "Q1631090"
+   "Q857921"
   ]
  },
- "doctor-doom": {
-  "atlante_id": "id-doctor-doom-earth-616",
-  "atlante_id_precedente": "id-doctor-doom-earth-616",
+ "daredevil": {
+  "atlante_id": "id-daredevil-earth-616",
+  "atlante_id_precedente": "id-daredevil-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [],
@@ -1593,16 +1425,130 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
     ],
-    "n_fonti": 2,
+    "n_fonti": 1,
     "stato": "documentata-fonte-singola"
    },
    "poteri": {
     "famiglie": [],
     "n_fonti": 0,
     "stato": "nd"
+   },
+   "trasformazioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   }
+  },
+  "famiglie_totali": [
+   "fandom",
+   "wikidata",
+   "wikipedia"
+  ],
+  "md": null,
+  "ponte": "auto",
+  "wd_candidati": [
+   "Q327553"
+  ]
+ },
+ "deadpool": {
+  "atlante_id": "id-deadpool-earth-616",
+  "atlante_id_precedente": "id-deadpool-earth-616",
+  "campi": {
+   "affiliazioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "documentata-fonte-singola"
+   },
+   "apparizioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "biografia": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "cinema": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
+   },
+   "identita": {
+    "famiglie": [
+     "wikidata"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "trasformazioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   }
+  },
+  "famiglie_totali": [
+   "fandom",
+   "wikidata",
+   "wikipedia"
+  ],
+  "md": null,
+  "ponte": "auto",
+  "wd_candidati": [
+   "Q1631090"
+  ]
+ },
+ "doctor-doom": {
+  "atlante_id": "id-doctor-doom-earth-616",
+  "atlante_id_precedente": "id-doctor-doom-earth-616",
+  "campi": {
+   "affiliazioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "apparizioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "biografia": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
+   },
+   "cinema": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
+   },
+   "identita": {
+    "famiglie": [
+     "fandom",
+     "wikidata"
+    ],
+    "n_fonti": 2,
+    "stato": "verificata"
+   },
+   "poteri": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "trasformazioni": {
     "famiglie": [
@@ -1617,8 +1563,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Avengers (Doctor Doom) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Victor von Doom (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q430178"
   ]
@@ -1680,7 +1626,7 @@
    "wikipedia"
   ],
   "md": "Otto Octavius (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q578094"
   ]
@@ -1742,7 +1688,7 @@
    "wikipedia"
   ],
   "md": "Stephen Strange (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q907767"
   ]
@@ -1752,18 +1698,14 @@
   "atlante_id_precedente": "id-brother-voodoo",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [
@@ -1803,7 +1745,7 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Daniel Drumm (Earth-616)",
+  "md": "Jericho Drumm (Earth-616)",
   "ponte": "conferma",
   "wd_candidati": [
    "Q1149808"
@@ -1861,7 +1803,7 @@
    "fandom"
   ],
   "md": "Domino (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "dormammu": {
@@ -1923,14 +1865,14 @@
    "wikipedia"
   ],
   "md": "Dormammu (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2066394"
   ]
  },
  "drax": {
   "atlante_id": "id-drax-the-destroyer-earth-616",
-  "atlante_id_precedente": "id-drax-the-destroyer-earth-616",
+  "atlante_id_precedente": null,
   "campi": {
    "affiliazioni": {
     "famiglie": [],
@@ -2003,16 +1945,16 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "biografia": {
     "famiglie": [
      "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
-   },
-   "biografia": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -2023,15 +1965,18 @@
    },
    "identita": {
     "famiglie": [
+     "fandom",
+     "wikidata"
+    ],
+    "n_fonti": 2,
+    "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [
      "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -2042,8 +1987,8 @@
   "famiglie_totali": [
    "fandom"
   ],
-  "md": "Emissaries of Evil (Electro) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Maxwell Dillon (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "emma-frost": {
@@ -2175,25 +2120,19 @@
   "atlante_id_precedente": "id-falcon-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -2204,17 +2143,15 @@
    },
    "identita": {
     "famiglie": [
-     "fandom"
+     "wikidata"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
    },
    "poteri": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -2225,8 +2162,8 @@
   "famiglie_totali": [
    "fandom"
   ],
-  "md": "Flying Falcon (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": []
  },
  "galactus": {
@@ -2257,10 +2194,9 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
     ],
-    "n_fonti": 2,
+    "n_fonti": 1,
     "stato": "documentata-fonte-singola"
    },
    "poteri": {
@@ -2279,8 +2215,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Heralds of Galactus (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
    "Q1429836"
   ]
@@ -2344,7 +2280,7 @@
    "wikipedia"
   ],
   "md": "Remy LeBeau (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2639150"
   ]
@@ -2354,9 +2290,71 @@
   "atlante_id_precedente": "id-gamora-earth-616",
   "campi": {
    "affiliazioni": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
+   },
+   "apparizioni": {
     "famiglie": [],
     "n_fonti": 0,
+    "stato": "nd"
+   },
+   "biografia": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
     "stato": "documentata-fonte-singola"
+   },
+   "cinema": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
+   },
+   "identita": {
+    "famiglie": [
+     "fandom",
+     "wikidata"
+    ],
+    "n_fonti": 2,
+    "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
+   },
+   "trasformazioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   }
+  },
+  "famiglie_totali": [
+   "fandom",
+   "wikidata",
+   "wikipedia"
+  ],
+  "md": "Gamora (Earth-616)",
+  "ponte": "auto",
+  "wd_candidati": [
+   "Q2721152"
+  ]
+ },
+ "ghost-rider": {
+  "atlante_id": "id-ghost-rider-earth-616",
+  "atlante_id_precedente": "id-ghost-rider-earth-616",
+  "campi": {
+   "affiliazioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "apparizioni": {
     "famiglie": [],
@@ -2399,69 +2397,7 @@
    "wikipedia"
   ],
   "md": null,
-  "ponte": "conferma",
-  "wd_candidati": [
-   "Q2721152"
-  ]
- },
- "ghost-rider": {
-  "atlante_id": "id-ghost-rider-earth-616",
-  "atlante_id_precedente": "id-ghost-rider-earth-616",
-  "campi": {
-   "affiliazioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
-   },
-   "apparizioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
-   },
-   "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "cinema": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "identita": {
-    "famiglie": [
-     "fandom",
-     "wikidata"
-    ],
-    "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "trasformazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   }
-  },
-  "famiglie_totali": [
-   "fandom",
-   "wikidata",
-   "wikipedia"
-  ],
-  "md": "Roberto Reyes (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q868958"
   ]
@@ -2581,7 +2517,7 @@
    "wikipedia"
   ],
   "md": "Gorr (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q96379736"
   ]
@@ -2598,18 +2534,14 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -2620,9 +2552,10 @@
    },
    "identita": {
     "famiglie": [
-     "fandom"
+     "fandom",
+     "wikidata"
     ],
-    "n_fonti": 1,
+    "n_fonti": 2,
     "stato": "documentata-fonte-singola"
    },
    "poteri": {
@@ -2641,10 +2574,10 @@
   "famiglie_totali": [
    "fandom"
   ],
-  "md": "Green Goblin (Construct) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Norman Osborn (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
-   "Q1779361",
+   "Q17090877",
    "Q735721"
   ]
  },
@@ -2707,7 +2640,7 @@
    "wikipedia"
   ],
   "md": "Groot (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q3116935"
   ]
@@ -2769,7 +2702,7 @@
    "wikipedia"
   ],
   "md": "Alexander Summers (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q849486"
   ]
@@ -2825,7 +2758,7 @@
    "fandom"
   ],
   "md": "Clinton Barton (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q19095",
    "Q5685072"
@@ -2886,7 +2819,7 @@
    "fandom"
   ],
   "md": "Hela (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "hercules": {
@@ -2946,7 +2879,7 @@
    "fandom"
   ],
   "md": "Hercules Panhellenios (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "hulk": {
@@ -2961,18 +2894,14 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [],
@@ -3005,8 +2934,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Hell Hulk (Earth-616)",
-  "ponte": "conferma",
+  "md": "Bruce Banner (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q188760"
   ]
@@ -3016,10 +2945,8 @@
   "atlante_id_precedente": "id-human-torch-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
@@ -3028,11 +2955,9 @@
     "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -3043,18 +2968,15 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
-    ],
-    "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [
-     "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -3067,8 +2989,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Jim Hammond (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
    "Q584585"
   ]
@@ -3078,25 +3000,19 @@
   "atlante_id_precedente": "id-hyperion",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [],
@@ -3105,31 +3021,25 @@
    },
    "identita": {
     "famiglie": [
-     "fandom"
+     "wikidata"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
    },
    "poteri": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "trasformazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    }
   },
-  "famiglie_totali": [
-   "fandom"
-  ],
-  "md": "Mark Milton (Mephisto's Simulacrum) (Earth-616)",
-  "ponte": "conferma",
+  "famiglie_totali": [],
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": []
  },
  "iceman": {
@@ -3251,7 +3161,7 @@
    "wikipedia"
   ],
   "md": "Ikaris (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2320351"
   ]
@@ -3315,7 +3225,7 @@
    "wikipedia"
   ],
   "md": "Susan Storm (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q510450"
   ]
@@ -3377,7 +3287,7 @@
    "wikipedia"
   ],
   "md": "Daniel Rand (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1194243"
   ]
@@ -3394,18 +3304,14 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [],
@@ -3418,7 +3324,7 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
+    "stato": "verificata"
    },
    "poteri": {
     "famiglie": [
@@ -3438,8 +3344,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Zola Iron Man (Earth-616)",
-  "ponte": "conferma",
+  "md": "Anthony Stark (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q180704"
   ]
@@ -3503,7 +3409,7 @@
    "wikipedia"
   ],
   "md": "Jean Grey (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q5350072"
   ]
@@ -3637,18 +3543,14 @@
   "atlante_id_precedente": "id-kang-the-conqueror-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [
@@ -3673,9 +3575,11 @@
     "stato": "verificata"
    },
    "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -3688,8 +3592,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Nathaniel Richards (Heroes Reborn) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Nathaniel Richards (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1982051"
   ]
@@ -3706,11 +3610,9 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [
@@ -3728,15 +3630,18 @@
    },
    "identita": {
     "famiglie": [
+     "fandom",
+     "wikidata"
+    ],
+    "n_fonti": 2,
+    "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [
      "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
    },
    "trasformazioni": {
     "famiglie": [
@@ -3749,8 +3654,8 @@
   "famiglie_totali": [
    "fandom"
   ],
-  "md": "Ozarks Kingpin (Earth-616)",
-  "ponte": "conferma",
+  "md": "Wilson Fisk (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1753322",
    "Q110486878"
@@ -3811,7 +3716,7 @@
    "wikipedia"
   ],
   "md": "Knull (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q85774745"
   ]
@@ -3871,7 +3776,7 @@
    "wikipedia"
   ],
   "md": "Sergei Kravinoff (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q654588"
   ]
@@ -3929,7 +3834,7 @@
    "fandom"
   ],
   "md": "David Haller (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "loki": {
@@ -3954,11 +3859,9 @@
     "stato": "documentata-fonte-singola"
    },
    "cinema": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "identita": {
     "famiglie": [
@@ -3966,17 +3869,21 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
+    "stato": "verificata"
    },
    "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "trasformazioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    }
   },
   "famiglie_totali": [
@@ -3984,8 +3891,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Loki Laufeyson (Kid Loki) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Loki Laufeyson (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1147326"
   ]
@@ -4046,8 +3953,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Lucas Cage (Earth-616)",
-  "ponte": "conferma",
+  "md": "Luke Cage (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2267760"
   ]
@@ -4109,7 +4016,7 @@
    "wikipedia"
   ],
   "md": "Illyana Rasputina (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2651308"
   ]
@@ -4171,7 +4078,7 @@
    "wikipedia"
   ],
   "md": "Max Eisenhardt (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q840291"
   ]
@@ -4181,10 +4088,8 @@
   "atlante_id_precedente": "id-mantis-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
@@ -4193,11 +4098,9 @@
     "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -4208,18 +4111,15 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
-    ],
-    "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [
-     "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -4230,8 +4130,8 @@
   "famiglie_totali": [
    "fandom"
   ],
-  "md": "Mantis (Brandt) (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": []
  },
  "mephisto": {
@@ -4301,25 +4201,19 @@
   "atlante_id_precedente": "id-moon-knight-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -4330,11 +4224,10 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
     ],
-    "n_fonti": 2,
-    "stato": "verificata"
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "poteri": {
     "famiglie": [],
@@ -4352,8 +4245,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Ravonna (Moon Knight) (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
    "Q1037532"
   ]
@@ -4539,7 +4432,7 @@
    "wikipedia"
   ],
   "md": "Quentin Beck (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2283843"
   ]
@@ -4603,7 +4496,7 @@
    "wikipedia"
   ],
   "md": "Raven Darkhölme (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q737236"
   ]
@@ -4620,16 +4513,16 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "biografia": {
     "famiglie": [
      "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
-   },
-   "biografia": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -4644,7 +4537,7 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
+    "stato": "verificata"
    },
    "poteri": {
     "famiglie": [
@@ -4664,8 +4557,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Cabal (Namor) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Namor McKenzie (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q613067"
   ]
@@ -4726,7 +4619,7 @@
    "fandom"
   ],
   "md": "Nebula (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "nightcrawler": {
@@ -4788,33 +4681,31 @@
    "wikipedia"
   ],
   "md": "Kurt Wagner (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q5342183"
   ]
  },
  "nova-richard-rider": {
   "atlante_id": "id-nova-q2356215",
-  "atlante_id_precedente": "id-nova-q2356215",
+  "atlante_id_precedente": null,
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "biografia": {
     "famiglie": [],
     "n_fonti": 0,
     "stato": "nd"
+   },
+   "apparizioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "biografia": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "cinema": {
     "famiglie": [
@@ -4829,12 +4720,14 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
+    "stato": "verificata"
    },
    "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -4847,10 +4740,12 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Nova Corps (Earth-616)",
+  "md": "Richard Rider (Earth-616)",
   "nota": "identita' gia' presente nel canon con nome diverso (stesso QID Q2356215, Terra-616): nessun duplicato",
   "ponte": "conferma",
-  "wd_candidati": []
+  "wd_candidati": [
+   "Q2356215"
+  ]
  },
  "odin": {
   "atlante_id": "id-odin-earth-616",
@@ -4906,7 +4801,7 @@
    "fandom"
   ],
   "md": "Odin Borson (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "phoenix": {
@@ -5028,7 +4923,7 @@
    "wikipedia"
   ],
   "md": "Charles Xavier (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q838076"
   ]
@@ -5086,7 +4981,7 @@
    "fandom"
   ],
   "md": "Psylocke (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q106411468",
    "Q110095070"
@@ -5097,18 +4992,14 @@
   "atlante_id_precedente": "id-punisher-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [],
@@ -5122,10 +5013,9 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
     ],
-    "n_fonti": 2,
+    "n_fonti": 1,
     "stato": "documentata-fonte-singola"
    },
    "poteri": {
@@ -5140,12 +5030,11 @@
    }
   },
   "famiglie_totali": [
-   "fandom",
    "wikidata",
    "wikipedia"
   ],
-  "md": "Iron Punisher (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
    "Q729150"
   ]
@@ -5269,7 +5158,7 @@
    "wikipedia"
   ],
   "md": "Johann Shmidt (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2034529"
   ]
@@ -5331,7 +5220,7 @@
    "fandom"
   ],
   "md": "Rocket Raccoon (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q638476",
    "Q7355126"
@@ -5396,7 +5285,7 @@
    "wikipedia"
   ],
   "md": "Anna Marie LeBeau (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q838097"
   ]
@@ -5456,14 +5345,14 @@
    "wikipedia"
   ],
   "md": "Ronan (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1772041"
   ]
  },
  "rune-king-thor": {
   "atlante_id": "id-thor-earth-616",
-  "atlante_id_precedente": "id-thor-earth-616",
+  "atlante_id_precedente": null,
   "campi": {
    "affiliazioni": {
     "famiglie": [],
@@ -5481,11 +5370,9 @@
     "stato": "nd"
    },
    "cinema": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "identita": {
     "famiglie": [
@@ -5505,9 +5392,7 @@
     "stato": "nd"
    }
   },
-  "famiglie_totali": [
-   "fandom"
-  ],
+  "famiglie_totali": [],
   "md": null,
   "nota": "forma di Thor Odinson (Terra-616): stessa scheda, nessun duplicato",
   "ponte": "conferma",
@@ -5570,7 +5455,7 @@
    "wikipedia"
   ],
   "md": "Victor Creed (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q431862"
   ]
@@ -5634,7 +5519,7 @@
    "wikipedia"
   ],
   "md": "William Baker (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1049890"
   ]
@@ -5698,11 +5583,9 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [
@@ -5722,7 +5605,7 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "verificata"
+    "stato": "documentata-fonte-singola"
    },
    "poteri": {
     "famiglie": [
@@ -5742,8 +5625,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Wanda Maximoff (Onslaught Reborn) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Wanda Maximoff (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q929285"
   ]
@@ -5753,25 +5636,19 @@
   "atlante_id_precedente": "id-sentry-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -5782,7 +5659,7 @@
    },
    "identita": {
     "famiglie": [
-     "fandom"
+     "wikidata"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
@@ -5801,8 +5678,8 @@
   "famiglie_totali": [
    "fandom"
   ],
-  "md": "Super Sentry (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
    "Q491609",
    "Q7451392"
@@ -5865,7 +5742,7 @@
    "wikipedia"
   ],
   "md": "Zheng Shang-Chi (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2262357"
   ]
@@ -5927,7 +5804,7 @@
    "wikipedia"
   ],
   "md": "Jennifer Walters (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q677627"
   ]
@@ -5983,7 +5860,7 @@
    "fandom"
   ],
   "md": "Cindy Moon (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": []
  },
  "silver-surfer": {
@@ -6043,7 +5920,7 @@
    "wikipedia"
   ],
   "md": "Norrin Radd (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q95153"
   ]
@@ -6105,25 +5982,19 @@
   "atlante_id_precedente": "id-spider-man-2099-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "cinema": {
     "famiglie": [],
@@ -6132,18 +6003,15 @@
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
-    ],
-    "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
-   },
-   "poteri": {
-    "famiglie": [
-     "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
+   },
+   "poteri": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -6152,12 +6020,11 @@
    }
   },
   "famiglie_totali": [
-   "fandom",
    "wikidata",
    "wikipedia"
   ],
-  "md": "Miguel Ravage (Warp World) (Earth-616)",
-  "ponte": "conferma",
+  "md": null,
+  "ponte": "auto",
   "wd_candidati": [
    "Q2092660"
   ]
@@ -6188,11 +6055,9 @@
     "stato": "documentata-fonte-singola"
    },
    "cinema": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "identita": {
     "famiglie": [
@@ -6358,11 +6223,9 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [
@@ -6384,17 +6247,21 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
+    "stato": "verificata"
    },
    "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "trasformazioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    }
   },
   "famiglie_totali": [
@@ -6402,8 +6269,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Ship (Star-Lord) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Peter Quill (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q3496918"
   ]
@@ -6529,7 +6396,7 @@
    "wikipedia"
   ],
   "md": "Surtur (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q3247771"
   ]
@@ -6546,23 +6413,21 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "biografia": {
     "famiglie": [],
     "n_fonti": 0,
     "stato": "nd"
    },
-   "cinema": {
+   "biografia": {
     "famiglie": [
      "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
+   },
+   "cinema": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "identita": {
     "famiglie": [
@@ -6570,7 +6435,7 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
+    "stato": "verificata"
    },
    "poteri": {
     "famiglie": [
@@ -6580,9 +6445,11 @@
     "stato": "documentata-fonte-singola"
    },
    "trasformazioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    }
   },
   "famiglie_totali": [
@@ -6590,8 +6457,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Zodiac (Thanos) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Thanos (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2276627"
   ]
@@ -6601,18 +6468,14 @@
   "atlante_id_precedente": "id-thing-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
+    "famiglie": [],
+    "n_fonti": 0,
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [],
@@ -6620,18 +6483,15 @@
     "stato": "nd"
    },
    "cinema": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "identita": {
     "famiglie": [
-     "fandom",
      "wikidata"
     ],
-    "n_fonti": 2,
+    "n_fonti": 1,
     "stato": "documentata-fonte-singola"
    },
    "poteri": {
@@ -6646,11 +6506,10 @@
    }
   },
   "famiglie_totali": [
-   "fandom",
    "wikidata",
    "wikipedia"
   ],
-  "md": "War-Thing (Earth-616)",
+  "md": null,
   "ponte": "conferma",
   "wd_candidati": [
    "Q910204"
@@ -6661,23 +6520,21 @@
   "atlante_id_precedente": "id-thor-earth-616",
   "campi": {
    "affiliazioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
-   },
-   "biografia": {
     "famiglie": [],
     "n_fonti": 0,
     "stato": "nd"
+   },
+   "apparizioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "biografia": {
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "cinema": {
     "famiglie": [],
@@ -6690,12 +6547,14 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
+    "stato": "verificata"
    },
    "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "trasformazioni": {
     "famiglie": [],
@@ -6708,8 +6567,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Church of Thor (Earth-616)",
-  "ponte": "conferma",
+  "md": "Thor Odinson (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q717588"
   ]
@@ -6771,7 +6630,7 @@
    "wikipedia"
   ],
   "md": "Ultron (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q2474195"
   ]
@@ -6788,11 +6647,9 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
-    "famiglie": [
-     "fandom"
-    ],
-    "n_fonti": 1,
-    "stato": "documentata-fonte-singola"
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
    },
    "biografia": {
     "famiglie": [
@@ -6814,17 +6671,21 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "verificata"
+    "stato": "documentata-fonte-singola"
    },
    "poteri": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    },
    "trasformazioni": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
+    "famiglie": [
+     "fandom"
+    ],
+    "n_fonti": 1,
+    "stato": "documentata-fonte-singola"
    }
   },
   "famiglie_totali": [
@@ -6832,15 +6693,15 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Nan (Venom) (Earth-616)",
-  "ponte": "conferma",
+  "md": "Edward Brock (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1621261"
   ]
  },
  "vision": {
   "atlante_id": "id-vision-earth-616",
-  "atlante_id_precedente": "id-vision-earth-616",
+  "atlante_id_precedente": null,
   "campi": {
    "affiliazioni": {
     "famiglie": [
@@ -6891,6 +6752,8 @@
     "stato": "documentata-fonte-singola"
    }
   },
+  "creata": true,
+  "creata_da": "solo Marvel Database (nessuna voce Wikidata univoca)",
   "famiglie_totali": [
    "fandom"
   ],
@@ -6951,7 +6814,7 @@
    "wikipedia"
   ],
   "md": "James Rhodes (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q616337"
   ]
@@ -6968,16 +6831,16 @@
     "stato": "documentata-fonte-singola"
    },
    "apparizioni": {
+    "famiglie": [],
+    "n_fonti": 0,
+    "stato": "nd"
+   },
+   "biografia": {
     "famiglie": [
      "fandom"
     ],
     "n_fonti": 1,
     "stato": "documentata-fonte-singola"
-   },
-   "biografia": {
-    "famiglie": [],
-    "n_fonti": 0,
-    "stato": "nd"
    },
    "cinema": {
     "famiglie": [
@@ -6992,7 +6855,7 @@
      "wikidata"
     ],
     "n_fonti": 2,
-    "stato": "documentata-fonte-singola"
+    "stato": "verificata"
    },
    "poteri": {
     "famiglie": [
@@ -7012,8 +6875,8 @@
    "wikidata",
    "wikipedia"
   ],
-  "md": "Wonder Wasp (Earth-616)",
-  "ponte": "conferma",
+  "md": "Janet Van Dyne (Earth-616)",
+  "ponte": "auto",
   "wd_candidati": [
    "Q648125"
   ]
@@ -7130,7 +6993,7 @@
    "wikipedia"
   ],
   "md": "James Howlett (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q186422"
   ]
@@ -7192,7 +7055,7 @@
    "wikipedia"
   ],
   "md": "X-23 (Earth-616)",
-  "ponte": "conferma",
+  "ponte": "auto",
   "wd_candidati": [
    "Q1872439"
   ]

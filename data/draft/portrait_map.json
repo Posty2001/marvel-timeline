@@ -1,11 +1,12 @@
 {
- "schema": "tva-draft-portrait-map/1",
- "nota": "Solo metadati. atlante_id valorizzato SOLO con una identita' unica nella stessa continuita' (Terra-616). Le altre continuita' non si assegnano mai in automatico.",
+ "schema": "tva-draft-portrait-map/2",
+ "nota": "Solo metadati. dossier.id = scheda dell'Atlante (sempre valorizzata per i 120); ritratto.fonte_id = unica identita' da cui leggere un'immagine (stessa incarnazione). atlante_id (compat.) = ritratto.fonte_id. Valorizzato SOLO con una identita' unica nella stessa continuita' (Terra-616). Le altre continuita' non si assegnano mai in automatico.",
  "conteggi": {
-  "esatta-616": 115,
-  "ambigua-616": 2,
-  "nessuna-identita": 2,
-  "solo-altra-continuita": 1
+  "esatta-616": 119,
+  "ambigua-616": 1
+ },
+ "duplicati_segnalati": {
+  "id-vision": "id-vision-earth-616"
  },
  "voci": {
   "iron-man": {
@@ -13,6 +14,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-iron-man-earth-616",
+    "nome": "Iron Man (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-iron-man-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-iron-man-earth-616",
    "atlante_nome": "Iron Man (Earth-616)",
@@ -27,6 +38,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-captain-america-earth-616",
+    "nome": "Captain America (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-captain-america-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-captain-america-earth-616",
    "atlante_nome": "Captain America (Earth-616)",
@@ -41,6 +62,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-thor-earth-616",
+    "nome": "Thor (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-thor-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-thor-earth-616",
    "atlante_nome": "Thor (Earth-616)",
@@ -61,6 +92,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-hulk-earth-616",
+    "nome": "Hulk (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-hulk-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-hulk-earth-616",
    "atlante_nome": "Hulk (Earth-616)",
@@ -75,6 +116,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-black-widow-earth-616",
+    "nome": "Black Widow (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-black-widow-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-black-widow-earth-616",
    "atlante_nome": "Black Widow (Earth-616)",
@@ -89,6 +140,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-hawkeye-earth-616",
+    "nome": "Hawkeye (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-hawkeye-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-hawkeye-earth-616",
    "atlante_nome": "Hawkeye (Earth-616)",
@@ -103,6 +164,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-scarlet-witch",
+    "nome": "Scarlet Witch",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-scarlet-witch",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-scarlet-witch",
    "atlante_nome": "Scarlet Witch",
@@ -117,15 +188,22 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
-   "classe": "ambigua-616",
-   "atlante_id": null,
-   "atlante_nome": null,
+   "dossier": {
+    "id": "id-vision-earth-616",
+    "nome": "Vision (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-vision-earth-616",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
+   "classe": "esatta-616",
+   "atlante_id": "id-vision-earth-616",
+   "atlante_nome": "Vision (Earth-616)",
    "variante": false,
-   "ponte": "no",
-   "candidati_616": [
-    "id-vision-earth-616",
-    "id-vision"
-   ],
+   "ponte": "conferma",
+   "candidati_616": [],
    "punteggio": 3,
    "altre_continuita": []
   },
@@ -134,6 +212,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-doctor-strange-earth-616",
+    "nome": "Doctor Strange (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-doctor-strange-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-doctor-strange-earth-616",
    "atlante_nome": "Doctor Strange (Earth-616)",
@@ -148,6 +236,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-carol-danvers-earth-616",
+    "nome": "Carol Danvers (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-carol-danvers-earth-616",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-carol-danvers-earth-616",
    "atlante_nome": "Carol Danvers (Earth-616)",
@@ -162,6 +260,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-black-panther-earth-616",
+    "nome": "Black Panther (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-black-panther-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-black-panther-earth-616",
    "atlante_nome": "Black Panther (Earth-616)",
@@ -176,6 +284,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-ant-man-earth-616",
+    "nome": "Ant-Man (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-ant-man-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-ant-man-earth-616",
    "atlante_nome": "Ant-Man (Earth-616)",
@@ -190,6 +308,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-wasp-earth-616",
+    "nome": "Wasp (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-wasp-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-wasp-earth-616",
    "atlante_nome": "Wasp (Earth-616)",
@@ -204,6 +332,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-falcon-earth-616",
+    "nome": "Falcon (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-falcon-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-falcon-earth-616",
    "atlante_nome": "Falcon (Earth-616)",
@@ -218,6 +356,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-war-machine-earth-616",
+    "nome": "War Machine (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-war-machine-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-war-machine-earth-616",
    "atlante_nome": "War Machine (Earth-616)",
@@ -232,6 +380,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-she-hulk-earth-616",
+    "nome": "She-Hulk (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-she-hulk-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-she-hulk-earth-616",
    "atlante_nome": "She-Hulk (Earth-616)",
@@ -246,6 +404,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-luke-cage-earth-616",
+    "nome": "Luke Cage (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-luke-cage-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-luke-cage-earth-616",
    "atlante_nome": "Luke Cage (Earth-616)",
@@ -266,6 +434,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-iron-fist-earth-616",
+    "nome": "Iron Fist (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-iron-fist-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-iron-fist-earth-616",
    "atlante_nome": "Iron Fist (Earth-616)",
@@ -280,6 +458,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-daredevil-earth-616",
+    "nome": "Daredevil (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-daredevil-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-daredevil-earth-616",
    "atlante_nome": "Daredevil (Earth-616)",
@@ -294,6 +482,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-kamala-khan-earth-616",
+    "nome": "Kamala Khan (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-kamala-khan-earth-616",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-kamala-khan-earth-616",
    "atlante_nome": "Kamala Khan (Earth-616)",
@@ -308,6 +506,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-quicksilver",
+    "nome": "Quicksilver",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-quicksilver",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-quicksilver",
    "atlante_nome": "Quicksilver",
@@ -322,6 +530,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-hercules",
+    "nome": "Hercules",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-hercules",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-hercules",
    "atlante_nome": "Hercules",
@@ -336,9 +554,19 @@
    "gruppo": "Avengers e alleati",
    "versione": "trasformazione",
    "continuita": "uni-earth-616",
-   "classe": "nessuna-identita",
-   "atlante_id": null,
-   "atlante_nome": null,
+   "dossier": {
+    "id": "id-thor-earth-616",
+    "nome": "Thor (Earth-616)",
+    "rel": "forma-o-mantello-di"
+   },
+   "ritratto": {
+    "fonte_id": null,
+    "ponte": "no",
+    "motivo": "variante/forma/mantello: ritratto proprio, mai quello di un'altra incarnazione"
+   },
+   "classe": "esatta-616",
+   "atlante_id": "id-thor-earth-616",
+   "atlante_nome": "Thor (Earth-616)",
    "variante": true,
    "ponte": "no",
    "candidati_616": [],
@@ -350,6 +578,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-bucky-barnes-earth-616",
+    "nome": "Bucky Barnes (Earth-616)",
+    "rel": "forma-o-mantello-di"
+   },
+   "ritratto": {
+    "fonte_id": null,
+    "ponte": "no",
+    "motivo": "variante/forma/mantello: ritratto proprio, mai quello di un'altra incarnazione"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-bucky-barnes-earth-616",
    "atlante_nome": "Bucky Barnes (Earth-616)",
@@ -364,6 +602,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-captain-britain",
+    "nome": "Captain Britain",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-captain-britain",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-captain-britain",
    "atlante_nome": "Captain Britain",
@@ -378,6 +626,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-punisher-earth-616",
+    "nome": "Punisher (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-punisher-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-punisher-earth-616",
    "atlante_nome": "Punisher (Earth-616)",
@@ -392,6 +650,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-mister-fantastic-earth-616",
+    "nome": "Mister Fantastic (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-mister-fantastic-earth-616",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-mister-fantastic-earth-616",
    "atlante_nome": "Mister Fantastic (Earth-616)",
@@ -406,6 +674,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-invisible-woman-earth-616",
+    "nome": "Invisible Woman (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-invisible-woman-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-invisible-woman-earth-616",
    "atlante_nome": "Invisible Woman (Earth-616)",
@@ -420,6 +698,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-human-torch-earth-616",
+    "nome": "Human Torch (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-human-torch-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-human-torch-earth-616",
    "atlante_nome": "Human Torch (Earth-616)",
@@ -434,6 +722,16 @@
    "gruppo": "Avengers e alleati",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-thing-earth-616",
+    "nome": "Thing (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-thing-earth-616",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-thing-earth-616",
    "atlante_nome": "Thing (Earth-616)",
@@ -448,6 +746,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-wolverine-earth-616",
+    "nome": "Wolverine (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-wolverine-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-wolverine-earth-616",
    "atlante_nome": "Wolverine (Earth-616)",
@@ -462,6 +770,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-jean-grey-earth-616",
+    "nome": "Jean Grey (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-jean-grey-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-jean-grey-earth-616",
    "atlante_nome": "Jean Grey (Earth-616)",
@@ -476,6 +794,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-cyclops-earth-616",
+    "nome": "Cyclops (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-cyclops-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-cyclops-earth-616",
    "atlante_nome": "Cyclops (Earth-616)",
@@ -490,6 +818,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-storm",
+    "nome": "Storm",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-storm",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-storm",
    "atlante_nome": "Storm",
@@ -504,6 +842,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-magneto-earth-616",
+    "nome": "Magneto (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-magneto-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-magneto-earth-616",
    "atlante_nome": "Magneto (Earth-616)",
@@ -518,6 +866,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-professor-x-earth-616",
+    "nome": "Professor X (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-professor-x-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-professor-x-earth-616",
    "atlante_nome": "Professor X (Earth-616)",
@@ -543,6 +901,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-rogue-earth-616",
+    "nome": "Rogue (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-rogue-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-rogue-earth-616",
    "atlante_nome": "Rogue (Earth-616)",
@@ -563,6 +931,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-gambit-earth-616",
+    "nome": "Gambit (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-gambit-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-gambit-earth-616",
    "atlante_nome": "Gambit (Earth-616)",
@@ -583,6 +961,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-nightcrawler-earth-616",
+    "nome": "Nightcrawler (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-nightcrawler-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-nightcrawler-earth-616",
    "atlante_nome": "Nightcrawler (Earth-616)",
@@ -603,6 +991,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-colossus-earth-616",
+    "nome": "Colossus (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-colossus-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-colossus-earth-616",
    "atlante_nome": "Colossus (Earth-616)",
@@ -623,6 +1021,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-mystique-earth-616",
+    "nome": "Mystique (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-mystique-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-mystique-earth-616",
    "atlante_nome": "Mystique (Earth-616)",
@@ -637,6 +1045,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-deadpool-earth-616",
+    "nome": "Deadpool (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-deadpool-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-deadpool-earth-616",
    "atlante_nome": "Deadpool (Earth-616)",
@@ -651,6 +1069,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-cable-earth-616",
+    "nome": "Cable (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-cable-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-cable-earth-616",
    "atlante_nome": "Cable (Earth-616)",
@@ -671,6 +1099,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-psylocke",
+    "nome": "Psylocke",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-psylocke",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-psylocke",
    "atlante_nome": "Psylocke",
@@ -685,6 +1123,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-apocalypse-earth-616",
+    "nome": "Apocalypse (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-apocalypse-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-apocalypse-earth-616",
    "atlante_nome": "Apocalypse (Earth-616)",
@@ -705,6 +1153,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "trasformazione",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-jean-grey-earth-616",
+    "nome": "Jean Grey (Earth-616)",
+    "rel": "forma-o-mantello-di"
+   },
+   "ritratto": {
+    "fonte_id": null,
+    "ponte": "no",
+    "motivo": "variante/forma/mantello: ritratto proprio, mai quello di un'altra incarnazione"
+   },
    "classe": "ambigua-616",
    "atlante_id": "id-jean-grey-earth-616",
    "atlante_nome": "Jean Grey (Earth-616)",
@@ -722,6 +1180,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-beast-earth-616",
+    "nome": "Beast (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-beast-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-beast-earth-616",
    "atlante_nome": "Beast (Earth-616)",
@@ -742,6 +1210,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-iceman",
+    "nome": "Iceman",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-iceman",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-iceman",
    "atlante_nome": "Iceman",
@@ -756,6 +1234,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-warren-worthington-iii",
+    "nome": "Warren Worthington III",
+    "rel": "forma-o-mantello-di"
+   },
+   "ritratto": {
+    "fonte_id": null,
+    "ponte": "no",
+    "motivo": "variante/forma/mantello: ritratto proprio, mai quello di un'altra incarnazione"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-warren-worthington-iii",
    "atlante_nome": "Warren Worthington III",
@@ -770,6 +1258,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-emma-frost",
+    "nome": "Emma Frost",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-emma-frost",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-emma-frost",
    "atlante_nome": "Emma Frost",
@@ -784,6 +1282,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-jubilee",
+    "nome": "Jubilee",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-jubilee",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-jubilee",
    "atlante_nome": "Jubilee",
@@ -798,6 +1306,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-bishop-earth-616",
+    "nome": "Bishop (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-bishop-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-bishop-earth-616",
    "atlante_nome": "Bishop (Earth-616)",
@@ -818,6 +1336,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-havok",
+    "nome": "Havok",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-havok",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-havok",
    "atlante_nome": "Havok",
@@ -832,6 +1360,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-sabretooth-earth-616",
+    "nome": "Sabretooth (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-sabretooth-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-sabretooth-earth-616",
    "atlante_nome": "Sabretooth (Earth-616)",
@@ -846,6 +1384,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-juggernaut",
+    "nome": "Juggernaut",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-juggernaut",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-juggernaut",
    "atlante_nome": "Juggernaut",
@@ -860,6 +1408,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-magik-earth-616",
+    "nome": "Magik (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-magik-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-magik-earth-616",
    "atlante_nome": "Magik (Earth-616)",
@@ -874,6 +1432,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-x-23-earth-616",
+    "nome": "X-23 (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-x-23-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-x-23-earth-616",
    "atlante_nome": "X-23 (Earth-616)",
@@ -888,6 +1456,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-domino-earth-616",
+    "nome": "Domino (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-domino-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-domino-earth-616",
    "atlante_nome": "Domino (Earth-616)",
@@ -908,6 +1486,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-cannonball",
+    "nome": "Cannonball",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-cannonball",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-cannonball",
    "atlante_nome": "Cannonball",
@@ -922,6 +1510,16 @@
    "gruppo": "X-Men e mutanti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-legion",
+    "nome": "Legion",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-legion",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-legion",
    "atlante_nome": "Legion",
@@ -936,6 +1534,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-spider-man-earth-616",
+    "nome": "Spider-Man (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-spider-man-earth-616",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-spider-man-earth-616",
    "atlante_nome": "Spider-Man (Earth-616)",
@@ -971,6 +1579,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-miles-morales-earth-616",
+    "nome": "Miles Morales (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-miles-morales-earth-616",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-miles-morales-earth-616",
    "atlante_nome": "Miles Morales (Earth-616)",
@@ -991,6 +1609,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-gwen-stacy-earth-616",
+    "nome": "Gwen Stacy (Earth-616)",
+    "rel": "forma-o-mantello-di"
+   },
+   "ritratto": {
+    "fonte_id": null,
+    "ponte": "no",
+    "motivo": "variante/forma/mantello: ritratto proprio, mai quello di un'altra incarnazione"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-gwen-stacy-earth-616",
    "atlante_nome": "Gwen Stacy (Earth-616)",
@@ -1005,6 +1633,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-venom-earth-616",
+    "nome": "Venom (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-venom-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-venom-earth-616",
    "atlante_nome": "Venom (Earth-616)",
@@ -1019,6 +1657,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-carnage-earth-616",
+    "nome": "Carnage (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-carnage-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-carnage-earth-616",
    "atlante_nome": "Carnage (Earth-616)",
@@ -1033,6 +1681,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-green-goblin-earth-616",
+    "nome": "Green Goblin (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-green-goblin-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-green-goblin-earth-616",
    "atlante_nome": "Green Goblin (Earth-616)",
@@ -1047,6 +1705,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-doctor-octopus-earth-616",
+    "nome": "Doctor Octopus (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-doctor-octopus-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-doctor-octopus-earth-616",
    "atlante_nome": "Doctor Octopus (Earth-616)",
@@ -1061,6 +1729,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-mysterio-earth-616",
+    "nome": "Mysterio (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-mysterio-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-mysterio-earth-616",
    "atlante_nome": "Mysterio (Earth-616)",
@@ -1075,6 +1753,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-black-cat",
+    "nome": "Black Cat",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-black-cat",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-black-cat",
    "atlante_nome": "Black Cat",
@@ -1089,6 +1777,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-knull-earth-616",
+    "nome": "Knull (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-knull-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-knull-earth-616",
    "atlante_nome": "Knull (Earth-616)",
@@ -1109,6 +1807,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-spider-man-2099-earth-616",
+    "nome": "Spider-Man 2099 (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-spider-man-2099-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-spider-man-2099-earth-616",
    "atlante_nome": "Spider-Man 2099 (Earth-616)",
@@ -1123,6 +1831,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-jessica-drew-earth-616",
+    "nome": "Jessica Drew (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-jessica-drew-earth-616",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-jessica-drew-earth-616",
    "atlante_nome": "Jessica Drew (Earth-616)",
@@ -1137,6 +1855,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-ben-reilly-earth-616",
+    "nome": "Ben Reilly (Earth-616)",
+    "rel": "forma-o-mantello-di"
+   },
+   "ritratto": {
+    "fonte_id": null,
+    "ponte": "no",
+    "motivo": "variante/forma/mantello: ritratto proprio, mai quello di un'altra incarnazione"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-ben-reilly-earth-616",
    "atlante_nome": "Ben Reilly (Earth-616)",
@@ -1151,6 +1879,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-silk",
+    "nome": "Silk",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-silk",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-silk",
    "atlante_nome": "Silk",
@@ -1165,6 +1903,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-flash-thompson-q552000",
+    "nome": "Flash Thompson",
+    "rel": "forma-o-mantello-di"
+   },
+   "ritratto": {
+    "fonte_id": null,
+    "ponte": "no",
+    "motivo": "variante/forma/mantello: ritratto proprio, mai quello di un'altra incarnazione"
+   },
    "classe": "esatta-616",
    "atlante_id": null,
    "atlante_nome": null,
@@ -1179,6 +1927,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-eddie-brock-earth-616",
+    "nome": "Eddie Brock (Earth-616)",
+    "rel": "forma-o-mantello-di"
+   },
+   "ritratto": {
+    "fonte_id": null,
+    "ponte": "no",
+    "motivo": "variante/forma/mantello: ritratto proprio, mai quello di un'altra incarnazione"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-eddie-brock-earth-616",
    "atlante_nome": "Eddie Brock (Earth-616)",
@@ -1193,6 +1951,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-kingpin-earth-616",
+    "nome": "Kingpin (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-kingpin-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-kingpin-earth-616",
    "atlante_nome": "Kingpin (Earth-616)",
@@ -1213,6 +1981,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-sandman-earth-616",
+    "nome": "Sandman (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-sandman-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-sandman-earth-616",
    "atlante_nome": "Sandman (Earth-616)",
@@ -1227,6 +2005,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-electro-earth-616",
+    "nome": "Electro (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-electro-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-electro-earth-616",
    "atlante_nome": "Electro (Earth-616)",
@@ -1241,6 +2029,16 @@
    "gruppo": "Spider-Verse e simbionti",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-kraven-the-hunter-earth-616",
+    "nome": "Kraven the Hunter (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-kraven-the-hunter-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-kraven-the-hunter-earth-616",
    "atlante_nome": "Kraven the Hunter (Earth-616)",
@@ -1255,6 +2053,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-thanos-earth-616",
+    "nome": "Thanos (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-thanos-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-thanos-earth-616",
    "atlante_nome": "Thanos (Earth-616)",
@@ -1275,6 +2083,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-loki-earth-616",
+    "nome": "Loki (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-loki-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-loki-earth-616",
    "atlante_nome": "Loki (Earth-616)",
@@ -1295,6 +2113,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-hela-earth-616",
+    "nome": "Hela (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-hela-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-hela-earth-616",
    "atlante_nome": "Hela (Earth-616)",
@@ -1315,6 +2143,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-doctor-doom-earth-616",
+    "nome": "Doctor Doom (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-doctor-doom-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-doctor-doom-earth-616",
    "atlante_nome": "Doctor Doom (Earth-616)",
@@ -1335,6 +2173,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-ultron-earth-616",
+    "nome": "Ultron (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-ultron-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-ultron-earth-616",
    "atlante_nome": "Ultron (Earth-616)",
@@ -1355,6 +2203,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-silver-surfer-earth-616",
+    "nome": "Silver Surfer (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-silver-surfer-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-silver-surfer-earth-616",
    "atlante_nome": "Silver Surfer (Earth-616)",
@@ -1375,6 +2233,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-galactus-earth-616",
+    "nome": "Galactus (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-galactus-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-galactus-earth-616",
    "atlante_nome": "Galactus (Earth-616)",
@@ -1395,6 +2263,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-adam-warlock-earth-616",
+    "nome": "Adam Warlock (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-adam-warlock-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-adam-warlock-earth-616",
    "atlante_nome": "Adam Warlock (Earth-616)",
@@ -1415,6 +2293,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-star-lord-earth-616",
+    "nome": "Star-Lord (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-star-lord-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-star-lord-earth-616",
    "atlante_nome": "Star-Lord (Earth-616)",
@@ -1429,6 +2317,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-gamora-earth-616",
+    "nome": "Gamora (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-gamora-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-gamora-earth-616",
    "atlante_nome": "Gamora (Earth-616)",
@@ -1449,6 +2347,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-rocket-raccoon-earth-616",
+    "nome": "Rocket Raccoon (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-rocket-raccoon-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-rocket-raccoon-earth-616",
    "atlante_nome": "Rocket Raccoon (Earth-616)",
@@ -1463,6 +2371,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-groot-earth-616",
+    "nome": "Groot (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-groot-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-groot-earth-616",
    "atlante_nome": "Groot (Earth-616)",
@@ -1488,11 +2406,21 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
-   "classe": "solo-altra-continuita",
-   "atlante_id": null,
-   "atlante_nome": null,
+   "dossier": {
+    "id": "id-drax-the-destroyer-earth-616",
+    "nome": "Drax the Destroyer (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-drax-the-destroyer-earth-616",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
+   "classe": "esatta-616",
+   "atlante_id": "id-drax-the-destroyer-earth-616",
+   "atlante_nome": "Drax the Destroyer (Earth-616)",
    "variante": false,
-   "ponte": "no",
+   "ponte": "conferma",
    "candidati_616": [],
    "punteggio": 3,
    "altre_continuita": [
@@ -1508,6 +2436,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-nebula-earth-616",
+    "nome": "Nebula (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-nebula-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-nebula-earth-616",
    "atlante_nome": "Nebula (Earth-616)",
@@ -1528,6 +2466,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-mantis-earth-616",
+    "nome": "Mantis (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-mantis-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-mantis-earth-616",
    "atlante_nome": "Mantis (Earth-616)",
@@ -1548,6 +2496,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-shang-chi-earth-616",
+    "nome": "Shang-Chi (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-shang-chi-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-shang-chi-earth-616",
    "atlante_nome": "Shang-Chi (Earth-616)",
@@ -1568,6 +2526,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-moon-knight-earth-616",
+    "nome": "Moon Knight (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-moon-knight-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-moon-knight-earth-616",
    "atlante_nome": "Moon Knight (Earth-616)",
@@ -1582,6 +2550,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-ghost-rider-earth-616",
+    "nome": "Ghost Rider (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-ghost-rider-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-ghost-rider-earth-616",
    "atlante_nome": "Ghost Rider (Earth-616)",
@@ -1596,6 +2574,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-namor-earth-616",
+    "nome": "Namor (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-namor-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-namor-earth-616",
    "atlante_nome": "Namor (Earth-616)",
@@ -1616,6 +2604,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-sentry-earth-616",
+    "nome": "Sentry (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-sentry-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-sentry-earth-616",
    "atlante_nome": "Sentry (Earth-616)",
@@ -1630,6 +2628,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "trasformazione",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "cos-zarathos",
+    "nome": "Zarathos",
+    "rel": "forma-o-mantello-di"
+   },
+   "ritratto": {
+    "fonte_id": null,
+    "ponte": "no",
+    "motivo": "variante/forma/mantello: ritratto proprio, mai quello di un'altra incarnazione"
+   },
    "classe": "esatta-616",
    "atlante_id": "cos-zarathos",
    "atlante_nome": "Zarathos",
@@ -1644,13 +2652,23 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
-   "classe": "nessuna-identita",
-   "atlante_id": null,
-   "atlante_nome": null,
+   "dossier": {
+    "id": "id-nova-q2356215",
+    "nome": "Nova",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-nova-q2356215",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
+   "classe": "esatta-616",
+   "atlante_id": "id-nova-q2356215",
+   "atlante_nome": "Nova",
    "variante": false,
-   "ponte": "no",
+   "ponte": "conferma",
    "candidati_616": [],
-   "punteggio": 0,
+   "punteggio": 3,
    "altre_continuita": []
   },
   "beta-ray-bill": {
@@ -1658,6 +2676,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-beta-ray-bill",
+    "nome": "Beta Ray Bill",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-beta-ray-bill",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-beta-ray-bill",
    "atlante_nome": "Beta Ray Bill",
@@ -1672,6 +2700,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-black-bolt",
+    "nome": "Black Bolt",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-black-bolt",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-black-bolt",
    "atlante_nome": "Black Bolt",
@@ -1686,6 +2724,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-ronan-the-accuser-earth-616",
+    "nome": "Ronan the Accuser (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-ronan-the-accuser-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-ronan-the-accuser-earth-616",
    "atlante_nome": "Ronan the Accuser (Earth-616)",
@@ -1700,6 +2748,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-annihilus",
+    "nome": "Annihilus",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-annihilus",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-annihilus",
    "atlante_nome": "Annihilus",
@@ -1714,6 +2772,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-gladiator",
+    "nome": "Gladiator",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-gladiator",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-gladiator",
    "atlante_nome": "Gladiator",
@@ -1728,6 +2796,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-hyperion",
+    "nome": "Hyperion",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-hyperion",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-hyperion",
    "atlante_nome": "Hyperion",
@@ -1742,6 +2820,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-odin-earth-616",
+    "nome": "Odin",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-odin-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-odin-earth-616",
    "atlante_nome": "Odin",
@@ -1762,6 +2850,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-brother-voodoo",
+    "nome": "Brother Voodoo",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-brother-voodoo",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-brother-voodoo",
    "atlante_nome": "Brother Voodoo",
@@ -1776,6 +2874,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-dormammu-q2066394",
+    "nome": "Dormammu",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-dormammu-q2066394",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-dormammu-q2066394",
    "atlante_nome": "Dormammu",
@@ -1796,6 +2904,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-baron-mordo-earth-616",
+    "nome": "Baron Mordo (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-baron-mordo-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-baron-mordo-earth-616",
    "atlante_nome": "Baron Mordo (Earth-616)",
@@ -1810,6 +2928,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "cos-mephisto",
+    "nome": "Mephisto",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "cos-mephisto",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "cos-mephisto",
    "atlante_nome": "Mephisto",
@@ -1824,6 +2952,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-enchantress",
+    "nome": "Enchantress",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-enchantress",
+    "ponte": "conferma",
+    "motivo": "identita' Terra-616 esatta: lettura solo dopo conferma dell'utente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-enchantress",
    "atlante_nome": "Enchantress",
@@ -1838,6 +2976,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-kang-the-conqueror-earth-616",
+    "nome": "Kang the Conqueror (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-kang-the-conqueror-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-kang-the-conqueror-earth-616",
    "atlante_nome": "Kang the Conqueror (Earth-616)",
@@ -1852,6 +3000,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-red-skull-earth-616",
+    "nome": "Red Skull (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-red-skull-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-red-skull-earth-616",
    "atlante_nome": "Red Skull (Earth-616)",
@@ -1866,6 +3024,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-surtur",
+    "nome": "Surtur",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-surtur",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-surtur",
    "atlante_nome": "Surtur",
@@ -1880,6 +3048,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-abomination-earth-616",
+    "nome": "Abomination (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-abomination-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-abomination-earth-616",
    "atlante_nome": "Abomination (Earth-616)",
@@ -1894,6 +3072,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-gorr-the-god-butcher-earth-616",
+    "nome": "Gorr the God Butcher (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-gorr-the-god-butcher-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-gorr-the-god-butcher-earth-616",
    "atlante_nome": "Gorr the God Butcher (Earth-616)",
@@ -1908,6 +3096,16 @@
    "gruppo": "Cosmici e altri",
    "versione": "standard",
    "continuita": "uni-earth-616",
+   "dossier": {
+    "id": "id-ikaris-earth-616",
+    "nome": "Ikaris (Earth-616)",
+    "rel": "identita"
+   },
+   "ritratto": {
+    "fonte_id": "id-ikaris-earth-616",
+    "ponte": "auto",
+    "motivo": "identita' Terra-616 esatta con nome coincidente"
+   },
    "classe": "esatta-616",
    "atlante_id": "id-ikaris-earth-616",
    "atlante_nome": "Ikaris (Earth-616)",

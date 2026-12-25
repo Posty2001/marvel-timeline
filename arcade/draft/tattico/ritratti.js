@@ -74,10 +74,12 @@
       } catch (e) { state.atlStatus = 'non disponibile'; res({}); }
     });
   }
+  /* AT1.3: due collegamenti separati. dossier_id = scheda dell'Atlante (sempre presente, qualsiasi forma); ritratto_id = unica sorgente da cui leggere un'immagine (stessa incarnazione). */
+  const portraitSrc = (m) => (m && (m.ritratto_id !== undefined ? m.ritratto_id : m.atlante_id)) || null;
   function bridgeTarget(id) {                       /* id Atlante da leggere per questo combattente, oppure null */
-    const m = state.map[id]; if (!m || !m.atlante_id || m.variante) return null;
-    if (m.ponte === 'auto') return m.atlante_id;
-    if (m.ponte === 'conferma' && state.adopt[id]) return m.atlante_id;
+    const m = state.map[id], t = portraitSrc(m); if (!m || !t || m.variante) return null;
+    if (m.ponte === 'auto') return t;
+    if (m.ponte === 'conferma' && state.adopt[id]) return t;
     return null;
   }
   function refreshBridge() {
@@ -182,7 +184,7 @@
     if (on) state.adopt[id] = true; else delete state.adopt[id];
     if (!saveAdopt()) return false; refreshBridge(); changed(id); return true;
   }
-  function atlasAvailable(id) { const m = state.map[id]; return !!(m && m.atlante_id && !m.variante && state.atl[m.atlante_id]); }
+  function atlasAvailable(id) { const m = state.map[id], t = portraitSrc(m); return !!(m && t && !m.variante && state.atl[t]); }
 
   /* ---------- abbinamento nomi file → combattente ---------- */
   const slug = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\.[a-z0-9]{2,5}$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -209,7 +211,7 @@
 
   W.TvaPortraits = {
     ready, url, src, has, counts, put, remove, adopt, atlasAvailable, normalize, defaultCrop, render, encode, decode, matchFile, parseList, yes, slug,
-    info: (id) => ({ sorgente: src(id), ...(state.own[id] || {}), atlante_id: state.map[id] ? state.map[id].atlante_id : null, ponte: state.map[id] ? state.map[id].ponte : 'no', variante: !!(state.map[id] && state.map[id].variante), adottato: !!state.adopt[id] }),
+    info: (id) => ({ sorgente: src(id), ...(state.own[id] || {}), atlante_id: portraitSrc(state.map[id]), ritratto_id: portraitSrc(state.map[id]), dossier_id: state.map[id] ? state.map[id].dossier_id || null : null, dossier_nome: state.map[id] ? state.map[id].dossier_nome || null : null, dossier_rel: state.map[id] ? state.map[id].dossier_rel || null : null, ponte: state.map[id] ? state.map[id].ponte : 'no', variante: !!(state.map[id] && state.map[id].variante), adottato: !!state.adopt[id] }),
     map: () => state.map, status: () => ({ atlante: state.atlStatus, memoria: state.mem }),
     ids: () => Object.keys(state.map), onchange: (f) => { state.listeners.push(f); },
     OUT_W, OUT_H, MAX_BATCH

@@ -6,14 +6,14 @@ Generato da `tools/g110_censimento.py` (solo metadati, deterministico). Immagini
 
 | Classe | N | Significato |
 |---|---|---|
-| esatta-616 | 115 | identità unica nella stessa continuità (Terra-616): il ponte di sola lettura può mostrare il ritratto privato già presente nell'Atlante |
-| ambigua-616 | 2 | più identità plausibili (es. Vision: id duplicati): nessun abbinamento automatico |
+| esatta-616 | 119 | identità unica nella stessa continuità (Terra-616): il ponte di sola lettura può mostrare il ritratto privato già presente nell'Atlante |
+| ambigua-616 | 1 | più identità plausibili (es. Vision: id duplicati): nessun abbinamento automatico |
 | continuita-non-dichiarata | 0 | nel registro esiste un'identità con quel nome ma SENZA continuità dichiarata: non si presume Terra-616 |
 | continuita-in-conflitto | 0 | lo stesso id compare con continuità diverse (es. Juggernaut, Enchantress, Mephisto): da risolvere nel registro prima di usarlo |
-| solo-altra-continuita | 1 | esiste solo la versione MCU/animata/altra: **mai** assegnata in automatico |
-| nessuna-identita | 2 | nessuna scheda (es. Rune King Thor, Richard Rider) |
+| solo-altra-continuita | 0 | esiste solo la versione MCU/animata/altra: **mai** assegnata in automatico |
+| nessuna-identita | 0 | nessuna scheda (es. Rune King Thor, Richard Rider) |
 
-Ponte Atlante: automatico = 90 · con conferma esplicita dell'utente = 18 · nessuno = 12. Varianti/trasformazioni con ritratto proprio obbligatorio: 9.
+Ponte Atlante: automatico = 90 · con conferma esplicita dell'utente = 21 · nessuno = 9. Varianti/trasformazioni con ritratto proprio obbligatorio: 9.
 
 Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per le identità abbinate: 55 — sono scene/foto di interpreti di altre continuità, quindi NON utilizzabili come ritratti Terra-616.
 
@@ -28,7 +28,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | black-widow | Black Widow | id-black-widow-earth-616 | esatta-616 | no | auto | MANCANTE |
 | hawkeye | Hawkeye | id-hawkeye-earth-616 | esatta-616 | no | auto | MANCANTE |
 | scarlet-witch | Scarlet Witch | id-scarlet-witch | esatta-616 | no | auto | MANCANTE |
-| vision | Vision | — | ambigua-616 | no | no | MANCANTE |
+| vision | Vision | id-vision-earth-616 | esatta-616 | no | conferma | MANCANTE |
 | doctor-strange | Doctor Strange | id-doctor-strange-earth-616 | esatta-616 | no | auto | MANCANTE |
 | captain-marvel | Captain Marvel | id-carol-danvers-earth-616 | esatta-616 | no | conferma | MANCANTE |
 | black-panther | Black Panther | id-black-panther-earth-616 | esatta-616 | no | auto | MANCANTE |
@@ -43,7 +43,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | ms-marvel-kamala-khan | Ms. Marvel (Kamala Khan) | id-kamala-khan-earth-616 | esatta-616 | no | conferma | MANCANTE |
 | quicksilver | Quicksilver | id-quicksilver | esatta-616 | no | conferma | MANCANTE |
 | hercules | Hercules | id-hercules | esatta-616 | no | auto | MANCANTE |
-| rune-king-thor | Rune King Thor | — | nessuna-identita | sì | no | MANCANTE |
+| rune-king-thor | Rune King Thor | id-thor-earth-616 | esatta-616 | sì | no | MANCANTE |
 | winter-soldier | Winter Soldier | id-bucky-barnes-earth-616 | esatta-616 | sì | no | MANCANTE |
 | captain-britain | Captain Britain | id-captain-britain | esatta-616 | no | auto | MANCANTE |
 | punisher | Punisher | id-punisher-earth-616 | esatta-616 | no | auto | MANCANTE |
@@ -113,7 +113,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | gamora | Gamora | id-gamora-earth-616 | esatta-616 | no | auto | MANCANTE |
 | rocket-raccoon | Rocket Raccoon | id-rocket-raccoon-earth-616 | esatta-616 | no | auto | MANCANTE |
 | groot | Groot | id-groot-earth-616 | esatta-616 | no | auto | MANCANTE |
-| drax | Drax | — | solo-altra-continuita | no | no | MANCANTE |
+| drax | Drax | id-drax-the-destroyer-earth-616 | esatta-616 | no | conferma | MANCANTE |
 | nebula | Nebula | id-nebula-earth-616 | esatta-616 | no | auto | MANCANTE |
 | mantis | Mantis | id-mantis-earth-616 | esatta-616 | no | auto | MANCANTE |
 | shang-chi | Shang-Chi | id-shang-chi-earth-616 | esatta-616 | no | auto | MANCANTE |
@@ -122,7 +122,7 @@ Candidati Atlante (TMDB, archiviazione sospesa per i termini non confermati) per
 | namor | Namor | id-namor-earth-616 | esatta-616 | no | auto | MANCANTE |
 | sentry | Sentry | id-sentry-earth-616 | esatta-616 | no | auto | MANCANTE |
 | zarathos | Zarathos | cos-zarathos | esatta-616 | sì | no | MANCANTE |
-| nova-richard-rider | Nova (Richard Rider) | — | nessuna-identita | no | no | MANCANTE |
+| nova-richard-rider | Nova (Richard Rider) | id-nova-q2356215 | esatta-616 | no | conferma | MANCANTE |
 | beta-ray-bill | Beta Ray Bill | id-beta-ray-bill | esatta-616 | no | auto | MANCANTE |
 | black-bolt | Black Bolt | id-black-bolt | esatta-616 | no | auto | MANCANTE |
 | ronan-the-accuser | Ronan the Accuser | id-ronan-the-accuser-earth-616 | esatta-616 | no | auto | MANCANTE |

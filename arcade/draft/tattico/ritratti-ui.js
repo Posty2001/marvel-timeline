@@ -47,7 +47,7 @@
       const im = h('img'); im.alt = ''; im.width = 60; im.height = 80; im.loading = 'lazy'; im.src = TP.url(r.id) || o.fallback(r.id);
       const t = h('div', 'ptt'); t.append(h('b', null, r.name));
       t.append(h('span', 'tag ' + (has ? 'ok' : 'no'), has ? (i.sorgente === 'propria' ? 'Propria' : 'Dall’Atlante') : 'MANCANTE'));
-      const sub = i.variante ? 'Variante/forma: ritratto proprio obbligatorio' : i.atlante_id ? (i.ponte === 'auto' ? 'Atlante: ' + i.atlante_id : i.ponte === 'conferma' ? 'Atlante (da confermare): ' + i.atlante_id : 'Atlante: ambigua') : 'Nessuna identità Terra-616 nell’Atlante';
+      const sub = (i.variante ? 'Variante/forma: ritratto proprio obbligatorio' : i.ritratto_id ? (i.ponte === 'auto' ? 'Ritratto dall’Atlante: ' + i.ritratto_id : 'Ritratto dall’Atlante (da confermare): ' + i.ritratto_id) : 'Nessun ritratto assegnabile dall’Atlante') + (i.dossier_id ? ' · Dossier: ' + (i.dossier_nome || i.dossier_id) : '');
       t.append(h('small', null, sub + (i.credit ? ' · ' + i.credit : '')));
       const a = h('div', 'ptb');
       a.append(btn('chip', has && i.sorgente === 'propria' ? 'Sostituisci' : 'Carica', () => { one.__id = r.id; one.click(); }));

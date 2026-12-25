@@ -681,13 +681,7 @@
   "id-ant-man-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Scott Lang (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Scott_Lang_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -705,21 +699,10 @@
      "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Scott Lang (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Scott_Lang_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "stato_categorie": [
-       "Formerly Deceased",
-       "Living Characters"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [],
@@ -730,44 +713,26 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Scott Lang (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Scott_Lang_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
-       "titolo": "Ant-Man (Earth-616)",
+       "titolo": "Ant-Man",
        "url": "https://www.wikidata.org/wiki/Q2420783"
       }
      ],
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
+      "alias_wikidata": [
        "Ant Man",
-       "Antman"
+       "Antman",
+       "Ant Man"
       ],
-      "descrizione_canon": "personaggio dei fumetti Marvel Comics"
+      "descrizione_wikidata": "personaggio dei fumetti Marvel Comics"
      }
     },
     "poteri": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Scott Lang (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Scott_Lang_%28Earth-616%29"
-      }
-     ],
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "griglia_potere": {
-       "Abilità di combattimento": "Experienced Fighter",
-       "Intelligenza": "Gifted",
-       "Proiezione di energia": "Single Type: Short Range",
-       "Resistenza": "Superhuman",
-       "Velocità": "Superhuman"
-      }
-     }
+     "fonti": [],
+     "stato": "nd",
+     "v": {}
     },
     "trasformazioni": {
      "fonti": [],
@@ -781,61 +746,41 @@
    ],
    "fonti": [
     {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Scott_Lang_%28Earth-616%29"
+     "famiglia": "wikidata",
+     "fonte": "Wikidata (CC0)",
+     "url": "https://www.wikidata.org/wiki/Q2420783"
+    },
+    {
+     "famiglia": "wikipedia",
+     "fonte": "Wikipedia EN (solo riferimento)",
+     "url": "https://en.wikipedia.org/wiki/Ant-Man"
+    },
+    {
+     "famiglia": "wikipedia",
+     "fonte": "Wikipedia IT (solo riferimento)",
+     "url": "https://it.wikipedia.org/wiki/Ant-Man"
     }
    ]
   },
   "id-apocalypse-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Harbinger of Apocalypse (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Harbinger_of_Apocalypse_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "affiliazioni": [
-       "Hellfire Club"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Harbinger of Apocalypse (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Harbinger_of_Apocalypse_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Cable Vol 1 50"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Harbinger of Apocalypse (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Harbinger_of_Apocalypse_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "luogo_morte": "Over the Atlantic Ocean",
-      "morte": "Cable Vol 1 68",
-      "nascita": "London, United Kingdom",
-      "stato_civile": "Divorced",
-      "ucciso_da": "En Sabah Nur (Earth-616)"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -857,38 +802,66 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Harbinger of Apocalypse (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Harbinger_of_Apocalypse_%28Earth-616%29"
+       "titolo": "En Sabah Nur (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/En_Sabah_Nur_%28Earth-616%29"
+      },
+      {
+       "famiglia": "wikidata",
+       "titolo": "Apocalypse (Earth-616)",
+       "url": "https://www.wikidata.org/wiki/Q2071805"
       }
      ],
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
       "alias": [
-       "Harbinger of Apocalypse"
+       "Apocalisse",
+       "En Sabah Nur",
+       "Genesis",
+       "The First One"
       ],
-      "base": "London, United Kingdom",
-      "cittadinanza": "British",
-      "creatori": "James Robinson; Jose Ladronn",
-      "genere": "Male",
-      "identita_pubblica": "Secret",
-      "luogo_nascita": "London, United Kingdom",
-      "occupazione": "Weapon",
-      "origine": "Human mutated by by Celestial technology",
-      "prima_apparizione": "Cable Vol 1 50",
-      "realta": "Earth-616"
+      "descrizione_canon": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "En Sabah Nur (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/En_Sabah_Nur_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "poteri": [
+       "Adaptation",
+       "Appearance Alteration",
+       "Astral Projection",
+       "Biological Manipulation",
+       "Concussive Blasts",
+       "Disease Immunity",
+       "Disintegration",
+       "Energy Absorption",
+       "Energy Manipulation",
+       "Energy Projection"
+      ]
+     }
     },
     "trasformazioni": {
-     "fonti": [],
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "En Sabah Nur (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/En_Sabah_Nur_%28Earth-616%29"
+      }
+     ],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
-     "stato": "nd",
-     "v": {}
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "capacita_di_trasformazione": [
+       "Appearance Alteration"
+      ]
+     }
     }
    },
    "combattenti": [
@@ -898,7 +871,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Harbinger_of_Apocalypse_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/En_Sabah_Nur_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -1047,24 +1020,10 @@
   "id-beast-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Man-Beast (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Man-Beast_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": [
-       "New Men Formerly:",
-       "United Nations Peacekeeping Force",
-       "former partner of Bi-Beast"
-      ],
-      "parenti": [
-       "High Evolutionary"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "X-Men",
@@ -1075,38 +1034,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Man-Beast (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Man-Beast_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "appendici": "Appendix3/manbeastnewmen.htm",
-      "prima": "Thor Vol 1 134"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Man-Beast (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Man-Beast_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "istruzione": "High Evolutionary's electronic tutoring process",
-      "nascita": "High Evolutionary's Citadel of Science, Wundagore Mountain, Transia",
-      "stato_categorie": [
-       "Living Characters"
-      ],
-      "stato_civile": "Single"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -1129,11 +1066,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Man-Beast (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Man-Beast_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Beast",
        "url": "https://www.wikidata.org/wiki/Q302186"
@@ -1142,61 +1074,17 @@
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "Man-Beast",
-       "Omega",
-       "Lord Anon",
-       "Prophet",
-       "Lord Karnivore",
-       "Karnivore",
-       "Super-Beast",
-       "the Wolf-Being",
-       "Ultimate Predator",
-       "Master of Hate"
-      ],
       "alias_wikidata": [
        "Hank McCoy",
        "Henry McCoy"
       ],
-      "base": "Mobile Formerly: * Mount Wundagore, Transia * various hidden bases on Counter-Earth * New York City, New York",
-      "cittadinanza": "Wundagore; (exiled)",
-      "creatori": "Stan Lee; Jack Kirby",
-      "descrizione_wikidata": "personaggio dei fumetti",
-      "genere": "Male",
-      "identita_pubblica": "No Dual",
-      "luogo_nascita": "High Evolutionary's Citadel of Science, Wundagore Mountain, Transia",
-      "occupazione": "Would-be conqueror and destroyer Formerly: * U.S. senator * astronaut * U.S. president (Counter-Earth)",
-      "origine": "Evolved Wolf",
-      "prima_apparizione": "Thor Vol 1 134",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti"
      }
     },
     "poteri": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Man-Beast (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Man-Beast_%28Earth-616%29"
-      }
-     ],
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "griglia_potere": {
-       "Abilità di combattimento": "Experienced Fighter",
-       "Forza": "Superhuman (800 lbs-25 ton)",
-       "Intelligenza": "Super-Genius",
-       "Proiezione di energia": "Multiple Types",
-       "Resistenza": "Bulletproof",
-       "Velocità": "Superhuman"
-      },
-      "poteri": [
-       "Claws",
-       "Fangs",
-       "Force Field",
-       "Hypnosis",
-       "Possession"
-      ]
-     }
+     "fonti": [],
+     "stato": "nd",
+     "v": {}
     },
     "trasformazioni": {
      "fonti": [],
@@ -1209,11 +1097,6 @@
     "beast"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Man-Beast_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -1342,14 +1225,14 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Beta Ray Bill/Iso-8 Power Source",
-       "url": "https://marvelcinematicuniverse.fandom.com/wiki/Beta_Ray_Bill/Iso-8_Power_Source"
+       "titolo": "Beta Ray Bill",
+       "url": "https://marvelcinematicuniverse.fandom.com/wiki/Beta_Ray_Bill"
       }
      ],
      "nota": "incarnazione cinematografica (MCU Wiki), distinta dal fumetto Terra-616",
      "stato": "documentata-fonte-singola",
      "v": {
-      "nome_reale": "Beta Ray Bill",
+      "film": "Thor: Ragnarok (sculpture)",
       "specie": "Korbinite",
       "stato": "Unknown"
      }
@@ -1425,7 +1308,7 @@
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvelcinematicuniverse.fandom.com/wiki/Beta_Ray_Bill/Iso-8_Power_Source"
+     "url": "https://marvelcinematicuniverse.fandom.com/wiki/Beta_Ray_Bill"
     },
     {
      "famiglia": "wikidata",
@@ -1447,13 +1330,7 @@
   "id-bishop-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "David Bishop (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/David_Bishop_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -1465,73 +1342,40 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "David Bishop (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/David_Bishop_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Captain America Vol 5 30"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "David Bishop (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/David_Bishop_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "stato_categorie": [
-       "Living Characters"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Derek Bishop",
-       "url": "https://marvelcinematicuniverse.fandom.com/wiki/Derek_Bishop"
-      }
-     ],
+     "fonti": [],
      "nota": "incarnazione cinematografica (MCU Wiki), distinta dal fumetto Terra-616",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "interpreti": "Brian d'Arcy James",
-      "nome_reale": "Derek Bishop",
-      "serie": "Hawkeye (1 episode)",
-      "specie": "Human",
-      "stato": "Deceased"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "David Bishop (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/David_Bishop_%28Earth-616%29"
+       "famiglia": "wikidata",
+       "titolo": "Bishop (Earth-616)",
+       "url": "https://www.wikidata.org/wiki/Q2296652"
       }
      ],
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "cittadinanza": "American",
-      "creatori": "Ed Brubaker",
-      "genere": "Male",
-      "identita_pubblica": "No Dual",
-      "nome_civile": "David Bishop",
-      "occupazione": "S.H.I.E.L.D. Agent",
-      "origine": "Human",
-      "prima_apparizione": "Captain America Vol 5 30",
-      "realta": "Earth-616"
+      "alias": [
+       "Alfiere",
+       "Lucas Bishop",
+       "Red Bishop"
+      ],
+      "descrizione_canon": "fictional character in Marvel Comics"
      }
     },
     "poteri": {
@@ -1540,13 +1384,7 @@
      "v": {}
     },
     "trasformazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "David Bishop (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/David_Bishop_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -1564,18 +1402,7 @@
    "combattenti": [
     "bishop"
    ],
-   "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/David_Bishop_%28Earth-616%29"
-    },
-    {
-     "famiglia": "fandom",
-     "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvelcinematicuniverse.fandom.com/wiki/Derek_Bishop"
-    }
-   ]
+   "fonti": []
   },
   "id-black-bolt": {
    "campi": {
@@ -1734,38 +1561,10 @@
   "id-black-cat": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Black Cat's Gang (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Black_Cat%27s_Gang_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alleati": [
-       "Alchemax",
-       "\"Crime Master\"",
-       "Howard the Duck",
-       "Inner Demons",
-       "Diamondback"
-      ],
-      "guide": [
-       "Formerly: Black Cat"
-      ],
-      "nemici": [
-       "Collector",
-       "Daredevil",
-       "Deadpool",
-       "Goblin Nation",
-       "Gwenpool",
-       "Hawkeye",
-       "Heroes for Hire, Inc",
-       "Howard the Duck",
-       "Jeremy Ellsden",
-       "Maggia"
-      ],
       "relazioni_verificate": {
        "alleati": [
         "Spider-Man (Earth-616)"
@@ -1777,19 +1576,10 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Black Cat's Gang (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Black_Cat%27s_Gang_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Amazing Spider-Man Vol 3 5",
-      "ultima": "Amazing Spider-Man Vol 4 792"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [],
@@ -1806,11 +1596,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Black Cat's Gang (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Black_Cat%27s_Gang_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Black Cat",
        "url": "https://www.wikidata.org/wiki/Q912640"
@@ -1824,13 +1609,7 @@
        "Cat",
        "Felicia Hardy"
       ],
-      "base": "Formerly Slide-A-Way, Manhattan, New York, New York * Black Cat's Lair, Williamsburg, Brooklyn, New York, New York",
-      "creatori": "Dan Slott; Humberto Ramos",
-      "descrizione_wikidata": "Personaggio dei fumetti Marvel",
-      "identita_pubblica": "Public",
-      "nome_civile": "Black Cat's Gang",
-      "prima_apparizione": "Amazing Spider-Man Vol 3 5",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "Personaggio dei fumetti Marvel"
      }
     },
     "poteri": {
@@ -1849,11 +1628,6 @@
     "black-cat"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Black_Cat%27s_Gang_%28Earth-616%29"
-    },
     {
      "famiglia": "wikidata",
      "fonte": "Wikidata (CC0)",
@@ -2106,60 +1880,32 @@
   "id-brother-voodoo": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Daniel Drumm (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Daniel_Drumm_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "affiliazioni": [
-       "servant of Eldest",
-       "ally of the Hand"
-      ],
-      "parenti": [
-       "Jericho Drumm",
-       "Collette Drumm",
-       "Matilda Drumm"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Daniel Drumm (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Daniel_Drumm_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Strange Tales Vol 1 169"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Daniel Drumm (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Daniel_Drumm_%28Earth-616%29"
+       "titolo": "Jericho Drumm (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Jericho_Drumm_%28Earth-616%29"
       }
      ],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "causa_morte": "# Killed by Doctor Strange(revived by Hand) # Killed by Elektra Natchios",
-      "morte": "Savage Avengers Vol 1 12",
-      "nascita": "Port-au-Prince, Haiti",
       "stato_categorie": [
-       "Deceased Characters",
-       "Formerly Deceased"
-      ],
-      "ucciso_da": "Stephen Strange (Earth-616); Elektra Natchios (Earth-616)"
+       "Formerly Deceased",
+       "Living Characters"
+      ]
      }
     },
     "cinema": {
@@ -2172,8 +1918,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Daniel Drumm (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Daniel_Drumm_%28Earth-616%29"
+       "titolo": "Jericho Drumm (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Jericho_Drumm_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -2184,44 +1930,34 @@
      "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
      "stato": "verificata",
      "v": {
-      "alias": [
-       "Lord of the Loa",
-       "Houngan",
-       "Brother Voodoo"
-      ],
       "alias_wikidata": [
        "Jericho Drumm",
        "Doctor Voodoo"
       ],
-      "base": "Port-au-Prince, Haiti",
-      "cittadinanza": "Haitian",
-      "creatori": "Len Wein; Gene Colan",
-      "descrizione_wikidata": "personaggio dei fumetti",
-      "genere": "Male",
-      "identita_pubblica": "No Dual",
-      "luogo_nascita": "Port-au-Prince, Haiti",
-      "nome_civile": "Daniel Drumm",
-      "occupazione": "Houngan",
-      "origine": "Human houngan ghost; Brother Voodoo's abilities and knowledge of the occult were passed down to him by the elderly Voodoo practitioner, Papa Jambo",
-      "prima_apparizione": "Strange Tales Vol 1 169",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti"
      }
     },
     "poteri": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Daniel Drumm (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Daniel_Drumm_%28Earth-616%29"
+       "titolo": "Jericho Drumm (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Jericho_Drumm_%28Earth-616%29"
       }
      ],
      "stato": "documentata-fonte-singola",
      "v": {
-      "equipaggiamento": [
-       "Currently, his brother"
-      ],
       "poteri": [
-       "Possession"
+       "Astral Projection",
+       "Biological Manipulation",
+       "Clairvoyance",
+       "Energy Projection",
+       "Fire Immunity",
+       "Fire Manipulation",
+       "Flight",
+       "Force Field",
+       "Intangibility",
+       "Multilingual"
       ]
      }
     },
@@ -2239,7 +1975,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Daniel_Drumm_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Jericho_Drumm_%28Earth-616%29"
     },
     {
      "famiglia": "wikidata",
@@ -2902,8 +2638,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Carnage (Symbiote) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Carnage_%28Symbiote%29_%28Earth-616%29"
+       "titolo": "Cletus Kasady (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Cletus_Kasady_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
@@ -2926,15 +2662,15 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Carnage (Symbiote) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Carnage_%28Symbiote%29_%28Earth-616%29"
+       "titolo": "Cletus Kasady (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Cletus_Kasady_%28Earth-616%29"
       }
      ],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
       "stato_categorie": [
-       "Formerly Deceased"
+       "Deceased Characters"
       ]
      }
     },
@@ -2957,8 +2693,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Carnage (Symbiote) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Carnage_%28Symbiote%29_%28Earth-616%29"
+       "titolo": "Cletus Kasady (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Cletus_Kasady_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -2966,8 +2702,8 @@
        "url": "https://www.wikidata.org/wiki/Q1753328"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
       "alias_wikidata": [
        "Cletus Kasady"
@@ -2979,8 +2715,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Carnage (Symbiote) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Carnage_%28Symbiote%29_%28Earth-616%29"
+       "titolo": "Cletus Kasady (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Cletus_Kasady_%28Earth-616%29"
       }
      ],
      "stato": "documentata-fonte-singola",
@@ -2988,13 +2724,9 @@
       "poteri": [
        "Appearance Alteration",
        "Claws",
-       "Darkforce Manipulation",
-       "Duplication",
-       "Electricity Generation",
        "Empathy",
-       "Fangs",
-       "Fire Immunity",
-       "Flight"
+       "Extrasensory Perception",
+       "Fangs"
       ]
      }
     },
@@ -3002,8 +2734,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Carnage (Symbiote) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Carnage_%28Symbiote%29_%28Earth-616%29"
+       "titolo": "Cletus Kasady (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Cletus_Kasady_%28Earth-616%29"
       }
      ],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
@@ -3023,7 +2755,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Carnage_%28Symbiote%29_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Cletus_Kasady_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -3150,19 +2882,10 @@
   "id-colossus-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Star Colossus (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Star_Colossus_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": [
-       "His hordes"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "X-Men",
@@ -3179,37 +2902,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Star Colossus (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Star_Colossus_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Mighty Thor Vol 1 12.1"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Star Colossus (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Star_Colossus_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "luogo_morte": "Unknown realm among the Nine Worlds",
-      "morte": "Mighty Thor Vol 1 12.1",
-      "stato_categorie": [
-       "Deceased Characters"
-      ],
-      "ucciso_da": "Thor Odinson (Earth-616)"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -3231,11 +2933,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Star Colossus (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Star_Colossus_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Colossus",
        "url": "https://www.wikidata.org/wiki/Q60002"
@@ -3244,16 +2941,7 @@
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "Star Colossus",
-       "Star Demon"
-      ],
-      "base": "Active in the Nine Realms",
-      "creatori": "Matt Fraction; Barry Kitson",
-      "descrizione_wikidata": "personaggio dei fumetti",
-      "origine": "Star Colossus, Star Demon (see notes)",
-      "prima_apparizione": "Mighty Thor Vol 1 12.1",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti"
      }
     },
     "poteri": {
@@ -3272,11 +2960,6 @@
     "colossus"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Star_Colossus_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -3305,19 +2988,13 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ghosts of Cyclops (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ghosts_of_Cyclops_%28Earth-616%29"
+       "titolo": "Scott Summers (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Scott_Summers_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "guide": [
-       "Thirst"
-      ],
-      "nemici": [
-       "X-Men"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "X-Men"
@@ -3333,24 +3010,26 @@
      }
     },
     "apparizioni": {
+     "fonti": [],
+     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "stato": "nd",
+     "v": {}
+    },
+    "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ghosts of Cyclops (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ghosts_of_Cyclops_%28Earth-616%29"
+       "titolo": "Scott Summers (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Scott_Summers_%28Earth-616%29"
       }
      ],
-     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "prima": "All-New X-Men Vol 2 1"
+      "stato_categorie": [
+       "Formerly Deceased"
+      ]
      }
-    },
-    "biografia": {
-     "fonti": [],
-     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "nd",
-     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -3374,8 +3053,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ghosts of Cyclops (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ghosts_of_Cyclops_%28Earth-616%29"
+       "titolo": "Scott Summers (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Scott_Summers_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -3383,32 +3062,55 @@
        "url": "https://www.wikidata.org/wiki/Q857921"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
       "alias_wikidata": [
        "Scott Summers",
        "Slim"
       ],
-      "base": "Chicago, Illinois",
-      "creatori": "Dennis Hallum; Mark Bagley",
-      "descrizione_wikidata": "personaggio dei fumetti",
-      "identita_pubblica": "Public",
-      "nome_civile": "Ghosts of Cyclops",
-      "prima_apparizione": "All-New X-Men Vol 2 1",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Scott Summers (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Scott_Summers_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "equipaggiamento": [
+       "Black Vortex users"
+      ],
+      "poteri": [
+       "Concussive Blasts",
+       "Energy Manipulation",
+       "Fire Generation",
+       "Fire Manipulation",
+       "Flight"
+      ]
+     }
     },
     "trasformazioni": {
-     "fonti": [],
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Scott Summers (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Scott_Summers_%28Earth-616%29"
+      }
+     ],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
-     "stato": "nd",
-     "v": {}
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "ospite_di": [
+       "Phoenix Force",
+       "Shadow King",
+       "Symbiotes"
+      ]
+     }
     }
    },
    "combattenti": [
@@ -3418,7 +3120,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Ghosts_of_Cyclops_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Scott_Summers_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -3445,13 +3147,7 @@
   "id-daredevil-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Joe (Daredevil) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Joe_%28Daredevil%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -3468,18 +3164,10 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Joe (Daredevil) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Joe_%28Daredevil%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Daredevil Annual Vol 1 1"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [],
@@ -3509,11 +3197,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Joe (Daredevil) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Joe_%28Daredevil%29_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Daredevil",
        "url": "https://www.wikidata.org/wiki/Q327553"
@@ -3528,17 +3211,7 @@
        "Devil of Hell's Kitchen",
        "Matthew Murdock"
       ],
-      "base": "New York City, New York",
-      "cittadinanza": "American",
-      "creatori": "Stan Lee; Gene Colan",
-      "descrizione_wikidata": "personaggio dei fumetti",
-      "genere": "Male",
-      "identita_pubblica": "No Dual",
-      "nome_civile": "Joe",
-      "occupazione": "Police officer",
-      "origine": "Human",
-      "prima_apparizione": "Daredevil Annual Vol 1 1",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti"
      }
     },
     "poteri": {
@@ -3557,11 +3230,6 @@
     "daredevil"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Joe_%28Daredevil%29_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -3587,22 +3255,10 @@
   "id-deadpool-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Evil Deadpool (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Evil_Deadpool_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": [
-       "Evil Deadpool Corps"
-      ],
-      "parenti": [
-       "Wade Wilson"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "X-Force",
@@ -3612,36 +3268,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Evil Deadpool (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Evil_Deadpool_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Deadpool Vol 3 44"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Evil Deadpool (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Evil_Deadpool_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "nascita": "England",
-      "stato_categorie": [
-       "Living Characters"
-      ],
-      "stato_civile": "Single"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -3665,63 +3301,25 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Evil Deadpool (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Evil_Deadpool_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Deadpool",
        "url": "https://www.wikidata.org/wiki/Q1631090"
       }
      ],
-     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
-     "stato": "verificata",
+     "nota": "una sola famiglia di fonti",
+     "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "Evil Deadpool",
-       "Deadpool"
-      ],
       "alias_wikidata": [
        "Wade Winston Wilson",
        "Merc with a Mouth"
       ],
-      "base": "Mobile",
-      "cittadinanza": "British; English",
-      "creatori": "Daniel Way; Salvador Espin",
-      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel",
-      "genere": "Male",
-      "identita_pubblica": "Secret",
-      "luogo_nascita": "England",
-      "nome_civile": "Wade Wilson",
-      "occupazione": "Mercenary * Assassin",
-      "origine": "Pieced together duplicate of Deadpool",
-      "prima_apparizione": "Deadpool Vol 3 44",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Evil Deadpool (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Evil_Deadpool_%28Earth-616%29"
-      }
-     ],
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "equipaggiamento": [
-       "Two handguns",
-       "katanas",
-       "Teleportation device",
-       "Weapons Expert"
-      ],
-      "poteri": [
-       "Fencing",
-       "Regeneration",
-       "Superhuman Strength"
-      ]
-     }
+     "fonti": [],
+     "stato": "nd",
+     "v": {}
     },
     "trasformazioni": {
      "fonti": [],
@@ -3734,11 +3332,6 @@
     "deadpool"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Evil_Deadpool_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -3764,49 +3357,32 @@
   "id-doctor-doom-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Avengers (Doctor Doom) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Avengers_%28Doctor_Doom%29_%28Earth-616%29"
-      }
-     ],
-     "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "alleati": [
-       "Agent Coulson"
-      ],
-      "guide": [
-       "Formerly:",
-       "Doctor Doom",
-       "Valeria Richards"
-      ],
-      "nemici": [
-       "Scarlet Witch"
-      ]
-     }
-    },
-    "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Avengers (Doctor Doom) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Avengers_%28Doctor_Doom%29_%28Earth-616%29"
-      }
-     ],
-     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Avengers World Vol 1 15",
-      "ultima": "Avengers World Vol 1 16"
-     }
-    },
-    "biografia": {
      "fonti": [],
-     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
+     "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "nd",
      "v": {}
+    },
+    "apparizioni": {
+     "fonti": [],
+     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "stato": "nd",
+     "v": {}
+    },
+    "biografia": {
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Victor von Doom (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Victor_von_Doom_%28Earth-616%29"
+      }
+     ],
+     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "stato_categorie": [
+       "Deceased Characters"
+      ]
+     }
     },
     "cinema": {
      "fonti": [
@@ -3831,8 +3407,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Avengers (Doctor Doom) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Avengers_%28Doctor_Doom%29_%28Earth-616%29"
+       "titolo": "Victor von Doom (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Victor_von_Doom_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -3840,8 +3416,8 @@
        "url": "https://www.wikidata.org/wiki/Q430178"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
       "alias_wikidata": [
        "Victor von Doom",
@@ -3849,26 +3425,40 @@
        "Victor Domashev",
        "Emperor Doom"
       ],
-      "base": "Castle Doom, Doomstadt, Latveria",
-      "creatori": "Nick Spencer; Frank Barbiere; Marco Checchetto",
-      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel",
-      "identita_pubblica": "Secret",
-      "nome_civile": "Avengers",
-      "prima_apparizione": "Avengers World Vol 1 15",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Victor von Doom (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Victor_von_Doom_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "equipaggiamento": [
+       "Armor Users",
+       "FaceSpace Users"
+      ],
+      "poteri": [
+       "Astral Projection",
+       "Concussive Blasts",
+       "Cosmic Awareness",
+       "Energy Absorption",
+       "Fencing",
+       "Flight",
+       "Force Field"
+      ]
+     }
     },
     "trasformazioni": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Avengers (Doctor Doom) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Avengers_%28Doctor_Doom%29_%28Earth-616%29"
+       "titolo": "Victor von Doom (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Victor_von_Doom_%28Earth-616%29"
       }
      ],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
@@ -3892,7 +3482,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Avengers_%28Doctor_Doom%29_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Victor_von_Doom_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -4775,19 +4365,13 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Emissaries of Evil (Electro) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Emissaries_of_Evil_%28Electro%29_%28Earth-616%29"
+       "titolo": "Maxwell Dillon (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Maxwell_Dillon_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "guide": [
-       "Formerly: Electro"
-      ],
-      "nemici": [
-       "Daredevil"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "Sinister Six",
@@ -4800,26 +4384,27 @@
      }
     },
     "apparizioni": {
+     "fonti": [],
+     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "stato": "nd",
+     "v": {}
+    },
+    "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Emissaries of Evil (Electro) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Emissaries_of_Evil_%28Electro%29_%28Earth-616%29"
+       "titolo": "Maxwell Dillon (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Maxwell_Dillon_%28Earth-616%29"
       }
      ],
-     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "appendici": "Appendix5/emissariesofevilelectro.htm",
-      "prima": "Daredevil Annual Vol 1 1",
-      "ultima": "Giant-Size Daredevil Vol 1 1"
+      "stato_categorie": [
+       "Formerly Deceased",
+       "Living Characters"
+      ]
      }
-    },
-    "biografia": {
-     "fonti": [],
-     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "nd",
-     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -4844,24 +4429,48 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Emissaries of Evil (Electro) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Emissaries_of_Evil_%28Electro%29_%28Earth-616%29"
+       "titolo": "Maxwell Dillon (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Maxwell_Dillon_%28Earth-616%29"
+      },
+      {
+       "famiglia": "wikidata",
+       "titolo": "Electro (Earth-616)",
+       "url": "https://www.wikidata.org/wiki/Q2297886"
       }
      ],
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "creatori": "Stan Lee; Gene Colan",
-      "identita_pubblica": "Public",
-      "nome_civile": "Emissaries of Evil",
-      "prima_apparizione": "Daredevil Annual Vol 1 1",
-      "realta": "Earth-616"
+      "alias": [
+       "Max Dillon",
+       "Maxwell Dillon"
+      ],
+      "descrizione_canon": "Personaggio dei fumetti Marvel"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Maxwell Dillon (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Maxwell_Dillon_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "griglia_potere": {
+       "Abilità di combattimento": "Normal",
+       "Forza": "Normal",
+       "Intelligenza": "Normal",
+       "Proiezione di energia": "Single Type: Long Range",
+       "Resistenza": "Enhanced",
+       "Velocità": "Normal"
+      },
+      "poteri": [
+       "Disruption",
+       "Electricity Generation"
+      ]
+     }
     },
     "trasformazioni": {
      "fonti": [],
@@ -4877,7 +4486,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Emissaries_of_Evil_%28Electro%29_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Maxwell_Dillon_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -5212,19 +4821,10 @@
   "id-falcon-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Flying Falcon (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Flying_Falcon_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": [
-       "Nazis"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "Avengers"
@@ -5237,35 +4837,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Flying Falcon (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Flying_Falcon_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Mystic Comics Vol 2 1"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Flying Falcon (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Flying_Falcon_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "morte": "Mystic Comics Vol 2 1",
-      "stato_categorie": [
-       "Deceased Characters"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -5289,42 +4870,26 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Flying Falcon (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Flying_Falcon_%28Earth-616%29"
+       "famiglia": "wikidata",
+       "titolo": "Falcon (Earth-616)",
+       "url": "https://www.wikidata.org/wiki/Q672591"
       }
      ],
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
       "alias": [
-       "Flying Falcon",
-       "Falcon"
+       "Captain America",
+       "Sam Wilson",
+       "Samuel Wilson"
       ],
-      "base": "Moble",
-      "cittadinanza": "German",
-      "genere": "Male",
-      "identita_pubblica": "Secret",
-      "occupazione": "Circus acrobat * spy",
-      "origine": "Human",
-      "prima_apparizione": "Mystic Comics Vol 2 1",
-      "realta": "Earth-616"
+      "descrizione_canon": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Flying Falcon (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Flying_Falcon_%28Earth-616%29"
-      }
-     ],
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "equipaggiamento": [
-       "The Falcon was armed with a knife"
-      ]
-     }
+     "fonti": [],
+     "stato": "nd",
+     "v": {}
     },
     "trasformazioni": {
      "fonti": [],
@@ -5337,11 +4902,6 @@
     "falcon"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Flying_Falcon_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -5544,11 +5104,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Heralds of Galactus (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Heralds_of_Galactus_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Galactus",
        "url": "https://www.wikidata.org/wiki/Q1429836"
@@ -5584,11 +5139,6 @@
     "galactus"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Heralds_of_Galactus_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -5769,7 +5319,13 @@
   "id-gamora-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [],
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Gamora Zen Whoberi Ben Titan (Earth-7528)",
+       "url": "https://marvel.fandom.com/wiki/Gamora_Zen_Whoberi_Ben_Titan_%28Earth-7528%29"
+      }
+     ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -5787,10 +5343,21 @@
      "v": {}
     },
     "biografia": {
-     "fonti": [],
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Gamora Zen Whoberi Ben Titan (Earth-7528)",
+       "url": "https://marvel.fandom.com/wiki/Gamora_Zen_Whoberi_Ben_Titan_%28Earth-7528%29"
+      }
+     ],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "nd",
-     "v": {}
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "stato_categorie": [
+       "Formerly Deceased",
+       "Living Characters"
+      ]
+     }
     },
     "cinema": {
      "fonti": [
@@ -5812,6 +5379,11 @@
     "identita": {
      "fonti": [
       {
+       "famiglia": "fandom",
+       "titolo": "Gamora Zen Whoberi Ben Titan (Earth-7528)",
+       "url": "https://marvel.fandom.com/wiki/Gamora_Zen_Whoberi_Ben_Titan_%28Earth-7528%29"
+      },
+      {
        "famiglia": "wikidata",
        "titolo": "Gamora",
        "url": "https://www.wikidata.org/wiki/Q2721152"
@@ -5824,9 +5396,27 @@
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Gamora Zen Whoberi Ben Titan (Earth-7528)",
+       "url": "https://marvel.fandom.com/wiki/Gamora_Zen_Whoberi_Ben_Titan_%28Earth-7528%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "equipaggiamento": [
+       "Armor Users",
+       "Black Vortex users",
+       "Mind Stone wielders"
+      ],
+      "poteri": [
+       "Energy Projection",
+       "Fencing",
+       "Flight",
+       "Martial Arts"
+      ]
+     }
     },
     "trasformazioni": {
      "fonti": [],
@@ -5839,6 +5429,11 @@
     "gamora"
    ],
    "fonti": [
+    {
+     "famiglia": "fandom",
+     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
+     "url": "https://marvel.fandom.com/wiki/Gamora_Zen_Whoberi_Ben_Titan_%28Earth-7528%29"
+    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -5876,21 +5471,10 @@
      "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Roberto Reyes (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Roberto_Reyes_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "stato_categorie": [
-       "Formerly Deceased",
-       "Living Characters"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -5914,11 +5498,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Roberto Reyes (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Roberto_Reyes_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Ghost Rider",
        "url": "https://www.wikidata.org/wiki/Q868958"
@@ -5934,56 +5513,21 @@
      }
     },
     "poteri": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Roberto Reyes (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Roberto_Reyes_%28Earth-616%29"
-      }
-     ],
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "poteri": [
-       "Fire Generation",
-       "Fire Manipulation",
-       "Flight",
-       "Healing",
-       "Intangibility",
-       "Martial Arts",
-       "Multilingual"
-      ]
-     }
+     "fonti": [],
+     "stato": "nd",
+     "v": {}
     },
     "trasformazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Roberto Reyes (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Roberto_Reyes_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "capacita_di_trasformazione": [
-       "Demonic Form"
-      ],
-      "ospite_di": [
-       "Elias Morrow",
-       "Spirits of Vengeance"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     }
    },
    "combattenti": [
     "ghost-rider"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Roberto_Reyes_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -6273,23 +5817,13 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Green Goblin (Construct) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Green_Goblin_%28Construct%29_%28Earth-616%29"
+       "titolo": "Norman Osborn (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Norman_Osborn_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": [
-       "Formerly:",
-       "Norman Osborn",
-       "Dr. Angst",
-       "partner of Hobgoblin"
-      ],
-      "parenti": [
-       "Norman Osborn",
-       "Dr. Angst"
-      ],
       "relazioni_verificate": {
        "rivali": [
         "Spider-Man (Earth-616)"
@@ -6298,37 +5832,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Green Goblin (Construct) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Green_Goblin_%28Construct%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "appendici": "Appendix4/grngblincons.htm",
-      "prima": "Spider-Man Vol 1 88"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Green Goblin (Construct) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Green_Goblin_%28Construct%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "morte": "Peter Parker: Spider-Man Vol 1 18",
-      "stato_categorie": [
-       "Deceased Characters"
-      ],
-      "stato_civile": "Single"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -6352,49 +5865,44 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Green Goblin (Construct) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Green_Goblin_%28Construct%29_%28Earth-616%29"
+       "titolo": "Norman Osborn (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Norman_Osborn_%28Earth-616%29"
+      },
+      {
+       "famiglia": "wikidata",
+       "titolo": "Green Goblin (Earth-616)",
+       "url": "https://www.wikidata.org/wiki/Q735721"
       }
      ],
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
       "alias": [
-       "Green Goblin",
-       "Harry Osborn"
+       "Goblin",
+       "New Goblin",
+       "Oscorp"
       ],
-      "base": "Mobile",
-      "creatori": "Howard Mackie; John Romita Jr.",
-      "genere": "Male",
-      "identita_pubblica": "Secret",
-      "nome_civile": "Unrevealed",
-      "occupazione": "Criminal * employee of Norman Osborn and Dr. Mueller Angst",
-      "origine": "Construct",
-      "prima_apparizione": "Spider-Man Vol 1 88",
-      "realta": "Earth-616"
+      "descrizione_canon": "personaggio dei fumetti"
      }
     },
     "poteri": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Green Goblin (Construct) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Green_Goblin_%28Construct%29_%28Earth-616%29"
+       "titolo": "Norman Osborn (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Norman_Osborn_%28Earth-616%29"
       }
      ],
      "stato": "documentata-fonte-singola",
      "v": {
-      "abilita_infobox": "None known",
       "equipaggiamento": [
-       "electro-gloves",
-       "Goblin Armor",
-       "Goblin Glider"
+       "Armor Users"
       ],
       "poteri": [
-       "Regeneration",
-       "Superhuman Strength"
-      ],
-      "poteri_infobox": "Presumed"
+       "Camouflage",
+       "Claws",
+       "Fangs"
+      ]
      }
     },
     "trasformazioni": {
@@ -6411,7 +5919,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Green_Goblin_%28Construct%29_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Norman_Osborn_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -7192,16 +6700,13 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Hell Hulk (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Hell_Hulk_%28Earth-616%29"
+       "titolo": "Bruce Banner (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Bruce_Banner_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "parenti": [
-       "Severith"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "Avengers",
@@ -7226,36 +6731,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Hell Hulk (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Hell_Hulk_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Hellverine Vol 2 5"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Hell Hulk (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Hell_Hulk_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "nascita": "Hell",
-      "stato_categorie": [
-       "Living Characters"
-      ],
-      "stato_civile": "Single"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [],
@@ -7267,8 +6752,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Hell Hulk (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Hell_Hulk_%28Earth-616%29"
+       "titolo": "Bruce Banner (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Bruce_Banner_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -7287,36 +6772,30 @@
        "Robert Bruce Banner",
        "Robert Bruce Banner"
       ],
-      "base": "Mobile",
-      "cittadinanza": "Hell",
-      "creatori": "Benjamin Percy; Raffaele Ienco",
-      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel",
-      "genere": "Male",
-      "identita_pubblica": "No Dual",
-      "luogo_nascita": "Hell",
-      "nome_civile": "Hell Hulk",
-      "occupazione": "Demon",
-      "origine": "Demon created by Severith who was further empowered after being placed in the Infernal Furnace in Hell",
-      "prima_apparizione": "Hellverine Vol 2 5",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Hell Hulk (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Hell_Hulk_%28Earth-616%29"
+       "titolo": "Bruce Banner (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Bruce_Banner_%28Earth-616%29"
       }
      ],
      "stato": "documentata-fonte-singola",
      "v": {
       "poteri": [
-       "Claws",
+       "Adaptation",
+       "Clairvoyance",
+       "Disease Immunity",
+       "Energy Absorption",
+       "Energy Manipulation",
        "Energy Projection",
-       "Regeneration",
-       "Superhuman Durability",
-       "Superhuman Strength"
+       "Extrasensory Perception",
+       "Fencing",
+       "Flight",
+       "Force Field"
       ]
      }
     },
@@ -7334,7 +6813,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Hell_Hulk_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Bruce_Banner_%28Earth-616%29"
     },
     {
      "famiglia": "wikidata",
@@ -7356,13 +6835,7 @@
   "id-human-torch-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Jim Hammond (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Jim_Hammond_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -7386,21 +6859,10 @@
      "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Jim Hammond (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Jim_Hammond_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "stato_categorie": [
-       "Formerly Deceased",
-       "Living Characters"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -7424,11 +6886,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Jim Hammond (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Jim_Hammond_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Human Torch",
        "url": "https://www.wikidata.org/wiki/Q584585"
@@ -7445,23 +6902,9 @@
      }
     },
     "poteri": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Jim Hammond (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Jim_Hammond_%28Earth-616%29"
-      }
-     ],
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "poteri": [
-       "Fire Generation",
-       "Fire Immunity",
-       "Fire Manipulation",
-       "Heat Immunity",
-       "Martial Arts"
-      ]
-     }
+     "fonti": [],
+     "stato": "nd",
+     "v": {}
     },
     "trasformazioni": {
      "fonti": [],
@@ -7474,11 +6917,6 @@
     "human-torch"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Jim_Hammond_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -7504,20 +6942,10 @@
   "id-hyperion": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Mark Milton (Mephisto's Simulacrum) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mark_Milton_%28Mephisto%27s_Simulacrum%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": [
-       "Formerly:",
-       "Agent Coulson"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "Squadron Supreme",
@@ -7528,35 +6956,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Mark Milton (Mephisto's Simulacrum) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mark_Milton_%28Mephisto%27s_Simulacrum%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Avengers Vol 8 10"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Mark Milton (Mephisto's Simulacrum) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mark_Milton_%28Mephisto%27s_Simulacrum%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "stato_categorie": [
-       "Living Characters"
-      ],
-      "stato_civile": "Single"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [],
@@ -7567,79 +6976,33 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Mark Milton (Mephisto's Simulacrum) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mark_Milton_%28Mephisto%27s_Simulacrum%29_%28Earth-616%29"
+       "famiglia": "wikidata",
+       "titolo": "Hyperion",
+       "url": "https://www.wikidata.org/wiki/Q3550487"
       }
      ],
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "Hyperion",
-       "Mark Milton"
-      ],
-      "base": "Washington, D.C., USA",
-      "cittadinanza": "American",
-      "creatori": "Jason Aaron; Ed McGuiness",
-      "genere": "Male",
-      "identita_pubblica": "Secret",
-      "occupazione": "Adventurer *government agent *history teacher",
-      "origine": "Alien Eternal created by Mephisto",
-      "prima_apparizione": "Avengers Vol 8 10",
-      "realta": "Earth-616"
+      "descrizione_canon": "Personaggio di Marvel Comics"
      }
     },
     "poteri": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Mark Milton (Mephisto's Simulacrum) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mark_Milton_%28Mephisto%27s_Simulacrum%29_%28Earth-616%29"
-      }
-     ],
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "debolezze": [
-       "Those of the Mark Milton of Earth-712"
-      ],
-      "poteri": [
-       "Flight",
-       "Invulnerability",
-       "Superhuman Durability",
-       "Superhuman Speed",
-       "Superhuman Stamina",
-       "Superhuman Strength"
-      ]
-     }
+     "fonti": [],
+     "stato": "nd",
+     "v": {}
     },
     "trasformazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Mark Milton (Mephisto's Simulacrum) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mark_Milton_%28Mephisto%27s_Simulacrum%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "ospite_di": [
-       "Phoenix Force"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     }
    },
    "combattenti": [
     "hyperion"
    ],
-   "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Mark_Milton_%28Mephisto%27s_Simulacrum%29_%28Earth-616%29"
-    }
-   ]
+   "fonti": []
   },
   "id-iceman": {
    "campi": {
@@ -8262,16 +7625,13 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Zola Iron Man (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Zola_Iron_Man_%28Earth-616%29"
+       "titolo": "Anthony Stark (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Anthony_Stark_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "parenti": [
-       "Arnim Zola"
-      ],
       "relazioni_verificate": {
        "alleati": [
         "Bethany Cabe"
@@ -8287,36 +7647,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Zola Iron Man (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Zola_Iron_Man_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Captain America Vol 7 23"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Zola Iron Man (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Zola_Iron_Man_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "nascita": "Dimension Z",
-      "stato_categorie": [
-       "Living Characters"
-      ],
-      "stato_civile": "Single"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [],
@@ -8328,8 +7668,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Zola Iron Man (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Zola_Iron_Man_%28Earth-616%29"
+       "titolo": "Anthony Stark (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Anthony_Stark_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -8337,12 +7677,9 @@
        "url": "https://www.wikidata.org/wiki/Q180704"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
-      "alias": [
-       "Zola Iron Man"
-      ],
       "alias_wikidata": [
        "Anthony Edward \"Tony\" Stark",
        "Anthony Edward Stark",
@@ -8350,30 +7687,24 @@
        "Anthony Stark",
        "Iron-man"
       ],
-      "base": "Zola's Tower, Dimension Z",
-      "creatori": "Rick Remender; Carlos Pacheco",
-      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel",
-      "genere": "Male",
-      "identita_pubblica": "Secret",
-      "luogo_nascita": "Dimension Z",
-      "occupazione": "Soldier",
-      "origine": "Hyper-Mutate",
-      "prima_apparizione": "Captain America Vol 7 23",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Zola Iron Man (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Zola_Iron_Man_%28Earth-616%29"
+       "titolo": "Anthony Stark (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Anthony_Stark_%28Earth-616%29"
       }
      ],
      "stato": "documentata-fonte-singola",
      "v": {
       "equipaggiamento": [
        "Armor Users"
+      ],
+      "poteri": [
+       "Computer Hacking Skills"
       ]
      }
     },
@@ -8391,7 +7722,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Zola_Iron_Man_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Anthony_Stark_%28Earth-616%29"
     },
     {
      "famiglia": "wikidata",
@@ -9161,49 +8492,31 @@
   "id-kang-the-conqueror-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Nathaniel Richards (Heroes Reborn) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nathaniel_Richards_%28Heroes_Reborn%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "affiliazioni": [
-       "partners with the Mantis"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Nathaniel Richards (Heroes Reborn) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nathaniel_Richards_%28Heroes_Reborn%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Avengers Vol 2 2"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Nathaniel Richards (Heroes Reborn) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nathaniel_Richards_%28Heroes_Reborn%29_%28Earth-616%29"
+       "titolo": "Nathaniel Richards (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Nathaniel_Richards_%28Earth-616%29"
       }
      ],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "nascita": "Counter Earth",
       "stato_categorie": [
-       "Living Characters"
+       "Deceased Characters",
+       "Killed Off-Panel"
       ]
      }
     },
@@ -9229,8 +8542,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Nathaniel Richards (Heroes Reborn) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nathaniel_Richards_%28Heroes_Reborn%29_%28Earth-616%29"
+       "titolo": "Nathaniel Richards (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Nathaniel_Richards_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -9241,10 +8554,6 @@
      "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
      "stato": "verificata",
      "v": {
-      "alias": [
-       "Kang",
-       "Kang the Conqueror"
-      ],
       "alias_wikidata": [
        "Nathaniel Richards",
        "Blue Man",
@@ -9255,23 +8564,31 @@
        "King of Kings",
        "Master of Men"
       ],
-      "base": "Mobile ship, supposedly the 30th Century of Counter-Earth",
-      "creatori": "Rob Liefeld; Jeph Loeb; Jim Valentino; Chap Yaep",
-      "descrizione_wikidata": "personaggio dei fumetti",
-      "genere": "Male",
-      "identita_pubblica": "Secret",
-      "luogo_nascita": "Counter Earth",
-      "nome_civile": "Nathaniel Richards",
-      "occupazione": "Conqueror",
-      "origine": "Human brought into existence when Franklin Richards created Counter-Earth",
-      "prima_apparizione": "Avengers Vol 2 2",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Nathaniel Richards (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Nathaniel_Richards_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "griglia_potere": {
+       "Abilità di combattimento": "Normal",
+       "Forza": "Peak Human",
+       "Intelligenza": "Super-Genius",
+       "Proiezione di energia": "Single Type: Medium Range",
+       "Resistenza": "Normal",
+       "Velocità": "Warp"
+      },
+      "poteri": [
+       "Advanced Longevity"
+      ]
+     }
     },
     "trasformazioni": {
      "fonti": [],
@@ -9287,7 +8604,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Nathaniel_Richards_%28Heroes_Reborn%29_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Nathaniel_Richards_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -9317,8 +8634,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ozarks Kingpin (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ozarks_Kingpin_%28Earth-616%29"
+       "titolo": "Wilson Fisk (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Wilson_Fisk_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
@@ -9337,26 +8654,17 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Ozarks Kingpin (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ozarks_Kingpin_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "appendici": "Appendix8/ozarkskingpin.htm",
-      "prima": "Deadpool & the Mercs for Money Vol 1 3"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ozarks Kingpin (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ozarks_Kingpin_%28Earth-616%29"
+       "titolo": "Wilson Fisk (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Wilson_Fisk_%28Earth-616%29"
       }
      ],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
@@ -9390,37 +8698,48 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ozarks Kingpin (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ozarks_Kingpin_%28Earth-616%29"
+       "titolo": "Wilson Fisk (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Wilson_Fisk_%28Earth-616%29"
+      },
+      {
+       "famiglia": "wikidata",
+       "titolo": "Kingpin (Earth-616)",
+       "url": "https://www.wikidata.org/wiki/Q1753322"
       }
      ],
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
       "alias": [
-       "Ozarks Kingpin"
+       "White King",
+       "Wilson Fisk",
+       "Wilson Grant Fisk"
       ],
-      "cittadinanza": "American",
-      "creatori": "Cullen Bunn; Salvador Espin",
-      "genere": "Male",
-      "identita_pubblica": "Secret",
-      "occupazione": "Crimelord",
-      "origine": "Human",
-      "prima_apparizione": "Deadpool & the Mercs for Money Vol 1 3",
-      "realta": "Earth-616"
+      "descrizione_canon": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Wilson Fisk (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Wilson_Fisk_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "poteri": [
+       "Martial Arts",
+       "Multilingual"
+      ]
+     }
     },
     "trasformazioni": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ozarks Kingpin (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ozarks_Kingpin_%28Earth-616%29"
+       "titolo": "Wilson Fisk (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Wilson_Fisk_%28Earth-616%29"
       }
      ],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
@@ -9444,7 +8763,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Ozarks_Kingpin_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Wilson_Fisk_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -9852,42 +9171,30 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Loki Laufeyson (Kid Loki) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Loki_Laufeyson_%28Kid_Loki%29_%28Earth-616%29"
+       "titolo": "Loki Laufeyson (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Loki_Laufeyson_%28Earth-616%29"
       }
      ],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
       "stato_categorie": [
-       "Formerly Deceased"
+       "Deceased Characters"
       ]
      }
     },
     "cinema": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "God Loki",
-       "url": "https://marvelcinematicuniverse.fandom.com/wiki/God_Loki"
-      }
-     ],
+     "fonti": [],
      "nota": "incarnazione cinematografica (MCU Wiki), distinta dal fumetto Terra-616",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "affiliazioni": "(formerly); ; Kid Loki's Crew (formerly)",
-      "film": "Avengers: Endgame; Ant-Man and the Wasp: Quantumania (post-credits scene); Avengers: Doomsday",
-      "nome_reale": "Loki Laufeyson",
-      "specie": "Frost Giant",
-      "stato": "Deceased"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "identita": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Loki Laufeyson (Kid Loki) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Loki_Laufeyson_%28Kid_Loki%29_%28Earth-616%29"
+       "titolo": "Loki Laufeyson (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Loki_Laufeyson_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -9895,8 +9202,8 @@
        "url": "https://www.wikidata.org/wiki/Q1147326"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
       "alias_wikidata": [
        "Loki Laufeyson",
@@ -9906,15 +9213,44 @@
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Loki Laufeyson (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Loki_Laufeyson_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "poteri": [
+       "Appearance Alteration",
+       "Concussive Blasts",
+       "Disease Immunity",
+       "Energy Manipulation",
+       "Energy Projection",
+       "Fencing",
+       "Flight",
+       "Force Field",
+       "Hypnosis",
+       "Illusions"
+      ]
+     }
     },
     "trasformazioni": {
-     "fonti": [],
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Loki Laufeyson (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Loki_Laufeyson_%28Earth-616%29"
+      }
+     ],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
-     "stato": "nd",
-     "v": {}
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "capacita_di_trasformazione": [
+       "Appearance Alteration"
+      ]
+     }
     }
    },
    "combattenti": [
@@ -9924,12 +9260,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Loki_Laufeyson_%28Kid_Loki%29_%28Earth-616%29"
-    },
-    {
-     "famiglia": "fandom",
-     "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvelcinematicuniverse.fandom.com/wiki/God_Loki"
+     "url": "https://marvel.fandom.com/wiki/Loki_Laufeyson_%28Earth-616%29"
     },
     {
      "famiglia": "wikidata",
@@ -10388,13 +9719,7 @@
   "id-mantis-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Mantis (Brandt) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mantis_%28Brandt%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -10412,21 +9737,10 @@
      "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Mantis (Brandt) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mantis_%28Brandt%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "stato_categorie": [
-       "Formerly Deceased",
-       "Living Characters"
-      ]
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -10449,11 +9763,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Mantis (Brandt) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mantis_%28Brandt%29_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Mantis (Earth-616)",
        "url": "https://www.wikidata.org/wiki/Q2009899"
@@ -10466,32 +9775,9 @@
      }
     },
     "poteri": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Mantis (Brandt) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Mantis_%28Brandt%29_%28Earth-616%29"
-      }
-     ],
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "equipaggiamento": [
-       "Killed by Swordsman (Cotati) (Earth-616)"
-      ],
-      "griglia_potere": {
-       "Abilità di combattimento": "Master: Several Forms of Combat",
-       "Proiezione di energia": "Single Type: Short Range",
-       "Resistenza": "Virtually Indestructible"
-      },
-      "poteri": [
-       "Astral Projection",
-       "Empathy",
-       "Energy Projection",
-       "Fire Generation",
-       "Force Field",
-       "Martial Arts"
-      ]
-     }
+     "fonti": [],
+     "stato": "nd",
+     "v": {}
     },
     "trasformazioni": {
      "fonti": [],
@@ -10504,11 +9790,6 @@
     "mantis"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Mantis_%28Brandt%29_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -10569,21 +9850,10 @@
      }
     },
     "cinema": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Miles Morales",
-       "url": "https://marvelcinematicuniverse.fandom.com/wiki/Miles_Morales"
-      }
-     ],
+     "fonti": [],
      "nota": "incarnazione cinematografica (MCU Wiki), distinta dal fumetto Terra-616",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "film": "Spider-Man: Homecoming (mentioned)",
-      "nome_reale": "Miles Morales",
-      "specie": "Human",
-      "stato": "Unknown"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "identita": {
      "fonti": [
@@ -10668,11 +9938,6 @@
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
      "url": "https://marvel.fandom.com/wiki/Miles_Morales_%28Earth-616%29"
-    },
-    {
-     "famiglia": "fandom",
-     "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvelcinematicuniverse.fandom.com/wiki/Miles_Morales"
     },
     {
      "famiglia": "wikidata",
@@ -10829,13 +10094,7 @@
   "id-moon-knight-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Ravonna (Moon Knight) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ravonna_%28Moon_Knight%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -10847,33 +10106,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Ravonna (Moon Knight) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ravonna_%28Moon_Knight%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Kang the Conqueror Vol 1 2"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Ravonna (Moon Knight) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ravonna_%28Moon_Knight%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "nascita": "Egypt",
-      "stato_civile": "Single"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -10897,36 +10139,20 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Ravonna (Moon Knight) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ravonna_%28Moon_Knight%29_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Moon Knight",
        "url": "https://www.wikidata.org/wiki/Q1037532"
       }
      ],
-     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
-     "stato": "verificata",
+     "nota": "una sola famiglia di fonti",
+     "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "Moon Knight"
-      ],
       "alias_wikidata": [
        "Marc Spector",
        "Marlene Alraune",
        "Marc Spector"
       ],
-      "base": "Tomb of Pharaoh Seti",
-      "cittadinanza": "Egyptian",
-      "creatori": "Collin Kelly; Jackson Lanzing; Carlos Magno",
-      "descrizione_wikidata": "personaggio dei fumetti della Marvel Comics",
-      "genere": "Female",
-      "luogo_nascita": "Egypt",
-      "nome_civile": "Ravonna",
-      "prima_apparizione": "Kang the Conqueror Vol 1 2",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti della Marvel Comics"
      }
     },
     "poteri": {
@@ -10945,11 +10171,6 @@
     "moon-knight"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Ravonna_%28Moon_Knight%29_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -11290,31 +10511,13 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Cabal (Namor) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Cabal_%28Namor%29_%28Earth-616%29"
+       "titolo": "Namor McKenzie (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Namor_McKenzie_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alleati": [
-       "S.H.I.E.L.D"
-      ],
-      "guide": [
-       "Formerly:",
-       "Thanos",
-       "Namor"
-      ],
-      "nemici": [
-       "Illuminati",
-       "Sidera Maris",
-       "S.H.I.E.L.D.'s Avengers",
-       "Sunspot's Avengers",
-       "Wakanda",
-       "Namor",
-       "God Emperor Doom",
-       "Thors"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "Avengers",
@@ -11330,25 +10533,26 @@
      }
     },
     "apparizioni": {
+     "fonti": [],
+     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "stato": "nd",
+     "v": {}
+    },
+    "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Cabal (Namor) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Cabal_%28Namor%29_%28Earth-616%29"
+       "titolo": "Namor McKenzie (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Namor_McKenzie_%28Earth-616%29"
       }
      ],
-     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "prima": "New Avengers Vol 3 23",
-      "ultima": "Secret Wars Vol 1 9"
+      "stato_categorie": [
+       "Formerly Deceased"
+      ]
      }
-    },
-    "biografia": {
-     "fonti": [],
-     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "nd",
-     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -11372,8 +10576,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Cabal (Namor) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Cabal_%28Namor%29_%28Earth-616%29"
+       "titolo": "Namor McKenzie (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Namor_McKenzie_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -11381,8 +10585,8 @@
        "url": "https://www.wikidata.org/wiki/Q613067"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
       "alias_wikidata": [
        "The Sub-Mariner",
@@ -11394,27 +10598,27 @@
        "Namor il sub-mariner",
        "Namor McKenzie"
       ],
-      "base": "Mobile Formerly: Necropolis, Wakanda, Ultimate Universe",
-      "creatori": "Jonathan Hickman; Kev Walker",
-      "descrizione_wikidata": "personaggio dei fumetti Marvel, sovrano del reame sommerso di Atlantide",
-      "identita_pubblica": "Public",
-      "nome_civile": "The Cabal",
-      "prima_apparizione": "New Avengers Vol 3 23",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti Marvel, sovrano del reame sommerso di Atlantide"
      }
     },
     "poteri": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Cabal (Namor) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Cabal_%28Namor%29_%28Earth-616%29"
+       "titolo": "Namor McKenzie (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Namor_McKenzie_%28Earth-616%29"
       }
      ],
      "stato": "documentata-fonte-singola",
      "v": {
       "equipaggiamento": [
-       "Each member's personal arsenal, Antimatter Injection Systems"
+       "Ebony Blade User"
+      ],
+      "poteri": [
+       "Advanced Longevity",
+       "Cold Immunity",
+       "Electricity Generation",
+       "Energy Absorption"
       ]
      }
     },
@@ -11432,7 +10636,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Cabal_%28Namor%29_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Namor_McKenzie_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -11778,65 +10982,33 @@
   "id-nova-q2356215": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Nova Corps (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nova_Corps_%28Earth-616%29"
-      }
-     ],
-     "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "alleati": [
-       "Guardians of the Galaxy",
-       "Quasar",
-       "Project P.E.G.A.S.U.S",
-       "Kree Empire"
-      ],
-      "guide": [
-       "Formerly:",
-       "Richard Rider",
-       "Rhomann Dey",
-       "Malik Tarcel",
-       "Tanak Valt",
-       "Eve Bakian",
-       "Commander Scott Adsit"
-      ],
-      "nemici": [
-       "Skrulls",
-       "Annihilus",
-       "Revengers",
-       "Universal Church of Truth",
-       "Timely Inc",
-       "Roamer",
-       "Fraternity of Raptors",
-       "Naglfar Armada",
-       "Asgardians of the Galaxy",
-       "Code-Shudder-Indigo"
-      ]
-     }
-    },
-    "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Nova Corps (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nova_Corps_%28Earth-616%29"
-      }
-     ],
-     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Fantastic Four Vol 1 205",
-      "ultima": "Guardians of the Galaxy Vol 6 7"
-     }
-    },
-    "biografia": {
      "fonti": [],
-     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
+     "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "nd",
      "v": {}
+    },
+    "apparizioni": {
+     "fonti": [],
+     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "stato": "nd",
+     "v": {}
+    },
+    "biografia": {
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Richard Rider (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Richard_Rider_%28Earth-616%29"
+      }
+     ],
+     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "stato_categorie": [
+       "Formerly Deceased",
+       "Living Characters"
+      ]
+     }
     },
     "cinema": {
      "fonti": [
@@ -11859,8 +11031,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Nova Corps (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nova_Corps_%28Earth-616%29"
+       "titolo": "Richard Rider (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Richard_Rider_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -11868,34 +11040,40 @@
        "url": "https://www.wikidata.org/wiki/Q2356215"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
-      "alias": [
-       "Cops of the Universe™",
-       "Corps",
-       "\"Gold Domes,\"",
-       "Starcorp of Xandar",
-       "Xandarian Star Corps"
-      ],
       "alias_wikidata": [
        "Richard Rider",
        "Richard Rider"
       ],
-      "base": "Formerly Spirit of Xandar * Resolute Duty * Xandar, Andromeda Galaxy * Nu-Xandar",
-      "creatori": "Marv Wolfman; John Buscema",
-      "descrizione_wikidata": "prrsonaggio dei fumetti Marvel Comics",
-      "identita_pubblica": "Public",
-      "nome_civile": "Nova Corps",
-      "origine": "A former space militia expanded into a intergalactic law enforcement and peace keeping organization.",
-      "prima_apparizione": "Fantastic Four Vol 1 205",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "prrsonaggio dei fumetti Marvel Comics"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Richard Rider (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Richard_Rider_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "equipaggiamento": [
+       "Infinity Gauntlet (Event) casualties"
+      ],
+      "poteri": [
+       "Concussive Blasts",
+       "Energy Absorption",
+       "Energy Manipulation",
+       "Energy Projection",
+       "Energy Senses",
+       "Force Field",
+       "Gravity Manipulation",
+       "Martial Arts"
+      ]
+     }
     },
     "trasformazioni": {
      "fonti": [],
@@ -11911,7 +11089,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Nova_Corps_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Richard_Rider_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -12325,13 +11503,7 @@
   "id-punisher-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Iron Punisher (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Iron_Punisher_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -12348,18 +11520,10 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Iron Punisher (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Iron_Punisher_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Howard the Duck Vol 6 8"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [],
@@ -12376,11 +11540,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Iron Punisher (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Iron_Punisher_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Punisher",
        "url": "https://www.wikidata.org/wiki/Q729150"
@@ -12389,9 +11548,6 @@
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "Iron Punisher"
-      ],
       "alias_wikidata": [
        "Frank Castle",
        "Frank Castiglione",
@@ -12402,15 +11558,7 @@
        "the Punisher",
        "Francis G. Castle"
       ],
-      "base": "Mobile",
-      "creatori": "Chip Zdarsky; Joe Quinones",
-      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel",
-      "genere": "Agender",
-      "identita_pubblica": "Secret",
-      "occupazione": "Superhero-hunter",
-      "origine": "Sentinel",
-      "prima_apparizione": "Howard the Duck Vol 6 8",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
@@ -12429,11 +11577,6 @@
     "punisher"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Iron_Punisher_%28Earth-616%29"
-    },
     {
      "famiglia": "wikidata",
      "fonte": "Wikidata (CC0)",
@@ -13467,8 +12610,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Wanda Maximoff (Onslaught Reborn) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Onslaught_Reborn%29_%28Earth-616%29"
+       "titolo": "Wanda Maximoff (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
@@ -13487,36 +12630,25 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Wanda Maximoff (Onslaught Reborn) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Onslaught_Reborn%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Onslaught Reborn Vol 1 3"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Wanda Maximoff (Onslaught Reborn) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Onslaught_Reborn%29_%28Earth-616%29"
+       "titolo": "Wanda Maximoff (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Earth-616%29"
       }
      ],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "morte": "Fantastic Four Vol 5 645",
-      "nascita": "Onslaught Reborn's Counter-Earth",
       "stato_categorie": [
-       "Deceased Characters"
-      ],
-      "stato_civile": "Single"
+       "Formerly Deceased"
+      ]
      }
     },
     "cinema": {
@@ -13529,8 +12661,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Wanda Maximoff (Onslaught Reborn) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Onslaught_Reborn%29_%28Earth-616%29"
+       "titolo": "Wanda Maximoff (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -13538,41 +12670,39 @@
        "url": "https://www.wikidata.org/wiki/Q929285"
       }
      ],
-     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
-     "stato": "verificata",
+     "nota": "una sola famiglia di fonti",
+     "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "Scarlet Witch"
-      ],
       "alias_wikidata": [
        "Ana Maximoff",
        "Wanda Magnus",
        "Wanda Frank",
        "Ultimate Scarlet"
       ],
-      "creatori": "Rob Liefeld; Jeph Loeb",
-      "descrizione_wikidata": "personaggio immaginario dell'universo Marvel Comics",
-      "genere": "Female",
-      "identita_pubblica": "Public",
-      "luogo_nascita": "Onslaught Reborn's Counter-Earth",
-      "nome_civile": "Wanda Maximoff",
-      "occupazione": "Sorceress",
-      "origine": "Brought into existence when Franklin Richards created the second Counter Earth during the Onslaught Reborn event.",
-      "prima_apparizione": "Onslaught Reborn Vol 1 3",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio immaginario dell'universo Marvel Comics"
      }
     },
     "poteri": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Wanda Maximoff (Onslaught Reborn) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Onslaught_Reborn%29_%28Earth-616%29"
+       "titolo": "Wanda Maximoff (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Earth-616%29"
       }
      ],
      "stato": "documentata-fonte-singola",
      "v": {
-      "poteri_infobox": "Those of Wanda Maximoff (Earth-616)."
+      "poteri": [
+       "Astral Projection",
+       "Biological Manipulation",
+       "Claws",
+       "Energy Construct Creation",
+       "Energy Manipulation",
+       "Extrasensory Perception",
+       "Flight",
+       "Force Field",
+       "Healing"
+      ]
      }
     },
     "trasformazioni": {
@@ -13589,7 +12719,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Onslaught_Reborn%29_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Wanda_Maximoff_%28Earth-616%29"
     },
     {
      "famiglia": "wikidata",
@@ -13611,19 +12741,10 @@
   "id-sentry-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Super Sentry (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Super_Sentry_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": [
-       "Supreme Intelligence"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "Avengers",
@@ -13634,34 +12755,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Super Sentry (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Super_Sentry_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "appendici": "Appendix4/supersentry.htm",
-      "prima": "Captain Marvel Vol 1 16"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Super Sentry (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Super_Sentry_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "nascita": "Hala, Pama System, Large Magellanic Cloud",
-      "stato_civile": "Single"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -13685,23 +12788,15 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Super Sentry (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Super_Sentry_%28Earth-616%29"
+       "famiglia": "wikidata",
+       "titolo": "Sentry (Earth-616)",
+       "url": "https://www.wikidata.org/wiki/Q491609"
       }
      ],
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "base": "Mobile",
-      "cittadinanza": "Kree Empire; Kree Sentry",
-      "creatori": "Archie Goodwin; Don Heck",
-      "identita_pubblica": "No Dual",
-      "luogo_nascita": "Hala, Pama System, Large Magellanic Cloud",
-      "nome_civile": "Super Sentry",
-      "origine": "Kree Sentry",
-      "prima_apparizione": "Captain Marvel Vol 1 16",
-      "realta": "Earth-616"
+      "descrizione_canon": "personaggio dei fumetti Marvel Comics, alias di Robert Reynolds"
      }
     },
     "poteri": {
@@ -13720,11 +12815,6 @@
     "sentry"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Super_Sentry_%28Earth-616%29"
-    },
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
@@ -14295,13 +13385,7 @@
   "id-spider-man-2099-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Miguel Ravage (Warp World) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Miguel_Ravage_%28Warp_World%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -14313,35 +13397,16 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Miguel Ravage (Warp World) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Miguel_Ravage_%28Warp_World%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Secret Warps: Ghost Panther Annual Vol 1 1"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Miguel Ravage (Warp World) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Miguel_Ravage_%28Warp_World%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "stato_categorie": [
-       "Living Characters"
-      ],
-      "stato_civile": "Single"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "cinema": {
      "fonti": [],
@@ -14352,11 +13417,6 @@
     "identita": {
      "fonti": [
       {
-       "famiglia": "fandom",
-       "titolo": "Miguel Ravage (Warp World) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Miguel_Ravage_%28Warp_World%29_%28Earth-616%29"
-      },
-      {
        "famiglia": "wikidata",
        "titolo": "Spider-Man 2099",
        "url": "https://www.wikidata.org/wiki/Q2092660"
@@ -14365,49 +13425,17 @@
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "Arachknight 2099",
-       "Junkyard Knight"
-      ],
       "alias_wikidata": [
        "Miguel O'Hara",
        "Miguel O'Hara"
       ],
-      "base": "New York City, New York",
-      "cittadinanza": "American",
-      "creatori": "Al Ewing; Carlos Gómez",
-      "descrizione_wikidata": "Personaggio dei fumetti",
-      "genere": "Male",
-      "identita_pubblica": "Secret",
-      "nome_civile": "Miguel Ravage",
-      "occupazione": "Adventurer",
-      "origine": "Human Mutate",
-      "prima_apparizione": "Secret Warps: Ghost Panther Annual Vol 1 1",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "Personaggio dei fumetti"
      }
     },
     "poteri": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Miguel Ravage (Warp World) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Miguel_Ravage_%28Warp_World%29_%28Earth-616%29"
-      }
-     ],
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "equipaggiamento": [
-       "Arachknight 2099's Suit"
-      ],
-      "poteri": [
-       "Claws",
-       "Superhuman Agility",
-       "Superhuman Durability",
-       "Superhuman Reflexes",
-       "Superhuman Strength",
-       "Web-Slinging"
-      ]
-     }
+     "fonti": [],
+     "stato": "nd",
+     "v": {}
     },
     "trasformazioni": {
      "fonti": [],
@@ -14420,11 +13448,6 @@
     "spider-man-2099"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Miguel_Ravage_%28Warp_World%29_%28Earth-616%29"
-    },
     {
      "famiglia": "wikidata",
      "fonte": "Wikidata (CC0)",
@@ -14591,16 +13614,13 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ship (Star-Lord) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ship_%28Star-Lord%29_%28Earth-616%29"
+       "titolo": "Peter Quill (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Peter_Quill_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": [
-       "Star-Lord"
-      ],
       "relazioni_verificate": {
        "appartenenza": [
         "Guardians of the Galaxy"
@@ -14609,33 +13629,26 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Ship (Star-Lord) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ship_%28Star-Lord%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "appendici": "Appendix6/ship616pjq.htm",
-      "prima": "Annihilation: Conquest - Starlord Vol 1 1"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ship (Star-Lord) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ship_%28Star-Lord%29_%28Earth-616%29"
+       "titolo": "Peter Quill (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Peter_Quill_%28Earth-616%29"
       }
      ],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "morte": "Annihilation: Conquest - Starlord Vol 1 1",
-      "stato_civile": "Single"
+      "stato_categorie": [
+       "Formerly Deceased",
+       "Living Characters"
+      ]
      }
     },
     "cinema": {
@@ -14661,8 +13674,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Ship (Star-Lord) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Ship_%28Star-Lord%29_%28Earth-616%29"
+       "titolo": "Peter Quill (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Peter_Quill_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -14670,8 +13683,8 @@
        "url": "https://www.wikidata.org/wiki/Q3496918"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
       "alias_wikidata": [
        "Star Lord",
@@ -14679,26 +13692,41 @@
        "Starlord",
        "Star lord"
       ],
-      "base": "Mobile",
-      "creatori": "Keith Giffen; Timothy Green II",
-      "descrizione_wikidata": "personaggio dei fumetti",
-      "genere": "Female",
-      "nome_civile": "Ship",
-      "origine": "Sentient starship",
-      "prima_apparizione": "Annihilation: Conquest - Starlord Vol 1 1",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Peter Quill (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Peter_Quill_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "poteri": [
+       "Advanced Longevity",
+       "Cosmic Awareness",
+       "Martial Arts"
+      ]
+     }
     },
     "trasformazioni": {
-     "fonti": [],
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Peter Quill (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Peter_Quill_%28Earth-616%29"
+      }
+     ],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
-     "stato": "nd",
-     "v": {}
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "ospite_di": [
+       "Symbiotes"
+      ]
+     }
     }
    },
    "combattenti": [
@@ -14708,7 +13736,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Ship_%28Star-Lord%29_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Peter_Quill_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -15041,19 +14069,13 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Zodiac (Thanos) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Zodiac_%28Thanos%29_%28Earth-616%29"
+       "titolo": "Thanos (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Thanos_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alleati": [
-       "Thanos"
-      ],
-      "nemici": [
-       "Avengers"
-      ],
       "relazioni_verificate": {
        "famiglia": [
         "Starfox"
@@ -15065,50 +14087,39 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Zodiac (Thanos) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Zodiac_%28Thanos%29_%28Earth-616%29"
-      }
-     ],
-     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Avengers Assemble Vol 2 1",
-      "ultima": "Avengers Assemble Vol 2 4"
-     }
-    },
-    "biografia": {
      "fonti": [],
-     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
+     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
      "stato": "nd",
      "v": {}
     },
-    "cinema": {
+    "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Thanos/Zombie Outbreak",
-       "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thanos/Zombie_Outbreak"
+       "titolo": "Thanos (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Thanos_%28Earth-616%29"
       }
      ],
-     "nota": "incarnazione cinematografica (MCU Wiki), distinta dal fumetto Terra-616",
+     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": "Black Order (formerly)",
-      "nome_reale": "Thanos",
-      "serie": "What If...? (1 episode); Marvel Zombies (2 episodes)",
-      "specie": "Zombified Titan",
-      "stato": "Deceased"
+      "stato_categorie": [
+       "Deceased Characters"
+      ]
      }
+    },
+    "cinema": {
+     "fonti": [],
+     "nota": "incarnazione cinematografica (MCU Wiki), distinta dal fumetto Terra-616",
+     "stato": "nd",
+     "v": {}
     },
     "identita": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Zodiac (Thanos) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Zodiac_%28Thanos%29_%28Earth-616%29"
+       "titolo": "Thanos (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Thanos_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -15116,44 +14127,59 @@
        "url": "https://www.wikidata.org/wiki/Q2276627"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
-      "alias": [
-       "The Zodiac"
-      ],
       "alias_wikidata": [
        "Dione"
       ],
-      "base": "Mobile",
-      "creatori": "Brian Michael Bendis; Mark Bagley",
-      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel",
-      "identita_pubblica": "Secret",
-      "nome_civile": "Zodiac",
-      "prima_apparizione": "Avengers Assemble Vol 2 1",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Zodiac (Thanos) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Zodiac_%28Thanos%29_%28Earth-616%29"
+       "titolo": "Thanos (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Thanos_%28Earth-616%29"
       }
      ],
      "stato": "documentata-fonte-singola",
      "v": {
       "equipaggiamento": [
-       "Zodiac team members' special battlesuits"
+       "Infinity Gauntlet wielders"
+      ],
+      "poteri": [
+       "Computer Hacking Skills",
+       "Concussive Blasts",
+       "Cosmic Awareness",
+       "Disease Immunity",
+       "Energy Manipulation",
+       "Energy Projection",
+       "Fencing",
+       "Flight",
+       "Force Field",
+       "Healing",
+       "Heat Generation",
+       "Invulnerability"
       ]
      }
     },
     "trasformazioni": {
-     "fonti": [],
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Thanos (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Thanos_%28Earth-616%29"
+      }
+     ],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
-     "stato": "nd",
-     "v": {}
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "ospite_di": [
+       "Venom Symbiote"
+      ]
+     }
     }
    },
    "combattenti": [
@@ -15163,12 +14189,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Zodiac_%28Thanos%29_%28Earth-616%29"
-    },
-    {
-     "famiglia": "fandom",
-     "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thanos/Zombie_Outbreak"
+     "url": "https://marvel.fandom.com/wiki/Thanos_%28Earth-616%29"
     },
     {
      "famiglia": "wikidata",
@@ -15190,13 +14211,7 @@
   "id-thing-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "War-Thing (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/War-Thing_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "documentata-fonte-singola",
      "v": {
@@ -15217,18 +14232,10 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "War-Thing (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/War-Thing_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Avengers Vol 8 57"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [],
@@ -15237,31 +14244,13 @@
      "v": {}
     },
     "cinema": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Thing",
-       "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thing"
-      }
-     ],
+     "fonti": [],
      "nota": "incarnazione cinematografica (MCU Wiki), distinta dal fumetto Terra-616",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "affiliazioni": "(formerly); United States Air Force",
-      "film": "The Fantastic Four: First Steps; Avengers: Doomsday; Avengers: Secret Wars (unreleased)",
-      "interpreti": "Ebon Moss-Bachrach",
-      "nome_reale": "Benjamin J Grimm",
-      "specie": "Human",
-      "stato": "Alive"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "identita": {
      "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "War-Thing (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/War-Thing_%28Earth-616%29"
-      },
       {
        "famiglia": "wikidata",
        "titolo": "Thing",
@@ -15271,19 +14260,12 @@
      "nota": "una sola famiglia di fonti",
      "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "War-Thing"
-      ],
       "alias_wikidata": [
        "The Thing",
        "Benjamin Jacob Grimm",
        "Benjamin Jacob Grimm"
       ],
-      "creatori": "Jason Aaron; Javier Garrón",
-      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel",
-      "origine": "Man-Thing",
-      "prima_apparizione": "Avengers Vol 8 57",
-      "realta": "616"
+      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
@@ -15302,16 +14284,6 @@
     "the-thing"
    ],
    "fonti": [
-    {
-     "famiglia": "fandom",
-     "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/War-Thing_%28Earth-616%29"
-    },
-    {
-     "famiglia": "fandom",
-     "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thing"
-    },
     {
      "famiglia": "wikidata",
      "fonte": "Wikidata (CC0)",
@@ -15332,43 +14304,32 @@
   "id-thor-earth-616": {
    "campi": {
     "affiliazioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Church of Thor (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Church_of_Thor_%28Earth-616%29"
-      }
-     ],
-     "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "affiliazioni": [
-       "Asgardians"
-      ],
-      "guide": [
-       "Thor Odinson"
-      ]
-     }
-    },
-    "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Church of Thor (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Church_of_Thor_%28Earth-616%29"
-      }
-     ],
-     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Thor Vol 1 330"
-     }
-    },
-    "biografia": {
      "fonti": [],
-     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
+     "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
      "stato": "nd",
      "v": {}
+    },
+    "apparizioni": {
+     "fonti": [],
+     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "stato": "nd",
+     "v": {}
+    },
+    "biografia": {
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Thor Odinson (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Thor_Odinson_%28Earth-616%29"
+      }
+     ],
+     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "stato_categorie": [
+       "Deceased Characters"
+      ]
+     }
     },
     "cinema": {
      "fonti": [],
@@ -15380,8 +14341,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Church of Thor (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Church_of_Thor_%28Earth-616%29"
+       "titolo": "Thor Odinson (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Thor_Odinson_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -15389,12 +14350,9 @@
        "url": "https://www.wikidata.org/wiki/Q717588"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
-      "alias": [
-       "Thor Cult"
-      ],
       "alias_wikidata": [
        "Odinson",
        "Donald Blake",
@@ -15405,18 +14363,27 @@
        "Unworthy Thor",
        "Thor: God of Thunder"
       ],
-      "creatori": "Alan Zelenetz; Bob Hall",
-      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel",
-      "identita_pubblica": "Public",
-      "nome_civile": "Church of Thor",
-      "prima_apparizione": "Thor Vol 1 330",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio immaginario dell'Universo Marvel"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Thor Odinson (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Thor_Odinson_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "poteri": [
+       "Advanced Longevity",
+       "Claws",
+       "Cold Immunity",
+       "Disease Immunity",
+       "Electricity Generation"
+      ]
+     }
     },
     "trasformazioni": {
      "fonti": [],
@@ -15433,7 +14400,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Church_of_Thor_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Thor_Odinson_%28Earth-616%29"
     },
     {
      "famiglia": "wikidata",
@@ -15593,8 +14560,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Nan (Venom) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nan_%28Venom%29_%28Earth-616%29"
+       "titolo": "Edward Brock (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Edward_Brock_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
@@ -15612,31 +14579,25 @@
      }
     },
     "apparizioni": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Nan (Venom) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nan_%28Venom%29_%28Earth-616%29"
-      }
-     ],
+     "fonti": [],
      "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "prima": "Venom Vol 1 7"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Nan (Venom) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nan_%28Venom%29_%28Earth-616%29"
+       "titolo": "Edward Brock (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Edward_Brock_%28Earth-616%29"
       }
      ],
      "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "morte": "Venom Vol 1 8"
+      "stato_categorie": [
+       "Formerly Deceased"
+      ]
      }
     },
     "cinema": {
@@ -15660,8 +14621,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Nan (Venom) (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Nan_%28Venom%29_%28Earth-616%29"
+       "titolo": "Edward Brock (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Edward_Brock_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -15669,39 +14630,53 @@
        "url": "https://www.wikidata.org/wiki/Q1621261"
       }
      ],
-     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
-     "stato": "verificata",
+     "nota": "una sola famiglia di fonti",
+     "stato": "documentata-fonte-singola",
      "v": {
-      "alias": [
-       "Venom"
-      ],
       "alias_wikidata": [
        "Eddie Brock",
        "Simbionte"
       ],
-      "base": "Voici, Northwest Territories, Canada",
-      "cittadinanza": "Canadian",
-      "creatori": "Daniel Way; Paco Medina",
-      "descrizione_wikidata": "personaggio dei fumetti Marvel Comics",
-      "genere": "Female",
-      "identita_pubblica": "No Dual",
-      "nome_civile": "Nan",
-      "occupazione": "Diner owner",
-      "origine": "Human",
-      "prima_apparizione": "Venom Vol 1 7",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti Marvel Comics"
      }
     },
     "poteri": {
-     "fonti": [],
-     "stato": "nd",
-     "v": {}
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Edward Brock (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Edward_Brock_%28Earth-616%29"
+      }
+     ],
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "poteri": [
+       "Camouflage",
+       "Claws",
+       "Energy Absorption",
+       "Fangs",
+       "Fire Immunity"
+      ]
+     }
     },
     "trasformazioni": {
-     "fonti": [],
+     "fonti": [
+      {
+       "famiglia": "fandom",
+       "titolo": "Edward Brock (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Edward_Brock_%28Earth-616%29"
+      }
+     ],
      "nota": "varianti = voci dell'Atlante in altre continuita', mai fuse con questa",
-     "stato": "nd",
-     "v": {}
+     "stato": "documentata-fonte-singola",
+     "v": {
+      "ospite_di": [
+       "Anti-Venom Symbiote",
+       "Carnage Symbiote",
+       "Enigma Force",
+       "Extrembiote Symbiote"
+      ]
+     }
     }
    },
    "combattenti": [
@@ -15711,7 +14686,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Nan_%28Venom%29_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Edward_Brock_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",
@@ -15782,18 +14757,18 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Vision/Chaos Magic Recreation",
-       "url": "https://marvelcinematicuniverse.fandom.com/wiki/Vision/Chaos_Magic_Recreation"
+       "titolo": "Vision",
+       "url": "https://marvelcinematicuniverse.fandom.com/wiki/Vision"
       }
      ],
      "nota": "incarnazione cinematografica (MCU Wiki), distinta dal fumetto Terra-616",
      "stato": "documentata-fonte-singola",
      "v": {
-      "affiliazioni": "Computational Services Inc.; Westview Neighborhood Watch",
+      "affiliazioni": "(formerly); (formerly); The Old Selkie (formerly)",
       "interpreti": "Paul Bettany",
-      "nome_reale": "Vision",
+      "nome_reale": "The Vision",
       "specie": "Synthezoid",
-      "stato": "Deceased"
+      "stato": "Alive"
      }
     },
     "identita": {
@@ -15874,7 +14849,7 @@
     {
      "famiglia": "fandom",
      "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvelcinematicuniverse.fandom.com/wiki/Vision/Chaos_Magic_Recreation"
+     "url": "https://marvelcinematicuniverse.fandom.com/wiki/Vision"
     }
    ]
   },
@@ -16040,21 +15015,10 @@
      }
     },
     "cinema": {
-     "fonti": [
-      {
-       "famiglia": "fandom",
-       "titolo": "Angel",
-       "url": "https://marvelcinematicuniverse.fandom.com/wiki/Angel"
-      }
-     ],
+     "fonti": [],
      "nota": "incarnazione cinematografica (MCU Wiki), distinta dal fumetto Terra-616",
-     "stato": "documentata-fonte-singola",
-     "v": {
-      "film": "X-Men (unreleased)",
-      "interpreti": "Asa Germann",
-      "specie": "Mutant",
-      "stato": "Alive"
-     }
+     "stato": "nd",
+     "v": {}
     },
     "identita": {
      "fonti": [
@@ -16132,11 +15096,6 @@
      "url": "https://marvel.fandom.com/wiki/Warren_Worthington_III_%28Earth-616%29"
     },
     {
-     "famiglia": "fandom",
-     "fonte": "MCU Wiki (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvelcinematicuniverse.fandom.com/wiki/Angel"
-    },
-    {
      "famiglia": "wikidata",
      "fonte": "Wikidata (CC0)",
      "url": "https://www.wikidata.org/wiki/Q770064"
@@ -16159,8 +15118,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Wonder Wasp (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Wonder_Wasp_%28Earth-616%29"
+       "titolo": "Janet Van Dyne (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Janet_Van_Dyne_%28Earth-616%29"
       }
      ],
      "nota": "le relazioni elencate come «verificate» provengono dalla pipeline Wikidata + Wikipedia dell'Atlante; le liste di infobox sono di una sola famiglia",
@@ -16180,24 +15139,26 @@
      }
     },
     "apparizioni": {
+     "fonti": [],
+     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "stato": "nd",
+     "v": {}
+    },
+    "biografia": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Wonder Wasp (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Wonder_Wasp_%28Earth-616%29"
+       "titolo": "Janet Van Dyne (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Janet_Van_Dyne_%28Earth-616%29"
       }
      ],
-     "nota": "archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)",
+     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
      "stato": "documentata-fonte-singola",
      "v": {
-      "prima": "Unlimited Access Vol 1 4"
+      "stato_categorie": [
+       "Formerly Deceased"
+      ]
      }
-    },
-    "biografia": {
-     "fonti": [],
-     "nota": "la narrazione estesa non viene copiata dalle fonti: sono riportati solo fatti brevi",
-     "stato": "nd",
-     "v": {}
     },
     "cinema": {
      "fonti": [
@@ -16221,8 +15182,8 @@
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Wonder Wasp (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Wonder_Wasp_%28Earth-616%29"
+       "titolo": "Janet Van Dyne (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Janet_Van_Dyne_%28Earth-616%29"
       },
       {
        "famiglia": "wikidata",
@@ -16230,12 +15191,9 @@
        "url": "https://www.wikidata.org/wiki/Q648125"
       }
      ],
-     "nota": "una sola famiglia di fonti",
-     "stato": "documentata-fonte-singola",
+     "nota": "nome e alias concordano tra Marvel Database e Wikidata (famiglie indipendenti)",
+     "stato": "verificata",
      "v": {
-      "alias": [
-       "Wonder Wasp"
-      ],
       "alias_wikidata": [
        "The Wasp",
        "Janet van Dyne",
@@ -16244,27 +15202,22 @@
        "Janet Van Dyne",
        "Wasp (personaggio)"
       ],
-      "cittadinanza": "United States of America",
-      "creatori": "Karl Kesel; Pat Olliffe",
-      "descrizione_wikidata": "personaggio dei fumetti",
-      "genere": "Female",
-      "identita_pubblica": "Secret",
-      "origine": "An amalgamation of of the and the Wasp of the Prime Marvel Universe",
-      "prima_apparizione": "Unlimited Access Vol 1 4",
-      "realta": "Earth-616"
+      "descrizione_wikidata": "personaggio dei fumetti"
      }
     },
     "poteri": {
      "fonti": [
       {
        "famiglia": "fandom",
-       "titolo": "Wonder Wasp (Earth-616)",
-       "url": "https://marvel.fandom.com/wiki/Wonder_Wasp_%28Earth-616%29"
+       "titolo": "Janet Van Dyne (Earth-616)",
+       "url": "https://marvel.fandom.com/wiki/Janet_Van_Dyne_%28Earth-616%29"
       }
      ],
      "stato": "documentata-fonte-singola",
      "v": {
-      "poteri_infobox": "Size Manipulation **Size Reduction"
+      "poteri": [
+       "Electricity Generation"
+      ]
      }
     },
     "trasformazioni": {
@@ -16281,7 +15234,7 @@
     {
      "famiglia": "fandom",
      "fonte": "Marvel Database (Fandom, CC BY-SA 3.0, solo fatti)",
-     "url": "https://marvel.fandom.com/wiki/Wonder_Wasp_%28Earth-616%29"
+     "url": "https://marvel.fandom.com/wiki/Janet_Van_Dyne_%28Earth-616%29"
     },
     {
      "famiglia": "fandom",

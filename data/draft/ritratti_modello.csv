@@ -6,7 +6,7 @@ hulk;Hulk;Avengers e alleati;uni-earth-616;id-hulk-earth-616;esatta-616;no;auto;
 black-widow;Black Widow;Avengers e alleati;uni-earth-616;id-black-widow-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 hawkeye;Hawkeye;Avengers e alleati;uni-earth-616;id-hawkeye-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 scarlet-witch;Scarlet Witch;Avengers e alleati;uni-earth-616;id-scarlet-witch;esatta-616;no;auto;test_stylized;MANCANTE;;;;
-vision;Vision;Avengers e alleati;uni-earth-616;;ambigua-616;no;no;test_stylized;MANCANTE;;;;
+vision;Vision;Avengers e alleati;uni-earth-616;id-vision-earth-616;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 doctor-strange;Doctor Strange;Avengers e alleati;uni-earth-616;id-doctor-strange-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 captain-marvel;Captain Marvel;Avengers e alleati;uni-earth-616;id-carol-danvers-earth-616;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 black-panther;Black Panther;Avengers e alleati;uni-earth-616;id-black-panther-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
@@ -21,7 +21,7 @@ daredevil;Daredevil;Avengers e alleati;uni-earth-616;id-daredevil-earth-616;esat
 ms-marvel-kamala-khan;Ms. Marvel (Kamala Khan);Avengers e alleati;uni-earth-616;id-kamala-khan-earth-616;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 quicksilver;Quicksilver;Avengers e alleati;uni-earth-616;id-quicksilver;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 hercules;Hercules;Avengers e alleati;uni-earth-616;id-hercules;esatta-616;no;auto;test_stylized;MANCANTE;;;;
-rune-king-thor;Rune King Thor;Avengers e alleati;uni-earth-616;;nessuna-identita;si;no;test_stylized;MANCANTE;;;;
+rune-king-thor;Rune King Thor;Avengers e alleati;uni-earth-616;id-thor-earth-616;esatta-616;si;no;test_stylized;MANCANTE;;;;
 winter-soldier;Winter Soldier;Avengers e alleati;uni-earth-616;id-bucky-barnes-earth-616;esatta-616;si;no;test_stylized;MANCANTE;;;;
 captain-britain;Captain Britain;Avengers e alleati;uni-earth-616;id-captain-britain;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 punisher;Punisher;Avengers e alleati;uni-earth-616;id-punisher-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
@@ -91,7 +91,7 @@ star-lord;Star-Lord;Cosmici e altri;uni-earth-616;id-star-lord-earth-616;esatta-
 gamora;Gamora;Cosmici e altri;uni-earth-616;id-gamora-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 rocket-raccoon;Rocket Raccoon;Cosmici e altri;uni-earth-616;id-rocket-raccoon-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 groot;Groot;Cosmici e altri;uni-earth-616;id-groot-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
-drax;Drax;Cosmici e altri;uni-earth-616;;solo-altra-continuita;no;no;test_stylized;MANCANTE;;;;
+drax;Drax;Cosmici e altri;uni-earth-616;id-drax-the-destroyer-earth-616;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 nebula;Nebula;Cosmici e altri;uni-earth-616;id-nebula-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 mantis;Mantis;Cosmici e altri;uni-earth-616;id-mantis-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 shang-chi;Shang-Chi;Cosmici e altri;uni-earth-616;id-shang-chi-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
@@ -100,7 +100,7 @@ ghost-rider;Ghost Rider;Cosmici e altri;uni-earth-616;id-ghost-rider-earth-616;e
 namor;Namor;Cosmici e altri;uni-earth-616;id-namor-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 sentry;Sentry;Cosmici e altri;uni-earth-616;id-sentry-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 zarathos;Zarathos;Cosmici e altri;uni-earth-616;cos-zarathos;esatta-616;si;no;test_stylized;MANCANTE;;;;
-nova-richard-rider;Nova (Richard Rider);Cosmici e altri;uni-earth-616;;nessuna-identita;no;no;test_stylized;MANCANTE;;;;
+nova-richard-rider;Nova (Richard Rider);Cosmici e altri;uni-earth-616;id-nova-q2356215;esatta-616;no;conferma;test_stylized;MANCANTE;;;;
 beta-ray-bill;Beta Ray Bill;Cosmici e altri;uni-earth-616;id-beta-ray-bill;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 black-bolt;Black Bolt;Cosmici e altri;uni-earth-616;id-black-bolt;esatta-616;no;auto;test_stylized;MANCANTE;;;;
 ronan-the-accuser;Ronan the Accuser;Cosmici e altri;uni-earth-616;id-ronan-the-accuser-earth-616;esatta-616;no;auto;test_stylized;MANCANTE;;;;

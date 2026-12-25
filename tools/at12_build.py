@@ -57,6 +57,18 @@ def scegli_wd(rs, wd, nome, md_p):
     return t1 if t1 else ok
 # Decisioni di identita' DOCUMENTATE (verificate sui dati del canon: la voce esiste, e' Terra-616 e porta lo stesso QID/articolo): evitano duplicati di identita' gia' presenti con nome diverso
 OVR = {'drax': ('id-drax-the-destroyer-earth-616', 'Q898039'), 'agent-venom': ('id-flash-thompson-q552000', 'Q552000'), 'nova-richard-rider': ('id-nova-q2356215', 'Q2356215')}
+# AT1.3 — decisioni editoriali sulla PAGINA Marvel Database (Terra-616) della voce principale. Perche': in AT1.2 il ripiego W5.b e il confronto per sottostringa avevano scelto
+# pagine di organizzazioni, navi, simulacri e varianti («Church of Thor», «Nova Corps», «Ship (Star-Lord)», «Wanda Maximoff (Onslaught Reborn)»...), e i loro fatti finivano nel dossier sbagliato.
+# Regola: solo la pagina principale del personaggio (titolo con la sola parentesi (Earth-616), nome civile o nome d'arte univoco) oppure None = «non disponibile».
+# Dove la pagina principale non e' stata raccolta o il Draft non specifica quale personaggio (es. Ant-Man: Pym o Lang) NON si sceglie «per somiglianza»: i campi restano non disponibili.
+PAGINA = {'iron-man': 'Anthony Stark (Earth-616)', 'thor': 'Thor Odinson (Earth-616)', 'hulk': 'Bruce Banner (Earth-616)', 'black-widow': 'Natalia Romanova (Earth-616)', 'scarlet-witch': 'Wanda Maximoff (Earth-616)',
+          'ant-man': None, 'wasp': 'Janet Van Dyne (Earth-616)', 'falcon': None, 'luke-cage': 'Luke Cage (Earth-616)', 'daredevil': None, 'rune-king-thor': None, 'punisher': None,
+          'mr-fantastic': 'Reed Richards (Earth-616)', 'human-torch': None, 'the-thing': None, 'cyclops': 'Scott Summers (Earth-616)', 'colossus': None, 'deadpool': None,
+          'apocalypse': 'En Sabah Nur (Earth-616)', 'beast': None, 'bishop': None, 'sabretooth': 'Victor Creed (Earth-616)', 'venom': 'Edward Brock (Earth-616)', 'carnage': 'Cletus Kasady (Earth-616)',
+          'green-goblin': 'Norman Osborn (Earth-616)', 'doctor-octopus': 'Otto Octavius (Earth-616)', 'mysterio': 'Quentin Beck (Earth-616)', 'black-cat': None, 'spider-man-2099': None,
+          'kingpin': 'Wilson Fisk (Earth-616)', 'electro': 'Maxwell Dillon (Earth-616)', 'thanos': 'Thanos (Earth-616)', 'loki': 'Loki Laufeyson (Earth-616)', 'doctor-doom': 'Victor von Doom (Earth-616)',
+          'galactus': None, 'star-lord': 'Peter Quill (Earth-616)', 'gamora': 'Gamora (Earth-616)', 'mantis': None, 'moon-knight': None, 'ghost-rider': None, 'namor': 'Namor McKenzie (Earth-616)',
+          'sentry': None, 'nova-richard-rider': 'Richard Rider (Earth-616)', 'hyperion': None, 'doctor-voodoo': 'Jericho Drumm (Earth-616)', 'kang-the-conqueror': 'Nathaniel Richards (Earth-616)', 'red-skull': 'Johann Shmidt (Earth-616)'}
 def main():
     pm = json.load(open(R/'data/draft/portrait_map.json'))['voci']
     raw = json.load(open(RAW)); ric, md, mcu, wd = raw['ricerca'], raw['md'], raw['mcu'], raw['wd']
@@ -84,7 +96,9 @@ def main():
             t0 = W5R.get(canon[v['atlante_id']].get('nome', ''))
             if isinstance(t0, str) and md.get(t0) and t0.endswith('(Earth-616)') and not md[t0].get('disambigua'): mdt = t0
         rs2 = dict(rs, md=list(dict.fromkeys(rs['md'] + [t for t in md if t.endswith('(Earth-616)') and t.count('(') == 1 and norm(re.sub(r'\s*\([^)]*\)$', '', t)) in {norm(x) for x in ex + [nome]}])))
-        mdt = mdt or scegli_md(rs2, md, nome, v.get('atlante_nome'), ex); mdp = md.get(mdt) if mdt else None
+        if k in PAGINA: mdt = PAGINA[k] if PAGINA[k] and md.get(PAGINA[k]) and not md[PAGINA[k]].get('disambigua') else None   # AT1.3: decisione editoriale esplicita (anche «nessuna pagina»)
+        else: mdt = mdt or scegli_md(rs2, md, nome, v.get('atlante_nome'), ex)
+        mdp = md.get(mdt) if mdt else None
         wq = scegli_wd(rs, wd, nome, mdp)
         aid = v.get('atlante_id'); stato_id = v['ponte']
         if aid and aid not in canon: aid = None
@@ -208,11 +222,14 @@ def main():
             if ib.get(kk): ap[lab] = re.sub(r'\s+', ' ', ib[kk]).strip()
         C['apparizioni'] = {'v': ap, 'stato': 'documentata-fonte-singola' if ap else 'nd', 'fonti': [fandom] if ap else [], 'nota': 'archi narrativi non disponibili nelle fonti raccolte (solo prima/ultima apparizione)'}
         # incarnazione cinematografica (separata)
-        mt = None
-        for t in rs.get('mcu', []):
-            p = mcu.get(t)
-            if p and not p.get('disambigua') and (p['infobox'].get('actor') or p['infobox'].get('species')) and (norm(re.sub(r'\s*\([^)]*\)$', '', t)) == norm(nome) or norm(p['infobox'].get('realname', '')) and norm(nome) in norm(p['infobox'].get('realname', '')) or norm(re.sub(r'\s*\([^)]*\)$', '', t)) in norm(nome)):
-                mt = t; break
+        mt = None   # AT1.3: titolo MCU Wiki UGUALE al nome (mai sottopagine «Personaggio/Variante» ne' titoli con aggettivi: «God Loki», «Thanos/Zombie Outbreak», «Vision/Chaos Magic Recreation»)
+        for passo in (0, 1):
+            for t in rs.get('mcu', []):
+                p = mcu.get(t); base = norm(re.sub(r'\s*\([^)]*\)$', '', t))
+                if not p or p.get('disambigua') or '/' in t or not (p['infobox'].get('actor') or p['infobox'].get('species')): continue
+                if (passo == 0 and base in (norm(nome), norm(re.sub(r'\s*\([^)]*\)', '', nome)))) or (passo == 1 and norm(re.sub(r'\s*\([^)]*\)', '', nome)) and base.startswith(norm(re.sub(r'\s*\([^)]*\)', '', nome)) + ' the ')):
+                    mt = t; break
+            if mt: break
         fm = {}
         if mt:
             mi = mcu[mt]['infobox']
