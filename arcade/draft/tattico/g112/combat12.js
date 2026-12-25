@@ -185,8 +185,11 @@ const cur = (M, s) => M.teams[s].fs[M.teams[s].cur];
 function startDuel(M, ia, ib) {
   const T = M.teams; if (ia != null) T[0].cur = ia; if (ib != null) T[1].cur = ib;
   const F = [cur(M, 0), cur(M, 1)];
-  F.forEach((f, i) => {
+  /* Fase 1: inizializzazione di ENTRAMBI i combattenti. Fase 2: sinergie (possono toccare anche il nemico, quindi mai prima del reset di entrambi). */
+  F.forEach((f) => {
     f.st = {}; f.fl = {}; f.shield = 0; f.shLife = 0; f.m = Object.assign({}, KIT[f.id].res); f.spd = f.spd0; f.en = EN0; f.used = {}; f.last = null; f.lastSty = null; f.gem = 0; f.stat.duels++;
+  });
+  F.forEach((f, i) => {
     const fallen = T[i].fs.some((x) => x !== f && x.out), foe = F[1 - i];
     for (const sy of T[i].info.syn) {
       if (sy.ids.indexOf(f.id) < 0) continue;
@@ -432,17 +435,27 @@ function lclone(M) {
 }
 function sim(M, a, b) { const C = lclone(M); const r = resolve(C, a, b); return { C, r }; }
 function preview(M, s, moveId) {
-  const foeMoves = legal(M, 1 - s), out = { dealt: [Infinity, 0], taken: [Infinity, 0], en: [Infinity, -Infinity], heal: [Infinity, 0], rows: [] };
-  const me0 = cur(M, s), fo0 = cur(M, 1 - s);
+  /* Intervalli su TUTTE le risposte legali del nemico (la scelta della CPU non è rivelata). Danni, cure, scudi ed esito sono contati dagli EVENTI,
+   * mai dalla differenza dei PV: l'eliminazione ai punti e il recupero del vincitore non sono danni né cure della mossa. */
+  const foeMoves = legal(M, 1 - s), rg = () => [Infinity, 0];
+  const out = { dealt: rg(), taken: rg(), heal: rg(), shield: rg(), dot: rg(), en: [Infinity, -Infinity], elim: { win: false, lose: false, winPts: false, losePts: false, draw: false }, rows: [] };
+  const me0 = cur(M, s);
+  const ext = (a, v) => { a[0] = Math.min(a[0], v); a[1] = Math.max(a[1], v); };
   for (const fm of foeMoves) {
     const { C, r } = sim(M, s === 0 ? moveId : fm, s === 0 ? fm : moveId); if (r.rejected) continue;
-    const me = cur(C, s), fo = cur(C, 1 - s);
-    const dd = Math.max(0, r1(fo0.pv - fo.pv)), tt = Math.max(0, r1(me0.pv - me.pv)), hh = Math.max(0, r1(me.pv - me0.pv));
-    out.dealt = [Math.min(out.dealt[0], dd), Math.max(out.dealt[1], dd)]; out.taken = [Math.min(out.taken[0], tt), Math.max(out.taken[1], tt)];
-    out.heal = [Math.min(out.heal[0], hh), Math.max(out.heal[1], hh)]; out.en = [Math.min(out.en[0], me.en - me0.en), Math.max(out.en[1], me.en - me0.en)];
-    out.rows.push({ foe: fm, dealt: dd, taken: tt });
+    const me = cur(C, s), t = { dealt: 0, taken: 0, heal: 0, shield: 0, dot: 0 };
+    for (const e of r.events) {
+      if (e.t === 'dmg') { const dot = e.fx === 'haz' || e.fx === 'burn'; if (e.s === s) t[dot ? 'dot' : 'taken'] += e.v; else t[dot ? 'dot' : 'dealt'] += e.v; }
+      else if (e.t === 'heal' && e.s === s) t.heal += e.v;
+      else if (e.t === 'shield' && e.s === s) t.shield += e.v;
+    }
+    for (const k of ['dealt', 'taken', 'heal', 'shield', 'dot']) { t[k] = r1(t[k]); ext(out[k], t[k]); }
+    ext(out.en, me.en - me0.en);
+    const res = r.res; if (res) { if (res.winner === s) out.elim[res.ko ? 'win' : 'winPts'] = true; else if (res.winner === 1 - s) out.elim[res.ko ? 'lose' : 'losePts'] = true; else out.elim.draw = true; }
+    out.rows.push({ foe: fm, dealt: t.dealt, taken: t.taken, heal: t.heal, shield: t.shield });
   }
-  if (!isFinite(out.dealt[0])) { out.dealt = [0, 0]; out.taken = [0, 0]; out.heal = [0, 0]; out.en = [0, 0]; }
+  if (!isFinite(out.dealt[0])) for (const k of ['dealt', 'taken', 'heal', 'shield', 'dot']) out[k] = [0, 0];
+  if (!isFinite(out.en[0])) out.en = [0, 0];
   return out;
 }
 

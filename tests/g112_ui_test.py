@@ -11,16 +11,20 @@ def page(b, w, h, init="localStorage.setItem('tva-g112-v1','{\"tut\":1,\"fast\":
     pg.add_init_script(init); pg.goto(URL); pg.wait_for_selector('.opt'); return pg, errs, c
 def shot(pg, name):
     if SHOTS: pg.screenshot(path=f'{SHOTS}/{name}.png')
+def opencat(pg):
+    if pg.locator('#catT[aria-expanded=false]').count(): pg.locator('#catT').click()
+def go3(pg):
+    pg.locator('#vi').click(); pg.wait_for_selector('#go'); pg.locator('#go').click()
 OVER = "document.documentElement.scrollWidth<=innerWidth+1"
 with sync_playwright() as p:
     b = p.chromium.launch()
     for nm, w, h in (('iPhone', 390, 844), ('iPhoneSE', 320, 568), ('iPadV', 820, 1180), ('iPadO', 1180, 820), ('desktop', 1440, 900), ('wide', 2560, 1440)):
         pg, errs, c = page(b, w, h); shot(pg, f'{nm}_1menu'); t(f'{nm}: menu senza overflow', pg.evaluate(OVER))
-        pg.get_by_text('Scegli i combattenti').click(); pg.wait_for_selector('.tl'); shot(pg, f'{nm}_2squadra')
+        pg.get_by_text('Scegli i combattenti').click(); pg.wait_for_selector('#sqp'); opencat(pg); pg.wait_for_selector('.tl'); shot(pg, f'{nm}_2squadra')
         pg.locator('.tl').nth(3).click(); pg.locator('.tl').nth(0).click(); pg.locator('.tl').nth(6).click()
         nums = pg.evaluate("[...document.querySelectorAll('.tl .nb')].map(e=>e.textContent).join(',')"); t(f'{nm}: ordine di schieramento numerato 1,2,3', sorted(nums.split(',')) == ['1','2','3'], nums)
         t(f'{nm}: squadra senza overflow, barra visibile', pg.evaluate(OVER) and pg.evaluate("(()=>{const r=document.querySelector('.sq').getBoundingClientRect();return r.bottom<=innerHeight+1&&r.top>0})()"))
-        pg.get_by_text('Via', exact=True).click(); pg.wait_for_selector('.dock .mv'); pg.wait_for_timeout(500); shot(pg, f'{nm}_3battaglia')
+        go3(pg); pg.wait_for_selector('.dock .mv'); pg.wait_for_timeout(500); shot(pg, f'{nm}_3battaglia')
         r = pg.evaluate("""(()=>{const q=s=>document.querySelector(s).getBoundingClientRect();const d=q('.dock'),a=q('.ar');const cs=[...document.querySelectorAll('.cd')].map(e=>e.getBoundingClientRect());
           return {dockIn:d.bottom<=innerHeight+1&&d.top>0,arH:a.height,cards:cs.length,cardH:cs.map(c=>Math.round(c.height)),noOv:document.documentElement.scrollWidth<=innerWidth+1,btns:document.querySelectorAll('.dock .mv').length,minTap:Math.min(...[...document.querySelectorAll('.dock .mv')].map(e=>e.getBoundingClientRect().height))}})()""")
         t(f'{nm}: dock nello schermo, 5 mosse, nessun overflow', r['dockIn'] and r['btns'] == 5 and r['noOv'], r)
@@ -34,7 +38,7 @@ with sync_playwright() as p:
         t(f'{nm}: round risolto e dock di nuovo attivo', pg.locator('.dock.busy').count() == 0)
         t(f'{nm}: nessun errore JS/CSP', not errs, errs[:3]); c.close()
     # ---- partita completa 3v3 contro Stratega a tutta velocità (fino al termine)
-    pg, errs, c = page(b, 390, 844); pg.get_by_text('Scegli i combattenti').click(); pg.get_by_text('Auto', exact=True).click(); pg.get_by_text('Via', exact=True).click(); pg.wait_for_selector('.dock .mv')
+    pg, errs, c = page(b, 390, 844); pg.get_by_text('Scegli i combattenti').click(); pg.locator('.au[data-s=equilibrio]').click(); go3(pg); pg.wait_for_selector('.dock .mv')
     n = 0
     while pg.locator('.end').count() == 0 and n < 80:
         try:
@@ -45,10 +49,10 @@ with sync_playwright() as p:
     t('partita 3v3 completata fino alla schermata finale', pg.locator('.end').count() == 1, n); shot(pg, 'iPhone_7fine'); t('fine partita: tabella statistiche e pulsanti', pg.locator('.end .tb div').count() >= 7 and pg.get_by_text('Rivincita').count() == 1)
     t('partita completa senza errori JS/CSP', not errs, errs[:3]); c.close()
     # ---- registro, regole, dettagli kit, 1v1
-    pg, errs, c = page(b, 390, 844, "localStorage.setItem('tva-g112-v1','{\"tut\":1,\"fast\":true,\"n\":1,\"lvl\":\"recluta\",\"scn\":\"wakanda\"}')"); pg.get_by_text('Scegli i combattenti').click(); pg.locator('.tl .ri').nth(2).click(); pg.wait_for_selector('.shx'); shot(pg, 'iPhone_8kit'); t('scheda kit: passiva, 5 mosse, punto debole', pg.locator('.shx .kv .m').count() == 5 and 'punto debole' in pg.locator('.shx').inner_text().lower()); pg.get_by_text('Chiudi').click()
-    pg.locator('.tl').nth(1).click(); pg.get_by_text('Via', exact=True).click(); pg.wait_for_selector('.dock .mv'); pg.locator('.dock .mv').nth(0).click(); pg.get_by_text('Conferma').click(); pg.wait_for_selector('.dock:not(.busy) .mv', timeout=25000)
+    pg, errs, c = page(b, 390, 844, "localStorage.setItem('tva-g112-v1','{\"tut\":1,\"fast\":true,\"n\":1,\"lvl\":\"recluta\",\"scn\":\"wakanda\"}')"); pg.get_by_text('Scegli i combattenti').click(); pg.wait_for_selector('#sqp'); opencat(pg); pg.locator('.tl .ri').nth(2).click(); pg.wait_for_selector('.shx'); shot(pg, 'iPhone_8kit'); t('scheda kit: passiva, 5 mosse, punto debole', pg.locator('.shx .kv .m').count() == 5 and 'punto debole' in pg.locator('.shx').inner_text().lower()); pg.get_by_text('Chiudi').click()
+    opencat(pg); pg.locator('.tl').nth(1).click(); pg.get_by_text('Via', exact=True).click(); pg.wait_for_selector('.dock .mv'); pg.locator('.dock .mv').nth(0).click(); pg.get_by_text('Conferma').click(); pg.wait_for_selector('.dock:not(.busy) .mv', timeout=25000)
     pg.locator('[aria-label="Registro della partita"]').click(); pg.wait_for_selector('.lg p'); shot(pg, 'iPhone_9registro'); t('registro leggibile con almeno 4 righe', pg.locator('.lg p').count() >= 4); pg.get_by_text('Come si gioca').click(); pg.wait_for_selector('.legend'); shot(pg, 'iPhone_10regole'); t('regole: 4 stili spiegati', pg.locator('.legend > div').count() == 4); c.close()
     # ---- movimento ridotto
-    c = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce'); pg = c.new_page(); pg.add_init_script("localStorage.setItem('tva-g112-v1','{\"tut\":1,\"n\":1}')"); pg.goto(URL); pg.wait_for_selector('.opt'); pg.get_by_text('Scegli i combattenti').click(); pg.locator('.tl').nth(0).click(); pg.get_by_text('Via', exact=True).click(); pg.wait_for_selector('.dock .mv'); pg.locator('.dock .mv').nth(0).click(); pg.get_by_text('Conferma').click(); pg.wait_for_selector('.dock:not(.busy) .mv', timeout=30000); t('movimento ridotto: round risolto', True); c.close()
+    c = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce'); pg = c.new_page(); pg.add_init_script("localStorage.setItem('tva-g112-v1','{\"tut\":1,\"n\":1}')"); pg.goto(URL); pg.wait_for_selector('.opt'); pg.get_by_text('Scegli i combattenti').click(); pg.wait_for_selector('#sqp'); opencat(pg); pg.locator('.tl').nth(0).click(); pg.get_by_text('Via', exact=True).click(); pg.wait_for_selector('.dock .mv'); pg.locator('.dock .mv').nth(0).click(); pg.get_by_text('Conferma').click(); pg.wait_for_selector('.dock:not(.busy) .mv', timeout=30000); t('movimento ridotto: round risolto', True); c.close()
     b.close()
 print('OK' if all(res) else 'FALLITI', sum(res), '/', len(res)); sys.exit(0 if all(res) else 1)
