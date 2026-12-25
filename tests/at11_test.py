@@ -22,7 +22,7 @@ perso = [i for i in subprocess.run(['git', 'show', 'HEAD:data/atlante/espansione
 ok('A5 nessun ID del registro perso (append-only)', not perso, perso[:3])
 ok('A6 le varianti create non hanno XP/completamenti (sv=d) e non sono identita\' verificate', all(recs[i]['sv'] == 'd' for p in json.load(open(ROOT / 'data/atlante/espansione/at11_registro.json'))['voci'].values() for i in p.get('varianti', {})))
 cn = json.load(open(ROOT / 'data/atlante/espansione/conteggi_canonici.json'))
-ok('A7 conteggi canonici: identita\' invariate (1976), varianti = 171 + 68', cn['per_categoria']['identita'] == 1981 and cn['per_categoria']['variante'] == 239, cn['per_categoria'])
+ok('A7 conteggi canonici: identita\' 1976 + 5 (AT1.3c) + 2 (AT1.3d: Peter Parker 616/1610/1048 = +3, un duplicato per QID assorbito), varianti = 171 + 68', cn['per_categoria']['identita'] == 1983 and cn['per_categoria']['variante'] == 239, cn['per_categoria'])
 ok('A8 omonimi nella stessa continuita\': mai fusi, nome mostrato con descrittore da fonte', stub['id-black-knight'][1] == 'Black Knight (Dane Whitman)' and stub['id-black-knight-q4921115'][1] == 'Black Knight (Nathan Garrett)' and stub['id-scorpion'][1] != stub['id-scorpion-q9697486'][1])
 # --- B. Draft
 pm = json.load(open(ROOT / 'data/draft/portrait_map.json'))

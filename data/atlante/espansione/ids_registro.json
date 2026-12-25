@@ -1,7 +1,7 @@
 {
  "conteggi": {
-  "attivi": 7174,
-  "totale": 7190
+  "attivi": 7186,
+  "totale": 7202
  },
  "ids": {
   "art-absorbatron": {
@@ -24275,6 +24275,16 @@
    "stato": "attivo",
    "tipo": "identita"
   },
+  "id-betty-ross-mcu": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-betty-ross"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
+  },
   "id-beverly-switzler": {
    "ids_esterni": {
     "wikidata": "Q4899624"
@@ -24969,6 +24979,16 @@
    "stato": "attivo",
    "tipo": "identita"
   },
+  "id-bruce-banner-hulk-2003": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-hulk"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
+  },
   "id-bruno": {
    "ondata": "W0",
    "origine": "registro-storico",
@@ -25039,6 +25059,16 @@
    "rif": "canon",
    "stato": "attivo",
    "tipo": "identita"
+  },
+  "id-bullseye-mcu": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-bullseye"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
   },
   "id-burglar": {
    "ids_esterni": {
@@ -25745,6 +25775,16 @@
    "tipo": "identita"
   },
   "id-ciclope": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-ciclope"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
+  },
+  "id-ciclope-x-men-97": {
    "ondata": "W0",
    "origine": "registro-storico",
    "pagine": [
@@ -27708,6 +27748,16 @@
    "stato": "attivo",
    "tipo": "p"
   },
+  "id-elektra-natchios-mcu": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-elektra-natchios"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
+  },
   "id-elementals": {
    "ids_esterni": {
     "wikidata": "Q16957363"
@@ -28761,6 +28811,16 @@
    "rif": "canon",
    "stato": "attivo",
    "tipo": "identita"
+  },
+  "id-gambit-x-men-97": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-gambit"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
   },
   "id-gamesmaster": {
    "ids_esterni": {
@@ -33737,6 +33797,16 @@
    "stato": "attivo",
    "tipo": "identita"
   },
+  "id-magneto-x-men-97": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-magneto"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
+  },
   "id-major-glenn-talbot": {
    "ondata": "W0",
    "origine": "registro-storico",
@@ -36464,6 +36534,38 @@
    "stato": "attivo",
    "tipo": "identita"
   },
+  "id-peter-parker-earth-1048": {
+   "ids_esterni": {
+    "marveldb": "Peter Parker (Earth-1048)"
+   },
+   "ondata": "W0",
+   "origine": "AT13D",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "identita"
+  },
+  "id-peter-parker-earth-1610": {
+   "ids_esterni": {
+    "marveldb": "Peter Parker (Earth-1610)",
+    "wikidata": "Q47471875"
+   },
+   "ondata": "W0",
+   "origine": "AT13D",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "identita"
+  },
+  "id-peter-parker-earth-616": {
+   "ids_esterni": {
+    "marveldb": "Peter Parker (Earth-616)",
+    "wikidata": "Q79037"
+   },
+   "ondata": "W0",
+   "origine": "AT13D",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "identita"
+  },
   "id-peter-parker-garfield": {
    "ondata": "W0",
    "origine": "registro-storico",
@@ -37851,6 +37953,16 @@
    "rif": "canon",
    "stato": "attivo",
    "tipo": "identita"
+  },
+  "id-rogue-x-men-97": {
+   "ondata": "W0",
+   "origine": "registro-storico",
+   "pagine": [
+    "char-rogue"
+   ],
+   "rif": "voce",
+   "stato": "attivo",
+   "tipo": "p"
   },
   "id-roland-deschain": {
    "ids_esterni": {
@@ -70726,6 +70838,16 @@
    "stato": "attivo",
    "tipo": "U"
   },
+  "uni-earth-1048": {
+   "ids_esterni": {
+    "marveldb": "Earth-1048"
+   },
+   "ondata": "W0",
+   "origine": "AT13D",
+   "rif": "canon",
+   "stato": "attivo",
+   "tipo": "universo"
+  },
   "uni-earth-12041": {
    "ids_esterni": {
     "marveldb": "Earth-12041"
@@ -73831,7 +73953,7 @@
    "tipo": "variante"
   }
  },
- "ids_sha256": "ed6b9afb8201c67c12f6ad917ec2eb41986e088455f5b6af083871ea0e79c500",
+ "ids_sha256": "ee03d7ecff8cac65c3fc3310d3d3980e41dd78b73550ec1f6cbf307a1120366b",
  "politica": "append-only; ID mai riusati; rimozioni solo come lapide con redirect",
  "versione": 1
 }

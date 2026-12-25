@@ -64,6 +64,15 @@
   "id-victor-timely-variante-kang": {
    "universo": "Terra-199999 · MCU (continuità della serie Loki)",
    "luogo": "TVA — fuori dal tempo"
+  },
+  "id-scarlet-spider": {
+   "affiliazione": "Alias/mantello usato da Ben Reilly e Kaine (Terra-616); vedi l'hub «Scarlet Spider (mantello)». Non e' una persona a se'."
+  },
+  "id-kaine-earth-616": {
+   "affiliazione": "Alias «Scarlet Spider» (hub Scarlet Spider)"
+  },
+  "id-ben-reilly-earth-616": {
+   "affiliazione": "Alias «Scarlet Spider» (hub Scarlet Spider); variante omonima nel Spider-Noir-verse (hub Ben Reilly)"
   }
  },
  "nome": {
@@ -241,6 +250,161 @@
     "id-knull-earth-616": "Knull: divinità/creatore dei simbionti, personaggio distinto",
     "id-carlton-drake-riot": "Carlton Drake/Riot (SSU): continuità diversa (Sony's Spider-Man Universe)"
    }
+  },
+  "hub-peter-parker": {
+   "n": "Peter Parker / Spider-Man",
+   "membri": [
+    "id-peter-parker-earth-616",
+    "id-peter-parker-earth-1610",
+    "id-peter-parker-earth-1048",
+    "id-peter-parker-mcu",
+    "id-peter-parker-raimi",
+    "id-peter-parker-garfield",
+    "id-peter-parker-ynfsm",
+    "id-peter-b-parker"
+   ],
+   "ruoli": {
+    "id-peter-parker-earth-616": "Terra-616 · fumetti (voce del database esteso, verificata)",
+    "id-peter-parker-earth-1610": "Terra-1610 · Ultimate Marvel (voce del database esteso, verificata)",
+    "id-peter-parker-earth-1048": "Terra-1048 · Marvel's Spider-Man, Insomniac (documentata da fonti secondarie)",
+    "id-peter-parker-mcu": "MCU",
+    "id-peter-parker-raimi": "Raimi-Verse",
+    "id-peter-parker-garfield": "Garfield-Verse",
+    "id-peter-parker-ynfsm": "Your Friendly Neighborhood Spider-Man",
+    "id-peter-b-parker": "Spider-Verse Sony (animato)"
+   },
+   "esclusi": {
+    "char-peter": "Peter (franchise Deadpool): altro personaggio, creato per il film Deadpool 2 (2018)",
+    "char-peter-quill-star-lord": "Peter Quill: altro personaggio (omonimia del nome di battesimo)",
+    "id-ben-reilly-earth-616": "Ben Reilly: persona distinta (clone di Peter Parker), ha il proprio dossier",
+    "id-kaine-earth-616": "Kaine: persona distinta (clone di Peter Parker), ha il proprio dossier",
+    "id-miles-morales": "Miles Morales: persona distinta"
+   },
+   "nota": "L'hub elenca identita' autonome (biografia, poteri, apparizioni, relazioni e continuita' propri); non ha biografia propria e non le unifica. AT1.3d: aggiunte le versioni Terra-616, Terra-1610 e Terra-1048 da fonti documentate."
+  },
+  "hubf-scarlet-spider": {
+   "n": "Scarlet Spider (mantello)",
+   "membri": [
+    "id-ben-reilly-earth-616",
+    "id-kaine-earth-616"
+   ],
+   "ruoli": {
+    "id-ben-reilly-earth-616": "Terra-616 · Ben Reilly, usa l'alias Scarlet Spider",
+    "id-kaine-earth-616": "Terra-616 · Kaine, usa l'alias Scarlet Spider"
+   },
+   "esclusi": {
+    "id-scarlet-spider": "Scheda dell'alias/mantello «Scarlet Spider» (usato da piu' persone): non e' ne' Ben Reilly ne' Kaine",
+    "id-ben-reilly-the-spider": "Ben Reilly del Spider-Noir-verse: altra continuita', non portatore documentato di questo alias"
+   },
+   "nota": "Mantello portato da persone distinte (alias presente nelle voci Marvel Database/Wikidata di entrambe). L'appartenenza non e' una fusione ne' una relazione narrativa: Ben Reilly e Kaine restano identita' separate."
+  },
+  "hubf-ben-reilly": {
+   "n": "Ben Reilly",
+   "membri": [
+    "id-ben-reilly-earth-616",
+    "id-ben-reilly-the-spider"
+   ],
+   "ruoli": {
+    "id-ben-reilly-earth-616": "Terra-616 · fumetti (voce del database esteso)",
+    "id-ben-reilly-the-spider": "Spider-Noir-verse · N°039"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce e' una versione distinta (altra continuita'); l'appartenenza all'hub non e' una relazione narrativa ne' una fusione."
+  },
+  "hubf-bruce-banner-hulk": {
+   "n": "Bruce Banner / Hulk",
+   "membri": [
+    "id-hulk",
+    "id-bruce-banner-hulk-2003"
+   ],
+   "ruoli": {
+    "id-hulk": "MCU · Banner/Hulk (N°049, 051, 062, 076, 084, 089, 097, 105, 132)",
+    "id-bruce-banner-hulk-2003": "Hulk (2003) · N°040"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce e' una versione distinta (altra continuita'); l'appartenenza all'hub non e' una relazione narrativa ne' una fusione. Creata in AT1.3d dopo la scissione per continuita'."
+  },
+  "hubf-betty-ross": {
+   "n": "Betty Ross",
+   "membri": [
+    "id-betty-ross-mcu",
+    "id-betty-ross"
+   ],
+   "ruoli": {
+    "id-betty-ross-mcu": "MCU · N°049",
+    "id-betty-ross": "Hulk (2003) · N°040"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce e' una versione distinta (altra continuita'); l'appartenenza all'hub non e' una relazione narrativa ne' una fusione. Creata in AT1.3d dopo la scissione per continuita'."
+  },
+  "hubf-bullseye": {
+   "n": "Bullseye",
+   "membri": [
+    "id-bullseye",
+    "id-bullseye-mcu"
+   ],
+   "ruoli": {
+    "id-bullseye": "Daredevil (2003) · N°035",
+    "id-bullseye-mcu": "MCU · N°082"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce e' una versione distinta (altra continuita'); l'appartenenza all'hub non e' una relazione narrativa ne' una fusione. Creata in AT1.3d dopo la scissione per continuita'."
+  },
+  "hubf-elektra-natchios": {
+   "n": "Elektra Natchios",
+   "membri": [
+    "id-elektra-natchios",
+    "id-elektra-natchios-mcu"
+   ],
+   "ruoli": {
+    "id-elektra-natchios": "Film 2003-05 · N°035-036",
+    "id-elektra-natchios-mcu": "MCU · N°065"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce e' una versione distinta (altra continuita'); l'appartenenza all'hub non e' una relazione narrativa ne' una fusione. Creata in AT1.3d dopo la scissione per continuita'."
+  },
+  "hubf-ciclope": {
+   "n": "Ciclope",
+   "membri": [
+    "id-ciclope",
+    "id-ciclope-x-men-97"
+   ],
+   "ruoli": {
+    "id-ciclope": "Fox-Verse",
+    "id-ciclope-x-men-97": "X-Men '97 · N°131"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce e' una versione distinta (altra continuita'); l'appartenenza all'hub non e' una relazione narrativa ne' una fusione. Creata in AT1.3d dopo la scissione per continuita'."
+  },
+  "hubf-gambit": {
+   "n": "Gambit",
+   "membri": [
+    "id-gambit",
+    "id-gambit-x-men-97"
+   ],
+   "ruoli": {
+    "id-gambit": "Fox-Verse",
+    "id-gambit-x-men-97": "X-Men '97 · N°131"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce e' una versione distinta (altra continuita'); l'appartenenza all'hub non e' una relazione narrativa ne' una fusione. Creata in AT1.3d dopo la scissione per continuita'."
+  },
+  "hubf-magneto": {
+   "n": "Erik Lehnsherr / Magneto",
+   "membri": [
+    "id-magneto",
+    "id-magneto-x-men-97"
+   ],
+   "ruoli": {
+    "id-magneto": "Fox-Verse",
+    "id-magneto-x-men-97": "X-Men '97 · N°131"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce e' una versione distinta (altra continuita'); l'appartenenza all'hub non e' una relazione narrativa ne' una fusione. Creata in AT1.3d dopo la scissione per continuita'."
+  },
+  "hubf-rogue": {
+   "n": "Rogue",
+   "membri": [
+    "id-rogue",
+    "id-rogue-x-men-97"
+   ],
+   "ruoli": {
+    "id-rogue": "Fox-Verse",
+    "id-rogue-x-men-97": "X-Men '97 · N°131"
+   },
+   "nota": "Famiglia di varianti documentate dello stesso nome: ogni voce e' una versione distinta (altra continuita'); l'appartenenza all'hub non e' una relazione narrativa ne' una fusione. Creata in AT1.3d dopo la scissione per continuita'."
   }
  },
  "derivate": {
@@ -254,6 +418,28 @@
     "id-nebula",
     "id-mantis"
    ]
+  }
+ },
+ "dirette": {
+  "org-guardians-of-the-galaxy": {
+   "campo": "apparizioni_narrativa"
+  }
+ },
+ "ospiti": {
+  "id-professor-x-terra-838": {
+   "102": "Doctor Strange nel Multiverso della Follia: la Terra-838 e' mostrata dentro il film MCU"
+  },
+  "id-reed-richards-illuminati": {
+   "102": "Doctor Strange nel Multiverso della Follia: la Terra-838 e' mostrata dentro il film MCU"
+  },
+  "id-blade": {
+   "117": "Deadpool & Wolverine: cameo del Blade delle origini (Blade-verse) in un film MCU"
+  },
+  "id-elektra-natchios": {
+   "117": "Deadpool & Wolverine: cameo di Elektra (film 2003-05) in un film MCU"
+  },
+  "id-johnny-storm-human-torch": {
+   "117": "Deadpool & Wolverine: cameo di Johnny Storm (film Story) in un film MCU"
   }
  }
 }

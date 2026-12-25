@@ -73,7 +73,7 @@ def costruisci():
     py = ident('id-peter-parker-ynfsm', 'Peter Parker (Your Friendly Neighborhood Spider-Man)', 'identita', 'uni-your-friendly-neighborhood-spider-man-verse', [pp], pp, [], ['int-identita', 'int-mv'], apparizioni=ap(pp, 'uni-your-friendly-neighborhood-spider-man-verse'), note="Interprete/voce non registrato nelle schede: non inserito.")
     pb = ident('id-peter-b-parker', 'Peter B. Parker', 'variante_multiversale', 'uni-spider-verse-sony-animato', ['char-peter-b-parker'], 'char-peter-b-parker', [], ['int-mv'], note="Variante animata (Spider-Verse), non unificata con alcun Parker live-action. Anche il campo UNIVERSI della scheda lo dichiara non canonico MCU.")
     I += [pm, pr, pg, py, pb]
-    SEG.append({'id': 'seg-peter-parker-616', 'nome': 'Peter Parker (Terra-616, fumetti)', 'categorie': ['personaggio'], 'conta_come_personaggio': False, 'universo': None, 'pagine': [], 'verifica': 'segnaposto: nessuna scheda e nessun dato verificato; da compilare solo da fonti autorizzate', 'nota': "Previsto dall'utente (decisione 1). Non conta come personaggio finche' non ha dati."})
+    SEG.append({'id': 'seg-peter-parker-616', 'nome': 'Peter Parker (Terra-616, fumetti)', 'categorie': ['personaggio'], 'conta_come_personaggio': False, 'universo': None, 'pagine': [], 'verifica': 'segnaposto: nessuna scheda e nessun dato verificato; da compilare solo da fonti autorizzate', 'nota': "Previsto dall'utente (decisione 1). Non conta come personaggio finche' non ha dati. AT1.3d: compilato dalle identita' documentate id-peter-parker-earth-616 / -earth-1610 / -earth-1048 (voci del database esteso con fonti); il segnaposto resta per non perdere l'ID; nel dossier dell'hub i membri sono elencati dall'overlay AT1.3d (data/atlante/at13/overlay.json, hub-peter-parker)."})
     HUB.append({'id': 'hub-peter-parker', 'nome': 'Peter Parker / Spider-Man', 'tipo': 'hub_multiversale', 'conta_come_personaggio': False,
                 'membri': ['seg-peter-parker-616', 'id-peter-parker-mcu', 'id-peter-parker-raimi', 'id-peter-parker-garfield', 'id-peter-parker-ynfsm', 'id-peter-b-parker'],
                 'esclusi': {'char-peter': "Peter (franchise Deadpool): altro personaggio, creato per il film Deadpool 2 (2018)", 'char-peter-quill-star-lord': 'Peter Quill: altro personaggio (omonimia del nome di battesimo)'},
@@ -225,6 +225,27 @@ def costruisci():
     scindi('id-norman-osborn-green-goblin', 'id-norman-osborn-ynfsm', 'Norman Osborn/Green Goblin (Your Friendly Neighborhood Spider-Man)', 'uni-your-friendly-neighborhood-spider-man-verse', ['120'], nome_base='Norman Osborn/Green Goblin (Raimi)',
            nota_base="N°001 e N°099 (Raimi-Verse; la scheda indica Willem Dafoe). N°120 (Your Friendly Neighborhood Spider-Man) appartiene a un'altra continuita' ed e' in id-norman-osborn-ynfsm (AT1.3c).",
            nota_nuovo="Separato da id-norman-osborn-green-goblin (Raimi): N°120 e' in una continuita' diversa (campo UNIVERSI della scheda). Identita' distinte, non unificate (AT1.3c).", interpreti_base=['Willem Dafoe'])
+    # AT1.3d — le 12 «contaminazioni di continuita'» dell'audit (invariante «ogni apparizione appartiene all'universo dell'identita'»).
+    # Errori veri (altra continuita', altra persona/interprete): scissione con lo stesso schema (ID storico e ritratti restano; apparizioni_spostate traccia lo spostamento).
+    # Presenze OSPITE legittime (stessa persona che compare in un'opera di un'altra continuita': cameo e Terra-838 dentro film MCU) NON si spostano: restano e sono dichiarate
+    # in data/atlante/at13/overlay.json (`ospiti`) -> riga «Presenza ospite» nel dossier. Nessun interprete aggiunto se non documentato.
+    scindi('id-hulk', 'id-bruce-banner-hulk-2003', 'Bruce Banner/Hulk (Hulk 2003)', 'uni-hulk-2003-verse', ['040'], nome_base='Bruce Banner/Hulk (MCU)',
+           nota_base="N°040 (Hulk, 2003) e' un'altra continuita': e' in id-bruce-banner-hulk-2003 (AT1.3d). Qui restano le apparizioni MCU.",
+           nota_nuovo="Separato da id-hulk (MCU): N°040 appartiene al film Hulk (2003), continuita' non MCU. Identita' distinte, non unificate (AT1.3d).")
+    scindi('id-betty-ross', 'id-betty-ross-mcu', 'Betty Ross (MCU)', 'uni-earth-199999-mcu', ['049'], nome_base='Betty Ross (Hulk 2003)',
+           nota_base="Qui N°040 (Hulk, 2003). N°049 (L'incredibile Hulk, MCU) e' in id-betty-ross-mcu (AT1.3d).",
+           nota_nuovo="Separata da id-betty-ross (Hulk 2003): N°049 e' in continuita' MCU. Identita' distinte, non unificate (AT1.3d).")
+    scindi('id-bullseye', 'id-bullseye-mcu', 'Bullseye (MCU)', 'uni-earth-199999-mcu', ['082'], nome_base='Bullseye (Daredevil 2003)',
+           nota_base="Qui N°035 (Daredevil, 2003). N°082 (Daredevil, serie Netflix, MCU) e' in id-bullseye-mcu (AT1.3d).",
+           nota_nuovo="Separato da id-bullseye (Daredevil 2003): N°082 e' in continuita' MCU. Identita' distinte, non unificate (AT1.3d).")
+    scindi('id-elektra-natchios', 'id-elektra-natchios-mcu', 'Elektra Natchios (MCU)', 'uni-earth-199999-mcu', ['065'], nome_base='Elektra Natchios (Daredevil/Elektra 2003-05)',
+           nota_base="Qui N°035-036. N°065 (Daredevil S2, MCU) e' in id-elektra-natchios-mcu (AT1.3d). N°117 (Deadpool & Wolverine) e' una presenza ospite, dichiarata nel dossier.",
+           nota_nuovo="Separata da id-elektra-natchios (film 2003-05): N°065 e' in continuita' MCU. Identita' distinte, non unificate (AT1.3d).")
+    for base, nuovo, nome, sigla in (('id-ciclope', 'id-ciclope-x-men-97', "Ciclope (X-Men '97)", 'Ciclope'), ('id-gambit', 'id-gambit-x-men-97', "Gambit (X-Men '97)", 'Gambit'),
+                                      ('id-magneto', 'id-magneto-x-men-97', "Erik Lehnsherr/Magneto (X-Men '97)", 'Magneto'), ('id-rogue', 'id-rogue-x-men-97', "Rogue (X-Men '97)", 'Rogue')):
+        scindi(base, nuovo, nome, 'uni-x-men-97-verse', ['131'],
+               nota_base="N°131 (X-Men '97 S2) e' un'altra continuita' (animata): e' in " + nuovo + " (AT1.3d). Stesso schema di Wolverine.",
+               nota_nuovo="Separato da " + base + " (Fox-Verse): N°131 appartiene alla continuita' animata X-Men '97. Identita' distinte, non unificate (AT1.3d).")
     # Matt Murdock: Ben Affleck (Daredevil 2003) e Charlie Cox (MCU: Netflix + Marvel Studios) in due identita' (richiesta dell'utente, 26/11/2026).
     # Stesso schema di Wolverine/Harry: id-matt-murdock-daredevil resta (stesso ID, stessa pagina canonica; le immagini candidate e gli eventuali ritratti salvati
     # sono legati a questo ID e alla sola N°035) e rappresenta la continuita' del film 2003; le apparizioni MCU passano a id-matt-murdock-mcu, tracciate in apparizioni_spostate.

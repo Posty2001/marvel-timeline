@@ -26,7 +26,8 @@ HUB = {x['id']: x for x in IDT['hub']}
 MAN = {x['id']: x for x in IDT['mantelli']}
 SEG = {x['id']: x for x in IDT['segnaposto']}
 RED = IDT['redirect']
-AT13C_PREF = {'id-gwen-stacy-spider-woman', 'id-eddie-brock-venom', 'id-norman-osborn-green-goblin'}
+AT13C_PREF = {'id-gwen-stacy-spider-woman', 'id-eddie-brock-venom', 'id-norman-osborn-green-goblin',
+              'id-hulk', 'id-betty-ross', 'id-bullseye', 'id-elektra-natchios', 'id-ciclope', 'id-gambit', 'id-magneto', 'id-rogue'}   # AT1.3d: base delle scissioni di continuita'
 SOSP = set(IDT['sospese'])
 MV = jl('blob/mvMapData.json')['universi']
 ATL = jl('blob/atlasData.json')

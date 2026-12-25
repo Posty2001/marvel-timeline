@@ -1690,7 +1690,7 @@
   },
   {
    "id": "id-betty-ross",
-   "nome": "Betty Ross",
+   "nome": "Betty Ross (Hulk 2003)",
    "tipo": "identita",
    "categorie": [
     "personaggio"
@@ -1703,16 +1703,20 @@
    "pagina_principale": "char-betty-ross",
    "interpreti": [],
    "apparizioni": [
-    "040",
-    "049"
+    "040"
    ],
    "incarnazioni": [],
-   "alias": [],
+   "alias": [
+    "Betty Ross"
+   ],
    "fonte": [
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "Qui N°040 (Hulk, 2003). N°049 (L'incredibile Hulk, MCU) e' in id-betty-ross-mcu (AT1.3d).",
+   "apparizioni_spostate": {
+    "049": "id-betty-ross-mcu"
+   }
   },
   {
    "id": "id-billy-russo-jigsaw",
@@ -1901,7 +1905,7 @@
   },
   {
    "id": "id-bullseye",
-   "nome": "Bullseye",
+   "nome": "Bullseye (Daredevil 2003)",
    "tipo": "identita",
    "categorie": [
     "personaggio"
@@ -1914,16 +1918,20 @@
    "pagina_principale": "char-bullseye",
    "interpreti": [],
    "apparizioni": [
-    "035",
-    "082"
+    "035"
    ],
    "incarnazioni": [],
-   "alias": [],
+   "alias": [
+    "Bullseye"
+   ],
    "fonte": [
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "Qui N°035 (Daredevil, 2003). N°082 (Daredevil, serie Netflix, MCU) e' in id-bullseye-mcu (AT1.3d).",
+   "apparizioni_spostate": {
+    "082": "id-bullseye-mcu"
+   }
   },
   {
    "id": "id-bushmaster",
@@ -2172,8 +2180,7 @@
    "interpreti": [],
    "apparizioni": [
     "014",
-    "019",
-    "131"
+    "019"
    ],
    "incarnazioni": [],
    "alias": [],
@@ -2181,7 +2188,10 @@
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "N°131 (X-Men '97 S2) e' un'altra continuita' (animata): e' in id-ciclope-x-men-97 (AT1.3d). Stesso schema di Wolverine.",
+   "apparizioni_spostate": {
+    "131": "id-ciclope-x-men-97"
+   }
   },
   {
    "id": "id-claire-wise",
@@ -2985,7 +2995,7 @@
   },
   {
    "id": "id-elektra-natchios",
-   "nome": "Elektra Natchios",
+   "nome": "Elektra Natchios (Daredevil/Elektra 2003-05)",
    "tipo": "identita",
    "categorie": [
     "personaggio"
@@ -3000,16 +3010,20 @@
    "apparizioni": [
     "035",
     "036",
-    "065",
     "117"
    ],
    "incarnazioni": [],
-   "alias": [],
+   "alias": [
+    "Elektra Natchios"
+   ],
    "fonte": [
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "Qui N°035-036. N°065 (Daredevil S2, MCU) e' in id-elektra-natchios-mcu (AT1.3d). N°117 (Deadpool & Wolverine) e' una presenza ospite, dichiarata nel dossier.",
+   "apparizioni_spostate": {
+    "065": "id-elektra-natchios-mcu"
+   }
   },
   {
    "id": "id-elsa-bloodstone",
@@ -3407,8 +3421,7 @@
    "interpreti": [],
    "apparizioni": [
     "013",
-    "117",
-    "131"
+    "117"
    ],
    "incarnazioni": [],
    "alias": [],
@@ -3416,7 +3429,10 @@
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "N°131 (X-Men '97 S2) e' un'altra continuita' (animata): e' in id-gambit-x-men-97 (AT1.3d). Stesso schema di Wolverine.",
+   "apparizioni_spostate": {
+    "131": "id-gambit-x-men-97"
+   }
   },
   {
    "id": "id-gamora",
@@ -3792,7 +3808,7 @@
   },
   {
    "id": "id-hulk",
-   "nome": "Bruce Banner/Hulk",
+   "nome": "Bruce Banner/Hulk (MCU)",
    "tipo": "identita",
    "categorie": [
     "personaggio"
@@ -3805,7 +3821,6 @@
    "pagina_principale": "char-hulk",
    "interpreti": [],
    "apparizioni": [
-    "040",
     "049",
     "051",
     "062",
@@ -3817,12 +3832,17 @@
     "132"
    ],
    "incarnazioni": [],
-   "alias": [],
+   "alias": [
+    "Bruce Banner/Hulk"
+   ],
    "fonte": [
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "N°040 (Hulk, 2003) e' un'altra continuita': e' in id-bruce-banner-hulk-2003 (AT1.3d). Qui restano le apparizioni MCU.",
+   "apparizioni_spostate": {
+    "040": "id-bruce-banner-hulk-2003"
+   }
   },
   {
    "id": "id-hunter-b-15",
@@ -4733,8 +4753,7 @@
     "016",
     "018",
     "019",
-    "020",
-    "131"
+    "020"
    ],
    "incarnazioni": [],
    "alias": [],
@@ -4742,7 +4761,10 @@
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "N°131 (X-Men '97 S2) e' un'altra continuita' (animata): e' in id-magneto-x-men-97 (AT1.3d). Stesso schema di Wolverine.",
+   "apparizioni_spostate": {
+    "131": "id-magneto-x-men-97"
+   }
   },
   {
    "id": "id-major-glenn-talbot",
@@ -6382,8 +6404,7 @@
    "pagina_principale": "char-rogue",
    "interpreti": [],
    "apparizioni": [
-    "014",
-    "131"
+    "014"
    ],
    "incarnazioni": [],
    "alias": [],
@@ -6391,7 +6412,10 @@
     "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro"
    ],
    "verifica": "invariata (nessuna decisione di identita' applicata)",
-   "nota": ""
+   "nota": "N°131 (X-Men '97 S2) e' un'altra continuita' (animata): e' in id-rogue-x-men-97 (AT1.3d). Stesso schema di Wolverine.",
+   "apparizioni_spostate": {
+    "131": "id-rogue-x-men-97"
+   }
   },
   {
    "id": "id-ronan-l-accusatore",
@@ -8094,6 +8118,230 @@
    "nota": "Separato da id-norman-osborn-green-goblin (Raimi): N°120 e' in una continuita' diversa (campo UNIVERSI della scheda). Identita' distinte, non unificate (AT1.3c)."
   },
   {
+   "id": "id-bruce-banner-hulk-2003",
+   "nome": "Bruce Banner/Hulk (Hulk 2003)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-hulk-2003-verse",
+   "pagine": [
+    "char-hulk"
+   ],
+   "pagina_principale": "char-hulk",
+   "interpreti": [],
+   "apparizioni": [
+    "040"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Bruce Banner/Hulk"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°040 in uni-hulk-2003-verse) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separato da id-hulk (MCU): N°040 appartiene al film Hulk (2003), continuita' non MCU. Identita' distinte, non unificate (AT1.3d)."
+  },
+  {
+   "id": "id-betty-ross-mcu",
+   "nome": "Betty Ross (MCU)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-earth-199999-mcu",
+   "pagine": [
+    "char-betty-ross"
+   ],
+   "pagina_principale": "char-betty-ross",
+   "interpreti": [],
+   "apparizioni": [
+    "049"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Betty Ross"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°049 in uni-earth-199999-mcu) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separata da id-betty-ross (Hulk 2003): N°049 e' in continuita' MCU. Identita' distinte, non unificate (AT1.3d)."
+  },
+  {
+   "id": "id-bullseye-mcu",
+   "nome": "Bullseye (MCU)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-earth-199999-mcu",
+   "pagine": [
+    "char-bullseye"
+   ],
+   "pagina_principale": "char-bullseye",
+   "interpreti": [],
+   "apparizioni": [
+    "082"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Bullseye"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°082 in uni-earth-199999-mcu) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separato da id-bullseye (Daredevil 2003): N°082 e' in continuita' MCU. Identita' distinte, non unificate (AT1.3d)."
+  },
+  {
+   "id": "id-elektra-natchios-mcu",
+   "nome": "Elektra Natchios (MCU)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-earth-199999-mcu",
+   "pagine": [
+    "char-elektra-natchios"
+   ],
+   "pagina_principale": "char-elektra-natchios",
+   "interpreti": [],
+   "apparizioni": [
+    "065"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Elektra Natchios"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°065 in uni-earth-199999-mcu) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separata da id-elektra-natchios (film 2003-05): N°065 e' in continuita' MCU. Identita' distinte, non unificate (AT1.3d)."
+  },
+  {
+   "id": "id-ciclope-x-men-97",
+   "nome": "Ciclope (X-Men '97)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-x-men-97-verse",
+   "pagine": [
+    "char-ciclope"
+   ],
+   "pagina_principale": "char-ciclope",
+   "interpreti": [],
+   "apparizioni": [
+    "131"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Ciclope"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°131 in uni-x-men-97-verse) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separato da id-ciclope (Fox-Verse): N°131 appartiene alla continuita' animata X-Men '97. Identita' distinte, non unificate (AT1.3d)."
+  },
+  {
+   "id": "id-gambit-x-men-97",
+   "nome": "Gambit (X-Men '97)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-x-men-97-verse",
+   "pagine": [
+    "char-gambit"
+   ],
+   "pagina_principale": "char-gambit",
+   "interpreti": [],
+   "apparizioni": [
+    "131"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Gambit"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°131 in uni-x-men-97-verse) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separato da id-gambit (Fox-Verse): N°131 appartiene alla continuita' animata X-Men '97. Identita' distinte, non unificate (AT1.3d)."
+  },
+  {
+   "id": "id-magneto-x-men-97",
+   "nome": "Erik Lehnsherr/Magneto (X-Men '97)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-x-men-97-verse",
+   "pagine": [
+    "char-magneto"
+   ],
+   "pagina_principale": "char-magneto",
+   "interpreti": [],
+   "apparizioni": [
+    "131"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Erik Lehnsherr/Magneto"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°131 in uni-x-men-97-verse) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separato da id-magneto (Fox-Verse): N°131 appartiene alla continuita' animata X-Men '97. Identita' distinte, non unificate (AT1.3d)."
+  },
+  {
+   "id": "id-rogue-x-men-97",
+   "nome": "Rogue (X-Men '97)",
+   "tipo": "identita",
+   "categorie": [
+    "personaggio"
+   ],
+   "conta_come_personaggio": true,
+   "universo": "uni-x-men-97-verse",
+   "pagine": [
+    "char-rogue"
+   ],
+   "pagina_principale": "char-rogue",
+   "interpreti": [],
+   "apparizioni": [
+    "131"
+   ],
+   "incarnazioni": [],
+   "alias": [
+    "Rogue"
+   ],
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "parziale: continuita' dichiarata da mvMapData (N°131 in uni-x-men-97-verse) e dal campo UNIVERSI della scheda Atlante; nessun dato biografico ne' interprete attribuito",
+   "nota": "Separato da id-rogue (Fox-Verse): N°131 appartiene alla continuita' animata X-Men '97. Identita' distinte, non unificate (AT1.3d)."
+  },
+  {
    "id": "id-matt-murdock-mcu",
    "nome": "Matt Murdock/Daredevil (MCU)",
    "tipo": "identita",
@@ -8747,7 +8995,7 @@
    "universo": null,
    "pagine": [],
    "verifica": "segnaposto: nessuna scheda e nessun dato verificato; da compilare solo da fonti autorizzate",
-   "nota": "Previsto dall'utente (decisione 1). Non conta come personaggio finche' non ha dati."
+   "nota": "Previsto dall'utente (decisione 1). Non conta come personaggio finche' non ha dati. AT1.3d: compilato dalle identita' documentate id-peter-parker-earth-616 / -earth-1610 / -earth-1048 (voci del database esteso con fonti); il segnaposto resta per non perdere l'ID; nel dossier dell'hub i membri sono elencati dall'overlay AT1.3d (data/atlante/at13/overlay.json, hub-peter-parker)."
   },
   {
    "id": "seg-wilson-fisk-616",
@@ -9007,6 +9255,110 @@
     "mvMapData (titoliIds per universo)"
    ],
    "verifica": "dati interni: la scheda char-norman-osborn-green-goblin copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-hulk",
+   "a": "id-bruce-banner-hulk-2003",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-hulk copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-betty-ross",
+   "a": "id-betty-ross-mcu",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-betty-ross copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-bullseye",
+   "a": "id-bullseye-mcu",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-bullseye copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-elektra-natchios",
+   "a": "id-elektra-natchios-mcu",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-elektra-natchios copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-ciclope",
+   "a": "id-ciclope-x-men-97",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-ciclope copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-gambit",
+   "a": "id-gambit-x-men-97",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-gambit copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-magneto",
+   "a": "id-magneto-x-men-97",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-magneto copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "nota": "Continuita' distinte: identita' distinte, non unificate."
+  },
+  {
+   "da": "id-rogue",
+   "a": "id-rogue-x-men-97",
+   "tipo": "stessa_scheda_atlante",
+   "inverso": "stessa_scheda_atlante",
+   "narrativa": false,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "dati interni: la scheda char-rogue copre piu' continuita'; nessuna parentela narrativa dichiarata",
    "nota": "Continuita' distinte: identita' distinte, non unificate."
   },
   {
@@ -11912,13 +12264,13 @@
  "conteggi": {
   "pagine_char": 304,
   "pagine_che_contavano": 300,
-  "identita_totali": 318,
-  "identita_che_contano": 318,
+  "identita_totali": 326,
+  "identita_che_contano": 326,
   "hub": 3,
   "mantelli": 2,
   "segnaposto": 7,
   "relazioni_narrative": 5,
-  "relazioni_non_narrative": 25,
+  "relazioni_non_narrative": 33,
   "collegamenti_da_classificare": 76,
   "di_cui_proposta_automatica": 44
  }

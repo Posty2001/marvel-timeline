@@ -37,6 +37,34 @@ def app_shard():
         for k, v in json.load(open(f)).items():
             if v.get('app'): m[k] = v['app']
     return m
+def canon_rec(i):
+    for f in glob.glob('data/atlante/espansione/canon/*.jsonl'):
+        for l in open(f):
+            if '"id": "%s"' % i in l:
+                r = json.loads(l)
+                if r.get('id') == i: return r
+    return None
+def titoli_opere(app):
+    T = {}
+    for v in app.values():
+        for a in v: T.setdefault(a[0], a[1])
+    return T
+def dirette(ov, app):
+    """AT1.3d - apparizioni di una squadra da FONTE DIRETTA gia' presente nel database: l'elenco `apparizioni_narrativa` della voce MCU Wiki della squadra (fatti, CC BY-SA 3.0).
+    Abbinamento titolo->opera dell'app: uguaglianza normalizzata; in sua assenza, il titolo dell'app che inizia col titolo della fonte (es. «I Am Groot» -> «I Am Groot shorts»), dichiarato."""
+    out = {}; T = titoli_opere(app)
+    for org, cfg in (ov.get('dirette') or {}).items():
+        r = canon_rec(org); src = ((r or {}).get('fatti') or {}).get(cfg['campo']) or []
+        righe = {}
+        for t in src:
+            n = re.sub(r'^the ', '', nn(t)); ex = [k for k, v in T.items() if re.sub(r'^the ', '', nn(v)) == n]
+            pre = [] if ex else [k for k, v in T.items() if re.sub(r'^the ', '', nn(v)).startswith(n + ' ')]
+            nota = "Fonte diretta della squadra: elenco apparizioni della voce MCU Wiki (fatti, CC BY-SA 3.0)."
+            if '(photo)' in t.lower(): nota += " Nella fonte e' indicata come apparizione in fotografia."
+            if pre: nota += " Titolo della fonte: «%s» (abbinato per inizio titolo)." % t
+            for k in (ex or pre[:1]): righe.setdefault(k, [k, T[k], nota])
+        out[org] = [righe[k] for k in sorted(righe)]
+    return out
 def derivate(ov, app):
     """Apparizioni di una squadra dedotte SOLO da fatti documentati: l'opera porta il nome della squadra nel titolo e vi compare almeno un'identità membro con quell'apparizione. Mai aggiunte opere senza questo doppio riscontro."""
     out = {}
@@ -54,8 +82,15 @@ def costruisci():
     fam.pop('hubf-kang', None)
     hub = dict(fam); hub.update(ov['hub'])
     appfin = {k: list(v) for k, v in ov['app'].items()}
-    for k, v in derivate(ov, app_shard()).items(): appfin[k] = appfin.get(k, []) + v
-    return {'v': 1, 'alias': ov['alias'], 'tipo': ov['tipo'], 'campi': ov['campi'], 'nome': ov['nome'], 'app': appfin, 'hub': hub, 'omonimie_escluse': dubbi}, ids, ov
+    app = app_shard(); dd = dirette(ov, app)
+    for k, v in dd.items():
+        gia = {a[0] for a in appfin.get(k, [])} | {a[0] for a in app.get(k, [])}; appfin[k] = appfin.get(k, []) + [a for a in v if a[0] not in gia]
+    ov2 = json.loads(json.dumps(ov)); ov2['app'] = {k: list(v) + dd.get(k, []) for k, v in ov['app'].items()}
+    for k in dd: ov2['app'].setdefault(k, list(dd[k]))
+    for k, v in derivate(ov2, app).items(): appfin[k] = appfin.get(k, []) + v
+    campi = json.loads(json.dumps(ov['campi']))
+    for i, d in (ov.get('ospiti') or {}).items(): campi.setdefault(i, {})['ospite'] = ' '.join('N°%s — %s.' % (n, t) for n, t in sorted(d.items()))
+    return {'v': 1, 'alias': ov['alias'], 'tipo': ov['tipo'], 'campi': campi, 'nome': ov['nome'], 'app': appfin, 'hub': hub, 'omonimie_escluse': dubbi}, ids, ov
 def verifica(o, ids, ov):
     err = []
     for a, c in o['alias'].items():

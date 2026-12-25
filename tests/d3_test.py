@@ -43,7 +43,7 @@ with sync_playwright() as p:
         pg.evaluate("()=>document.querySelectorAll('.d-c0 .d-arch')[0].click()"); pg.wait_for_timeout(1500)
         ok(name + ' · Catalogo: categoria con «Tutte le categorie»', cnt(pg, '.d-c0back') == 1)
         pg.evaluate("()=>document.querySelectorAll('.d-nav button')[1].click()"); pg.wait_for_timeout(1800)
-        ok(name + ' · Osservatorio: 79 nodi, riempie lo schermo, stelle+nebulosa', cnt(pg, '.d-sph') == 79 and cnt(pg, '.d-sky') == 1 and cnt(pg, '.d-neb') == 1)
+        ok(name + ' · Osservatorio: 80 nodi, riempie lo schermo, stelle+nebulosa', cnt(pg, '.d-sph') == 80 and cnt(pg, '.d-sky') == 1 and cnt(pg, '.d-neb') == 1)
         ok(name + ' · Osservatorio: stage ≥ 60% schermo', pg.evaluate("()=>document.querySelector('.d-stagebox').getBoundingClientRect().height>=innerHeight*0.6"))
         ok(name + ' · Osservatorio: barra strumenti compatta + pannello filtri chiuso', vis(pg, '.d-tb') and not pg.evaluate("()=>!document.querySelector('.d-fpanel').hidden"))
         pg.click('.d-fb'); pg.wait_for_timeout(200); ok(name + ' · Osservatorio: filtri si aprono', pg.evaluate("()=>!document.querySelector('.d-fpanel').hidden"))

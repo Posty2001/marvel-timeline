@@ -124,9 +124,15 @@
   function at13Dec(id, d, cb) {
     if (!AT || !d || d.at13) return cb(d); d.at13 = 1; var o = AT, c = o.campi && o.campi[id], ap = o.app && o.app[id], hb = o.hub && o.hub[id], al = ATM[id] || [], n = al.length;
     d.sec = d.sec || {};
-    if (c) { if (c.universo) riga(d.sec, 'Universo di provenienza', c.universo); if (c.affiliazione) riga(d.sec, 'Affiliazione', c.affiliazione); if (c.luogo) riga(d.sec, 'Luogo narrativo', c.luogo); }
+    if (c) { if (c.universo) riga(d.sec, 'Universo di provenienza', c.universo); if (c.affiliazione) riga(d.sec, 'Affiliazione', c.affiliazione); if (c.luogo) riga(d.sec, 'Luogo narrativo', c.luogo); if (c.ospite) riga(d.sec, 'Presenza ospite (altra continuità)', c.ospite); }
     if (ap) { d.app = d.app || []; ap.forEach(function (a) { if (!d.app.some(function (x) { return x[0] === a[0]; })) d.app.push(a); }); d.app.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; }); }
     if (hb) { d.membri = hb.membri.filter(function (i) { return BY[i] && !BY[i].al; }); d.ruoli = hb.ruoli || {}; d.esclusi = hb.esclusi || {}; d.nota = hb.nota || 'Famiglia di varianti documentate: raccoglie identità distinte che condividono il personaggio; non le unifica.'; d.fonti = d.fonti || []; }
+    /* AT1.3d: dall'identita' membro verso gli hub di famiglia dell'overlay (navigazione identita' <-> hub <-> varianti) */
+    if (!hb && o.hub) Object.keys(o.hub).forEach(function (hid) {
+      var x = o.hub[hid]; if (!BY[hid] || x.membri.indexOf(id) < 0) return; d.var = d.var || [];
+      if (d.var.some(function (y) { return y.ruolo === 'hub' && y.id === hid; })) return;
+      d.var.push({ ruolo: 'hub', id: hid, n: x.n, membri: x.membri.filter(function (i) { return i !== id && BY[i] && !BY[i].al; }) });
+    });
     if (!n) return cb(d);
     var done = 0; al.forEach(function (old) {
       dossierRaw(old, function (ad) {

@@ -231,7 +231,7 @@
     "scheda char-abby-miller (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -1191,7 +1191,7 @@
     "scheda char-apocalypse (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -1471,7 +1471,7 @@
     "scheda char-beast (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -1880,6 +1880,26 @@
    "controversa": false
   },
   {
+   "id": "rel-00c24fe103",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-betty-ross",
+   "a": "id-bruce-banner-hulk-2003",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-betty-ross (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-hulk-2003-verse; N° 040)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
    "id": "rel-bfefb47e0b",
    "tipo": "correlato",
    "classe": "editoriale",
@@ -1891,27 +1911,7 @@
     "scheda char-betty-ross (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
-   "origine": "guida:CORRELATI",
-   "conferme": [
-    "guida:CORRELATI"
-   ],
-   "approvazione": "non_richiesta",
-   "controversa": false
-  },
-  {
-   "id": "rel-aeaa5b24c1",
-   "tipo": "correlato",
-   "classe": "editoriale",
-   "da": "id-betty-ross",
-   "a": "id-hulk",
-   "simmetrica": false,
-   "qualifica": null,
-   "fonte": [
-    "scheda char-betty-ross (campo CORRELATI)"
-   ],
-   "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-hulk-2003-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -1931,7 +1931,7 @@
     "scheda char-betty-ross (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-hulk-2003-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -1951,7 +1951,27 @@
     "scheda char-betty-ross (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-hulk-2003-verse)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-63475ecf60",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-betty-ross-mcu",
+   "a": "id-hulk",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-betty-ross (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-199999-mcu; N° 049)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -2051,7 +2071,7 @@
     "scheda char-bishop (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -2191,7 +2211,7 @@
     "scheda char-blind-al (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 117)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -2511,7 +2531,7 @@
     "scheda char-bullseye (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 035)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -2531,27 +2551,7 @@
     "scheda char-bullseye (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
-   "origine": "guida:CORRELATI",
-   "conferme": [
-    "guida:CORRELATI"
-   ],
-   "approvazione": "non_richiesta",
-   "controversa": false
-  },
-  {
-   "id": "rel-f2430a9c69",
-   "tipo": "correlato",
-   "classe": "editoriale",
-   "da": "id-bullseye",
-   "a": "id-karen-page",
-   "simmetrica": false,
-   "qualifica": null,
-   "fonte": [
-    "scheda char-bullseye (campo CORRELATI)"
-   ],
-   "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-daredevil-elektra-verse; N° 035)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -2571,7 +2571,67 @@
     "scheda char-bullseye (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-daredevil-elektra-verse; N° 035)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-47ea5922ae",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-bullseye-mcu",
+   "a": "id-fisk-mcu",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-bullseye (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-199999-mcu; N° 082)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-f3815fb80c",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-bullseye-mcu",
+   "a": "id-karen-page",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-bullseye (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-929a38a04d",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-bullseye-mcu",
+   "a": "id-matt-murdock-mcu",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-bullseye (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-199999-mcu; N° 082)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -2871,7 +2931,7 @@
     "scheda char-cassandra-nova (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 117)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -3233,7 +3293,7 @@
     "scheda char-xavier-giovane-e-anziano (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -3316,7 +3376,7 @@
     "scheda char-ciclope (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -3336,7 +3396,7 @@
     "scheda char-ciclope (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -3356,7 +3416,7 @@
     "scheda char-ciclope (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-10005-fox-verse; N° 014, 019)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -3376,7 +3436,27 @@
     "scheda char-ciclope (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-4b64e67e39",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-ciclope-x-men-97",
+   "a": "id-magneto-x-men-97",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-ciclope (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-x-men-97-verse; N° 131)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -4296,7 +4376,7 @@
     "scheda char-david-banner (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-hulk-2003-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -4305,18 +4385,18 @@
    "controversa": false
   },
   {
-   "id": "rel-7f57714f05",
+   "id": "rel-4a6c10361e",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-david-banner",
-   "a": "id-hulk",
+   "a": "id-bruce-banner-hulk-2003",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-david-banner (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-hulk-2003-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -4596,7 +4676,7 @@
     "scheda char-dopinder (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 117)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5256,7 +5336,7 @@
     "scheda char-elektra-natchios (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 035)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5276,7 +5356,7 @@
     "scheda char-elektra-natchios (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 035)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5296,7 +5376,7 @@
     "scheda char-elektra-natchios (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-daredevil-elektra-verse; N° 035)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5316,7 +5396,27 @@
     "scheda char-elektra-natchios (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-3a176105b7",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-elektra-natchios-mcu",
+   "a": "id-matt-murdock-mcu",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-elektra-natchios (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-199999-mcu; N° 065)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5365,18 +5465,18 @@
    "controversa": false
   },
   {
-   "id": "rel-8c09b32daa",
+   "id": "rel-4fefc3cec1",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-emil-blonsky-abominio",
-   "a": "id-betty-ross",
+   "a": "id-betty-ross-mcu",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-emil-blonsky-abominio (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5396,7 +5496,7 @@
     "scheda char-emil-blonsky-abominio (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5736,7 +5836,7 @@
     "scheda char-wilson-fisk-kingpin (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-daredevil-elektra-verse; N° 035)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5756,7 +5856,7 @@
     "scheda char-wilson-fisk-kingpin (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 035)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -5777,6 +5877,26 @@
    ],
    "verifica": "guida",
    "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-daredevil-elektra-verse; N° 035)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-34bf3213ea",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-fisk-mcu",
+   "a": "id-bullseye-mcu",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-wilson-fisk-kingpin (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-199999-mcu; N° 082)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -6085,18 +6205,18 @@
    "controversa": false
   },
   {
-   "id": "rel-8be4400d20",
+   "id": "rel-44f6a313ec",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-frank-castle-punisher",
-   "a": "id-elektra-natchios",
+   "a": "id-elektra-natchios-mcu",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-frank-castle-punisher (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -6396,7 +6516,7 @@
     "scheda char-gambit (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -6416,7 +6536,7 @@
     "scheda char-gambit (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -6436,7 +6556,27 @@
     "scheda char-gambit (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-10005-fox-verse; N° 013, 117)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-1c57454d75",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-gambit-x-men-97",
+   "a": "id-wolverine-x-men-97",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-gambit (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-x-men-97-verse; N° 131)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7557,7 +7697,7 @@
     "scheda char-hela (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7777,7 +7917,7 @@
     "scheda char-hulk (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7797,7 +7937,7 @@
     "scheda char-hulk (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7817,7 +7957,7 @@
     "scheda char-hulk (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7837,7 +7977,7 @@
     "scheda char-hulk (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -7857,7 +7997,7 @@
     "scheda char-hunter-b-15 (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 117)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -8077,7 +8217,7 @@
     "scheda char-iron-man (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -8637,7 +8777,7 @@
     "scheda char-jean-grey-fenice (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -8677,7 +8817,7 @@
     "scheda char-jennifer-walters-she-hulk (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -10217,7 +10357,7 @@
     "scheda char-laura-x-23 (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -10517,7 +10657,7 @@
     "scheda char-magneto (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -10537,7 +10677,7 @@
     "scheda char-magneto (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -10557,7 +10697,7 @@
     "scheda char-magneto (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -10577,7 +10717,27 @@
     "scheda char-magneto (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-10005-fox-verse; N° 014, 015, 016, 018)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-c5286172a8",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-magneto-x-men-97",
+   "a": "id-wolverine-x-men-97",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-magneto (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-x-men-97-verse; N° 131)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -10597,7 +10757,27 @@
     "scheda char-major-glenn-talbot (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-hulk-2003-verse)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-d35583c9f5",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-major-glenn-talbot",
+   "a": "id-bruce-banner-hulk-2003",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-major-glenn-talbot (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-hulk-2003-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -10611,26 +10791,6 @@
    "classe": "editoriale",
    "da": "id-major-glenn-talbot",
    "a": "id-david-banner",
-   "simmetrica": false,
-   "qualifica": null,
-   "fonte": [
-    "scheda char-major-glenn-talbot (campo CORRELATI)"
-   ],
-   "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
-   "origine": "guida:CORRELATI",
-   "conferme": [
-    "guida:CORRELATI"
-   ],
-   "approvazione": "non_richiesta",
-   "controversa": false
-  },
-  {
-   "id": "rel-63e68e807c",
-   "tipo": "correlato",
-   "classe": "editoriale",
-   "da": "id-major-glenn-talbot",
-   "a": "id-hulk",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
@@ -11217,7 +11377,7 @@
     "scheda char-mark-miller (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -11399,7 +11559,7 @@
     "scheda char-matt-murdock-daredevil (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-daredevil-elektra-verse; N° 035)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -11419,7 +11579,7 @@
     "scheda char-matt-murdock-daredevil (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-daredevil-elektra-verse; N° 035)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -11440,6 +11600,46 @@
    ],
    "verifica": "guida",
    "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-daredevil-elektra-verse; N° 035)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-26b5ddc21a",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-matt-murdock-mcu",
+   "a": "id-bullseye-mcu",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-matt-murdock-daredevil (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-199999-mcu; N° 082)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-0493376e04",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-matt-murdock-mcu",
+   "a": "id-elektra-natchios-mcu",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-matt-murdock-daredevil (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-199999-mcu; N° 065)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -12339,7 +12539,7 @@
     "scheda char-mr-paradox (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 117)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -12479,7 +12679,7 @@
     "scheda char-mystica (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -13159,7 +13359,7 @@
     "scheda char-nightcrawler (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -13999,7 +14199,7 @@
     "scheda char-peter (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -14783,7 +14983,7 @@
     "scheda char-pyro (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per opere in comune (N° 117)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -15766,7 +15966,7 @@
     "scheda char-rogue (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -15786,7 +15986,7 @@
     "scheda char-rogue (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-10005-fox-verse; N° 014)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -15806,7 +16006,7 @@
     "scheda char-rogue (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-10005-fox-verse; N° 014)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -15826,7 +16026,67 @@
     "scheda char-rogue (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-10005-fox-verse; N° 014)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-f950a2574d",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-rogue-x-men-97",
+   "a": "id-ciclope-x-men-97",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-rogue (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-x-men-97-verse; N° 131)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-13b8b3e843",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-rogue-x-men-97",
+   "a": "id-magneto-x-men-97",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-rogue (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-x-men-97-verse; N° 131)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-a36884b59a",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-rogue-x-men-97",
+   "a": "id-wolverine-x-men-97",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-rogue (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-x-men-97-verse; N° 131)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -15926,7 +16186,27 @@
     "scheda char-generale-thaddeus-ross (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-hulk-2003-verse)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-d10eb17d65",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-ross-hulk-2003",
+   "a": "id-bruce-banner-hulk-2003",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-generale-thaddeus-ross (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-hulk-2003-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -15940,26 +16220,6 @@
    "classe": "editoriale",
    "da": "id-ross-hulk-2003",
    "a": "id-david-banner",
-   "simmetrica": false,
-   "qualifica": null,
-   "fonte": [
-    "scheda char-generale-thaddeus-ross (campo CORRELATI)"
-   ],
-   "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
-   "origine": "guida:CORRELATI",
-   "conferme": [
-    "guida:CORRELATI"
-   ],
-   "approvazione": "non_richiesta",
-   "controversa": false
-  },
-  {
-   "id": "rel-f9100f0783",
-   "tipo": "correlato",
-   "classe": "editoriale",
-   "da": "id-ross-hulk-2003",
-   "a": "id-hulk",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
@@ -16066,7 +16326,7 @@
     "scheda char-sabretooth (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -16086,7 +16346,7 @@
     "scheda char-sabretooth (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -16326,7 +16586,7 @@
     "scheda char-sebastian-shaw (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -17286,7 +17546,7 @@
     "scheda char-stick (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-daredevil-elektra-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -18035,18 +18295,18 @@
    "controversa": false
   },
   {
-   "id": "rel-c302ffcc3b",
+   "id": "rel-e34f820bfb",
    "tipo": "correlato",
    "classe": "editoriale",
    "da": "id-thaddeus-ross-mcu",
-   "a": "id-betty-ross",
+   "a": "id-betty-ross-mcu",
    "simmetrica": false,
    "qualifica": null,
    "fonte": [
     "scheda char-generale-ross (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -18086,7 +18346,7 @@
     "scheda char-generale-ross (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -18806,7 +19066,7 @@
     "scheda char-valchiria (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-199999-mcu)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -19846,7 +20106,7 @@
     "scheda char-william-stryker (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -19946,7 +20206,7 @@
     "scheda char-wolverine (campo CORRELATI)"
    ],
    "verifica": "guida",
-   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-earth-10005-fox-verse; N° 014, 015, 016, 018)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -19967,6 +20227,26 @@
    ],
    "verifica": "guida",
    "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - risolto per continuita' (stesso universo: uni-earth-10005-fox-verse)",
+   "origine": "guida:CORRELATI",
+   "conferme": [
+    "guida:CORRELATI"
+   ],
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-7e7a24a390",
+   "tipo": "correlato",
+   "classe": "editoriale",
+   "da": "id-wolverine-x-men-97",
+   "a": "id-magneto-x-men-97",
+   "simmetrica": false,
+   "qualifica": null,
+   "fonte": [
+    "scheda char-wolverine (campo CORRELATI)"
+   ],
+   "verifica": "guida",
+   "nota": "Associazione editoriale «Correlati»: non implica alcuna relazione narrativa - continuita' e opere in comune (uni-x-men-97-verse; N° 131)",
    "origine": "guida:CORRELATI",
    "conferme": [
     "guida:CORRELATI"
@@ -20523,6 +20803,72 @@
    "controversa": false
   },
   {
+   "id": "rel-13cdd381ce",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-betty-ross",
+   "a": "id-betty-ross-mcu",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-betty-ross copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-44e52b8a9b",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-bullseye",
+   "a": "id-bullseye-mcu",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-bullseye copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-8ab62dc4a4",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-ciclope",
+   "a": "id-ciclope-x-men-97",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-ciclope copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
    "id": "rel-9d810558b4",
    "tipo": "stessa_scheda",
    "classe": "editoriale",
@@ -20541,6 +20887,50 @@
     "A2:identita"
    ],
    "verifica_originale": "dati interni: la scheda char-eddie-brock-venom copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-995b44da6b",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-elektra-natchios",
+   "a": "id-elektra-natchios-mcu",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-elektra-natchios copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-7852122cea",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-gambit",
+   "a": "id-gambit-x-men-97",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-gambit copre piu' continuita'; nessuna parentela narrativa dichiarata",
    "approvazione": "non_richiesta",
    "controversa": false
   },
@@ -20633,6 +21023,28 @@
    "controversa": false
   },
   {
+   "id": "rel-2cdfd5d072",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-hulk",
+   "a": "id-bruce-banner-hulk-2003",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-hulk copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
    "id": "rel-302884917e",
    "tipo": "stessa_scheda",
    "classe": "editoriale",
@@ -20695,6 +21107,28 @@
     "A2:identita"
    ],
    "verifica_originale": "dati interni: la scheda condivisa copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-ab82810d56",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-magneto",
+   "a": "id-magneto-x-men-97",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-magneto copre piu' continuita'; nessuna parentela narrativa dichiarata",
    "approvazione": "non_richiesta",
    "controversa": false
   },
@@ -20827,6 +21261,28 @@
     "A2:identita"
    ],
    "verifica_originale": "dati interni: la scheda condivisa copre piu' continuita'; nessuna parentela narrativa dichiarata",
+   "approvazione": "non_richiesta",
+   "controversa": false
+  },
+  {
+   "id": "rel-707ac5e38d",
+   "tipo": "stessa_scheda",
+   "classe": "editoriale",
+   "da": "id-rogue",
+   "a": "id-rogue-x-men-97",
+   "simmetrica": true,
+   "qualifica": null,
+   "fonte": [
+    "atlasData.identita (guida, livello identita' gia' verificato) + schede del registro",
+    "mvMapData (titoliIds per universo)"
+   ],
+   "verifica": "da verificare",
+   "nota": "Continuita' distinte: identita' distinte, non unificate.",
+   "origine": "A2:identita",
+   "conferme": [
+    "A2:identita"
+   ],
+   "verifica_originale": "dati interni: la scheda char-rogue copre piu' continuita'; nessuna parentela narrativa dichiarata",
    "approvazione": "non_richiesta",
    "controversa": false
   },
@@ -22567,22 +23023,21 @@
    "da": "id-ciclope",
    "a": "org-x-men",
    "simmetrica": false,
-   "qualifica": "membro",
+   "qualifica": null,
    "fonte": [
-    "grafo classico: char-ciclope -> org-x-men",
     "https://en.wikipedia.org/wiki/X-Men_(film)"
    ],
    "verifica": "verificata",
-   "nota": "«Membro di» dal grafo delle relazioni dell'Atlante classico",
-   "origine": "guida:grafo-org",
+   "nota": "",
+   "origine": "lotto:lotto_01",
    "conferme": [
-    "guida:grafo-org",
     "lotto:lotto_01"
    ],
-   "esito_verifica": "confermata",
-   "data_verifica": "2026-11-26",
+   "lotto": "lotto_01",
    "approvazione": "non_richiesta",
-   "controversa": false
+   "controversa": false,
+   "esito_verifica": "confermata",
+   "data_verifica": "2026-11-26"
   },
   {
    "id": "rel-a02adc38c6",
@@ -22653,26 +23108,6 @@
    ],
    "esito_verifica": "confermata",
    "data_verifica": "2026-11-26",
-   "approvazione": "non_richiesta",
-   "controversa": false
-  },
-  {
-   "id": "rel-db7f0c5e5d",
-   "tipo": "appartenenza",
-   "classe": "narrativa",
-   "da": "id-elektra-natchios",
-   "a": "org-the-hand",
-   "simmetrica": false,
-   "qualifica": "membro",
-   "fonte": [
-    "grafo classico: char-elektra-natchios -> org-the-hand"
-   ],
-   "verifica": "guida",
-   "nota": "«Membro di» dal grafo delle relazioni dell'Atlante classico",
-   "origine": "guida:grafo-org",
-   "conferme": [
-    "guida:grafo-org"
-   ],
    "approvazione": "non_richiesta",
    "controversa": false
   },
@@ -22765,30 +23200,6 @@
    "conferme": [
     "guida:grafo-org"
    ],
-   "approvazione": "non_richiesta",
-   "controversa": false
-  },
-  {
-   "id": "rel-f0e3aaca3a",
-   "tipo": "appartenenza",
-   "classe": "narrativa",
-   "da": "id-hulk",
-   "a": "org-avengers",
-   "simmetrica": false,
-   "qualifica": "membro",
-   "fonte": [
-    "grafo classico: char-hulk -> org-avengers",
-    "https://marvelcinematicuniverse.fandom.com/wiki/Avengers_Initiative"
-   ],
-   "verifica": "verificata",
-   "nota": "«Membro di» dal grafo delle relazioni dell'Atlante classico",
-   "origine": "guida:grafo-org",
-   "conferme": [
-    "guida:grafo-org",
-    "verifica_esterna"
-   ],
-   "esito_verifica": "confermata",
-   "data_verifica": "2026-11-26",
    "approvazione": "non_richiesta",
    "controversa": false
   },
@@ -22990,22 +23401,21 @@
    "da": "id-magneto",
    "a": "org-fratellanza-dei-mutanti",
    "simmetrica": false,
-   "qualifica": "leader",
+   "qualifica": null,
    "fonte": [
-    "grafo classico: char-magneto -> org-fratellanza-dei-mutanti",
     "https://en.wikipedia.org/wiki/X-Men_(film)"
    ],
    "verifica": "verificata",
-   "nota": "«Leader di» dal grafo delle relazioni dell'Atlante classico",
-   "origine": "guida:grafo-org",
+   "nota": "",
+   "origine": "lotto:lotto_01",
    "conferme": [
-    "guida:grafo-org",
     "lotto:lotto_01"
    ],
-   "esito_verifica": "confermata",
-   "data_verifica": "2026-11-26",
+   "lotto": "lotto_01",
    "approvazione": "non_richiesta",
-   "controversa": false
+   "controversa": false,
+   "esito_verifica": "confermata",
+   "data_verifica": "2026-11-26"
   },
   {
    "id": "rel-771b4fd267",
@@ -26734,6 +27144,18 @@
    "pagina": "char-reed-richards",
    "org": "org-illuminati",
    "etichetta": "Membro di"
+  },
+  {
+   "motivo": "identita' non univoca: pagina multi-identita' (id-elektra-natchios, id-elektra-natchios-mcu)",
+   "pagina": "char-elektra-natchios",
+   "org": "org-the-hand",
+   "etichetta": "Membro di"
+  },
+  {
+   "motivo": "identita' non univoca: pagina multi-identita' (id-hulk, id-bruce-banner-hulk-2003)",
+   "pagina": "char-hulk",
+   "org": "org-avengers",
+   "etichetta": "Membro di"
   }
  ],
  "risolte": [
@@ -26781,6 +27203,20 @@
   {
    "motivo": "identita' non univoca: pagina multi-identita' (id-wolverine, id-wolverine-x-men-97)",
    "pagina": "char-wolverine",
+   "org": "org-x-men",
+   "etichetta": "Membro di",
+   "risolta_da": "appartenenza documentata nel lotto per la/e identita' corretta/e"
+  },
+  {
+   "motivo": "identita' non univoca: pagina multi-identita' (id-magneto, id-magneto-x-men-97)",
+   "pagina": "char-magneto",
+   "org": "org-fratellanza-dei-mutanti",
+   "etichetta": "Leader di",
+   "risolta_da": "appartenenza documentata nel lotto per la/e identita' corretta/e"
+  },
+  {
+   "motivo": "identita' non univoca: pagina multi-identita' (id-ciclope, id-ciclope-x-men-97)",
+   "pagina": "char-ciclope",
    "org": "org-x-men",
    "etichetta": "Membro di",
    "risolta_da": "appartenenza documentata nel lotto per la/e identita' corretta/e"
@@ -26894,19 +27330,19 @@
  ],
  "proposte": [],
  "conteggi": {
-  "relazioni_totali": 1284,
+  "relazioni_totali": 1304,
   "per_classe": {
    "controparte": 5,
-   "editoriale": 1034,
-   "narrativa": 245
+   "editoriale": 1056,
+   "narrativa": 243
   },
   "per_tipo": {
    "alleanza": 31,
    "amicizia": 29,
-   "appartenenza": 52,
+   "appartenenza": 50,
    "controparte": 5,
    "copia": 1,
-   "correlato": 1009,
+   "correlato": 1023,
    "famiglia_coniugi": 4,
    "famiglia_discendente": 1,
    "famiglia_fratelli": 8,
@@ -26916,28 +27352,28 @@
    "partner": 19,
    "rivalita": 48,
    "segnaposto": 1,
-   "stessa_scheda": 23,
+   "stessa_scheda": 31,
    "successione": 3,
    "tradimento": 7
   },
   "per_verifica": {
-   "da verificare": 59,
-   "guida": 1013,
-   "verificata": 212
+   "da verificare": 67,
+   "guida": 1026,
+   "verificata": 211
   },
-  "narrative": 245,
-  "narrative_verificate_o_in_guida": 211,
-  "coda_ambigue_o_errate": 7,
+  "narrative": 243,
+  "narrative_verificate_o_in_guida": 209,
+  "coda_ambigue_o_errate": 9,
   "coda_per_motivo": {
    "coppia presente solo nel grafo classico": 2,
-   "identita' non univoca": 5
+   "identita' non univoca": 7
   },
   "proposte_intake": 0,
   "errori_intake": [],
   "respinte": 10,
-  "risolte_dalla_coda": 8,
+  "risolte_dalla_coda": 10,
   "errori_lotti": [],
-  "narrative_verificate_documentalmente": 207,
+  "narrative_verificate_documentalmente": 206,
   "narrative_da_verificare": 34,
   "controverse_in_attesa_utente": 0,
   "co_apparizioni_nel_registro": 0,

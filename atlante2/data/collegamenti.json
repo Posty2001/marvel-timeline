@@ -859,8 +859,7 @@
    "sorgente_identita": "id-bullseye",
    "sorgente_universo": "uni-daredevil-elektra-verse",
    "sorgente_apparizioni": [
-    "035",
-    "082"
+    "035"
    ],
    "continuita": "Daredevil/Elektra-verse",
    "possibili": [
@@ -876,9 +875,7 @@
      "id": "id-fisk-mcu",
      "nome": "Wilson Fisk (MCU, ex Netflix)",
      "universo": "uni-earth-199999-mcu",
-     "comuni": [
-      "082"
-     ]
+     "comuni": []
     }
    ],
    "raccomandato": "id-fisk-fox-2003",
@@ -934,7 +931,6 @@
    "sorgente_apparizioni": [
     "035",
     "036",
-    "065",
     "117"
    ],
    "continuita": "Daredevil/Elektra-verse",
@@ -1504,7 +1500,6 @@
    "sorgente_apparizioni": [
     "035",
     "036",
-    "065",
     "117"
    ],
    "continuita": "Daredevil/Elektra-verse",
@@ -1537,8 +1532,7 @@
    "sorgente_identita": "id-bullseye",
    "sorgente_universo": "uni-daredevil-elektra-verse",
    "sorgente_apparizioni": [
-    "035",
-    "082"
+    "035"
    ],
    "continuita": "Daredevil/Elektra-verse",
    "possibili": [
@@ -1554,9 +1548,7 @@
      "id": "id-fisk-mcu",
      "nome": "Wilson Fisk (MCU, ex Netflix)",
      "universo": "uni-earth-199999-mcu",
-     "comuni": [
-      "082"
-     ]
+     "comuni": []
     }
    ],
    "raccomandato": "id-fisk-fox-2003",

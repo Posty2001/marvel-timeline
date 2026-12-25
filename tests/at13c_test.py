@@ -14,13 +14,13 @@ ok('A1 Miss Minutes: nessuna scheda doppia alias+canonica', not dup, dup)
 ok('A2 Miss Minutes: il nome dell\'alias resta ricercabile sulla canonica', 'Pride' in mm['db:org-pride']['aliases'] or any('pride' in x.lower() for x in mm['db:org-pride']['aliases']))
 g = {a[0] for a in at['app']['org-guardians-of-the-galaxy']}
 ok('A3 Guardiani: Vol.1/2, Holiday Special e Vol.3 derivati dai membri documentati', {'058', '059', '107', '110'} <= g, g)
-ok('A4 Guardiani: ogni apparizione derivata dichiara di essere dedotta', all('Dedotta' in a[2] for a in at['app']['org-guardians-of-the-galaxy']))
+ok('A4 Guardiani: ogni apparizione dichiara la propria origine (diretta dalla fonte della squadra, AT1.3d, oppure dedotta)', all(('Dedotta' in a[2]) or ('Fonte diretta' in a[2]) for a in at['app']['org-guardians-of-the-galaxy']), [a[2] for a in at['app']['org-guardians-of-the-galaxy']][:3])
 MV = J('data/atlante/blob/mvMapData.json')['universi']; ID = J('data/atlante/identita.json')['identita']; byid = {i['id']: i for i in ID}
 fuori = {i['id']: [a for a in i['apparizioni'] if a not in set(MV[i['universo']]['titoliIds'])] for i in ID if i.get('universo') in MV}
 fuori = {k: v for k, v in fuori.items() if v}
-NOTI = {'id-professor-x-terra-838', 'id-betty-ross', 'id-blade', 'id-bullseye', 'id-ciclope', 'id-elektra-natchios', 'id-gambit', 'id-hulk', 'id-johnny-storm-human-torch', 'id-magneto', 'id-rogue', 'id-reed-richards-illuminati'}
+NOTI = {'id-professor-x-terra-838', 'id-blade', 'id-elektra-natchios', 'id-johnny-storm-human-torch', 'id-reed-richards-illuminati'}   # AT1.3d: le altre 7 sono state scisse; queste 5 sono presenze ospite dichiarate in overlay.ospiti
 ok('A5 invariante «apparizioni dentro l\'universo»: nessuna violazione nella famiglia Spider-Man', not [k for k in fuori if re.search(r'spider|gwen|eddie|venom|norman|osborn|peter|miles|carnage|kasady', k)], fuori)
-ok('A6 le altre violazioni sono SOLO quelle note e segnalate (nessuna nuova)', set(fuori) == NOTI, sorted(set(fuori) ^ NOTI))
+ok('A6 le sole presenze fuori continuita sono le 5 ospiti dichiarate (AT1.3d, nessuna nuova)', set(fuori) == NOTI, sorted(set(fuori) ^ NOTI))
 for nuovo, base, uni, ap in (('id-eddie-brock-venom-ssu', 'id-eddie-brock-venom', 'uni-sony-s-spider-man-universe-ssu', ['006', '007', '011']), ('id-gwen-stacy-garfield', 'id-gwen-stacy-spider-woman', 'uni-earth-120703-garfield-verse', ['004', '005']), ('id-norman-osborn-ynfsm', 'id-norman-osborn-green-goblin', 'uni-your-friendly-neighborhood-spider-man-verse', ['120'])):
     n = byid.get(nuovo); b = byid[base]
     ok('A7 %s: continuita\' %s, apparizioni %s, nessun interprete inventato' % (nuovo, uni, ap), n and n['universo'] == uni and n['apparizioni'] == ap and not n['interpreti'], n)
