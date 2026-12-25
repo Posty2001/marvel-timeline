@@ -55,6 +55,7 @@ def main():
     if '--solo' in sys.argv: T = [t for t in T if t['k'] in WDQ]
     for t in T:
         if t['k'] in WDQ and ck['ricerca'].get(t['k'], {}).get('v') != 2: ck['ricerca'].pop(t['k'], None)
+    if '--solo' in sys.argv: T = targets()   # passo 3: tutti i bersagli, ma solo le pagine MCU Wiki mancanti vengono richieste
     for t in T:
         k = t['k']
         try:
@@ -75,7 +76,7 @@ def main():
             for ti in rs['md'][:2]:
                 if ti not in ck['md']:
                     p = B.pagine('marveldb', [ti]); ck['md'][ti] = (p or {}).get(ti)
-            for ti in rs['mcu'][:1]:
+            for ti in rs['mcu'][:3]:
                 if ti not in ck['mcu']:
                     p = B.pagine('mcuwiki', [ti]); ck['mcu'][ti] = (p or {}).get(ti)
             da = [q for q in (rs['wd'] or []) if q not in ck['wd']]
