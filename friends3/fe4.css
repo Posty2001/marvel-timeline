@@ -1,0 +1,33 @@
+/* TVA Friends — rifinitura visiva FE.4 (26/12/2026). SOLO PRESENTAZIONE: nessun markup, regola, permesso, account o sincronizzazione toccato.
+   Usa solo i token esistenti (--gold, --s1, --line, --ink…), quindi vale per tema scuro, chiaro e automatico. Specificità superiore a f4.css; caricato dopo f4.css. */
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .hero2{position:relative;padding:18px 12px 14px;border-radius:26px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 9%,transparent),0 14px 34px rgba(0,0,0,.28);background:radial-gradient(120% 120% at 50% -30%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 62%),radial-gradient(80% 60% at 50% 120%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 70%),linear-gradient(180deg,var(--s1),var(--bg2))}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .hero2::before{content:"";position:absolute;inset:6px;border-radius:21px;border:1px solid color-mix(in srgb,var(--gold) 18%,transparent);pointer-events:none}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .pm{padding:12px 6px 10px;border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 5%,transparent),transparent 60%);border:1px solid color-mix(in srgb,var(--gold) 16%,transparent)}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .pm.b{border-color:color-mix(in srgb,#8fcdf0 22%,transparent)}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .pm .f3av.lg{box-shadow:0 0 0 2px var(--bg2),0 0 0 4px color-mix(in srgb,var(--gold) 85%,transparent),0 0 0 6px color-mix(in srgb,var(--gold) 16%,transparent),0 8px 22px color-mix(in srgb,var(--gold) 24%,transparent)}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .pm.b .f3av.lg{box-shadow:0 0 0 2px var(--bg2),0 0 0 4px color-mix(in srgb,#8fcdf0 80%,transparent),0 0 0 6px color-mix(in srgb,#8fcdf0 16%,transparent),0 8px 22px color-mix(in srgb,#8fcdf0 22%,transparent)}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .pm .nm{font-family:"Spectral",Georgia,serif;font-size:1.12rem;letter-spacing:.01em}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .pm .chip.lvl{margin-top:2px}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .pbond svg{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--gold) 45%,transparent))}
+/* indicatori: guida colorata, numero in serif */
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi{position:relative;overflow:hidden;padding:12px 12px 10px 16px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 5%,transparent),transparent 55%),var(--s1);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--kc,var(--gold))}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi.k-match{--kc:#b18cff} html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi.k-sera{--kc:var(--amb)} html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi.k-duel{--kc:#ff7a7a} html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi.k-rank{--kc:var(--gold)}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi b{font-family:"Spectral",Georgia,serif;font-size:1.5rem;font-weight:600;line-height:1.05}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi:active{transform:scale(.985)}
+/* schede della dashboard e delle classifiche: stessa materia, etichette con filetto */
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .card.dsh,html:not(#f3a):not(#f3b):not(#f3c) #f3Root .acthost>.card{position:relative;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent),0 6px 16px rgba(0,0,0,.16)}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .card.dsh.flat{box-shadow:none}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .card.dsh .lbl{display:flex;align-items:center;gap:.5rem;color:var(--gold)}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .card.dsh .lbl::before{content:"";width:14px;height:1px;background:color-mix(in srgb,var(--gold) 70%,transparent)}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .acthost>.card h3{font-family:"Spectral",Georgia,serif;display:flex;align-items:center;gap:.55rem}
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .acthost>.card h3::before{content:"";width:3px;height:1em;border-radius:2px;background:linear-gradient(180deg,var(--gold),color-mix(in srgb,var(--gold) 30%,transparent))}
+/* stato Tessera condivisa/non condivisa: più leggibile */
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .tstat{padding:8px 4px 0;border-top:1px solid var(--line)}
+/* navigazione: sezione attiva con filetto oro */
+html:not(#f3a):not(#f3b):not(#f3c) #f3Root .nav [aria-current="page"],html:not(#f3a):not(#f3b):not(#f3c) #f3Root .nav .on{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--gold) 70%,transparent)}
+@media (min-width:900px){
+  html:not(#f3a):not(#f3b):not(#f3c) #f3Root .pm .f3av.lg{width:88px;height:88px}
+  html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi b{font-size:1.7rem}
+}
+@media (prefers-reduced-motion:reduce){html:not(#f3a):not(#f3b):not(#f3c) #f3Root .kpi:active{transform:none}}

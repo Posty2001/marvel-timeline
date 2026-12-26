@@ -103,7 +103,7 @@ function ensureChat() {
 }
 /* ---------- F3: attività condivise (modulo caricato a richiesta, come la chat) ---------- */
 var actP = null, actOk = false;
-function f4last() { var l = D.getElementById('f3F4Css'); if (l && l.parentNode) D.head.appendChild(l); }       /* f4.css deve restare l'ultimo foglio di stile di Friends */
+function f4last() { var l = D.getElementById('f3F4Css'); if (l && l.parentNode) D.head.appendChild(l); var e = D.getElementById('f3Fe4Css'); if (e && e.parentNode) D.head.appendChild(e); }       /* f4.css deve restare l'ultimo foglio di stile di Friends */
 function ensureAct() {
   if (actOk) return Promise.resolve(true);
   if (!actP) actP = (W.tvaF3Act ? Promise.resolve() : loadScript('friends3/actcore.js')).then(function () { return W.tvaF3ActUI ? null : loadScript('friends3/act.js'); }).then(function () {
@@ -654,6 +654,7 @@ function ensureRoot() {
   if (root) return;
   if (!D.getElementById('f3Css')) { var l = D.createElement('link'); l.id = 'f3Css'; l.rel = 'stylesheet'; l.href = 'friends3/friends3.css'; D.head.appendChild(l); }
   if (!D.getElementById('f3F4Css')) { var l4 = D.createElement('link'); l4.id = 'f3F4Css'; l4.rel = 'stylesheet'; l4.href = 'friends3/f4.css'; D.head.appendChild(l4); }
+  if (!D.getElementById('f3Fe4Css')) { var l5 = D.createElement('link'); l5.id = 'f3Fe4Css'; l5.rel = 'stylesheet'; l5.href = 'friends3/fe4.css'; D.head.appendChild(l5); }   /* FE.4: rifinitura visiva, solo presentazione */
   if (!D.getElementById('f3ChatCss')) { var l2 = D.createElement('link'); l2.id = 'f3ChatCss'; l2.rel = 'stylesheet'; l2.href = 'friends3/chat.css'; D.head.appendChild(l2); }
   f4last();
   root = h('div', { id: 'f3Root', class: 'f3-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'TVA Friends', hidden: true });

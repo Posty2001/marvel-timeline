@@ -181,3 +181,6 @@
   setInterval(function () { if (!D.hidden) tick(); }, 2000);
   W.tvaM2 = { _h: { el: el, ico: ico, vai: vai, dest: dest, nomi: DEST_NOME }, campagne: function () { return W.tvaCamp && ultimoCtx && ultimoCtx.camp ? W.tvaCamp.vista(M.load(), ultimoCtx.camp, prefSpoiler()) : null; }, apri: apri, chiudi: chiudi, ridisegna: ridisegna, tick: tick, vista: function () { return lastView; }, contesto: function () { return ultimoCtx; } };
 })(window);
+
+/* FE.4 (26/12/2026): livello di presentazione di Missioni/Evoluzione (sola lettura). */
+(function (W) { 'use strict'; try { var D = W.document; if (W.TvaFe4M || D.getElementById('fe4mJs')) return; var e = D.createElement('script'); e.id = 'fe4mJs'; e.src = 'missioni2/fe4.js'; e.async = true; D.body.appendChild(e); } catch (x) {} })(window);

@@ -174,3 +174,6 @@
   }
   W.tvaT2Combo = { render: render, summary: summary, side: side, compat: compat };
 })(window);
+
+/* FE.4 (26/12/2026): carica il livello premium della Tessera (sola presentazione). Non modifica tessera2.css/core/sfondi/scene5 né il loader di index.html. */
+(function (W) { 'use strict'; try { var D = W.document; if (W.TvaFe4 || D.getElementById('t4Js')) return; var B = (D.querySelector('meta[name="tva-build"]') || {}).content || 'x'; var s = D.createElement('script'); s.id = 't4Js'; s.src = 'tessera2/fe4.js'; s.async = true; D.body.appendChild(s); } catch (e) {} })(window);
