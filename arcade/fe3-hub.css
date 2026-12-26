@@ -1,0 +1,17 @@
+/* TVA Arcade — FE.3: due accessi più scenici. Solo presentazione (nessun markup, id, JS o destinazione cambiati). transform/opacity, reduced-motion statico. */
+html:not(#rs) body .ab-games{gap:1.1rem}
+.ab-g{min-height:15.5rem;border-width:1.5px;box-shadow:0 14px 34px rgba(0,0,0,.5);animation:f3hin .6s cubic-bezier(.2,.8,.2,1) both}
+.ab-g+.ab-g{animation-delay:.12s}
+@keyframes f3hin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ab-g::before{content:"";position:absolute;left:-60%;top:0;bottom:0;width:60%;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,236,190,.16),transparent);transform:translateX(0);animation:f3hs 7s ease-in-out infinite}
+.ab-draft::before{animation-delay:3s}
+@keyframes f3hs{0%,55%{transform:translateX(0)}100%{transform:translateX(420%)}}
+.ab-quiz{box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(224,182,106,.12),0 0 38px rgba(224,182,106,.1)}
+.ab-draft{box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(168,50,74,.18),0 0 38px rgba(168,50,74,.14)}
+.ab-draft .ab-art .c{animation:f3cf 6s ease-in-out infinite}.ab-draft .ab-art .c2{animation-delay:-2s}.ab-draft .ab-art .c3{animation-delay:-4s}
+@keyframes f3cf{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.ab-name{text-shadow:0 3px 18px rgba(0,0,0,.7)}.ab-go{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ab-g:hover .ab-art,.ab-g:focus-visible .ab-art{transform:scale(1.035)}.ab-art{transition:transform .5s ease}
+@media(min-width:900px){.ab-g{min-height:18rem}.ab-name{font-size:2.6rem}.ab-desc{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.ab-g,.ab-g::before,.ab-draft .ab-art .c{animation:none!important}.ab-g::before{display:none}.ab-art{transition:none}}
+@media(min-width:900px){.ab-draft .ab-art .c{width:6.2rem;top:-1.6rem}.ab-draft .ab-art .c1{right:8.2rem}.ab-draft .ab-art .c2{right:4.3rem;top:-2rem}.ab-draft .ab-art .c3{right:.4rem}.ab-quiz .ab-art svg{right:-4rem}}

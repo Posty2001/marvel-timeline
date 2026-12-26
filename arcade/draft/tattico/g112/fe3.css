@@ -1,0 +1,81 @@
+/* TVA Secret Wars Draft — FE.3 «Cinematic Edition». SOLO presentazione, additiva (nessun motore, regola, salvataggio toccato).
+   Palette e token invariati (oro/bordeaux/grafite). Animazioni: solo transform/opacity; reduced-motion = fotogrammi statici. */
+:root{--f3-k1:#6c6f78;--f3-k2:#b06d4a;--f3-k3:#b8364f;--f3-k4:#c9a15f;--f3-k5:#ecd2a2;--f3-k6:#fff1cf}
+/* ---------- 1) reclutamento: carte premium ---------- */
+.drm{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.drm{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.dro.f3c{--fr:var(--f3-k1);padding:0;min-height:0;display:grid;grid-template-rows:auto auto;border-radius:16px;border:2px solid var(--fr);background:linear-gradient(180deg,#1c1a17,#100f0d);transition:transform .18s ease,box-shadow .18s ease;isolation:isolate;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.dro.f3c.k2{--fr:var(--f3-k2)}.dro.f3c.k3{--fr:var(--f3-k3)}.dro.f3c.k4{--fr:var(--f3-k4);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 1px #5b4727}
+.dro.f3c.k5{--fr:var(--f3-k5);box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 20px rgba(236,210,162,.28)}
+.dro.f3c.k6{--fr:var(--f3-k6);box-shadow:0 8px 28px rgba(0,0,0,.55),0 0 26px rgba(255,241,207,.4)}
+.dro.f3c .th{width:100%;height:auto;aspect-ratio:3/4;border-radius:12px 12px 0 0;border:0;border-bottom:2px solid var(--fr);background:#0d0c0b}
+.dro.f3c .th img{object-position:50% 12%;transition:transform .35s ease}
+.dro.f3c:not(:disabled):hover .th img,.dro.f3c:focus-visible .th img{transform:scale(1.05)}
+.dro.f3c:not(:disabled):hover,.dro.f3c:focus-visible{transform:translateY(-3px)}
+.dro.f3c:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.dro.f3c .f3-in{display:grid;gap:3px;padding:8px 10px 10px;background:linear-gradient(180deg,rgba(20,18,15,.0),rgba(8,7,6,.9))}
+.dro.f3c .f3-in b{font:800 15px/1.15 Spectral,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dro.f3c .f3-in small{margin:0;font-size:11.5px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.dro.f3c .f3-cls{position:absolute;left:8px;top:8px;z-index:3;min-width:30px;height:26px;padding:0 8px;border-radius:13px;display:grid;place-items:center;font:900 13px/1 'Space Grotesk',system-ui,sans-serif;color:#17120b;background:var(--fr);box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.dro.f3c .f3-pw{position:absolute;right:8px;top:8px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 'Space Grotesk',system-ui,sans-serif;color:#fff1cf;background:rgba(10,9,8,.86);border:2px solid var(--fr);box-shadow:0 2px 8px rgba(0,0,0,.6)}
+.dro.f3c .f3-pips{display:inline-flex;gap:3px;margin-left:auto}.dro.f3c .f3-pips i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);border-radius:1px;display:block}
+.dro.f3c .f3-pips i.x{opacity:.25}
+.dro.f3c .drw{position:absolute;left:0;right:0;bottom:0;z-index:4;margin:0;padding:6px 8px;text-align:center;font-weight:800;font-size:11px;color:#f1c4cb;background:linear-gradient(0deg,rgba(60,14,24,.96),rgba(60,14,24,.72));border-top:1px solid #7a2a3a}
+.dro.f3c:disabled{cursor:not-allowed}.dro.f3c:disabled .th{filter:grayscale(.85) brightness(.55)}.dro.f3c:disabled .f3-in b{color:#b9b2a3}
+.dro.f3c.k5:not(:disabled)::after,.dro.f3c.k6:not(:disabled)::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,241,207,.22) 50%,transparent 60%);transform:translateX(-120%);animation:f3sheen 4.5s ease-in-out infinite}
+@keyframes f3sheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.dro.f3c.f3-new{animation:f3in .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0) * 45ms)}
+@keyframes f3in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+/* squadra in vista: slot vuoti riconoscibili */
+.drb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-weight:700}.drt{display:flex;gap:6px}.drt .drv{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px dashed #5b4a2c;color:#6f5a35;font-size:18px;background:rgba(0,0,0,.25)}
+.drh{border-radius:16px;border:1px solid #3b2f1f;background:linear-gradient(160deg,#241b12,#13110e);padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.drh>b{font:800 17px Spectral,Georgia,serif;color:var(--gold2)}
+/* ---------- 2) arena: palcoscenico ---------- */
+.ar{border-color:#3d3022;box-shadow:inset 0 0 60px rgba(0,0,0,.55),0 10px 30px rgba(0,0,0,.45)}
+.ar::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 34% at 50% 50%,rgba(255,236,190,.14),transparent 72%),radial-gradient(ellipse 120% 60% at 50% 120%,rgba(0,0,0,.7),transparent 70%)}
+.ar::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(236,210,162,.5),transparent);opacity:.5}
+.cd{border-width:3px}
+.cd[data-cls=D]{border-color:var(--f3-k1)}.cd[data-cls=C]{border-color:var(--f3-k2)}.cd[data-cls=B]{border-color:var(--f3-k3)}.cd[data-cls=A]{border-color:var(--f3-k4);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 16px rgba(201,161,95,.25)}
+.cd[data-cls=S]{border-color:var(--f3-k5);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 22px rgba(236,210,162,.35)}.cd[data-cls=Sp]{border-color:var(--f3-k6);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 30px rgba(255,241,207,.5)}
+.s0 .cd{transform:translateY(-1%)}.s1 .cd{transform:translateY(1%)}
+.f3-flash{position:absolute;inset:0;z-index:12;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,var(--c,#ecd2a2),transparent 70%);animation:f3fl .34s ease-out forwards}
+@keyframes f3fl{0%{opacity:0}18%{opacity:.26}100%{opacity:0}}
+.f3-flash.big{animation-duration:.5s}.f3-flash.big{filter:none}
+.ar.f3-punch{animation:f3pn .26s ease-out}
+@keyframes f3pn{0%{transform:scale(1)}35%{transform:scale(1.012)}100%{transform:scale(1)}}
+.f3-turn{position:absolute;left:50%;bottom:6px;z-index:6;transform:translateX(-50%);padding:3px 12px;border-radius:999px;font:800 11px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.06em;background:rgba(14,12,10,.8);border:1px solid #5b4727;color:var(--gold2);pointer-events:none}
+.mv{border-radius:14px;transition:transform .14s ease,box-shadow .14s ease}
+.mv:not([disabled]):active{transform:scale(.97)}.mv[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold2),0 0 18px rgba(236,210,162,.3);transform:translateY(-3px)}
+/* ---------- 3) VS / Suprema / K.O. ---------- */
+.cvs::before{content:"";position:absolute;left:-30%;right:-30%;top:50%;height:3px;z-index:1;background:linear-gradient(90deg,transparent,#fff1cf,transparent);transform:translateY(-50%) rotate(-12deg);opacity:.85;animation:f3sl 1s ease-out both}
+@keyframes f3sl{from{transform:translateY(-50%) rotate(-12deg) scaleX(0);opacity:0}to{transform:translateY(-50%) rotate(-12deg) scaleX(1);opacity:.85}}
+.cvs .cside .cpt{box-shadow:0 0 0 3px var(--fr,#c9a15f),0 14px 30px rgba(0,0,0,.65)}
+.cvs .cside.kD{--fr:var(--f3-k1)}.cvs .cside.kC{--fr:var(--f3-k2)}.cvs .cside.kB{--fr:var(--f3-k3)}.cvs .cside.kA{--fr:var(--f3-k4)}.cvs .cside.kS{--fr:var(--f3-k5)}.cvs .cside.kSp{--fr:var(--f3-k6)}
+.cvs .cclass{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--fr,#c9a15f);color:#17120b;font-weight:800}
+.cult{overflow:hidden}.cult>.cpt,.cult>.ctx{position:relative;z-index:2}.cult>.cstr{z-index:1}
+.cult::before{content:"";position:absolute;left:-50%;top:-50%;width:200%;height:200%;z-index:1;pointer-events:none;background:repeating-conic-gradient(from 0deg,transparent 0 7deg,color-mix(in srgb,var(--sc,#ecd2a2) 26%,transparent) 7deg 8deg);animation:f3spin 5s linear infinite;opacity:.65;-webkit-mask-image:radial-gradient(circle,transparent 18%,#000 60%);mask-image:radial-gradient(circle,transparent 18%,#000 60%)}
+@keyframes f3spin{to{transform:rotate(360deg)}}
+.cult::after{content:"";position:absolute;left:50%;top:50%;width:60%;aspect-ratio:1;z-index:1;margin:-30% 0 0 -30%;border-radius:50%;border:3px solid var(--sc,#ecd2a2);opacity:0;pointer-events:none;animation:f3ring 1.3s ease-out .45s both}
+@keyframes f3ring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(2.4)}}
+.cult .ctit{text-shadow:0 0 18px var(--sc,#ecd2a2),0 3px 0 rgba(0,0,0,.6);animation:f3ti 1.1s cubic-bezier(.2,.9,.2,1) both}
+@keyframes f3ti{from{opacity:0;transform:scale(1.5);letter-spacing:.4em}to{opacity:1;transform:none;letter-spacing:.06em}}
+.cko::before{content:"";position:absolute;left:-10%;right:-10%;top:50%;height:6px;z-index:1;background:linear-gradient(90deg,transparent,#fff,#a8324a,transparent);transform:translateY(-50%) rotate(-16deg) scaleX(0);animation:f3sl2 .5s ease-out .05s forwards}
+@keyframes f3sl2{to{transform:translateY(-50%) rotate(-16deg) scaleX(1)}}
+.cko>.ckt,.cko>.cks{position:relative;z-index:2}
+/* ---------- 4) finale ---------- */
+.fh{padding:34px 14px 26px}.fh h2{font-size:clamp(40px,11vw,64px);letter-spacing:.02em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.fin.fwin .fh::before{content:"";position:absolute;left:-50%;top:-80%;width:200%;height:260%;z-index:0;pointer-events:none;background:repeating-conic-gradient(from 0deg,transparent 0 9deg,rgba(236,210,162,.1) 9deg 10deg);animation:f3spin 28s linear infinite;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 0,transparent 62%);mask-image:radial-gradient(circle at 50% 40%,#000 0,transparent 62%)}
+.fin.flose .fh::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(168,50,74,.28),transparent 70%)}
+.fh>*:not(.fconf){position:relative;z-index:1}.fh .k{letter-spacing:.14em}
+.fh h2{animation:f3ti 1s cubic-bezier(.2,.9,.2,1) both}
+.fmvp{position:relative;overflow:hidden;flex:none;box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 24px rgba(236,210,162,.16)}
+.fmvp::before{content:"MVP";position:absolute;right:-26px;top:10px;transform:rotate(36deg);padding:2px 30px;background:var(--gold);color:#17120b;font:900 11px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.14em}
+.fmvp img{box-shadow:0 8px 24px rgba(0,0,0,.6)}
+/* ---------- 5) controllo suoni (menu) ---------- */
+.f3-snd{display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #5b4727;background:rgba(20,17,13,.8);color:var(--gold2);font:700 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer}
+.f3-snd[aria-pressed=true]{background:#2a2214;border-color:var(--gold2)}
+.f3-snd:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dro.f3c,.dro.f3c *,.dro.f3c::before,.dro.f3c::after,.f3-flash,.ar.f3-punch,.cvs::before,.cult::before,.cult::after,.cult .ctit,.cko::before,.fin.fwin .fh::before,.fh h2{animation:none!important}.dro.f3c.k5::after,.dro.f3c.k6::after{display:none}.cult::after{opacity:0}.cko::before{transform:translateY(-50%) rotate(-16deg) scaleX(1)}.cvs::before{opacity:.85}.dro.f3c:hover,.dro.f3c:focus-visible{transform:none}}
+/* difetto preesistente corretto: nel contenitore flex a colonna i blocchi con overflow:hidden si comprimevano (titolo dell'esito e MVP tagliati) */
+.scr.fin>*{flex:none}
+.scr.fin{grid-auto-rows:max-content}

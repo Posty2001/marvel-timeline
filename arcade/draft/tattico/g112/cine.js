@@ -39,8 +39,9 @@ function layers(scn) {
 /* ---------- suoni sintetici, spenti di default ---------- */
 const SND = { on: false, ctx: null };
 function ctx() { if (!SND.ctx) { try { const A = W.AudioContext || W.webkitAudioContext; if (A) SND.ctx = new A(); } catch (e) { SND.ctx = null; } } if (SND.ctx && SND.ctx.state === 'suspended') { try { SND.ctx.resume(); } catch (e) { /* ignorato */ } } return SND.ctx; }
-function tone(c, t0, f0, f1, dur, type, vol) { const o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t0); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02); }
-function noise(c, t0, dur, vol, hp) { const n = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = c.createBufferSource(); s.buffer = b; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp || 400; const g = c.createGain(); g.gain.value = vol; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t0); }
+function dest(c) { if (!c.__f3m) { try { const m = c.createGain(); m.gain.value = 0.7; const lim = c.createDynamicsCompressor(); m.connect(lim); lim.connect(c.destination); c.__f3m = m; } catch (e) { return c.destination; } } return c.__f3m; }
+function tone(c, t0, f0, f1, dur, type, vol) { const o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t0); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.connect(g); g.connect(dest(c)); o.start(t0); o.stop(t0 + dur + 0.02); }
+function noise(c, t0, dur, vol, hp) { const n = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = c.createBufferSource(); s.buffer = b; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp || 400; const g = c.createGain(); g.gain.value = vol; s.connect(f); f.connect(g); g.connect(dest(c)); s.start(t0); }
 const SOUNDS = {
   hit(c, t, big) { noise(c, t, big ? 0.22 : 0.12, big ? 0.16 : 0.1, 700); tone(c, t, big ? 130 : 160, 55, big ? 0.28 : 0.16, 'triangle', big ? 0.2 : 0.13); },
   ult(c, t) { tone(c, t, 110, 440, 0.7, 'sawtooth', 0.07); tone(c, t + 0.05, 220, 880, 0.65, 'triangle', 0.08); noise(c, t + 0.55, 0.35, 0.14, 300); tone(c, t + 0.6, 90, 40, 0.5, 'sine', 0.22); },
@@ -50,9 +51,11 @@ const SOUNDS = {
   shield(c, t) { tone(c, t, 880, 660, 0.3, 'square', 0.04); tone(c, t, 1320, 990, 0.25, 'sine', 0.05); },
   miss(c, t) { noise(c, t, 0.14, 0.05, 2200); },
   win(c, t) { [392, 494, 587, 784].forEach((f, i) => tone(c, t + i * 0.12, f, f, 0.35, 'triangle', 0.09)); },
+  select(c, t) { tone(c, t, 660, 990, 0.12, 'triangle', 0.06); tone(c, t + 0.05, 990, 1320, 0.1, 'sine', 0.04); },
   lose(c, t) { [392, 330, 262].forEach((f, i) => tone(c, t + i * 0.2, f, f * 0.98, 0.45, 'triangle', 0.08)); }
 };
-function play(kind, big) { if (!SND.on) return; const c = ctx(); if (!c || !SOUNDS[kind]) return; try { SOUNDS[kind](c, c.currentTime + 0.01, !!big); } catch (e) { /* ignorato */ } }
+function play(kind, big) { if (!SND.on || (typeof document !== 'undefined' && document.hidden)) return; const now = Date.now(); SND.t = (SND.t || []).filter((x) => now - x < 450); if (SND.t.length >= 6) return; SND.t.push(now); const c = ctx(); if (!c || !SOUNDS[kind]) return; try { SOUNDS[kind](c, c.currentTime + 0.01, !!big); } catch (e) { /* ignorato */ } }
+function pause(h) { const c = SND.ctx; if (!c) return; try { if (h) c.suspend(); else if (SND.on) c.resume(); } catch (e) { /* ignorato */ } }
 function setSound(on) { SND.on = !!on; if (on) { const c = ctx(); if (c) { try { SOUNDS.shield(c, c.currentTime + 0.01); } catch (e) { /* ignorato */ } } } }
 /* ---------- sequenze (presentazione): ritornano {el, ms} ---------- */
 function portrait(url, cls) { const w = dv('cpt ' + cls); const im = document.createElement('img'); im.alt = ''; if (url) im.src = url; im.addEventListener('error', () => { im.remove(); w.classList.add('noimg'); }); w.append(im); return w; }
@@ -70,5 +73,5 @@ function ult(side, who, move, tag, url, cls, o) {
   play('ult'); return { el: e, ms: o && o.rm ? 800 : 1700 };
 }
 function ko(side, name, o) { const e = dv('cko ' + (side === 0 ? 'mine' : 'foe')); e.append(dv('cflash')); e.append(dv('ckt', 'K.O.'), dv('cks', name)); play('ko'); return { el: e, ms: o && o.rm ? 700 : 1400 }; }
-W.TvaCine = { layers, vs, ult, ko, play, setSound, sound: SND };
+W.TvaCine = { layers, vs, ult, ko, play, setSound, pause, sound: SND };
 })(window);

@@ -1,0 +1,40 @@
+/* Quiz Marvel — FE.3 «Cinematic Edition»: tensione del timer, Prove Supreme/Boss, celebrazione di vittorie e record.
+   SOLO presentazione, additiva: nessuna domanda, regola, timer, punteggio o ricompensa toccati. Solo transform/opacity; reduced-motion = statico.
+   Non interviene sulla Ruota del Multiverso (D11). Usa i token --qv-* già approvati. */
+/* ---- tensione delle modalità a tempo ---- */
+html[data-qv] body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 52%,color-mix(in srgb,var(--qv-bad-b,#a8324a) 55%,transparent) 100%)}
+html[data-qv] body:has(.qv-play .qv-timer.low)::after{animation:f3tension 1s ease-in-out infinite}
+@keyframes f3tension{0%,100%{opacity:.18}50%{opacity:.62}}
+html[data-qv] .qv-timer.low{animation:f3tick 1s ease-in-out infinite;transform-origin:center}
+@keyframes f3tick{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+html[data-qv] body:has(.qv-play .qv-timer.low) #qcard{border-color:var(--qv-bad-b,#a8324a);box-shadow:0 0 0 1px var(--qv-bad-b,#a8324a),0 0 22px color-mix(in srgb,var(--qv-bad-b,#a8324a) 35%,transparent)}
+/* ---- Prova Suprema: palcoscenico del boss ---- */
+.qv-trial-hero{position:relative;overflow:hidden;isolation:isolate}
+.qv-trial-hero::before{content:"";position:absolute;left:-50%;top:-60%;width:200%;height:220%;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 0deg,transparent 0 8deg,color-mix(in srgb,var(--mc,#ffb347) 20%,transparent) 8deg 9deg);-webkit-mask-image:radial-gradient(circle at 50% 38%,#000 0,transparent 60%);mask-image:radial-gradient(circle at 50% 38%,#000 0,transparent 60%);animation:f3spin 40s linear infinite}
+.qv-trial-hero::after{content:"";position:absolute;left:50%;top:34%;width:64%;aspect-ratio:1;margin:-32% 0 0 -32%;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--mc,#ffb347) 34%,transparent),transparent 68%);animation:f3breathe 4s ease-in-out infinite}
+@keyframes f3breathe{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes f3spin{to{transform:rotate(360deg)}}
+.qv-trial-hero .bosshero{animation:f3float 5s ease-in-out infinite}
+@keyframes f3float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.qv-acts li{position:relative;overflow:hidden}
+.qv-medal.on{box-shadow:0 0 18px color-mix(in srgb,var(--qv-gold,#d99a48) 35%,transparent)}
+.qv-medal.on::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-120%);animation:f3sheenq 4.2s ease-in-out infinite}
+.qv-medal{position:relative;overflow:hidden}
+@keyframes f3sheenq{0%,65%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* ---- mappa Campagna: i boss pulsano ---- */
+.node.boss:not(.lock):not(.done){position:relative}
+.node.boss:not(.lock):not(.done)::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #e8742c;opacity:0;pointer-events:none;animation:f3node 2.4s ease-out infinite}
+@keyframes f3node{0%{opacity:.8;transform:scale(.92)}100%{opacity:0;transform:scale(1.35)}}
+/* ---- risultati: vittoria, record, traguardi ---- */
+.qv-res-hero{position:relative;overflow:hidden;isolation:isolate}
+.qv-res-hero[data-f3=win]::before{content:"";position:absolute;left:-50%;top:-70%;width:200%;height:240%;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 0deg,transparent 0 9deg,color-mix(in srgb,var(--qv-gold,#d99a48) 16%,transparent) 9deg 10deg);-webkit-mask-image:radial-gradient(circle at 50% 30%,#000 0,transparent 58%);mask-image:radial-gradient(circle at 50% 30%,#000 0,transparent 58%);animation:f3spin 50s linear infinite}
+.qv-res-hero[data-f3=win] .rhead{text-shadow:0 0 22px color-mix(in srgb,var(--qv-gold,#d99a48) 50%,transparent);animation:f3pop .8s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes f3pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+.qv-res-hero[data-f3=lose]{box-shadow:inset 0 0 40px color-mix(in srgb,var(--qv-bad-b,#a8324a) 20%,transparent)}
+.f3q-burst{position:absolute;left:50%;top:34%;width:0;height:0;pointer-events:none;z-index:3}
+.f3q-burst i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;background:var(--qv-gold,#d99a48);transform:rotate(45deg) translate(0,0);opacity:0;border-radius:2px;animation:f3bst 1.3s cubic-bezier(.1,.8,.3,1) var(--d,0s) forwards}
+.f3q-burst i:nth-child(3n){background:#fff1cf}.f3q-burst i:nth-child(3n+1){background:#e8742c}
+@keyframes f3bst{0%{opacity:1;transform:rotate(45deg) translate(0,0) scale(1)}100%{opacity:0;transform:rotate(calc(45deg + var(--r,0deg))) translate(var(--x),var(--y)) scale(.4)}}
+.f3q-rec{display:inline-flex;align-items:center;gap:6px;margin:4px auto 0;padding:4px 14px;border-radius:999px;font:800 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#1a1208;background:linear-gradient(90deg,#d99a48,#ffe0a0);box-shadow:0 0 18px rgba(217,154,72,.5);animation:f3pop .7s .3s cubic-bezier(.2,1.2,.3,1) both}
+@media(prefers-reduced-motion:reduce){html[data-qv] body::after,html[data-qv] .qv-timer.low,.qv-trial-hero::before,.qv-trial-hero::after,.qv-trial-hero .bosshero,.qv-medal.on::after,.node.boss::after,.qv-res-hero::before,.qv-res-hero .rhead,.f3q-burst i,.f3q-rec{animation:none!important}html[data-qv] body:has(.qv-play .qv-timer.low)::after{opacity:.3}.f3q-burst{display:none}.qv-medal.on::after{display:none}}
+html[data-rm=on] .f3q-burst{display:none}html[data-rm=on] .qv-trial-hero::before,html[data-rm=on] .qv-trial-hero::after,html[data-rm=on] .qv-trial-hero .bosshero,html[data-rm=on] .qv-res-hero::before,html[data-rm=on] .node.boss::after,html[data-rm=on] .qv-medal.on::after,html[data-rm=on] .qv-timer.low{animation:none!important}
