@@ -157,4 +157,39 @@ function realLog(seed, stopAfter) {
   let bad = 0; for (let seed = 1; seed <= 25; seed++) { const o = mk(seed, 2 + (seed % 9)); const s = mem(); if (!S.mpSave(s, o, known) || S.mpLoad(s, known).state !== 'ok') bad++; }
   t('25 partite reali a metà: tutte salvate e riprese', bad === 0, bad);
 }
+
+/* ===== 7) mpClear: mai eliminare un salvataggio illeggibile/non valido se la copia integrale non esiste (audit G1.13b.1, caso residuo) ===== */
+{
+  const bigBad = '{rotto' + pad(220000 - 6);
+  /* A) copia impossibile (quota): mpClear NON rimuove, why = protected, originale byte per byte */
+  const sa = mem({ fail: (k) => /-mp-corrupt/.test(k) }); sa.setItem(S.MPKEY, bigBad);
+  const ra = S.mpClear(sa, known);
+  t('mpClear: copia fallita → ritorna false e NON rimuove', ra === false && sa.getItem(S.MPKEY) === bigBad && S.why() === 'protected', { ra, why: S.why() });
+  /* B) copia ignorata in silenzio (nessun errore ma contenuto non scritto) */
+  const sb = mem({ mute: (k) => /-mp-corrupt/.test(k) }); sb.setItem(S.MPKEY, bigBad);
+  t('mpClear: copia ignorata in silenzio → originale intatto', S.mpClear(sb, known) === false && sb.getItem(S.MPKEY) === bigBad);
+  /* C) copia riuscita: rimozione solo dopo la copia, copia integrale */
+  const sc = mem(); sc.setItem(S.MPKEY, bigBad);
+  t('mpClear: copia riuscita → originale rimosso e copia integrale', S.mpClear(sc, known) === true && !sc.has(S.MPKEY) && sc.getItem(S.MPKEY + '-corrupt') === bigBad);
+  /* D) contenuto strutturalmente valido ma con ID di roster ignoto: non è «valido» → copia prima */
+  const sd = mem({ fail: (k) => /-mp-corrupt/.test(k) });
+  const okMp = JSON.parse(JSON.stringify({ gm: 'libero', stage: 'order', cfg: { scn: 'asgard', lvl: 'agente', n: 3, rid: 'r', cupN: 0, fast: false }, rng: { seed: 1, n: 0 }, sel: T3, foe: F3, log: [], t: 'x' }));
+  const tmp = mem(); const saved = S.mpSave(tmp, okMp, known); const valid = tmp.getItem(S.MPKEY);
+  t('premessa: salvataggio valido costruito', saved && !!valid);
+  sd.setItem(S.MPKEY, valid);
+  t('mpClear: salvataggio VALIDO si rimuove anche senza spazio per copie (scelta/esito)', S.mpClear(sd, known) === true && !sd.has(S.MPKEY));
+  const se = mem({ fail: (k) => /-mp-corrupt/.test(k) }); se.setItem(S.MPKEY, valid);
+  t('mpClear: stesso salvataggio con roster che non lo riconosce → protetto, intatto', S.mpClear(se, (i) => i === 'nessuno') === false && se.getItem(S.MPKEY) === valid);
+  /* E) rimozione che fallisce: ritorna false, non finge */
+  const sf = mem({ noRemove: (k) => k === S.MPKEY }); sf.setItem(S.MPKEY, valid);
+  t('mpClear: removeItem che lancia → false', S.mpClear(sf, known) === false && sf.getItem(S.MPKEY) === valid);
+  /* F) assente: ok; futuro: mai toccato */
+  t('mpClear: nulla da rimuovere → true', S.mpClear(mem(), known) === true);
+  const fut = JSON.stringify({ v: 2, rules: '4.2', rev: '9.0.0', pad: 'p' }); const sg = mem(); sg.setItem(S.MPKEY, fut);
+  t('mpClear: versione futura → false e intatto', S.mpClear(sg, known) === false && sg.getItem(S.MPKEY) === fut && S.why() === 'future');
+  /* G) percorso recordResult: esito registrato con un mp illeggibile e senza spazio per la copia → statistiche registrate, mp NON eliminato */
+  const sh = mem({ fail: (k) => /-mp-corrupt/.test(k) }); const Lh = S.load(sh); sh.setItem(S.MPKEY, bigBad);
+  const rr = S.recordOnce(sh, Lh.data, Lh.state, 'rz', rec(1)); const cl = S.mpClear(sh, known);
+  t('esito registrato ma salvataggio illeggibile senza copia: statistiche 1, originale intatto', rr.applied && JSON.parse(sh.getItem(S.KEY)).stats.played === 1 && cl === false && sh.getItem(S.MPKEY) === bigBad);
+}
 console.log(`OK ${ok} FAIL ${ko}`); process.exit(ko ? 1 : 0);

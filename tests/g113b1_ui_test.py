@@ -111,5 +111,18 @@ with sync_playwright() as p:
     t('corrotto senza copia possibile: avviso «protetto» e originale intatto', 'non è stato possibile conservarne una copia' in pg.locator('.scr').inner_text() and ls(pg, K) == big)
     pg.locator('.gm[data-gm=libero]').click(); pick_team(pg); pg.locator('#go').click(); pg.wait_for_selector('.dock .mv'); finish(pg)
     t('corrotto senza copia: a fine partita l\'originale NON è stato sovrascritto e l\'esito è dichiarato non registrato', ls(pg, K) == big and 'non è stato possibile registrare' in pg.locator('.fin').inner_text().lower()); c.close()
+    # ---- mpClear (audit residuo): salvataggio di partita illeggibile + copia impossibile → l'esito si registra, l'originale NON viene eliminato ----
+    badmp = '{partita-rotta' + 'x' * 219986
+    pg, errs, c = page(b); pg.locator('.gm[data-gm=libero]').click(); pick_team(pg); pg.locator('#go').click(); pg.wait_for_selector('.dock .mv')
+    pg.evaluate("(v)=>{localStorage.setItem('%s',v);const _s=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v2){if(/-corrupt/.test(k))throw new Error('quota');return _s.call(this,k,v2)}}" % MP, badmp)
+    t('mpClear: premessa — salvataggio illeggibile in archivio, copie impossibili', ls(pg, MP) == badmp)
+    t('mpClear: la partita finisce', finish(pg))
+    a = lsj(pg, K)
+    t('mpClear: esito registrato UNA volta (statistiche e RID nello stesso archivio)', a and a['stats']['played'] == 1 and len(a['done']) == 1, a and a.get('stats'))
+    t('mpClear: il salvataggio illeggibile NON è stato eliminato (byte per byte) e nessuna copia parziale', ls(pg, MP) == badmp and ls(pg, MP + '-corrupt') is None)
+    pg.evaluate("()=>{Storage.prototype.setItem=Storage.prototype.setItem}")
+    c.close()
+    pg, errs, c = page(b, init="localStorage.setItem('%s',%s);const _s=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(/-corrupt/.test(k))throw new Error('quota');return _s.call(this,k,v)}" % (MP, json.dumps(badmp)))
+    t('mpClear: al ricaricamento avviso «non è stato possibile conservarne una copia» e originale intatto', 'non è stato possibile conservarne una copia' in pg.locator('.scr').inner_text() and ls(pg, MP) == badmp and pg.locator('#resume').count() == 0); c.close()
     b.close()
 print('OK %d FAIL %d' % (sum(res), len(res) - sum(res))); sys.exit(0 if all(res) else 1)

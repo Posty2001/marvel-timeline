@@ -4,7 +4,7 @@
  * Puro (nessun DOM), testabile in Node. Mai perdere dati: archivio corrotto → copia in `…-corrupt` e archivio nuovo; versione futura → sola lettura, mai toccata. */
 (function (root) {
 'use strict';
-const KEY = 'tva-draft-tattico-v42', V = 1, RULES = '4.2', REV = '4.2.0-g113b1', SC = ['asgard', 'wakanda', 'quantum', 'battleworld'], LV = ['recluta', 'agente', 'stratega'], KINDS = ['match', 'draft', 'cup'], GM = ['libero', 'draft', 'coppa'];
+const KEY = 'tva-draft-tattico-v42', V = 1, RULES = '4.2', REV = '4.2.0-g113b2', SC = ['asgard', 'wakanda', 'quantum', 'battleworld'], LV = ['recluta', 'agente', 'stratega'], KINDS = ['match', 'draft', 'cup'], GM = ['libero', 'draft', 'coppa'];
 const HMAX = 50, DMAX = 40, ID = /^[a-z0-9][a-z0-9-]{0,47}$/, STNAMES = ['stordito', 'esposto', 'rallentato', 'sigillato', 'furia', 'ardente', 'indebolito'];
 const isInt = (n, a, b) => Number.isInteger(n) && n >= a && n <= (b == null ? 1e9 : b);
 const fin = (x) => typeof x === 'number' && Number.isFinite(x);
@@ -164,7 +164,17 @@ function mpSave(st, o, known) {
   if (!validMp(o, known)) { mpWhy = 'invalid'; return false; }
   try { const j = JSON.stringify(o); if (j.length > 400000) { mpWhy = 'size'; return false; } st.setItem(MPKEY, j); if (st.getItem(MPKEY) !== j) { mpWhy = 'quota'; return false; } return true; } catch (e) { mpWhy = 'quota'; return false; }
 }
-function mpClear(st) { if (existingFuture(st)) { mpWhy = 'future'; return false; } try { st.removeItem(MPKEY); return true; } catch (e) { return false; } }
+/* rimozione del salvataggio di partita: un contenuto valido si rimuove (scelta dell'utente o esito registrato); un contenuto illeggibile/non valido/di roster ignoto
+   si rimuove SOLO dopo una copia integrale verificata. Se la copia non riesce l'originale resta intatto e `why()` = 'protected'. */
+function mpClear(st, known) {
+  mpWhy = null; if (existingFuture(st)) { mpWhy = 'future'; return false; }
+  try {
+    const raw = st.getItem(MPKEY); if (raw == null) return true;
+    let o = null; try { o = JSON.parse(raw); } catch (e) { o = null; }
+    if (!(o && validMp(o, known)) && !preserve(st, MPKEY + '-corrupt', raw)) { mpWhy = 'protected'; return false; }
+    st.removeItem(MPKEY); return st.getItem(MPKEY) == null;
+  } catch (e) { mpWhy = 'protected'; return false; }
+}
 /* eliminazione ESPLICITA di un salvataggio di versione futura (scelta dell'utente): conserva prima una copia */
 function mpForceClear(st) { try { const r = st.getItem(MPKEY); if (r != null && !preserve(st, MPKEY + '-future-bak', r)) return false; st.removeItem(MPKEY); return true; } catch (e) { return false; } }
 /* registro degli esiti già registrati (anti-doppia registrazione): ultimi 40 identificativi, DENTRO l'archivio stesso (`done`), così esito, RID e avanzamento della Coppa

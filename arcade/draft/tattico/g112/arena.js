@@ -380,6 +380,8 @@ const GMN = { libero: 'Scontro libero', draft: 'Draft tattico', coppa: 'Coppa Ba
 const counted = (seed) => { const r = C.mkRng(seed, 0); const f = () => { f.n++; return r(); }; f.n = 0; return f; };
 const resumedRng = (seed, n) => { const f = counted(seed); for (let i = 0; i < n; i++) f(); return f; };
 const newSeed = () => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] & 0x7fffffff; } catch (e) { return (Date.now() ^ (Math.random() * 0x7fffffff)) & 0x7fffffff; } };
+/* pulizia del salvataggio di partita: mai a vuoto se l'originale non si è potuto conservare (stato `protected`) */
+function clearMp() { const ok = S42.mpClear(LS, known); MP = ok ? { mp: null, state: 'none' } : S42.mpLoad(LS, known); if (!ok && S42.why() === 'protected') MP = { mp: MP.mp || null, state: MP.state === 'ok' ? 'ok' : 'protected' }; return ok; }
 function loadDB() { if (!FULL || !LS) { DB.state = 'nostorage'; return; } DB = S42.load(LS, known); MP = S42.mpLoad(LS, known); }
 function notice(t) { S.note = t; const n = document.getElementById('note42'); if (n) n.textContent = t; say(t); }
 /* salva la partita in corso (dopo ogni round risolto e a ogni cambio di fase): la ripresa riparte da qui */
@@ -508,9 +510,10 @@ function menuExtras(sc) {
   if (DB.state === 'nostorage') sc.append($('p', 'str warn', 'Il salvataggio locale non è disponibile: puoi giocare, ma niente verrà ricordato.'));
   if (DB.fixes && DB.fixes.length) sc.append($('p', 'str', 'Alcuni dati (Coppa o ultima squadra) facevano riferimento a combattenti non più presenti e sono stati messi da parte; statistiche e storico sono intatti.'));
   if (MP.state === 'ok') { const mp = MP.mp, box = $('section', 'grp resume'); box.append($('h3', null, 'Partita in corso')); box.append($('p', null, GMN[mp.gm] + ' · ' + SCNN(mp.cfg.scn) + (mp.stage === 'duel' ? ' · duello ' + (mp.M.n || 1) : mp.stage === 'recruit' ? ' · scelta dei combattenti' : ' · ordine di ingresso') + (mp.cfg.cupN || mp.gm === 'coppa' ? ' · incontro ' + (mp.cfg.cupN + 1) + ' di 3' : '')));
-    const row = $('div', 'cta'); const r = $('button', 'btn pri', 'Riprendi'); r.type = 'button'; r.id = 'resume'; r.addEventListener('click', () => resumeMp(mp)); const d = $('button', 'btn sec', 'Scarta'); d.type = 'button'; d.addEventListener('click', () => confirmSheet('Scartare la partita?', 'La partita in corso andrà persa; le statistiche restano com’erano.', 'Scarta la partita', () => { S42.mpClear(LS); MP = { mp: null, state: 'none' }; renderMenu(); })); row.append(r, d); box.append(row); sc.prepend(box); }
+    const row = $('div', 'cta'); const r = $('button', 'btn pri', 'Riprendi'); r.type = 'button'; r.id = 'resume'; r.addEventListener('click', () => resumeMp(mp)); const d = $('button', 'btn sec', 'Scarta'); d.type = 'button'; d.addEventListener('click', () => confirmSheet('Scartare la partita?', 'La partita in corso andrà persa; le statistiche restano com’erano.', 'Scarta la partita', () => { if (!clearMp()) notice('Impossibile scartare la partita: non è stato possibile conservarne una copia, resta com’è.'); renderMenu(); })); row.append(r, d); box.append(row); sc.prepend(box); }
   if (MP.state === 'future') { const box = $('section', 'grp resume'); box.append($('p', 'str warn', 'Esiste una partita salvata da una versione più recente: non viene toccata né letta.')); const d = $('button', 'btn sec', 'Eliminala (conservo una copia)'); d.type = 'button'; d.addEventListener('click', () => confirmSheet('Eliminare il salvataggio?', 'Verrà conservata una copia di sicurezza.', 'Elimina', () => { S42.mpForceClear(LS); MP = { mp: null, state: 'none' }; renderMenu(); })); box.append(d); sc.prepend(box); }
-  if (MP.state === 'corrupt') sc.prepend($('p', 'str warn', 'Un salvataggio di partita non era valido: è stato messo da parte (copia conservata) e non viene ripreso.'));
+  if (MP.state === 'protected' || (MP.state === 'corrupt' && MP.kept === false)) sc.prepend($('p', 'str warn', 'Un salvataggio di partita non è leggibile e non è stato possibile conservarne una copia (spazio esaurito?): resta com’è, intatto, e non viene né ripreso né eliminato.'));
+  else if (MP.state === 'corrupt') sc.prepend($('p', 'str warn', 'Un salvataggio di partita non era valido: è stato messo da parte (copia conservata) e non viene ripreso.'));
 }
 function renderMenuFull() {
   S.screen = 'menu'; const a = clear(app()); a.append(topbar('Secret Wars Draft · Scontro tattico 4.2')); const sc = $('div', 'scr'); a.append(sc);
@@ -531,7 +534,7 @@ function renderMenuFull() {
 /* una partita salvata in corso non viene mai sostituita in silenzio: serve una conferma esplicita, che poi la elimina davvero */
 function otherGameGuard(gm, fn) {
   if (MP.state !== 'ok' || gm === 'sim') return fn();
-  confirmSheet('Esiste una partita in corso', 'Iniziarne una nuova la sostituisce. Puoi invece riprendere quella in corso dal riquadro in alto.', 'Inizia la nuova', () => { if (!S42.mpClear(LS)) { notice('Impossibile eliminare la partita in corso: non è stata sostituita.'); return; } MP = { mp: null, state: 'none' }; fn(); });
+  confirmSheet('Esiste una partita in corso', 'Iniziarne una nuova la sostituisce. Puoi invece riprendere quella in corso dal riquadro in alto.', 'Inizia la nuova', () => { if (!clearMp()) { notice('Impossibile eliminare la partita in corso: non è stata sostituita.'); return; } fn(); });
 }
 function onMode(gm) {
   if (gm === 'coppa') {
@@ -540,7 +543,7 @@ function onMode(gm) {
     const mine = MP.state === 'ok' && MP.mp.gm === 'coppa' && MP.mp.cfg.cupN === c.n && MP.mp.sel.join() === c.team.join() ? MP.mp : null;
     return sheet((sh, close) => { sh.append($('h3', null, 'Coppa in corso'), $('p', null, 'Incontro ' + (c.n + 1) + ' di 3 · ' + SCNN(S42.cupScn(c)) + ' · ' + c.team.map(fnm).join(', ') + '.'));
       const go = $('button', 'btn pri', mine ? 'Riprendi l’incontro' : 'Continua la Coppa'); go.type = 'button'; go.addEventListener('click', () => { close(); if (mine) return resumeMp(mine); otherGameGuard('coppa', () => startCup(true)); });
-      const nw = $('button', 'btn sec', 'Nuova Coppa (abbandona questa)'); nw.type = 'button'; nw.addEventListener('click', () => { close(); confirmSheet('Abbandonare la Coppa?', 'La Coppa in corso verrà chiusa senza esito: non conta come sconfitta.', 'Abbandona e ricomincia', () => { const o = JSON.parse(JSON.stringify(DB.data)); o.cup = null; if (!S42.save(LS, o, DB.state)) { notice('Impossibile chiudere la Coppa: archivio non disponibile o protetto.'); return; } DB.data = o; if (MP.state === 'ok' && MP.mp.gm === 'coppa') { if (S42.mpClear(LS)) MP = { mp: null, state: 'none' }; } otherGameGuard('coppa', () => beginMode('coppa')); }); });
+      const nw = $('button', 'btn sec', 'Nuova Coppa (abbandona questa)'); nw.type = 'button'; nw.addEventListener('click', () => { close(); confirmSheet('Abbandonare la Coppa?', 'La Coppa in corso verrà chiusa senza esito: non conta come sconfitta.', 'Abbandona e ricomincia', () => { const o = JSON.parse(JSON.stringify(DB.data)); o.cup = null; if (!S42.save(LS, o, DB.state)) { notice('Impossibile chiudere la Coppa: archivio non disponibile o protetto.'); return; } DB.data = o; if (MP.state === 'ok' && MP.mp.gm === 'coppa') clearMp(); otherGameGuard('coppa', () => beginMode('coppa')); }); });
       go.style.cssText = nw.style.cssText = 'margin-top:12px;width:100%'; sh.append(go, nw); closeBtn(sh, close); });
   }
   otherGameGuard(gm, () => beginMode(gm));
@@ -551,8 +554,8 @@ function recordResult() {
   const M = S.M, w = M.winner === 0 ? 1 : M.winner === 1 ? -1 : 0;
   const r = { w, scn: M.scn, lvl: S.lvl, team: M.teams[0].ids.slice(), cpu: M.teams[1].ids.slice(), duels: M.n, ko: M.teams[0].fs.reduce((x, f) => x + f.stat.kos, 0), kind: S.gm === 'coppa' ? 'cup' : S.gm === 'draft' ? 'draft' : 'match', t: S42.day() };
   const res = S42.recordOnce(LS, DB.data, DB.state, S.rid, r);
-  if (res.applied) { DB.data = res.o; if (DB.state === 'new' || DB.state === 'corrupt') DB.state = 'ok'; S.cupRes = res.cup; S42.mpClear(LS); MP = { mp: null, state: 'none' }; }
-  else if (res.why === 'doppia') { DB.data = res.o; S42.mpClear(LS); MP = { mp: null, state: 'none' }; const c = cupOf(); S.cupRes = c ? { done: false, champion: false } : null; }
+  if (res.applied) { DB.data = res.o; if (DB.state === 'new' || DB.state === 'corrupt') DB.state = 'ok'; S.cupRes = res.cup; clearMp(); }
+  else if (res.why === 'doppia') { DB.data = res.o; clearMp(); const c = cupOf(); S.cupRes = c ? { done: false, champion: false } : null; }
   else S.saveFail = true;
 }
 
