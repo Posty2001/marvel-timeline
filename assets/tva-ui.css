@@ -119,3 +119,8 @@
 
 @media (prefers-reduced-motion: reduce) { .ds-scope *, .ds-scope *::before, .ds-scope *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; } }
 @media (forced-colors: active) { .ds-btn, .ds-card, .ds-chip, .ds-input, .ds-modal { border: 1px solid CanvasText; } }
+
+/* FE.1 — coerenza globale (solo presentazione): bersagli di tocco e leggibilità senza alterare palette/tipografia/struttura */
+.toc-list a, .toc-list .toc-archive-link { min-height: 40px; align-items: center; padding-block: .2rem; }
+.toc-list li { margin-bottom: .1rem; }
+@media (hover: none) and (pointer: coarse) { .toc-list a, .toc-list .toc-archive-link { min-height: 44px; } }

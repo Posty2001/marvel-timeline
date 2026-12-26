@@ -23,6 +23,10 @@
     "miss-minutes/gateway/**",
     "arcade/escape/**",
     "arcade/time-crisis/**",
+    "arcade/who-am-i/**",
+    "arcade/assets/who_am_i_identikit/**",
+    "arcade/assets/who_am_i_reveal_cards/**",
+    "arcade/assets/who_am_i_hub.webp",
     "arcade/assets/escape_scenes/**"
   ],
   "esclusioni_file": [],

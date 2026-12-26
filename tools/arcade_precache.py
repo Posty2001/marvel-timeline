@@ -5,8 +5,8 @@ Uso: python3 tools/arcade_precache.py --scrivi | --verifica"""
 import os, sys, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, 'arcade', 'assets')
-DIRS = ['who_am_i_identikit', 'who_am_i_reveal_cards', 'draft_identity_cards']   # D-ARC-1: escape_scenes non più precaricate (gioco sospeso)
-SINGLE = ['who_am_i_hub.webp', 'arcade_hub.webp']   # arcade_hub.webp: banner di Secret Wars Draft (tablet/desktop, E2)
+DIRS = ['draft_identity_cards']   # FE.1: Who Am I? archiviato (fuori distribuzione)   # D-ARC-1: escape_scenes non più precaricate (gioco sospeso)
+SINGLE = ['arcade_hub.webp']   # arcade_hub.webp: banner di Secret Wars Draft (tablet/desktop, E2)
 EXT = ('.webp', '.svg', '.png', '.jpg', '.jpeg')
 
 

@@ -318,7 +318,7 @@ try:
     def cbrev(t):
         t = _re.sub(r'<script id="rs-early">.*?</script>', '<script id="rs-early">try{var __v=localStorage.getItem("marvel-skin-v2-dark");if(__v!=="0")document.documentElement.classList.add("marvel-dark-mode");}catch(e){document.documentElement.classList.add("marvel-dark-mode");}</script>', t, count=1, flags=_re.S)
         for ln in ('<link rel="stylesheet" href="assets/home-b.css">\n', '<link rel="stylesheet" href="assets/rankings-b.css">\n', '<script src="assets/home-b.js" defer></script>\n'): t = t.replace(ln, '')
-        t = t.replace('Quiz e 2 giochi', 'Quiz e 4 giochi')
+        t = t.replace('Quiz e 2 giochi', 'Quiz e 4 giochi').replace('Quiz e Draft', 'Quiz e 4 giochi')   # FE.1: Who Am I? archiviato → etichetta «Quiz e Draft» (unica modifica ammessa)
         t = _re.sub(r'^.*id="dsThemeSeg".*\n', '', t, count=1, flags=_re.M)
         t = _re.sub(r'<script id="ds-theme-ui">.*?</script>\n?', '', t, count=1, flags=_re.S)
         t = _re.sub(r"  /\* B3: onboarding unico\..*?    return false;\n  \}\n", '', t, count=1, flags=_re.S)

@@ -125,3 +125,24 @@ html:not(#rs):has(#journeyStarted:not(:checked)) #mmFab:not([style*="top"]) { bo
 html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); }
 html:not(#rs):not(#rs2) body #homeHub .m34-mis, html:not(#rs):not(#rs2) body #homeHub .m34-stats { align-self: start; }
 @media (min-width: 1024px) and (min-height: 600px) { html:not(#rs):not(#rs2) body #homeHub .home-hub-nav { grid-template-columns: repeat(4, 1fr); } }
+
+/* FE.1 — rifinitura globale della Home (solo presentazione: nessuna nuova sezione, markup/id/JS invariati) */
+/* «Nessun voto»/valori lunghi nelle tre statistiche: una riga, corpo adattivo; mai a capo né sotto la linguetta */
+html:not(#rs):not(#rs2) body #homeHub .m34-stat b { white-space: nowrap; overflow-wrap: normal; font-size: clamp(.8rem, 4.4vw, 1.05rem); }
+@media (min-width: 640px) { html:not(#rs):not(#rs2) body #homeHub .m34-stat b { font-size: 1.05rem; } }
+/* contatore della missione: contrasto leggibile anche nel tema chiaro (prima colore fisso chiaro su fondo chiaro) */
+html:not(#rs):not(#rs2) body #homeHub .m34-mfrac { color: var(--tva-text-dim); }
+/* titolo del prossimo titolo: nessuna riga orfana («Spider-/Man») */
+html:not(#rs):not(#rs2) body #homeHub .m34-ntitle { text-wrap: balance; hyphens: manual; }
+/* intestazione agente: respira sotto il menu (iPhone/iPad), nessun contatto con il pulsante fisso */
+@media (max-width: 1023px) { html:not(#rs):not(#rs2) body #homeHub .hb-agent { margin-top: .75rem; } }
+/* gli accessi prioritari restano il primo gesto: area di tocco generosa e feedback coerente */
+html:not(#rs):not(#rs2) body #homeHub .hh-play { min-height: 4.4rem; }
+html:not(#rs):not(#rs2) body #homeHub .hh-play:focus-visible { outline: 2px solid var(--tva-gold); outline-offset: 2px; }
+/* iPhone: hero e missione più compatti, così le tre statistiche restano sopra la linguetta Miss Minutes senza scorrere */
+@media (max-width: 639px) and (min-height: 760px) {
+  html:not(#rs):not(#rs2) body #homeHub .home-hub-inner { gap: .6rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-next { min-height: 12.5rem; padding: 1rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-mis { padding: .8rem 1rem; gap: .45rem; }
+  html:not(#rs):not(#rs2) body #homeHub .m34-stat { min-height: 3.4rem; }
+}

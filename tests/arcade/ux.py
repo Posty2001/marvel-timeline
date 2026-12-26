@@ -15,7 +15,7 @@ with sync_playwright() as p:
         ctx, pg = pg_(w, h, 'arcade/'); pg.wait_for_selector('a.ab-g')
         b = ev(pg, "[...document.querySelectorAll('a.ab-g')].map(a=>Math.round(a.getBoundingClientRect().bottom))"); hh = ev(pg, 'innerHeight')
         lim = hh if h >= 800 else hh + 120
-        rec(('U1 hub %dx%d: 3 giochi (D-ARC-1) in colonna, tutti visibili senza scroll, nessun overflow' % (w, h)) if h >= 800 else ('U1 hub %dx%d: 3 giochi in colonna (≤ mezza schermata di scroll)' % (w, h)), len(b) == 3 and b[-1] <= lim and ev(pg, 'document.documentElement.scrollWidth<=innerWidth'), b)
+        rec(('U1 hub %dx%d: 2 giochi attivi (FE.1) in colonna, tutti visibili senza scroll, nessun overflow' % (w, h)) if h >= 800 else ('U1 hub %dx%d: 2 giochi in colonna (≤ mezza schermata di scroll)' % (w, h)), len(b) == 2 and b[-1] <= lim and ev(pg, 'document.documentElement.scrollWidth<=innerWidth'), b)
         d = ev(pg, "[...document.querySelectorAll('.sec2')].map(e=>[e.tagName,e.open,e.querySelector('summary').textContent.trim()])")
         rec('U1b hub: progressi e backup in sezioni secondarie chiuse, funzioni presenti', d == [['DETAILS', False, 'I miei progressi'], ['DETAILS', False, 'Backup locale']] and ev(pg, "!!document.getElementById('backup-export')&&!!document.getElementById('backup-import')&&!!document.getElementById('refresh-progress')"), d)
         ctx.close()

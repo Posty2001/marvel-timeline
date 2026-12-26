@@ -13,7 +13,8 @@ def ck(n, c, d=''):
 shots = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else None
 if shots: os.makedirs(shots, exist_ok=True)
 sw = open('sw.js', encoding='utf8').read(); al = json.load(open('tools/release_allowlist.json', encoding='utf8'))
-ck('SW: pagine Arcade = hub, Who Am I?, Draft (+ Scontro tattico, parte del Draft dalla G1.7)', "ARCADE_PAGES = ['./arcade/', './arcade/who-am-i/', './arcade/draft/', './arcade/draft/tattico/']" in sw)
+ck('SW: pagine Arcade = hub, Draft (+ Scontro tattico); Who Am I? archiviato (FE.1)', "ARCADE_PAGES = ['./arcade/', './arcade/draft/', './arcade/draft/tattico/']" in sw and 'who-am-i' not in sw.split('ARCADE_FILES')[1].split('Miss Minutes (')[0])
+ck('FE.1 Who Am I?: escluso dal pacchetto, sorgenti e dati storici conservati', all(x in al['exclude'] for x in ('arcade/who-am-i/**',)) and os.path.exists('arcade/who-am-i/index.html') and os.path.exists('arcade/who-am-i/wai/store.js') and 'tva-who-daily-v1-' in open('arcade/who-am-i/wai/store.js', encoding='utf8').read())
 ck('pacchetto: escape e time-crisis esclusi dall\'allowlist', all(x in al['exclude'] for x in ('arcade/escape/**', 'arcade/time-crisis/**', 'arcade/assets/escape_scenes/**')))
 ck('sorgenti dei due giochi conservati nel repository', os.path.exists('arcade/escape/index.html') and os.path.exists('arcade/time-crisis/index.html'))
 ck('precache immagini senza scene di Escape', not any('escape_scenes' in f for f in json.load(open('arcade/assets/precache.json'))['files']))
@@ -32,7 +33,7 @@ with sync_playwright() as pw:
               ids:['p-who','p-time','p-escape','refresh-progress','backup-export','backup-import'].every(i=>!!document.getElementById(i)),
               bg:getComputedStyle(document.body).backgroundColor})""")
             if (tema, nm) == ('dark', 'iphone'):
-                ck('3 giochi nell\'hub', len(r['hrefs']) == 3, r['hrefs'])
+                ck('2 giochi attivi nell\'hub (FE.1: Who Am I? archiviato): Quiz e Draft', len(r['hrefs']) == 2 and not any('who-am-i' in h for h in r['hrefs']), r['hrefs'])
                 ck('nessun link a Time Crisis/Escape', not any('time-crisis' in x or 'escape' in x for x in r['all']), r['all'])
                 ck('pannelli progressi/backup con ID storici (salvataggi preservati)', r['ids'])
             ck(f'{tema}/{nm}: tema applicato', r['th'] == tema, r['th'])

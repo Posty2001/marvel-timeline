@@ -24,9 +24,6 @@ html:not(#rs) body .ab-games { display: grid !important; grid-template-columns: 
 .ab-quiz { --ab-acc: #e0b66a; --ab-line: color-mix(in srgb, #e0b66a 40%, #2a1214); --ab-bg: linear-gradient(150deg, #3a1319, #130b0e 70%); }
 .ab-quiz .ab-art svg { position: absolute; right: -4.5rem; top: -3.2rem; width: 17rem; height: 17rem; animation: ab-spin 90s linear infinite; }
 /* 2 Who Am I?: mistero — fascicolo e silhouette (immagine già approvata) */
-.ab-who { --ab-acc: #ddbb82; --ab-line: color-mix(in srgb, #ddbb82 34%, #101114); --ab-bg: #101114; }
-.ab-who .ab-art { background: url("assets/who_am_i_hub.webp") center 22% / cover no-repeat; }
-.ab-who .ab-stamp { position: absolute; top: .9rem; right: .9rem; padding: .25rem .6rem; border: 1.5px solid #ddbb82; border-radius: 4px; transform: rotate(6deg); font: 700 .62rem/1 var(--tva-font-mono, monospace); letter-spacing: .2em; color: #ddbb82; background: rgba(10,8,4,.55); }
 /* 3 Draft: strategia — ventaglio di carte (ritratti già approvati) */
 .ab-draft { --ab-acc: #c9a15f; --ab-line: color-mix(in srgb, #a8324a 55%, #101114); --ab-bg: linear-gradient(160deg, #3a1a22, #101114 72%); }
 .ab-draft .ab-art .c { position: absolute; width: 6.3rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 10px 24px rgba(0,0,0,.55); top: .7rem; }
@@ -37,14 +34,14 @@ html:not(#rs) body .ab-games { display: grid !important; grid-template-columns: 
 @media (prefers-reduced-motion: reduce) { .ab-quiz .ab-art svg { animation: none; } .ab-g { transition: none; } }
 @media (min-width: 640px) {
   html:not(#rs) body .ab-games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ab-quiz { grid-column: 1 / -1; min-height: 14rem; }
+  .ab-quiz, .ab-draft { grid-column: 1 / -1; min-height: 14rem; }
   .ab-quiz .ab-art svg { width: 24rem; height: 24rem; right: -3rem; top: -5rem; }
   .ab-draft .ab-art .c { width: 8rem; }
   .ab-draft .ab-art .c1 { right: 10rem; } .ab-draft .ab-art .c2 { right: 5.2rem; } .ab-draft .ab-art .c3 { right: .5rem; }
 }
 @media (min-width: 1024px) {
-  html:not(#rs) body .ab-games { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
-  .ab-quiz { grid-column: auto; }
+  html:not(#rs) body .ab-games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  .ab-quiz, .ab-draft { grid-column: auto; }
   .ab-g { min-height: 22rem; padding: 1.4rem; }
   .ab-quiz .ab-art svg { width: 21rem; height: 21rem; right: -5rem; top: -2rem; }
   .ab-draft .ab-art .c { width: 7rem; }
@@ -58,12 +55,18 @@ html:not(#rs) body .progress-explain, html:not(#rs) body .progress-notice, html:
 html:not(#rs) body .progress-head button, html:not(#rs) body .backup-actions button, html:not(#rs) body .backup-import { background: var(--tva-surface-3); border-color: var(--tva-gold-deep); color: var(--tva-text); }
 html:not(#rs) body .ab-hist { font-size: .68rem; color: var(--tva-text-dim); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--tva-focus); outline-offset: 3px; }
-.ab-who::after, .ab-draft::after { background: linear-gradient(180deg, transparent 14%, rgba(8,6,6,.72) 52%, rgba(8,6,6,.94) 100%); }
 
 /* E4 — hub uniformato alla palette TVA: via gli accenti blu/viola/ciano dell'interfaccia (illustrazioni e Ruota invariate) */
 html:not(#rs) body #tva-resume > div:first-child { color: var(--tva-gold) !important; }
 html:not(#rs) body #tva-resume { border-color: var(--tva-line) !important; }
 html:not(#rs) body header .brand, html:not(#rs) body header .status { background: transparent; }
-html:not(#rs) body .ab-quiz .ab-go, html:not(#rs) body .ab-who .ab-go, html:not(#rs) body .ab-draft .ab-go { color: #101114; }
+html:not(#rs) body .ab-quiz .ab-go, html:not(#rs) body .ab-draft .ab-go { color: #101114; }
 /* E4 — schermi molto corti (es. 320×568): la descrizione cede il posto, restano tag, titolo e pulsante (area di tocco ≥ 44 px) */
 @media (max-height: 640px) { .ab-g { min-height: 9.5rem; } .ab-desc { display: none; } }
+
+/* FE.1: Who Am I? archiviato (nessun accesso pubblico; sorgenti, salvataggi e ricompense conservati). Regole .ab-who lasciate per i sorgenti. */
+/* FE.1: su iPhone le carte del Draft non coprono più etichetta e titolo (restano come sfondo attenuato) */
+@media (max-width: 639px) {
+  .ab-draft .ab-art .c { width: 5.2rem; opacity: .5; }
+  .ab-draft .ab-art .c1 { right: 6.4rem; } .ab-draft .ab-art .c2 { right: 3.4rem; } .ab-draft .ab-art .c3 { right: .4rem; }
+}
