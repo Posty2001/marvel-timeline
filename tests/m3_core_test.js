@@ -9,7 +9,7 @@ t('catalogo: soglie approvate (12 sigilli, 11 mandati, 4 leggendari)', () => {
   const th = s => V.SPEC.find(x => x.id === s).sig.map(l => l.map(r => r.c + r.n).join(','));
   assert.deepStrictEqual(th('cronista'), ['tit3,sag2,nota1', 'tit14,sag5,nota4,voto4', 'tit30,sag8,nota8,voto8,ep8']);
   assert.deepStrictEqual(th('cartografo'), ['dos6,uni2,rel2', 'dos30,uni7,rel10,gest1', 'dos70,uni13,rel25,gest3']);
-  assert.deepStrictEqual(th('analista'), ['quiz1,mon1', 'quiz5,mon3', 'quiz12,mon5']); assert.deepStrictEqual(th('agente'), ['arc1,gio1', 'arc3,gio2', 'arc5,gio3']);
+  assert.deepStrictEqual(th('analista'), ['quiz1,mon1', 'quiz5,mon3', 'quiz12,mon5']); assert.deepStrictEqual(th('agente'), ['arc1,gio1', 'arc3,gio2', 'arc5,gio2']);
   assert.strictEqual(V.SPEC.length, 4); assert.strictEqual(V.MAND.length, 11); assert.strictEqual(V.LEG.length, 4); assert.strictEqual(V.VOLUME.length, 10);
   assert.deepStrictEqual(V.MAND.map(m => m.st.join('/')), ['6/16/32', '3/6/12', '4/9/16', '4/9/18', '10/40/90', '5/15/32', '3/8/14', '3/8/16', '2/3/4', '2/4/8', '5/14/30']);
   assert.deepStrictEqual(V.SPEC.map(s => s.xp.join('/')), ['0/25/50', '0/25/50', '0/0/0', '0/0/0']);
@@ -123,5 +123,22 @@ t('B4 Agente sul Campo: Quiz incluso come gioco diverso, giochi storici preserva
   assert.strictEqual(c.gio, 3, 'Quiz + Who Am I? + Draft = 3 giochi diversi');
   const c0 = V.conta(M, { cons: { 'eva:time-crisis:x': 1, 'eva:escape:y': 1 }, ric: {} }, {});
   assert.strictEqual(c0.gio, 2, 'i giochi storici già registrati restano contati');
+});
+t('FE.2 sigillo 3 Agente: 5 completamenti e 2 giochi diversi — utenti nuovi ed esistenti, ricompense storiche preservate', () => {
+  const sig = (st, n) => M.has(st, 'evo-sig-agente-' + n);
+  const dr = n => Array.from({ length: n }, (_, i) => ({ g: 'draft', id: 's' + (i + 1) }));
+  const nu = mkst(); nu.cons['evq:1'] = 1; for (let i = 1; i <= 5; i++) nu.cons['eva:draft:s' + i] = 1;
+  const c = V.conta(M, nu, {}); assert.strictEqual(c.gio, 2); assert.strictEqual(c.arc, 5);
+  V.tick(M, nu, ctx({ quiz: [1], arcade: dr(5) }), [], T0);
+  assert.ok(sig(nu, 1) && sig(nu, 2) && sig(nu, 3), 'utente nuovo: Quiz + Draft con 5 completamenti = sigillo 3'); assert.strictEqual(M.totalXp(nu), 0);
+  const a = mkst(); a.cons['evq:1'] = 1; for (let i = 1; i <= 4; i++) a.cons['eva:draft:s' + i] = 1; V.tick(M, a, ctx({ quiz: [1], arcade: dr(4) }), [], T0); assert.ok(!sig(a, 3) && sig(a, 2), '4 completamenti non bastano');
+  const b = mkst(); for (let i = 1; i <= 5; i++) b.cons['eva:draft:s' + i] = 1; V.tick(M, b, ctx({ arcade: dr(5) }), [], T0); assert.ok(!sig(b, 3), '5 completamenti con un solo gioco: nessun sigillo 3');
+  const ex = mkst(); ex.cons['evq:1'] = 1; ['who', 'draft', 'time-crisis'].forEach(g => { for (let i = 1; i <= 2; i++) ex.cons['eva:' + g + ':' + i] = 1; });
+  const ar = ['who-am-i', 'draft', 'time-crisis'].flatMap(g => [1, 2].map(i => ({ g: g, id: String(i) })));
+  V.tick(M, ex, ctx({ quiz: [1], arcade: ar }), [], T0); assert.ok(sig(ex, 3)); const k0 = Object.keys(ex.ric).sort().join(), x0 = M.totalXp(ex);
+  const r2 = V.tick(M, ex, ctx({ quiz: [1], arcade: ar }), [], T0 + 9000); assert.strictEqual(r2.crediti.length, 0, 'idempotente'); assert.strictEqual(Object.keys(ex.ric).sort().join(), k0); assert.strictEqual(M.totalXp(ex), x0);
+  const hs = mkst(); ['who', 'time-crisis'].forEach(g => { for (let i = 1; i <= 3; i++) hs.cons['eva:' + g + ':' + i] = 1; }); const h = V.conta(M, hs, {}); assert.strictEqual(h.gio, 2); assert.strictEqual(h.arc, 6);
+  V.tick(M, hs, ctx({ arcade: ['who', 'time-crisis'].flatMap(g => [1, 2, 3].map(i => ({ g: g, id: String(i) }))) }), [], T0); assert.ok(sig(hs, 3), 'giochi storici preservati e contati');
+  const keep = mkst(); M.grant(keep, 'evo-sig-agente-3', 0, T0, { pool: null }); V.tick(M, keep, ctx({}), [], T0 + 1000); assert.ok(sig(keep, 3), 'sigillo già ottenuto mai revocato');
 });
 console.log(ok + ' PASS, ' + bad + ' FAIL'); process.exit(bad ? 1 : 0);

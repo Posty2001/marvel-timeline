@@ -28,7 +28,7 @@
       sig: [[R('quiz', 1), R('mon', 1)], [R('quiz', 5), R('mon', 3)], [R('quiz', 12), R('mon', 5)]],
       titolo: { id: 'titolo-evo-analista', n: 'Analista Certificato' } },
     { id: 'agente', n: 'Agente sul Campo', sez: 'Arcade', col: '#ff5c5f', emb: 63, xp: [0, 0, 0],
-      sig: [[R('arc', 1), R('gio', 1)], [R('arc', 3), R('gio', 2)], [R('arc', 5), R('gio', 3)]],   /* B4 (D-ARC-1 + CP0.1 n.1): 1/2/3 giochi DIVERSI, Quiz Marvel 2.0 incluso; completamenti invariati; i sigilli già ottenuti non si revocano */
+      sig: [[R('arc', 1), R('gio', 1)], [R('arc', 3), R('gio', 2)], [R('arc', 5), R('gio', 2)]],   /* B4 (D-ARC-1 + CP0.1 n.1): giochi DIVERSI, Quiz Marvel 2.0 incluso. FE.2 (26/12/2026, approvato dall'utente): sigillo 3 = 5 completamenti e 2 giochi diversi (Who Am I? archiviato → 3 giochi non raggiungibili dai nuovi utenti); completamenti invariati; i sigilli già ottenuti non si revocano */
       titolo: { id: 'titolo-evo-agente', n: 'Agente Certificato' } }
   ];
   var SEAL_NAME = ['Provvisorio', 'Autorizzato', 'Certificato'];

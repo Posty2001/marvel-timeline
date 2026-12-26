@@ -275,7 +275,7 @@
     var wrap = h('div', 'd-wrap'); c.body.appendChild(wrap);
     c.body.classList.add('d-fill'); wrap.appendChild(segBar(c, 'mv'));
     var app = h('div', 'd-app'); wrap.appendChild(app);
-    var bar = h('div', 'd-bar'), sr = h('div', 'sr'); sr.appendChild(ico('M20 20l-3.5-3.5', true)); var q = h('input', '', null, { type: 'search', placeholder: 'Cerca un universo, un luogo o un personaggio…', 'aria-label': 'Cerca nell’Osservatorio' }); sr.appendChild(q); bar.appendChild(sr);
+    var bar = h('div', 'd-bar'), sr = h('div', 'sr'); sr.appendChild(ico('M20 20l-3.5-3.5', true)); var q = h('input', '', null, { type: 'search', placeholder: (W.innerWidth < 560 ? 'Cerca nella mappa…' : 'Cerca un universo, un luogo o un personaggio…'), 'aria-label': 'Cerca nell’Osservatorio' }); sr.appendChild(q); bar.appendChild(sr);
     var fl = h('div', 'd-filters'); var vis = {}; CL.forEach(function (cl) { vis[cl.k] = true; });
     var box = h('div', 'd-stagebox'); app.appendChild(box); var bgm = h('div', 'bgm'); bgm.style.backgroundImage = img('universi'); box.appendChild(bgm);
     var sky = h('div', 'd-sky'), neb = h('div', 'd-neb'); box.appendChild(neb); box.appendChild(sky);
@@ -401,7 +401,7 @@
     var wrap = h('div', 'd-wrap'); c.body.appendChild(wrap); c.body.classList.add('d-fill'); wrap.appendChild(segBar(c, 'nx'));
     var app = h('div', 'd-app'); wrap.appendChild(app);
     function redraw() { c.frame(); c.body.classList.add('d-on'); draw(c, st); }
-    var bar = h('div', 'd-bar'), sr = h('div', 'sr'); sr.appendChild(ico('M20 20l-3.5-3.5', true)); var q = h('input', '', null, { type: 'search', placeholder: 'Cerca un personaggio per centrare il Nexus…', 'aria-label': 'Cerca un personaggio' }); sr.appendChild(q); var sug = h('div', 'd-sug'); sug.hidden = true; sr.appendChild(sug); bar.appendChild(sr);
+    var bar = h('div', 'd-bar'), sr = h('div', 'sr'); sr.appendChild(ico('M20 20l-3.5-3.5', true)); var q = h('input', '', null, { type: 'search', placeholder: (W.innerWidth < 560 ? 'Cerca un personaggio…' : 'Cerca un personaggio per centrare il Nexus…'), 'aria-label': 'Cerca un personaggio' }); sr.appendChild(q); var sug = h('div', 'd-sug'); sug.hidden = true; sr.appendChild(sug); bar.appendChild(sr);
     var ed = c.btn('d-chip', 'Mostra editoriali: ' + (showEd ? 'sì' : 'no'), function () { st.ed = !st.ed; redraw(); }, { 'aria-pressed': String(showEd) });
     q.addEventListener('input', function () { var t = nrm(q.value); sug.textContent = ''; if (t.length < 2) { sug.hidden = true; return; } var res = []; for (var i = 0; i < c.IDX.voci.length && res.length < 8; i++) { var v = c.IDX.voci[i]; if ((v.t === 'p' || v.t === 'h' || v.t === 'o') && ADJ[v.i] && v.q.indexOf(t) >= 0) res.push(v); } res.forEach(function (v) { sug.appendChild(c.btn('', v.n + (v.u ? ' · ' + c.uniNome(v.u) : ''), function () { st.c = v.i; st.cap = 0; redraw(); })); }); sug.hidden = !res.length; });
     var rels = ADJ[ctr] || [], byN = {}, edHidden = 0, nNar = {}, nCp = {}, nEd = {}; rels.forEach(function (i) { var r = G.r[i], o = r[0] === ctr ? r[1] : r[0]; if (r[3] === 'e') nEd[o] = 1; else if (r[3] === 'c') nCp[o] = 1; else nNar[o] = 1; });
@@ -420,7 +420,7 @@
     var lr = rings[rings.length - 1] || { rx: 200, ry: 150 }, CW = Math.max(bw, 2 * (lr.rx + 80)), CH = Math.max(bh, 2 * (lr.ry + 90)), CX = CW / 2, CY = CH / 2;
     var layer = h('div', 'd-layer'); layer.classList.toggle('d-dense', order.length > 40); layer.style.width = CW + 'px'; layer.style.height = CH + 'px'; box.appendChild(layer); var lines = sv('svg', { viewBox: '0 0 ' + CW + ' ' + CH }, null); layer.appendChild(lines);
     rings.forEach(function (r) { sv('ellipse', { cx: CX, cy: CY, rx: r.rx, ry: r.ry, 'class': 'd-orbit g' }, lines); sv('ellipse', { cx: CX, cy: CY, rx: r.rx, ry: r.ry, 'class': 'd-orbit', 'stroke-dasharray': '2 8', 'stroke-opacity': .2 }, lines); });
-    var nodeEl = {}, edgeEl = {}, pillEl = {}, pos = {}, selId = null;
+    var nodeEl = {}, edgeEl = {}, pillEl = {}, pos = {}, selId = null, PILLMAX = 6;   /* FE.2: le etichette delle relazioni compaiono da sole solo con pochi vicini (6); con più vicini solo per la relazione selezionata, così non coprono i nomi dei nodi */
     function place(id, x, y, cls, sz, nc) { var b = c.btn('d-node ' + cls, null, function () { pick(id, true); }, { 'aria-label': BY[id].n }); b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.setProperty('--nc', nc); var as = W.tvaAsset.resolve(BY[id].t, id, { dimensione: sz, contesto: 'nexus', nome: BY[id].n }); b.appendChild(as.el); var nb2 = h('b', 'n', BY[id].n.replace(/\s*\/\s*/g, '\n')); nb2.title = BY[id].n; b.appendChild(nb2); if (BY[id].u) b.appendChild(h('i', 'u', c.uniNome(BY[id].u))); layer.appendChild(b); nodeEl[id] = b; return b; }
     function ncol(id) { var u = BY[id].u; return u ? CLK[classOf(c, u)].col : '#ddbb82'; }
     var gi = 0; rings.forEach(function (r, ri) {
@@ -428,7 +428,7 @@
       for (var j = 0; j < n; j++, gi++) {
         var id = order[gi], an = j / n * 2 * Math.PI - Math.PI / 2 + ri * .4, x = CX + Math.cos(an) * r.rx, y = CY + Math.sin(an) * r.ry, ks = byN[id].map(function (i) { return G.r[i]; }), tp = G.tipi[ks[0][2]], vmax = Math.max.apply(null, ks.map(function (r2) { return r2[4] || 0; })), allEd = ks.every(function (r2) { return r2[3] === 'e'; }), anyC = ks.some(function (r2) { return r2[3] === 'c'; });
         var ln = sv('line', { x1: CX, y1: CY, x2: x, y2: y, stroke: allEd ? '#b9b09a' : tcol(tp), 'class': 'd-edge' + (allEd ? ' ed' : anyC ? ' cp' : ''), 'stroke-width': 1.8 + vmax * 1.2 }, lines); edgeEl[id] = ln;
-        var pl = h('span', 'd-pill', allEd ? 'editoriale' : (TL[tp] || tp.replace(/_/g, ' '))); pl.style.setProperty('--pc', allEd ? '#b9b09a' : tcol(tp)); pl.style.left = (CX + (x - CX) * .56) + 'px'; pl.style.top = (CY + (y - CY) * .56) + 'px'; pl.style.display = order.length <= 14 ? '' : 'none'; layer.appendChild(pl); pillEl[id] = pl;
+        var pl = h('span', 'd-pill', allEd ? 'editoriale' : (TL[tp] || tp.replace(/_/g, ' '))); pl.style.setProperty('--pc', allEd ? '#b9b09a' : tcol(tp)); pl.style.left = (CX + (x - CX) * .56) + 'px'; pl.style.top = (CY + (y - CY) * .56) + 'px'; pl.style.display = order.length <= PILLMAX ? '' : 'none'; layer.appendChild(pl); pillEl[id] = pl;
         place(id, x, y, '', 'n1', ncol(id)); pos[id] = { x: x, y: y };
       }
     });
@@ -443,7 +443,7 @@
       insp.appendChild(h('p', 'd-note', 'Colore = tipo di relazione · spessore = livello di verifica (più spessa = fonte consultata) · tratteggio = controparte multiversale · puntinato grigio = associazione editoriale (non narrativa).'));
     }
     function pick(id, fly) {
-      if (selId && nodeEl[selId]) { nodeEl[selId].classList.remove('sel'); if (pillEl[selId] && order.length > 14) pillEl[selId].style.display = 'none'; if (edgeEl[selId]) edgeEl[selId].classList.remove('sel'); }
+      if (selId && nodeEl[selId]) { nodeEl[selId].classList.remove('sel'); if (pillEl[selId] && order.length > PILLMAX) pillEl[selId].style.display = 'none'; if (edgeEl[selId]) edgeEl[selId].classList.remove('sel'); }
       selId = id; c.__sel = pos[id]; nodeEl[id].classList.add('sel'); if (edgeEl[id]) edgeEl[id].classList.add('sel'); if (pillEl[id]) pillEl[id].style.display = ''; head(id);
       var ac = h('div', 'acts'); ac.appendChild(c.btn('d-btn on', 'Apri il dossier', function () { c.openId(id); })); if (id !== ctr) ac.appendChild(c.btn('d-btn ghost', layer.classList.contains('d-focus') ? 'Mostra tutta la rete' : 'Isola questa relazione', function () { layer.classList.toggle('d-focus'); pick(id); })); if (id !== ctr && ADJ[id]) ac.appendChild(c.btn('d-btn', 'Rendi centro', function () { st.c = id; st.cap = 0; redraw(); })); insp.appendChild(ac);
       if (id !== ctr && byN[id]) { var recs = []; byN[id].forEach(function (i) { var r = G.r[i], tp = G.tipi[r[2]], d = h('div', 'd-rel'); d.appendChild(h('b', '', TL[tp] || tp.replace(/_/g, ' '))); d.appendChild(h('i', '', (CLR[r[3]] || '') + ' · ' + (VL[r[4]] || 'Da verificare'))); if (typeof r[5] === 'string' && r[5]) d.appendChild(h('i', '', r[5])); insp.appendChild(d); if (r[3] !== 'e') recs.push([r[0], r[1], tp, r[3], r[4]]); }); if (recs.length) c.a5(function (m) { if (m.onRelation) m.onRelation(recs); }); }

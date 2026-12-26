@@ -124,3 +124,9 @@
 .toc-list a, .toc-list .toc-archive-link { min-height: 40px; align-items: center; padding-block: .2rem; }
 .toc-list li { margin-bottom: .1rem; }
 @media (hover: none) and (pointer: coarse) { .toc-list a, .toc-list .toc-archive-link { min-height: 44px; } }
+
+/* ===== FE.2 (26/12/2026) — Timeline: stato di visione per sezione (barra sul titolo, valori scritti da assets/tva-ds.js; nessuna regola di visione toccata) ===== */
+h3.sec-h[data-fe2-p] { position: relative; padding-bottom: .5rem; background: linear-gradient(90deg, var(--tva-gold, #e3c79b) 0, var(--tva-gold, #e3c79b) var(--fe2-p, 0%), transparent var(--fe2-p, 0%)) left bottom / 100% 2px no-repeat; }
+h3.sec-h[data-fe2-p]::after { content: attr(data-fe2-p); margin-left: auto; align-self: center; font: 600 .72rem/1 var(--tva-font-ui, system-ui, sans-serif); letter-spacing: .02em; color: var(--tva-text-dim, #a89d8a); border: 1px solid currentColor; border-radius: 999px; padding: .22rem .55rem; opacity: .85; white-space: nowrap; }
+h3.sec-h[data-fe2-done="1"]::after { color: var(--tva-ok, #5ec27a); opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { h3.sec-h[data-fe2-p] { transition: background-size .3s ease; } }

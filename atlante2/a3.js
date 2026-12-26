@@ -139,7 +139,7 @@
         if (ad && ad.sec) Object.keys(ad.sec).forEach(function (k) { if (!d.sec[k]) d.sec[k] = ad.sec[k]; });
         if (ad && ad.app) { d.app = d.app || []; ad.app.forEach(function (a) { if (!d.app.some(function (x) { return x[0] === a[0]; })) d.app.push(a); }); }
         if (ad && ad.fl && ad.fl.length) { d.fl = d.fl || []; ad.fl.forEach(function (f) { if (!d.fl.some(function (x) { return x[1] === f[1]; })) d.fl.push(f); }); }
-        if (++done === n) { riga(d.sec, 'Altre schede unificate', al.map(function (i) { return (BY[i] && BY[i].n) + ' (' + i + ')'; }).join(', ')); cb(d); }
+        if (++done === n) { riga(d.sec, 'Altre schede unificate', al.map(function (i) { return BY[i] && BY[i].n; }).filter(function (n, k, A) { return n && A.indexOf(n) === k; }).join(', ')); cb(d); }
       });
     });
   }

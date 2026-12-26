@@ -664,3 +664,29 @@ html[data-tva-resolved="light"] .d-sph.sel .d-lbl { fill: #352006; }
   .d-dos .a3-dh .a3-bds { display: flex; flex-wrap: wrap; gap: 4px; }
   .d-dos .a3-dh .a3-bd { font-size: 11.5px; padding: 3px 9px; }
 }
+
+/* ===== FE.2 (26/12/2026) — Atlante Final Evolution: SOLO presentazione, nessun dato/ID/regola toccati ===== */
+/* Home desktop: il medaglione segue l'altezza dello schermo, così i portali (Osservatorio, Nexus, Percorsi) compaiono già nella prima schermata */
+@media (min-width: 900px) { .d-hero > .d-medal { max-width: min(560px, 50vh); } }
+/* Dossier ≥601 px: gerarchia delle azioni — prima Nexus (primaria) e Percorso, poi Preferito/Raccolte, in fondo Miss Minutes; un'unica riga ordinata invece di un'andata a capo casuale */
+@media (min-width: 601px) {
+  .d-dos .d-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: stretch; }
+  .d-dos .d-acts .a5-acts { display: contents; }
+  .d-dos .d-acts .a4-nxb:not(.d-pth) { order: 1; background: var(--d-gold2) !important; color: #14120d !important; border-color: var(--d-gold2) !important; }
+  .d-dos .d-acts .a4-nxb:not(.d-pth):hover { background: var(--d-gold) !important; }
+  .d-dos .d-acts .d-pth { order: 2; }
+  .d-dos .d-acts .a5-acts > :not(.a5-mm) { order: 3; }
+  .d-dos .d-acts .a5-mm { order: 4; margin-left: auto; border-style: dashed; }
+}
+/* Dossier a schede: il pannello visibile riempie la larghezza (prima restava una colonna stretta con metà schermo vuoto su iPad/desktop) */
+@media (min-width: 768px) {
+  html:not(#rs):not(#rs2) .a3.d-dos .d-tabbed > .a3-main { columns: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; align-items: start; }
+  .d-dos .d-tabbed > .a3-main > .a3-ds { margin: 0; }
+  .d-dos .d-tabbed .a3-ds > div:has(> .a3-kv) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+  .d-dos .d-tabbed .a3-ds > div:has(> .a3-kv) > .a3-kv { margin: 0; }
+  .d-dos .d-tabbed .a3-kv:has(> .v:empty) { display: none; }
+}
+@media (hover: hover) { .d-dos .d-tabbed .a3-ds { transition: border-color .2s ease; } .d-dos .d-tabbed .a3-ds:hover { border-color: var(--d-gold); } }
+@media (prefers-reduced-motion: reduce) { .d-dos .d-tabbed .a3-ds { transition: none; } }
+/* Tastiera: anello di focus coerente su schede, azioni e navigazione dell'Atlante */
+.d-on button:focus-visible, .d-on a:focus-visible, .d-on input:focus-visible { outline: 2px solid var(--d-gold2); outline-offset: 2px; }

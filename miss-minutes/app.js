@@ -259,18 +259,41 @@
   function buildHome() {
     $('mmMascot').appendChild(heroSvg = bigMascot('idle'));
     var w = $('mmWave'); for (var i = 0; i < 26; i++) { var b = el('i'); b.style.height = (4 + Math.round(Math.abs(Math.sin(i * 0.9)) * 14 + (i % 3) * 2)) + 'px'; b.style.animationDelay = (i * 0.07).toFixed(2) + 's'; w.appendChild(b); }
-    var host2 = $('mmTopics');
-    TOPICS.forEach(function (t, k) {
+    var host2 = $('mmTopics'); var cx = el('div'); cx.id = 'mmCtx'; host2.parentNode.insertBefore(cx, host2.previousElementSibling || host2);
+    TOPICS.forEach(function (t, k) { mkTopic(t, k, host2); });
+  }
+  /* FE.2: costruzione di un argomento (invariata) estratta per riusarla nell'argomento contestuale */
+  function mkTopic(t, k, host2, open0) {
       var box = el('div', 'mm-topic'); box.setAttribute('data-open', 'false');
       var b = btn('', null); b.setAttribute('aria-expanded', 'false'); b.appendChild(ic(t.icon)); b.appendChild(el('span', '', t.label)); var ch = ic('right'); ch.setAttribute('class', 'ic chev'); b.appendChild(ch);
       var ul = el('ul'); ul.id = 'tp' + k; b.setAttribute('aria-controls', ul.id);
       t.qs.forEach(function (q) { var li = el('li'); var qb = btn('', null); qb.textContent = q; qb.onclick = function () { submit(q); }; li.appendChild(qb); ul.appendChild(li); });
       b.onclick = function () { var open = box.getAttribute('data-open') !== 'true'; [].forEach.call(host2.children, function (x) { x.setAttribute('data-open', 'false'); x.firstChild.setAttribute('aria-expanded', 'false'); }); box.setAttribute('data-open', open ? 'true' : 'false'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); };
       box.appendChild(b); box.appendChild(ul); host2.appendChild(box);
-    });
+    if (open0) { box.setAttribute('data-open', 'true'); b.setAttribute('aria-expanded', 'true'); }
+  }
+  /* FE.2: argomento contestuale. Legge in SOLA LETTURA, dalla pagina ospite (stessa origine), il dossier Atlante aperto; nessuna scrittura, nessuna richiesta di rete, nessun dato personale. Le domande usano le stesse formule dei suggerimenti esistenti. */
+  function pageCtx() {
+    try {
+      var P = window.parent; if (!P || P === window || typeof P.tvaA3Ctx !== 'function') return null;
+      var c = P.tvaA3Ctx(), a = c && c.A3 && c.A3(); if (!a || a.v !== 'dos' || !a.id) return null;
+      var root = P.document.querySelector('.a3.d-dos'); if (!root || !root.offsetParent) return null;
+      var v = c.BY && c.BY[a.id]; if (!v || !v.n) return null;
+      var u = ''; try { u = v.u && c.uniNome ? String(c.uniNome(v.u) || '') : ''; } catch (e2) { u = ''; }
+      return { n: String(v.n).slice(0, 80), u: u.slice(0, 80), t: v.t };
+    } catch (e) { return null; }
+  }
+  function renderCtx() {
+    var h = $('mmCtx'); if (!h) return; while (h.firstChild) h.removeChild(h.firstChild);
+    var c = pageCtx(); if (!c) return;
+    var qs = ['Parlami di ' + c.n + (c.u ? ' (' + c.u + ')' : '') + '.'];
+    if (c.t === 'p' || c.t === 'h') qs.push('Chi è ' + c.n + '?');
+    qs.push('Cosa devo vedere per conoscere ' + c.n + '?');
+    h.appendChild(el('div', 'mm-sect', 'Su ciò che stai guardando'));
+    var w = el('div'); h.appendChild(w); mkTopic({ icon: 'book', label: c.n, qs: qs }, 'x', w, true); if (w.firstChild) w.firstChild.classList.add('ctx');
   }
   function renderHome() {
-    $('mmGreet').textContent = greet();
+    $('mmGreet').textContent = greet(); renderCtx();
     var r = $('mmResume'), s = store.current();
     if (s && s.messages.length) { r.hidden = false; while (r.firstChild) r.removeChild(r.firstChild); r.appendChild(ic('history')); r.appendChild(el('span', '', 'Riprendi: ' + s.title)); r.appendChild(ic('right')); r.onclick = function () { setView('chat'); }; } else r.hidden = true;
     $('mmMode').textContent = (onlineOK() ? 'AI online attiva · ' : 'Modalità locale · ') + (host ? 'dati dell’app collegati in sola lettura' : 'dati personali non collegati (apri Miss Minutes dall’app)');

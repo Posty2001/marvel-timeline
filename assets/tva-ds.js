@@ -55,3 +55,30 @@
   }
   W.tvaDS = { version: '1.1.0-b1', theme: { get: read, set: set, apply: apply, resolved: resolved, onChange: onChange }, toast: toast };
 })(window, document);
+
+/* FE.2 (26/12/2026) — Timeline: stato di visione per sezione. Solo LETTURA dello stato esistente (classe .watched delle schede); scrive soltanto data-fe2-p / --fe2-p sul titolo di sezione (nessun dato, nessuna chiave di salvataggio). */
+(function (W, D) {
+  'use strict';
+  var T = null;
+  function calc() {
+    T = null;
+    var hs = D.querySelectorAll('h3.sec-h'), i, j, h, ul, cards, tot, seen, p;
+    for (i = 0; i < hs.length; i++) {
+      h = hs[i]; if (h.closest && h.closest('.tva-archives-overlay')) continue;
+      ul = h.nextElementSibling; while (ul && ul.tagName !== 'UL' && ul.tagName !== 'H3') ul = ul.nextElementSibling;
+      if (!ul || ul.tagName !== 'UL') continue;
+      cards = ul.querySelectorAll(':scope > li.card-wrap:not(.card-variant)'); tot = cards.length; if (!tot) continue;
+      for (seen = 0, j = 0; j < tot; j++) if (cards[j].classList.contains('watched')) seen++;
+      p = Math.round(seen * 100 / tot);
+      h.setAttribute('data-fe2-p', seen + ' / ' + tot + ' visti'); h.style.setProperty('--fe2-p', p + '%');
+      if (seen === tot) h.setAttribute('data-fe2-done', '1'); else h.removeAttribute('data-fe2-done');
+    }
+  }
+  function soon() { if (T) return; T = setTimeout(calc, 120); }
+  function init() {
+    calc(); setTimeout(calc, 1500); setTimeout(calc, 4000);
+    D.addEventListener('change', function (e) { var t = e.target; if (t && t.classList && (t.classList.contains('watch-check') || t.classList.contains('anim-watch-check'))) soon(); }, true);
+    D.addEventListener('click', function (e) { var t = e.target; if (t && t.closest && t.closest('#appTabTimeline,.app-tab,[data-tab]')) soon(); }, true);
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
+})(window, document);
