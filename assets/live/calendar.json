@@ -1,49 +1,6 @@
 {
- "generated_at": "2026-12-29T13:38:47+00:00",
+ "generated_at": "2026-12-31T13:13:24+00:00",
  "items": [
-  {
-   "category": "film",
-   "confidence": null,
-   "date": "2026-12-16",
-   "dateBasis": "IT",
-   "dateIT": "2026-12-16",
-   "dateTMDB": "2026-12-16",
-   "firstSeen": "2026-11-21",
-   "history": [
-    {
-     "at": "2026-11-23",
-     "confidence": "confirmed"
-    }
-   ],
-   "key": "tmdb:movie:1003596",
-   "kind": "movie",
-   "missing": [],
-   "officialDates": [],
-   "poster": "/9JbcQUGcuBUEccaPuPyd2TZN7mn.jpg",
-   "precision": "day",
-   "reason": "Gia uscito",
-   "signals": [
-    "company",
-    "keyword"
-   ],
-   "sources": [
-    {
-     "name": "TMDB",
-     "official": false,
-     "url": "https://www.themoviedb.org/movie/1003596"
-    }
-   ],
-   "state": "released",
-   "timelineId": "136",
-   "title": "Avengers: Doomsday",
-   "tmdb": {
-    "id": 1003596,
-    "type": "movie"
-   },
-   "updatedAt": "2026-12-17",
-   "warnings": [],
-   "window": null
-  },
   {
    "category": "animazione",
    "confidence": "provisional",
@@ -125,6 +82,45 @@
     "type": "movie"
    },
    "updatedAt": "2026-11-21",
+   "warnings": [],
+   "window": null
+  },
+  {
+   "category": "film",
+   "confidence": "provisional",
+   "date": "2027-12-24",
+   "dateBasis": "TMDB",
+   "dateIT": null,
+   "dateTMDB": "2027-12-24",
+   "firstSeen": "2026-12-31",
+   "history": [],
+   "key": "tmdb:movie:1893967",
+   "kind": "movie",
+   "missing": [
+    "dateIT"
+   ],
+   "officialDates": [],
+   "poster": "/ee4wst4jkOVUeunH9Gm6yHD2jIU.jpg",
+   "precision": "day",
+   "reason": "Data da TMDB, non confermata da una fonte ufficiale. Progetto pianificato",
+   "signals": [
+    "company"
+   ],
+   "sources": [
+    {
+     "name": "TMDB",
+     "official": false,
+     "url": "https://www.themoviedb.org/movie/1893967"
+    }
+   ],
+   "state": "upcoming",
+   "timelineId": null,
+   "title": "Avengers:Dark tomorrow(roblox)",
+   "tmdb": {
+    "id": 1893967,
+    "type": "movie"
+   },
+   "updatedAt": "2026-12-31",
    "warnings": [],
    "window": null
   },

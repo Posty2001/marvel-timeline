@@ -2,7 +2,7 @@
  "attribution": {
   "tmdb": true
  },
- "content_hash": "699097fba7381ff9",
+ "content_hash": "ab62628f82a7cd99",
  "counts": {
   "by_category": {
    "animazione": 1,
@@ -13,10 +13,10 @@
   "calendar": 6,
   "confirmed": 0,
   "excluded": 7,
-  "in_timeline": 3,
-  "not_in_timeline": 3,
-  "provisional": 5,
-  "released": 1,
+  "in_timeline": 2,
+  "not_in_timeline": 4,
+  "provisional": 6,
+  "released": 0,
   "trailers": 0,
   "trailers_by_category": {
    "None": 0,
@@ -27,7 +27,7 @@
   },
   "undated_candidates": 2
  },
- "generated_at": "2026-12-29T13:38:47+00:00",
+ "generated_at": "2026-12-31T13:13:24+00:00",
  "notes": [
   "Confermato = fonte ufficiale verificabile; altrimenti provvisorio.",
   "Indiscrezioni escluse in 1.0."
