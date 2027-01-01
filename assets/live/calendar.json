@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T13:13:24+00:00",
+ "generated_at": "2027-01-01T13:45:18+00:00",
  "items": [
   {
    "category": "animazione",
@@ -42,6 +42,45 @@
     "type": "tv"
    },
    "updatedAt": "2026-12-12",
+   "warnings": [],
+   "window": null
+  },
+  {
+   "category": "film",
+   "confidence": "provisional",
+   "date": "2027-02-13",
+   "dateBasis": "TMDB",
+   "dateIT": null,
+   "dateTMDB": "2027-02-13",
+   "firstSeen": "2027-01-01",
+   "history": [],
+   "key": "tmdb:movie:1893495",
+   "kind": "movie",
+   "missing": [
+    "dateIT"
+   ],
+   "officialDates": [],
+   "poster": "/sIN83LNvRYSV1TCO7RqhryNxbtk.jpg",
+   "precision": "day",
+   "reason": "Data da TMDB, non confermata da una fonte ufficiale. In produzione",
+   "signals": [
+    "company"
+   ],
+   "sources": [
+    {
+     "name": "TMDB",
+     "official": false,
+     "url": "https://www.themoviedb.org/movie/1893495"
+    }
+   ],
+   "state": "upcoming",
+   "timelineId": null,
+   "title": "The vigilante",
+   "tmdb": {
+    "id": 1893495,
+    "type": "movie"
+   },
+   "updatedAt": "2027-01-01",
    "warnings": [],
    "window": null
   },
