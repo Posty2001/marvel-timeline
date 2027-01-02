@@ -2,20 +2,20 @@
  "attribution": {
   "tmdb": true
  },
- "content_hash": "6e30a134f414d006",
+ "content_hash": "c6c0f12d980a14fa",
  "counts": {
   "by_category": {
    "animazione": 1,
-   "film": 6,
+   "film": 4,
    "serie": 0,
    "videogioco": 0
   },
-  "calendar": 7,
+  "calendar": 5,
   "confirmed": 0,
-  "excluded": 7,
+  "excluded": 9,
   "in_timeline": 2,
-  "not_in_timeline": 5,
-  "provisional": 7,
+  "not_in_timeline": 3,
+  "provisional": 5,
   "released": 0,
   "trailers": 0,
   "trailers_by_category": {
@@ -27,7 +27,7 @@
   },
   "undated_candidates": 2
  },
- "generated_at": "2027-01-01T13:45:18+00:00",
+ "generated_at": "2027-01-02T12:20:51+00:00",
  "notes": [
   "Confermato = fonte ufficiale verificabile; altrimenti provvisorio.",
   "Indiscrezioni escluse in 1.0."
@@ -43,7 +43,7 @@
    "status": "disabled"
   },
   "tmdb": {
-   "count": 7,
+   "count": 5,
    "errors": [],
    "requests": 48,
    "status": "ok"

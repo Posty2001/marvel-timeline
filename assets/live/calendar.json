@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T13:45:18+00:00",
+ "generated_at": "2027-01-02T12:20:51+00:00",
  "items": [
   {
    "category": "animazione",
@@ -48,45 +48,6 @@
   {
    "category": "film",
    "confidence": "provisional",
-   "date": "2027-02-13",
-   "dateBasis": "TMDB",
-   "dateIT": null,
-   "dateTMDB": "2027-02-13",
-   "firstSeen": "2027-01-01",
-   "history": [],
-   "key": "tmdb:movie:1893495",
-   "kind": "movie",
-   "missing": [
-    "dateIT"
-   ],
-   "officialDates": [],
-   "poster": "/sIN83LNvRYSV1TCO7RqhryNxbtk.jpg",
-   "precision": "day",
-   "reason": "Data da TMDB, non confermata da una fonte ufficiale. In produzione",
-   "signals": [
-    "company"
-   ],
-   "sources": [
-    {
-     "name": "TMDB",
-     "official": false,
-     "url": "https://www.themoviedb.org/movie/1893495"
-    }
-   ],
-   "state": "upcoming",
-   "timelineId": null,
-   "title": "The vigilante",
-   "tmdb": {
-    "id": 1893495,
-    "type": "movie"
-   },
-   "updatedAt": "2027-01-01",
-   "warnings": [],
-   "window": null
-  },
-  {
-   "category": "film",
-   "confidence": "provisional",
    "date": "2027-12-15",
    "dateBasis": "TMDB",
    "dateIT": null,
@@ -121,45 +82,6 @@
     "type": "movie"
    },
    "updatedAt": "2026-11-21",
-   "warnings": [],
-   "window": null
-  },
-  {
-   "category": "film",
-   "confidence": "provisional",
-   "date": "2027-12-24",
-   "dateBasis": "TMDB",
-   "dateIT": null,
-   "dateTMDB": "2027-12-24",
-   "firstSeen": "2026-12-31",
-   "history": [],
-   "key": "tmdb:movie:1893967",
-   "kind": "movie",
-   "missing": [
-    "dateIT"
-   ],
-   "officialDates": [],
-   "poster": "/ee4wst4jkOVUeunH9Gm6yHD2jIU.jpg",
-   "precision": "day",
-   "reason": "Data da TMDB, non confermata da una fonte ufficiale. Progetto pianificato",
-   "signals": [
-    "company"
-   ],
-   "sources": [
-    {
-     "name": "TMDB",
-     "official": false,
-     "url": "https://www.themoviedb.org/movie/1893967"
-    }
-   ],
-   "state": "upcoming",
-   "timelineId": null,
-   "title": "Avengers:Dark tomorrow(roblox)",
-   "tmdb": {
-    "id": 1893967,
-    "type": "movie"
-   },
-   "updatedAt": "2026-12-31",
    "warnings": [],
    "window": null
   },
